@@ -1,0 +1,68 @@
+K024: early-choral-bach-johann-sebastian-chorales-023, measure 3, time 10 (quarter notes from the start)
+judging point: time 34 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: a: VI | a: VI
+chord to judge: IV7 in C (C major), as a Roman numeral
+
+=== early-choral-bach-johann-sebastian-chorales-023 around 10
+--- expert (main)
+m1          2.00   a: V6 [EM]
+m1          3.00   a: i [Am]
+m1          4.00   a: IV6 [DM]
+m2          5.00   G: I [GM]
+m2          6.50   G: viio6 [F#d]
+m2          7.00   G: I [GM]
+m2          8.00   a: V6 [EM]
+m3          9.00   a: i [Am]
+m3         10.00   a: VI [FM]
+--- expert (BCMH)
+m1          2.00   a: V6 [EM]
+m1          3.00   a: i [Am]
+m1          4.00   a: IV6 [DM]
+m2          5.00   G: I [GM]
+m2          6.00   G: viio6 [F#d]
+m2          7.00   G: I [GM]
+m2          8.00   a: V6 [EM]
+m3          9.00   a: i [Am]
+m3         10.00   a: VI [FM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m1 2: G#3 B3 E4 B4
+  m1 3: A3 E4 C5
+  m1 4: F#3 A3 D4 D5
+  m2 5: G3 D4 B4
+  m2 5.5: F#3 [G3 D4 B4]
+  m2 6: G3 G4 [G3 B4]
+  m2 6.5: A3 F#4 C5 [G3]
+  m2 7: G2 B3 G4 D5
+  m2 8: G#3 B3 E4 E5
+  m3 9: A3 E4 C5
+  m3 9.5: G3 B3 [E4 C5]
+  m3 10: F3 C4 A4   <== the moment
+  m3 10.5: E3 [C4 A4]
+  m3 11: D3 F4 A4 B4
+  m3 12: E3 E4 G#4 B4
+  m3 12.5: D4 [E3 G#4 B4]
+  m4 13: A2 C4 E4 A4
+  m5 16: A2 C4 A4 E5
+  m6 17: B2 D4 A4 D5
+  m6 17.5: G#4 [B2 D4 D5]
+  m6 18: C3 E4 A4 C5
+  m6 19: D3 F4 A4 B4
+  m6 19.5: E3 E4 G#4 [B4]
+  m6 20: F3 E4 A4
+  m6 20.5: A3 D4 [F3 A4]
+  m7 21: E3 G#3 E4 B4
+  m7 24: E3 E4 G#4 B4
+  m8 25: A3 E4 A4 C5
+  m8 26: B3 D4 G4 D5
+  m8 27: C4 G4 E5
+  m8 27.5: B3 D4 [G4 E5]
+  m8 28: A3 E4 A4 C5
+  m8 28.5: G3 [E4 A4 C5]
+  m9 29: F#3 A3 A4 D5
+  m9 29.5: E3 [A3 A4 D5]
+  m9 30: D3 D4 G4 [D5]
+  m9 30.5: F#4 C5 [D3 D4]
+  m9 31: G3 D4 G4 B4
+  m9 32: F3 D4 G4 B4
+  m10 33: E3 G3 G4 C5
+  m10 34: D3 A3 F4 D5   (last onset heard by the judging point)

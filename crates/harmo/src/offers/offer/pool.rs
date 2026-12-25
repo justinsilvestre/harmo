@@ -7,11 +7,9 @@ use crate::engine::search::listener::trace;
 use crate::heard::Heard;
 use crate::offers::config::OfferConfig;
 use crate::offers::evidence::notes::chord_span;
-use crate::offers::offer::common_chord::PIVOT_WINDOW;
 use crate::theory::key::Key;
 use crate::theory::label::Label;
 use chord_bass::Basses;
-use futures::Turns;
 pub use futures::{ChordEnd, Futures};
 use judge::{Judged, Reading, Span, judge};
 use reasons::{LeftOut, Offered, telling};
@@ -22,6 +20,7 @@ pub mod chord_bass;
 pub mod futures;
 mod judge;
 mod key_in_play;
+pub mod key_to_come;
 pub mod member_bass;
 pub mod reasons;
 mod shared;
@@ -126,8 +125,6 @@ pub struct OfferPool {
     left_out: Vec<PoolLeftOut>,
     /// The futures of every history of the pool (`futures`), for the pool of the states at the moment.
     futures: Option<Arc<Futures>>,
-    /// The keys that the futures turn to soon after the moment (`turns`), as found so far.
-    turns: Turns,
     /// With futures: for each history of the pool, the members of its chord at the moment heard
     /// along each future on which it is offered.
     members: FastHashMap<(KeyHypothesisId, Label), Vec<u8>>,
@@ -157,7 +154,7 @@ impl OfferPool {
         }
         let named = |judged: Judged| (judged.reading.hypothesis, judged.reading.label);
         let left_out = left_out.into_iter().map(|(judged, why)| (named(judged), why)).collect();
-        OfferPool { readings: kept.map(named), left_out, futures, turns: Turns::default(), members, extended }
+        OfferPool { readings: kept.map(named), left_out, futures, members, extended }
     }
 
     /// Returns the pool of the states held after the last slice heard, each with its own reading of the moment, less
@@ -249,11 +246,10 @@ impl OfferPool {
         self.futures.is_some()
     }
 
-    /// With futures, the keys other than `key` that those of a history of the pool turn to within
-    /// `PIVOT_WINDOW` of the moment (`Futures::turns`).
-    pub fn turns(&self, heard: &Heard, hypothesis: KeyHypothesisId, key: Key) -> Vec<Key> {
-        let until = heard.slices()[heard.now()].start + PIVOT_WINDOW;
+    /// With futures, the keys other than `key` in which the chord that a history of the pool hears in `key` may be heard again
+    /// (`Futures::keys_to_come`).
+    pub fn keys_to_come(&self, heard: &Heard, hypothesis: KeyHypothesisId, key: Key) -> Vec<Key> {
         let futures = self.futures.as_ref();
-        futures.map_or(vec![], |futures| futures.turns(heard, (hypothesis, key), until, &self.turns))
+        futures.map_or(vec![], |futures| futures.keys_to_come(heard, (hypothesis, key)))
     }
 }

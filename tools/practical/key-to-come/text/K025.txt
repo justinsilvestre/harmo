@@ -1,0 +1,123 @@
+K025: variations-and-grounds-mozart-wolfgang-amadeus-k613, measure 253, time 759.125 (quarter notes from the start)
+judging point: time 783.125 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: V | F: V
+chord to judge: ii65 in g (G minor), as a Roman numeral
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k613 around 759.125
+--- expert (main)
+m252      754.00   F: V [CM]
+--- expert (B)
+m252      754.00   F: V [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m251 751.25: E4 G5
+  m251 751.5: D#4 F#5
+  m251 751.75: E4 G5
+  m251 752: D#4 F#5
+  m251 752.25: E4 G5
+  m251 752.5: D#4 F#5
+  m251 752.75: E4 G5
+  m251 753: F4 F#5
+  m251 753.25: E4 G5
+  m251 753.5: D#4 A5
+  m251 753.75: E4 G5
+  m252 754: C4 E5
+  m252 754.25: E4 G5
+  m252 754.5: D#4 F#5
+  m252 754.75: E4 G5
+  m252 755: D#4 F#5
+  m252 755.25: E4 G5
+  m252 755.5: D#4 F#5
+  m252 755.75: E4 G5
+  m252 756: F4 A5
+  m252 756.25: E4 G5
+  m252 756.5: D#4 F#5
+  m252 756.75: E4 G5
+  m253 757: C4 C6
+  m253 758: C3
+  m253 759: G4   <== the moment, at time 759.125, while these notes sound
+  m253 759.75: G4
+  m254 760: C3 E4
+  m254 760.25: E3 G4
+  m254 760.5: D#3 F#4
+  m254 760.75: E3 G4
+  m254 761: D#3 F#4
+  m254 761.25: E3 G4
+  m254 761.5: D#3 F#4
+  m254 761.75: E3 G4
+  m254 762: F3 A4
+  m254 762.25: E3 G4
+  m254 762.5: D#3 F#4
+  m254 762.75: E3 G4
+  m255 763: C3 C5
+  m255 763.25: E3 G4
+  m255 763.5: D#3 F#4
+  m255 763.75: E3 G4
+  m255 764: D#3 F#4
+  m255 764.25: E3 G4
+  m255 764.5: D#3 F#4
+  m255 764.75: E3 G4
+  m255 765: F3 F#4
+  m255 765.25: E3 G4
+  m255 765.5: D#3 A4
+  m255 765.75: E3 G4
+  m256 766: C3 E4
+  m256 766.25: E3 G4
+  m256 766.5: D#3 F#4
+  m256 766.75: E3 G4
+  m256 767: D#3 F#4
+  m256 767.25: E3 G4
+  m256 767.5: D#3 F#4
+  m256 767.75: E3 G4
+  m256 768: F3 A4
+  m256 768.25: E3 G4
+  m256 768.5: D#3 F#4
+  m256 768.75: E3 G4
+  m257 769: C3 C5
+  m257 770: C2
+  m257 771: C4
+  m257 771.75: C4
+  m258 772: C3 C4
+  m258 772.25: E4 [C3]
+  m258 772.5: G4 [C3]
+  m258 772.75: C5 [C3]
+  m258 773: B3 D4 [C3]
+  m258 773.25: F4 [C3 B3]
+  m258 773.5: G4 [C3 B3]
+  m258 773.75: D5 [C3 B3]
+  m258 774: Bb3 E4 [C3]
+  m258 774.25: G4 [C3 Bb3]
+  m258 774.5: C5 [C3 Bb3]
+  m258 774.75: E5 [C3 Bb3]
+  m259 775: A3 F4 [C3]
+  m259 775.25: A4 [C3 A3]
+  m259 775.5: C5 [C3 A3]
+  m259 775.75: F5 [C3 A3]
+  m259 776: G#3 E4 [C3]
+  m259 776.25: G#4 [C3 G#3]
+  m259 776.5: C5 [C3 G#3]
+  m259 776.75: E5 [C3 G#3]
+  m259 777: A3 F4 [C3]
+  m259 777.25: A4 [C3 A3]
+  m259 777.5: C5 [C3 A3]
+  m259 777.75: F5 [C3 A3]
+  m260 778: C3 C4 [A3]
+  m260 778.25: F4 [C3 A3]
+  m260 778.5: A4 [C3 A3]
+  m260 778.75: C5 [C3 A3]
+  m260 779: G3 Bb3 E4 [C3]
+  m260 779.25: G4 [C3 G3 Bb3]
+  m260 779.5: C5 [C3 G3 Bb3]
+  m260 779.75: E5 [C3 G3 Bb3]
+  m260 780: F3 A3 F4 [C3]
+  m260 780.25: A4 [C3 F3 A3]
+  m260 780.5: C5 [C3 F3 A3]
+  m260 780.75: F5 [C3 F3 A3]
+  m261 781: E3 G3 G4 [C3]
+  m261 781.25: C5 [C3 E3 G3]
+  m261 781.5: E5 [C3 E3 G3]
+  m261 781.75: G5 [C3 E3 G3]
+  m261 782: D#3 F#3 F#4 [C3]
+  m261 782.25: C5 [C3 D#3 F#3]
+  m261 782.5: D#5 [C3 D#3 F#3]
+  m261 782.75: F#5 [C3 D#3 F#3]
+  m261 783: E3 G3 G4 [C3]   (last onset heard by the judging point)

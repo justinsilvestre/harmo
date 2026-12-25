@@ -1,0 +1,92 @@
+K006: variations-and-grounds-beethoven-ludwig-van-woo-71, measure 125, time 249 (quarter notes from the start)
+judging point: time 273 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: V2 | A: V2
+chord to judge: IV2 in b (B minor), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-71 around 249
+--- expert (main)
+m122      242.99   A: V7 [EMm7]
+m123      244.99   A: I [AM]
+mX12      245.99   A: I6 [AM]
+m124      246.99   A: IV6 [DM]
+m124      247.99   A: I64 [AM]
+m125      248.99   A: V2 [EMm7]
+--- expert (B)
+m122      242.99   A: V7 [EMm7]
+m123      244.99   A: I [AM]
+mX12      245.99   A: I6 [AM]
+m124      246.99   A: IV6 [DM]
+m124      247.99   A: I64 [AM]
+m125      248.99   A: V2 [EMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m121 241.238: D4 [F1 F2]
+  m121 241.488: B4 [F1 F2]
+  m121 241.738: A4 [F1 F2]
+  m121 241.988: F2 B3
+  m121 242.238: D#4 [F2]
+  m121 242.488: B4 [F2]
+  m121 242.738: A4 [F2]
+  m122 242.988: E2 C#4
+  m122 243.238: E4 [E2]
+  m122 243.488: B4 [E2]
+  m122 243.738: A4 [E2]
+  m122 243.988: E2 B3
+  m122 244.238: D4 [E2]
+  m122 244.488: A4 [E2]
+  m122 244.738: G#4 [E2]
+  m123 244.988: A1 A2 C#4 A4
+  mX12 245.988: C#6
+  mX12 246.488: E6
+  m124 246.988: F#5
+  m124 247.488: D6
+  m124 247.988: E5
+  m124 248.488: C#6
+  m125 248.988: D5   <== the moment, at time 249, while these notes sound
+  m125 249.488: B5 [D5]
+  m125 249.988: G#5 [D5]
+  m125 250.488: E5 [D5]
+  m126 250.988: A5
+  m126 251.488: C#5 [A5]
+  m126 251.988: A4 C#5 [A5]
+  m126 252.488: G#4 [A4 C#5 A5]
+  m127 252.988: F#4 [A4 C#5 A5]
+  m127 253.488: G#5 [F#4 A4 C#5]
+  m127 253.988: B4 D#5 A5 [F#4]
+  m127 254.488: B5 [F#4 B4 D#5]
+  m128 254.988: E4 B4 G#5
+  m128 255.488: E5 [E4 B4]
+  m128 255.988: C#5
+  m128 256.488: E5
+  m129 256.988: F#4
+  m129 257.488: D5
+  m129 257.988: E4
+  m129 258.488: C#5
+  m130 258.988: D4
+  m130 259.488: B4 [D4]
+  m130 259.988: G#4 [D4]
+  m130 260.488: E4 [D4]
+  m131 260.988: C#4 A4
+  m131 261.488: A5 [C#4 A4]
+  m131 261.988: F#4 C#5 C#6 [A4]
+  m131 262.488: A4 D#5 D#6 [F#4]
+  m132 262.988: E4 C#5 E5 E6
+  m132 263.488: A4 C#5 C#6 [E4]
+  m132 263.988: E4 B4 D5 D6
+  m132 264.488: G#4 B5 [E4 D5]
+  m133 264.988: A4 C#5 A5
+  m133 265.488: A3 [C#5 A5]
+  mX13 265.988: C#5
+  mX13 266.488: A4 F#5 [C#5]
+  m134 266.988: B4 [F#5]
+  m134 267.488: G#4 E5 [B4]
+  m134 267.988: A4 [E5]
+  m134 268.488: F#4 D#5 [A4]
+  m135 268.988: G#4 [D#5]
+  m135 269.488: E4 E5 [G#4]
+  m135 269.988: A3 C#4
+  m135 270.488: F#4 A4 A5 [A3]
+  m136 270.988: B3 [F#4]
+  m136 271.488: E4 B4 G#5 [B3]
+  m136 271.988: B3 [E4]
+  m136 272.488: D#4 A4 F#5 [B3]
+  m137 272.988: E3 [D#4]   (last onset heard by the judging point)

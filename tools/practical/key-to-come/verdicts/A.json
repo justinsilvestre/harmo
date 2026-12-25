@@ -1,0 +1,422 @@
+[
+ {
+  "name": "K001",
+  "verdict": "less usual",
+  "difference": "another key",
+  "confidence": "medium",
+  "reason": "G3 E4 G4 B4 is E minor over G. In D minor the ii needs a raised B natural, and the chord sits among G, Am and C chords; D sonorities come only later and lead back to A minor."
+ },
+ {
+  "name": "K002",
+  "verdict": "wrong",
+  "difference": "another key",
+  "confidence": "medium",
+  "reason": "E3 C4 E4 A4 is A minor over E, but it goes to D7 and then G major with B natural (B2 D5 G4 B4). E natural and B natural leave no G minor here."
+ },
+ {
+  "name": "K003",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "high",
+  "reason": "A3 C#4 E4 A4 is a plain root-position A major chord after G#\u00f87; no F# sounds as a chord tone and the bass is A."
+ },
+ {
+  "name": "K004",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "high",
+  "reason": "A3 C4 F5 sounds, with E5 only an appoggiatura to F5, and there is no G. The passage is plainly in C major, not D minor."
+ },
+ {
+  "name": "K005",
+  "verdict": "wrong",
+  "difference": "same chord, another key",
+  "confidence": "high",
+  "reason": "The C-E-G-Bb arpeggio is a long dominant that resolves to F major (F3 A3 F4); nothing points to D minor."
+ },
+ {
+  "name": "K006",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "high",
+  "reason": "D5 B5 G#5 E5 is E7 over D resolving to A with C#. B minor is not suggested by the I-IV-I64-V2-I progression in A."
+ },
+ {
+  "name": "K007",
+  "verdict": "less usual",
+  "difference": "same chord, another key",
+  "confidence": "medium",
+  "reason": "A4 C#5 A4 is the A chord after a full cadence in A. The G4 that follows leans to D over the A pedal, but G# and cadences in A return, so it is usually heard as I turning to V/IV in A."
+ },
+ {
+  "name": "K008",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "high",
+  "reason": "F4 Ab4 with D5 over the Bb bass is Bb7, which resolves to Eb major. The chord has an Ab and does not belong to F minor."
+ },
+ {
+  "name": "K009",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "medium",
+  "reason": "A3 F#4 E5 C#5 is F#m7 over A, with D5 only passing between E5 and C#5. The key is moving through A major, not F-sharp minor."
+ },
+ {
+  "name": "K010",
+  "verdict": "expert questionable",
+  "difference": "another key, seventh added, expert has minor mode",
+  "confidence": "medium",
+  "reason": "The melody F#5 E5 D5 C#5 D5 outlines D major, so the expert's D minor i6 contradicts the F#. The reading at least has D major over F#, though its C# is only a neighbour note."
+ },
+ {
+  "name": "K011",
+  "verdict": "less usual",
+  "difference": "another key, root supplied",
+  "confidence": "medium",
+  "reason": "A3 C4 F#4 A4 goes to G and then F3 and C/E, so the applied dominant of G is right in function. The key is C major around it, not A minor, and no D sounds."
+ },
+ {
+  "name": "K012",
+  "verdict": "wrong",
+  "difference": "another inversion, seventh added",
+  "confidence": "high",
+  "reason": "C4 Eb4 C5 sounds over Ab2 in the bass with no G; it is a root-position Ab triad, not a seventh chord over C."
+ },
+ {
+  "name": "K013",
+  "verdict": "wrong",
+  "difference": "another key and inversion",
+  "confidence": "high",
+  "reason": "A3 F4 C6 with C4 Bb5 A5 is tonic prolongation in F major between C7 chords; nothing suggests Bb major."
+ },
+ {
+  "name": "K014",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "high",
+  "reason": "C3 Eb4 Ab4 is Ab major over C; Ab is struck and no G sounds. It works as the Neapolitan sixth before C#dim7 and the cadential 6/4 in G minor."
+ },
+ {
+  "name": "K015",
+  "verdict": "wrong",
+  "difference": "same chord, another key and inversion",
+  "confidence": "high",
+  "reason": "Bb-D-F-Ab is a long dominant seventh resolving to Eb major at 552; F minor is not in play."
+ },
+ {
+  "name": "K016",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "medium",
+  "reason": "G4 and Bb3 sound over A3, which is a suspension resolving to G3. This is G minor, with no D or F for a Bb major seventh chord."
+ },
+ {
+  "name": "K017",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "C4 Eb4 G4 is C minor. The F and A arrive only at the next beat, so an F7 over C does not fit the sounding G."
+ },
+ {
+  "name": "K018",
+  "verdict": "wrong",
+  "difference": "another key",
+  "confidence": "high",
+  "reason": "G3 C4 E5 G5 is a C major 6/4 reached from the augmented sixth on Ab and leading through G7 to C; D major is not suggested."
+ },
+ {
+  "name": "K019",
+  "verdict": "wrong",
+  "difference": "another key",
+  "confidence": "high",
+  "reason": "Eb4 G4 Eb5 is the arrival on Eb after D5 F4 Ab4, followed by Bb and Eb again. It is the tonic, not VII of F minor."
+ },
+ {
+  "name": "K020",
+  "verdict": "wrong",
+  "difference": "another key",
+  "confidence": "high",
+  "reason": "G3 E4 G4 C5 leads through G7 to C major; there is no C# or cadence that would suggest D minor."
+ },
+ {
+  "name": "K021",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "medium",
+  "reason": "G#2 is a chromatic passing bass under E5 between G and A in a C major passage; D, F# and A do not form a chord here before the G7."
+ },
+ {
+  "name": "K022",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "Db4 and Bb4 over the Eb2 and G3 just struck make Eb7. Db replaces C, so C minor seventh over Eb does not fit."
+ },
+ {
+  "name": "K023",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "high",
+  "reason": "F3 Ab3 Ab4 belongs to the Db chord over the Ab pedal (Db4 on either side) between Ab chords; there is no F minor chord and no Bb minor."
+ },
+ {
+  "name": "K024",
+  "verdict": "wrong",
+  "difference": "another key, seventh added",
+  "confidence": "medium",
+  "reason": "F3 C4 A4 is a plain triad whose E3 is a passing bass note, and it goes on to B-D-F-A, E7 and A minor. C major is not the key."
+ },
+ {
+  "name": "K025",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "high",
+  "reason": "G4 belongs to a long C major chord (C-E-G with ornamental D# and F#) as dominant of F; no A minor or half-diminished chord on A is present."
+ },
+ {
+  "name": "K026",
+  "verdict": "wrong",
+  "difference": "same chord, another key",
+  "confidence": "high",
+  "reason": "The G4 is an accented passing note to F4 under C5 and A5, on tonic F major after C7; the music stays in F, not G minor."
+ },
+ {
+  "name": "K027",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "C and Eb sound in octaves with Ab to follow; there is no G or Bb and the bass is C, so V over Bb does not fit."
+ },
+ {
+  "name": "K028",
+  "verdict": "another hearing",
+  "difference": "parallel mode, inversion given",
+  "confidence": "medium",
+  "reason": "C#3 E4 G4 A4 with G5 is A7 over C#, as the reading says, and it resolves to D minor (D3 A3 F4) with Bb later. The dominant itself is shared by both modes."
+ },
+ {
+  "name": "K029",
+  "verdict": "less usual",
+  "difference": "another chord and key",
+  "confidence": "medium",
+  "reason": "Over D4 the notes are A4 C#5 B4 A4, a D major seventh colour. B minor seventh becomes clear only on the next beats (D3 B4, D4 B4 A5), so the reading comes early, though the move to A is real."
+ },
+ {
+  "name": "K030",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "high",
+  "reason": "C5 with Db and B neighbours prolongs the C major dominant of F minor over C2; no F or A sounds."
+ },
+ {
+  "name": "K031",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "E5 belongs to the A major chord A3 E4 A4 C#5, with F5 as its neighbour; F-A-C contradicts the C#."
+ },
+ {
+  "name": "K032",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "C3 A4 B4 C5 E5 is A minor over C; the B is passing and no G# sounds until it appears as a neighbour to A."
+ },
+ {
+  "name": "K033",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "G3 E4 G4 C5 has C and no B, so it is a C major 6/4 moving to G7, not E minor over G."
+ },
+ {
+  "name": "K034",
+  "verdict": "less usual",
+  "difference": "same chord, another key",
+  "confidence": "medium",
+  "reason": "D4 F4 A4 goes to C with a 4-3 suspension, which could pass as ii-V-I motion to C, but Bb4 just before and the cadence to F just after favour F major."
+ },
+ {
+  "name": "K035",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "high",
+  "reason": "C5 is a passing or neighbour note in the arpeggio of Bb-D-F-Ab, which resolves to Eb. The Ab and the goal rule out G minor seventh in Bb."
+ },
+ {
+  "name": "K036",
+  "verdict": "wrong",
+  "difference": "same chord, another key",
+  "confidence": "high",
+  "reason": "C4 E4 G4 is followed by Bb, D minor, C and F, a clear F major context; no F# or G minor chord appears."
+ },
+ {
+  "name": "K037",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "high",
+  "reason": "E2 E3 with A3 C4 E4 stands on the dominant pedal of A minor, confirmed by D# and then G#; no G natural sounds."
+ },
+ {
+  "name": "K038",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "medium",
+  "reason": "D5 E5 F#5 G5 is an upbeat run on D with F# as dominant of G; a G major 6/4 in D major has no support in the notes."
+ },
+ {
+  "name": "K039",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "medium",
+  "reason": "G2 G3 D5 Bb5 is a G minor triad. E arrives only at 26.5 as part of C7, so a half-diminished chord on E does not fit here."
+ },
+ {
+  "name": "K040",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "medium",
+  "reason": "E3 and G#3 are passing notes under the held C#4 and A4 on the way from F#3 to D#3. A4 and C#4 contradict an E major chord."
+ },
+ {
+  "name": "K041",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "G4 B4 goes straight to D4 A4 F#4, a IV-I motion; neither C# nor E sounds with it."
+ },
+ {
+  "name": "K042",
+  "verdict": "another hearing",
+  "difference": "same chord, another key",
+  "confidence": "medium",
+  "reason": "C3 G3 C4 E4 G4 is held for ten quarters and is followed by A minor, C/E and G without any D minor cadence. It can be heard as a C major tonic as well as VII of D."
+ },
+ {
+  "name": "K043",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "F2 completes the octave F after a cadence in F, before the pickup C5 B4; no diminished chord on B sounds over F."
+ },
+ {
+  "name": "K044",
+  "verdict": "wrong",
+  "difference": "same chord, another key",
+  "confidence": "medium",
+  "reason": "A3 E4 G4 C5 goes directly to D7 and G with a cadence; it is ii7 in G and there is no dominant of A minor."
+ },
+ {
+  "name": "K045",
+  "verdict": "less usual",
+  "difference": "parallel mode, inversion given",
+  "confidence": "medium",
+  "reason": "Db4 F4 Bb4 is Bb minor over Db, as the reading says, but A-Eb-Gb and the Db place it in Bb minor within a run of minor keys. No Bb major is heard around it."
+ },
+ {
+  "name": "K046",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "G3 D4 B4 E5 contains D and B, making E minor seventh over G; A and C# arrive only on the next beat."
+ },
+ {
+  "name": "K047",
+  "verdict": "less usual",
+  "difference": "another chord",
+  "confidence": "medium",
+  "reason": "F4 Ab4 C5 is F minor over F for two beats. D5 comes only on the last beat, so hearing viio6 means treating the long repeated C5 as an ornament."
+ },
+ {
+  "name": "K048",
+  "verdict": "wrong",
+  "difference": "same root, another key, seventh added",
+  "confidence": "high",
+  "reason": "G3 D4 B4 is the dominant of C major, reached from F#dim7 and later resolving to C; the C# is only a neighbour, not a sign of D minor."
+ },
+ {
+  "name": "K049",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "E5 and F#5 over F#3 are passing notes within E major (E3 G#3 E5 G#5); C# is only a passing bass note."
+ },
+ {
+  "name": "K050",
+  "verdict": "another hearing",
+  "difference": "cadential six-four counted as part of V",
+  "confidence": "high",
+  "reason": "F3 D4 F5 is a cadential 6/4 moving to F7 over the same bass and then Bb. Many musicians call the whole bar V, with D and Bb as ornaments."
+ },
+ {
+  "name": "K051",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "medium",
+  "reason": "G and D over Bb sound at this instant, but E4 and E5 complete E-G-Bb-D at once and it goes to C7 and F. No F# or D7 suggests G minor."
+ },
+ {
+  "name": "K052",
+  "verdict": "wrong",
+  "difference": "same chord, another key",
+  "confidence": "high",
+  "reason": "B3 E4 G4 C#5 stands between B major chords with D# and A#; nothing resolves to D major."
+ },
+ {
+  "name": "K053",
+  "verdict": "less usual",
+  "difference": "same chord, another key",
+  "confidence": "medium",
+  "reason": "The Ab major chord is the plain dominant of Db, which arrives at measure 5. Naming it V of III in Bb minor is a roundabout label with no F major chord to support that key."
+ },
+ {
+  "name": "K054",
+  "verdict": "less usual",
+  "difference": "another key, seventh left out",
+  "confidence": "medium",
+  "reason": "D3 B3 F4 D5 is B diminished over D at this instant, but A4 follows as its seventh and it moves to E7, not C. C major arrives only much later."
+ },
+ {
+  "name": "K055",
+  "verdict": "wrong",
+  "difference": "another key and inversion",
+  "confidence": "high",
+  "reason": "D5 F5 A4 over D3 F3 A3 is D minor after its own dominant and moves to G# and E7 of A minor; no C major is suggested."
+ },
+ {
+  "name": "K056",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "high",
+  "reason": "F3 Eb4 C5 A4 is F7 cadencing to Bb; Eb and C contradict a Bb major 6/4 and the key is not G minor."
+ },
+ {
+  "name": "K057",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "high",
+  "reason": "D3 C#4 B4 A4 G4 has C# and G, not C natural and F#; it is an applied chord leading to D7 in G, not D7 in E minor."
+ },
+ {
+  "name": "K058",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "high",
+  "reason": "G3 D5 F5 is G7 resolving to C major; D and F contradict a C major 6/4 in F."
+ },
+ {
+  "name": "K059",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "high",
+  "reason": "G3 and Bb3 are passing thirds in a scale figure under D5 and Bb5 in Bb major; the line only touches G and F."
+ },
+ {
+  "name": "K060",
+  "verdict": "another hearing",
+  "difference": "same chord, another key",
+  "confidence": "low",
+  "reason": "B3 D4 G4 D5 with E5 is E minor seventh over B in both labels. It leaves B minor for A and D chords, so ii in D is tenable, though C natural soon clouds D major too."
+ }
+]

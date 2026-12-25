@@ -368,6 +368,19 @@ pub fn has_accidental_ahead(old: Key, new: Key, slices: &[Slice], index: usize) 
         .any(|note| new.is_scale_tone(note.tpc) && !old.is_scale_tone(note.tpc))
 }
 
+/// Reports whether a note struck at the slice tells the key held from another it may give way to: one in the scale of `old`
+/// and outside that of `new`, no chromatic passing or neighbor tone. The accidentals "that distinguish the second key from the
+/// first key" are a sign of a modulation (Kostka, Payne and Almén 2023, p. 299); while the first key's own notes sound in
+/// their place, the music is still in it.
+pub fn tells_old_key((old, new): (Key, Key), (slices, index): (&[Slice], usize)) -> bool {
+    let slice = &slices[index];
+    let tells =
+        |note: &SliceNote| note.attacked && old.is_scale_tone(note.tpc) && !new.is_scale_tone(note.tpc);
+    let is_chromatic =
+        |note: &SliceNote| is_chromatic_line_tone(slices, (index, note), slice.start + LOOK_AHEAD);
+    slice.notes.iter().any(|note| tells(note) && !is_chromatic(note))
+}
+
 /// Reports whether a piece may open on the chord in the key: as its tonic triad, or as its dominant.
 pub fn is_opening_chord(chord: Chord, key: Key) -> bool {
     (chord.root == key.tonic || is_dominant_of(chord, key)) && is_diatonic_chord(chord, key)

@@ -1,0 +1,37 @@
+K036: early-choral-monteverdi-claudio-madrigals-book-4-15, measure 46, time 183 (quarter notes from the start)
+judging point: time 207 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: V
+chord to judge: IV in g (G minor), as a Roman numeral
+
+=== early-choral-monteverdi-claudio-madrigals-book-4-15 around 183
+--- expert (main)
+m45       176.00   F: I [FM]
+m46       180.00   F: V [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m44 175: A4 [F2 F3 F4]
+  m44 175.5: G4 [F2 F3]
+  m45 176: F3 F4 A4
+  m45 177.5: G4 Bb4 [F3]
+  m45 178: A4 C5 [F3]
+  m45 179.5: Bb4 [F3 C5]
+  m46 180: C4 G4 C5
+  m46 181: E4 [C4 C5]
+  m46 182: G4 [C4 E4]
+  m46 183: C4 E4 G4   <== the moment
+  m47 184: C4 E4 G4
+  m47 185: G4 [C4 E4]
+  m47 186: G4 [C4 E4]
+  m48 188: D4 F4 Bb4
+  m48 190: D4 F4 A4
+  m48 191: F4 [F4 A4]
+  m49 192: C4 F4 G4
+  m49 193: E4 [C4 G4]
+  m49 193.5: D4 [C4 G4]
+  m49 194: C4 E4 [G4]
+  m50 196: F4 A4
+  m50 199: F2 C3 F3 A3 C4
+  m51 200: F2 C3 F3 A3 C4
+  m51 201.5: F2 C3 F3 A3 C4
+  m51 202: Bb2 D3 F3 Bb3 D4
+  m51 203: G2 E3 G3 Bb3
+  m52 204: F2 C3 F3 A3 C4   (last onset heard by the judging point)

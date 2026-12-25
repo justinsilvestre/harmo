@@ -1,0 +1,144 @@
+K003: quartets-beethoven-ludwig-van-op131-4, measure 153, time 462 (quarter notes from the start)
+judging point: time 486 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: I
+chord to judge: ii65 in E (E major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op131-4 around 462
+--- expert (main)
+m151      454.00   A: I6 [AM]
+m151      454.50   A: viio65/V [D#dd7]
+m151      454.75   A: viio7 [G#dd7]
+m151      455.25   A: viio7/vi [E#dd7]
+m151      455.50   A: vi [F#m]
+m151      456.00   A: viio7/V [D#dd7]
+m151      456.25   A: V [EM]
+m152      457.00   A: I [AM]
+m152      457.50   A: V65/V [BMm7]
+m152      458.50   A: V65 [EMm7]
+m153      460.00   A: viiø7 [G#dm7]
+m153      462.00   A: I [AM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m151 454: C#5 [E5]
+  m151 454.25: A4 E5 C#6
+  m151 454.5: F#4 D#5 C6
+  m151 454.75: G#4 D5 C6
+  m151 455: B4 D5 B5
+  m151 455.25: E#4 D5 B5
+  m151 455.5: F#4 C#5 A5
+  m151 455.75: A4 C#5 A5
+  m151 456: D#4 C5 A5
+  m151 456.25: E4 B4 A5
+  m151 456.5: F#4 B4 G#5
+  m151 456.75: E4 B4 G#5
+  m152 457: A4 C#5 A5
+  m152 457.25: F#4 [C#5 A5]
+  m152 457.5: D#4
+  m152 457.75: B4
+  m152 458: F#4
+  m152 458.25: G#4
+  m152 458.5: D4 D5
+  m152 458.75: B3 B4
+  m152 459: G#3 G#4
+  m152 459.25: D4 F#4
+  m152 459.5: A#3 C#4
+  m152 459.75: B3 D4
+  m153 460: G#3 D4 F#4
+  m153 460.25: A3 [D4 F#4]
+  m153 460.5: B3 [D4 F#4]
+  m153 460.75: C#4 [D4 F#4]
+  m153 461: D4 [D4 F#4]
+  m153 461.25: E4 [D4 F#4]
+  m153 461.5: F#4 [D4 F#4]
+  m153 461.75: G#3 G#4 [D4 F#4]
+  m153 462: A3 C#4 E4 A4   <== the moment
+  m153 462.25: B3 B4 [C#4 E4]
+  m153 462.5: B3 C#4 D4 C#5
+  m153 462.75: D4 D5 [B3 D4]
+  m154 463: B3 D4 E4 E5
+  m154 463.25: F#4 F#5 [B3 D4]
+  m154 463.5: G#4 G#5 [B3 D4]
+  m154 463.75: A4 A5 [B3 D4]
+  m154 464: B4 B5 [B3 D4]
+  m154 464.25: C#5 C#6 [B3 D4]
+  m154 464.5: D5 D6 [B3 D4]
+  m154 464.75: D#5 D#6 [B3 D4]
+  m154 465: A3 C#4 D#5 D#6
+  m154 465.25: E5 E6 [A3 C#4]
+  m154 465.5: G#3 B3 E5 E6
+  m154 465.75: G3 E5 E6 [B3]
+  m155 466: F#2 F#3 G5 E6
+  m155 466.25: G#3 [F#2 G5 E6]
+  m155 466.5: A#3 [F#2 G5 E6]
+  m155 466.75: B3 [F#2 G5 E6]
+  m155 467: C#4 [F#2 G5 E6]
+  m155 467.25: D4 [F#2 G5 E6]
+  m155 467.5: E4 [F#2 G5 E6]
+  m155 467.75: F#4 [F#2 G5 E6]
+  m155 468: G#4 F#5 D6 [F#2]
+  m155 468.25: A#4 [F#2 F#5 D6]
+  m155 468.5: B4 E5 C#6 [F#2]
+  m155 468.75: C#5 [F#2 E5 C#6]
+  m156 469: F#3 E5 C#6
+  m156 469.25: G#3 [F#3 E5 C#6]
+  m156 469.5: A#3 [F#3 E5 C#6]
+  m156 469.75: B3 [F#3 E5 C#6]
+  m156 470: C#4 [F#3 E5 C#6]
+  m156 470.25: D4 [F#3 E5 C#6]
+  m156 470.5: E4 [F#3 E5 C#6]
+  m156 470.75: F#4 [F#3 E5 C#6]
+  m156 471: F#4 D5 B5 [F#3]
+  m156 471.25: G3 G4 [D5 B5]
+  m156 471.5: G3 G4 C#5 A#5
+  m156 471.75: E4 G4 A5 [C#5]
+  m157 472: E3 E4 G4 G5
+  m157 472.25: D5 [E3 E4 G5]
+  m157 472.5: C#5 [E3 E4 G5]
+  m157 472.75: C#3 C#4 E5
+  m157 473: A2 A3 C#5
+  m157 473.25: D3 D4 F#4 F#5
+  m157 473.5: D4 F#4
+  m157 473.75: E5 G5 [D4 F#4]
+  m157 474: D5 F#5 [D4 F#4]
+  m157 474.25: B3 D4
+  m157 474.5: G#3 B3
+  m157 474.75: C#4 E4 A#4 E5
+  m158 475: E4 E5
+  m158 475.25: G2 B3 [E4 E5]
+  m158 475.5: F#2 A#3 [E4 E5]
+  m158 475.75: C#4 C#5
+  m158 476: A#3 A#4
+  m158 476.25: F#2 F#3 D4 B4
+  m158 476.5: D5 D6
+  m158 476.75: F2 A3 [D5 D6]
+  m158 477: E2 G#3 [D5 D6]
+  m158 477.25: B4 B5
+  m158 477.5: G#4 G#5
+  m158 477.75: E2 E3 C#5 C#6
+  m159 478: C#5 C#6
+  m159 478.25: E3 C#4 A4 A5
+  m159 478.5: D#3 C4 F#4 F#5
+  m159 478.75: D3 B3 G#4 G#5
+  m159 479: D3 B3 B4 B5
+  m159 479.25: C#3 B3 E#4 E#5
+  m159 479.5: C#3 A3 F#4 F#5
+  m159 479.75: C3 A3 A4 A5
+  m159 480: B2 A3 D#4 D#5
+  m159 480.25: B2 G#3 E4 E5
+  m159 480.5: B2 G#3 F#4 F#5
+  m159 480.75: B2 G#3 E4 E5
+  m160 481: E5 E6
+  m160 481.25: B2 D3 [E5 E6]
+  m160 481.5: A2 C#3 [E5 E6]
+  m160 481.75: C#5 C#6
+  m160 482: A3 C#4 E4 A4 A5
+  m160 482.25: B4 B5 [A3 C#4 E4]
+  m160 482.5: A3 C#4 E4 C#5 C#6
+  m160 482.75: D5 D6 [A3 C#4 E4]
+  m160 483: A3 E4 C#5 E5 E6
+  m160 483.25: F#5 F#6 [A3 E4 C#5]
+  m160 483.5: A2 C#3 G#5 G#6
+  m160 483.75: A5 A6 [A2 C#3]
+  m161 484: A5 A6
+  m161 484.5: E5
+  m161 485.5: A4 [E5]
+  m162 486: A4 E5   (last onset heard by the judging point)

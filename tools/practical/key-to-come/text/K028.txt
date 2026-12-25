@@ -1,0 +1,33 @@
+K028: quartets-beethoven-ludwig-van-op018-no3-1, measure 109, time 432 (quarter notes from the start)
+judging point: time 456 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: V7
+chord to judge: V65 in d (D minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op018-no3-1 around 432
+--- expert (main)
+m107      424.00   G: IV [CM]
+m108      428.00   D: V7 [AMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m107 424: C3 E3 G3 G4
+  m108 428: C#3 E4 G4 A4
+  m109 432: G5   <== the moment
+  m110 436: C#3 E4 G4 A4
+  m111 440: G5
+  m112 444: D3 A3 F4 [G5]
+  m112 444.5: F5 [D3 A3 F4]
+  m112 445: E5 [D3 A3 F4]
+  m112 445.5: D5 [D3 A3 F4]
+  m112 446: C#5 [D3 A3 F4]
+  m112 446.5: D5 [D3 A3 F4]
+  m112 447: F5 [D3 A3 F4]
+  m112 447.5: D5 [D3 A3 F4]
+  m113 448: E3 G4 C#5 [A3]
+  m114 452: F3 A4 E5 [A3]
+  m114 452.5: D5 [F3 A3 A4]
+  m114 453: C#5 [F3 A3 A4]
+  m114 453.5: D5 [F3 A3 A4]
+  m114 454: D4 E5 [F3 A4]
+  m114 454.5: D5 [F3 D4 A4]
+  m114 455: F5 [F3 D4 A4]
+  m114 455.5: D5 [F3 D4 A4]
+  m115 456: G3 E4 Bb4 [D4]   (last onset heard by the judging point)

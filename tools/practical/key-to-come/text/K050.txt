@@ -1,0 +1,77 @@
+K050: piano-sonatas-mozart-wolfgang-amadeus-k281-3, measure 84, time 336 (quarter notes from the start)
+judging point: time 360 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: I64 | Bb: I64
+chord to judge: V in Bb (B-flat major), as a Roman numeral
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k281-3 around 336
+--- expert (main)
+m82       328.00   Bb: V [FM]
+m82       329.00   Bb: V7 [FMm7]
+m83       330.00   Bb: I [BbM]
+m83       331.00   Bb: V+6/IV [Bba]
+m83       332.00   Bb: IV [EbM]
+m83       333.00   Bb: V+6/IV [Bba]
+m84       334.00   Bb: IV [EbM]
+m84       336.00   Bb: I64 [BbM]
+--- expert (DT)
+m82       328.00   Bb: V [FM]
+m82       329.00   Bb: V7 [FMm7]
+m83       330.00   Bb: I [BbM]
+m83       331.00   Bb: I+6 [Bba]
+m83       332.00   Bb: IV [EbM]
+m83       333.00   Bb: I+6 [Bba]
+m84       334.00   Bb: IV [EbM]
+m84       336.00   Bb: I64 [BbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m82 328: F3 A5
+  m82 328.333: G5 [F3]
+  m82 328.667: F5 [F3]
+  m82 329: F2 Eb5
+  m82 329.333: D5 [F2]
+  m82 329.667: C5 [F2]
+  m83 330: Bb2 Bb4
+  m83 331: D2 D3 F#4 Bb4
+  m83 332: Eb2 Eb3 G4 [Bb4]
+  m83 333: D2 D3 F#4 [Bb4]
+  m84 334: Eb2 Eb3 G4 [Bb4]
+  m84 335: Eb5
+  m84 335.333: F5
+  m84 335.667: G5
+  m84 336: F3 D4 F5   <== the moment
+  m84 336.333: Eb5 [F3 D4]
+  m84 336.667: D5 [F3 D4]
+  m84 337: Eb4 C5 [F3]
+  m84 337.333: Bb4 [F3 Eb4]
+  m84 337.667: A4 [F3 Eb4]
+  m85 338: Bb3 D4 Bb4
+  m85 339: D2 D3 F#4 Bb4
+  m85 340: Eb2 Eb3 G4 [Bb4]
+  m85 341: D2 D3 F#4 [Bb4]
+  m86 342: Eb2 Eb3 G4 [Bb4]
+  m86 343: Eb5
+  m86 343.333: F5
+  m86 343.667: G5
+  m86 344: F3 D4 F5
+  m86 344.333: Eb5 [F3 D4]
+  m86 344.667: D5 [F3 D4]
+  m86 345: Eb4 C5 [F3]
+  m86 345.333: Bb4 [F3 Eb4]
+  m86 345.667: A4 [F3 Eb4]
+  m87 346: Bb3 D4 Bb4
+  m87 347: F3 Eb4 Eb5
+  m87 347.333: C5 [F3 Eb4]
+  m87 347.667: A4 [F3 Eb4]
+  m87 348: Bb3 D4 Bb4
+  m87 349: F3 Eb4 Eb5
+  m87 349.333: C5 [F3 Eb4]
+  m87 349.667: A4 [F3 Eb4]
+  m88 350: Bb3 D4 Bb4
+  m88 351: F5
+  m88 352: Bb5
+  m88 353: F3 F4
+  m89 354: Ab3 Ab4
+  m90 358: Eb4 Bb4
+  m90 358.5: G4 [Bb4]
+  m90 359: Eb4 [Bb4]
+  m90 359.5: G4 [Bb4]
+  m90 360: Eb4 Eb5   (last onset heard by the judging point)

@@ -7,19 +7,14 @@
 //! followed it, the span of its chord, the members heard in it and how it came to be named, the keys in play by the
 //! report point and the chords that followed (`offer::common_chord`), is read along each future alike.
 
+use super::key_to_come::{Keys, KeysToCome, entered_from};
 use crate::engine::fast_hash::{FastHashMap, FastHashSet};
-use crate::engine::model::{KeyHypothesisId, KeySegment};
+use crate::engine::model::KeyHypothesisId;
 use crate::heard::Heard;
-use crate::memory::key::play::Tonicized;
 use crate::pitch::Tpc;
-use crate::theory::diatonic::is_diatonic;
-use crate::theory::key::{Key, Mode};
 use crate::theory::label::Label;
 use std::cell::OnceCell;
 use std::sync::{Arc, Mutex, OnceLock};
-
-/// The keys that each hypothesis turns to by one time, as found so far (`Futures::turns`).
-pub type Turns = Mutex<FastHashMap<(KeyHypothesisId, Key), Keys>>;
 
 /// Up to how many ends of a chord are told apart by comparing each with every other, rather than by hashing.
 const FEW_ENDS: usize = 16;
@@ -113,10 +108,12 @@ pub struct Futures {
     /// The ends of the chord of each hypothesis (`chord_ends`), once found, with the labels they name.
     ends: Vec<OnceLock<Arc<[End]>>>,
     labels: Mutex<Labels>,
-    /// The tonics of the keys in play at each hypothesis and in the states that follow it (`tonics_through`), and the
-    /// keys that it or one of them holds as a key area (`areas_through`).
+    /// The tonics of the keys in play at each hypothesis and in the states that follow it (`tonics_through`).
     tonics: Vec<Tonics>,
-    areas: Vec<Keys>,
+    /// The keys that the music goes on in from each hypothesis until they are key areas (`key_to_come`).
+    pub(super) entered: Vec<Keys>,
+    /// The keys to come after each hypothesis on a chord of each key, once found (`key_to_come`).
+    pub(super) to_come: Mutex<KeysToCome>,
 }
 
 impl Futures {
@@ -139,7 +136,7 @@ impl Futures {
             }
         }
         let mut tonics = vec![Tonics::default(); count];
-        let mut areas = vec![Keys::default(); count];
+        let mut entered = vec![Keys::default(); count];
         let mut edges: Vec<(u32, u32)> = Vec::new();
         let mut offsets = vec![0u32; count + 1];
         for at in (0..count).rev() {
@@ -148,7 +145,7 @@ impl Futures {
             }
             let point = KeyHypothesisId::new(first + at as u32);
             tonics[at] = tonics[at].with(Tonics::in_play(heard, point));
-            areas[at] = areas[at].with(Keys::areas_of(heard, point));
+            entered[at] = entered_from(heard, point, entered[at]);
             let parent = heard.parent_of(point);
             let link = if heard.previous_of(point) == parent { Link::Opens } else { Link::Extends };
             let before = (parent != KeyHypothesisId::NONE).then_some((parent, link));
@@ -157,7 +154,7 @@ impl Futures {
                 if let Some(from) = index(from) {
                     on_path[from] = true;
                     tonics[from] = tonics[from].with(tonics[at]);
-                    areas[from] = areas[from].with(areas[at]);
+                    entered[from] = entered[from].with(entered[at]);
                     offsets[from + 1] += 1;
                     edges.push((from as u32, Link::pack(at, link)));
                 }
@@ -181,7 +178,18 @@ impl Futures {
             slices.push(slice as u32);
         }
         let ends = (0..count).map(|_| OnceLock::new()).collect();
-        Futures { first, on_path, slices, offsets, next, ends, labels: Mutex::default(), tonics, areas }
+        Futures {
+            first,
+            on_path,
+            slices,
+            offsets,
+            next,
+            ends,
+            labels: Mutex::default(),
+            tonics,
+            entered,
+            to_come: Mutex::default(),
+        }
     }
 
     /// Returns the hypotheses stored at the moment's slice from which a way leads to a state held at the report point,
@@ -198,7 +206,7 @@ impl Futures {
     }
 
     /// The index of a hypothesis on the way to a state held at the report point.
-    fn index_on_path(&self, hypothesis: KeyHypothesisId) -> usize {
+    pub(super) fn index_on_path(&self, hypothesis: KeyHypothesisId) -> usize {
         let at = self.index(hypothesis).filter(|&at| self.on_path[at]);
         at.expect("a hypothesis on the way to a state held at the report point")
     }
@@ -216,7 +224,7 @@ impl Futures {
     }
 
     /// The slice at which a hypothesis was stored.
-    fn slice_of(&self, heard: &Heard, hypothesis: KeyHypothesisId) -> usize {
+    pub(super) fn slice_of(&self, heard: &Heard, hypothesis: KeyHypothesisId) -> usize {
         match self.index(hypothesis) {
             Some(at) => self.slices[at] as usize,
             None => heard.slice_of(hypothesis),
@@ -385,126 +393,11 @@ impl Futures {
     pub fn tonics_through(&self, hypothesis: KeyHypothesisId) -> Tonics {
         self.tonics[self.index_on_path(hypothesis)]
     }
-
-    /// Returns the keys other than `key` that the futures of a hypothesis turn to by a segment that begins after the
-    /// hypothesis's slice and before `until` (a time), where every chord of the segments between is diatonic in both
-    /// keys and the future holds the key it turns to as a key area, not only as an applied chord's goal
-    /// (`areas_through`; `offer::common_chord`). What is found is kept in `kept`, which must hold only what was found
-    /// with the same `until`.
-    pub fn turns(
-        &self,
-        heard: &Heard,
-        (hypothesis, key): (KeyHypothesisId, Key),
-        until: f64,
-        kept: &Turns,
-    ) -> Vec<Key> {
-        self.turns_from(heard, (hypothesis, key), until, kept).keys().collect()
-    }
-
-    fn turns_from(
-        &self,
-        heard: &Heard,
-        (hypothesis, key): (KeyHypothesisId, Key),
-        until: f64,
-        kept: &Turns,
-    ) -> Keys {
-        if let Some(&found) = lock(kept).get(&(hypothesis, key)) {
-            return found;
-        }
-        let mut found = Keys::default();
-        if heard.slices()[self.slice_of(heard, hypothesis)].start >= until {
-            return found;
-        }
-        let chord = heard.segment(hypothesis).heard.chord;
-        for (next, link) in self.next_of(hypothesis) {
-            let segment = heard.segment(next);
-            let begins = match link {
-                Link::Extends => false,
-                Link::Opens => true,
-                Link::Merged => segment.heard.chord != chord,
-            };
-            if !begins {
-                found = found.with(self.turns_from(heard, (next, key), until, kept));
-                continue;
-            }
-            if heard.slices()[self.slice_of(heard, next)].start >= until {
-                continue;
-            }
-            match other_key(&segment, key) {
-                Some(other) if self.areas_through(next).holds(other) => found = found.with(Keys::of(other)),
-                Some(_) => {}
-                None => {
-                    let between = segment.reading().chord;
-                    let ahead = self.turns_from(heard, (next, key), until, kept);
-                    if is_diatonic(between, key) {
-                        found = found.with(ahead.filter(|other| is_diatonic(between, other)));
-                    }
-                }
-            }
-        }
-        lock(kept).insert((hypothesis, key), found);
-        found
-    }
-
-    /// The keys that a hypothesis on the way to a state held at the report point, or a state that follows it by then,
-    /// holds as a key area and not only as the goal of an applied chord (decision 17): the key established, a local
-    /// tonic that came in by a sign other than an applied chord, or one in which a cadence is open.
-    fn areas_through(&self, hypothesis: KeyHypothesisId) -> Keys {
-        self.areas[self.index_on_path(hypothesis)]
-    }
 }
 
 /// The first hypothesis stored at a slice.
 fn first_stored_at(heard: &Heard, slice: usize) -> u32 {
     slice.checked_sub(1).map_or(0, |before| heard.first_stored_after(before))
-}
-
-/// A set of keys, one bit for each, by tonic on the line of fifths and mode.
-#[derive(Clone, Copy, Default)]
-pub struct Keys(u128);
-
-impl Keys {
-    const LOWEST_TONIC: i32 = -32;
-
-    fn of(key: Key) -> Keys {
-        let index = (key.tonic - Keys::LOWEST_TONIC) * 2 + i32::from(key.mode == Mode::Minor);
-        assert!((0..128).contains(&index), "key {} out of range", key.name());
-        Keys(1 << index)
-    }
-
-    fn with(self, other: Keys) -> Keys {
-        Keys(self.0 | other.0)
-    }
-
-    fn holds(self, key: Key) -> bool {
-        self.0 & Keys::of(key).0 != 0
-    }
-
-    /// The keys a hypothesis holds as a key area in itself (`Futures::areas_through`).
-    fn areas_of(heard: &Heard, hypothesis: KeyHypothesisId) -> Keys {
-        let Some(keys) = heard.keys_in_play(hypothesis) else { return Keys::default() };
-        let play = keys.play;
-        let established = if play.opening { Keys::default() } else { Keys::of(play.established) };
-        let locals = play.locals.each().filter_map(|(local, stage)| {
-            let is_area = stage == Tonicized::No || play.cadence_open;
-            local.filter(|_| is_area)
-        });
-        locals.fold(established, |found, key| found.with(Keys::of(key)))
-    }
-
-    fn keys(self) -> impl Iterator<Item = Key> {
-        let mut mask = self.0;
-        std::iter::from_fn(move || {
-            let index = (mask != 0).then(|| mask.trailing_zeros() as i32)?;
-            mask &= mask - 1;
-            let mode = if index % 2 == 1 { Mode::Minor } else { Mode::Major };
-            Some(Key::new(index / 2 + Keys::LOWEST_TONIC, mode))
-        })
-    }
-
-    fn filter(self, keep: impl Fn(Key) -> bool) -> Keys {
-        self.keys().filter(|&key| keep(key)).fold(Keys::default(), |set, key| set.with(Keys::of(key)))
-    }
 }
 
 /// A set of tonics, one bit for each on the line of fifths, or every tonic: those of the keys in play, every tonic
@@ -521,7 +414,7 @@ impl Tonics {
 
     /// The tonics of the keys a hypothesis holds in play: every tonic where it holds the opening reading or worked
     /// out no keys in play.
-    fn in_play(heard: &Heard, hypothesis: KeyHypothesisId) -> Tonics {
+    pub(super) fn in_play(heard: &Heard, hypothesis: KeyHypothesisId) -> Tonics {
         match heard.keys_in_play(hypothesis) {
             Some(keys) if !keys.play.opening => {
                 let locals = keys.play.locals.keys().fold(0, |set, key| set | Tonics::bit(key.tonic));
@@ -542,12 +435,6 @@ impl Tonics {
     }
 }
 
-/// Returns the key other than `key` that a segment is in or tonicizes, the key first.
-fn other_key(segment: &KeySegment, key: Key) -> Option<Key> {
-    let label = segment.label();
-    [Some(label.key), label.tonicized].into_iter().flatten().find(|k| *k != key)
-}
-
-fn lock<T>(mutex: &Mutex<T>) -> std::sync::MutexGuard<'_, T> {
+pub(super) fn lock<T>(mutex: &Mutex<T>) -> std::sync::MutexGuard<'_, T> {
     mutex.lock().unwrap_or_else(|poisoned| poisoned.into_inner())
 }

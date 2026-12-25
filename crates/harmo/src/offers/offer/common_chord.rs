@@ -18,11 +18,9 @@ use crate::theory::diatonic::is_diatonic;
 use crate::theory::key::Key;
 use crate::theory::label::Label;
 
-/// How near the moment, in quarter notes, the reading's interpretation must hear the other key for a reading of its
-/// chord in that key to be offered. Round 55 measured wider windows (12 / 16 / 24 / 32 / 64 against 8): the readings
-/// they add beyond those of 8 have the expert's key right or written differently no more often than unexplained,
-/// where those of 8 have it seven times as often.
-pub const PIVOT_WINDOW: f64 = 8.0;
+/// How near the moment, in quarter notes, a single history must hear the other key for a reading of its chord in that key to be
+/// offered (`common_chord_reading`). Along the futures no distance is set.
+const PIVOT_WINDOW: f64 = 8.0;
 
 /// Returns the first reading's chord named in the key that its interpretation turns to after the moment, by the
 /// music heard so far: where the first chord after the moment heard in another key, as the key of the passage or
@@ -51,14 +49,9 @@ pub fn common_chord_reading(heard: &Heard, (holder, first): &(KeyHypothesisId, L
     None
 }
 
-/// Returns the readings `common_chord_reading` gives along every future of the
-/// holder's history (`offer::pool::futures`): its own segments after the moment, then those of each state it goes
-/// on as, to the report point.
-///
-/// Along the futures, the key turned to must be one that the future holds as a key area, not only as the goal of
-/// an applied chord: the common chord comes before "the point of modulation" (Kostka, Payne and Almén 2023,
-/// p. 304), while an applied chord tonicizes a chord, and "a change of tonic has not taken place" (p. 256). Read
-/// over every future, nearly every moment has one on which some later chord is applied to a chord of another key.
+/// Returns the chord of a reading of the pool named in each key to come in which it may be heard again: a key that a future of
+/// the holder's history turns to and goes on in, before the key of the reading is heard again (`offer::pool::key_to_come`), and
+/// to which the moment's chord belongs as it does to its own.
 pub fn common_chord_readings(
     heard: &Heard,
     pool: &OfferPool,
@@ -67,35 +60,12 @@ pub fn common_chord_readings(
     if !pool.has_futures() {
         return common_chord_reading(heard, &(*holder, *first)).into_iter().collect();
     }
-    if first.tonicized.is_some() {
+    let chord = with_seventh_sounding(Chord::new(first.root, first.quality), &heard.slices()[heard.now()]);
+    if first.tonicized.is_some() || !is_diatonic(chord, first.key) {
         return Vec::new();
     }
-    let chord = with_seventh_sounding(Chord::new(first.root, first.quality), &heard.slices()[heard.now()]);
-    let moment = heard.slices()[heard.now()].start;
-    let until = moment + PIVOT_WINDOW;
-    let is_common = |chord: &Chord, key: Key| is_diatonic(*chord, key) && is_diatonic(*chord, first.key);
-    let mut between: Vec<Chord> = Vec::new();
-    for segment in heard.segments_ending_after(*holder, moment).iter().filter(|s| s.start > moment + 1e-6) {
-        if segment.start >= until {
-            return Vec::new();
-        }
-        let label = segment.label;
-        if let Some(key) = [Some(label.key), label.tonicized].into_iter().flatten().find(|k| *k != first.key)
-        {
-            let common = is_common(&chord, key) && between.iter().all(|c| is_common(c, key));
-            return if common { vec![named_in(first, key)] } else { Vec::new() };
-        }
-        between.push(segment.reading.chord);
-    }
-    let mut found: Vec<Label> = Vec::new();
-    for key in pool.turns(heard, *holder, first.key) {
-        let common = is_common(&chord, key) && between.iter().all(|c| is_common(c, key));
-        let reading = named_in(first, key);
-        if common && !found.contains(&reading) {
-            found.push(reading);
-        }
-    }
-    found
+    let keys = pool.keys_to_come(heard, *holder, first.key).into_iter();
+    keys.filter(|&key| is_diatonic(chord, key)).map(|key| named_in(first, key)).collect()
 }
 
 /// Returns the seventh chord on a triad whose seventh sounds in the slice, spelled as the chord spells it, or the
