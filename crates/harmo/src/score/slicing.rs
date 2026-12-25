@@ -47,6 +47,11 @@ pub struct Slice {
 }
 
 impl Slice {
+    /// When the slice ends.
+    pub fn end(&self) -> Offset {
+        self.start + self.duration
+    }
+
     pub fn bass(&self) -> Option<&SliceNote> {
         self.notes.first()
     }

@@ -4,7 +4,7 @@
  */
 export interface MomentTables {
   steps: TableStep[];
-  /** How many quarter notes after each moment its readings are offered. */
+  /** How many quarter notes after each moment the states are held that offer its readings. */
   lag: number;
   readings: TableReading[];
   notes: TableNote[];
@@ -77,8 +77,10 @@ export interface TableRow {
 
 export interface TableMoment {
   slice: number;
-  /** The slice at which its readings are offered. */
+  /** The slice from whose states its readings are offered. */
   until: number;
+  /** The last slice that must have been heard before they can be given. */
+  given?: number;
   rows: TableRow[];
   experts?: number[];
   /** How many more readings stopped at the moment itself, before any interpretation held them. */

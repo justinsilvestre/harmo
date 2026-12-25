@@ -1,11 +1,16 @@
+use harmo::engine::ruleset::{Overrides, RuleSet};
+use harmo::engine::search::{Config, analyze};
 use harmo::output::slices::*;
+use harmo::rules::default_rules;
 use harmo::score::musicxml::read_score;
 use harmo::score::slicing::slice_score;
 use std::path::Path;
 
 fn cadence_slices() -> Vec<SliceOutput> {
     let score = read_score(Path::new("../../tests/fixtures/cadence.musicxml")).unwrap();
-    slices_output(&score, &slice_score(&score))
+    let slices = slice_score(&score);
+    let rules = RuleSet::new(default_rules(), &Overrides::new()).unwrap();
+    slices_output(&score, &slices, &analyze(&slices, &rules, &Config::default()))
 }
 
 #[test]

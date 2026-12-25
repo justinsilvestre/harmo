@@ -19,8 +19,8 @@ export interface PlaceOffers {
   lags: OfferLags;
 }
 
-/** How many quarter notes after a chord begins its readings are offered at the time and once settled. */
-export interface OfferLags {
+/** How many quarter notes after a chord begins the states are held that offer its readings at the time and once settled. */
+interface OfferLags {
   atTheTime: number;
   settled: number;
 }
@@ -29,7 +29,7 @@ export interface OfferLags {
 export interface OfferedPlace {
   measure: string;
   offered: Offered;
-  /** How many quarter notes after the chord began the readings were offered. */
+  /** How many quarter notes after the chord began the readings could be given. */
   lag: number;
   keyStatus: KeyStatus | null;
 }
@@ -37,11 +37,25 @@ export interface OfferedPlace {
 /** The readings offered where the span of the reading ranked first at the end begins, once settled where the document gives them. */
 export interface ShownOffers {
   offered: Offered;
+  /** How many quarter notes after the chord began the readings could be given. */
   lag: number;
 }
 
-/** Returns the lags at which the document offers readings at the time and once settled. */
-export function offerLagsOf(document: AnalysisDocument): OfferLags {
+/**
+ * Returns how many quarter notes after a chord began the readings offered for it could be given, or the lag at which
+ * the states were held for a document that does not say.
+ */
+function givenAfter(offered: Offered, start: number, lag: number): number {
+  return offered.given_at === undefined ? lag : roundedTime(offered.given_at - start);
+}
+
+/** Rounds a time so that a third of a quarter note is written in two places. */
+function roundedTime(time: number): number {
+  return Math.round(time * 100) / 100;
+}
+
+/** Returns the lags at which the document takes the readings offered at the time and once settled. */
+function offerLagsOf(document: AnalysisDocument): OfferLags {
   const { lag, settled_lag } = document.offer_settings;
   return { atTheTime: lag, settled: settled_lag ?? lag };
 }
@@ -49,12 +63,19 @@ export function offerLagsOf(document: AnalysisDocument): OfferLags {
 /** Returns the readings offered for a span that the whole-piece view shows: those offered once settled. */
 export function spanOffers(
   document: AnalysisDocument,
-  span: { offered: Offered; settled?: Offered },
+  span: { start: number; offered: Offered; settled?: Offered },
 ): ShownOffers {
-  const lags = offerLagsOf(document);
-  return span.settled
-    ? { offered: span.settled, lag: lags.settled }
-    : { offered: span.offered, lag: lags.atTheTime };
+  const { settled, start } = span;
+  if (!settled) return offersAtTheTime(document, span);
+  return { offered: settled, lag: givenAfter(settled, start, offerLagsOf(document).settled) };
+}
+
+/** Returns the readings offered for a span at the time. */
+export function offersAtTheTime(
+  document: AnalysisDocument,
+  { start, offered }: { start: number; offered: Offered },
+): ShownOffers {
+  return { offered, lag: givenAfter(offered, start, offerLagsOf(document).atTheTime) };
 }
 
 /** Rebuilds the reading held after every slice, or returns undefined for a document without moments. */
@@ -85,8 +106,8 @@ function placesOf(document: AnalysisDocument): Map<number, PlaceOffers> {
 
 /**
  * Returns what was offered for the chord that begins at a time, once the listener
- * who has heard up to a slice has heard the music it was offered from:
- * the readings offered once settled when the listener has heard that far, and before then those offered at the time.
+ * who holds the states after a slice holds those that offer it:
+ * the readings offered once settled when the listener has come that far, and before then those offered at the time.
  */
 export function offeredBy(
   listening: Listening,
@@ -97,8 +118,28 @@ export function offeredBy(
   if (!place || place.atTheTime.beam_slice > slice) return undefined;
   const { measure, keyStatus, settled, lags } = place;
   return settled && settled.beam_slice <= slice
-    ? { measure, keyStatus, offered: settled, lag: lags.settled }
-    : { measure, keyStatus, offered: place.atTheTime, lag: lags.atTheTime };
+    ? { measure, keyStatus, offered: settled, lag: givenAfter(settled, start, lags.settled) }
+    : {
+        measure,
+        keyStatus,
+        offered: place.atTheTime,
+        lag: givenAfter(place.atTheTime, start, lags.atTheTime),
+      };
+}
+
+/** Returns the slice that must have been heard before what is read from the states held after a slice can be given. */
+export function givenSlice(listening: Listening, slice: number): number {
+  return listening.slices[slice]?.given_slice ?? slice;
+}
+
+/**
+ * Returns the last slice whose states a listener who has heard up to a slice can report, or -1 where the rules have
+ * not yet heard all they listen to for any.
+ */
+export function latestHeld(listening: Listening, slice: number): number {
+  let held = slice;
+  while (held >= 0 && givenSlice(listening, held) > slice) held -= 1;
+  return held;
 }
 
 /** Returns the measure in which the slice sounding at a time begins. */

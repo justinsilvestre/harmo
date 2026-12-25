@@ -60,7 +60,7 @@ impl<'a> Heard<'a> {
         let key = &analysis.layers.key;
         let stored = key.slice_starts.get(last + 1).copied().unwrap_or(key.hypotheses.len() as u32);
         let is_over = last + 1 == slices.len();
-        let end = slices.get(last + 1).map_or(slices[last].start + slices[last].duration, |next| next.start);
+        let end = slice_end(slices, last);
         let bars = &[][..];
         Heard { analysis, slices: &slices[..=last], searched: slices, now, is_over, stored, end, bars }
     }
@@ -132,6 +132,17 @@ impl<'a> Heard<'a> {
     /// When the last slice heard ends.
     pub fn end(&self) -> f64 {
         self.end
+    }
+
+    /// The last slice that must have been heard before what is read here can be given: the rules that formed the states
+    /// held after the last slice heard may have listened past it.
+    pub fn given_through(&self) -> usize {
+        self.analysis.layers.listened.through(self.last())
+    }
+
+    /// When what is read here can be given: when the slice `given_through` ends, in quarter notes.
+    pub fn given_at(&self) -> f64 {
+        slice_end(self.searched, self.given_through())
     }
 
     /// Returns whether the music is over: the last slice heard ends the piece.
@@ -276,6 +287,11 @@ impl<'a> Heard<'a> {
         assert!(is_heard, "hypothesis {hypothesis:?} has not been heard by slice {}", self.last());
         hypothesis
     }
+}
+
+/// When slice `at` ends: when the next one begins, or the piece ends.
+fn slice_end(slices: &[Slice], at: usize) -> f64 {
+    slices.get(at + 1).map_or(slices[at].start + slices[at].duration, |next| next.start)
 }
 
 /// Returns the last slice that begins within `lag` quarter notes of the slice `at`.

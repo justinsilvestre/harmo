@@ -21,7 +21,7 @@ use crate::theory::label::Label;
 pub struct OfferedMoment {
     /// The moment's slice.
     pub at: PlaceOutput,
-    /// The slice after which the readings are judged.
+    /// The slice whose beam the readings are read from. `SliceOutput::given_slice` tells when they can be given.
     pub heard: PlaceOutput,
     /// The readings offered, in offer order.
     pub readings: Vec<HeardThere>,

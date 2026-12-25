@@ -1,5 +1,5 @@
 //! Prefix invariance: what the analysis reports as heard or held at a moment must not change when the
-//! music after the moment, beyond the offer lag, is taken away.
+//! music after the time at which it says the report can be given (`Heard::given_at`) is taken away.
 //!
 //! For real pieces from each corpus, the engine runs on the piece and again on the piece cut off at
 //! several points, some at barlines and some within a bar. Everything the analysis reports as heard at a moment (the reading held, the
@@ -7,8 +7,14 @@
 //! the readings offered, and the same once settled as `bench` judges them, with the cadence, phrase ending,
 //! key changes and tonicizations that each one's hypothesis hears,
 //! the chords offered with the figures heard at the beat, the key status and the committed key,
-//! and the cadence readings the beam implies) is listed by the slice whose beam it is read from. Wherever that slice ends at least the offer lag before the cut, the
-//! two runs must list the same. A difference means some post-pass used music that had not been heard.
+//! and the cadence readings the beam implies) is listed by the slice whose beam it is read from.
+//! Wherever what is read from that beam can be given by the cut, and the cut piece is not over at that slice,
+//! the two runs must list the same.
+//! A difference means that some post-pass used music that had not been heard,
+//! or that a rule listened further than the search recorded (`Listened`).
+//!
+//! The same runs also show that the comparison notices a record that is too short: compared up to the cut as if the
+//! rules had listened to nothing past the slice they judge, they must differ.
 //!
 //! The tests are slow, so they run only with `HARMO_EVIDENCE_TESTS` set.
 //!
@@ -30,7 +36,7 @@ use harmo::output::cadences::held::cadences_held_by_slice;
 use harmo::output::cadences::offers::readings_in_beam;
 use harmo::output::key::status::key_status_output;
 use harmo::output::offered::moments::offered_moment;
-use harmo::output::offers::{OfferContext, offers_output};
+use harmo::output::offers::{OfferContext, OffersOutput, offers_output};
 use harmo::readers::cadence::reader::CadenceListener;
 use harmo::readers::modulation::key_changes;
 use harmo::readers::phrase::conditions::ending_slices_now;
@@ -69,9 +75,22 @@ fn assert_prefix_invariance(setup: Setup) {
         return;
     };
     let (pieces, bars) = pieces_checked(&manifest);
-    let differences: Vec<String> =
-        pieces.par_iter().flat_map(|id| piece_differences(&manifest, id, (bars, setup))).collect();
+    let found: Vec<Differences> =
+        pieces.par_iter().map(|id| piece_differences(&manifest, id, (bars, setup))).collect();
+    let differences: Vec<&str> = found.iter().flat_map(|d| &d.once_given).map(String::as_str).collect();
     assert!(differences.is_empty(), "heard reports depend on later music:\n{}", differences.join("\n"));
+    let is_noticed = found.iter().any(|d| !d.without_look_ahead.is_empty());
+    assert!(is_noticed, "a record without the rules' look-ahead would pass as well");
+}
+
+/// How the reports of a piece differ from those of the piece cut off, described.
+#[derive(Default)]
+struct Differences {
+    /// Among the reports that can be given by the cut.
+    once_given: Vec<String>,
+    /// Among those read from a beam whose slice ends by the cut, which is when they could be given if the rules
+    /// listened to nothing past the slice they judge.
+    without_look_ahead: Vec<String>,
 }
 
 /// Returns the pieces to check and the most bars of each to read: those of `PIECES`, or, with the
@@ -85,19 +104,22 @@ fn pieces_checked(manifest: &Manifest) -> (Vec<String>, usize) {
     (manifest.select(&[set]).iter().map(|p| p.id.clone()).collect(), bars.unwrap_or(usize::MAX))
 }
 
-/// Returns the first differences between the piece's run and each cut run, described.
-fn piece_differences(manifest: &Manifest, id: &str, (bars, setup): (usize, Setup)) -> Vec<String> {
+/// Returns the first differences between the piece's run and each cut run.
+fn piece_differences(manifest: &Manifest, id: &str, (bars, setup): (usize, Setup)) -> Differences {
     let score = read_piece(manifest, id);
     let bars = score.measures.len().min(bars);
     let whole = score.heard_until(barline(&score, bars));
     let full = heard(&whole, setup);
-    let cuts = CUTS.iter().map(|&(share, within)| cut(&score, (share * bars as f64) as usize, within));
-    cuts.flat_map(|time| {
-        differences(&full, &heard(&whole.heard_until(time), setup), time)
-            .into_iter()
-            .map(|d| format!("{id}: {d}"))
-    })
-    .collect()
+    let mut found = Differences::default();
+    for (share, within) in CUTS {
+        let time = cut(&score, (share * bars as f64) as usize, within);
+        let cut = heard(&whole.heard_until(time), setup);
+        let of_piece = |d: String| format!("{id}: {d}");
+        let listed = |known_at: &dyn Fn(usize) -> Offset| differences((&full, &cut), time, known_at);
+        found.once_given.extend(listed(&|slice| full.given_at[slice]).into_iter().map(of_piece));
+        found.without_look_ahead.extend(listed(&|slice| full.slices[slice].end()).into_iter().map(of_piece));
+    }
+    found
 }
 
 /// The time `within` the length of bar `index`, or when the score ends.
@@ -110,12 +132,11 @@ fn barline(score: &Score, index: usize) -> Offset {
     score.measures.get(index).map_or(score.end(), |measure| measure.start)
 }
 
-/// Describes, for the comparable moments, each report that differs between the full run and the cut run.
-fn differences(full: &Run, cut: &Run, time: Offset) -> Vec<String> {
-    let lag = OfferConfig::default().offer_lag;
-    // A cut within a bar may leave the cut run a silent slice to the barline, which the full run lacks.
-    let is_comparable =
-        |slice: usize| full.slices.get(slice).is_some_and(|s| s.start + s.duration + lag <= time + 1e-6);
+/// Describes, for the reports read from a beam known by the cut, each that differs between the full run and the cut
+/// run. `known_at` gives when what is read from the beam of a slice is known.
+fn differences((full, cut): (&Run, &Run), time: Offset, known_at: &dyn Fn(usize) -> Offset) -> Vec<String> {
+    // At the last slice of the cut run its music is over, which the listener to the whole piece does not hear.
+    let is_comparable = |slice: usize| slice + 1 < cut.slices.len() && known_at(slice) <= time + 1e-6;
     let keys: std::collections::BTreeSet<&(usize, String)> =
         full.heard.keys().chain(cut.heard.keys()).filter(|(slice, _)| is_comparable(*slice)).collect();
     keys.into_iter()
@@ -138,6 +159,8 @@ fn differences(full: &Run, cut: &Run, time: Offset) -> Vec<String> {
 /// A run of the engine and what it reports as heard.
 struct Run {
     slices: Vec<Slice>,
+    /// When what is read from the beam of each slice can be given.
+    given_at: Vec<Offset>,
     heard: Heard,
 }
 
@@ -153,7 +176,8 @@ fn heard(score: &Score, setup: Setup) -> Run {
     figure_offers(&run, &mut heard);
     committed(&run, &mut heard);
     heard_now(&run, &mut heard);
-    Run { slices, heard }
+    let given_at = Moment::moments(&analysis, &slices, 0.0).map(|moment| moment.given_at()).collect();
+    Run { given_at, slices, heard }
 }
 
 struct Context<'a> {
@@ -198,7 +222,10 @@ fn offered(run: &Context, heard: &mut Heard) {
         let beam = lagged_slice(run.slices, at, run.config.offer_lag);
         let moment = Moment::at(run.analysis, run.slices, at, run.config.offer_lag);
         let context = OfferContext { heard: &moment, score: run.score, rules: run.rules, config: run.config };
-        let offers = serde_json::to_value(offers_output(&context)).unwrap();
+        // When a slice ends is the sum of other durations where the piece is cut there, and can differ in its last
+        // digits. The slice after which the offers can be given is compared.
+        let offers = OffersOutput { given_at: 0.0, ..offers_output(&context) };
+        let offers = serde_json::to_value(offers).unwrap();
         heard.insert((beam, slice_kind("offers", at)), offers.to_string());
         let status = serde_json::to_value(key_status_output(&context)).unwrap();
         heard.insert((beam, slice_kind("key status", at)), status.to_string());

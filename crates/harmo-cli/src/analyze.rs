@@ -90,7 +90,7 @@ fn segment_line(segment: &SegmentOutput) -> String {
         String::new()
     } else {
         let listed = if settled.is_empty() { "none".to_string() } else { settled.join(", ") };
-        format!("{}two bars on: {listed}", if now.is_empty() { "" } else { "; " })
+        format!("{}once settled: {listed}", if now.is_empty() { "" } else { "; " })
     };
     format!(
         "m{:<5} {:>7.2}  {:<4} {:<10}{marker} {}{settled}",

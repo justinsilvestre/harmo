@@ -92,10 +92,11 @@ pub struct SegmentOutput {
     pub measure: String,
     pub reading: ReadingOutput,
     pub status: Status,
-    /// The readings offered for the span's first slice at the time, `offer_lag` quarter notes after it begins.
+    /// The readings offered for the span's first slice at the time, from the states held `offer_lag`
+    /// quarter notes after it begins.
     pub offered: OffersOutput,
-    /// The readings offered for the span's first slice once settled, `settled_lag` quarter notes after it begins,
-    /// as the bench judges them.
+    /// The readings offered for the span's first slice once settled, from the states held `settled_lag`
+    /// quarter notes after it begins, as the bench judges them.
     pub settled: OffersOutput,
     /// Whether the key of the span's first slice is settled or open, from the beam that offers its readings.
     pub key_status: Option<KeyStatusOutput>,
@@ -152,7 +153,7 @@ pub fn build_output(
         phrases: phrases_output(&cadence_context, &offered),
         key_changes: key_changes_output(&cadence_context, &offered),
         tonicizations: tonicizations_output(&cadence_context, &offered),
-        slices: slices_output(score, slices),
+        slices: slices_output(score, slices, analysis),
         moments: moments_output(analysis, slices),
         held_starts: held_starts.into_iter().map(|at| held_start_output(at, &context)).collect(),
         committed_keys: committed_keys_output(&CommittedKeyContext { score, slices, analysis, config }),

@@ -26,6 +26,7 @@ import {
   offeredStatusSentence,
   offeredTurnWords,
 } from "../wording/offeredWords";
+import type { TimedPlace } from "../wording/placeWords";
 import { MODULATION_DIFFERENCE } from "../wording/tonicizationWords";
 import type { InspectorContext } from "./inspectorContext";
 import { section } from "./parts";
@@ -64,10 +65,16 @@ export function offeredInspector(context: InspectorContext, selection: OfferedSe
       mark.heard_by.map((hearer) => hearerRow(hearer)),
     ),
     section("When the listener knows of it", [
-      el("p", "", offeredKnownSentence(context.place(mark.heard))),
+      el("p", "", offeredKnownSentence(context.place(givenPlace(context, mark.heard)))),
     ]),
     section("What these marks are", meaning),
   ];
+}
+
+/** Returns the place that must have been heard before what is read from the states held after a place can be given. */
+function givenPlace({ document }: InspectorContext, held: Place): TimedPlace {
+  const given = document.slices?.[document.slices[held.slice]?.given_slice ?? held.slice];
+  return given ? { time: given.start, measure: given.measure } : held;
 }
 
 function hearerRow(hearer: OfferedHearer): HTMLElement {

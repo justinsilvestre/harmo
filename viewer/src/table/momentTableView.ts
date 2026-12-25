@@ -45,7 +45,7 @@ export function momentTableView(
     el(
       "h2",
       "",
-      `Readings considered at ${context.placeOf(moment.slice)}, as heard by ${context.placeOf(moment.until)}`,
+      `Readings considered at ${context.placeOf(moment.slice)}, as heard by ${context.placeOf(moment.given ?? moment.until)}`,
     ),
     said,
     el("div", "table-scroller", [

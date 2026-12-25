@@ -1,4 +1,5 @@
 import { catalogOf } from "./catalog";
+import { latestHeld } from "./listening/listening";
 import { listenForNoteHighlights } from "./mount/noteHighlight";
 import { centreOn, redraw, showMapWindow, showPieceMap } from "./mount/drawing";
 import { movePlayhead, playerOf, setSound, showFinalReading, togglePlaying } from "./mount/actions";
@@ -76,7 +77,7 @@ function initialState(piece: Piece): ViewerState {
   const { listening } = piece;
   return {
     axis: proportionalAxis(piece.end, plainPixelsPerQuarter(piece.spanDurations)),
-    lanes: lanesAt(piece, listening && { listening, slice: 0 }),
+    lanes: lanesAt(piece, listening && { listening, slice: latestHeld(listening, 0) }),
     selection: null,
     position: 0,
     showsFinal: false,

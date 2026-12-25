@@ -33,6 +33,8 @@ pub struct Traced {
     pub starts: Vec<(Label, usize)>,
     /// How many quarter notes after the moment its readings are taken.
     pub lag: f64,
+    /// The last slice that must have been heard before they can be given.
+    pub given: usize,
 }
 
 /// The trace of the readings asked about at one moment, or why there is none.
@@ -183,6 +185,7 @@ pub fn traced(
         elsewhere,
         starts: starts(),
         lag: offers.offer_lag,
+        given: Heard::at(&search.analysis, slices, at, offers.offer_lag).given_through(),
     })
 }
 

@@ -164,7 +164,7 @@ export function checkNestedKeys(page) {
       .sort((a, b) => a - b)
       .slice(0, mostMoments);
     for (const moment of moments) {
-      viewer.setPlayhead(analysis.slices[moment].start);
+      viewer.setPlayhead(analysis.slices[analysis.slices[moment].given_slice ?? moment].start);
       strays.push(...stray(`heard up to ${analysis.slices[moment].start}`));
     }
     return { strays, moments: moments.length, ...counts };
