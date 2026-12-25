@@ -1,0 +1,120 @@
+V062: openscore-liedercorpus-coleridge-taylor-samuel-6-sorrow-songs-op-57-1-oh-what-comes-over-the-sea, measure 21, time 92.5 (quarter notes from the start)
+judging point: time 116.5 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: e: iiø43
+chord to judge: viiø43 in G (G major), as a Roman numeral
+
+THE BEGINNING OF THE PIECE, its first 8 bars
+--- expert (main)
+m1          0.00   e: i [Em]
+m2          6.00   e: viio6 [D#d]
+m2          7.50   e: VI6 [CM]
+m3          9.00   e: V6 [BM]
+m3         10.50   e: vo6 [Bd]
+m3         12.00   e: IV6 [AM]
+m4         13.50   e: VI [CM]
+m4         15.00   e: III+6 [Ga]
+m4         16.50   e: viio43 [D#dd7]
+m5         18.00   e: i [Em]
+m5         19.50   e: V43 [BMm7]
+m5         21.00   e: viio43/VI [Bdd7]
+m6         22.50   e: VI6 [CM]
+m6         24.00   e: V6 [BM]
+m7         27.00   e: i [Em]
+m8         33.00   e: viio6 [D#d]
+m8         34.50   e: VI6 [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m1 0: E1 E2
+  m1 1.5: G4 [E1 E2]
+  m1 2.25: B4 [E1 E2]
+  m1 3: G4 E5 [E1 E2]
+  m1 3.75: B4 [E1 E2 E5]
+  m2 4.5: G4 E5
+  m2 5.25: B4 [E5]
+  m2 5.5: D#5 [B4]
+  m2 6: F#4 D#5
+  m2 6.75: A4 D#5
+  m2 7: A4 [A4]
+  m2 7.5: E4 C5
+  m2 8.25: G4 [C5]
+  m3 9: E1 E2 D#4 C5
+  m3 9.75: F#4 [E1 E2 C5]
+  m3 10: B4 [E1 E2 F#4]
+  m3 10.5: D4 B4 [E1 E2]
+  m3 11.25: F4 [E1 E2]
+  m3 12: C#4 A4 [E1 E2]
+  m3 12.75: E4 [E1 E2 A4]
+  m3 13: A4 [E4]
+  m4 13.5: C4 A4
+  m4 14.25: E4 [A4]
+  m4 14.5: G4 [E4]
+  m4 15: B3 G4
+  m4 15.75: D#4 [G4]
+  m4 16: D#4 [D#4]
+  m4 16.5: A3 F#4
+  m4 17.25: C4 [F#4]
+  m5 18: E1 E2 G3 E4
+  m5 18.75: B3 [E1 E2 E4]
+  m5 19: G4 [E1 E2 B3]
+  m5 19.5: F#3 A3 B4 [E1 E2]
+  m5 20.25: D#4 [E1 E2 B4]
+  m5 21: F3 G#3 [E1 E2 B4]
+  m5 21.75: D4 [E1 E2 B4]
+  m6 22.5: E3 G3 E4
+  m6 23.25: C4 [E4]
+  m6 23.5: G4 [C4]
+  m6 24: D#3 G3 D4
+  m6 24.75: B3 [D4]
+  m6 25.5: D#3 F#3 [D4]
+  m6 26.25: B3 [D4]
+  m7 27: E1 E2 E3 G3 B3
+  m7 28.5: G4 [E1 E2]
+  m7 29.25: B4 [E1 E2]
+  m7 30: G4 [E1 E2]
+  m7 30.75: B4 [E1 E2]
+  m7 31: E5 [B4]
+  m8 31.5: G4 E5
+  m8 32.25: B4 [E5]
+  m8 32.5: D#5 [B4]
+  m8 33: F#4 D#5
+  m8 33.75: A4
+  m8 34: A4 [A4]
+  m8 34.5: E4 C5
+  m8 35.25: G4 [C5]
+  m8 35.5: C5 [G4]
+  m8 35.75: C5 [G4]
+
+THE MUSIC AROUND THE MOMENT
+--- expert (main)
+m20        85.50   e: V7/V [F#Mm7]
+m21        90.00   e: iiø43 [F#dm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m19 84.75: E5 [E3 G3 C4 E4 G4 C5]
+  m20 85.5: F#1 F#2 F#4 A#4 D5 F#5
+  m20 86.25: E4 A#4 C#5 [F#1 F#2 F#5]
+  m20 87: A#3 C#4 F#4 A#4 [F#5]
+  m20 87.75: F#3 A#3 C#4 F#4 [F#5]
+  m20 88.5: E3 F#3 A3 C#4 E4 [F#5]
+  m20 89.25: C#3 F#3 A3 C#4 [F#5]
+  m21 90: C2 C3 F#3 A3 E4
+  m21 91.5: E5 [C2 C3 F#3 A3 E4]
+  m21 92.5: E5 [C2 C3 F#3 A3 E4]   <== the moment
+  m21 93: B1 B2 F#3 B3 D#4 F#4 D#5
+  m21 93.5: F#1 F#2 [F#3 B3 D#4 F#4 D#5]
+  m21 94: G1 G2 [F#3 B3 D#4 F#4 D#5]
+  m22 94.5: Bb1 Bb2 G#3 D4 F4 G#4
+  m22 96: D5 [Bb1 Bb2 G#3 D4 F4 G#4]
+  m22 97: D5 [Bb1 Bb2 G#3 D4 F4 G#4]
+  m22 97.5: A1 A2 A3 C#4 E4 A4 C#5
+  m22 98: E1 E2 [A3 C#4 E4 A4 C#5]
+  m22 98.5: F1 F2 [A3 C#4 E4 A4 C#5]
+  m23 99: G1 G2 E4 Bb4 C5 E5
+  m23 100.5: C5 [G1 G2 E4 Bb4 C5 E5]
+  m23 103: C5 [G1 G2 E4 Bb4 C5 E5]
+  m24 103.5: F#1 F#2 D#4 A4 B4 D#5
+  m24 105: F1 F2 D#3 A3 B3 D#4 [B4]
+  m24 107.5: F1 F2 D#3 A3 B3 D#4 [B4]
+  m25 108: E1 E3 G3 B3 E4 [B4]
+  m25 109.5: E2 [E3 G3 B3 E4]
+  m25 111: E1
+  m25 111.75: E2
+  m26 112.5: E1 E2 E5 G5 B5 E6   (last onset heard by the judging point)

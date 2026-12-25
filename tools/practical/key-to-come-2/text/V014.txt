@@ -1,0 +1,129 @@
+V014: openscore-liedercorpus-brahms-johannes-marienlieder-op-22-2-marias-kirchgang, measure 7, time 28.5 (quarter notes from the start)
+judging point: time 52.5 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: eb: iv
+chord to judge: iv in eb (E-flat minor), as a Roman numeral
+
+--- expert (main)
+m0          0.00   eb: v [Bbm]
+m1          1.00   eb: i6 [Ebm]
+m1          2.00   eb: i [Ebm]
+m1          3.00   eb: v [Bbm]
+m1          4.00   Gb: V [DbM]
+m2          5.00   Gb: I6 [GbM]
+m2          6.00   Gb: I [GbM]
+m2          7.00   Gb: V [DbM]
+m2          8.00   bb: v [Fm]
+m3          9.00   bb: i6 [Bbm]
+m3         10.00   bb: i [Bbm]
+m3         11.00   eb: VI64 [CbM]
+m3         12.00   eb: iv [Abm]
+m4         13.00   eb: i64 [Ebm]
+m4         14.00   eb: V [BbM]
+m4         15.00   eb: i [Ebm]
+mX1        16.00   eb: v [Bbm]
+m5         17.00   eb: i6 [Ebm]
+m5         18.00   eb: i [Ebm]
+m5         19.00   eb: v [Bbm]
+m5         20.00   Gb: V [DbM]
+m6         21.00   Gb: I6 [GbM]
+m6         22.00   Gb: I [GbM]
+m6         23.00   Gb: V [DbM]
+m6         24.00   bb: v [Fm]
+m7         25.00   bb: i6 [Bbm]
+m7         26.00   bb: i [Bbm]
+m7         27.00   eb: VI64 [CbM]
+m7         28.00   eb: iv [Abm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m0 0: Bb3
+  m1 1: Gb3 Eb4
+  m1 1.5: Bb3 F4
+  m1 2: Eb4 Gb4 Bb4
+  m1 3: Bb3 F4 Bb4 Db5
+  m1 3.5: C5 [Bb3 F4 Bb4]
+  m1 4: Db4 Ab4 Db5
+  m2 5: Bb3 Gb4 Bb4 Db5
+  m2 5.5: Ab3 Ab4 [Bb4 Db5]
+  m2 6: Gb3 Bb4 Db5
+  m2 7: Db4 Ab4 Db5 F5
+  m2 7.5: E5 [Db4 Ab4 Db5]
+  m2 8: F4 C5 F5
+  m3 9: Db4 Bb4 F5
+  m3 9.5: C4 F4 C5 [F5]
+  m3 10: Bb3 Bb4 Db5 F5
+  m3 11: Gb3 Cb5 Eb5
+  m3 11.5: Cb5 Eb5 [Gb3 Eb5]
+  m3 12: Ab3 Bb4 Db5
+  m3 12.5: Ab4 Cb5 [Ab3]
+  m4 13: Bb3 Gb4 Bb4
+  m4 13.5: Eb4 Gb4 [Bb3 Bb4]
+  m4 14: Bb3 D4 F4 Bb4
+  m4 15: Eb3 Eb4 Bb4
+  mX1 16: Bb3
+  m5 17: Gb3 Eb4
+  m5 17.5: Bb3 F4
+  m5 18: Eb4 Gb4 Bb4
+  m5 19: Bb3 F4 Bb4 Db5
+  m5 19.5: C5 [Bb3 F4 Bb4]
+  m5 20: Db4 Ab4 Db5
+  m6 21: Bb3 Gb4 Bb4 Db5
+  m6 21.5: Ab3 Ab4 [Bb4 Db5]
+  m6 22: Gb3 Bb4 Db5
+  m6 22.5: Gb3 Bb4 [Gb3 Bb4 Db5]
+  m6 23: Db4 Ab4 Db5 F5
+  m6 23.5: E5 [Db4 Ab4 Db5]
+  m6 24: F4 C5 F5
+  m6 24.5: C5 F5 [F4 C5 F5]
+  m7 25: Db4 Bb4 F5
+  m7 25.5: C4 F4 C5 [F5]
+  m7 26: Bb3 Bb4 Db5 F5
+  m7 27: Gb3 Cb5 Eb5
+  m7 27.5: Cb5 Eb5 [Gb3 Eb5]
+  m7 28: Ab3 Bb4 Db5
+  m7 28.5: Ab4 Cb5 [Ab3]   <== the moment
+  m8 29: Bb3 Gb4 Bb4
+  m8 29.5: Eb4 Gb4 [Bb3 Bb4]
+  m8 30: Bb3 D4 F4 Bb4
+  m8 30.5: Bb3 D4 F4 Bb4 [Bb3 D4 F4 Bb4]
+  m8 31: Eb3 Eb4 Bb4
+  mX2 32: Eb3 Eb4 G4 Eb5
+  mX2 32.5: Bb3 F4 D5 [Eb3]
+  m9 33: Eb3 Eb4 G4 Eb5
+  m9 33.5: Bb3 [Eb4 G4 Eb5]
+  m9 34: Eb3 Eb4 G4
+  m9 34.5: Bb3 F4 Ab4 [Eb3]
+  m9 35: Eb3 Eb4 G4 Bb4
+  m9 35.5: Bb3 [Eb4 G4 Bb4]
+  m9 36: Eb3 Eb4 G4 Eb5
+  m9 36.5: Bb3 F4 D5 [Eb3]
+  m10 37: Eb3 Eb4 G4 Eb5
+  m10 37.5: Bb3 [Eb4 G4 Eb5]
+  m10 38: Eb3 Eb4 G4
+  m10 38.5: Bb3 F4 Ab4 [Eb3]
+  m10 39: Eb3 Eb4 G4 Bb4
+  m10 39.5: Bb3 [Eb4 G4 Bb4]
+  m10 40: Eb3 Eb4 G4 Bb4
+  m10 40.5: Eb3 Ab3 Ab4 C5
+  m11 41: Eb3 Eb4 Bb4 Db5
+  m11 41.5: Bb3 [Eb4 Bb4 Db5]
+  m11 42: Eb3 Eb4 Ab4 C5
+  m11 42.5: Bb3 G4 Bb4 [Eb3]
+  m11 43: Eb3 Eb4 Ab4 C5
+  m11 43.5: Ab3 [Eb4 Ab4 C5]
+  m11 44: Eb3 Eb4 F4 D5
+  m11 44.5: Eb3 Ab3 G4 Eb5
+  m12 45: Eb3 Eb4 Ab4 F5
+  m12 45.5: Ab3 [Eb4 Ab4 F5]
+  m12 46: Eb3 Eb4 G4 Eb5
+  m12 46.5: Bb3 F4 D5 [Eb3]
+  m12 47: Eb3 Eb4 G4 Eb5
+  m12 47.5: Bb3 [Eb4 G4 Eb5]
+  m12 48: Eb3 Eb4 G4 Eb5
+  m12 48.5: D4 F4 Bb4 [Eb3]
+  m13 49: Eb3 Eb4 G4 Eb5
+  m13 49.5: Bb3 [Eb4 G4 Eb5]
+  m13 50: Eb3 G3 Eb4 Eb5
+  m13 50.5: Ab3 F4 Bb4 [Eb3]
+  m13 51: Eb3 Bb3 G4 Eb5
+  m13 51.5: Bb3 [Bb3 G4 Eb5]
+  m13 52: Eb3 Eb4 G4 Eb5
+  m13 52.5: D4 F4 Bb4 [Eb3]   (last onset heard by the judging point)

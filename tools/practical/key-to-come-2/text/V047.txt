@@ -1,0 +1,213 @@
+V047: openscore-liedercorpus-jaell-marie-4-melodies-2-eternel-amour, measure 13, time 50 (quarter notes from the start)
+judging point: time 74 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: B: I6
+chord to judge: IV6 in F# (F-sharp major), as a Roman numeral
+
+THE BEGINNING OF THE PIECE, its first 8 bars
+--- expert (main)
+m0          0.00   B: I [BM]
+m3          9.00   B: I64 [BM]
+m3         10.00   B: I+64 [Ba]
+m3         11.00   B: vi [G#m]
+m3         12.00   B: viiø7/V [E#dm7]
+m4         13.00   B: I64 [BM]
+m4         14.00   B: V7 [F#Mm7]
+m4         15.00   B: I64 [BM]
+m4         16.00   B: V [F#M]
+m5         17.00   B: I [BM]
+m5         18.00   B: V64 [F#M]
+m5         19.00   B: I6 [BM]
+m5         20.00   B: I64 [BM]
+m6         21.00   B: V64 [F#M]
+m6         22.00   F#: V7 [C#Mm7]
+m6         23.00   F#: I [F#M]
+m7         28.50   F#: vi [D#m]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m0 0: B3 D#4 B4 D#5
+  m0 0.333333: F#3 F#4 [D#4 D#5]
+  m0 0.666667: B3 D#4 B4 D#5
+  m1 1: F#3 B3 D#4 F#4 B4 D#5
+  m1 1.5: F#3 B3 D#4 F#4 B4 D#5
+  m1 2: B1 B2 B3 D#4
+  m1 2.33333: F#2 F#3 [B1 B2 B3 D#4]
+  m1 2.66667: B1 B2 B3 D#4
+  m1 3: B1 B2 F#3 B3 D#4
+  m1 3.5: B1 B2 F#3 B3 D#4
+  m1 4: B3 D#4 B4 D#5
+  m1 4.33333: F#3 F#4 [D#4 D#5]
+  m1 4.66667: D#4 D#5 [F#3 D#4 F#4 D#5]
+  m1 4.66667: B3 B4 [D#4 D#5]
+  m2 5: F#3 B3 D#4 F#4 B4 D#5
+  m2 5.5: F#3 B3 D#4 F#4 B4 D#5
+  m2 6: B1 B2 B3 D#4
+  m2 6.33333: F#2 F#3 [B2 D#4]
+  m2 6.66667: B1 B2 B3 D#4 [B2 D#4]
+  m2 7: B1 B2 F#3 B3 D#4
+  m2 7.5: B1 B2 F#3 B3 D#4
+  m2 8: B3 D#4 F#4 B4 D#5
+  m2 8.33333: F#3 F#4 [D#4 F#4 D#5]
+  m2 8.66667: D#4 D#5 [F#3 F#4]
+  m2 8.66667: B3 B4 [D#4 F#4 D#5]
+  m3 9: F#3 B3 D#4 F#4 B4 D#5 [B3 B4]
+  m3 9.5: F#3 B3 D#4 F#4 B4 D#5 [F#4]
+  m3 10: F##3 B3 D#4 F##4 B4 D#5
+  m3 10.3333: F##4 [F##3 B3 D#4 F##4 D#5]
+  m3 10.5: F##3 B3 D#4 F##4 [F##4 D#5]
+  m3 10.6667: B4 D#5 [F##3 B3 D#4 F##4]
+  m3 11: G#3 B3 D#4 G#4 B4 D#5
+  m3 11.5: G#3 B3 D#4 G#4 B4 D#5 [G#4]
+  m3 12: E#3 B3 D#4 B4 D#5 [G#4]
+  m3 12.3333: E#4 [E#3 B3 D#4 G#4 D#5]
+  m3 12.5: E#3 B3 D#4 B4 [E#4 D#5]
+  m3 12.6667: D#5 [E#3 B3 D#4 E#4 B4]
+  m3 12.6667: B4 [E#3 B3 D#4 B4 D#5]
+  m4 13: F#2 F#3 B3 D#4 F#4 B4 D#5 [B4]
+  m4 13.5: F#3 B3 D#4 F#4 B4 D#5 [F#2 D#5]
+  m4 14: E3 A#3 C#4 A#4 C#5 [F#2]
+  m4 14.3333: E4 [F#2 E3 A#3 C#4 C#5]
+  m4 14.5: E3 A#3 C#4 C#5 [F#2 E4 C#5]
+  m4 14.6667: A#4 C#5 [F#2 E3 A#3 C#4 E4 C#5]
+  m4 15: D#3 F#3 B3 D#4 F#4 B4 [F#2]
+  m4 15.5: D#3 F#3 B3 D#4 F#4 B4 [F#2 B4]
+  m4 16: F#2 [B4]
+  m4 16.3333: C#3 [B4]
+  m4 16.5: A#3 C#4 F#4 [C#3]
+  m4 16.6667: F#3 [A#3 C#4 F#4]
+  m5 17: B2 F#3 B3 D#4 F#4
+  m5 17.5: B2 F#3 B3 D#4 F#4 [D#4]
+  m5 18: F#3 A#3 F#4
+  m5 18.3333: C#3 C#4 [A#3 F#4]
+  m5 18.5: F#4 [C#3 A#3 C#4 F#4]
+  m5 18.6667: F#3 A#3 F#4 [F#4]
+  m5 19: C#3 F#3 B3 D#4 F#4 B4
+  m5 19.5: C#3 F#3 B3 D#4 F#4 [B4]
+  m5 20: B3 F#4 [B4]
+  m5 20.3333: F#3 C#4 [B3 F#4 B4]
+  m5 20.5: B4 [F#3 B3 C#4 F#4]
+  m5 20.6667: B3 F#4 [B4]
+  m6 21: C#3 F#3 A#3 C#4 F#4 A#4 C#5
+  m6 21.5: C#3 F#3 A#3 C#4 F#4 A#4 [C#5]
+  m6 22: C#2 E#4 G#4 C#5
+  m6 22.3333: C#4 [C#2 C#5]
+  m6 22.5: C#3 C#5 [C#4]
+  m6 22.6667: E#4 G#4 [C#3 C#5]
+  m6 23: F#2 A#3 C#4 F#4 F#5
+  m6 23.3333: C#3 [A#3 C#4 F#4 F#5]
+  m6 23.6667: F#3 [A#3 C#4 F#4 F#5]
+  m6 24: F#2 [F#5]
+  m6 24.5: F#3 A#3 C#4 A#4 C#5
+  m7 25: F#2 C#4 A#4 C#5
+  m7 25.3333: C#3 [F#2 C#4 A#4 C#5]
+  m7 25.6667: F#3 [F#2 C#4 A#4 C#5]
+  m7 26: F#2 A#4 C#5 [C#4]
+  m7 26.5: F#3 A#3 F#4 A#4 [C#4]
+  m7 27: F#2 C#4 F#4 A#4
+  m7 27.3333: C#3 [F#2 C#4 F#4 A#4]
+  m7 27.6667: F#3 [F#2 C#4 F#4 A#4]
+  m7 28: F#2 C#4 F#4 A#4
+  m7 28.5: D#3 A#3 D#4 F#4
+
+THE MUSIC AROUND THE MOMENT
+--- expert (main)
+m11        42.00   B: IV [EM]
+m11        43.00   B: V2 [F#Mm7]
+m12        46.00   B: IV [EM]
+m12        47.00   B: V2 [F#Mm7]
+m13        50.00   B: I6 [BM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m11 42: E3 G#3 E4 G#4
+  m11 42.3333: B3 [E3 G#3 G#4]
+  m11 42.5: E3 G#3 G#4 [B3]
+  m11 42.6667: E4 G#4 [E3 G#3 B3 G#4]
+  m11 43: E3 F#3 A#3 C#4 E4 A#4
+  m11 43.5: C#2 C#3 [C#4 E4 A#4]
+  m11 44: F#2 F#3 [C#4 E4 A#4]
+  m11 44.5: E3 F#3 A#3 E4 F#4
+  m12 45: E3 F#3 A#3 E4 F#4
+  m12 46: E3 G#3 E4 G#4
+  m12 46.3333: B3 [E3 G#3 G#4]
+  m12 46.5: E3 G#3 G#4 [B3 G#4]
+  m12 46.6667: E4 G#4 [E3 G#3 B3 G#4]
+  m12 47: E3 F#3 A#3 C#4 E4 F#4 C#5
+  m12 47.5: C#2 C#3 [C#4 E4 F#4 C#5]
+  m12 48: F#2 F#3 [C#5]
+  m12 48.5: E3 F#3 C#4 F#4 A#4
+  m13 49: E3 F#3 C#4 F#4 A#4
+  m13 50: D#3 F#3 B3 F#4 B4   <== the moment
+  m13 50.3333: D#4 [D#3 F#3 B3 B4]
+  m13 50.5: D#3 F#3 B3 B4 [D#4]
+  m13 50.6667: F#4 B4 [D#3 F#3 B3 D#4 B4]
+  m13 51: G#3 B3 E4 G#4 B4 E5
+  m13 52: F#3 B3 D#4 F#4 B4 D#5
+  m13 52.3333: F#4 [F#3 B3 D#4 D#5]
+  m13 52.5: F#2 F#3 [F#4 D#5]
+  m13 52.6667: B4 D#5 [F#2 F#3 F#4 D#5]
+  m14 53: E3 F#3 C#4 E4 F#4 C#5
+  m14 54: D#3 F#3 B3 D#4 F#4 B4
+  m14 54.75: C#3 F#3 A#3 C#4 F#4 A#4
+  m14 55: F#3 A#3 C#4 F#4 A#4 C#5
+  m14 56: F#1 F#4 [C#5]
+  m14 56.1667: F#2 [F#4 C#5]
+  m14 56.3333: F#1 [F#4 C#5]
+  m14 56.5: F#2 F#4 [F#4]
+  m14 56.6667: F#1 [F#4]
+  m14 56.8333: F#2 [F#4]
+  m15 57: F#1 F#2 D#4 F#4 B4
+  m15 57.75: D#3 F#4 [F#4]
+  m15 58: F#3 B3 D#4 B4 [F#4]
+  m15 58.25: D#3 [D#4 F#4 B4]
+  m15 58.5: F#3 B3 [F#4]
+  m15 58.75: D#3 F#4 [F#4]
+  m15 59: F#3 B3 D#4 F#4 B4
+  m15 59.25: D#3 F#4 [F#4 B4]
+  m15 59.5: F#3 B3 D#4 F#4 B4
+  m15 59.75: D#3 F#4 [F#4 B4]
+  m16 60: F#2 F#3 D#4 G#4 B#4
+  m16 60.75: D#3 G#4 [G#4]
+  m16 61: G#3 B#3 D#4 B#4 [G#4]
+  m16 61.25: D#3 [D#4 G#4 B#4]
+  m16 61.5: G#3 B#3 [G#4]
+  m16 61.75: D#3 G#4 [G#4]
+  m16 62: G#3 B#3 D#4 G#4 B#4
+  m16 62.25: D#3 G#4 [G#4 B#4]
+  m16 62.5: G#3 B#3 D#4 G#4 B#4
+  m16 62.75: D#3 G#4 [G#4 B#4]
+  m17 63: F#1 F#2 E4 A4 C#5
+  m17 63.75: E3 A4 [A4]
+  m17 64: A3 C#4 E4 C#5 [A4]
+  m17 64.25: E3 [E4 A4 C#5]
+  m17 64.5: A3 C#4 [A4]
+  m17 64.75: E3 A4 [A4]
+  m17 65: A3 C#4 E4 A4 C#5
+  m17 65.25: E3 A4 [A4 C#5]
+  m17 65.5: A3 C#4 E4 A4 C#5
+  m17 65.75: E3 A4 [A4 C#5]
+  m18 66: F#2 F#3 E4 A#4 C#5
+  m18 66.75: E3 A#4 [A#4]
+  m18 67: A#3 C#4 E4 C#5 [A#4]
+  m18 67.25: E3 [E4 A#4 C#5]
+  m18 67.5: A#3 C#4 [A#4]
+  m18 67.75: E3 A#4 [A#4]
+  m18 68: A#3 C#4 E4 A#4 C#5
+  m18 68.25: E3 A#4 [A#4 C#5]
+  m18 68.5: A#3 C#4 E4 C#5 [A#4]
+  m18 68.75: E3 A#4 [A#4 C#5]
+  m19 69: F#1 F#2 D#4 F#4 B4
+  m19 69.25: D#3 [D#4 F#4 B4]
+  m19 69.5: F#3 B3 [D#4 F#4 B4]
+  m19 69.75: D#3 [D#4 F#4 B4]
+  m19 70: F#3 B3 [D#4 F#4 B4]
+  m19 70.25: D#3 [D#4 F#4 B4]
+  m19 70.5: F#3 B3 [D#4 F#4 B4]
+  m19 70.75: D#3 [D#4 F#4 B4]
+  m19 71: D#4 F#4 B4 [D#3]
+  m19 71.5: D#4 F#4 B4 [D#3]
+  m20 72: F#2 F#3 F#4 A#4 D#5
+  m20 72.25: F#3 [F#4 A#4 D#5]
+  m20 72.5: B3 D#4 [F#4 A#4 D#5]
+  m20 72.75: F#3 [F#4 A#4 D#5]
+  m20 73: B3 D#4 [F#4 A#4 D#5]
+  m20 73.25: F#3 [F#4 A#4 D#5]
+  m20 73.5: B3 D#4 [F#4 A#4 D#5]
+  m20 73.75: F#3 [F#4 A#4 D#5]
+  m20 74: D#4 F#4 B4 [F#3]   (last onset heard by the judging point)

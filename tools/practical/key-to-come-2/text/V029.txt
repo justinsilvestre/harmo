@@ -1,0 +1,112 @@
+V029: variations-and-grounds-bach-johann-sebastian-partita-no2-bwv1004-5-chaconne, measure 129, time 388 (quarter notes from the start)
+judging point: time 412 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: I64
+chord to judge: IV2 in g (G minor), as a Roman numeral
+
+THE BEGINNING OF THE PIECE, its first 8 bars
+--- expert (main)
+m0          0.00   d: i [Dm]
+m1          2.00   d: iiø2 [Edm7]
+m1          3.00   d: V65 [AMm7]
+m2          5.00   d: i [Dm]
+m2          6.00   d: VI [BbM]
+m3          8.00   d: iv [Gm]
+m3          9.00   d: i64 [Dm]
+m3         10.00   d: viio [C#d]
+m4         11.00   d: i [Dm]
+m5         14.00   d: iiø2 [Edm7]
+m5         15.00   d: V65 [AMm7]
+m6         17.00   d: i [Dm]
+m6         18.00   d: VI [BbM]
+m7         20.00   d: iv [Gm]
+m7         21.00   d: V7 [AMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m0 0: D4 F4 A4
+  m0 1.5: A4 [D4 F4]
+  m1 2: D4 G4 Bb4 E5
+  m1 3: C#4 G4 A4 E5
+  m1 4.5: E5 [C#4 G4 A4]
+  m2 5: D4 F4 A4 F5
+  m2 6: Bb3 F4 D5
+  m2 7.5: C5 [Bb3 F4]
+  m3 8: G3 G4 Bb4
+  m3 9: A3 F4 A4
+  m3 10: C#4 G4
+  m3 10.25: F4 [C#4]
+  m3 10.5: E4 [C#4]
+  m3 10.75: F4 [C#4]
+  m4 11: D4 G4
+  m4 11.25: E4 [D4]
+  m4 11.5: F4
+  m4 11.75: D4
+  m4 12: D4 F4 A4
+  m4 13.5: A4 [D4 F4]
+  m5 14: D4 G4 Bb4 E5
+  m5 15: C#4 G4 A4 E5
+  m5 16.5: E5 [C#4 G4 A4]
+  m6 17: D4 F4 A4 F5
+  m6 18: Bb3 F4 D5
+  m6 19.5: D5 [Bb3 F4]
+  m7 20: G3 E4 D5 Bb5
+  m7 21: A3 E4 C#5 A5
+  m7 21.75: G5
+  m7 21.875: F5
+  m7 22: G5
+  m7 22.75: E5
+
+THE MUSIC AROUND THE MOMENT
+--- expert (main)
+m127      380.00   d: iv [Gm]
+m127      381.00   d: i64 [Dm]
+m127      382.00   d: V7 [AMm7]
+m128      383.00   d: i [Dm]
+m128      384.00   d: I [DM]
+m128      385.50   C: V7 [GMm7]
+m129      387.00   C: I64 [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m127 380: G3 G4 D5 Bb5
+  m127 381: A3 F4 D5 A5
+  m127 382: A3 E4 C#5 G5
+  m128 383: D4 A4 D5 G5
+  m128 384: D4 A4 D5 F#5
+  m128 385: C4
+  m128 385.5: F5
+  m129 386: G4 D5 F5
+  m129 387: G4 C5 E5
+  m129 388: Bb3   <== the moment
+  m129 388.5: Eb5
+  m130 389: A3 F4 Eb5
+  m130 390: Bb3 F4 D5
+  m130 391: A3
+  m130 391.5: D5
+  m131 392: G#3
+  m131 392.5: D5
+  m131 393: A3 E4 C#5
+  m131 394.5: D5 [A3 E4]
+  m132 395: D4 D5
+  m132 396: D4 F#4
+  m132 397.5: G4 [D4]
+  m133 398: C#4 E4
+  m133 399: A3 F#4
+  m133 400.5: G4 [A3]
+  m133 400.75: A4 [A3]
+  m134 401: B3 D4
+  m134 402: G3 E4
+  m134 403.5: F#4 [G3]
+  m134 403.75: G4 [G3]
+  m135 404: A3 F#4
+  m135 404.5: E4 [A3]
+  m135 405: C#4 E4
+  m135 406.5: A4 [C#4]
+  m136 407: D4 F#4
+  m136 408: D4 F#4 B4
+  m136 408.5: A4 [D4 F#4]
+  m136 409: G4 [D4 F#4]
+  m136 409.5: D4 F#4
+  m137 410: C#4 E4
+  m137 410.5: B3 [E4]
+  m137 411: A3 F#4
+  m137 411.25: G4 [A3]
+  m137 411.5: A4 [A3]
+  m137 411.75: G4 [A3]
+  m137 412: F#4 [A3]   (last onset heard by the judging point)

@@ -1,0 +1,154 @@
+V008: openscore-liedercorpus-mayer-emilie-3-lieder-op-7-3-wenn-der-abendstern-die-rosen, measure 25, time 97 (quarter notes from the start)
+judging point: time 121 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Ab: I64
+chord to judge: IV64 in Eb (E-flat major), as a Roman numeral
+
+THE BEGINNING OF THE PIECE, its first 8 bars
+--- expert (main)
+m0          0.00   Ab: I [AbM]
+m1          3.00   Ab: I6 [AbM]
+m2          5.00   Ab: iv7 [Dbmm7]
+m2          6.00   Ab: ii6 [Bbm]
+m3          9.00   Ab: V7 [EbMm7]
+m4         13.00   Ab: I [AbM]
+m5         19.00   Ab: I6 [AbM]
+m6         21.00   Ab: ii6 [Bbm]
+m7         25.00   Ab: V [EbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m0 0: Eb4
+  m0 0.5: Ab4
+  m1 1: Ab2 Ab3 C5
+  m1 1.33333: Ab3 C4 Eb4 [C5]
+  m1 1.66667: Ab3 C4 Eb4 [C5]
+  m1 2: Ab3 C4 Eb4 C5
+  m1 3: C3 Eb5
+  m1 3.33333: C4 Eb4 Ab4 [Eb5]
+  m1 3.66667: C4 Eb4 Ab4 [Eb5]
+  m1 4: C4 Eb4 Ab4 Db5
+  m1 4.5: C5 [C4 Eb4 Ab4]
+  m2 5: Db3 C5
+  m2 5.33333: Db4 F4 [C5]
+  m2 5.66667: Db4 F4 [C5]
+  m2 6: Db4 F4 [C5]
+  m2 6.33333: Bb4 [Db4 F4]
+  m2 6.66667: Db5 [Db4 F4]
+  m2 7: Db3 F4
+  m2 7.33333: Db4 F4 [F4]
+  m2 7.66667: Db4 F4 [F4]
+  m2 8: Db4 F4 Bb4
+  m2 8.75: Ab4 [Db4 F4]
+  m3 9: Eb2 Ab4
+  m3 9.33333: Eb3 Db4 F4 [Ab4]
+  m3 9.66667: Eb3 Db4 F4 [Eb3 Db4 F4 Ab4]
+  m3 9.75: G4 [Eb3 Db4 F4]
+  m3 10: Eb3 Db4 F4 C5
+  m3 10.75: Bb4 [Eb3 Db4 F4]
+  m3 11: Eb2 Db5
+  m3 11.3333: Eb3 Db4 F4 [Db5]
+  m3 11.6667: Eb3 Db4 F4 [Db5]
+  m3 11.75: C5 [Eb3 Db4 F4]
+  m3 12: Eb3 Db4 F4 F5 [Eb3 Db4 F4]
+  m3 12.75: Eb5 [Eb3 Db4 F4]
+  m4 13: Ab2 Eb3 Bb3 Db4 G4
+  m4 15: Ab3 C4 Ab4 [Ab2 Eb3]
+  m4 16: Eb4
+  m4 16.5: Ab4
+  m5 17: Ab2 C5
+  m5 17.3333: Eb3 [Ab2 C5]
+  m5 17.6667: Ab3 [Ab2 C5]
+  m5 18: Eb3 C5 [Ab2 Ab3]
+  m5 18.3333: Eb4 [Ab2 Eb3 Ab3 C5]
+  m5 18.6667: C4 [Ab2 Eb3 Ab3 C5]
+  m5 19: C3 Eb5
+  m5 19.3333: Eb3 [C3 Eb5]
+  m5 19.6667: Ab3 [C3 Eb5]
+  m5 20: Eb3 Db5 Eb5 [C3 Ab3]
+  m5 20.3333: Ab4 [C3 Eb3 Ab3 Db5]
+  m5 20.5: C5 [C3 Eb3 Ab3 Ab4]
+  m5 20.6667: Eb4 [C3 Eb3 Ab3 C5]
+  m6 21: Db3 C5
+  m6 21.3333: F3 [Db3 C5]
+  m6 21.6667: Bb3 [Db3 C5]
+  m6 22: F3 Bb4 [Db3 Bb3 C5]
+  m6 22.3333: F4 Bb4 [Db3 F3 Bb3]
+  m6 22.6667: Db4 Db5 [Db3 F3 Bb3]
+  m6 23: Db3 F4
+  m6 23.3333: F3 [Db3 F4]
+  m6 23.6667: Bb3 [Db3 F4]
+  m6 24: F3 Bb4 [Db3 Bb3]
+  m6 24.3333: F4 [Db3 F3 Bb3 Bb4]
+  m6 24.6667: Db4 [Db3 F3 Bb3 Bb4]
+  m6 24.75: Ab4 [Db3 F3 Bb3 Db4]
+  m7 25: Eb3 Ab4
+  m7 25.3333: C4 Ab4 [Eb3 Ab4]
+  m7 25.6667: Bb3 G4 [Eb3 Ab4]
+  m7 25.75: G4 [Eb3 Bb3 G4]
+  m7 26: Eb2 C5 [Eb3]
+  m7 26.3333: Eb4 C5 [Eb2 Eb3 C5]
+  m7 26.6667: Db4 Bb4 [Eb2 Eb3 C5]
+  m7 26.75: Bb4 [Eb2 Eb3 Db4 Bb4]
+  m7 27: Eb3 Db5 [Eb2]
+  m7 27.3333: F4 Db5 [Eb2 Eb3 Db5]
+  m7 27.6667: Eb4 C5 [Eb2 Eb3 Db5]
+  m7 27.75: C5 [Eb2 Eb3 Eb4 C5]
+  m7 28: Eb3 F5 [Eb2]
+  m7 28.3333: F4 Db5 [Eb2 Eb3 F5]
+  m7 28.6667: Eb4 C5 [Eb2 Eb3 F5]
+  m7 28.75: Eb5 [Eb2 Eb3 Eb4 C5]
+
+THE MUSIC AROUND THE MOMENT
+--- expert (main)
+m23        89.00   Ab: I64 [AbM]
+m23        92.00   Ab: Ger65/vi [BGer+6]
+m24        93.00   Ab: V/vi [CM]
+m24        95.00   Ab: ii6 [Bbm]
+m25        97.00   Ab: I64 [AbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m23 89: Eb3 C4 Bb4
+  m23 89.3333: Eb4 [Eb3 Bb4]
+  m23 89.6667: Ab4 [Eb3 Bb4]
+  m23 90: Ab4 C5 [Eb3]
+  m23 90.3333: G4 Ab4 [Eb3]
+  m23 90.6667: Eb4 F4 [Eb3]
+  m23 91: Eb3 C4 Eb4
+  m23 91.3333: F4 [Eb3]
+  m23 91.6667: G4 [Eb3]
+  m23 92: Db3 F4 Ab4
+  m23 92.3333: Bb4 [Db3 F4]
+  m23 92.6667: B4 [Db3 F4]
+  m24 93: C3 E4 C5
+  m24 93.3333: G4 [C3 C5]
+  m24 93.6667: E4 [C3 C5]
+  m24 94: C5 [C3]
+  m24 94.3333: G4 [C3]
+  m24 94.6667: E4 [C3]
+  m24 95: Db3 Db4 F4 Bb4
+  m24 95.3333: Ab4 [Db3 Db4 F4 Bb4]
+  m24 95.6667: G4 [Db3 Db4 F4 Bb4]
+  m24 96: Bb4 [Db3 Db4 F4 Bb4]
+  m24 96.3333: Ab4 [Db3 Db4 F4 Bb4]
+  m24 96.6667: F4 [Db3 Db4 F4 Bb4]
+  m25 97: Eb3 C4 F4   <== the moment
+  m25 97.3333: Eb4 [Eb3 F4]
+  m25 97.6667: Ab4 [Eb3 F4]
+  m25 98: Eb4 C5 [Eb3]
+  m25 98.3333: Ab4 [Eb3 Eb4]
+  m25 98.5: Eb4 [Eb3 Ab4]
+  m25 98.6667: Eb4 [Eb3 Eb4]
+  m25 99: Eb2 C4 Eb4
+  m25 99.3333: Ab3 [Eb2 Eb4]
+  m25 99.6667: Eb4 [Eb2 Eb4]
+  m25 100: Ab3 B3 D4 F4 [Eb2]
+  m25 100.5: G3 Bb3 Db4 G4 [Eb2]
+  m26 101: Ab2 Ab3 C4 Ab4
+  m26 101.5: Eb3 Eb4 C5 [Ab4]
+  m26 102: D4 B4 [Eb3]
+  m26 102.5: Db4 Bb4 [Eb3]
+  m26 103: C4 Ab4 [Eb3]
+  m26 103.5: C4 Eb4 [Eb3]
+  m26 104: B3 D4 F4 [Eb3]
+  m26 104.5: Bb3 Db4 G4 [Eb3]
+  m27 105: Ab2 Eb3 Bb3 Db4 G4
+  m27 107: Ab3 C4 Ab4 [Ab2 Eb3]
+  m27 108: Eb4
+  m27 108.5: Ab4   (last onset heard by the judging point)

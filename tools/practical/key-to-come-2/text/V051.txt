@@ -1,0 +1,47 @@
+V051: openscore-liedercorpus-brahms-johannes-marienlieder-op-22-3-marias-wallfahrt, measure 1, time 4 (quarter notes from the start)
+judging point: time 28 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: V
+chord to judge: I in Bb (B-flat major), as a Roman numeral
+
+--- expert (main)
+m0          0.00   c: III+6 [Eba]
+m1          1.00   c: i [Cm]
+m1          2.00   Eb: I6 [EbM]
+m1          3.00   Eb: IV [AbM]
+m1          4.00   Eb: V [BbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m0 0: G3 Eb4 G4
+  m0 0.5: D4 F4 [G3 G4]
+  m1 1: C3 C4 Eb4 C5
+  m1 2: G3 Bb3 Bb4 Eb5
+  m1 3: Ab3 Eb4 Ab4 C5
+  m1 4: Bb3 D4 F4 Bb4   <== the moment
+  m2 5: Eb3 Eb4 G4
+  m2 5.5: Ab4 [Eb3 Eb4 G4]
+  m2 6: Bb3 D4 F4 Bb4
+  m2 6.5: C4 Eb4 [Bb3 Bb4]
+  m2 7: Bb3 D4 [Bb3 Bb4]
+  m2 8: Ab3 Eb4 C5
+  m3 9: G3 Bb3 Eb4 Bb4
+  m3 9.5: F3 Bb3 D4 Ab4 [Bb3]
+  m3 10: Eb3 Bb3 Eb4 G4
+  m3 11: F3 Bb3 C4 F4
+  m3 11.5: G3 [F3 C4 F4]
+  m3 12: F3 A3 C4 Eb4
+  m4 13: Bb2 Bb3 D4
+  m4 15: Ab3 C4 Eb4 C5
+  m4 16: D4 F4 [Ab3 C5]
+  m5 17: G3 Eb4 G4 Bb4
+  m5 17.5: G3 Eb4 C5 [G3 Eb4 G4]
+  m5 18: F3 F4 Bb4 D5
+  m5 19: Eb3 G4 Bb4 Eb5
+  m5 20: F3 F4 Bb4 C5
+  m5 20.5: A4 [F3 F4 C5]
+  m6 21: Bb3 F4 Bb4 D5
+  m6 22: G3 Bb3 Bb4 Eb5
+  m6 23: F3 C4 A4 F5
+  m7 25: Bb2 Bb3 F4 D5
+  m7 26: C3 G3 E4 C5
+  m7 26.5: Bb4 [C3 G3 E4]
+  m7 27: C3 G3 E4 C5
+  m7 28: D3 F#3 D4 A4   (last onset heard by the judging point)

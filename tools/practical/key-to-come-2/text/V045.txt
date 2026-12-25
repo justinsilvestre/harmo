@@ -1,0 +1,94 @@
+V045: openscore-liedercorpus-brahms-johannes-marienlieder-op-22-1-der-englische-gruss, measure 47, time 141 (quarter notes from the start)
+judging point: time 165 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: ii
+chord to judge: iv in c (C minor), as a Roman numeral
+
+THE BEGINNING OF THE PIECE, its first 8 bars
+--- expert (main)
+m0          0.00   Eb: V [BbM]
+m1          1.00   Eb: I6 [EbM]
+m1          2.00   Eb: V [BbM]
+m1          3.00   Eb: I [EbM]
+m2          4.00   Eb: V43 [BbMm7]
+m2          5.00   Eb: I [EbM]
+m2          6.00   Eb: IV6 [AbM]
+m3          7.00   Eb: V [BbM]
+m3          8.00   Eb: vi [Cm]
+m3          9.00   Eb: ii6 [Fm]
+m4         10.00   Eb: I6 [EbM]
+m4         11.00   Eb: V7 [BbMm7]
+m4         12.00   Eb: vi [Cm]
+m5         13.00   Eb: ii65 [Fmm7]
+m5         13.50   Eb: V2 [BbMm7]
+m5         14.00   Eb: I [EbM]
+m5         15.00   Eb: V [BbM]
+m6         16.00   Eb: I6 [EbM]
+m6         17.00   Eb: V [BbM]
+m6         18.00   Eb: I [EbM]
+m7         19.00   Eb: V43 [BbMm7]
+m7         20.00   Eb: I [EbM]
+m7         21.00   Eb: IV6 [AbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m0 0: Bb3
+  m1 1: G3 Eb4
+  m1 2: Bb3 F4
+  m1 3: Eb4 G4 Eb5
+  m2 4: F4 Ab4 Bb4
+  m2 5: Eb4 G4
+  m2 5.5: D4 F4 [G4]
+  m2 6: C4 Eb4 Ab4
+  m3 7: Bb3 D4 F4 Bb4
+  m3 8: C4 Eb4 G4
+  m3 8.5: Bb3 D4 [Eb4 G4]
+  m3 9: Ab3 C4 F4 Ab4
+  m4 10: G3 Bb3 G4 Bb4
+  m4 10.5: Ab3 C4 [G4 Bb4]
+  m4 11: Bb3 D4 F4 Ab4
+  m4 12: C4 Eb4 G4
+  m5 13: Ab3 C4 Eb4 F4
+  m5 13.5: Bb3 D4 [Ab3 F4]
+  m5 14: Eb3 G3 Eb4
+  m5 15: Bb3
+  m6 16: G3 Eb4
+  m6 17: Bb3 F4
+  m6 18: Eb4 G4 Eb5
+  m7 19: F4 Ab4 Bb4
+  m7 20: Eb4 G4
+  m7 20.5: D4 F4 [G4]
+  m7 21: C4 Eb4 Ab4
+
+THE MUSIC AROUND THE MOMENT
+--- expert (main)
+m45       133.00   C: I [CM]
+m45       134.00   C: I6 [CM]
+m45       135.00   C: V [GM]
+m46       136.00   C: I [CM]
+m46       137.00   C: IV [FM]
+m46       138.00   C: V [GM]
+m47       139.00   C: I [CM]
+m47       141.00   Eb: ii [Fm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m45 133: C4 G4 C5 E5
+  m45 134: E3 C5 [G4]
+  m45 135: G3 B4 D5 [G4]
+  m46 136: C4 C5 E5 [G4]
+  m46 137: F3 A4 F5 [C5]
+  m46 138: G3 G4 B4 D5
+  m47 139: C4 G4 C5 E5
+  m47 141: F3 F4 Ab4 C5   <== the moment
+  m48 142: Ab3 Eb4 Ab4 C5
+  m48 143: Bb3 D4 F4 Bb4
+  m48 144: C4 Eb4 G4
+  m49 145: F3 C4 F4 Ab4
+  m49 146: G3 Bb3 D4 G4
+  m49 147: Ab3 C4 Eb4
+  m50 148: Db4 F4
+  m50 149: Db4 F4 Ab4 [Db4]
+  m50 149.5: C4 [Db4 F4 Ab4]
+  m50 150: Bb3 D4 F4 Bb4
+  m50 150.5: Ab3 [D4 F4 Bb4]
+  m51 151: G3 G4 Bb4 Eb5
+  m51 152: Ab3 C5 [G4 Eb5]
+  m51 153: Bb3 F4 Bb4 D5
+  m51 153.5: Ab4 [Bb3 F4 D5]
+  m52 154: Eb3 Eb4 G4 Eb5   (last onset heard by the judging point)

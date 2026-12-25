@@ -1,0 +1,82 @@
+V049: openscore-liedercorpus-reichardt-louise-zwolf-gesange-op-3-11-an-maria-aus-novalis-geistlichen-liedern, measure 4, time 12 (quarter notes from the start)
+judging point: time 36 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: V7
+chord to judge: I in Bb (B-flat major), as a Roman numeral
+
+--- expert (main)
+m1          0.00   Eb: I [EbM]
+m3          5.50   Eb: V7 [BbMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m1 0: G4
+  m1 0.5: G4
+  m1 1: Ab4
+  m2 1.5: Eb2 Eb3 G3 Bb4
+  m2 2: Bb3 [Eb2 Eb3 Bb4]
+  m2 2.5: Eb4 [Eb2 Eb3 Bb4]
+  m2 3: Bb3 Bb4 [Eb2 Eb3]
+  m2 3.5: Eb2 Eb3 G3 Bb4
+  m2 4: Bb3 [Eb2 Eb3 Bb4]
+  m2 4.5: Eb4 [Eb2 Eb3 Bb4]
+  m2 5: Bb3 Eb4 [Eb2 Eb3]
+  m3 5.5: Bb1 Bb2 Ab3 Eb4
+  m3 6: Bb3 [Bb1 Bb2 Eb4]
+  m3 6.5: D4 [Bb1 Bb2]
+  m3 7: Bb3 [Bb1 Bb2 D4]
+  m3 7.5: Bb1 Bb2 Ab3
+  m3 8: Bb3 Ab4 [Bb1 Bb2]
+  m3 8.5: D4 F4 [Bb1 Bb2]
+  m3 9: Bb3 Eb4 [Bb1 Bb2]
+  m4 9.5: Bb1 Bb2 Ab3 Eb4
+  m4 10: D4 [Bb1 Bb2 Eb4]
+  m4 10.5: D4 F4 [Bb1 Bb2]
+  m4 11: Bb3 C5 [Bb1 Bb2]
+  m4 11.5: Bb1 Bb2 Ab3 C5
+  m4 12: D4 [Bb1 Bb2 C5]   <== the moment
+  m4 12.5: F4 Bb4 [Bb1 Bb2]
+  m4 13: Bb3 Ab4 [Bb1 Bb2]
+  m5 13.5: Eb2 Eb3 G3 G4
+  m5 14: Bb3 [Eb2 Eb3 G4]
+  m5 14.5: Eb4 [Eb2 Eb3 G4]
+  m5 15: Bb3 [Eb2 Eb3 G4]
+  m5 15.5: Eb2 Eb3 G3
+  m5 16: C4 G4 [Eb2 Eb3]
+  m5 16.5: Eb4 G4 [Eb2 Eb3]
+  m5 17: C4 A4 [Eb2 Eb3]
+  m6 17.5: D3 D4 Bb4
+  m6 18: F4 [D3 Bb4]
+  m6 18.5: Bb4 [D3 Bb4]
+  m6 19: F4 Bb4 [D3]
+  m6 19.5: D3 F4 B4
+  m6 20: Ab4 [D3 B4]
+  m6 20.5: B4 [D3 B4]
+  m6 21: Ab4 B4 [D3]
+  m7 21.5: Eb3 Eb4 D5
+  m7 22: G4 [Eb3 D5]
+  m7 22.5: C5 [Eb3]
+  m7 23: G4 [Eb3 C5]
+  m7 23.5: C3 Eb4
+  m7 24: G4 C5 [C3]
+  m7 24.5: C5 D5 [C3]
+  m7 25: G4 Eb5 [C3]
+  m8 25.5: F3 D4 F4
+  m8 26: F4 [F3 F4]
+  m8 26.5: Bb4 [F3 F4]
+  m8 27: F4 [F3]
+  m8 27.5: F3 C4 F4
+  m8 28: Eb4 [F3 F4]
+  m8 28.5: G4 A4 [F3]
+  m8 29: Eb4 A4 [F3]
+  m9 29.5: Bb2 D4 Bb4
+  m9 30: F4 [Bb2 Bb4]
+  m9 30.5: Bb4 [Bb2 Bb4]
+  m9 31: F4 [Bb2 Bb4]
+  m9 31.5: Bb2 D4
+  m9 32: F4 [Bb2]
+  m9 32.5: Bb4 [Bb2]
+  m9 33: F4 [Bb2 Bb4]
+  m10 33.5: Eb3 Db4 Db5
+  m10 34: G4 [Eb3 Db5]
+  m10 34.5: Bb4 [Eb3 Db5]
+  m10 35: G4 Bb4 [Eb3]
+  m10 35.5: Eb3 Db4 G4
+  m10 36: G4 Ab4 [Eb3]   (last onset heard by the judging point)

@@ -1,0 +1,115 @@
+V063: openscore-liedercorpus-brahms-johannes-marienlieder-op-22-5-ruf-zur-maria, measure X1, time 78 (quarter notes from the start)
+judging point: time 102 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: I
+chord to judge: i in Bb (B-flat major), as a Roman numeral
+
+THE BEGINNING OF THE PIECE, its first 8 bars
+--- expert (main)
+m0          0.00   Bb: I [BbM]
+m1          2.00   Bb: I6 [BbM]
+m1          3.00   Bb: V43 [FMm7]
+m1          4.00   Bb: I [BbM]
+m1          5.00   Bb: V6 [FM]
+m1          6.00   Bb: vi7 [Gmm7]
+m2          7.00   Bb: V7 [FMm7]
+m2          9.00   Bb: I64 [BbM]
+m2         10.00   Bb: V [FM]
+m2         12.00   Bb: I64 [BbM]
+m3         13.00   Bb: V7 [FMm7]
+m3         15.00   Bb: I64 [BbM]
+m3         16.00   Bb: V [FM]
+m3         18.00   Bb: V7 [FMm7]
+m4         19.00   g: V6 [DM]
+m4         20.00   g: V43 [DMm7]
+m4         21.00   g: i [Gm]
+m4         22.00   g: V6 [DM]
+m4         24.00   Bb: V7 [FMm7]
+m5         25.00   Bb: I64 [BbM]
+m5         27.00   Bb: V7 [FMm7]
+m5         28.00   Bb: I64 [BbM]
+m5         29.00   Bb: V [FM]
+m5         30.00   Bb: vi2 [Gmm7]
+m6         31.00   Bb: V7 [FMm7]
+m6         33.00   Bb: I64 [BbM]
+m6         34.00   Bb: V7 [FMm7]
+m6         36.00   Bb: I64 [BbM]
+m7         37.00   F: V43 [CMm7]
+m7         40.00   F: iii [Am]
+m7         42.00   F: I6 [FM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m0 0: Bb3 D4 F4
+  m1 1: Bb3 D4 F4 Bb4
+  m1 2: D4 F4 G4 [F4]
+  m1 3: C4 Eb4 F4 A4
+  m1 4: Bb3 D4 F4 Bb4
+  m1 5: A3 C4 C5 [F4]
+  m1 6: G3 Bb3 F4 D5
+  m2 7: F3 A3 F4 Eb5
+  m2 8: C5 [F3 A3 Eb5]
+  m2 9: F3 Bb3 Bb4 D5
+  m2 10: F3 C4 Eb4 C5
+  m2 11: G4 [F3 Eb4 C5]
+  m2 12: D4 F4 Bb4 [F3]
+  m3 13: F3 C4 Eb4 A4
+  m3 14: C4 Eb4 [F3 A4]
+  m3 15: F3 Bb3 D4 Bb4
+  m3 16: F3 Bb3 C4 F4
+  m3 17: G3 [F3 C4 F4]
+  m3 18: F3 A3 C4 Eb4
+  m4 19: F#3 A3 D4
+  m4 20: A3 C4 [D4]
+  m4 21: G3 Bb3 [D4]
+  m4 22: F#3 A3 D4
+  m4 24: F3 A3 Eb4 F4
+  m5 25: F3 Bb3 D4 Bb4
+  m5 26: D4 F4 G4 [F3]
+  m5 27: F3 C4 Eb4 A4
+  m5 28: F3 Bb3 D4 Bb4
+  m5 29: A3 C4 C5 [F3]
+  m5 30: F3 G3 Bb3 D5
+  m6 31: F3 A3 Eb5
+  m6 32: Gb4 [F3 A3 Eb5]
+  m6 33: F3 Bb3 F4 D5
+  m6 34: F3 C4 Eb4 C5
+  m6 35: G4 [F3 Eb4 C5]
+  m6 36: F3 D4 F4 Bb4
+  m7 37: G3 C4 E4 Bb4
+  m7 38: F4 [G3 C4 Bb4]
+  m7 38.5: C5 [G3 C4 F4]
+  m7 39: G3 E4 Bb4 C5
+  m7 40: A3 E4 A4 C5
+  m7 41: G4 [A3 A4 C5]
+  m7 42: A3 F4 A4 C5
+
+THE MUSIC AROUND THE MOMENT
+--- expert (main)
+m12        70.00   Bb: iii6 [Dm]
+m12        72.00   Bb: V7 [FMm7]
+m13        73.00   Bb: I [BbM]
+m13        74.00   Bb: IV64 [EbM]
+m13        76.00   Bb: I [BbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m12 70: F3 F4 A4 D5
+  m12 72: Eb4 C5 [F3 A4]
+  m13 73: Bb3 D4 F4 Bb4
+  m13 74: Eb4 G4 [Bb3 Bb4]
+  m13 75: C4 Eb4 [Bb3 Bb4]
+  m13 76: D4 F4 [Bb3 Bb4]
+  mX1 78: Bb3 Bb4   <== the moment
+  m14 79: A3 A4
+  m14 80: C#4 [A3 A4]
+  m14 81: A3 B3 D4 A4
+  m14 82: A3 C#4 E4 A4
+  m14 83: D4 F4 [A3 A4]
+  m14 84: A3 E4 G4 A4
+  m15 85: A3 C#4 E4 A4
+  m15 87: A3 C4 Eb4 A4
+  m15 88: Bb3 D4 A4
+  m15 90: G4 [Bb3 D4]
+  m16 91: G3 Bb3 D4 Bb4
+  m16 93: G3 Bb3 D4 Bb4
+  m16 94: C3 C4 E4 A4
+  m16 96: C3 Bb3 E4 G4
+  m17 97: F3 Bb3 E4 G4
+  m17 100: F3 A3 F4 A4
+  m17 102: Eb3 Eb4 Eb5   (last onset heard by the judging point)

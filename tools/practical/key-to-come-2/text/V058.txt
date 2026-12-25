@@ -1,0 +1,145 @@
+V058: early-choral-bach-johann-sebastian-chorales-371, measure 10, time 35 (quarter notes from the start)
+judging point: time 59 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: G: I6
+chord to judge: IV6 in D (D major), as a Roman numeral
+
+--- expert (main)
+m0          0.00   e: i [Em]
+m1          1.00   b: V2 [F#Mm7]
+m1          2.00   b: i6 [Bm]
+m1          2.50   b: viio6 [A#d]
+m1          3.00   b: i [Bm]
+m1          3.50   b: VI6 [GM]
+m1          4.00   b: iiø2 [C#dm7]
+m1          4.50   b: V65 [F#Mm7]
+m2          5.00   b: i [Bm]
+m2          5.50   b: VI [GM]
+m2          6.00   b: iiø65 [C#dm7]
+m2          6.50   b: V7 [F#Mm7]
+m2          7.00   b: I [BM]
+m2          8.00   e: V6 [BM]
+m2          8.50   e: V65 [BMm7]
+m3          9.00   e: i [Em]
+m3          9.50   e: VI6 [CM]
+m3         10.00   e: iiø7 [F#dm7]
+m3         10.50   e: V43 [BMm7]
+m3         11.00   e: i6 [Em]
+m3         11.50   e: V43 [BMm7]
+m3         12.00   e: i6 [Em]
+m4         13.00   e: V [BM]
+m4         14.50   e: V7 [BMm7]
+m4         15.00   e: i [Em]
+m6         19.00   e: iv6 [Am]
+m6         20.00   e: IV6 [AM]
+m6         20.50   e: V65 [BMm7]
+m7         21.00   e: i [Em]
+m7         22.00   e: iv6 [Am]
+m7         23.00   e: V [BM]
+m7         24.50   e: V2 [BMm7]
+m8         25.00   e: i6 [Em]
+m8         25.50   e: i [Em]
+m8         26.00   e: V6/III [DM]
+m8         26.50   e: V64/III [DM]
+m8         27.00   b: IV6 [EM]
+m8         27.50   b: ii [C#m]
+m8         28.00   b: V6 [F#M]
+m8         28.50   b: V7 [F#Mm7]
+m9         29.00   b: i [Bm]
+m9         29.50   b: VI [GM]
+m9         30.00   b: iiø65 [C#dm7]
+m9         30.50   b: V [F#M]
+m9         31.00   b: i [Bm]
+m9         32.00   G: viio6/V [C#d]
+m10        33.00   G: V [DM]
+m10        33.50   G: V7 [DMm7]
+m10        34.00   G: I [GM]
+m10        35.00   G: I6 [GM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m0 0: E3 E4 G4 B4
+  m0 0.5: D4 [E3 G4 B4]
+  m1 1: E3 C#4 F#4 A#4
+  m1 2: D3 D4 B4 [F#4]
+  m1 2.5: C#3 E4 A#4 C#5
+  m1 3: B2 F#4 B4 D5
+  m1 3.5: B3 G4 A#4 [D5]
+  m1 3.75: B4 [B3 G4 D5]
+  m1 4: C#5 E5 [B3 G4]
+  m1 4.5: A#3 F#4 [C#5 E5]
+  m2 5: B3 F#4 C#5 D5
+  m2 5.5: G3 B3 B4 [D5]
+  m2 6: E3 C#4 C#5 [B4]
+  m2 6.25: D4 [E3 B4 C#5]
+  m2 6.5: F#3 E4 A#4 [C#5]
+  m2 7: B2 E4 F#4 B4
+  m2 7.5: D#4 [B2 F#4 B4]
+  m2 8: D#3 B3 F#4 B4
+  m2 8.5: A4 [D#3 B3 F#4]
+  m3 9: E3 B3 F#4 G4
+  m3 9.5: C4 E4 [E3 G4]
+  m3 10: F#3 A4 [C4 E4]
+  m3 10.5: B3 D#4 [F#3 A4]
+  m3 10.75: A3 C#4 [F#3 A4]
+  m3 11: G3 B3 B4
+  m3 11.5: F#3 D#4 A4 [B3]
+  m3 12: G3 B3 E4 G4
+  m3 12.5: A3 [B3 E4 G4]
+  m4 13: B3 E4 F#4
+  m4 13.5: D#4 E4 [B3]
+  m4 13.75: C#4 [B3 E4]
+  m4 14: B2 D#4 F#4 [B3]
+  m4 14.5: A3 [B2 D#4 F#4]
+  m4 15: E3 G3 B3 E4
+  m6 17: E3 G3 B3 E4
+  m6 17.5: A3 F#4 [E3 B3]
+  m6 18: B3 E4 G4 [E3]
+  m6 18.5: D3 [B3 E4 G4]
+  m6 19: C3 E3 E4 A4
+  m6 19.5: B2 [E3 E4 A4]
+  m6 20: C#3 A3 E4 [E4]
+  m6 20.5: D#3 B3 F#4 [A3]
+  m7 21: E3 G3 B3 G4
+  m7 21.5: D3 A3 C4 [G4]
+  m7 21.75: B3 D4 [D3 G4]
+  m7 22: C3 C4 E4 A4
+  m7 23: B2 F#3 D#4 B4
+  m7 24: B3 D#4 F#4 B4
+  m7 24.5: A3 [D#4 F#4 B4]
+  m8 25: G3 E4 B4 E5
+  m8 25.5: F#3 F#4 [B4 E5]
+  m8 25.75: E3 G4 [B4 E5]
+  m8 26: F#3 A4 D5
+  m8 26.5: A3 F#4 [A4 D5]
+  m8 27: G#3 B3 B4 E5
+  m8 27.5: C#4 E4 G#4 [E5]
+  m8 28: A#3 C#4 C#5 F#5
+  m8 28.5: F#3 B3 E5 [C#5]
+  m8 28.75: A#3 [F#3 C#5 E5]
+  m9 29: B3 C#5 D5
+  m9 29.5: G3 D4 B4 [D5]
+  m9 30: E3 G4 C#5 [B4]
+  m9 30.5: F#3 F#4 A#4 [C#5]
+  m9 31: B2 D4 F#4 B4
+  m9 32: E3 E4 G4 C#5
+  m10 33: D3 A3 F#4 D5
+  m10 33.5: C5 [D3 A3 F#4]
+  m10 34: G2 B3 D4 B4
+  m10 34.5: A2 A3 C5 [D4]
+  m10 35: B2 G3 D4 D5   <== the moment
+  m10 35.5: C3 [G3 D4 D5]
+  m10 36: D3 A4 [G3 D4]
+  m10 36.5: F#3 [D3 D4 A4]
+  m11 37: D3 B3 E4 G4
+  m11 37.5: C#3 [B3 E4 G4]
+  m11 38: D3 A3 F#4 [E4]
+  m11 38.5: F#3 D4 [A3 F#4]
+  m11 39: A3 C#4 E4
+  m12 41: A3 B3 D#4 B4
+  m12 41.5: G3 E4 [B3 B4]
+  m12 42: C#4 E4 A4 [G3]
+  m12 42.5: F#3 D#4 F#4 [A4]
+  m12 43: E3 B3 E4 G4
+  m12 43.5: C3 G3 E4 [G4]
+  m12 44: A2 C4 F#4 [E4]
+  m12 44.5: B2 B3 D#4 [F#4]
+  m12 44.75: A3 [B2 D#4 F#4]
+  m13 45: E3 G#3 B3 E4   (last onset heard by the judging point)

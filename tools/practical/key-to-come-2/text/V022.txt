@@ -1,0 +1,122 @@
+V022: textbooks-aldwell-edward-harmony-and-voice-leading-7, measure 8, time 22.25 (quarter notes from the start)
+judging point: time 46.25 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: ii
+chord to judge: ii in Bb (B-flat major), as a Roman numeral
+
+--- expert (main)
+m1          0.00   Eb: I [EbM]
+m1          2.50   Eb: V65/vi [GMm7]
+m2          3.00   Eb: vi [Cm]
+m2          4.00   Eb: IV [AbM]
+m2          4.50   Eb: V [BbM]
+m2          5.75   Eb: V7 [BbMm7]
+m3          6.00   Eb: I [EbM]
+m3          8.50   Eb: V65/vi [GMm7]
+m4          9.00   Eb: vi [Cm]
+m4         10.00   Eb: IV [AbM]
+m4         10.50   Eb: V [BbM]
+m4         11.50   Eb: V7 [BbMm7]
+m5         12.00   Eb: I [EbM]
+m5         14.50   Eb: V65/vi [GMm7]
+m6         15.00   c: i [Cm]
+m6         17.50   c: V65 [GMm7]
+m7         18.00   c: i [Cm]
+m7         20.50   c: V65 [GMm7]
+m8         21.00   Bb: ii [Cm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m1 0: Eb2 Eb3 G3 Eb4
+  m1 1.25: F3
+  m1 1.3125: Eb3
+  m1 1.375: D3
+  m1 1.4375: Eb3
+  m1 1.5: G3
+  m1 2: Eb3
+  m1 2.5: B2 D4 F4 G4
+  m2 3: C3 C4 Eb4 G4
+  m2 4: Ab2 C4 Eb4 C5
+  m2 4.5: Bb2 Bb3 Eb4 F4
+  m2 5.5: D4 G4 [Bb2 Bb3]
+  m2 5.75: Ab4 [Bb2 Bb3 D4]
+  m3 6: Eb2 Eb3 Bb3 Eb4 G4
+  m3 7.25: F3
+  m3 7.3125: Eb3
+  m3 7.375: D3
+  m3 7.4375: Eb3
+  m3 7.5: G3
+  m3 8: Eb3
+  m3 8.5: B2 D4 F4 G4
+  m4 9: C3 C4 Eb4 G4
+  m4 10: Ab2 C4 Eb4 C5
+  m4 10.5: Bb2 Bb3 Eb4 F4
+  m4 11.5: Ab3 D4 Ab4 [Bb2]
+  m4 11.75: G4 [Bb2 Ab3 D4]
+  m5 12: Eb2 Eb3 G3 Eb4
+  m5 13.25: F3
+  m5 13.3125: Eb3
+  m5 13.375: D3
+  m5 13.4375: Eb3
+  m5 13.5: G3
+  m5 14: Eb3
+  m5 14.5: B2 D4 F4 G4
+  m6 15: C3 C4 Eb4 G4
+  m6 16.25: Ab4
+  m6 16.3125: G4
+  m6 16.375: F#4
+  m6 16.4375: G4
+  m6 16.5: C5
+  m6 17: G4
+  m6 17.5: B3 D4 F4 G4
+  m7 18: C4 Eb4 G4
+  m7 19.25: Ab4
+  m7 19.3125: G4
+  m7 19.375: F#4
+  m7 19.4375: G4
+  m7 19.5: Eb5
+  m7 20: C5
+  m7 20.5: B3 D4 F4 G4
+  m8 21: C4 Eb4 G4
+  m8 22.25: Ab4   <== the moment
+  m8 22.3125: G4
+  m8 22.375: F#4
+  m8 22.4375: G4
+  m8 22.5: G5
+  m8 23: Eb5
+  m8 23.5: C5
+  m9 24: Gb2 Gb3 C4 Eb4 Bb4
+  m9 25.5: F2 F3 A4 [C4 Eb4]
+  m10 27: Bb2 D5
+  m10 27.25: Bb3 [Bb2 D5]
+  m10 27.5: D4 F4 [D5]
+  m10 27.75: Bb3 [D5]
+  m10 28: D4 F4 [D5]
+  m10 28.25: Bb3 [D5]
+  m10 28.5: F3 F5
+  m10 28.75: A3 [F3 F5]
+  m10 29: C4 F4 Eb5
+  m10 29.25: A3 [Eb5]
+  m10 29.5: C4 F4 C5
+  m10 29.75: A3 [C5]
+  m11 30: D3 Bb4
+  m11 30.25: Bb3 [D3 Bb4]
+  m11 30.5: D4 F4 Bb4
+  m11 30.75: Bb3 [Bb4]
+  m11 31: D4 F4 Bb4
+  m11 31.25: Bb3 [Bb4]
+  m11 31.5: A2 B4
+  m11 31.75: C4 C5 [A2]
+  m11 32: Eb4 F4 C5
+  m11 32.25: C4 [C5]
+  m11 32.5: Eb4 F4 C5
+  m11 32.75: C4 [C5]
+  m12 33: Bb2 C#5
+  m12 33.25: Bb3 D5 [Bb2]
+  m12 33.5: D4 F4 D5
+  m12 33.75: Bb3 [D5]
+  m12 34: D4 F4 D5
+  m12 34.25: Bb3 [D5]
+  m12 34.5: F2 F5
+  m12 34.75: A3 Eb5 [F2]
+  m12 35: C4 Eb4 F4
+  m12 35.25: A3
+  m12 35.5: C4 Eb4 F4
+  m12 35.75: A3   (last onset heard by the judging point)

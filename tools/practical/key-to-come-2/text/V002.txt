@@ -1,0 +1,142 @@
+V002: openscore-liedercorpus-schumann-robert-myrthen-op-25-16-ratsel, measure 44, time 174 (quarter notes from the start)
+judging point: time 198 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: B: I64
+chord to judge: vi2 in B (B major), as a Roman numeral
+
+THE BEGINNING OF THE PIECE, its first 8 bars
+--- expert (main)
+m1          0.00   B: I [BM]
+m2          5.00   B: I6 [BM]
+m2          6.00   B: viio6 [A#d]
+m2          7.00   B: V7 [F#Mm7]
+m3          8.00   B: I [BM]
+m3          9.00   B: I6 [BM]
+m3         10.00   B: viio6 [A#d]
+m3         11.00   B: V7 [F#Mm7]
+m4         12.00   B: I [BM]
+m4         13.00   g#: V43 [D#Mm7]
+m4         14.00   g#: i [G#m]
+m4         15.00   g#: iio6 [A#d]
+m5         16.00   g#: i64 [G#m]
+m5         17.00   g#: V [D#M]
+m5         18.00   g#: i [G#m]
+m6         20.00   E: V43 [BMm7]
+m6         21.00   E: V7 [BMm7]
+m6         22.00   E: I [EM]
+m6         23.00   E: I6 [EM]
+m7         24.00   E: V43 [BMm7]
+m7         25.00   E: V7 [BMm7]
+m7         26.00   E: I [EM]
+m7         27.00   E: I6 [EM]
+m8         28.00   E: viio65/vii [C##dd7]
+m8         29.00   E: viio43/vii [C##dd7]
+m8         30.00   B: I64 [BM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m1 0: B1 B2 B3 B4
+  m1 3.5: F#4 [B1 B2 B3 B4]
+  m2 4: B3 F#4
+  m2 4.5: D#4 F#4 [B3 F#4]
+  m2 5: D#4 F#4
+  m2 5.5: F#4 B4 [D#4]
+  m2 6: C#4 A#4
+  m2 6.5: E4 F#4 A#4 [C#4]
+  m2 7: F#3
+  m2 7.5: E4 F#4 [F#3]
+  m3 8: B3 F#4
+  m3 8.5: D#4 F#4 [B3 F#4]
+  m3 9: D#4 F#4
+  m3 9.5: F#4 B4 [D#4]
+  m3 10: C#4 A#4
+  m3 10.5: E4 A#4 C#5 [C#4]
+  m3 11: F#3
+  m3 11.5: E4 F#4 C#5 [F#3]
+  m4 12: B3 D#5
+  m4 12.5: D#4 D#5 [B3 D#5]
+  m4 13: A#3 C#5
+  m4 13.5: D#4 F##4 C#5 [A#3 C#5]
+  m4 14: G#3 B4
+  m4 14.5: D#4 G#4 B4 [G#3 B4]
+  m4 15: C#3 A#4
+  m4 15.5: E4 A#4 [C#3]
+  m5 16: D#3 G#4
+  m5 16.5: B3 D#4 G#4 [D#3 G#4]
+  m5 17: D#2 F##4
+  m5 17.5: A#3 D#4 F##4 [D#2 F##4]
+  m5 18: G#2 G#4
+  m5 18.5: B3 D#4 G#4 [G#2]
+  m5 19: G#3
+  m5 19.5: B3 D#4 G#4 [G#3]
+  m6 20: F#3 A4
+  m6 20.5: B3 D#4 A4 [F#3 A4]
+  m6 21: B2 A4
+  m6 21.5: B3 F#4 A4 [B2]
+  m6 22: E3 G#4
+  m6 22.5: B3 E4 G#4 B4 [E3]
+  m6 23: G#3 [B4]
+  m6 23.5: B3 E4 G#4 [G#3]
+  m6 23.75: E4 [G#3 B3 E4 G#4]
+  m7 24: F#3 A4
+  m7 24.5: B3 D#4 A4 [F#3 A4]
+  m7 25: B2
+  m7 25.5: B3 F#4 A4 [B2]
+  m7 26: E3 G#4
+  m7 26.5: B3 E4 G#4 [E3]
+  m7 27: G#3 G#4
+  m7 27.5: B3 E4 G#4 [G#3]
+  m8 28: E#3 B4
+  m8 28.5: B3 C##4 G#4 [E#3 B4]
+  m8 29: G#3 [B4]
+  m8 29.5: B3 C##4 E#4 B4 [G#3]
+  m8 30: F#3 D#5
+  m8 30.5: B3 D#4 F#4 [F#3 D#5]
+  m8 31: F#2 B4
+  m8 31.5: B3 D#4 F#4 [F#2]
+
+THE MUSIC AROUND THE MOMENT
+--- expert (main)
+m42       166.00   E: I [EM]
+m42       167.00   E: I6 [EM]
+m43       168.00   E: V43 [BMm7]
+m43       169.00   E: V7 [BMm7]
+m43       170.00   E: I [EM]
+m43       171.00   E: I6 [EM]
+m44       172.00   E: viio65/vii [C##dd7]
+m44       173.00   E: viio43/vii [C##dd7]
+m44       174.00   B: I64 [BM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m42 166: E3 G#4
+  m42 166.5: B3 E4 G#4 [E3 G#4]
+  m42 167: G#3 G#4
+  m42 167.5: B3 E4 G#4 [G#3]
+  m43 168: F#3 A4
+  m43 168.5: C#4 E4 A4 B4 [F#3]
+  m43 168.75: C#5 [F#3 C#4 E4 A4]
+  m43 169: B2 B4 [C#4 E4 A4]
+  m43 169.5: D#4 A4 [B2]
+  m43 170: E3 G#4 [D#4 A4]
+  m43 170.5: E4 G#4 [E3 G#4]
+  m43 171: G#3
+  m43 171.5: E4 G#4 [G#3]
+  m44 172: E#3 B4
+  m44 172.5: B3 C##4 G#4 [E#3 B4]
+  m44 173: G#3 [B4]
+  m44 173.5: B3 C##4 E#4 B4 [G#3]
+  m44 174: F#3 D#5   <== the moment
+  m44 174.5: B3 D#4 F#4 [F#3 D#5]
+  m44 175: F#2 B4
+  m44 175.5: B3 D#4 F#4 [F#2]
+  m45 176: F#3 F#4
+  m45 176.5: A#3 C#4 F#4 [F#3 F#4]
+  m45 177: F#2 E4 [F#3]
+  m45 177.5: A#3 C#4 F#4 [F#2 F#3]
+  m45 178: E#2 E#3 G#3 B3 D4
+  m45 178.5: G#4 [E#2 E#3 G#3 B3 D4]
+  m45 179: B4 [E#2 E#3 G#3 B3 D4]
+  m46 180.5: B3 B4
+  m46 181.5: B3 B4
+  m46 182.5: B3 B4
+  m46 183.5: B3 B4 D#5
+  m47 184: F#3 C#4 E4 A#4 F#5
+  m47 185: E5 [F#3 C#4 E4 A#4 F#5]
+  m47 185.5: C#5 [F#3 C#4 E4 A#4 F#5]
+  m47 186: B3 D#4 B4   (last onset heard by the judging point)

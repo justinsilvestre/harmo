@@ -1,0 +1,192 @@
+V042: variations-and-grounds-mozart-wolfgang-amadeus-k353, measure 81, time 241.75 (quarter notes from the start)
+judging point: time 265.75 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: V7 | Eb: V7
+chord to judge: I64 in Bb (B-flat major), as a Roman numeral
+
+THE BEGINNING OF THE PIECE, its first 8 bars
+--- expert (main)
+m0          0.00   Eb: I [EbM]
+m1          1.50   Eb: V65 [BbMm7]
+m1          3.00   Eb: V7 [BbMm7]
+m2          4.50   Eb: I [EbM]
+m3          7.50   Eb: V7 [BbMm7]
+m4         10.50   Eb: I [EbM]
+m4         12.00   Eb: V [BbM]
+m5         13.50   Eb: I64 [EbM]
+m5         15.00   Eb: V7/V [FMm7]
+m6         16.50   Eb: V [BbM]
+m7         19.50   Eb: I64 [EbM]
+m7         21.00   Eb: V7/V [FMm7]
+--- expert (B)
+m0          0.00   Eb: I [EbM]
+m1          1.50   Eb: V65 [BbMm7]
+m1          3.00   Eb: V7 [BbMm7]
+m2          4.50   Eb: I [EbM]
+m3          7.50   Eb: V7 [BbMm7]
+m4         10.50   Eb: I [EbM]
+m4         12.00   Eb: V [BbM]
+m5         13.50   Eb: I64 [EbM]
+m5         15.00   Eb: V7/V [FMm7]
+m6         16.50   Eb: V [BbM]
+m7         19.50   Eb: I64 [EbM]
+m7         21.00   Eb: V7/V [FMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m0 0: Eb3 G4 Bb4
+  m0 0.5: G3 [G4 Bb4]
+  m0 1: Bb3 Eb4 G4
+  m1 1.5: D3 F4 Ab4
+  m1 2: F3 [F4 Ab4]
+  m1 2.5: Bb3 [F4 Ab4]
+  m1 3: Bb2 D4 F4
+  m1 3.5: F3 Eb4 G4
+  m1 4: Bb3 F4 Ab4
+  m2 4.5: Eb3 Eb4 G4
+  m2 5: G3 [Eb4 G4]
+  m2 5.5: Bb3 Eb4 G4
+  m2 6: Eb3 G4 Bb4
+  m2 6.5: G3 [G4 Bb4]
+  m2 7: Bb3 Eb4 G4
+  m3 7.5: Bb2 F4 Ab4
+  m3 8: F3 [F4 Ab4]
+  m3 8.5: Bb3 [F4 Ab4]
+  m3 9: Bb2 Ab3 F4
+  m3 9.5: D3 Bb3 G4
+  m3 10: F3 Ab3 F4
+  m4 10.5: Eb3 G3 Eb4
+  m4 11: G3 [G3 Eb4]
+  m4 11.5: Bb3 [G3 Eb4]
+  m4 12: Bb2 D4 F4
+  m4 12.5: D3 [D4 F4]
+  m4 13: F3 D4 F4
+  m5 13.5: Bb2 Eb4 G4
+  m5 14: Eb3 [Eb4 G4]
+  m5 14.5: G3 Eb4 G4
+  m5 15: Bb2 A4 [Eb4]
+  m5 15.5: C3 G4 [Eb4]
+  m5 16: F3 Eb4 A4
+  m6 16.5: Bb2 D4 Bb4
+  m6 17: F3 D5
+  m6 17.5: D3 F5
+  m6 18: Bb2 D4 F4
+  m6 18.5: D3 [D4 F4]
+  m6 19: F3 D4 F4
+  m7 19.5: Bb2 Eb4 G4
+  m7 20: Eb3 [Eb4 G4]
+  m7 20.5: G3 Eb4 G4
+  m7 21: Bb2 A4 [Eb4]
+  m7 21.5: C3 G4 [Eb4]
+  m7 22: F3 Eb4 A4
+
+THE MUSIC AROUND THE MOMENT
+--- expert (main)
+m79       235.50   Eb: I64 [EbM]
+m79       237.00   Eb: V7/V [FMm7]
+m80       238.50   Eb: V [BbM]
+m81       241.50   Eb: V7 [BbMm7]
+--- expert (B)
+m79       235.50   Eb: I64 [EbM]
+m79       237.00   Eb: V7/V [FMm7]
+m80       238.50   Eb: V [BbM]
+m81       241.50   Eb: V7 [BbMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m78 233.75: D3 [F5]
+  m78 234: Bb2 D3 F3 F5
+  m78 234.5: F5
+  m78 235: D5
+  m78 235.25: Bb4
+  m79 235.5: Bb2 G5
+  m79 235.75: Eb3 [G5]
+  m79 236: G3 G5
+  m79 236.25: Eb3 [G5]
+  m79 236.5: G3 Eb5
+  m79 236.75: Eb3 C5
+  m79 237: Bb2 C6
+  m79 237.25: C3 [C6]
+  m79 237.5: Eb3 C6
+  m79 237.75: C3 [C6]
+  m79 238: Eb3 A5
+  m79 238.25: C3 F5
+  m80 238.5: Bb2 D3 Bb5
+  m80 239: Bb5
+  m80 239.5: Bb5
+  m80 240: Bb4
+  m80 240.5: Bb4
+  m80 241: Bb4
+  m81 241.5: Bb2 Ab4
+  m81 241.75: F3 F4   <== the moment
+  m81 242: Ab3 D4
+  m81 242.25: F3 [D4]
+  m81 242.5: Ab3 [D4]
+  m81 242.75: F3 F4
+  m81 243: Bb2 Ab4
+  m81 243.25: F3 F4
+  m81 243.5: Ab3 D4
+  m81 243.75: F3 F4
+  m81 244: Bb2 Ab4
+  m81 244.25: F3 F4
+  m82 244.5: Eb3 Bb4
+  m82 244.75: G3 G4
+  m82 245: Bb3 Eb4
+  m82 245.25: G3 [Eb4]
+  m82 245.5: Bb3 [Eb4]
+  m82 245.75: G3 G4
+  m82 246: Eb3 Bb4
+  m82 246.25: G3 G4
+  m82 246.5: Bb3 Eb4
+  m82 246.75: G3 G4
+  m82 247: Eb3 Bb4
+  m82 247.25: G3 G4
+  m83 247.5: Bb2 Ab4
+  m83 247.75: D3 F4
+  m83 248: F3 D4
+  m83 248.25: D3 [D4]
+  m83 248.5: F3 [D4]
+  m83 248.75: D3 F4
+  m83 249: Bb2 Ab4
+  m83 249.25: D3 F4
+  m83 249.5: F3 D4
+  m83 249.75: D3 F4
+  m83 250: Bb2 Ab4
+  m83 250.25: D3 F4
+  m84 250.5: Eb3 Eb4
+  m84 251: Bb2 [Eb4]
+  m84 251.5: Eb2 [Eb4]
+  m84 252: Eb3 Eb5
+  m84 252.5: G3 G5
+  m84 253: Bb3 Bb5
+  m85 253.5: Ab5
+  m85 253.75: G5
+  m85 254: F5
+  m85 254.25: Eb5
+  m85 254.5: D5
+  m85 254.75: C5
+  m85 255: Bb3 D4 F4 Bb4
+  m85 255.5: Eb4 G4 Bb4 [Bb3]
+  m85 256: F4 Ab4 Bb4 [Bb3]
+  m86 256.5: Eb4 G4 Bb4
+  m86 257.25: C5 [Eb4 G4]
+  m86 257.333: Bb4 [Eb4 G4]
+  m86 257.417: Ab4 [Eb4 G4]
+  m86 257.5: G4
+  m86 258: Eb3 Eb5
+  m86 258.5: G3 G5
+  m86 259: Bb3 Bb5
+  m87 259.5: Ab5
+  m87 259.75: G5
+  m87 260: F5
+  m87 260.25: Eb5
+  m87 260.5: D5
+  m87 260.75: C5
+  m87 261: Bb3 F4 Ab4 Bb4
+  m87 261.5: B4 [Bb3 F4 Ab4]
+  m87 261.75: C5 [Bb3 F4 Ab4]
+  m87 262: Db5 [Bb3 F4 Ab4]
+  m87 262.25: D5 [Bb3 F4 Ab4]
+  m88 262.5: Eb4 G4 Eb5
+  m88 263: Bb3
+  m88 263.5: Eb3
+  m88 264: Bb3 F5
+  m88 264.5: D4 [F5]
+  m88 265: F4 [F5]
+  m89 265.5: Eb4 G4 [F5]
+  m89 265.75: D4 [G4 F5]   (last onset heard by the judging point)

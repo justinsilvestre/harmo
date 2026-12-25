@@ -1,0 +1,25 @@
+V050: textbooks-aldwell-edward-harmony-and-voice-leading-2a, measure 1, time 1 (quarter notes from the start)
+judging point: time 25 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: G: vi
+chord to judge: III2 in e (E minor), as a Roman numeral
+
+--- expert (main)
+m1          0.00   G: I [GM]
+m1          1.00   G: vi [Em]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m1 0: G3 B3 D4 G4
+  m1 0.5: F#3 [B3 D4 G4]
+  m1 1: E3 B3 E4 G4   <== the moment
+  m1 2: D3 D4 F#4 A4
+  m2 3: G2 D4 G4 B4
+  m2 3.5: F4 [G2 D4 B4]
+  m2 4: C3 C4 E4 G4
+  m3 6: F3 C4 F4 A4
+  m3 7: A4 [F3 C4 F4]
+  m3 7.5: E3 [C4 F4 A4]
+  m3 8: D3 D4 F4 B4
+  m4 9: C3 E4 G4 C5
+  m4 10: E3 [E4 G4 C5]
+  m4 11: G3 D4 G4 B4
+  m4 11.5: F4 [G3 G4 B4]
+  m5 12: C3 E4 G4 C5   (last onset heard by the judging point)
