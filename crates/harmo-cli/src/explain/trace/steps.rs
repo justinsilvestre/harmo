@@ -2103,10 +2103,6 @@ pub fn kept_from_moment(stray: &Stray, music: Music) -> String {
             "{struck}; it falls on a beat and stays, where fewer than two notes of the chord sound, and it does not \
                      resolve by step within the chord"
         ),
-        Why::HarmonyOfTheirOwn => format!(
-            "three or more notes sounding, among them {note}, are outside its chord and do not go on by step to a note \
-                     of it, and the notes state another chord"
-        ),
         Why::FigureNote => format!(
             "its bass, the {note} struck at {}, is only a note of a broken chord, struck alone and off the beat, and the \
                      same chord is offered over the lowest bass it has had",

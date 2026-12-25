@@ -126,9 +126,8 @@ pub fn judge(heard: &Heard, mut entries: Vec<Reading>) -> Vec<Judged> {
         .enumerate()
         .map(|(index, r)| r.spans.iter().zip(let_go_of(index)).map(|span| of_span(r, span)).collect())
         .collect();
-    let mut strays = strays(heard, &entries);
+    let strays = strays(heard, &entries);
     let unresolved = unresolved(heard, &entries);
-    add_harmonies_outside(heard, (&entries, &unresolved), &kept_out(&borne, &strays), &mut strays);
     let unstrayed = kept_out(&borne, &strays);
     let strays_tell = unstrayed.iter().any(|outcomes| any_stands(outcomes));
     let (named, mut outcomes) = match strays_tell {
@@ -322,29 +321,6 @@ fn unresolved(heard: &Heard, entries: &[Reading]) -> Vec<Unresolved> {
     let mut of_entry =
         |entry: &Reading| entry.spans.iter().map(|span| notes(entry.label.chord(), span.end)).collect();
     entries.iter().map(&mut of_entry).collect()
-}
-
-/// Adds to `strays` the readings whose chord leaves three or more pitches sounding outside it that do not resolve within it
-/// (`unresolved`), where the notes state the chord of a reading that stands: "when three or more ornamental tones are
-/// combined, there is a strong tendency to hear them as a harmony" (Temperley 2001, p. 161). `standing` says which spans of
-/// each reading stand.
-fn add_harmonies_outside(
-    heard: &Heard,
-    (entries, unresolved): (&[Reading], &[Unresolved]),
-    standing: &[Vec<Outcome>],
-    strays: &mut [Vec<Option<Stray>>],
-) {
-    let notes = &heard.slices()[heard.now()].notes;
-    let is_stated = |(entry, spans): (&Reading, &Vec<Outcome>)| {
-        any_stands(spans) && sounding::state(notes, entry.label.chord())
-    };
-    if !entries.iter().zip(standing).any(is_stated) {
-        return;
-    }
-    for (stray, outside) in strays.iter_mut().flatten().zip(unresolved.iter().flatten()) {
-        let note = sounding::harmony_of_their_own(outside);
-        *stray = stray.or(note.map(|note| Stray { onset: heard.now(), note, why: Why::HarmonyOfTheirOwn }));
-    }
 }
 
 /// Returns, for each reading that stands, the note that keeps it from the moment as an inversion that only a note of a

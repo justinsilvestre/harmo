@@ -98,7 +98,6 @@ pub const fn rule_name(basis: Basis) -> &'static str {
         Basis::Decision(49) => {
             "the rule that a chord may lack a member where no other accounts for the notes sounding"
         }
-        Basis::Decision(50) => "the rule that three or more notes outside a chord are a harmony",
         Basis::Decision(51) => {
             "the rule that at the start, the possible keys are those whose scale holds the notes so far, and the key whose \
              tonic opened the music"
@@ -630,15 +629,6 @@ pub const LEFT_OPEN: Condition = condition(
     "offer::pool::judge::offer_left_open",
 );
 
-/// A reading is left out at a moment where three or more notes outside its chord make a harmony of their own.
-pub const HARMONY_OF_THEIR_OWN: Condition = condition(
-    "three or more notes outside a chord that do not resolve within it are heard as a harmony; the chord is not offered \
-     where the notes state another",
-    Basis::Decision(50),
-    Some("Temperley 2001, p. 161; B&S p. 285"),
-    "offer::pool::judge::add_harmonies_outside",
-);
-
 /// A reading is offered in the key of an interpretation whose own chord a note keeps out.
 pub const NAMED_IN_KEY_HELD: Condition = condition(
     "where a note keeps an interpretation's chord from being offered, the interpretation goes on in its key, and the chord \
@@ -770,7 +760,6 @@ pub fn of_not_offered(why: &NotOffered) -> Condition {
         NotOffered::Pool(LeftOut::LetGo(_)) => LET_GO,
         NotOffered::Pool(LeftOut::KeptOut(stray)) => match stray.why {
             Why::ChordNotSuggested => CHORD_NOT_SUGGESTED,
-            Why::HarmonyOfTheirOwn => HARMONY_OF_THEIR_OWN,
             Why::FigureNote => FIGURE_NOTE,
         },
         NotOffered::LacksMember(_) => IDENTIFYING_MEMBER,

@@ -1,13 +1,9 @@
 //! What the notes sounding at the moment itself say of a chord: how many lie outside it, whether they state it, and
-//! whether it is one they leave open (decisions 47, 49 and 50 of docs/design/listener-state.md).
+//! whether it is one they leave open (decisions 47 and 49 of docs/design/listener-state.md).
 
 use crate::pitch::{Tpc, pitch_class};
 use crate::score::slicing::SliceNote;
 use crate::theory::chord::{Chord, QUALITIES, Quality};
-
-/// How many notes outside a chord, sounding together, are heard as a harmony of their own: "when three or more
-/// ornamental tones are combined, there is a strong tendency to hear them as a harmony" (Temperley 2001, p. 161).
-const HARMONY_OF_THEIR_OWN: usize = 3;
 
 /// The places of a chord's members, counted from its root.
 const ROOT: usize = 0;
@@ -56,12 +52,6 @@ pub fn leave_open(notes: &[SliceNote], chord: Chord, bass: Tpc) -> bool {
         _ => false,
     };
     is_open && members.len() >= 2 && holds_every_note(notes, chord)
-}
-
-/// Returns one of the notes given, all outside a chord, where they are so many different pitches that they are heard as a
-/// harmony of their own.
-pub fn harmony_of_their_own(outside: &[SliceNote]) -> Option<SliceNote> {
-    outside.first().filter(|_| count_pitches(outside) >= HARMONY_OF_THEIR_OWN).copied()
 }
 
 /// How many different pitch classes the notes hold.
@@ -146,16 +136,6 @@ mod tests {
     #[test]
     fn one_pitch_leaves_no_chord_open() {
         assert!(!is_open(&["Ab", "Ab"], "Ab", Quality::Major));
-    }
-
-    #[test]
-    fn three_pitches_are_a_harmony_of_their_own() {
-        assert!(harmony_of_their_own(&notes(&["A", "C", "F"])).is_some());
-    }
-
-    #[test]
-    fn two_pitches_are_not_a_harmony_of_their_own_however_doubled() {
-        assert!(harmony_of_their_own(&notes(&["A", "C", "A"])).is_none());
     }
 
     #[test]

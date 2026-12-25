@@ -28,7 +28,7 @@ const STAYS: f64 = 1.0;
 /// A note that keeps a chord from being offered while it sounds.
 #[derive(Clone, Copy, Debug)]
 pub struct Stray {
-    /// The slice where it was struck, or for `Why::HarmonyOfTheirOwn` the moment's.
+    /// The slice where it was struck.
     pub onset: usize,
     pub note: SliceNote,
     pub why: Why,
@@ -39,9 +39,6 @@ pub struct Stray {
 pub enum Why {
     /// Struck on a beat, it stays while fewer than two notes of the chord sound.
     ChordNotSuggested,
-    /// It is one of three or more notes outside the chord that do not resolve within it, where the notes state another
-    /// chord (decision 50).
-    HarmonyOfTheirOwn,
     /// It is the bass that gives the chord its inversion, and only a note of a broken chord over a lower bass (decision 53).
     FigureNote,
 }

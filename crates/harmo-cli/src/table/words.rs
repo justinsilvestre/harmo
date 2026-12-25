@@ -398,8 +398,7 @@ fn not_offered(why: &NotOffered, reading: &Label, at: usize, music: Music) -> To
             let name = pitch(stray.note.tpc);
             let short = match stray.why {
                 Why::FigureNote => format!("{name} is no bass of its own"),
-                Why::HarmonyOfTheirOwn => "the notes outside it are a chord".to_string(),
-                _ => format!("{name} belongs to another chord"),
+                Why::ChordNotSuggested => format!("{name} belongs to another chord"),
             };
             Told::new(short, kept_from_moment(stray, music), condition).naming([struck_at(
                 music,
