@@ -1,0 +1,184 @@
+Y006: variations-and-grounds-mozart-wolfgang-amadeus-k573, measure 112, time 334.375 (quarter notes from the start)
+judging point: time 358.375 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: V | D: V
+chord to judge: i64 in A (A major), as a Roman numeral
+
+THE BEGINNING OF THE PIECE, its first 8 bars
+--- expert (main)
+m1          0.00   D: I [DM]
+m3          6.00   D: V7 [AMm7]
+m4          9.00   D: I [DM]
+m7         18.00   D: V7 [AMm7]
+m8         21.00   D: I [DM]
+--- expert (B)
+m1          0.00   D: I [DM]
+m3          6.00   D: V7 [AMm7]
+m4          9.00   D: I [DM]
+m7         18.00   D: V7 [AMm7]
+m8         21.00   D: I [DM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m1 0: D4 F#4 A5
+  m1 0.5: A4 [D4 A5]
+  m1 1: F#4 [D4 A5]
+  m1 1.5: A4 [D4 A5]
+  m1 2: F#4 D6 [D4]
+  m1 2.5: A4 A5 [D4]
+  m2 3: D4 F#4 F#5
+  m2 3.5: A4 [D4 F#5]
+  m2 4: F#4 [D4 F#5]
+  m2 4.5: A4 [D4 F#5]
+  m2 5: F#4 A5 [D4]
+  m2 5.5: A4 F#5 [D4]
+  m3 6: A3 F#4 D5
+  m3 6.5: A4 [A3 D5]
+  m3 7: F#4 D5 [A3]
+  m3 7.5: A4 [A3 D5]
+  m3 8: C#4 G4 E5 [A3]
+  m3 8.5: A4 [A3 E5]
+  m3 8.75: D5 [A3 A4]
+  m3 8.875: E5 [A3 A4]
+  m4 9: D4 F#4 F#5
+  m4 10: D5
+  m4 11: A4
+  m5 12: D4 F#4 A5
+  m5 12.5: A4 [D4 A5]
+  m5 13: F#4 [D4 A5]
+  m5 13.5: A4 [D4 A5]
+  m5 14: F#4 D6 [D4]
+  m5 14.5: A4 [D4 D6]
+  m5 14.75: A5 [D4 A4]
+  m6 15: D4 F#4 F#5
+  m6 15.5: A4 [D4 F#5]
+  m6 16: F#4 [D4 F#5]
+  m6 16.5: A4 [D4 F#5]
+  m6 17: F#4 A5 [D4]
+  m6 17.5: A4 [D4 A5]
+  m6 17.75: F#5 [D4 A4]
+  m7 18: A3 F#4 D5
+  m7 18.5: A4 [A3 D5]
+  m7 19: F#4 D5 [A3]
+  m7 19.5: A4 [A3 D5]
+  m7 20: C#4 G4 E5 [A3]
+  m7 20.5: A4 [A3 E5]
+  m7 20.75: F#5 [A3 A4]
+  m8 21: D4 F#4 D5
+  m8 22: A3
+  m8 23: D3
+
+THE MUSIC AROUND THE MOMENT
+--- expert (main)
+m110      327.00   D: I [DM]
+m110      329.00   D: V65 [AMm7]
+m111      330.00   D: I [DM]
+m111      331.00   D: ii6 [Em]
+m111      332.00   D: viiø7/V [G#dm7]
+m112      333.00   D: V [AM]
+--- expert (B)
+m110      327.00   D: I [DM]
+m110      329.00   D: V65 [AMm7]
+m111      330.00   D: I [DM]
+m111      331.00   D: ii6 [Em]
+m111      332.00   D: viiø7/V [G#dm7]
+m112      333.00   D: V [AM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m110 327: D4 F#4
+  m110 327.333: D6 [D4 F#4]
+  m110 327.667: C#6 [D4 F#4]
+  m110 328: C6
+  m110 328.333: B5
+  m110 328.667: Bb5
+  m110 329: C#4 G4 A5
+  m111 330: D4 F#4
+  m111 330.333: E5 G#5 [D4 F#4]
+  m111 330.667: F#5 A5
+  m111 331: G3
+  m111 331.333: D#5 F#5 [G3]
+  m111 331.667: E5 G5
+  m111 332: G#3
+  m111 332.333: C#5 E#5 [G#3]
+  m111 332.667: D5 F#5
+  m112 333: C#5 E5
+  m112 333.333: A2 [C#5 E5]
+  m112 333.667: C#3 [C#5 E5]
+  m112 334: E3
+  m112 334.333: A3   <== the moment, at time 334.375, while these notes sound
+  m112 334.667: Bb3
+  m112 335: B3
+  m112 335.333: C4
+  m112 335.667: C#4
+  m113 336: D4 F#5 A5
+  m113 336.333: E5 G5 [D4]
+  m113 336.667: D5 F#5 [D4]
+  m113 337: D5 F#5
+  m113 337.333: D5 F#5
+  m113 337.667: D5 F#5
+  m113 338: D5 F#5
+  m113 338.333: D5 F#5
+  m113 338.667: D5 F#5
+  m114 339: D3 A4 F#5
+  m114 339.333: G4 E5 [D3]
+  m114 339.667: F#4 D5 [D3]
+  m114 340: F#4 D5
+  m114 340.333: F#4 D5
+  m114 340.667: F#4 D5
+  m114 341: F#4 D5
+  m114 341.333: F#4 D5
+  m114 341.667: F#4 D5
+  m115 342: D4
+  m115 342.333: F#4 D5 [D4]
+  m115 342.667: A4 F#5
+  m115 343: G3
+  m115 343.333: G4 E5 [G3]
+  m115 343.667: B4 G5
+  m115 344: A3
+  m115 344.333: E4 C#5 [A3]
+  m115 344.667: G4 E5
+  m116 345: D3 F#4 D5
+  m116 345.333: A4 [D3]
+  m116 345.667: B4 [D3]
+  m116 346: C#5
+  m116 346.333: D5
+  m116 346.667: E5
+  m116 347: F#5
+  m116 347.333: G5
+  m116 347.667: G#5
+  m117 348: F#4 A4 A5
+  m117 348.333: E4 G4 [A5]
+  m117 348.667: D4 F#4 [A5]
+  m117 349: D4 F#4 [A5]
+  m117 349.333: D4 F#4 [A5]
+  m117 349.5: B5 [D4 F#4]
+  m117 349.625: A5 [D4 F#4]
+  m117 349.667: D4 F#4 [A5]
+  m117 349.75: G#5 [D4 F#4]
+  m117 349.875: A5 [D4 F#4]
+  m117 350: D4 F#4 D6
+  m117 350.333: D4 F#4 [D6]
+  m117 350.667: D4 F#4
+  m118 351: A3 F#4 F#5
+  m118 351.333: G3 E4 [F#5]
+  m118 351.667: F#3 D4 [F#5]
+  m118 352: F#3 D4 [F#5]
+  m118 352.333: F#3 D4 [F#5]
+  m118 352.5: G5 [F#3 D4]
+  m118 352.625: F#5 [F#3 D4]
+  m118 352.667: F#3 D4 [F#5]
+  m118 352.75: E5 [F#3 D4]
+  m118 352.875: F#5 [F#3 D4]
+  m118 353: F#3 D4 A5
+  m118 353.333: F#3 D4 [A5]
+  m118 353.667: F#3 D4
+  m119 354: B3
+  m119 354.333: F#4 D5 [B3]
+  m119 354.667: B4 F#5
+  m119 355: G3
+  m119 355.333: G4 E5 [G3]
+  m119 355.667: B4 G5
+  m119 356: A3
+  m119 356.333: E4 C#5 [A3]
+  m119 356.667: G4 E5
+  m120 357: F#4 D5
+  m120 357.333: D4 [F#4 D5]
+  m120 357.667: A3 [F#4 D5]
+  m120 358: F#3
+  m120 358.333: D3   (last onset heard by the judging point)

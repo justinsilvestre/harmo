@@ -1,0 +1,101 @@
+Y043: openscore-liedercorpus-reichardt-louise-sechs-lieder-von-novalis-op-4-6-er-besucht-den-klostergarten-und-den-kirchoff-uber-den-letztern-findet-sich-folgendes-gedicht, measure 12, time 45 (quarter notes from the start)
+judging point: time 69 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: i
+chord to judge: i in Bb (B-flat major), as a Roman numeral
+
+THE BEGINNING OF THE PIECE, its first 8 bars
+--- expert (main)
+m0          0.00   c: V [GM]
+m1          1.00   c: V65 [GMm7]
+m1          2.00   c: i [Cm]
+m1          3.00   c: V2 [GMm7]
+m1          4.00   c: i6 [Cm]
+m2          5.00   c: i64 [Cm]
+m2          6.00   c: V [GM]
+m3          9.00   c: V65 [GMm7]
+m3         10.00   c: i [Cm]
+m3         11.00   c: V2 [GMm7]
+m3         12.00   c: i6 [Cm]
+m4         13.00   c: i64 [Cm]
+m4         14.00   c: V [GM]
+m5         17.00   c: i [Cm]
+m5         19.00   Bb: V [FM]
+m6         21.00   Bb: I [BbM]
+m6         23.00   Bb: viio7/V [Edd7]
+m7         25.00   Bb: I64 [BbM]
+m7         27.00   Bb: V7 [FMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m0 0: G4
+  m0 0.75: G4
+  m1 1: B2 G3 D4 F4 G4
+  m1 2: C3 G3 C4 Eb4 G4
+  m1 3: F3 G3 B3 D4 G4
+  m1 4: Eb3 G3 C4 G4
+  m2 5: G2 G3 C4 Eb4 G4
+  m2 6: G2 G3 B3 D4
+  m2 8: G4
+  m2 8.75: G4
+  m3 9: B2 G3 D4 F4 G4
+  m3 10: C3 G3 C4 Eb4 G4
+  m3 11: F3 G3 B3 D4 G4
+  m3 12: Eb3 G3 C4 G4
+  m4 13: G2 G3 C4 Eb4 G4
+  m4 14: G2 G3 B3 D4
+  m4 16: D4
+  m4 16.75: D4
+  m5 17: C3 G3 C4 Eb4
+  m5 18: C3 G3 C4 Eb4 [Eb4]
+  m5 18.5: Eb4 [C3 G3 C4 Eb4]
+  m5 19: F2 A3 C4 F4
+  m5 20: F2 A3 C4 F4 [F4]
+  m5 20.5: C4 [F2 A3 C4 F4]
+  m6 21: Bb2 F3 Bb3 D4 Eb4
+  m6 22: Bb2 F3 Bb3 D4
+  m6 23: E3 Bb3 Db4 G4
+  m6 24: E3 Bb3 Db4 G4 [G4]
+  m6 24.5: F4 [E3 Bb3 Db4 G4]
+  m7 25: F3 Bb3 D4 F4
+  m7 26: F3 Bb3 D4 F4 [F4]
+  m7 27: F2 Eb3 F3 A3
+  m7 28: F2 Eb3 F3 A3 [A3]
+
+THE MUSIC AROUND THE MOMENT
+--- expert (main)
+m10        37.00   Bb: i [Bbm]
+m11        41.00   Bb: viio43 [Add7]
+m12        45.00   Bb: i [Bbm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m10 37: Bb2 Db3 F3 Bb3 C4
+  m10 38: Bb2 Db3 F3 Bb3
+  m10 39: Bb2 Db3 F3 Bb3
+  m10 40: Bb2 Db3 F3 Bb3 F4
+  m10 40.75: F4 [Bb2 Db3 F3 Bb3]
+  m11 41: Bb2 Eb3 Gb3 A3 Gb4
+  m11 42: Bb2 Eb3 Gb3 A3
+  m11 43: Bb2 Eb3 Gb3 A3
+  m11 44: Bb2 Eb3 Gb3 A3
+  m12 45: Bb2 Db3 F3 Bb3 C4   <== the moment
+  m12 46: Bb2 Db3 F3 Bb3
+  m12 47: Bb2 D3 F3 Bb3
+  m12 48: Bb2 D3 F3 Ab3 Bb3
+  m12 48.5: Bb3 [Bb2 D3 F3 Ab3 Bb3]
+  m13 49: Eb2 Eb3 G3 Bb3 Eb4
+  m13 50: Bb3 [Eb2 Eb3 G3 Bb3 Eb4]
+  m13 50.5: Bb3 [Eb2 Eb3 G3 Bb3 Eb4]
+  m13 51: D2 D3 Ab3 Bb3 F4
+  m13 52: Bb3 [D2 D3 Ab3 Bb3 F4]
+  m13 52.5: Bb3 [D2 D3 Ab3 Bb3 F4]
+  m14 53: Eb2 Eb3 G3 Bb3 Eb4 G4
+  m14 54.5: F4 [Eb2 Eb3 G3 Bb3 Eb4 G4]
+  m14 55: Eb4
+  m14 55.5: D4
+  m14 56: Ab2 Ab3 C4 F4
+  m14 56.5: F4 [Ab2 Ab3 C4 F4]
+  m15 57: Bb2 G3 Bb3 Eb4
+  m15 58: Bb2 G3 Bb3 Eb4 [Bb3]
+  m15 59: Bb2 Ab3 Bb3 D4 [Bb3]
+  m15 60: Bb2 Ab3 Bb3 C4 D4
+  m15 60.5: D4 [Bb2 Ab3 Bb3 D4]
+  m16 61: Eb2 Eb3 G3 Bb3 Eb4
+  m16 62: Eb2 Eb3 G3 Bb3 Eb4 [Eb4]
+  m16 63: Eb2 Eb3 G3 Bb3 Eb4 [Eb4]   (last onset heard by the judging point)

@@ -1,0 +1,98 @@
+Y025: quartets-beethoven-ludwig-van-op127-4, measure 111, time 443 (quarter notes from the start)
+judging point: time 467 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c: i
+chord to judge: i in C (C major), as a Roman numeral
+
+THE BEGINNING OF THE PIECE, its first 8 bars
+--- expert (main)
+m1          0.00   Eb: I6 [EbM]
+m1          2.00   Eb: viio [Dd]
+m2          7.00   Eb: I [EbM]
+m4         13.00   Eb: ii [Fm]
+m4         15.00   Eb: V [BbM]
+m5         16.00   Eb: I [EbM]
+m5         18.00   Eb: V43 [BbMm7]
+m6         20.00   Eb: I [EbM]
+m6         22.00   Eb: V43 [BbMm7]
+m7         24.00   Eb: I [EbM]
+m7         26.00   Eb: V43 [BbMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m1 0: G2 G3 G4
+  m1 1: G3 G4 G5
+  m1 2: Ab3 Ab4 Ab5
+  m2 5: F3 F4 F5
+  m2 6: D3 D4 D5
+  m2 7: Eb3 Eb4 Eb5
+  m3 8: B2 B3 B4
+  m3 9: C3 C4 C5
+  m3 10: A2 A3 A4
+  m3 11: Bb2 Bb3 Bb4
+  m4 12: G2 G3 G4
+  m4 13: Ab2 Ab3 Ab4
+  m4 14: F2 F3 F4
+  m4 15: Bb2 Bb3 Bb4
+  m5 16: Eb2 Eb3 Eb4 [Bb3]
+  m5 16.5: Bb4 [Eb2 Eb3 Bb3]
+  m5 17: G4 [Eb2 Eb3 Bb3]
+  m5 17.5: Eb4 [Eb2 Eb3 Bb3]
+  m5 18: F2 Ab4 [Eb3 Bb3]
+  m6 20: Eb2 Eb4 [Eb3 Bb3]
+  m6 20.5: Bb4 [Eb2 Eb3 Bb3]
+  m6 21: G4 [Eb2 Eb3 Bb3]
+  m6 21.5: Eb4 [Eb2 Eb3 Bb3]
+  m6 22: F2 Ab4 [Eb3 Bb3]
+  m7 24: Eb2 Eb4 [Eb3 Bb3]
+  m7 24.5: Bb4 [Eb2 Eb3 Bb3]
+  m7 25: G4 [Eb2 Eb3 Bb3]
+  m7 25.5: Eb4 [Eb2 Eb3 Bb3]
+  m7 26: F2 Eb3 Bb3 A4
+  m8 28: Bb4 [F2 Eb3 Bb3]
+  m8 29: C5 [F2 Eb3 Bb3]
+  m8 30: Ab4 [F2 Eb3 Bb3]
+  m8 31: D3 Bb3 F4 [F2]
+  m8 31.5: Ab3 [F2 D3 F4]
+
+THE MUSIC AROUND THE MOMENT
+--- expert (main)
+m109      435.00   C: I [CM]
+m110      436.00   C: V64 [GM]
+m110      438.00   C: V6 [GM]
+m110      439.00   C: V64 [GM]
+m111      440.00   c: i [Cm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m109 435: G4 C5 C6 E6
+  m110 436: G4 D5 B5 D6
+  m110 437: G4 A4 G5 C6
+  m110 438: G4 B4 G5 D6
+  m110 439: G4 D5 G5
+  m111 440: C2 C3 G4 Eb5 G5
+  m111 441: C2 C3 G4 G5
+  m111 442: C2 C3 F4 F5
+  m111 443: C2 C3 Eb4 Eb5   <== the moment
+  m112 444: C2 C3 D4 D5
+  m112 445: D2 D3 C4 C5
+  m112 445.5: Eb2 Eb3 [C4 C5]
+  m112 446: F2 F3 B3 B4
+  m112 447: Eb2 Eb3 C4 C5
+  m113 448: Ab2 Ab3 C4 C5
+  m113 449: G2 G3 C5 C6
+  m113 450: F2 F3 C5 C6
+  m113 451: Eb2 Eb3 C5 C6
+  m114 452: D2 D3 C5 C6
+  m114 453: C2 C3 D5 D6
+  m114 453.5: Eb5 Eb6 [C2 C3]
+  m114 454: B2 D3 F5 F6
+  m114 455: C3 Eb3 Eb5 Eb6
+  m115 456: G2 G3 Eb5 Eb6
+  m115 457: G3 G4 D5 D6
+  m115 458: G2 G3 C5 C6
+  m115 459: G2 G3 B4 B5
+  m116 460: G2 G3 A4 A5
+  m116 461: A2 A3 G4 G5
+  m116 461.5: B2 B3 [G4 G5]
+  m116 462: C3 C4 F#4 F#5
+  m116 463: B2 B3 G4 G5
+  m117 464: Eb3 Eb4 G4 G5
+  m117 465: D3 D4 G4 G5
+  m117 466: C3 C4 G4 G5
+  m117 467: B2 B3 G4 G5   (last onset heard by the judging point)

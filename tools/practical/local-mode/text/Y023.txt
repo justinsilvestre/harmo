@@ -1,0 +1,126 @@
+Y023: openscore-liedercorpus-bonis-mel-allons-prier, measure 28, time 108 (quarter notes from the start)
+judging point: time 132 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: B: I
+chord to judge: V in E (E major), as a Roman numeral
+
+THE BEGINNING OF THE PIECE, its first 8 bars
+--- expert (main)
+m1          0.00   a: i6 [Am]
+m1          1.00   a: iiø65 [Bdm7]
+m1          2.00   a: i64 [Am]
+m1          3.00   a: iv6 [Dm]
+m2          4.00   a: i6 [Am]
+m2          5.00   a: iiø65 [Bdm7]
+m2          6.00   a: i64 [Am]
+m2          7.00   a: iv6 [Dm]
+m3          8.00   a: i [Am]
+m3          9.00   a: iiø2 [Bdm7]
+m3         10.00   a: i64 [Am]
+m3         11.00   a: iv6 [Dm]
+m4         12.00   a: i [Am]
+m4         13.00   a: iiø2 [Bdm7]
+m4         14.00   a: i64 [Am]
+m4         15.00   a: iv6 [Dm]
+m5         16.00   a: i [Am]
+m5         17.00   a: iiø2 [Bdm7]
+m5         18.00   a: i64 [Am]
+m5         19.00   a: iv6 [Dm]
+m6         20.00   C: I [CM]
+m6         22.00   C: vi [Am]
+m7         24.00   C: I [CM]
+m7         26.00   C: vi [Am]
+m8         28.00   C: IV [FM]
+m8         30.00   C: V43 [GMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m1 0: C4 E4 A4
+  m1 1: D4 A4 B4
+  m1 2: E4 C5 [A4]
+  m1 3: F4 D5
+  m2 4: C4 E4 A4
+  m2 5: D4 A4 B4
+  m2 6: E4 C5 [A4]
+  m2 7: F4 D5
+  m3 8: A1 A2 C4 E4 A4
+  m3 9: D4 A4 B4 [A1 A2]
+  m3 10: E4 C5 [A4]
+  m3 10.5: A4 [E4 A4 C5]
+  m3 11: F4 A4 D5
+  m3 11.5: A4 [F4 A4 D5]
+  m4 12: A1 A2 A4
+  m4 13: D4 A4 B4 [A1 A2 A4]
+  m4 14: E4 C5 [A4]
+  m4 14.5: A4 [E4 A4 C5]
+  m4 15: F4 A4 D5
+  m4 15.5: A4 [F4 A4 D5]
+  m5 16: A1 A2 E4 A4
+  m5 17: D4 A4 B4 [A1 A2 A4]
+  m5 18: E4 C5 [A4]
+  m5 19: F4 A4 D5 [A4]
+  m6 20: C3 C4 E4 G4 C5 E5
+  m6 21: G4 [C3 C4 E4 G4 C5 E5]
+  m6 22: A2 A3 E4 A4 C5 E5
+  m6 23: B4 [A2 A3 E4 A4 C5 E5]
+  m6 23.5: A4 [A2 A3 E4 A4 C5 E5]
+  m7 24: C3 C4 E4 G4 C5 E5
+  m7 25: E4 [C3 C4 E4 G4 C5 E5]
+  m7 25.5: G4 [C3 C4 E4 G4 C5 E5]
+  m7 26: A2 A3 E4 A4 C5 E5
+  m7 27: G2 G3 [E4 A4 C5 E5]
+  m8 28: F2 F3 F4 A4 C5 F5
+  m8 29: C6
+  m8 30: D4 F4 G4 B4 D5 B5
+  m8 31: G4 G5 [F4 G4 B4 D5]
+  m8 31.5: G4 [F4 G4 B4 D5 G5]
+
+THE MUSIC AROUND THE MOMENT
+--- expert (main)
+m26       100.00   g#: V [D#M]
+m26       102.00   g#: V2 [D#Mm7]
+m27       104.00   B: I [BM]
+m27       106.00   B: bVI [GM]
+m28       108.00   B: I [BM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m26 100: D#2 D#3 A#3 D#4 F##4
+  m26 101: B3 G#4 [D#2 D#3 D#4]
+  m26 102: C#2 C#3 [B3 D#4 G#4]
+  m26 103: A#3 F##4 [C#2 C#3 D#4]
+  m27 104: B1 B2 B3 D#4 F#4
+  m27 104.5: B4 [B1 B2 B3 D#4 F#4]
+  m27 105: B4 [B1 B2 B3 D#4 F#4]
+  m27 105.5: B4 [B1 B2 B3 D#4 F#4]
+  m27 106: G1 G2 B3 D4 G4 B4
+  m28 108: B1 B2 B3 D#4 F#4   <== the moment
+  m28 108.5: B4 [B1 B2 B3 D#4 F#4]
+  m28 109: B4 [B1 B2 B3 D#4 F#4]
+  m28 109.5: B4 [B1 B2 B3 D#4 F#4]
+  m28 110: G1 G2 B3 D4 G4 B4
+  m29 112: E1 E2 B3 E4 G4
+  m29 113: B4 [E1 E2 B3 E4 G4]
+  m29 113.5: B4 [E1 E2 B3 E4 G4]
+  m29 114: C4 E4 A4 E5 [E1 E2]
+  m29 115: D5 [E1 E2 C4 E4 A4]
+  m29 115.5: C5 [E1 E2 C4 E4 A4]
+  m30 116: E2 E3 B3 E4 G4 B4
+  m30 116.5: G4 [E2 E3 B3 E4 G4]
+  m30 117: E4 [E2 E3 B3 E4 G4]
+  m30 118: C4 F#4 A4 [E2 E3 E4]
+  m30 119: D2 D3 D4 E4 G4 B4
+  m31 120: C2 C3 E4 G4 C5
+  m31 120.5: G4 [C2 C3 E4 G4 C5]
+  m31 121: C5 [C2 C3 E4 G4 C5]
+  m31 121.5: B4 [C2 C3 E4 G4 C5]
+  m31 122: F2 F3 C4 F4 A4
+  m31 122.5: C5 [F2 F3 C4 F4 A4]
+  m31 123: D2 D3 B3 F4 B4
+  m31 123.5: A4 [D2 D3 B3 F4 B4]
+  m32 124: B1 B2 D4 F4 G4
+  m32 125: C#2 C#3 A3 E4 A4 [G4]
+  m32 126: D2 D3 A3 F4 [E4]
+  m32 127: D4 [D2 D3 A3 F4]
+  m32 127.5: C4 [D2 D3 A3 F4]
+  m33 128: D3 G#3 B3 F4
+  m33 129: F4 [D3 G#3 B3 F4]
+  m33 130: C3 Ab3 C4 [F4]
+  m33 131: F4 [C3 Ab3 C4 F4]
+  m33 131.5: F4 [C3 Ab3 C4 F4]
+  m34 132: B2 G3 D4 F4   (last onset heard by the judging point)

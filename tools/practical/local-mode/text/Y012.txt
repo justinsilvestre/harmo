@@ -1,0 +1,141 @@
+Y012: piano-sonatas-mozart-wolfgang-amadeus-k533-1, measure 77, time 307 (quarter notes from the start)
+judging point: time 331 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: V/ii
+chord to judge: V in D (D major), as a Roman numeral
+
+THE BEGINNING OF THE PIECE, its first 8 bars
+--- expert (main)
+m0          0.00   F: I [FM]
+m1          3.00   F: viio [Ed]
+m2          5.00   F: I [FM]
+m3         11.00   F: viio [Ed]
+m4         13.00   F: I [FM]
+m5         17.00   F: V2 [CMm7]
+m6         21.00   F: I [FM]
+m7         25.00   F: V2 [CMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m0 0: C5
+  m1 1: Bb4
+  m1 1.5: A4
+  m1 2: G4
+  m1 2.5: F4
+  m1 3: A4
+  m1 3.5: G4
+  m1 4: Bb4
+  m1 4.5: E4
+  m2 5: F4
+  m2 6: C4
+  m2 7: C5
+  m3 9: Bb4
+  m3 9.5: A4
+  m3 10: G4
+  m3 10.5: F4
+  m3 11: A4
+  m3 11.5: G4
+  m3 12: Bb4
+  m3 12.5: E4
+  m4 13: F3 A3 F4
+  m4 13.5: C4 [F3 F4]
+  m4 14: A3 [F3 F4]
+  m4 14.5: C4 [F3 F4]
+  m4 15: A3 [F3 F4]
+  m4 15.5: C4 [F3 F4]
+  m4 16: A3 [F3 F4]
+  m4 16.5: C4 [F3 F4]
+  m5 17: F3 Bb3 F#4
+  m5 17.5: C4 G4 [F3]
+  m5 18: Bb3 A4 [F3]
+  m5 18.5: C4 Bb4 [F3]
+  m5 19: Bb3 C5 [F3]
+  m5 19.5: C4 C#5 [F3]
+  m5 20: Bb3 D5 [F3]
+  m5 20.5: C4 E5 [F3]
+  m6 21: F3 A3 G5
+  m6 21.5: C4 F5 [F3]
+  m6 22: A3 E5 [F3]
+  m6 22.5: C4 D5 [F3]
+  m6 23: A3 D5 [F3]
+  m6 23.5: C4 C5 [F3]
+  m6 24: A3 Bb4 [F3]
+  m6 24.5: C4 A4 [F3]
+  m7 25: F3 Bb3 E4 G4
+  m7 25.5: C4 [F3 E4 G4]
+  m7 26: Bb3 G4 [F3 E4]
+  m7 26.5: C4 F#4 [F3 E4]
+  m7 27: Bb3 G4 [F3 E4]
+  m7 27.5: C4 [F3 E4 G4]
+  m7 28: Bb3 C5 [F3 E4]
+  m7 28.5: C4 [F3 E4 C5]
+
+THE MUSIC AROUND THE MOMENT
+--- expert (main)
+m75       299.00   C: ii [Dm]
+m75       300.50   C: viio7/vi [G#dd7]
+m76       301.00   C: i64/ii [Dm]
+m77       305.00   C: V/ii [AM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m75 299: D4 [G3 G5]
+  m75 299.5: E5 [G3 D4]
+  m75 300: F5 [G3 D4]
+  m75 300.5: G#3 F5 [D4]
+  m76 301: A3 F5 [D4]
+  m76 302.5: G5 [A3 D4]
+  m76 303: A5 [A3 D4]
+  m76 304: G5 [A3 D4]
+  m76 304.5: F5 [A3 D4]
+  m77 305: E5 [A3 D4]
+  m77 306: Bb5 [A3 D4]
+  m77 307: C#4 [A3 Bb5]   <== the moment
+  m77 308: A5 [A3 C#4]
+  m77 308.5: G5 [A3 C#4]
+  m78 309: D4 F5
+  m78 309.5: Bb5 [D4]
+  m78 310: A5
+  m78 310.5: G#5
+  m78 311: A5
+  m78 311.5: E5
+  m78 312: C#4 A4 A5
+  m78 312.5: G5 [C#4 A4]
+  m79 313: D4 F5 [A4]
+  m79 313.5: A5 [D4 A4]
+  m79 314: G5
+  m79 314.5: F#5
+  m79 315: G5
+  m79 315.5: D5
+  m79 316: B3 G4 G5
+  m79 316.5: F5 [B3 G4]
+  m80 317: C4 [G4 F5]
+  m80 317.5: D#5 [C4 G4]
+  m80 318: F5 [C4 G4]
+  m80 318.5: E5 [C4 G4]
+  m80 319: F3 F4 [E5]
+  m80 319.5: A4 [F3 F4]
+  m80 320: E5 [F3 F4]
+  m80 320.5: D5 [F3 F4]
+  m81 321: G3 E4 [D5]
+  m81 321.5: G4 [G3 E4]
+  m81 322: D5 [G3 E4]
+  m81 322.5: C5 [G3 E4]
+  m81 323: D4 [G3 C5]
+  m81 323.5: F4 [G3 D4]
+  m81 324: C5 [G3 D4]
+  m81 324.5: B4 [G3 D4]
+  m82 325: A3 C4 F#4
+  m82 325.333: C5 [A3 C4 F#4]
+  m82 325.667: D5 [A3 C4 F#4]
+  m82 326: E5 [A3 C4 F#4]
+  m82 326.333: F#5 [A3 C4 F#4]
+  m82 326.667: G5 [A3 C4 F#4]
+  m82 327: A5 [A3 C4 F#4]
+  m82 327.333: B5 [A3 C4 F#4]
+  m82 327.667: C6 [A3 C4 F#4]
+  m82 328: A3 C4 F#4 D6
+  m82 328.333: E6 [A3 C4 F#4]
+  m82 328.667: C6 [A3 C4 F#4]
+  m83 329: G3 C4 G4
+  m83 329.333: E6 [G3 C4 G4]
+  m83 329.667: D6 [G3 C4 G4]
+  m83 330: C6 [G3 C4 G4]
+  m83 330.333: B5 [G3 C4 G4]
+  m83 330.667: A5 [G3 C4 G4]
+  m83 331: G5 [G3 C4 G4]   (last onset heard by the judging point)
