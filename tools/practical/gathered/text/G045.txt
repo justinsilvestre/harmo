@@ -1,0 +1,72 @@
+G045: variations-and-grounds-beethoven-ludwig-van-op76, measure 36, time 70.5 (quarter notes from the start)
+judging point: time 78.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: V | D: V
+chord to judge: VII in b (B minor), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-op76 around 70.5
+--- expert (main)
+m33        64.00   D: I [DM]
+m35        68.00   D: ii [Em]
+m36        70.00   D: V [AM]
+--- expert (B)
+m33        64.00   D: I [DM]
+m35        68.00   D: ii [Em]
+m36        70.00   D: V [AM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m32 62.5: D6
+  m32 62.75: C#6
+  m32 63: D2 D6
+  m32 63.25: E2 [D6]
+  m32 63.5: D2
+  m32 63.75: C#2
+  m33 64: D2 F#4 A4
+  m33 64.25: A3 [D2]
+  m33 64.5: D2 D3 D4 F#4
+  m33 64.75: A3 [D2 D3]
+  m33 65: D5 F#5
+  m33 65.5: D4 F#4
+  m34 66: F#4 A4
+  m34 66.25: A3
+  m34 66.5: D2 D3 D4 F#4
+  m34 66.75: A3 [D2 D3]
+  m34 67: D5 F#5
+  m34 67.5: D4 F#4
+  m35 68: E4
+  m35 68.25: E3
+  m35 68.5: D4
+  m35 68.75: D3
+  m35 69: C#4
+  m35 69.25: C#3
+  m35 69.5: B3
+  m35 69.75: B2
+  m36 70: A3
+  m36 70.25: A2
+  m36 70.5: G3   <== the moment
+  m36 70.75: G2
+  m36 71: F#3
+  m36 71.25: F#2
+  m36 71.5: E3
+  m36 71.75: E2
+  m37 72: F#4 A4
+  m37 72.25: A3
+  m37 72.5: D2 D3 D4 F#4
+  m37 72.75: A3 [D2 D3]
+  m37 73: D5 F#5
+  m37 73.5: D4 F#4
+  m38 74: F#4 A4
+  m38 74.25: A3
+  m38 74.5: D2 D3 D4 F#4
+  m38 74.75: A3 [D2 D3]
+  m38 75: D5 F#5
+  m38 75.5: D4 F#4
+  m39 76: E4
+  m39 76.25: E3
+  m39 76.5: D4
+  m39 76.75: D3
+  m39 77: C#4
+  m39 77.25: C#3
+  m39 77.5: B3
+  m39 77.75: B2
+  m40 78: A3
+  m40 78.25: A2
+  m40 78.5: A#3   (last onset heard by the judging point)

@@ -1,0 +1,80 @@
+G089: piano-sonatas-mozart-wolfgang-amadeus-k576-3, measure 97, time 193.25 (quarter notes from the start)
+judging point: time 201.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: viio | g: i
+chord to judge: V65 in G (G major), as a Roman numeral
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k576-3 around 193.25
+--- expert (main)
+m94       186.00   F: V [CM]
+m95       188.00   F: I [FM]
+m96       190.00   F: ii64 [Gm]
+m96       191.00   F: viio [Ed]
+--- expert (DT)
+m94       186.00   F: V [CM]
+m95       188.00   F: I [FM]
+m96       190.00   F: ii64 [Gm]
+m96       191.00   F: viio [Ed]
+m97       192.00   g: i [Gm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m93 185.333: F6 [C3 F3]
+  m93 185.5: C6
+  m93 185.667: A5
+  m93 185.833: F5
+  m94 186: C3 E3 C6
+  m94 186.5: C5
+  m95 188: F5
+  m95 188.75: G5
+  m95 188.875: F5
+  m95 189: E5
+  m95 189.5: F5
+  m96 190: F#5
+  m96 190.5: Bb4 G5
+  m96 190.75: D4 [G5]
+  m96 191: F4 G5
+  m96 191.5: E4
+  m97 192: G5
+  m97 192.75: A5
+  m97 192.875: G5
+  m97 193: F#5   <== the moment, at time 193.25, while these notes sound
+  m97 193.5: G5
+  m98 194: G#5
+  m98 194.5: C5 A5
+  m98 194.75: E4 [A5]
+  m98 195: G4 A5
+  m98 195.5: F#4
+  m99 196: G3 Bb5
+  m99 196.167: C6 [G3]
+  m99 196.333: D6 [G3]
+  m99 196.5: C6 [G3]
+  m99 196.667: Bb5 [G3]
+  m99 196.75: A3 [Bb5]
+  m99 196.833: A5 [A3]
+  m99 196.875: G3 [A5]
+  m99 197: F#3 G5
+  m99 197.167: A5 [F#3]
+  m99 197.333: G5 [F#3]
+  m99 197.5: G3 F5
+  m99 197.667: Eb5 [G3]
+  m99 197.833: D5 [G3]
+  m100 198: G#3 C5
+  m100 198.167: D5 [G#3]
+  m100 198.333: Eb5 [G#3]
+  m100 198.5: A3 D5
+  m100 198.667: C5 [A3]
+  m100 198.833: Bb4 [A3]
+  m100 199: A3 A4
+  m100 199.167: Bb4 [A3]
+  m100 199.333: C5 [A3]
+  m100 199.5: Bb4
+  m100 199.667: A4
+  m100 199.833: G4
+  m101 200: A3 F#4
+  m101 200.167: C5 [A3]
+  m101 200.333: D5 [A3]
+  m101 200.5: Eb5 [A3]
+  m101 200.667: D5 [A3]
+  m101 200.75: Bb3 [D5]
+  m101 200.833: C5 [Bb3]
+  m101 200.875: A3 [C5]
+  m101 201: G3 A5
+  m101 201.167: G5 [G3]   (last onset heard by the judging point)

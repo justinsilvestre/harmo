@@ -1,0 +1,76 @@
+G061: variations-and-grounds-bach-johann-sebastian-partita-no2-bwv1004-5-chaconne, measure 47, time 140.125 (quarter notes from the start)
+judging point: time 148.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: d: V7
+chord to judge: V in d (D minor), as a Roman numeral
+
+=== variations-and-grounds-bach-johann-sebastian-partita-no2-bwv1004-5-chaconne around 140.125
+--- expert (main)
+m45       134.00   d: viio7 [C#dd7]
+m45       135.00   d: V43/IV [DMm7]
+m46       137.00   d: iv [Gm]
+m47       140.00   d: V7 [AMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m44 132.25: C5
+  m44 132.5: Bb4
+  m44 132.75: A4
+  m44 133: G4
+  m44 133.25: F4
+  m44 133.5: E4
+  m44 133.75: D4
+  m45 134: C#4
+  m45 134.25: Bb4
+  m45 134.5: A4
+  m45 134.75: G4
+  m45 135: F#4
+  m45 135.25: D4
+  m45 135.5: A4
+  m45 135.75: D4
+  m45 136: C4
+  m45 136.25: Bb3
+  m45 136.5: C4
+  m45 136.75: A3
+  m46 137: Bb3
+  m46 137.25: G3
+  m46 137.5: A3
+  m46 137.75: Bb3
+  m46 138: C4
+  m46 138.25: D4
+  m46 138.5: E4
+  m46 138.75: F#4
+  m46 139: G4
+  m46 139.25: A4
+  m46 139.5: Bb4
+  m46 139.75: A4
+  m47 140: G#4   <== the moment, at time 140.125, while these notes sound
+  m47 140.25: A4
+  m47 140.5: E4
+  m47 140.75: F4
+  m47 141: G4
+  m47 141.25: C#4
+  m47 141.5: D4
+  m47 141.75: G#3
+  m47 142: A3
+  m47 142.25: F4
+  m47 142.5: E4
+  m47 142.75: C#4
+  m48 143: D4
+  m48 143.25: D5
+  m48 143.5: A4
+  m48 143.75: G4
+  m48 144: F4
+  m48 144.25: E4
+  m48 144.5: D4
+  m48 144.75: C4
+  m48 145: Bb3
+  m48 145.25: D5
+  m48 145.5: G4
+  m48 145.75: F4
+  m49 146: E4
+  m49 146.25: C5
+  m49 146.5: G4
+  m49 146.75: F4
+  m49 147: E4
+  m49 147.25: D4
+  m49 147.5: C4
+  m49 147.75: Bb3
+  m49 148: A3   (last onset heard by the judging point)

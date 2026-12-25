@@ -1,0 +1,78 @@
+G013: variations-and-grounds-mozart-wolfgang-amadeus-k573, measure 196, time 585.5 (quarter notes from the start)
+judging point: time 593.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: I | D: I
+chord to judge: IV2 in D (D major), as a Roman numeral
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k573 around 585.5
+--- expert (main)
+m194      579.00   D: I [DM]
+m195      582.00   D: V7 [AMm7]
+m196      585.00   D: I [DM]
+--- expert (B)
+m194      579.00   D: I [DM]
+m195      582.00   D: V7 [AMm7]
+m196      585.00   D: I [DM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m193 577.5: A5
+  m193 577.625: D6
+  m193 577.75: C#6
+  m193 577.875: E6
+  m193 578: D6
+  m194 579: D4 A4 F#5
+  m194 580.125: G5
+  m194 580.25: F#5
+  m194 580.375: E5
+  m194 580.5: F#5
+  m194 580.625: A5
+  m194 580.75: G5
+  m194 580.875: B5
+  m194 581: A5
+  m195 582: A3 F#4 D5
+  m195 583: A3 F#4 D5
+  m195 583.5: A3 F#4 D5
+  m195 584: A3 G4 E5
+  m195 584.375: D5 [A3 G4]
+  m195 584.5: A3 G4 E5
+  m195 584.875: F#5 [A3 G4]
+  m196 585: D4 F#4 D5
+  m196 585.25: D4
+  m196 585.375: F#4
+  m196 585.5: E4   <== the moment
+  m196 585.625: G4
+  m196 585.75: F#4
+  m196 585.875: A4
+  m196 586: G4
+  m196 586.125: B4
+  m196 586.25: A4
+  m196 586.375: C#5
+  m196 586.5: B4
+  m196 586.625: D5
+  m196 586.75: C#5
+  m196 586.875: E5
+  m196 587: D5
+  m196 587.125: F#5
+  m196 587.25: E5
+  m196 587.375: G5
+  m196 587.5: F#5
+  m196 587.625: A5
+  m196 587.75: G5
+  m196 587.875: B5
+  m197 588: A5
+  m197 588.5: D4 F#4 [A5]
+  m197 589: D4 F#4 [A5]
+  m197 589.25: B5 [D4 F#4]
+  m197 589.5: C#6
+  m197 589.75: D6
+  m197 590: E6
+  m197 590.25: D6
+  m197 590.5: C#6
+  m197 590.75: D6
+  m198 591: F#5
+  m198 591.5: D4 A4 [F#5]
+  m198 592: D4 A4 [F#5]
+  m198 592.25: G5 [D4 A4]
+  m198 592.5: G#5
+  m198 592.75: A5
+  m198 593: B5
+  m198 593.25: A5
+  m198 593.5: G#5   (last onset heard by the judging point)

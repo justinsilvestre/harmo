@@ -1,0 +1,28 @@
+G080: early-choral-monteverdi-claudio-madrigals-book-3-06, measure 56, time 222 (quarter notes from the start)
+judging point: time 230 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: g: i6
+chord to judge: I64 in C (C major), as a Roman numeral
+
+=== early-choral-monteverdi-claudio-madrigals-book-3-06 around 222
+--- expert (main)
+m54       214.00   G: I [GM]
+m55       216.00   G: viio [F#d]
+m56       220.00   G: i [Gm]
+m56       222.00   g: i6 [Gm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m54 214: G4 B4 [D5]
+  m55 216: G4 A4 C5
+  m55 218: F#4 A4 [A4 C5]
+  m56 220: G4 Bb4
+  m56 221: G3 [Bb4]
+  m56 222: Bb3 [Bb4]   <== the moment
+  m56 223: G4 [Bb3 Bb4]
+  m56 223.5: C4 [G4 Bb4]
+  m57 224: D4 F4 A4
+  m57 225.5: E4 [D4 A4]
+  m57 226: D4 A4 [D4]
+  m57 227: D3 F#4 [D4 A4]
+  m58 228: E3 G3 G4
+  m58 229: C4 [E3 G3 G4]
+  m58 229.5: F3 A4 [G3 C4 G4]
+  m58 230: G3 Bb3 D4 Bb4   (last onset heard by the judging point)

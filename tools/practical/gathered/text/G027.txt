@@ -1,0 +1,45 @@
+G027: piano-sonatas-beethoven-ludwig-van-op106-hammerklavier-1, measure 247, time 987.625 (quarter notes from the start)
+judging point: time 995.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Gb: V6/vi
+chord to judge: V6 in Eb (E-flat major), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op106-hammerklavier-1 around 987.625
+--- expert (main)
+m246      980.50   Gb: V7 [DbMm7]
+m247      984.50   Gb: I6 [GbM]
+m247      985.50   Gb: viio6 [Fd]
+m247      986.50   Gb: vi [Ebm]
+m247      987.50   Gb: V6/vi [BbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m245 980: Ab4 Cb6 [Db4 F5]
+  m246 980.5: Db4 F4 F5 Cb6
+  m246 981: Gb4 Gb5 Bb5 [Db4]
+  m246 981.5: Ab4 Bb4 Gb5 [Db4]
+  m246 982: Gb4 Bb5 [Db4 Bb4]
+  m246 982.5: Db4 Gb4 Bb5
+  m246 983: F4 Ab5 [Db4]
+  m246 983.5: Cb4 Gb4 Db5 Bb5
+  m246 984: Ab4 Cb6 [Cb4 Db5]
+  m247 984.5: Bb3 Bb4 Eb6 [Db5]
+  m247 985: Gb5 Db6 [Bb3 Bb4]
+  m247 985.5: Ab3 Ab4 F5 Cb6 [Db6]
+  m247 986: Ebb6 [Ab3 Ab4 F5 Cb6]
+  m247 986.5: Eb3 Eb4 Gb5 Bb5 [Ebb6]
+  m247 987: Eb6 [Eb3 Eb4 Gb5 Bb5]
+  m247 987.5: D3 D4 F5 Bb5 E6   <== the moment, at time 987.625, while these notes sound
+  m247 988: F6 [D3 D4 F5 Bb5]
+  m248 988.5: Db3 Db4 Gb5 Bb5 Ab6
+  m248 989: Gb6 [Db3 Db4 Gb5 Bb5]
+  m248 989.5: Db2 Db3 Gb5 Bb5 F6
+  m248 990: Eb6 [Db2 Db3 Gb5 Bb5]
+  m248 990.5: F5 Ab5 Db6 [Db2 Db3]
+  m248 991: Cb3 [Db2 F5 Ab5 Db6]
+  m248 991.5: Db2 Bb2 F5 Ab5 Db6 F6
+  m248 992: Ab2 [Db2 F5 Ab5 Db6 F6]
+  m249 992.5: Gb1 Gb2 Gb5 Bb5 Db6 Gb6
+  m249 993: Db3 Gb3 Bb3 [Gb5 Bb5 Db6 Gb6]
+  m249 993.5: Db3 Gb3 Bb3 [Gb5 Bb5 Db6 Gb6]
+  m249 994: Db3 Gb3 Bb3 [Gb5 Bb5 Db6 Gb6]
+  m249 994.5: Bb3 Db4 Gb4
+  m249 995: Bb2 Db3 Gb3 [Bb3 Db4 Gb4]
+  m249 995.5: Bb2 Db3 Gb3 [Bb3 Db4 Gb4]   (last onset heard by the judging point)

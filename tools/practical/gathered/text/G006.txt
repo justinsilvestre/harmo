@@ -1,0 +1,66 @@
+G006: openscore-liedercorpus-schubert-franz-winterreise-d-911-04-erstarrung, measure 13, time 51.625 (quarter notes from the start)
+judging point: time 59.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c: iiø43
+chord to judge: viio2 in c (C minor), as a Roman numeral
+
+=== openscore-liedercorpus-schubert-franz-winterreise-d-911-04-erstarrung around 51.625
+--- expert (main)
+m12        44.00   c: i [Cm]
+m12        45.00   c: V6 [GM]
+m12        46.00   c: i [Cm]
+m12        47.00   c: i6 [Cm]
+m13        48.00   c: iio6 [Dd]
+m13        51.00   c: iiø43 [Ddm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m11 43.6667: G3 [G2 G4]
+  m12 44: C3 Eb4 G4
+  m12 44.3333: G4 [C3 G4]
+  m12 44.6667: G3 [C3 G4]
+  m12 45: B2 Eb4 Ab4
+  m12 45.3333: G4 [B2 Ab4]
+  m12 45.5: G4 [B2 G4]
+  m12 45.6667: G3 [B2 G4]
+  m12 46: C3 Eb4 G4
+  m12 46.3333: G4 [C3 G4]
+  m12 46.6667: G3 [C3 G4]
+  m12 47: Eb3 Eb4 C5
+  m12 47.3333: F3 G4 [C5]
+  m12 47.5: Eb5 [F3 G4]
+  m12 47.6667: Eb3 G3 [F3 G4 Eb5]
+  m13 48: F2 Eb4 G5
+  m13 48.3333: Ab4 [F2 G5]
+  m13 48.6667: Ab3 [F2 Ab4 G5]
+  m13 49: D4 F5 [F2]
+  m13 49.3333: Ab4 [F2 F5]
+  m13 49.6667: Ab3 [F2 Ab4 F5]
+  m13 50: D4 [F2 F5]
+  m13 50.3333: Ab4 [F2 F5]
+  m13 50.5: Eb5 [F2 Ab4]
+  m13 50.6667: Ab3 [F2 Ab4 Eb5]
+  m13 51: Ab2 C4 D5
+  m13 51.3333: F4 [Ab2 D5]
+  m13 51.5: C5 [Ab2 F4]   <== the moment, at time 51.625, while these notes sound
+  m13 51.6667: F3 [Ab2 F4 C5]
+  m14 52: G2 B3 B4
+  m14 52.3333: G4 [G2 B4]
+  m14 52.6667: G3 [G2 G4 B4]
+  m14 53: F2 D4 B4
+  m14 53.3333: G4 [F2 B4]
+  m14 53.6667: G3 [F2 G4 B4]
+  m14 54: Eb2 C4 C5
+  m14 54.3333: G4 [Eb2 C5]
+  m14 54.6667: G3 [Eb2 G4 C5]
+  m14 55: G1 B3 F4 D5
+  m14 55.3333: Ab1 G4 [D5]
+  m14 55.6667: G1 G3 [Ab1 G4 D5]
+  m15 56: C2 C4 Eb4 G4
+  m15 56.3333: G4 [C2 G4]
+  m15 56.6667: G3 [C2 G4]
+  m15 57: Eb4 C5 [C2]
+  m15 57.3333: G4 [C2 C5]
+  m15 57.6667: G3 [C2 G4 C5]
+  m15 58: Eb4 [C2 C5]
+  m15 58.3333: G4 [C2 C5]
+  m15 58.6667: G3 [C2 G4 C5]
+  m15 59: C3 Eb4 Eb5
+  m15 59.3333: D3 G4 [Eb5]   (last onset heard by the judging point)

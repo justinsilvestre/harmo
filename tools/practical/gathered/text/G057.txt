@@ -1,0 +1,43 @@
+G057: piano-sonatas-beethoven-ludwig-van-op002-no2-1, measure 269, time 536.5 (quarter notes from the start)
+judging point: time 544.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: a: V2
+chord to judge: viio64 in A (A major), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op002-no2-1 around 536.5
+--- expert (main)
+m265      528.50   a: V [EM]
+m269      536.50   a: V2 [EMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m265 528.5: G#2 G#3 [E2]
+  m265 529: G#2 [G#2 G#3]
+  m265 529.5: B2
+  m265 530: D#3
+  m266 530.5: E3
+  m266 531: G#3
+  m266 531.5: B3
+  m266 532: D#4
+  m267 532.5: E4
+  m267 533: D#4
+  m267 533.5: E4
+  m267 534: E4
+  m268 534.5: F4
+  m268 535: E4
+  m268 535.5: B4
+  m268 536: G#4
+  m269 536.5: D4   <== the moment
+  m269 537: C#4
+  m269 537.5: D4
+  m269 538: E4
+  m270 538.5: F4
+  m270 539: E4
+  m270 539.5: B4
+  m270 540: G#4
+  m271 540.5: C4
+  m271 541: B3
+  m271 541.5: C4
+  m271 542: E4
+  m272 542.5: F4
+  m272 543: E4
+  m272 543.5: C5
+  m272 544: A4
+  m273 544.5: G#3   (last onset heard by the judging point)

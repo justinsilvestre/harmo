@@ -1,0 +1,81 @@
+G038: quartets-beethoven-ludwig-van-op018-no3-2, measure 123, time 244 (quarter notes from the start)
+judging point: time 252 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: V65
+chord to judge: ii64 in Bb (B-flat major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op018-no3-2 around 244
+--- expert (main)
+m119      236.00   Bb: ii [Cm]
+m119      236.25   Bb: viio6 [Ad]
+m119      236.75   Bb: I6 [BbM]
+m119      237.00   Bb: ii6 [Cm]
+m119      237.50   Bb: I64 [BbM]
+m119      237.75   Bb: V7 [FMm7]
+m120      238.00   Bb: I [BbM]
+m120      239.17   Bb: IV [EbM]
+m121      240.17   Bb: ii [Cm]
+m121      241.17   Bb: ii2 [Cmm7]
+m122      242.00   Bb: V65 [FMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m119 236: C3 G3 F4 F5
+  m119 236.25: A3 Eb4 Eb5 [C3]
+  m119 236.75: D3 Bb3 D4 D5
+  m119 237: Eb3 B3 G4 D5
+  m119 237.25: C4 G4 C5 [Eb3]
+  m119 237.5: F3 D4 F4 Bb4
+  m119 237.75: C4 Eb4 A4 [F3]
+  m120 238: Bb2 D4 Bb4
+  m120 238.167: Bb2 F3 D4 Bb4
+  m120 238.333: Bb2 F3 D4 Bb4
+  m120 238.5: Bb2 F3 D4 Bb4
+  m120 238.667: Bb2 F3 D4 Bb4
+  m120 238.833: Bb2 F3 D4 Bb4
+  m120 239: Bb2 F3 D4 Bb4
+  m120 239.167: Eb3 G3 Eb4 G4
+  m120 239.333: Eb3 G3 Eb4 G4
+  m120 239.5: Eb3 G3 Eb4 G4
+  m120 239.667: Eb3 G3 Eb4 G4
+  m120 239.833: Eb3 G3 Eb4 G4
+  m121 240: Eb3 G3 Eb4 G4
+  m121 240.167: C3 C4 G4 Eb5
+  m121 240.333: C3 C4 G4 Eb5
+  m121 240.5: C3 C4 G4 Eb5
+  m121 240.667: C3 C4 G4 Eb5
+  m121 240.833: C3 C4 G4 Eb5
+  m121 241: C3 C4 G4 Eb5
+  m121 241.167: Bb2 G4 Eb5 C6
+  m121 241.333: Bb2 G4 Eb5 C6
+  m121 241.5: Bb2 G4 Eb5 C6
+  m121 241.667: Bb2 G4 Eb5 C6
+  m121 241.833: Bb2 G4 Eb5 C6
+  m122 242: A2 F4 Eb5 C6
+  m122 242.167: Bb5 [A2 F4 Eb5]
+  m122 242.333: A5 [A2 F4 Eb5]
+  m122 242.5: G5
+  m122 242.667: F5
+  m122 242.833: Eb5
+  m122 243: D5
+  m122 243.167: C5
+  m122 243.333: Bb4
+  m122 243.5: A4
+  m122 243.667: G4
+  m122 243.833: F4
+  m123 244: E4   <== the moment
+  m123 245: Eb4
+  m124 246: Bb3 D4
+  m124 246.5: D4 F4
+  m124 247: Eb4 Gb4
+  m124 247.5: D4 F4
+  m125 248: Bb3 D4 D5 F5
+  m125 248.5: D4 F4 F5 [D5]
+  m125 248.75: C5 Eb5 [D4 F4]
+  m125 248.875: Bb4 D5 [D4 F4]
+  m125 249: Eb4 Gb4 A4 C5
+  m125 249.5: D4 F4 Bb4 D5
+  m126 250: Bb3 G4 Eb5 G5
+  m126 250.5: G5 Bb5 [Bb3 G4]
+  m126 250.75: Ab3 F4 [G5 Bb5]
+  m126 250.875: G3 Eb4 [G5 Bb5]
+  m126 251: F3 D4 Ab5 Cb6
+  m126 251.5: G3 Eb4 G5 Bb5
+  m127 252: Eb3 G3 Bb5 G6   (last onset heard by the judging point)

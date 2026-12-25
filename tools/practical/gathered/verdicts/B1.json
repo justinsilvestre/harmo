@@ -1,0 +1,278 @@
+[
+ {
+  "name": "G047",
+  "verdict": "less usual",
+  "confidence": "medium",
+  "reason": "The F#-A-C diminished chord is right, but the bar rests on A2 and the running bass has G3 here, so first inversion is clearly favoured over root position on F#."
+ },
+ {
+  "name": "G048",
+  "verdict": "wrong",
+  "confidence": "medium",
+  "reason": "A bare chromatic line D5-C-Cb-Bb-A-Ab-G-Gb passes through A natural here; nothing sets up a G-flat chord over B-flat, and Gb itself arrives only later."
+ },
+ {
+  "name": "G049",
+  "verdict": "wrong",
+  "confidence": "high",
+  "reason": "The dominant stands on F3 with A4-C5, and Bb4 is the ornamental note before the resolution; no Eb sounds and A is not the bass."
+ },
+ {
+  "name": "G050",
+  "verdict": "same",
+  "confidence": "medium",
+  "reason": "D5-C5-Bb4-A4-G4 fills out G minor after Bb3 was struck as the bass of the bar, so this is the expert's ii with its bass named."
+ },
+ {
+  "name": "G051",
+  "verdict": "wrong",
+  "confidence": "medium",
+  "reason": "B2-D4 with the G#3 just heard is viio6 of A, but the phrase is plainly in A major (I-IV-V-I) and moves on towards E; no E# or cadence supports F-sharp minor."
+ },
+ {
+  "name": "G052",
+  "verdict": "wrong",
+  "confidence": "high",
+  "reason": "The chord is Bb2-G3-E4-Bb4 with E natural, a diminished chord leading to F; an E-flat seventh chord needs Eb and D, and G minor is not in play."
+ },
+ {
+  "name": "G053",
+  "verdict": "same",
+  "confidence": "high",
+  "reason": "The octave line G-G#-A-A#-B begins on G after I6 and prolongs IV before the A dominant, as the first expert has it."
+ },
+ {
+  "name": "G054",
+  "verdict": "wrong",
+  "confidence": "medium",
+  "reason": "The run Eb5-F-G-A-Bb-C-D is a scale filling out the tonic over D4-F4; no Eb bass or C minor harmony is established."
+ },
+ {
+  "name": "G055",
+  "verdict": "same",
+  "confidence": "medium",
+  "reason": "The line A5-G5-F#5-E5-D#5 leads into B-D#-A over B, the dominant seventh of E minor that one expert gives; naming A as the bass only reflects the first note of the line."
+ },
+ {
+  "name": "G056",
+  "verdict": "wrong",
+  "confidence": "medium",
+  "reason": "Only E sounds, in octaves, approached by D-D# and resolving to A; there is no A or C natural to make an A minor six-four, and the piece is in A major here."
+ },
+ {
+  "name": "G057",
+  "verdict": "same",
+  "confidence": "medium",
+  "reason": "D4 is the low note of a line outlining G#-B-D around E, the same dominant over D as the expert's V2; only the root E and the mode are written differently."
+ },
+ {
+  "name": "G058",
+  "verdict": "wrong",
+  "confidence": "medium",
+  "reason": "The chord is a plain D-F#-A triad throughout, with G and E only as moving notes; no C sounds anywhere to make a seventh."
+ },
+ {
+  "name": "G059",
+  "verdict": "another hearing",
+  "confidence": "medium",
+  "reason": "The octave E between D-F and F-D is the middle of a voice exchange, and with the C#5 over E that follows at once it can be heard as the passing C# diminished chord over E."
+ },
+ {
+  "name": "G060",
+  "verdict": "another hearing",
+  "confidence": "medium",
+  "reason": "E-G#-B is a dominant of A minor whose D4 sounded at the start of the bar, and the music continues directly in C major, so V7 of vi is a fair hearing."
+ },
+ {
+  "name": "G061",
+  "verdict": "same",
+  "confidence": "high",
+  "reason": "G#4 leans on A4, and A-E-G-C# spell the dominant of D minor."
+ },
+ {
+  "name": "G062",
+  "verdict": "less usual",
+  "confidence": "medium",
+  "reason": "G2-E3-C4 is the cadential six-four, which can be heard as an ornamented dominant, but C and E are sounding and no F comes even at the resolution."
+ },
+ {
+  "name": "G063",
+  "verdict": "wrong",
+  "confidence": "medium",
+  "reason": "A3-C#5-E4 with G#3 passing below is an A major chord; F# has not arrived and the G# speaks against D major."
+ },
+ {
+  "name": "G064",
+  "verdict": "wrong",
+  "confidence": "high",
+  "reason": "The line C-C#-D stands on C as IV of G major, between G chords and a D7-G cadence; nothing supports D major as the key."
+ },
+ {
+  "name": "G065",
+  "verdict": "wrong",
+  "confidence": "medium",
+  "reason": "The line falls from A4 through G4 and F4 inside the dominant of D minor, already confirmed by V65-i with C#; F major is not supported."
+ },
+ {
+  "name": "G066",
+  "verdict": "less usual",
+  "confidence": "low",
+  "reason": "The octave line turns around D and Eb and then runs G-A-B to C, so a dominant can be heard, but Eb is sounding and D is only a turning note, not a real bass."
+ },
+ {
+  "name": "G067",
+  "verdict": "same",
+  "confidence": "high",
+  "reason": "A followed by G in octaves, between D major figures, gives the same dominant of D."
+ },
+ {
+  "name": "G068",
+  "verdict": "wrong",
+  "confidence": "medium",
+  "reason": "The held notes over B are E4 and G natural, a minor chord or a suspension into B major; a major IV would need the G# that comes only a bar later."
+ },
+ {
+  "name": "G069",
+  "verdict": "another hearing",
+  "confidence": "high",
+  "reason": "F-Ab-C is F minor, reached by E diminished from a phrase clearly in E-flat, so ii in E-flat is as natural as i in F minor."
+ },
+ {
+  "name": "G070",
+  "verdict": "wrong",
+  "confidence": "medium",
+  "reason": "The notes are F3-A3-A4 with C4 moving to D4; there is no E, so F with a major seventh is not what sounds."
+ },
+ {
+  "name": "G071",
+  "verdict": "wrong",
+  "confidence": "high",
+  "reason": "E2-E3-B3-E4 with G#3 is a plain E major dominant resolving to A; there is no A or C# and E is the root."
+ },
+ {
+  "name": "G072",
+  "verdict": "wrong",
+  "confidence": "high",
+  "reason": "Eb2, G4 and Bb4 give an E-flat chord that gains Db4 at once; no C sounds and the bass is Eb, not Bb."
+ },
+ {
+  "name": "G073",
+  "verdict": "wrong",
+  "confidence": "high",
+  "reason": "A single chromatic line B-B#-C#-C##-D#-E-E#-F# climbs from A# to F#; nothing marks a G# seventh chord at E."
+ },
+ {
+  "name": "G074",
+  "verdict": "less usual",
+  "confidence": "low",
+  "reason": "Only F# sounds in octaves, following E-D-C-B-A-G; a B chord over F# is possible, but the D# that follows would make it major rather than minor."
+ },
+ {
+  "name": "G075",
+  "verdict": "less usual",
+  "confidence": "medium",
+  "reason": "The scale from E2 has just reached A#3, a leading note; it runs on to B-C#-D and an F# seventh, so B minor can be sensed but its tonic chord is not yet there."
+ },
+ {
+  "name": "G076",
+  "verdict": "wrong",
+  "confidence": "medium",
+  "reason": "The line C-Bb-A-G-F-E-D decorates the dominant of F major and closes in F; C major over E is thinkable but D minor as the key is not."
+ },
+ {
+  "name": "G077",
+  "verdict": "wrong",
+  "confidence": "high",
+  "reason": "The run falls B-A#-G#-F#-E#-D#-C# within the dominant area; no tonic seventh F#-A#-C#-E# is marked out at G#."
+ },
+ {
+  "name": "G078",
+  "verdict": "same",
+  "confidence": "medium",
+  "reason": "C#5 leans on D5, followed by B4 below and F5 above; B-D-F over B is the same dominant chord with G left out."
+ },
+ {
+  "name": "G079",
+  "verdict": "less usual",
+  "confidence": "medium",
+  "reason": "F3-D4-Bb4 is the cadential six-four; it can be heard as part of the dominant, but the chord tones Bb and D sound and no Eb follows over the F."
+ },
+ {
+  "name": "G080",
+  "verdict": "wrong",
+  "confidence": "high",
+  "reason": "Only G and Bb sound, giving G minor; Bb contradicts a C major chord and there is no C or E."
+ },
+ {
+  "name": "G081",
+  "verdict": "less usual",
+  "confidence": "low",
+  "reason": "C3-F3-A3 with an ornamented F5 is a six-four resolving to C-E-G; it belongs to the dominant, but the tonic notes sound and no Bb appears at the half close."
+ },
+ {
+  "name": "G082",
+  "verdict": "wrong",
+  "confidence": "medium",
+  "reason": "C#4-E5 with A4 and F#4 falling to G4 and E4 is the A dominant over C# going to D; no B sounds, and A4 on the beat contradicts a C# half-diminished seventh."
+ },
+ {
+  "name": "G083",
+  "verdict": "wrong",
+  "confidence": "high",
+  "reason": "The bass scale C-D-E-F-G-A-B-C under E-G-E is C major with F natural, at the tonic; G major is not the key and E is only a passing bass note."
+ },
+ {
+  "name": "G084",
+  "verdict": "wrong",
+  "confidence": "medium",
+  "reason": "The octave run F-E-D-C-B-A-G# drives with its G# to an E dominant and then A; neither C major nor a settled A minor chord over C is heard at D5."
+ },
+ {
+  "name": "G085",
+  "verdict": "less usual",
+  "confidence": "medium",
+  "reason": "C#5 leans on D5, which could suggest D minor, but no F or A sounds with it and B3 enters under D5 immediately, favouring the leading-note chord."
+ },
+ {
+  "name": "G086",
+  "verdict": "wrong",
+  "confidence": "medium",
+  "reason": "The notes are F3-F4-A4 with C4 moving to D4; there is no E, so F with a major seventh does not sound."
+ },
+ {
+  "name": "G087",
+  "verdict": "wrong",
+  "confidence": "high",
+  "reason": "The octave line climbs chromatically Eb-Fb-F-Gb-G to Ab; no Fb-Ab-D augmented sixth is outlined, and the line leads to the tonic."
+ },
+ {
+  "name": "G088",
+  "verdict": "wrong",
+  "confidence": "high",
+  "reason": "C4-E4-G4-E5 is a complete C major chord on C; there is no A for an A minor chord."
+ },
+ {
+  "name": "G089",
+  "verdict": "wrong",
+  "confidence": "medium",
+  "reason": "F#5 is the lower neighbour of G5 in the figure G-A-G-F#-G; no D or C sounds, and the surrounding Bb rules out G major."
+ },
+ {
+  "name": "G090",
+  "verdict": "same",
+  "confidence": "high",
+  "reason": "The octaves B-E-D-C# move within the dominant and lead through F#-G# to A; the reading is the expert's own."
+ },
+ {
+  "name": "G091",
+  "verdict": "wrong",
+  "confidence": "high",
+  "reason": "C#5 is one step of a chromatic climb Ab-A-Bb-B-C-C#-D-Eb-E to F over the F major tonic; no G dominant seventh or C major key is heard."
+ },
+ {
+  "name": "G092",
+  "verdict": "wrong",
+  "confidence": "low",
+  "reason": "C#-E-G-Bb is the right chord, but it comes from A-flat as a Neapolitan and rises through F# to a G minor six-four over D; nothing supports F major as the key."
+ }
+]

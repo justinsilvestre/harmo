@@ -1,0 +1,74 @@
+G039: variations-and-grounds-beethoven-ludwig-van-woo-63, measure 148, time 590 (quarter notes from the start)
+judging point: time 598 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: V
+chord to judge: iii in C (C major), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-63 around 590
+--- expert (main)
+m147      584.00   C: V [GM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m146 582: C5
+  m146 582.25: D5
+  m146 582.5: E5
+  m146 582.75: F5
+  m146 583: G5
+  m146 583.25: A5
+  m146 583.5: B5
+  m146 583.75: C6
+  m147 584: B5
+  m147 584.25: G5
+  m147 584.5: F#5
+  m147 584.75: E5
+  m147 585: D5
+  m147 585.25: C5
+  m147 585.5: B4
+  m147 585.75: A4
+  m147 586: G4
+  m147 586.25: F#4
+  m147 586.5: E4
+  m147 586.75: D4
+  m147 587: C4
+  m147 587.25: B3
+  m147 587.5: A3
+  m147 587.75: G3
+  m148 588: G4
+  m148 588.25: F#4
+  m148 588.5: E4
+  m148 588.75: D4
+  m148 589: C4
+  m148 589.25: B3
+  m148 589.5: A3
+  m148 589.75: G3
+  m148 590: G3   <== the moment
+  m148 590.25: F#3
+  m148 590.5: E3
+  m148 590.75: D3
+  m148 591: C3
+  m148 591.25: B2
+  m148 591.5: A2
+  m148 591.75: G2
+  m149 592: G2 B2 D3 G3 F5
+  m149 592.25: G5 [G2 B2 D3 G3]
+  m149 592.5: A5 [G2 B2 D3 G3]
+  m149 592.75: G5 [G2 B2 D3 G3]
+  m149 593: F5
+  m149 593.25: E5
+  m149 593.5: D5
+  m149 593.75: C#5
+  m149 594: G2 B2 D3 G3 D5
+  m149 594.25: E5 [G2 B2 D3 G3]
+  m149 594.5: F5 [G2 B2 D3 G3]
+  m149 594.75: E5 [G2 B2 D3 G3]
+  m149 595: D5
+  m149 595.25: C5
+  m149 595.5: B4
+  m149 595.75: A4
+  m150 596: G2 B2 D3 G3 B4
+  m150 596.25: C5 [G2 B2 D3 G3]
+  m150 596.5: D5 [G2 B2 D3 G3]
+  m150 596.75: C5 [G2 B2 D3 G3]
+  m150 597: B4
+  m150 597.25: A4
+  m150 597.5: G4
+  m150 597.75: F#4
+  m150 598: G2 B2 D3 G3 G4   (last onset heard by the judging point)

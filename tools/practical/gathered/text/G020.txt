@@ -1,0 +1,31 @@
+G020: openscore-liedercorpus-schubert-franz-winterreise-d-911-14-der-greise-kopf, measure 26, time 73.125 (quarter notes from the start)
+judging point: time 81.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Ab: I
+chord to judge: III64 in c (C minor), as a Roman numeral
+
+=== openscore-liedercorpus-schubert-franz-winterreise-d-911-14-der-greise-kopf around 73.125
+--- expert (main)
+m23        65.25   Ab: i6 [Abm]
+m24        66.25   Ab: V [EbM]
+m26        72.25   Ab: I [AbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m23 65.25: Cb3 Ab3 Cb4 [Eb4]
+  m23 66: Ab2 [Ab3 Cb4 Eb4]
+  m24 66.25: Eb3 G3 Bb3 Eb4
+  m25 69.75: Eb2 Eb3
+  m25 70.25: F2 F3
+  m25 70.75: G2 G3
+  m25 71.25: Ab2 Ab3
+  m25 71.75: Bb2 Bb3 Bb4
+  m26 72.25: C3 C4 C5   <== the moment, at time 73.125, while these notes sound
+  m26 73.75: Bb2 Bb3 Bb4
+  m26 74.25: Ab2 Ab3 Ab4
+  m26 75: G2 G3 G4
+  m27 75.25: F#2 F#3 F#4
+  m27 75.75: F#4 [F#2 F#3]
+  m27 77.25: G2 G3
+  m27 77.75: G4 [G2 G3]
+  m28 78.25: Ab2 Ab3 Ab4
+  m28 79.75: G2 G3 G4
+  m28 80.25: F#2 F3 F4
+  m28 81: Eb2 Eb3 Eb4   (last onset heard by the judging point)

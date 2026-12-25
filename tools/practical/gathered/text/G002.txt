@@ -1,0 +1,72 @@
+G002: variations-and-grounds-beethoven-ludwig-van-woo-66, measure 464, time 1048.62 (quarter notes from the start)
+judging point: time 1056.62 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: V7/V | A: V7/V
+chord to judge: V2/V in A (A major), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-66 around 1048.62
+--- expert (main)
+m463     1041.50   A: V [EM]
+m464     1045.50   A: I [AM]
+m464     1047.50   A: V/V [BM]
+m464     1048.50   A: V7/V [BMm7]
+--- expert (B)
+m463     1041.50   A: I/V [EM]
+m464     1045.50   A: ii65/V [F#mm7]
+m464     1047.50   A: V7/V [BMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m462 1041: B3 A4 F#5
+  m463 1041.5: E4 G#4
+  m463 1041.75: E5 [E4 G#4]
+  m463 1042: D#5 [E4 G#4]
+  m463 1042.25: E5 [E4 G#4]
+  m463 1042.5: A#5
+  m463 1043: B5
+  m463 1043.5: A#5
+  m463 1044: B5
+  m463 1044.5: A#5
+  m463 1045: B5
+  m464 1045.5: A3 B#4
+  m464 1045.75: C#5 [A3]
+  m464 1046: D#5 [A3]
+  m464 1046.25: C#5 [A3]
+  m464 1046.5: F#5
+  m464 1046.75: E5
+  m464 1047: A3 F#5
+  m464 1047.25: E5 [A3]
+  m464 1047.5: B3
+  m464 1047.75: D#5 [B3]
+  m464 1048: C##5 [B3]
+  m464 1048.25: D#5 [B3]
+  m464 1048.5: G#5   <== the moment, at time 1048.62, while these notes sound
+  m464 1048.75: F#5
+  m464 1049: B3 A4 G#5
+  m464 1049.25: F#5 [B3 A4]
+  m465 1049.5: E4 G#4
+  m465 1049.75: E5 [E4 G#4]
+  m465 1050: D#5 [E4 G#4]
+  m465 1050.25: E5 [E4 G#4]
+  m465 1050.5: A#5
+  m465 1050.75: B5
+  m465 1051: A#5
+  m465 1051.25: B5
+  m465 1051.5: A#5
+  m465 1051.75: B5
+  m465 1052: A#5
+  m465 1052.25: B5
+  m465 1052.5: A#5
+  m465 1052.75: B5
+  m465 1053: A#5
+  m465 1053.25: B5
+  m466 1053.5: A3 B#4
+  m466 1053.75: C#5 [A3]
+  m466 1054: A4 D#5
+  m466 1054.25: C#5 [A4]
+  m466 1054.5: A4 F#5
+  m466 1054.75: E5 [A4]
+  m466 1055: A4 F#5
+  m466 1055.25: E5 [A4]
+  m466 1055.5: A4 B4
+  m466 1055.75: D#5 [A4 B4]
+  m466 1056: A4 B4 C##5
+  m466 1056.25: D#5 [A4 B4]
+  m466 1056.5: A4 B4 G#5   (last onset heard by the judging point)

@@ -1,0 +1,31 @@
+G060: early-choral-monteverdi-claudio-madrigals-book-3-13, measure 30, time 119.25 (quarter notes from the start)
+judging point: time 127.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: a: V
+chord to judge: V7/vi in C (C major), as a Roman numeral
+
+=== early-choral-monteverdi-claudio-madrigals-book-3-13 around 119.25
+--- expert (main)
+m29       112.00   d: VII6 [CM]
+m29       113.00   d: v [Am]
+m29       114.00   d: V [AM]
+m29       115.00   d: vio6 [Bd]
+m30       116.00   a: V7 [EMm7]
+m30       117.00   a: i64 [Am]
+m30       118.00   a: V [EM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m29 112: E3 C4 E4
+  m29 113: A3 [C4 E4]
+  m29 114: A3 C#4 [A3]
+  m29 115: D3 B3 D4
+  m30 116: E3 G#3 [D4]
+  m30 117: A3 C4 [E3]
+  m30 118: E3 B3 [A3]
+  m30 119: G#3 [E3 B3]   <== the moment, at time 119.25, while these notes sound
+  m31 120: A3 C4
+  m31 121: C3 E4 G4 [C4]
+  m31 122: F3 F4 A4 [C4]
+  m31 123: E3 G4 B4 [C4]
+  m32 124: A3 A4 C5
+  m32 125: C4 F4 A4 [A3]
+  m32 126: Bb3 D4 G4 D5
+  m32 127: E4 [Bb3 G4 D5]   (last onset heard by the judging point)
