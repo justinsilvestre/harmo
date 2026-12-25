@@ -9,7 +9,8 @@
 
 use crate::engine::model::Category;
 use crate::rules::function::vocabulary::interpret;
-use crate::score::slicing::Slice;
+use crate::rules::key::ornament::decorates_chord_of;
+use crate::score::slicing::{Slice, SliceNote};
 use crate::theory::chord::{Chord, Quality};
 use crate::theory::diatonic::is_diatonic;
 use crate::theory::key::{Key, Mode};
@@ -22,7 +23,7 @@ pub fn holds_notes(key: Key, slice: &Slice) -> bool {
 /// Reports whether the notes heard up to slice `last` leave the key possible at the opening: no slice up to it
 /// rules the key out (`rules_out_at`).
 pub fn holds_notes_so_far(key: Key, slices: &[Slice], last: usize) -> bool {
-    slices.iter().take(last + 1).all(|slice| holds_notes(key, slice))
+    (0..=last).all(|index| note_outside(key, slices, index).is_none())
 }
 
 /// Reports whether the notes heard at slice `index` rule the key out at the opening: a note outside its scale
@@ -33,7 +34,9 @@ pub fn rules_out_at(key: Key, slices: &[Slice], index: usize) -> bool {
 
 /// Returns the place among the notes of slice `index` of the first that lies outside the key's scale, if one does.
 pub fn note_outside(key: Key, slices: &[Slice], index: usize) -> Option<u32> {
-    slices[index].notes.iter().position(|note| !key.is_scale_tone(note.tpc)).map(|place| place as u32)
+    let is_outside =
+        |note: &SliceNote| !key.is_scale_tone(note.tpc) && !decorates_chord_of(key, slices, (index, note));
+    slices[index].notes.iter().position(is_outside).map(|place| place as u32)
 }
 
 /// Returns the key on whose tonic the music opens, given the slices heard: its tonic triad is the first chord, over its
@@ -126,6 +129,24 @@ mod tests {
         let heard: Vec<Slice> =
             notes.iter().enumerate().map(|(i, note)| slice_of(i as f64, &[*note])).collect();
         opening_tonic(&heard)
+    }
+
+    /// Whether B♭ major stays possible through a B♭ chord whose F goes to E and on to the note named.
+    fn b_flat_holds_when_e_goes_to(next: (&str, i32)) -> bool {
+        let slice = |start, melody| slice_of(start, &[("Bb", 46), ("D", 50), melody]);
+        let heard = [slice(0.0, ("F", 65)), slice(1.0, ("E", 64)), slice(2.0, next)];
+        holds_notes_so_far(key("Bb", Mode::Major), &heard, 2)
+    }
+
+    #[test]
+    fn a_neighboring_tone_over_a_chord_of_the_key_leaves_it_possible() {
+        // Beethoven, op. 18 no. 6, first movement, m. 1.
+        assert!(b_flat_holds_when_e_goes_to(("F", 65)));
+    }
+
+    #[test]
+    fn a_foreign_note_that_does_not_return_rules_the_key_out() {
+        assert!(!b_flat_holds_when_e_goes_to(("D", 62)));
     }
 
     #[test]

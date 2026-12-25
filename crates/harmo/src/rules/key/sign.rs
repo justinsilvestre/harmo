@@ -42,10 +42,9 @@ use crate::pitch::Tpc;
 use crate::rules::chord::nonchord_tone::NoteLine;
 use crate::rules::function::vocabulary::{interpret, reads_as_diatonic};
 use crate::rules::key::in_play::key_of_augmented_sixth;
-use crate::score::lines::onset_index;
+use crate::rules::key::ornament::{Surroundings, chord_may_go_on};
 use crate::score::slicing::{Slice, SliceNote};
-use crate::theory::chord::{Chord, QUALITIES, Quality};
-use crate::theory::diatonic::is_diatonic;
+use crate::theory::chord::{Chord, Quality};
 use crate::theory::key::Key;
 use std::sync::OnceLock;
 
@@ -285,24 +284,17 @@ pub struct NotesAhead {
 }
 
 /// A note heard within the look-ahead: the slice where it sounds, the note, whether its line makes it a chromatic
-/// passing or neighbor tone, and, where its line returns to the note it came from, what sounds beside it until then.
+/// passing or neighbor tone, and what sounds around it where its line returns to the note it came from.
 struct NoteAhead {
     at: usize,
     note: SliceNote,
     chromatic: OnceLock<bool>,
-    decorated: OnceLock<Option<Vec<Tone>>>,
-}
-
-/// A note spelled `tpc` that sounds beside an ornament, and whether its line also returns to the note it came from.
-#[derive(PartialEq)]
-struct Tone {
-    tpc: Tpc,
-    returns: bool,
+    around: OnceLock<Option<Surroundings>>,
 }
 
 impl NoteAhead {
     fn new(at: usize, note: SliceNote) -> NoteAhead {
-        NoteAhead { at, note, chromatic: OnceLock::new(), decorated: OnceLock::new() }
+        NoteAhead { at, note, chromatic: OnceLock::new(), around: OnceLock::new() }
     }
 }
 
@@ -323,76 +315,28 @@ impl NotesAhead {
     }
 }
 
-fn trial() -> u8 {
-    static T: OnceLock<u8> = OnceLock::new();
-    *T.get_or_init(|| std::env::var("TRIAL").ok().and_then(|t| t.parse().ok()).unwrap_or(0))
-}
-
-/// Reports whether a note foreign to the key held is an ornament and no accidental of the chord.
+/// Reports whether a note heard ahead, foreign to the key held, is an ornament and no accidental of the chord:
+/// "nonessential chromaticism", which leaves the harmony as it is, against the A♯s that "belong to an F♯ major triad"
+/// (Kostka, Payne and Almén 2023, pp. 255–256). It is one
+/// - as a chromatic passing or neighbor tone, or one whose line returns to the note it came from (p. 195), with no other
+///   member of the chord sounding beside it; or
+/// - beside other members, where its line returns while a chord of the key held goes on around it, whose notes the
+///   chord does not hold as well.
 fn is_ornament(chord: Chord, held: Key, slices: &[Slice], ahead: &NoteAhead) -> bool {
-    let (at, note) = (ahead.at, &ahead.note);
-    let bare = is_bare(chord, &slices[at], note);
-    let decorated = || ahead.decorated.get_or_init(|| decorated_by(slices, (at, note))).as_ref();
-    if bare && *ahead.chromatic.get_or_init(|| is_chromatic_line_tone(slices, (at, note))) {
-        return true;
-    }
-    let one = |shown| decorated().is_some_and(|tones| belong_to_one_chord(tones, held, shown));
-    match trial() {
-        0 => false,
-        1 => bare && decorated().is_some(),
-        2 => bare && one(false),
-        3 => bare && one(true),
-        4 => bare && decorated().is_some() || one(true),
-        5 => bare && one(false) || one(true),
-        6 => one(false),
-        _ => bare && decorated().is_some() || one(false),
-    }
+    let at = (ahead.at, &ahead.note);
+    let is_chromatic = || *ahead.chromatic.get_or_init(|| is_chromatic_line_tone(slices, at));
+    let around = || ahead.around.get_or_init(|| Surroundings::of(slices, at)).as_ref();
+    let decorates = |around: &Surroundings| around.hold_chord_of(held) && !around.belong_to(chord, held);
+    let is_bare = is_bare(chord, &slices[ahead.at], &ahead.note);
+    is_bare && (is_chromatic() || around().is_some())
+        || chord_may_go_on(held, slices, at) && around().is_some_and(decorates)
 }
 
 /// Reports whether no other member of the chord sounds beside a note in its slice.
 fn is_bare(chord: Chord, slice: &Slice, note: &SliceNote) -> bool {
-    let other_member =
+    let is_other_member =
         |other: &SliceNote| other.tpc != note.tpc && chord.member_index_enharmonic(other.tpc).is_some();
-    !slice.notes.iter().any(other_member)
-}
-
-/// Returns the notes that sound beside a note from the note before it in its line until the line has returned to that
-/// same note; `None` where the line doesn't return.
-fn decorated_by(slices: &[Slice], (at, note): (usize, &SliceNote)) -> Option<Vec<Tone>> {
-    let returned = returns_at(slices, at, note)?;
-    let mut tones = Vec::new();
-    for (slice, other) in (onset_index(slices, at, note) - 1..=returned)
-        .flat_map(|slice| slices[slice].notes.iter().map(move |other| (slice, other)))
-    {
-        let tone = Tone { tpc: other.tpc, returns: returns_at(slices, slice, other).is_some() };
-        if !tones.contains(&tone) {
-            tones.push(tone);
-        }
-    }
-    Some(tones)
-}
-
-/// Returns the slice at which a note's line returns to the note it came from by step, if it does.
-fn returns_at(slices: &[Slice], at: usize, note: &SliceNote) -> Option<usize> {
-    let (line, left) = NoteLine::until_it_moves(slices, at, note);
-    examined(left);
-    line.returns_by_step().then_some(left)
-}
-
-/// Reports whether one chord of the key holds all the tones, leaving out the notes foreign to the key whose lines return.
-fn belong_to_one_chord(tones: &[Tone], key: Key, shown: bool) -> bool {
-    let left =
-        || tones.iter().filter(|tone| !tone.returns || key.is_scale_tone(tone.tpc)).map(|tone| tone.tpc);
-    let holds = |chord: Chord| {
-        left().all(|tpc| chord.member_index(tpc).is_some())
-            && (!shown || chord.members().take(2).all(|member| left().any(|tpc| tpc == member)))
-    };
-    let on = |root: Tpc| QUALITIES.iter().map(move |&quality| Chord::new(root, quality));
-    left().next().is_some_and(|_| {
-        (-6..=12)
-            .flat_map(|degree| on(key.tonic + degree))
-            .any(|chord| is_diatonic(chord, key) && holds(chord))
-    })
+    !slice.notes.iter().any(is_other_member)
 }
 
 /// Reports whether a note is a chromatic passing or neighbor tone in its line, heard until the line leaves the note,
@@ -535,6 +479,53 @@ mod tests {
     fn a_chord_named_with_an_accidental_that_does_not_sound_brings_no_key() {
         let reading = diatonic(chord("F#", Quality::Diminished), key("G", "major"));
         assert_eq!(sign_after_c(None, reading, &[("A", 57), ("C", 60)]), None);
+    }
+
+    /// Whether the F♯ of the chord counts as its accidental in the key held, in the slice after the first.
+    fn f_sharp_counts(chord: Chord, held: Key, sounding: &[&[(&str, i32)]]) -> bool {
+        let slices: Vec<Slice> =
+            sounding.iter().enumerate().map(|(at, notes)| slice_of(at as f64, notes)).collect();
+        sounds_foreign_members(chord, held, &slices, 1)
+    }
+
+    fn d7() -> Chord {
+        chord("D", Quality::DominantSeventh)
+    }
+
+    const C_CHORD: [(&str, i32); 3] = [("C", 48), ("E", 52), ("G", 67)];
+
+    #[test]
+    fn a_lower_neighbour_over_a_chord_that_goes_on_is_no_sign() {
+        let neighbour = [("C", 48), ("E", 52), ("F#", 66)];
+        assert!(!f_sharp_counts(d7(), key("C", "major"), &[&C_CHORD, &neighbour, &C_CHORD]));
+    }
+
+    #[test]
+    fn the_leading_tone_of_a_dominant_between_two_tonics_is_a_sign() {
+        let g_chord = [("G", 43), ("B", 59), ("G", 67)];
+        let dominant = [("D", 50), ("A", 57), ("C", 60), ("F#", 66)];
+        assert!(f_sharp_counts(d7(), key("C", "major"), &[&g_chord, &dominant, &g_chord]));
+    }
+
+    #[test]
+    fn a_leading_tone_that_rises_as_the_harmony_changes_is_a_sign() {
+        let (dominant, g_chord) = ([("C", 48), ("E", 52), ("F#", 66)], [("B", 47), ("D", 50), ("G", 67)]);
+        assert!(f_sharp_counts(d7(), key("C", "major"), &[&C_CHORD, &dominant, &g_chord]));
+    }
+
+    #[test]
+    fn a_lower_neighbour_heard_alone_is_no_sign() {
+        assert!(!f_sharp_counts(d7(), key("C", "major"), &[&[("G", 67)], &[("F#", 66)], &[("G", 67)]]));
+    }
+
+    #[test]
+    fn a_seventh_added_to_a_chord_that_goes_on_is_a_sign() {
+        // Schubert, Abschied (D 957 no. 7), m. 122: E♭–D♭–E♭ within an E♭ major triad, V7 of A♭.
+        let triad = [("Eb", 39), ("Eb", 63), ("G", 67), ("Bb", 70)];
+        let seventh = [("Eb", 39), ("Db", 61), ("G", 67), ("Bb", 70)];
+        let slices = [slice_of(0.0, &triad), slice_of(1.0, &seventh), slice_of(2.0, &triad)];
+        let chord = chord("Eb", Quality::DominantSeventh);
+        assert!(sounds_foreign_members(chord, key("Eb", "major"), &slices, 1));
     }
 
     /// The six-four of G over D, then the bars given.
