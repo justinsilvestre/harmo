@@ -1,5 +1,6 @@
 //! Tests the text of RESULTS.md and the checks on the sentences whose wording depends on the figures.
 
+use super::closure::{CollectionClosure, Tally};
 use super::figures::{Collection, Figures};
 use super::markdown::text::document;
 
@@ -32,6 +33,19 @@ fn figures() -> Figures {
             Collection { name: "MPS".into(), harmo: [65.6, 85.0], augmentednet: None },
         ],
         six: Collection { name: "Six".into(), harmo: [47.6, 77.3], augmentednet: Some([46.4, 82.9]) },
+        closure: [vec![closure_row()], vec![closure_row()]],
+    }
+}
+
+fn closure_row() -> CollectionClosure {
+    let tally = |labels, found, offered, unmatched| Tally { labels, found, offered, unmatched };
+    CollectionClosure {
+        name: "Mozart piano sonatas".into(),
+        pieces: 20,
+        cadences: [tally(10.0, 8.0, 20.0, 5.0), Tally::default(), Tally::default(), Tally::default()],
+        phrases: tally(0.0, 0.0, 0.0, 0.0),
+        key_changes: tally(4.0, 3.0, 8.0, 2.0),
+        key_changes_by_chance: 1.0,
     }
 }
 
@@ -105,6 +119,7 @@ fn has_only_the_sections_of_the_page() {
             "# Results",
             "## How good the readings are",
             "## Where it is weak",
+            "## Cadences, phrase endings and key changes",
             "## Compared with other systems",
             "## How these figures are made"
         ]
@@ -161,4 +176,11 @@ fn says_where_doubtful_readings_stand_among_the_acceptable_ones() {
     assert!(text.contains("holds only doubtful readings: 13.7% where an acceptable reading"));
     assert!(text.contains("9.1% of the doubtful readings are ranked above at least one acceptable reading"));
     assert!(text.contains("4.2% of the acceptable readings are ranked below at least one doubtful reading"));
+}
+
+#[test]
+fn gives_the_cadence_tables_by_collection() {
+    let text = document(&figures());
+    assert!(text.contains("| Mozart piano sonatas | 80% (10) | – | – | – | – | 75% (4) |"));
+    assert!(text.contains("| Mozart piano sonatas | 25% (20) | – | – | – | – | 25% (8) |"));
 }

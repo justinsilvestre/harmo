@@ -1,5 +1,6 @@
 //! The summaries of a run that RESULTS.md is written from.
 
+use super::closure::CollectionClosure;
 use super::judged::JudgedEstimate;
 use crate::offered::order::OrderCounts;
 use crate::report::SetRecord;
@@ -14,4 +15,7 @@ pub struct ResultsRecord {
     pub order: Option<OrderCounts>,
     /// The comparison with AugmentedNet at the end of the piece, where the test pieces were evaluated.
     pub comparison: Option<Comparison>,
+    /// The cadences, phrase endings and key changes offered at the end of the piece, by collection of `tune` and of
+    /// the test pieces.
+    pub closure: [Vec<CollectionClosure>; 2],
 }

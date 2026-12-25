@@ -2,7 +2,7 @@
 
 harmo reads a score from beginning to end, the way a listener hears it, and labels the harmony: the key at each point, and each chord as a Roman numeral in that key. Where more than one reading fits the music, it offers each of them.
 
-We check the readings against analyses written by music experts. Most figures below are shares of the music's length.
+We check the readings against analyses written by music experts. Most figures below are shares of the music's length. The figures on the readings cover chords and keys only; [cadences, phrase endings and key changes](#cadences-phrase-endings-and-key-changes) are checked separately, further down.
 
 ## How good the readings are
 
@@ -33,6 +33,46 @@ These are the 975 pieces we develop on. On 60 pieces held back for testing, the 
 - **Where two experts disagree, it often offers only one of their readings.** On the 150 pieces with two analyses, where the experts differ, it offers both their keys for 84% of the music, both their chords for 37%, and both whole labels for 42%.
 - **Where two experts agree, it sometimes misses their reading.** On the pieces we develop on, where two experts give the same label, one of the readings it offers at the end is right or written differently for 85.0% of the music; leaving out the Mozart and Beethoven variations, whose analyses carry errors at many cadences, for 90.0%. The misses there are among its clearest faults: the experts agree, and the label is usually plain from the notes.
 - **Where the notes state no chord, the harmony is harder to read, and we count it apart.** For 6.6% of the music only a single line, octaves or two voices sound, and they hold no complete chord within a beat; the harmony there is implied rather than stated, and several readings may fit. A good reading is offered for 79% of these moments, against 92% elsewhere.
+
+## Cadences, phrase endings and key changes
+
+The figures above are about chords and keys. harmo also marks where a phrase ends, what kind of cadence ends it (perfect, imperfect, half or deceptive), and where the key changes. We check these on the 975 pieces we develop on, against the experts' labels, in the readings it offers at the end of the piece. A label counts as found when some reading it offers has the same event within a quarter note of it; a key change must also be between the same two keys.
+
+How many of the experts' labels we find (the number of labels is in brackets):
+
+| Collection | Perfect | Imperfect | Half | Deceptive | Phrase endings | Key changes |
+|---|---:|---:|---:|---:|---:|---:|
+| Beethoven string quartets | – | – | – | – | – | 23% (771) |
+| Beethoven piano sonatas, first movements | 75% (108) | 18% (65) | 49% (69) | 0% (3) | 40% (272) | 24% (471) |
+| Early choral | – | – | – | – | 98% (2072) | 36% (2196) |
+| Haydn string quartets, Op. 20 | – | – | – | – | – | 24% (89) |
+| Mozart piano sonatas | 77% (464) | 74% (62) | 53% (346) | 21% (34) | 45% (921) | 37% (250) |
+| OpenScore Lieder | – | – | – | – | – | 25% (288) |
+| Mozart and Beethoven variations | – | – | – | – | 38% (937) | 34% (61) |
+| Textbooks | – | – | – | – | – | 26% (351) |
+| Songs, chorales and madrigals | – | – | – | – | 99% (92) | 24% (1023) |
+| Bach, The Well-Tempered Clavier | – | – | – | – | – | 32% (122) |
+| All of these | 77% (572) | 46% (127) | 53% (415) | 19% (37) | 70% (4294) | 30% (5622) |
+
+How much of what we offer matches none of the experts' labels (in brackets, the number of offers: an event offered at several moments of the piece counts at each):
+
+| Collection | Perfect | Imperfect | Half | Deceptive | Phrase endings | Key changes |
+|---|---:|---:|---:|---:|---:|---:|
+| Beethoven string quartets | – | – | – | – | – | 92% (40009) |
+| Beethoven piano sonatas, first movements | 38% (133) | 76% (49) | 87% (335) | 100% (7) | 67% (340) | 94% (17702) |
+| Early choral | – | – | – | – | 7% (2215) | 86% (18124) |
+| Haydn string quartets, Op. 20 | – | – | – | – | – | 89% (7919) |
+| Mozart piano sonatas | 32% (529) | 84% (294) | 81% (1194) | 79% (34) | 53% (925) | 89% (21808) |
+| OpenScore Lieder | – | – | – | – | – | 87% (4939) |
+| Mozart and Beethoven variations | – | – | – | – | 60% (992) | 83% (16180) |
+| Textbooks | – | – | – | – | – | 91% (1828) |
+| Songs, chorales and madrigals | – | – | – | – | 7% (101) | 92% (15968) |
+| Bach, The Well-Tempered Clavier | – | – | – | – | – | 93% (4012) |
+| All of these | 34% (662) | 83% (343) | 82% (1529) | 83% (41) | 32% (4573) | 90% (148489) |
+
+A dash means the collection has no labels of that kind. Only some collections carry them, so most pieces are not in the first five columns. Collections with fewer than ten pieces are left out of the tables. For a key change, "matches none" leaves out the changes an expert marks as a brief excursion to the new key; by luck alone, 7.4% of the key changes would be found, because a change is offered over a stretch of the piece. On the 60 test pieces, we find 46% (611) of the cadence and phrase-ending labels, and 24% (502) of the key changes.
+
+These figures cannot say how good the cadences are. The experts leave out real cadences, so an event that matches none of their labels is not necessarily wrong. The same holds for key changes and phrase endings. The figures show how far we agree with the experts, and no more.
 
 ## Compared with other systems
 

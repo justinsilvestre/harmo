@@ -11,7 +11,7 @@ use std::collections::{BTreeSet, HashMap};
 
 const SEED: u64 = 13;
 /// The fewest pieces of a collection reported on its own.
-const FEWEST_PIECES: usize = 10;
+pub const FEWEST_PIECES: usize = 10;
 
 const NAMES: [&str; 6] = [
     "labels offered",

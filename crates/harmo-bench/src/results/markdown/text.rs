@@ -2,6 +2,7 @@
 //! `Figures`; every sentence whose wording depends on the numbers is checked by `Figures::check` first.
 
 use crate::practical::CATEGORIES;
+use crate::results::closure::{CollectionClosure, Tally, pooled};
 use crate::results::figures::{Figures, PUBLISHED_LABELS_DATE, PUBLISHED_LABELS_FIGURE, whole};
 
 /// Renders RESULTS.md from figures that have passed their checks.
@@ -28,6 +29,15 @@ pub fn document(f: &Figures) -> String {
             )
         })
         .collect();
+    let by_chance = {
+        let key = pooled(&f.closure[0]);
+        100.0 * key.key_changes_by_chance / key.key_changes.labels.max(1.0)
+    };
+    let share = |t: Tally| {
+        t.found_share().map_or("no labels".to_string(), |s| format!("{}% ({})", whole(s), t.labels))
+    };
+    let test = pooled(&f.closure[1]);
+    let (test_found, test_key_found) = (share(test.cadences_and_phrases()), share(test.key_changes));
     let [six_whole, six_key] = f.six.harmo;
     let [anet_six_whole, anet_six_key] = f.six.augmentednet.unwrap_or([f64::NAN; 2]);
     format!(
@@ -35,7 +45,7 @@ pub fn document(f: &Figures) -> String {
 
 harmo reads a score from beginning to end, the way a listener hears it, and labels the harmony: the key at each point, and each chord as a Roman numeral in that key. Where more than one reading fits the music, it offers each of them.
 
-We check the readings against analyses written by music experts. Most figures below are shares of the music's length.
+We check the readings against analyses written by music experts. Most figures below are shares of the music's length. The figures on the readings cover chords and keys only; [cadences, phrase endings and key changes](#cadences-phrase-endings-and-key-changes) are checked separately, further down.
 
 ## How good the readings are
 
@@ -66,6 +76,22 @@ These are the {} pieces we develop on. On {} pieces held back for testing, the b
 - **Where two experts disagree, it often offers only one of their readings.** On the {} pieces with two analyses, where the experts differ, it offers both their keys for {}% of the music, both their chords for {}%, and both whole labels for {}%.
 - **Where two experts agree, it sometimes misses their reading.** On the pieces we develop on, where two experts give the same label, one of the readings it offers at the end is right or written differently for {}% of the music; leaving out the Mozart and Beethoven variations, whose analyses carry errors at many cadences, for {}%. The misses there are among its clearest faults: the experts agree, and the label is usually plain from the notes.
 - **Where the notes state no chord, the harmony is harder to read, and we count it apart.** For {}% of the music only a single line, octaves or two voices sound, and they hold no complete chord within a beat; the harmony there is implied rather than stated, and several readings may fit. A good reading is offered for {}% of these moments, against {}% elsewhere.
+
+## Cadences, phrase endings and key changes
+
+The figures above are about chords and keys. harmo also marks where a phrase ends, what kind of cadence ends it (perfect, imperfect, half or deceptive), and where the key changes. We check these on the {} pieces we develop on, against the experts' labels, in the readings it offers at the end of the piece. A label counts as found when some reading it offers has the same event within a quarter note of it; a key change must also be between the same two keys.
+
+How many of the experts' labels we find (the number of labels is in brackets):
+
+{}
+
+How much of what we offer matches none of the experts' labels (in brackets, the number of offers: an event offered at several moments of the piece counts at each):
+
+{}
+
+A dash means the collection has no labels of that kind. Only some collections carry them, so most pieces are not in the first five columns. Collections with fewer than ten pieces are left out of the tables. For a key change, \"matches none\" leaves out the changes an expert marks as a brief excursion to the new key; by luck alone, {}% of the key changes would be found, because a change is offered over a stretch of the piece. On the {} test pieces, we find {} of the cadence and phrase-ending labels, and {} of the key changes.
+
+These figures cannot say how good the cadences are. The experts leave out real cadences, so an event that matches none of their labels is not necessarily wrong. The same holds for key changes and phrase endings. The figures show how far we agree with the experts, and no more.
 
 ## Compared with other systems
 
@@ -122,6 +148,13 @@ All figures on this page are produced by `harmo results`; the numbers change eac
         one_decimal(f.thin),
         whole(f.thin_acceptable),
         whole(f.elsewhere_acceptable),
+        f.tune_pieces,
+        closure_table(&f.closure[0], Tally::found_share, |t| t.labels),
+        closure_table(&f.closure[0], Tally::unmatched_share, |t| t.offered),
+        one_decimal(by_chance),
+        f.test_pieces,
+        test_found,
+        test_key_found,
         one_decimal(six_whole),
         one_decimal(anet_six_whole),
         f.test_pieces,
@@ -141,4 +174,25 @@ All figures on this page are produced by `harmo results`; the numbers change eac
 /// Formats a percentage to one decimal place.
 fn one_decimal(percent: f64) -> String {
     format!("{percent:.1}")
+}
+
+/// Makes a table with a row for each collection and one for all of them, and a column for each cadence type, for phrase
+/// endings and for key changes, each cell a share and, in brackets, the count it is a share of.
+fn closure_table(
+    rows: &[CollectionClosure],
+    share: fn(&Tally) -> Option<f64>,
+    count: fn(&Tally) -> f64,
+) -> String {
+    let cell = |t: &Tally| share(t).map_or("–".to_string(), |s| format!("{}% ({})", whole(s), count(t)));
+    let line = |name: &str, row: &CollectionClosure| {
+        let cells: Vec<String> = row.columns().into_iter().map(cell).collect();
+        format!("| {name} | {} |", cells.join(" | "))
+    };
+    let mut lines = vec![
+        "| Collection | Perfect | Imperfect | Half | Deceptive | Phrase endings | Key changes |".to_string(),
+        "|---|---:|---:|---:|---:|---:|---:|".to_string(),
+    ];
+    lines.extend(rows.iter().map(|row| line(&row.name, row)));
+    lines.push(line("All of these", &pooled(rows)));
+    lines.join("\n")
 }

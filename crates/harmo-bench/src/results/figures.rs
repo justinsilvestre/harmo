@@ -1,6 +1,7 @@
 //! Gathers the numbers that RESULTS.md states, and checks that the data still supports each sentence whose
 //! wording depends on them.
 
+use super::closure::CollectionClosure;
 use super::record::ResultsRecord;
 use super::set_names::row_name;
 use crate::judging_point::JudgingPoint;
@@ -85,6 +86,9 @@ pub struct Figures {
     pub collections: Vec<Collection>,
     /// The same for the six collections AugmentedNet reports, counted as it counts them.
     pub six: Collection,
+    /// The cadences, phrase endings and key changes offered at the end of the piece, against the experts' labels, by
+    /// collection: of `tune`, and of the test pieces.
+    pub closure: [Vec<CollectionClosure>; 2],
 }
 
 /// How often one system gives exactly the expert's whole label, and exactly the expert's key, for a group of pieces.
@@ -191,6 +195,7 @@ impl Figures {
             test_exact: Collection::of("all".into(), &compared.all_test)?.harmo[0],
             collections,
             six,
+            closure: record.closure.clone(),
         })
     }
 
@@ -208,6 +213,10 @@ impl Figures {
     /// no longer support.
     pub fn check(&self) -> Result<(), String> {
         let claims = [
+            (
+                self.closure[0].iter().any(|row| row.columns().iter().any(|t| t.labels > 0.0)),
+                "the table of cadences, phrase endings and key changes: no collection has labels",
+            ),
             (
                 self.no_chord > self.no_key,
                 "\"the chord is usually the problem, not the key\": the key fails as often as the chord",
