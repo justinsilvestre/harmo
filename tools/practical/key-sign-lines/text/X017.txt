@@ -1,0 +1,92 @@
+X017: variations-and-grounds-bach-johann-sebastian-partita-no2-bwv1004-5-chaconne, measure 20, time 60 (quarter notes from the start)
+judging point: time 84 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: d: i
+chord to judge: V64 in d (D minor), as a Roman numeral
+
+=== variations-and-grounds-bach-johann-sebastian-partita-no2-bwv1004-5-chaconne around 60
+--- expert (main)
+m17        52.00   d: viio64/IV [F#d]
+m18        53.00   d: IV65 [GMm7]
+m18        54.00   d: viio2 [C#dd7]
+m19        56.00   d: V7 [AMm7]
+m20        59.00   d: i [Dm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m17 52: A5
+  m17 52.75: C5 F#5
+  m18 53: B4 G5
+  m18 53.75: F5 [B4]
+  m18 54: Bb4 E5
+  m18 54.75: D5 [Bb4]
+  m18 54.875: C#5 [Bb4]
+  m18 55: D5
+  m18 55.75: Bb4 E5
+  m19 56: A4 F5
+  m19 56.75: B4 G5
+  m19 57: C#5 E5
+  m19 57.75: D5 F5
+  m19 58: E5 G5
+  m19 58.75: C#5 E5
+  m20 59: D5 F5
+  m20 59.75: D5
+  m20 59.875: E5
+  m20 60: F5   <== the moment
+  m20 60.75: G5
+  m20 60.875: A5
+  m20 61: Bb5
+  m20 61.75: D5 F5
+  m21 62: C#5 E5
+  m21 62.75: Bb5 [C#5]
+  m21 63: C5 A5
+  m21 63.75: G5 [C5]
+  m21 64: A5
+  m21 64.75: C5 F#5
+  m22 65: B4 G5
+  m22 65.75: F5 [B4]
+  m22 66: Bb4 E5
+  m22 66.75: D5 [Bb4]
+  m22 66.875: C#5 [Bb4]
+  m22 67: D5
+  m22 67.75: G#4 D5 E5
+  m23 68: A4 D5 F5
+  m23 68.75: G5 [A4]
+  m23 69: A4 D5 E5
+  m23 69.75: C#5 [A4]
+  m23 69.875: B4 [A4]
+  m23 70: C#5
+  m23 70.75: A3 G4
+  m24 71: D4 F4
+  m24 71.5: F5
+  m24 72: E5
+  m24 72.5: D5
+  m24 73: C#5
+  m24 73.5: D5
+  m25 74: D4 G4
+  m25 74.5: A4
+  m25 74.75: Bb4
+  m25 75: C#4
+  m25 75.5: Bb4
+  m25 76: A4
+  m25 76.5: G4
+  m26 77: D4 F4
+  m26 77.5: G4
+  m26 77.75: A4
+  m26 78: Bb3
+  m26 78.5: D4
+  m26 79: G4
+  m26 79.5: D5
+  m26 79.75: C#5
+  m27 80: D5
+  m27 80.5: G3 F4
+  m27 81: A3 E4
+  m27 81.25: F4 [A3]
+  m27 81.5: G4
+  m27 81.75: Bb4
+  m27 82: A4
+  m27 82.25: G4
+  m27 82.5: F4
+  m27 82.75: E4
+  m28 83: D4 F4
+  m28 83.25: A4
+  m28 83.5: D5
+  m28 83.75: F5
+  m28 84: F5   (last onset heard by the judging point)

@@ -1,0 +1,92 @@
+X015: piano-sonatas-beethoven-ludwig-van-op031-no3-1, measure 164, time 490.5 (quarter notes from the start)
+judging point: time 514.5 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: V7
+chord to judge: iio6 in c (C minor), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op031-no3-1 around 490.5
+--- expert (main)
+m162      483.00   Eb: V7 [BbMm7]
+m163      486.00   Eb: I [EbM]
+m164      489.00   Eb: V7 [BbMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m161 482.5: G3 G4
+  m162 483: F3 F4
+  m162 483.5: Ab3 Ab4
+  m162 484: D3 D4
+  m162 484.5: F3 F4
+  m162 485: Bb2 Bb3
+  m162 485.5: D3 D4
+  m163 486: Eb3 Eb4
+  m163 486.25: F4 [Eb3]
+  m163 486.5: Eb4 [Eb3]
+  m163 486.75: D4 [Eb3]
+  m163 487: Eb4
+  m163 487.25: F4
+  m163 487.5: G4
+  m163 487.75: Ab4
+  m163 488: C4 C5
+  m163 488.25: Bb3 Bb4
+  m163 488.5: Ab3 Ab4
+  m163 488.75: G3 G4
+  m164 489: F3 F4
+  m164 489.5: Ab3 Ab4
+  m164 490: D3 D4
+  m164 490.5: F3 F4   <== the moment
+  m164 491: Bb2 Bb3
+  m164 491.5: D3 D4
+  m165 492: Eb3 Eb4
+  m165 492.5: G3 G4
+  m165 493: C3 C4
+  m165 493.5: Eb3 Eb4
+  m165 494: A2 A3
+  m165 494.5: C3 C4
+  m166 495: F2 F3
+  m166 495.5: A2 A3
+  m166 496: C3 C4
+  m166 496.5: E3 E4
+  m166 497: F3 F4
+  m166 497.5: A2 A3
+  m167 498: Bb2 Bb3
+  m167 498.5: D3 D4
+  m167 499: F3 F4
+  m167 499.5: A3 A4
+  m167 500: Bb3 Bb4
+  m167 500.5: D4 D5
+  m168 501: F4 F5
+  m168 501.5: A4 A5
+  m168 502: Bb4 Bb5
+  m168 503: Bb3
+  m169 504: Bb2
+  m169 505: Bb1
+  m169 506: Ab1
+  m169 506.5: Bb5 [Ab1]
+  m170 507: G1 Eb6
+  m170 507.5: Bb3 [Eb6]
+  m170 507.75: Eb4 [Eb6]
+  m170 508: G3 [Eb6]
+  m170 508.25: Eb4 [Eb6]
+  m170 508.5: Bb3 D6
+  m170 508.75: Eb4 Eb6
+  m170 509: G3 F6
+  m170 509.25: Eb4 [F6]
+  m170 509.5: Bb3 Eb6
+  m170 509.75: Eb4 [Eb6]
+  m171 510: G3 Bb5
+  m171 510.25: Eb4 [Bb5]
+  m171 510.5: Bb3 [Bb5]
+  m171 510.75: Eb4 [Bb5]
+  m171 511: G3 [Bb5]
+  m171 511.25: Eb4 [Bb5]
+  m171 511.5: Bb3 C6
+  m171 511.75: Eb4 Bb5
+  m171 512: G3 Ab5
+  m171 512.25: Eb4 [Ab5]
+  m171 512.5: Bb3 G5
+  m171 512.75: Eb4 [G5]
+  m172 513: Ab3 B5
+  m172 513.25: Eb4 C6
+  m172 513.5: C4
+  m172 513.75: Eb4
+  m172 514: Ab3 B5
+  m172 514.25: Eb4 C6
+  m172 514.5: C4   (last onset heard by the judging point)

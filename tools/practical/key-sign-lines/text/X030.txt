@@ -1,0 +1,80 @@
+X030: quartets-haydn-franz-joseph-op20-no2-4, measure 101, time 301.5 (quarter notes from the start)
+judging point: time 325.5 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: IV
+chord to judge: i43 in d (D minor), as a Roman numeral
+
+=== quartets-haydn-franz-joseph-op20-no2-4 around 301.5
+--- expert (main)
+m99       294.00   F: V [CM]
+m100      297.00   F: V7/vi [AMm7]
+m100      298.00   F: IV [BbM]
+m100      299.50   F: iii [Am]
+m101      300.00   F: IV [BbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m98 293.5: E5 [B3]
+  m98 293.75: D5 [B3]
+  m99 294: C4 E5
+  m99 294.5: C3 E3 [C4 E5]
+  m99 295: C3 E3
+  m99 295.5: C4 E4
+  m99 296: B3 D#4 G4
+  m99 296.5: Bb3 D4 G4
+  m100 297: A3 C#4 G5
+  m100 297.5: F#5 [A3 C#4]
+  m100 298: Bb3 D4 F5
+  m100 298.5: G3 E5 [D4]
+  m100 299: A3 C#4 A4 [E5]
+  m100 299.5: A3 C#4 A4 A5
+  m101 300: Bb3 D4 D5 A5
+  m101 300.5: G#5 [Bb3 D4 D5]
+  m101 301: G5 [Bb3 D4 D5]
+  m101 301.5: F5 [Bb3 D4 D5]   <== the moment
+  m101 302: D4 F4 [Bb3 F5]
+  m101 302.5: D4 F4 [Bb3 F5]
+  m102 303: D5 F5 [Bb3 F5]
+  m102 303.5: C#5 E5 [Bb3 F5]
+  m102 304: C5 Eb5 [Bb3 F5]
+  m102 304.5: Bb4 D5 [Bb3 F5]
+  m102 305: A4 D6 [Bb3 D5]
+  m102 305.5: G4 D6 [Bb3 D5]
+  m103 306: G#4 D5 [Bb3 D5]
+  m103 306.5: D4 Eb5 [Bb3 G#4]
+  m103 307: D4 E5 [Bb3 G#4]
+  m103 307.5: A3 A4 D5 F5
+  m103 308: E4 C#5 G5 [A3]
+  m103 308.5: F#4 C5 A5 [A3]
+  m104 309: A2 G4 Bb4 Bb5
+  m104 309.5: A4 [A2 G4 Bb5]
+  m104 310: C#4 G4 E5 [A2]
+  m104 310.5: D4 F4 A5 [A2]
+  m104 311.5: F4 Bb4 D5 [A2]
+  m105 312: E4 G5 [A2]
+  m105 312.5: E4 G4 [A2 E4]
+  m105 313: D4 E4 G4 [A2]
+  m105 313.5: C#4 [A2 E4 G4]
+  m105 314: F4 A4 [A2 C#4]
+  m105 314.25: E4 G4 [A2 C#4]
+  m105 314.5: D4 F4 [A2]
+  m106 315: A3 C4 Eb5
+  m106 315.5: Eb4 [A3 C4]
+  m106 316: G3 Bb3 Eb4
+  m106 316.5: F#3 A3 [Eb4]
+  m106 317: F4 [F#3 A3]
+  m106 317.25: Eb4 [F#3 A3]
+  m106 317.5: G3 Bb3 D4
+  m107 318: Eb3 Bb3 C#4
+  m107 318.5: G5 [Eb3 Bb3 C#4]
+  m107 319: G5 [Eb3 Bb3 C#4]
+  m107 319.5: G4 [Eb3 Bb3 C#4]
+  m107 320: Ab4 [Eb3 Bb3 C#4]
+  m107 320.5: A4 [Eb3 Bb3 C#4]
+  m108 321: D3 G3 D4 Bb4
+  m108 321.5: G5 [D3 G3 D4]
+  m108 322: G5 [D3 G3 D4]
+  m108 322.5: G4 [D3 G3 D4]
+  m108 323: Ab4 [D3 G3 D4]
+  m108 323.5: A4 [D3 G3 D4]
+  m109 324: C#3 E3 G4 Bb4
+  m109 324.5: G5 [C#3 E3 G4]
+  m109 325: G5 [C#3 E3 G4]
+  m109 325.5: G4 [C#3 E3 G4]   (last onset heard by the judging point)

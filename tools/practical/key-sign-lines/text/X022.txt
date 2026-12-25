@@ -1,0 +1,30 @@
+X022: quartets-beethoven-ludwig-van-op135-4, measure 81, time 348.125 (quarter notes from the start)
+judging point: time 372.125 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: #vo7
+chord to judge: viio in C (C major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op135-4 around 348.125
+--- expert (main)
+m80       343.00   A: I64 [AM]
+m81       346.00   A: #vo7 [E#dd7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m80 343: E2 E3 C#4 A4
+  m81 344: E2 E3 C#4 C#5
+  m81 346: E#2 E#3 B3 D4 G#4   <== the moment, at time 348.125, while these notes sound
+  m82 351: F2 F3 C4 A5
+  m83 352: C2 C3 C5 C6
+  m83 353: C2 C3 [C5 C6]
+  m83 354: E2 E3 G4 G5
+  m83 355: G2 G3 [G4 G5]
+  m84 356: A2 E3 C#4 A4 A5
+  m84 359: F#3 C#4 A4
+  m85 360: E3 A4 C#5
+  m85 362: E3 B3 G#4
+  m85 363: B2 [E3 B3 G#4]
+  m86 364: D3
+  m86 366: A2
+  mX1 367: A2 A3 A4
+  m87 368: C3 C4 C5
+  m87 370: G#2 G#3 G#4
+  m87 371: C3 C4 C5
+  m88 372: E3 E4 E5   (last onset heard by the judging point)
