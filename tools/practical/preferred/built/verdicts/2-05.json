@@ -1,0 +1,411 @@
+[
+ {
+  "name": "B078",
+  "hearing": "V7 in C, resolving to I",
+  "readings": {
+   "a": [
+    "wrong",
+    "G B D F sounds over G; no A or C in the chord"
+   ],
+   "b": [
+    "good",
+    "G3 B3 D5 F4 over bass G, resolving to C"
+   ],
+   "c": [
+    "wrong",
+    "B and G are chord notes; no A, and F is not the bass"
+   ],
+   "d": [
+    "wrong",
+    "G3 is the bass and root; F4 is an upper voice"
+   ]
+  },
+  "best": [
+   "b"
+  ]
+ },
+ {
+  "name": "B004",
+  "hearing": "V42 in F (C implied from the 6/4 just before) going to I6",
+  "readings": {
+   "a": [
+    "good",
+    "Bb G E, with C heard just before; Bb falls to A as in V42-I6"
+   ],
+   "b": [
+    "good",
+    "exactly the notes E G Bb sounding over bass Bb, leading to I6"
+   ],
+   "c": [
+    "wrong",
+    "E is a chord note struck and repeated; no D"
+   ],
+   "d": [
+    "less usual",
+    "chord fits, but F major has been the key for many bars and stays so"
+   ]
+  },
+  "best": [
+   "a"
+  ]
+ },
+ {
+  "name": "B068",
+  "hearing": "V7 in A major, broken chord",
+  "readings": {
+   "a": [
+    "wrong",
+    "key is A major: C sharp before and after; D is also left out"
+   ],
+   "b": [
+    "wrong",
+    "right chord, but C sharps on both sides make it A major, not minor"
+   ],
+   "c": [
+    "wrong",
+    "nothing suggests C major; C sharp and F sharp throughout"
+   ]
+  },
+  "best": []
+ },
+ {
+  "name": "B043",
+  "hearing": "viio6 in D, between I6 and I",
+  "readings": {
+   "a": [
+    "less usual",
+    "dominant function fits, but no A sounds; A4 has moved to G4"
+   ],
+   "b": [
+    "wrong",
+    "C#5 is the leading note going to D; no B"
+   ],
+   "c": [
+    "good",
+    "exactly C# E G over E, resolving to D"
+   ]
+  },
+  "best": [
+   "c"
+  ]
+ },
+ {
+  "name": "B146",
+  "hearing": "I in A, D5 a non-chord note against A and C#",
+  "readings": {
+   "a": [
+    "good",
+    "A in the bass with C#6 held, E5 just before; D5 decorates"
+   ],
+   "b": [
+    "wrong",
+    "no G# in this harmony; it comes only with the next chord over B"
+   ]
+  },
+  "best": [
+   "a"
+  ]
+ },
+ {
+  "name": "B163",
+  "hearing": "Bb 6/4 over a dominant pedal F, within a prolonged V7 in Bb",
+  "readings": {
+   "a": [
+    "good",
+    "F pedal with V7 on both sides; D and Bb are neighbors to C, Eb and A"
+   ],
+   "b": [
+    "wrong",
+    "Bb4 is a chord note, no A at this beat"
+   ],
+   "c": [
+    "good",
+    "Bb and D over held F: a pedal 6/4"
+   ]
+  },
+  "best": [
+   "c",
+   "a"
+  ]
+ },
+ {
+  "name": "B105",
+  "hearing": "turn to F sharp minor: B D with E# following, a dominant of ii in E, resolving to F# minor over A",
+  "readings": {
+   "a": [
+    "wrong",
+    "D natural has replaced D#; E# follows"
+   ],
+   "b": [
+    "good",
+    "B and D sound, E# follows at once, and it resolves to F# minor over A"
+   ],
+   "c": [
+    "wrong",
+    "E# follows, not E, and it goes to F# minor, not A"
+   ],
+   "d": [
+    "less usual",
+    "C#7 over B fits with D as neighbor to C#, but D is on the main beat and the key is by now E"
+   ]
+  },
+  "best": [
+   "b"
+  ]
+ },
+ {
+  "name": "B093",
+  "hearing": "V in B minor with a 4-3 suspension B-A#, seventh E added after",
+  "readings": {
+   "a": [
+    "good",
+    "F# and C# with B4 suspended, resolving to A#"
+   ],
+   "b": [
+    "good",
+    "the seventh E4 comes with the resolution, in the same F# harmony"
+   ]
+  },
+  "best": [
+   "a"
+  ]
+ },
+ {
+  "name": "B011",
+  "hearing": "F7 over A, V65 of B flat, in a falling-fifth sequence",
+  "readings": {
+   "a": [
+    "less usual",
+    "the chord F A C Eb over A is right, but it acts as a dominant of Bb, not as IV in C minor"
+   ],
+   "b": [
+    "less usual",
+    "A C Eb sounds, but F has just been the root and it acts as dominant of Bb"
+   ],
+   "c": [
+    "wrong",
+    "it goes to Bb major with D natural; no Bb minor here"
+   ]
+  },
+  "best": []
+ },
+ {
+  "name": "B005",
+  "hearing": "D major chord, V/V in C",
+  "readings": {
+   "a": [
+    "wrong",
+    "F# and A sound; no E, G or B"
+   ],
+   "b": [
+    "good",
+    "D F# A over D exactly, in a C major passage"
+   ],
+   "c": [
+    "wrong",
+    "G and B have moved to F# and A for the whole beat"
+   ]
+  },
+  "best": [
+   "b"
+  ]
+ },
+ {
+  "name": "B082",
+  "hearing": "viio in G minor going to i",
+  "readings": {
+   "a": [
+    "less usual",
+    "dominant function, but no D sounds and C5 has to be explained away"
+   ],
+   "b": [
+    "wrong",
+    "F# and A sound; the E, G and Bb have gone"
+   ],
+   "c": [
+    "good",
+    "F# A C exactly, resolving to G minor"
+   ]
+  },
+  "best": [
+   "c"
+  ]
+ },
+ {
+  "name": "B120",
+  "hearing": "V in C, broken chord on G2",
+  "readings": {
+   "a": [
+    "good",
+    "G2 B2 D3 with G4: G triad on bass G"
+   ],
+   "b": [
+    "wrong",
+    "no D minor here; C major is clear all round"
+   ],
+   "c": [
+    "wrong",
+    "G2 on the downbeat is the bass of the broken chord; B2 only passes through it"
+   ]
+  },
+  "best": [
+   "a"
+  ]
+ },
+ {
+  "name": "B102",
+  "hearing": "I64 over held G, between two V chords",
+  "readings": {
+   "a": [
+    "wrong",
+    "C5 is a chord note; no B or D at this moment"
+   ],
+   "b": [
+    "good",
+    "G held in the bass, C and E neighbors to B and D on both sides"
+   ],
+   "c": [
+    "good",
+    "G C E exactly, held two beats and falling to B D"
+   ]
+  },
+  "best": [
+   "c"
+  ]
+ },
+ {
+  "name": "B156",
+  "hearing": "6/4 over D within the dominant of G minor, 4-3 to follow",
+  "readings": {
+   "a": [
+    "good",
+    "G and Bb over bass D, resolving to F# and A"
+   ],
+   "b": [
+    "wrong",
+    "F# has given way to G; it is no chord seventh here"
+   ],
+   "c": [
+    "good",
+    "D bass held with F# A before and F# after; G and Bb decorate"
+   ]
+  },
+  "best": [
+   "a",
+   "c"
+  ]
+ },
+ {
+  "name": "B108",
+  "hearing": "G7 on G2, V7/V in F, going to C7 and F",
+  "readings": {
+   "a": [
+    "less usual",
+    "right root and bass, but it leaves out the prominent seventh F6"
+   ],
+   "b": [
+    "wrong",
+    "G2 is the bass of the arpeggio, and F6 is left out"
+   ],
+   "c": [
+    "wrong",
+    "G is the root and bass of the whole bar; C major with E follows"
+   ],
+   "d": [
+    "wrong",
+    "B2 was only a step of the arpeggio rising from G2"
+   ],
+   "e": [
+    "good",
+    "G B D F built on G2, going to C7 and then F"
+   ]
+  },
+  "best": [
+   "e"
+  ]
+ },
+ {
+  "name": "B128",
+  "hearing": "VI in F minor, G5 passing between F5 and Ab5",
+  "readings": {
+   "a": [
+    "wrong",
+    "no Bb in the chord; Ab is reached at once, and the key is F minor"
+   ],
+   "b": [
+    "good",
+    "Db4 F4 with Ab5 before and after; G5 is passing"
+   ],
+   "c": [
+    "wrong",
+    "no Bb here; it comes only with the next chord"
+   ]
+  },
+  "best": [
+   "b"
+  ]
+ },
+ {
+  "name": "B129",
+  "hearing": "dominant of B flat over A, Eb following in the same beat",
+  "readings": {
+   "a": [
+    "wrong",
+    "A and C sound; no Bb or D"
+   ],
+   "b": [
+    "good",
+    "A F C over A, Eb4 follows in the same beat, going to Bb"
+   ],
+   "c": [
+    "wrong",
+    "C4 is the chord note, no Bb or D"
+   ],
+   "d": [
+    "less usual",
+    "F A C over A fits, but Eb follows at once and leads to Bb"
+   ]
+  },
+  "best": [
+   "b"
+  ]
+ },
+ {
+  "name": "B107",
+  "hearing": "V65 in A minor, going to i",
+  "readings": {
+   "a": [
+    "good",
+    "G# B D E over G#, going to A minor; vi of C, though A minor as key is plainer"
+   ],
+   "b": [
+    "less usual",
+    "G# B D fits with E as neighbor to D, but E returns in every octave and makes it E7"
+   ]
+  },
+  "best": [
+   "a"
+  ]
+ },
+ {
+  "name": "B132",
+  "hearing": "V7 in F, broken chord on C3",
+  "readings": {
+   "a": [
+    "wrong",
+    "C3 on the beat is the root and bass of the figure"
+   ],
+   "b": [
+    "wrong",
+    "G3 is an inner note of the broken chord; the bass is C3"
+   ],
+   "c": [
+    "good",
+    "C3 Bb3 G3 with E5, resolving to F"
+   ]
+  },
+  "best": [
+   "c"
+  ]
+ }
+]

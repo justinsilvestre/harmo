@@ -1,14 +1,59 @@
 # Design: preferred and possible readings
 
-*A study, a proposal and a blind test of it. Nothing here is built.*
+*The rule is built. The first section describes it as it stands. The rest is the study that led to it: a first proposal, a blind test, and the narrower form that the test suggested.*
 
-## Summary
+## The rule
 
-- **Yes, tell them apart.** Of the 5.8 readings harmo offers at a moment, about 1.8 would be *preferred* and the rest *possible*. There are 4.2 doubtful readings a moment now, and 0.7 of them would be preferred.
-- **Where the line goes:** the reading ranked first is preferred, and so is any other that has a good reason of its own. There are four such reasons, all of them things a listener compares.
-- **The price:** harmo offers an acceptable reading for 91% of the music. For 85%, one would be preferred. For the other 6%, it would be shown only as possible.
-- **"Possible" doesn't mean wrong.** Of the possible readings that past judges were asked about, no judge called 45% wrong.
-- **[A blind test](#the-blind-test) supports the line, with two of its reasons narrowed.** Judges called 78% of the possible readings wrong, against 21% of the preferred. The reading ranked first is still better than the others preferred, so the others can't be presented as its equals.
+Of the readings that harmo offers at a moment, some are **preferred** and the others are **possible**. The one ranked first is preferred. Another is preferred if one of these can be said for it, tried in this order:
+
+| Reason | When it holds | Source |
+|---|---|---|
+| **The chord of the last strong beat goes on** | It ranks first at the start of the bar or half bar and is still offered, and no later beat has stated another chord in full: a whole triad with a note outside it. | "Prefer chord-spans that start on strong beats of the meter" (Temperley 2001, pp. 150–151) |
+| **It is the chord of just this moment** | In the key of a preferred reading, it leaves the fewest notes unexplained over this part of the beat, fewer than that reading does. Every note sounding belongs to it, and its own notes sound together while it lasts. | Notes are better heard as chord tones than as decorations (Temperley 2001, p. 221) |
+| **It is a preferred chord in another close key** | The key explains the passage worse than the best key by less than the cost of one change of key. Something else speaks for it too: it fits the bars around better, or it is the main key, the key of the last close, or the major key on the same tonic. | "Key has inertia" (Temperley 2001, p. 188); a brief move may be heard in either key (p. 222) |
+| **It is V⁷ where vii° is preferred** | It leaves no more notes unexplained. The reverse doesn't hold. | The two are "so closely related that moving from one to the other is not considered to be a 'progression' at all", and "V is the stronger sound" (Kostka, Payne and Almén 2023, pp. 102–103) |
+
+- **Nothing is taken from what is offered,** and the order stays. The preferred readings are listed in their order and aren't equals: the first fits best. "Possible" doesn't mean wrong.
+- **Each preferred reading carries its reason,** from the step that decided it. `analyze --json`, `harmo table`, `harmo explain` and the viewer show it.
+- **It uses no later music.** The chord of the strong beat is read again from the same music heard as the moment itself, so the reasons can be given when the readings can.
+- **Another bass and an added seventh are no reasons.** Where the bass moves through a chord, "we would not consider these notes to be creating inversions at all" (Kostka, Payne and Almén 2023, p. 115), and a seventh "could be analyzed as an NCT, as is frequently the case with seventh chords of all types" (p. 247). Such readings stay possible.
+
+The code is `crates/harmo/src/offers/preferred.rs`, with the reasons and their sources in `preferred/rules.rs`.
+
+On the 975 tuning pieces, at the end of the piece:
+
+| | Readings a moment | Doubtful a moment | An acceptable reading | The experts' shared reading | Both experts' readings | Both experts' keys |
+|---|---:|---:|---:|---:|---:|---:|
+| All offered | 5.5 | 3.98 | 91.6% | 85.0% | 36% | 83% |
+| Preferred | 1.6 | 0.53 | 84.6% | 75.0% | 12% | 47% |
+
+These are the figures that [the study](#what-we-would-change) gave for the narrower form. The built rule differs from the study's scripts in about 7 readings per 1000 moments, for three reasons. Readings that tie are treated alike, where the scripts took the first of them. A strong beat that falls inside a held note counts, where the scripts went back to the one before. And only a beat after the strong one can end its chord, where the scripts let the strong beat itself do so. Two bars after each moment, the preferred readings hold 0.54 doubtful ones a moment and an acceptable one for 84.2% of the music.
+
+### The two narrowed reasons on new places
+
+The narrower form was drawn up from the verdicts of [the blind test](#the-blind-test), so its two changes were judged again on places that no judge had seen. We drew 170 moments from all the tuning pieces, and two AI judges heard each separately, by the same instructions as before. What would count as support was [fixed beforehand](../../tools/practical/preferred/built/plan.txt): for each reason, what the change takes out is called wrong clearly more often than what it keeps, and lies above the halfway point between the readings ranked first and the possible ones (44%), while what it keeps lies below it.
+
+| Readings | Judged | Called wrong | Called good |
+|---|---:|---:|---:|
+| ranked first | 170 | 11% (6–19) | 71% |
+| the chord of the strong beat, kept | 56 | 34% (21–48) | 45% |
+| the chord of the strong beat, taken out | 47 | 71% (58–83) | 18% |
+| V⁷ for vii°, kept | 45 | 11% (3–20) | 46% |
+| the other answers to open questions, taken out | 74 | 44.1% (31–58) | 21% |
+| possible in both forms | 160 | 84% (75–91) | 5% |
+
+*Shares are of the judgements, weighted by the music each reading stands for, with 95% intervals in brackets.*
+
+**Both changes hold up.** What they take out is called wrong 37 points (19–55) more often than what is kept for the strong beat, and 34 points (18–49) more often for the open questions. The second passes only just: its 44.1% stands barely above the 44% asked for, and the interval reaches well below. The judges agreed on whether a reading is wrong for 95% of the readings, and called the experts' own readings wrong in 4 of 188 judgements.
+
+- **Rightly taken out.** In Bach's chorale 319, m. 15, F–A–C stands on beat 3, and D–F–A on beat 4. I in F was preferred on beat 4 beside vi. Both judges called it wrong.
+- **Rightly kept.** In Bach's chorale 365, m. 10, B–D–F♯ sounds on beat 1. On its second half the F♯ moves to G♯ and then on to E. harmo ranks vii°⁶ in A first and also prefers ii. Both judges called ii good.
+- **The cost.** In Bach's chorale 348, m. 1, C–E–G is held while the bass walks C–B–A–G. With the A on beat 2 the notes make A–C–E–G. That includes another triad, A–C–E, so I in C is only possible there. Both judges called it good, as they did 7 of the 47 readings taken out for this reason.
+
+**Three weaknesses remain,** none of which was made into an exception:
+- **A strong beat's chord can outstay its notes.** Of the 56 kept, both judges called 20 wrong. Most often the notes have moved on to a new chord that isn't there in full yet, or that enters off the beat, as when a cadential six-four resolves within the beat.
+- **Another bass and an added seventh are seldom good, but not plainly wrong.** Unweighted, judges called about 40% of each wrong, 40% less usual and 20% good. "Possible" describes them well.
+- **One chord can be preferred in several keys at once,** since the close keys are looked for beside every preferred chord. One reading is preferred for 59% of the music and two for 29%, but five or more for 2%. On the second half of that beat in chorale 365, nine are.
 
 ## Two examples
 
@@ -17,24 +62,24 @@
 - **V⁷ in A** takes in four of the six notes heard in the beat: E, G♯, B and D. harmo ranks it first.
 - **I in A** takes in only three, but it is the chord on the strong beat and goes on after. Heard this way, B, D and G♯ only pass by. Both experts hear it so.
 
-Each has a reason that the other lacks, so both would be preferred. vii° (G♯–B–D) also takes in three notes, and nothing else speaks for it, so it would be possible.
+Each has a reason that the other lacks, so both are preferred. vii° (G♯–B–D) also takes in three notes, and nothing else speaks for it, so it is only possible.
 
-**One chord, two keys.** In Mozart's sonata K. 284, iii, m. 228, beat 2, the notes are E–G♯–B–D. One expert calls the chord V⁷ in A major. The other stays in D major and calls it V⁷/V, the dominant of D's own dominant. Both would be preferred.
+**One chord, two keys.** In Mozart's sonata K. 284, iii, m. 228, beat 2, the notes are E–G♯–B–D. One expert calls the chord V⁷ in A major. The other stays in D major and calls it V⁷/V, the dominant of D's own dominant. Both are preferred.
 
 ## What the sources say
 
 The names come from Lerdahl and Jackendoff. Their well-formedness rules "specify the possible structural descriptions". Their preference rules pick out those "that correspond to experienced listeners' hearings" (1983, p. 9). I found no better pair of names for our own use. For learners, "fits best" and "also possible" are plainer.
 
-- **Agreement and conflict.** Principles that agree give a strong judgment, and principles in conflict a "weak or ambiguous" one. More than one analysis can be the most preferred (p. 42). The proposed line rests on this.
+- **Agreement and conflict.** Principles that agree give a strong judgment, and principles in conflict a "weak or ambiguous" one. More than one analysis can be the most preferred (p. 42). The rule rests on this.
 - **No cut-off number.** They object that a threshold is "to a certain extent arbitrary: should the threshold be, say, 68 or 72?" (p. 54).
 - **Passing notes or a new chord?** Temperley calls this "perhaps the most common source of uncertainty". That notes are best heard as chord tones speaks for a new chord; that chords best change on strong beats speaks against it (2001, p. 221). Textbooks allow either label, "depending on the level of detail desired" (Burstein and Straus 2016, p. 331).
 - **A new key or a brief visit?** The notes of the moment speak for the new key, and the preference for few changes of key speaks for the old one (Temperley 2001, p. 222).
 
-harmo already compares how many notes each chord takes in and how well each key fits. It doesn't yet compare the chord of the moment with the chord of the strong beat.
+harmo's order compares how many notes each chord takes in and how well each key fits. It doesn't compare the chord of the moment with the chord of the strong beat, which the rule does.
 
-## The proposed line
+## The first proposal
 
-The reading ranked first is preferred. Another reading is preferred too if one of these can be said for it:
+The study began with a wider form of the rule. The reading ranked first is preferred. Another reading is preferred too if one of these can be said for it:
 
 1. **It is the chord of the strong beat, going on.** It ranked first at the last strong beat (the start of the bar or half bar) and is still offered.
 2. **It is the chord of just this moment.** Every note sounding belongs to it, and it explains this part of the beat better than the preferred chord does. In Mozart's K. 279, iii, m. 24, beat 2, E–C♯–G is followed by D–F♯. The chord of the first three notes still ranks first under D–F♯, where V in G now fits.
@@ -150,11 +195,11 @@ With the narrowed line, 16% of the preferred readings were called wrong in this 
 
 **The cost** is that both experts' readings are preferred at fewer of the places where they differ: 12%, not 18%. They are still offered as often as before.
 
-### Should it be built?
+### What was decided
 
-**Yes, the narrowed line,** on two conditions:
+**The narrowed line was built,** on two conditions:
 - harmo keeps the order within the preferred readings, and doesn't call them equal.
-- The first build is judged on a fresh sample of the two changed reasons, drawn where the narrowed line differs from the first proposal.
+- The build is judged on [a fresh sample](#the-two-narrowed-reasons-on-new-places) of the two changed reasons, drawn where the narrowed line differs from the first proposal.
 
 The sample, the verdicts and the scripts are in `tools/practical/preferred/`.
 
@@ -193,19 +238,21 @@ The proposed line makes an acceptable reading preferred in 55% of this music. In
 
 I found no further group that could safely be dropped. Even of the readings that another beats on every comparison, one in seven is acceptable.
 
-## How we would measure ourselves
+## How progress could be measured by it
 
-- **The main figure** becomes the doubtful readings among the preferred.
-- **Three figures guard it,** also counted among the preferred: an acceptable reading, the experts' shared reading, and both experts' views. Without them, we could improve the main figure by preferring almost nothing.
-- **Today's figures stay** for everything offered. Good readings must still be offered as often as now, and the possible readings may not grow in number without a judged sample.
-- **Keys and chords** are reported separately.
+The bench gives the figures of the preferred readings [beside today's](../measures.md#preferred), and they decide nothing yet. The study proposed to go further:
+
+- **The main figure** would become the doubtful readings among the preferred.
+- **Three figures would guard it,** also counted among the preferred: an acceptable reading, the experts' shared reading, and both experts' views. Without them, we could improve the main figure by preferring almost nothing.
+- **Today's figures would stay** for everything offered. Good readings must still be offered as often as now, and the possible readings may not grow in number without a judged sample.
+- **Keys and chords** would be reported separately.
 - **The next work** is the 6% of the music where the acceptable reading is only possible.
 
-Drawing the line corrects no reading. The fall from 4.2 to 0.7 would show that harmo says which readings it stands behind, and must not be reported as if 3.5 mistakes had been mended.
+Drawing the line corrects no reading. The fall from 4.0 to 0.5 shows that harmo says which readings it stands behind, and must not be reported as if 3.5 mistakes had been mended.
 
 ## How sure this is
 
 - **Sure:** comparing the readings separates good from doubtful, and keys and chords need different comparisons.
 - **Fairly sure:** the first three reasons are the right kind. The sources describe them, and they held on the second group of pieces and, but for the end of the strong beat's chord, in the blind test.
 - **Tested since:** the [blind test](#the-blind-test) found that a close key does need a further reason, that the open questions need stricter conditions, and that the line as a whole sorts readings as the judges would.
-- **Not sure:** whether the two narrowed reasons hold up on new places, and whether musicians would agree with the judges.
+- **Not sure:** whether musicians would agree with the judges.

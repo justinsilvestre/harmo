@@ -1,0 +1,408 @@
+[
+ {
+  "name": "B053",
+  "hearing": "I in D as a horn-fifth step, or a passing tone pair inside a prolonged V7 leading to I in m106",
+  "readings": {
+   "a": [
+    "good",
+    "D and F# sound alone, D lowest, in D major"
+   ],
+   "b": [
+    "less usual",
+    "A is only the note heard just before; D is the lowest note at the moment"
+   ],
+   "c": [
+    "good",
+    "A-E before, E-G after, and the same figure in m107 and m109 has D-F# passing over held A-E"
+   ]
+  },
+  "best": [
+   "a"
+  ]
+ },
+ {
+  "name": "B116",
+  "hearing": "I in A, F#5 passing in the rising scale",
+  "readings": {
+   "a": [
+    "good",
+    "A3 C#4 E4 figure in the left hand, F# passing"
+   ],
+   "b": [
+    "wrong",
+    "G#5 is only a passing note to A5, not a chord seventh"
+   ],
+   "c": [
+    "wrong",
+    "left hand holds A and C#, no E chord until the next bar"
+   ]
+  },
+  "best": [
+   "a"
+  ]
+ },
+ {
+  "name": "B144",
+  "hearing": "i in F minor, arpeggiated in two voices from bass F3",
+  "readings": {
+   "a": [
+    "good",
+    "F Ab C throughout the bar, F3 on the downbeat, F minor following"
+   ],
+   "b": [
+    "less usual",
+    "chord and bass fit and F major came before, but the music has turned to F minor for good"
+   ],
+   "c": [
+    "wrong",
+    "no E in this bar; it comes with the next chord"
+   ],
+   "d": [
+    "less usual",
+    "Ab3 is only a step in the arpeggio from F3, and C4 is lowest at the moment"
+   ]
+  },
+  "best": [
+   "a"
+  ]
+ },
+ {
+  "name": "B016",
+  "hearing": "diminished triad G Bb Db over bass Db, passing from G minor to C7 in F",
+  "readings": {
+   "a": [
+    "wrong",
+    "Db in the bar, not D, and C minor is not the key"
+   ],
+   "b": [
+    "less usual",
+    "G minor was just heard and Db could be a chromatic passing bass D-Db-C, but Db is the bass of the whole bar and D is gone"
+   ],
+   "c": [
+    "wrong",
+    "the bass is Db, not G, and A-flat is not established"
+   ],
+   "d": [
+    "less usual",
+    "chord and bass fit exactly, but it moves to C7 in F, not to A-flat"
+   ]
+  },
+  "best": []
+ },
+ {
+  "name": "B079",
+  "hearing": "V65/V in C, going to the cadential 64",
+  "readings": {
+   "a": [
+    "wrong",
+    "C natural sounds throughout as the seventh, and the key is C, moving to C over G"
+   ],
+   "b": [
+    "good",
+    "F#2 in the bass with A, C and a repeated D"
+   ],
+   "c": [
+    "less usual",
+    "F# A C fit, but D is struck repeatedly as a chord note"
+   ]
+  },
+  "best": [
+   "b"
+  ]
+ },
+ {
+  "name": "B166",
+  "hearing": "V7 in C with a 4-3 suspension C-B",
+  "readings": {
+   "a": [
+    "less usual",
+    "the dominant is right, but F4 sounds as the seventh"
+   ],
+   "b": [
+    "wrong",
+    "F4 sounds, no E, and B is the resolution of C"
+   ],
+   "c": [
+    "wrong",
+    "the 64 was on beat 1.5; here F4 with G and C resolving to B is the dominant"
+   ],
+   "d": [
+    "good",
+    "G F, with C5 resolving to B4 and D just before"
+   ]
+  },
+  "best": [
+   "d"
+  ]
+ },
+ {
+  "name": "B066",
+  "hearing": "dominant of C minor on B: B F with G following, tonicizing ii of B-flat",
+  "readings": {
+   "a": [
+    "good",
+    "B and F sound and resolve to C and Eb; G could be decoration"
+   ],
+   "b": [
+    "wrong",
+    "B natural in the bass contradicts an F chord"
+   ],
+   "c": [
+    "less usual",
+    "chord and bass fit with G following, but it resolves to C with Eb, so C minor, not major"
+   ]
+  },
+  "best": [
+   "a"
+  ]
+ },
+ {
+  "name": "B092",
+  "hearing": "I in G-flat, arpeggiated up from Gb2",
+  "readings": {
+   "a": [
+    "less usual",
+    "Bb2 is only the second note of the arpeggio from Gb2"
+   ],
+   "b": [
+    "wrong",
+    "no F in the chord, and a G-flat cadence has just been made"
+   ],
+   "c": [
+    "good",
+    "Gb2 on the downbeat with Bb and Db, after its dominant seventh"
+   ]
+  },
+  "best": [
+   "c"
+  ]
+ },
+ {
+  "name": "B110",
+  "hearing": "viio6 in A, A4 suspended to G#4",
+  "readings": {
+   "a": [
+    "less usual",
+    "dominant function and bass fit, but no E sounds"
+   ],
+   "b": [
+    "less usual",
+    "only if G#4 is a neighbor to A; no F# sounds"
+   ],
+   "c": [
+    "good",
+    "B D G# exactly, B in the bass, going to I"
+   ]
+  },
+  "best": [
+   "c"
+  ]
+ },
+ {
+  "name": "B088",
+  "hearing": "vi in F held in mind through the rest, after G-Bb resolved to F-A over D",
+  "readings": {
+   "a": [
+    "wrong",
+    "G and Bb were appoggiaturas already resolved to F and A"
+   ],
+   "b": [
+    "good",
+    "D F A was the last chord heard, a deceptive arrival over D"
+   ],
+   "c": [
+    "wrong",
+    "the bass was D; A2 begins the next phrase"
+   ]
+  },
+  "best": [
+   "b"
+  ]
+ },
+ {
+  "name": "B162",
+  "hearing": "iio6 in E minor (F# A C over A), going to the cadential 64 on B",
+  "readings": {
+   "a": [
+    "wrong",
+    "C natural sounds, and no D; the chord is F# A C"
+   ],
+   "b": [
+    "less usual",
+    "chord and bass fit, but it goes to E minor over B, never to G"
+   ],
+   "c": [
+    "wrong",
+    "no D sounds; the chord is F# A C"
+   ]
+  },
+  "best": []
+ },
+ {
+  "name": "B153",
+  "hearing": "dominant in C (B D F, with G and A in the upper thirds), bass B",
+  "readings": {
+   "a": [
+    "good",
+    "B3 D4 F just before, G in the melody, resolving to C"
+   ],
+   "b": [
+    "less usual",
+    "B D F fit, but the bass just heard is B, not D"
+   ],
+   "c": [
+    "wrong",
+    "E is passing in the falling thirds, and F belongs to the chord"
+   ]
+  },
+  "best": [
+   "a"
+  ]
+ },
+ {
+  "name": "B045",
+  "hearing": "V7 in D arpeggiated, the bass moving A to G then F# (V42 to I6)",
+  "readings": {
+   "a": [
+    "less usual",
+    "C# E G over G moving to F# fits, but A from beat 1 is still understood"
+   ],
+   "b": [
+    "wrong",
+    "C#3 is an inner arpeggio note, and A belongs to the chord"
+   ],
+   "c": [
+    "wrong",
+    "C# sounds, no B"
+   ],
+   "d": [
+    "less usual",
+    "A C# E G is right, but C#3 is only passed through between A2 and G2"
+   ]
+  },
+  "best": []
+ },
+ {
+  "name": "B074",
+  "hearing": "I in D with E and G as appoggiaturas resolving to D and F# (or a passing ii2)",
+  "readings": {
+   "a": [
+    "less usual",
+    "D in the bass with E and G fits, but no B sounds and D does not fall to C#"
+   ],
+   "b": [
+    "wrong",
+    "D is in the bass, not E, and neither A nor C# sounds"
+   ],
+   "c": [
+    "wrong",
+    "D, not E, is in the bass, and no B sounds"
+   ]
+  },
+  "best": []
+ },
+ {
+  "name": "B044",
+  "hearing": "V65 or viio in A over G#, the thirds decorating B-D",
+  "readings": {
+   "a": [
+    "good",
+    "G# B D are exactly the notes struck on the downbeat, G# lowest"
+   ],
+   "b": [
+    "wrong",
+    "G# on the downbeat; no F# but as a lower neighbor"
+   ],
+   "c": [
+    "good",
+    "G# B D continue the E chord of the bar before, going to I"
+   ],
+   "d": [
+    "less usual",
+    "B3 is lowest only within the figure that starts from G#3"
+   ]
+  },
+  "best": [
+   "a",
+   "c"
+  ]
+ },
+ {
+  "name": "B170",
+  "hearing": "V7 in E over a tonic pedal E",
+  "readings": {
+   "a": [
+    "good",
+    "B D# F# A all sound; the E is a pedal"
+   ],
+   "b": [
+    "less usual",
+    "only as a neighbor chord over the held E; D# F# A contradict the triad"
+   ]
+  },
+  "best": [
+   "a"
+  ]
+ },
+ {
+  "name": "B050",
+  "hearing": "I in D becoming augmented, A-A# leading to B",
+  "readings": {
+   "a": [
+    "good",
+    "D F# with A on beat 3; A# a chromatic passing note to B"
+   ],
+   "b": [
+    "good",
+    "D F# A# sound for a full beat over D"
+   ],
+   "c": [
+    "wrong",
+    "D is in the bass and no C# sounds"
+   ]
+  },
+  "best": [
+   "b"
+  ]
+ },
+ {
+  "name": "B112",
+  "hearing": "V7 in C, F natural passing down from G to E",
+  "readings": {
+   "a": [
+    "wrong",
+    "F natural and B sound; F# and C have gone"
+   ],
+   "b": [
+    "wrong",
+    "F natural and B sound, no F# or A at the moment"
+   ],
+   "c": [
+    "good",
+    "G B on beat 2.5, F# and F passing down to E over C"
+   ]
+  },
+  "best": [
+   "c"
+  ]
+ },
+ {
+  "name": "B145",
+  "hearing": "I in B-flat, unaccompanied scale rising to F, Eb passing",
+  "readings": {
+   "a": [
+    "wrong",
+    "the chord fits, but its bass was Bb3; D is only a melody note"
+   ],
+   "b": [
+    "wrong",
+    "Bb and Eb around it, clearly B-flat major"
+   ],
+   "c": [
+    "wrong",
+    "A4 was only a neighbor to Bb, and the bass was Bb"
+   ]
+  },
+  "best": []
+ }
+]

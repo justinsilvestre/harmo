@@ -1,5 +1,5 @@
 """Sorts the readings offered at a moment by the proposed line between preferred and possible readings
-(docs/design/preferred-readings.md, "The proposed line").
+(docs/design/preferred-readings.md, "The first proposal").
 
 It reads what `harmo doubtful RUN.json` writes for each piece with dump.patch applied and HARMO_PREF_DUMP naming a
 folder: one line for each stretch of the music in which nothing changes, with the readings offered and what the

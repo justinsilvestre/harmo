@@ -42,11 +42,7 @@ def groups(stretch, letters):
     first_proposal = sorting.sort(stretch)
     is_possible = lambda group: group in ("possible", "left key")
     return [
-        BUILT[letter]
-        if letter != "-"
-        else "possible"
-        if is_possible(before)
-        else OUT.get(before, "other")
+        BUILT[letter] if letter != "-" else "possible" if is_possible(before) else OUT.get(before, "other")
         for before, letter in zip(first_proposal, letters)
     ]
 
