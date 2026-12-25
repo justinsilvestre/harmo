@@ -118,7 +118,8 @@ fn chosen(heard: &Heard, pool: &OfferPool, config: &OfferConfig) -> ByStates {
 }
 
 /// A reading whose cost is weighed: one chosen, or a reading left out only since its chord was not gathered
-/// (`Lacking::Gathering`), which still shows how well the notes of the moment can be accounted for.
+/// (`Lacking::Gathering`) or has let go of its root or seventh (`LeftOut::LetGo`), which still shows how well the notes around the
+/// moment can be accounted for.
 enum Weighed {
     Chosen(Given),
     Yardstick(Label),
@@ -172,12 +173,17 @@ fn listed(
     (decided.kept.with_reasons(|_, (affordable, ())| affordable), not_listed)
 }
 
-/// The readings that the pool leaves out only since their chord was not gathered, each once, besides those chosen.
+/// The readings that the pool leaves out only since their chord was not gathered or has let go of its root or seventh, each once,
+/// besides those chosen.
 fn yardsticks(pool: &OfferPool, chosen: &[Given]) -> Vec<Label> {
     let mut labels: Vec<Label> = Vec::new();
     for ((_, label), why) in pool.left_out() {
-        let is_ungathered = matches!(why, LeftOut::NotBorneOut { lacking: Lacking::Gathering, .. });
-        if is_ungathered && !labels.contains(label) && !chosen.iter().any(|given| given.label() == *label) {
+        let accounts_for_notes =
+            matches!(why, LeftOut::NotBorneOut { lacking: Lacking::Gathering, .. } | LeftOut::LetGo(_));
+        if accounts_for_notes
+            && !labels.contains(label)
+            && !chosen.iter().any(|given| given.label() == *label)
+        {
             labels.push(*label);
         }
     }

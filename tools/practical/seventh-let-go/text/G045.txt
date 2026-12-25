@@ -1,0 +1,48 @@
+G045: openscore-liedercorpus-burleigh-harry-thacker-5-songs-of-laurence-hope-2-the-jungle-flower, measure 56, time 167 (quarter notes from the start)
+judging point: time 191 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: f: VII6
+chord to judge: viio in Ab (A-flat major), as a Roman numeral
+
+=== openscore-liedercorpus-burleigh-harry-thacker-5-songs-of-laurence-hope-2-the-jungle-flower around 167
+--- expert (main)
+m54       159.00   f: V65 [CMm7]
+m56       165.00   f: i [Fm]
+m56       167.00   f: VII6 [EbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m54 159: E2 Bb4 Db5
+  m54 159.5: C3 G3 E4 G4 [E2 Bb4 Db5]
+  m54 160.5: C3 G3 E4 G4 [E2 Bb4 Db5]
+  m54 161: E2 [Bb4 Db5]
+  m54 161.5: C3 G3 E4 G4 [E2 Bb4 Db5]
+  m56 165: F2 C3 Ab3 F4 C5
+  m56 166: G2 Bb3 F4 Db5 F5
+  m56 167: Eb4 Eb5 [G2 Bb3 Db5]   <== the moment
+  m57 168: Ab2 Eb3 C4 Gb4 C5
+  m57 170: Db3 Ab3 Bb3 Db4 F4 Bb4
+  m57 170.5: Ab4 [Db3 Ab3 Bb3 Db4 F4]
+  m58 171: Ab2 Eb3 C4 G4 C5
+  m58 172: Gb4 C5 [Ab2 Eb3 C4 C5]
+  m58 173: Db3 Ab3 Bb3 Db4 F4 Bb4
+  m58 173.5: Ab4 [Db3 Ab3 Bb3 Db4 F4]
+  m59 174: C3 Bb3 E4 Ab4 C5
+  m59 175: G4 C5 [C3 Bb3 E4 C5]
+  m60 177: F3 C5
+  m60 177.5: C4 F4 Ab4 [F3 C5]
+  m60 178: F5 [F3 C4 C5]
+  m60 178.5: C4 F4 Ab4 [F3 C5 F5]
+  m60 179: F3 Eb5 [C5]
+  m60 179.5: C4 G4 Bb4 [F3 C5 Eb5]
+  m61 180: C5
+  m61 180.5: F3 C4 F4 Ab4 [C5]
+  m61 181.5: Ab4
+  m61 182: F4
+  m61 182.5: Db4
+  m62 183: F2 C4
+  m62 183.5: C3 F3 Ab3 [F2 C4]
+  m62 184: F4 [F2]
+  m62 184.5: C3 F3 Ab3 [F2 F4]
+  m62 185: F2 E4
+  m62 185.5: Db3 G3 Bb3 [F2 E4]
+  m63 186: C4
+  m63 187: F2 C3 A3 [C4]
+  m64 189: F1 [F2 C3 A3 C4]   (last onset heard by the judging point)

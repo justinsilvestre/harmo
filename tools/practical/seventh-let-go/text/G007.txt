@@ -1,0 +1,20 @@
+G007: textbooks-rimsky-korsakov-nicolai-practical-manual-of-harmony-8, measure 3, time 10 (quarter notes from the start)
+judging point: time 34 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: d: I64/III
+chord to judge: vi in F (F major), as a Roman numeral
+
+=== textbooks-rimsky-korsakov-nicolai-practical-manual-of-harmony-8 around 10
+--- expert (main)
+m1          2.00   C: iv6/ii [Gm]
+m2          4.00   C: V/ii [AM]
+m2          6.00   d: i [Dm]
+m3          8.00   d: VI [BbM]
+m3         10.00   d: I64/III [FM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m1 2: Bb3 D4 G4
+  m2 4: A3 C#4 E4 A4
+  m2 6: D4 F4 A4
+  m3 8: Bb3 D4 F4 Bb4
+  m3 10: C4 F4 A4   <== the moment
+  m4 12: C4 E4 G4
+  m4 14: F3 C4 F4 A4   (last onset heard by the judging point)

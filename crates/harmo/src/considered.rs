@@ -224,7 +224,9 @@ fn given_row(
     let reading = given.label();
     let through = match given.why() {
         LetIn::Answer { reading, .. } => Some(reading),
-        LetIn::Held(Offered::InKeyHeld(_)) => heard.reading_at(given.first(), heard.now()),
+        LetIn::Held(Offered::InKeyHeld(_) | Offered::GoesOnAs(_)) => {
+            heard.reading_at(given.first(), heard.now())
+        }
         LetIn::Held(_) => None,
     };
     let borne_out = match given.why() {

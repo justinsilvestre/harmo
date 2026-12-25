@@ -88,36 +88,46 @@ impl Gathering<'_> {
         let seventh =
             self.members.get(SEVENTH).filter(|_| pitch_class(note.tpc) == pitch_class(self.chord.root));
         let to_seventh = |next: &SliceNote| next.midi < note.midi && seventh == Some(&next.tpc);
-        let is_ornament =
-            |next: &SliceNote| next.onset_level < note.onset_level && self.goes_on_to_member(slice, next);
+        let is_ornament = |next: &SliceNote| is_ornament(self.slices, self.chord, note, (slice, next));
         let mut struck = self.slices[slice].notes.iter().filter(|next| next.attacked);
         struck.any(|next| {
             is_same_line(next, note) && is_step(note, next) && !to_seventh(next) && !is_ornament(next)
         })
     }
-
-    /// Reports whether a note outside the chord, struck in the slice, moves by step to a member, by itself or through further
-    /// passing tones.
-    fn goes_on_to_member(&self, slice: usize, note: &SliceNote) -> bool {
-        let is_member = |note: &SliceNote| self.chord.member_index_enharmonic(note.tpc).is_some();
-        let (mut at, mut note) = (slice, *note);
-        for _ in 0..PASSING_TONES {
-            let Adjacent::Note { slice, index } = next_in_line(self.slices, at, &note, f64::INFINITY) else {
-                return false;
-            };
-            let next = self.slices[slice].notes[index];
-            if is_member(&note) || !is_step(&note, &next) {
-                return false;
-            }
-            if is_member(&next) {
-                return true;
-            }
-            (at, note) = (slice, next);
-        }
-        false
-    }
 }
 
-fn is_step(note: &SliceNote, next: &SliceNote) -> bool {
+/// Reports whether a note outside the chord, struck in the slice, moves by step to a member, by itself or through further
+/// passing tones.
+fn goes_on_to_member(slices: &[Slice], chord: Chord, (slice, note): (usize, &SliceNote)) -> bool {
+    let is_member = |note: &SliceNote| chord.member_index_enharmonic(note.tpc).is_some();
+    let (mut at, mut note) = (slice, *note);
+    for _ in 0..PASSING_TONES {
+        let Adjacent::Note { slice, index } = next_in_line(slices, at, &note, f64::INFINITY) else {
+            return false;
+        };
+        let next = slices[slice].notes[index];
+        if is_member(&note) || !is_step(&note, &next) {
+            return false;
+        }
+        if is_member(&next) {
+            return true;
+        }
+        (at, note) = (slice, next);
+    }
+    false
+}
+
+/// Reports whether `next`, struck in the slice as `note` ends, is an ornament of the chord that leaves `note` heard: it falls
+/// on a weaker beat and goes on by step to a member.
+pub(super) fn is_ornament(
+    slices: &[Slice],
+    chord: Chord,
+    note: &SliceNote,
+    (slice, next): (usize, &SliceNote),
+) -> bool {
+    next.onset_level < note.onset_level && goes_on_to_member(slices, chord, (slice, next))
+}
+
+pub(super) fn is_step(note: &SliceNote, next: &SliceNote) -> bool {
     (1..=STEP).contains(&(next.midi - note.midi).abs())
 }

@@ -1,0 +1,86 @@
+G043: variations-and-grounds-beethoven-ludwig-van-woo-64, measure 64, time 249.5 (quarter notes from the start)
+judging point: time 273.5 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: I | F: I6
+chord to judge: I in F (F major), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-64 around 249.5
+--- expert (main)
+m62       243.00   F: I/V [CM]
+m62       244.00   F: V2 [CMm7]
+m63       245.00   F: I6 [FM]
+m63       247.00   F: IV [BbM]
+m63       248.00   F: I6 [FM]
+m64       249.00   F: I [FM]
+--- expert (B)
+m62       243.00   F: V [CM]
+m63       245.00   F: I6 [FM]
+m63       247.00   F: IV [BbM]
+m63       248.00   F: I6 [FM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m62 241.5: F3 [C5]
+  m62 242: G3
+  m62 242.5: E3
+  m62 243: C3
+  m62 243.5: D3
+  m62 244: C3 C5
+  m62 244.5: Bb2 [C5]
+  m63 245: A2 F5
+  m63 245.5: F4 [A2]
+  m63 246: E5
+  m63 246.5: C4 F4
+  m63 247: Bb3
+  m63 247.5: D5 [Bb3]
+  m63 248: A3 F4
+  m63 248.5: C5 [A3]
+  m64 249: F5
+  m64 249.5: F4   <== the moment
+  m64 250: E5
+  m64 250.5: C4 F4
+  m64 251: Bb3
+  m64 251.5: D5 [Bb3]
+  m64 252: G3 E4 C5
+  m64 252.5: Bb4 [G3 E4]
+  m65 253: F3 F4 A4
+  m65 253.5: C4 C5 [F4]
+  m65 254: G3 Bb4
+  m65 254.5: C4 E5
+  m65 255: A3 C5
+  m65 255.5: C4 F5
+  m65 256: Bb3 D5
+  m65 256.5: D4 G5
+  m66 257: C4
+  m66 257.5: A4 F5 [C4]
+  m66 258: C5 E5 [C4]
+  m66 258.5: Bb4 D5 [C4]
+  m66 259: C3 A4 C5
+  m66 259.5: Bb4 D5 [C3]
+  m66 260: A4 C5 [C3]
+  m66 260.5: G4 Bb4 [C3]
+  m67 261: F2 F3 F4 A4
+  m67 261.5: C4 G4 [F2 F3]
+  m67 262: A3 F4 [F2 F3]
+  m67 262.5: C4 G4 [F2 F3]
+  m67 263: A3 F4 [F2 F3]
+  m67 264: C2 C3 C4
+  m68 265: F2 F3 F4
+  m68 266: G2 G3 G4
+  m68 267: A2 A3 A4
+  m68 268: F2 F3 F4
+  m69 269: C3 C4 C5
+  m69 269.5: Bb5 [C3 C4]
+  m69 269.75: G5 [C3 C4]
+  m69 270: F5
+  m69 270.25: E5
+  m69 270.5: D5
+  m69 270.75: C5
+  m69 271: C3 E3 Bb4
+  m69 271.25: A4 [C3 E3]
+  m69 271.5: G4 [C3 E3]
+  m69 271.75: F4 [C3 E3]
+  m69 272: E4 [C3 E3]
+  m69 272.25: D4 [C3 E3]
+  m69 272.5: C4 [C3 E3]
+  m69 272.75: Bb3 [C3 E3]
+  m70 273: F2 F3 A3
+  m70 273.25: F4 [F2 F3]
+  m70 273.5: C4 [F2 F3]   (last onset heard by the judging point)

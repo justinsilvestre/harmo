@@ -69,7 +69,7 @@ fn own_readings(heard: &Heard, states: &[KeyHypothesisId]) -> Vec<Reading> {
         let (start, end) = chord_span(heard, (hypothesis, None), &segment);
         let members = segment.heard.members_heard;
         let span = Span { start, latest_start: start, end, members, key_in_play: None };
-        Some(Reading { hypothesis, label, spans: vec![span], is_over_pedal: false })
+        Some(Reading { hypothesis, label, spans: vec![span], is_over_pedal: false, goes_on_from: None })
     };
     states.iter().filter_map(own).collect()
 }
@@ -110,7 +110,7 @@ fn readings_along(heard: &Heard, states: &[KeyHypothesisId], futures: &Futures) 
                 key_in_play: Some(end.key_in_play),
             };
             let spans = ends.map(span).collect();
-            readings.push(Reading { hypothesis, label, spans, is_over_pedal: false });
+            readings.push(Reading { hypothesis, label, spans, is_over_pedal: false, goes_on_from: None });
         }
     }
     readings

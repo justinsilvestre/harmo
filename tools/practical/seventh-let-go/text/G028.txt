@@ -1,0 +1,66 @@
+G028: piano-sonatas-mozart-wolfgang-amadeus-k533-1, measure 155, time 619 (quarter notes from the start)
+judging point: time 643 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: V6/bVI
+chord to judge: IV43 in f (F minor), as a Roman numeral
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k533-1 around 619
+--- expert (main)
+m153      612.00   F: i [Fm]
+m154      615.00   F: viio [Ed]
+m155      617.00   F: i [Fm]
+m155      619.00   F: V6/bVI [AbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m153 612: C4
+  m154 613: Bb3
+  m154 613.5: Ab3
+  m154 614: G3
+  m154 614.5: F3
+  m154 615: Ab3
+  m154 615.5: G3
+  m154 616: Bb3
+  m154 616.5: E3
+  m155 617: F3
+  m155 618: C3
+  m155 619: Ab4 Ab5   <== the moment
+  m155 620: C4 Eb4 [Ab4 Ab5]
+  m156 621: Db4 F4 Gb5
+  m156 621.5: F5 [Db4 F4]
+  m156 622: Eb5
+  m156 622.5: Db5
+  m156 623: F5
+  m156 623.5: Eb5
+  m156 624: Gb4 Ab4 Gb5
+  m156 624.5: C5 [Gb4 Ab4]
+  m157 625: F4 Ab4 Db5
+  m157 626: Ab4
+  m157 627: F3
+  m157 628: C5 A5 [F3]
+  m158 629: Eb3 Db5 Bb5
+  m158 629.5: Db3 [Db5 Bb5]
+  m158 630: C3
+  m158 630.5: Bb2
+  m158 631: Db3
+  m158 631.5: C3
+  m158 632: Eb3 F5 C6
+  m158 632.5: A2 [F5 C6]
+  m159 633: C3 Db6 [F5]
+  m159 633.5: Bb2 [F5 Db6]
+  m159 634: Db3 Bb5 [Db6]
+  m159 634.5: G2 [Bb5 Db6]
+  m159 635: Bb2 C6 [Bb5]
+  m159 635.5: Ab2 [Bb5 C6]
+  m159 636: C3 Ab5 [C6]
+  m159 636.5: F2 [Ab5 C6]
+  m160 637: Ab2 Bb5 [Ab5]
+  m160 637.5: G2 [Ab5 Bb5]
+  m160 638: Bb2 G5 [Bb5]
+  m160 638.5: E2 [G5 Bb5]
+  m160 639: F2 [Bb5]
+  m160 639.5: Ab5 [F2]
+  m160 640: Ab3 C6
+  m160 640.5: F5 [Ab3]
+  m161 641: Bb3 Ab5
+  m161 641.5: Gb5 [Bb3]
+  m161 642: C4 Bb5
+  m161 642.5: Eb5 [C4]
+  m161 643: Db4 Gb5   (last onset heard by the judging point)

@@ -1,0 +1,478 @@
+[
+ {
+  "name": "G001",
+  "verdict": "same",
+  "difference": "none, identical label",
+  "confidence": "high",
+  "reason": "The B, D and F just heard over the A octave give the same half-diminished chord with A in the bass."
+ },
+ {
+  "name": "G002",
+  "verdict": "wrong",
+  "difference": "another key, seventh added",
+  "confidence": "high",
+  "reason": "Only Bb, Eb and G sound; no D belongs to the chord, and the Ab and Bb7 that follow confirm E-flat major."
+ },
+ {
+  "name": "G003",
+  "verdict": "expert questionable",
+  "difference": "another chord and key",
+  "confidence": "medium",
+  "reason": "The line A C Bb A G F# Eb D outlines D7 in G minor, so A major in D minor does not fit; the G minor tonic seventh does not fit the F# either."
+ },
+ {
+  "name": "G004",
+  "verdict": "wrong",
+  "difference": "another key, seventh added, another bass",
+  "confidence": "high",
+  "reason": "The D5 just before resolves up to Eb at the moment itself, and the Eb octave is the bass of the bar, so there is no major seventh and no real second inversion."
+ },
+ {
+  "name": "G005",
+  "verdict": "wrong",
+  "difference": "seventh added",
+  "confidence": "high",
+  "reason": "E3 and G3 are passing thirds between D-F and F-A; no C sounds, so there is no D minor seventh."
+ },
+ {
+  "name": "G006",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "The left hand runs through C minor and the melody reaches Eb; no Bb sounds, and the G in the bass is part of the figure."
+ },
+ {
+  "name": "G007",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "high",
+  "reason": "C, F and A sound with C in the bass and go on to C and F: a cadential six-four in F. No D is present for a D minor triad."
+ },
+ {
+  "name": "G008",
+  "verdict": "less usual",
+  "difference": "another key, another inversion",
+  "confidence": "medium",
+  "reason": "A and C# over the A downbeat fit a subdominant in E, which the B7 and E that follow support, but the E in the left hand is an arpeggio note, not the bass of a six-four."
+ },
+ {
+  "name": "G009",
+  "verdict": "less usual",
+  "difference": "another key, another inversion",
+  "confidence": "medium",
+  "reason": "The chord is Bb D F A, but Bb1 on the downbeat is the bass and the F7 before it makes it a tonic in B-flat; D minor returns only later."
+ },
+ {
+  "name": "G010",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "high",
+  "reason": "F# and C with D and A make D7 leading to G minor; an F major triad cannot stand against the F#."
+ },
+ {
+  "name": "G011",
+  "verdict": "another hearing",
+  "difference": "same chord, another key",
+  "confidence": "high",
+  "reason": "G Bb D F over Bb is followed by E natural and a long C7 going to F, so it works as the supertonic of F at least as well as the submediant of B-flat."
+ },
+ {
+  "name": "G012",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "high",
+  "reason": "The C natural heard just before and the B7 that follows make F# A C E in E minor; no C# sounds."
+ },
+ {
+  "name": "G013",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "high",
+  "reason": "G#, E and B sound as the dominant in first inversion of A major; nothing suggests C-sharp minor."
+ },
+ {
+  "name": "G014",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "high",
+  "reason": "E, G# and B sound in the bar and D#5 is a neighbor to E; there is no A or C natural in the chord."
+ },
+ {
+  "name": "G015",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "Bb and Db with Bb in the bass and Ab above make the supertonic seventh; F and C are not in the bar."
+ },
+ {
+  "name": "G016",
+  "verdict": "another hearing",
+  "difference": "same chord, another key",
+  "confidence": "medium",
+  "reason": "Bb and Db over a held F, framed by F major chords with E natural, can be a neighboring minor subdominant over a tonic F as well as a tonic six-four in B-flat minor."
+ },
+ {
+  "name": "G017",
+  "verdict": "another hearing",
+  "difference": "same chord, another key",
+  "confidence": "medium",
+  "reason": "G B D comes after its own diminished seventh and moves to D7 and back to G, so a passing tonic in G can be held beside the dominant of C."
+ },
+ {
+  "name": "G018",
+  "verdict": "wrong",
+  "difference": "another chord, bass ignored",
+  "confidence": "high",
+  "reason": "F1 and F2 are held under A, C and E for two bars, so the chord is F major seventh, not A minor in root position."
+ },
+ {
+  "name": "G019",
+  "verdict": "wrong",
+  "difference": "another mode",
+  "confidence": "medium",
+  "reason": "The F minor triad has C natural, and G natural and C natural keep returning; the music moves through B-flat minor and E-flat seventh to A-flat, never to E-flat minor."
+ },
+ {
+  "name": "G020",
+  "verdict": "wrong",
+  "difference": "another key",
+  "confidence": "high",
+  "reason": "C, E and G over C with F and B natural around it are the tonic of C; G minor does not fit, and the bass of the bar is C, not E."
+ },
+ {
+  "name": "G021",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "medium",
+  "reason": "F#3 is a passing bass under G and B on the way down to E; G is not in the bass, and no D major key is heard with the C naturals and D# that follow."
+ },
+ {
+  "name": "G022",
+  "verdict": "wrong",
+  "difference": "same chord, another key",
+  "confidence": "medium",
+  "reason": "A C E is joined by G# as well as F#, which points to A minor inside D minor; G major does not fit, and D minor follows."
+ },
+ {
+  "name": "G023",
+  "verdict": "wrong",
+  "difference": "seventh added",
+  "confidence": "medium",
+  "reason": "The A is a passing note in the scale from F up to F over D and Bb, and it moves straight on to Bb, so the chord is a plain triad."
+ },
+ {
+  "name": "G024",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "Bb D C Bb A G after D7 is the G minor tonic; no E natural sounds in the bar."
+ },
+ {
+  "name": "G025",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "Only Eb and G sound, at a cadence on the tonic after Bb7; there is no C."
+ },
+ {
+  "name": "G026",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "high",
+  "reason": "The octaves run Ab Bb C B C Db, filling out A-flat major; Bb is a passing note, not the bass of a C minor seventh."
+ },
+ {
+  "name": "G027",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "B and D# begin the dominant, and E passes up to F#; there is no G# in the chord."
+ },
+ {
+  "name": "G028",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "Ab octaves with C and Eb following make an A-flat triad leading to D-flat; neither Bb nor D natural sounds."
+ },
+ {
+  "name": "G029",
+  "verdict": "wrong",
+  "difference": "seventh added",
+  "confidence": "high",
+  "reason": "The D is a passing note in the run down from Eb to C over the tonic chord."
+ },
+ {
+  "name": "G030",
+  "verdict": "wrong",
+  "difference": "seventh added, another inversion",
+  "confidence": "high",
+  "reason": "The A in the octave figure Bb A Bb is a neighbor to the tonic, not a seventh in the bass."
+ },
+ {
+  "name": "G031",
+  "verdict": "wrong",
+  "difference": "same chord, another key",
+  "confidence": "medium",
+  "reason": "F major with F natural surrounds the C chord on both sides, so it is heard as the tonic of C; G major does not fit."
+ },
+ {
+  "name": "G032",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "high",
+  "reason": "The bar rests on Bb3 with Bb and D on the main beats; the G, A and F are passing notes, not an F major chord."
+ },
+ {
+  "name": "G033",
+  "verdict": "wrong",
+  "difference": "another chord, another bass",
+  "confidence": "high",
+  "reason": "The bass has moved from G to F and stays there, so the chord is F A C E and not A minor seventh over G."
+ },
+ {
+  "name": "G034",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "medium",
+  "reason": "C# has replaced Eb over the D in the bass and resolves to D major, then G minor; the Eb needed for the chord is gone."
+ },
+ {
+  "name": "G035",
+  "verdict": "less usual",
+  "difference": "same chord, another key",
+  "confidence": "medium",
+  "reason": "Bb D F A goes on to C7 and F, a clear cadence in F, so most would hear a subdominant there although the piece is in G minor."
+ },
+ {
+  "name": "G036",
+  "verdict": "another hearing",
+  "difference": "another chord",
+  "confidence": "medium",
+  "reason": "Only A and C sound at the moment; the missing note may be F, as a dominant in first inversion, or Eb, as a leading-tone triad."
+ },
+ {
+  "name": "G037",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "Ab in the bass with C and F# makes an augmented sixth resolving to G; it is not a C minor triad."
+ },
+ {
+  "name": "G038",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "high",
+  "reason": "D and F# after A7 are the tonic of D; the B and G come later as a moving bass line."
+ },
+ {
+  "name": "G039",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "high",
+  "reason": "D, F, Ab and B natural make a diminished seventh in C minor; the Eb and C are neighbor notes."
+ },
+ {
+  "name": "G040",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "medium",
+  "reason": "The solo line continues over the A7 chord with C# before and after it and moves to D minor; it is not a tonic triad in C."
+ },
+ {
+  "name": "G041",
+  "verdict": "another hearing",
+  "difference": "another chord",
+  "confidence": "medium",
+  "reason": "G# is in the bass with B and D# on the beat and again at the moment, with F# touched above; the E3 off the beat supports the expert's chord equally."
+ },
+ {
+  "name": "G042",
+  "verdict": "wrong",
+  "difference": "seventh added",
+  "confidence": "high",
+  "reason": "Only G, D and B sound in the final chord; there is no F#."
+ },
+ {
+  "name": "G043",
+  "verdict": "same",
+  "difference": "none, the same as one expert's label",
+  "confidence": "high",
+  "reason": "The reading is the main expert's tonic in F; the F octave falls on the downbeat after A in the bass."
+ },
+ {
+  "name": "G044",
+  "verdict": "less usual",
+  "difference": "another inversion, another mode",
+  "confidence": "low",
+  "reason": "A lone D sounds after a G chord with G in the bass; the G minor tonic is prolonged, and a six-four in a key called major is an awkward way to say so."
+ },
+ {
+  "name": "G045",
+  "verdict": "another hearing",
+  "difference": "another chord and key",
+  "confidence": "medium",
+  "reason": "G Bb Db with F resolves to A-flat, so a leading-tone chord in A-flat fits, with the melody's Eb anticipating the next chord; the expert counts the Eb as the root."
+ },
+ {
+  "name": "G046",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "D and A are held while G3 and E4 pass between F# and A; the dominant continues, and the held A rules out a tonic six-four."
+ },
+ {
+  "name": "G047",
+  "verdict": "wrong",
+  "difference": "seventh added",
+  "confidence": "medium",
+  "reason": "D#4 is a lower neighbor going straight back to E, so the chord is a plain E major triad."
+ },
+ {
+  "name": "G048",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "medium",
+  "reason": "C in octaves follows D#, F#, B and A of the dominant and moves on with F# and A# to B; no E or G sounds."
+ },
+ {
+  "name": "G049",
+  "verdict": "another hearing",
+  "difference": "same chord, another key",
+  "confidence": "high",
+  "reason": "F and Ab come after C minor and lead to G7 and C major, so a minor subdominant in C fits as well as a tonic of F minor."
+ },
+ {
+  "name": "G050",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "high",
+  "reason": "D, F# and D sound in a D major passage with A7 around it; no B is in the chord."
+ },
+ {
+  "name": "G051",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "Bb, D and F sound in the bass figure, and the G and Eb in the melody are appoggiaturas to F and D."
+ },
+ {
+  "name": "G052",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "The Db and Bb belong to a melodic line over the E Bb C G just heard, which resolves to F minor; the harmony is still the dominant."
+ },
+ {
+  "name": "G053",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "high",
+  "reason": "The run is a chromatic scale over G, from B up to B; the E is a passing note, and G and B return after it."
+ },
+ {
+  "name": "G054",
+  "verdict": "another hearing",
+  "difference": "same chord, another key",
+  "confidence": "medium",
+  "reason": "A and C# lead toward F, A and D and then on to G and C, so an applied dominant to the supertonic of C can be held beside a major tonic in A."
+ },
+ {
+  "name": "G055",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "medium",
+  "reason": "The B natural is part of a chromatic climb from Bb to D over a repeated Bb and a D in the bass; it passes to C without forming a dominant of C minor."
+ },
+ {
+  "name": "G056",
+  "verdict": "wrong",
+  "difference": "same chord, another key",
+  "confidence": "medium",
+  "reason": "C E G opens the bar after G major with B natural, and B natural returns in the same bar; the Bb comes later and only in passing."
+ },
+ {
+  "name": "G057",
+  "verdict": "wrong",
+  "difference": "another key, seventh added",
+  "confidence": "medium",
+  "reason": "C major is a good key here, but the F passes down a scale from C under a held C; the B is an earlier passing note and no chord seventh over G."
+ },
+ {
+  "name": "G058",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "high",
+  "reason": "A3, C# and E are the tonic of A, and G#5 is a passing note up to A."
+ },
+ {
+  "name": "G059",
+  "verdict": "same",
+  "difference": "none, identical label",
+  "confidence": "high",
+  "reason": "The bar's D F Bb A gives the same B-flat major seventh over D."
+ },
+ {
+  "name": "G060",
+  "verdict": "wrong",
+  "difference": "another key, another inversion",
+  "confidence": "medium",
+  "reason": "G3 is a step in a scale from E down to E, between B7 and E minor with D#; G major comes only much later."
+ },
+ {
+  "name": "G061",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "medium",
+  "reason": "C3 is held under thirds moving A-C, B-D, C-E, A-C; the B is a passing note and no G sounds in the chord."
+ },
+ {
+  "name": "G062",
+  "verdict": "same",
+  "difference": "none, identical label",
+  "confidence": "high",
+  "reason": "Bb, Db, F and Ab with Ab in the bass, the same reading as the expert's."
+ },
+ {
+  "name": "G063",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "Bb, D and the held F make a B-flat triad; the E and G arrive only in the next bar."
+ },
+ {
+  "name": "G064",
+  "verdict": "less usual",
+  "difference": "same chord, another mode",
+  "confidence": "medium",
+  "reason": "The F7 follows bars with Db and Gb, but the melody has G natural at the moment and D natural soon after, so the major mode has already returned."
+ },
+ {
+  "name": "G065",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "high",
+  "reason": "The bass is D natural under Ab, C and F, which moves to Eb; there is no Db for a D-flat major seventh."
+ },
+ {
+  "name": "G066",
+  "verdict": "wrong",
+  "difference": "another chord and key, another bass",
+  "confidence": "high",
+  "reason": "A and C sound without E or G and go on to D7 and G, a supertonic in G major."
+ },
+ {
+  "name": "G067",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "F#, A and D sound with F# in the bass, and the G is a passing note; G major arrives only in the next bar."
+ },
+ {
+  "name": "G068",
+  "verdict": "same",
+  "difference": "none, identical label",
+  "confidence": "high",
+  "reason": "D, F#, A and C# over D, the same reading as the expert's."
+ }
+]

@@ -1,0 +1,114 @@
+G030: piano-sonatas-beethoven-ludwig-van-op022-1, measure 135, time 538.5 (quarter notes from the start)
+judging point: time 562.5 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: I
+chord to judge: I2 in Bb (B-flat major), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op022-1 around 538.5
+--- expert (main)
+m133      531.00   Bb: V7/IV [BbMm7]
+m134      533.00   Bb: IV [EbM]
+m134      535.00   Bb: V43 [FMm7]
+m135      537.00   Bb: I [BbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m133 530.5: F3 [D5]
+  m133 530.75: Bb3 [D5]
+  m133 531: Bb2
+  m133 531.25: D3
+  m133 531.5: F3
+  m133 531.75: Ab3
+  m133 532: Bb2 A4
+  m133 532.25: D3 Bb4
+  m133 532.5: F3 C5
+  m133 532.75: Ab3 Bb4
+  m134 533: Bb2 Ab4
+  m134 533.25: Eb3 [Ab4]
+  m134 533.5: G3 G4
+  m134 533.75: Eb3 [G4]
+  m134 534: Bb2 F4
+  m134 534.25: Eb3 [F4]
+  m134 534.5: G3 Eb4
+  m134 534.75: Eb3 [Eb4]
+  m134 535: Bb2 D4
+  m134 535.25: C3 [D4]
+  m134 535.5: Eb3 C4
+  m134 535.75: F3 [C4]
+  m134 536: Bb2 Eb4
+  m134 536.25: C3 [Eb4]
+  m134 536.5: Eb3 A3
+  m134 536.75: F3 [A3]
+  m135 537: Bb2 Bb3
+  m135 537.5: D4 [Bb2]
+  m135 537.75: C4 [Bb2]
+  m135 538: Bb2 Bb3
+  m135 538.25: A2 A3
+  m135 538.5: Bb2 Bb3   <== the moment
+  m135 538.75: G2 G3
+  m135 539: F2 F3
+  m135 539.5: G4 [F2]
+  m135 539.75: F4 [F2]
+  m135 540: Eb3 Eb4
+  m135 540.25: D3 D4
+  m135 540.5: Eb3 Eb4
+  m135 540.75: C3 C4
+  m136 541: Bb2 Bb3
+  m136 541.5: D5 [Bb2]
+  m136 541.75: C5 [Bb2]
+  m136 542: Bb3 Bb4
+  m136 542.25: A3 A4
+  m136 542.5: Bb3 Bb4
+  m136 542.75: G3 G4
+  m136 543: F3 F4
+  m136 543.5: G5 [F3]
+  m136 543.75: F5 [F3]
+  m136 544: Eb4 Eb5
+  m136 544.25: D4 D5
+  m136 544.5: Eb4 Eb5
+  m136 544.75: C4 C5
+  m137 545: Bb3 Bb4
+  m137 545.5: C4 C5
+  m137 545.75: D4 D5
+  m137 546: Eb4 Eb5
+  m137 546.25: F4 F5
+  m137 546.5: G4 G5
+  m137 546.75: A4 A5
+  m137 547: Bb4 Bb5
+  m137 547.25: A4 A5
+  m137 547.5: Bb4 Bb5
+  m137 547.75: C5 C6
+  m137 548: D5 D6
+  m137 548.25: C5 C6
+  m137 548.5: D5 D6
+  m137 548.75: E5 E6
+  m138 549: F5 F6
+  m138 550: F3 F4
+  m138 552: Bb2 D3
+  m138 552.25: A2 [D3]
+  m138 552.5: Bb2 [D3]
+  m138 552.75: F2 [D3]
+  m139 553: D3 F3
+  m139 554: Bb2 D3 D4 F4
+  m139 554.25: C#4 [Bb2 D3 F4]
+  m139 554.5: D4 [Bb2 D3 F4]
+  m139 554.75: Bb3 [Bb2 D3 F4]
+  m139 555: F4 D5
+  m139 556: Bb2 D3 D4 Bb4
+  m139 556.25: A2 [D3 D4 Bb4]
+  m139 556.5: Bb2 [D3 D4 Bb4]
+  m139 556.75: F2 [D3 D4 Bb4]
+  m140 557: D3 F3
+  m140 558: Bb2 D3 D4 F4
+  m140 558.25: C#4 [Bb2 D3 F4]
+  m140 558.5: D4 [Bb2 D3 F4]
+  m140 558.75: Bb3 [Bb2 D3 F4]
+  m140 559: F4 D5
+  m140 560: D3 D4 Bb4
+  m140 560.25: C#3 [D4 Bb4]
+  m140 560.5: D3 [D4 Bb4]
+  m140 560.75: Bb2 [D4 Bb4]
+  m141 561: F3
+  m141 561.25: E3
+  m141 561.5: F3
+  m141 561.75: D3
+  m141 562: Bb3
+  m141 562.25: A3
+  m141 562.5: Bb3   (last onset heard by the judging point)

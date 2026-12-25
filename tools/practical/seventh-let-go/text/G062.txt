@@ -1,0 +1,81 @@
+G062: openscore-liedercorpus-kralik-mathilde-blumenlieder-1-maiglockchen, measure 7, time 25 (quarter notes from the start)
+judging point: time 49 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Db: vi2
+chord to judge: vi2 in Db (D-flat major), as a Roman numeral
+
+=== openscore-liedercorpus-kralik-mathilde-blumenlieder-1-maiglockchen around 25
+--- expert (main)
+m5         17.00   Db: viio2/vii [Bdd7]
+m5         18.00   Db: viio64 [Cd]
+m5         19.00   Db: viio2/vii [Bdd7]
+m6         20.00   Db: viiø43 [Cdm7]
+m6         21.00   Db: viio2/vii [Bdd7]
+m6         22.00   Db: viio64 [Cd]
+m6         23.00   Db: V [AbM]
+m7         24.00   Db: vi2 [Bbmm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m5 17: Ab3 Ab4
+  m5 17.5: B4 F5 [Ab3 Ab4]
+  m5 18: Gb4 Eb5
+  m5 18.5: C5 Eb5 [Gb4 Eb5]
+  m5 19: Ab3 Ab4
+  m5 19.5: B4 F5 [Ab3 Ab4]
+  m6 20: Gb4 Bb4
+  m6 20.5: C5 Eb5 [Gb4 Bb4]
+  m6 20.75: Bb4 [Gb4 C5 Eb5]
+  m6 21: Ab3 Ab4
+  m6 21.5: B4 F5 [Ab3 Ab4]
+  m6 22: Gb4 [Ab4]
+  m6 22.5: Ab4 C5 Eb5 [Gb4]
+  m6 23: Ab3 C5
+  m6 23.5: Bb4 C6 Eb6 [Ab3]
+  m7 24: F4 Bb4
+  m7 24.5: Eb5 Ab5 [F4 Bb4]
+  m7 25: Ab3 Ab4   <== the moment
+  m7 25.5: Ab4 Db5 [Ab3 Ab4]
+  m7 26: F4 Db5
+  m7 26.5: Ab5 Db6 [F4 Db5]
+  m7 27: Ab3 C5
+  m7 27.5: Bb4 Db5 F5 [Ab3]
+  m8 28: G4 Eb5
+  m8 28.5: Bb4 Eb5 [G4 Eb5]
+  m8 29: Ab3
+  m8 29.5: Db5 F5 [Ab3]
+  m8 30: G4
+  m8 30.5: Bb4 Eb5 [G4]
+  m8 31: Ab3
+  m8 31.5: F4 Bb4 [Ab3]
+  m9 32: G4
+  m9 32.5: Bb4 Eb5 [G4]
+  m9 33: Ab3
+  m9 33.5: Db5 F5 [Ab3]
+  m9 34: Db5
+  m9 34.5: Eb5 G5 [Db5]
+  m9 35: Bb4
+  m9 35.5: F5 Bb5 [Bb4]
+  m10 36: G5
+  m10 36.5: Bb5 Db6 [G5]
+  m10 37: F5
+  m10 37.5: Ab5 Eb6 [F5]
+  m10 38: Eb5
+  m10 38.5: G5 Bb5 [Eb5]
+  m10 39: Db5
+  m10 39.5: F5 C6 [Db5]
+  m11 40: C5
+  m11 40.5: Eb5 G5 [C5]
+  m11 41: Bb4
+  m11 41.5: Db5 Ab5 [Bb4]
+  m11 42: C5
+  m11 42.5: Eb5 G5 [C5]
+  m11 43: F4 Db5 F5
+  m12 44: G4 Bb4
+  m12 44.5: Db5 F5 Bb5 [G4 Bb4]
+  m12 45: F4 [Bb4]
+  m12 45.5: Db5 F5 C6 [F4 Bb4]
+  m12 46: G4 Eb5
+  m12 46.5: Db5 F5 Bb5 [G4 Eb5]
+  m12 47: Ab4 C5
+  m12 47.5: Ab4 C5 Eb5 Ab5 [Ab4]
+  m13 48: G4 Bb4
+  m13 48.5: Db5 F5 Bb5 [G4 Bb4]
+  m13 49: F4 [Bb4]   (last onset heard by the judging point)

@@ -1,0 +1,122 @@
+G032: variations-and-grounds-bach-johann-sebastian-partita-no2-bwv1004-5-chaconne, measure 122, time 366.75 (quarter notes from the start)
+judging point: time 390.75 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: I
+chord to judge: VII in g (G minor), as a Roman numeral
+
+=== variations-and-grounds-bach-johann-sebastian-partita-no2-bwv1004-5-chaconne around 366.75
+--- expert (main)
+m120      359.00   d: i [Dm]
+m120      361.00   d: VI6 [BbM]
+m121      362.00   Bb: V/V [CM]
+m121      364.00   Bb: viio6 [Ad]
+m122      365.00   Bb: I [BbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m119 358.75: C#5
+  m119 358.833: E4
+  m119 358.917: A3
+  m120 359: D4
+  m120 359.5: F5
+  m120 359.625: E5
+  m120 359.75: D5
+  m120 359.875: E5
+  m120 360: D5
+  m120 360.125: C5
+  m120 360.25: D5
+  m120 360.375: C5
+  m120 360.5: Bb4
+  m120 360.625: C5
+  m120 360.75: Bb4
+  m120 360.875: A4
+  m120 361: Bb4
+  m120 361.125: C5
+  m120 361.25: D5
+  m120 361.375: E5
+  m120 361.5: F5
+  m120 361.75: D4
+  m121 362: C4
+  m121 362.5: E5
+  m121 362.625: D5
+  m121 362.75: C5
+  m121 362.875: D5
+  m121 363: C5
+  m121 363.125: Bb4
+  m121 363.25: C5
+  m121 363.375: Bb4
+  m121 363.5: A4
+  m121 363.625: Bb4
+  m121 363.75: A4
+  m121 363.875: G4
+  m121 364: A4
+  m121 364.125: Bb4
+  m121 364.25: C5
+  m121 364.375: D5
+  m121 364.5: Eb5
+  m121 364.75: C4
+  m122 365: Bb3
+  m122 365.5: D5
+  m122 365.625: C5
+  m122 365.75: Bb4
+  m122 365.875: C5
+  m122 366: Bb4
+  m122 366.125: A4
+  m122 366.25: Bb4
+  m122 366.375: A4
+  m122 366.5: G4
+  m122 366.625: A4
+  m122 366.75: G4   <== the moment
+  m122 366.875: F4
+  m122 367: G4
+  m122 367.125: A4
+  m122 367.25: Bb4
+  m122 367.375: C5
+  m122 367.5: D5
+  m122 367.75: Bb3
+  m123 368: A3
+  m123 368.125: A4
+  m123 368.25: B4
+  m123 368.375: C#5
+  m123 368.5: D5
+  m123 368.75: A3
+  m123 369: G3
+  m123 369.125: A4
+  m123 369.25: B4
+  m123 369.375: C#5
+  m123 369.5: D5
+  m123 369.75: G3
+  m123 370: A3
+  m123 370.125: D5
+  m123 370.25: C#5
+  m123 370.375: B4
+  m123 370.5: C#5
+  m123 370.75: G4
+  m124 371: F4
+  m124 371.25: E4
+  m124 371.5: D4
+  m124 371.75: C#4
+  m124 372: D4
+  m124 372.25: F4
+  m124 372.5: G4
+  m124 372.75: A4
+  m124 373: Bb4
+  m124 373.25: A4
+  m124 373.5: Bb4
+  m124 373.75: G4
+  m125 374: D4 G4 Bb4 E5
+  m125 375: C#4 G4 A4 E5
+  m125 376.5: E5 [C#4 G4 A4]
+  m126 377: D4 F4 A4 F5
+  m126 378: Bb3 F4 D5
+  m126 379.5: D5 [Bb3 F4]
+  m127 380: G3 G4 D5 Bb5
+  m127 381: A3 F4 D5 A5
+  m127 382: A3 E4 C#5 G5
+  m128 383: D4 A4 D5 G5
+  m128 384: D4 A4 D5 F#5
+  m128 385: C4
+  m128 385.5: F5
+  m129 386: G4 D5 F5
+  m129 387: G4 C5 E5
+  m129 388: Bb3
+  m129 388.5: Eb5
+  m130 389: A3 F4 Eb5
+  m130 390: Bb3 F4 D5   (last onset heard by the judging point)

@@ -1,0 +1,69 @@
+G038: variations-and-grounds-bach-johann-sebastian-partita-no2-bwv1004-5-chaconne, measure 180, time 539.5 (quarter notes from the start)
+judging point: time 563.5 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: I
+chord to judge: VI43 in b (B minor), as a Roman numeral
+
+=== variations-and-grounds-bach-johann-sebastian-partita-no2-bwv1004-5-chaconne around 539.5
+--- expert (main)
+m177      532.00   D: viio/vi [A#d]
+m178      533.00   D: vi [Bm]
+m178      534.00   D: v [Am]
+m178      535.00   D: iiio [F#d]
+m179      536.00   D: IV [GM]
+m179      537.00   D: V2 [AMm7]
+m179      538.00   D: V43 [AMm7]
+m180      539.00   D: I [DM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m177 531.5: C#5 [E5]
+  m177 532: B4 [E5]
+  m177 532.5: A#4 E5
+  m178 533: B4 E5
+  m178 533.5: D5 [B4]
+  m178 534: B4 C5
+  m178 534.5: A4 [C5]
+  m178 535: G4 [C5]
+  m178 535.5: F#4 C5
+  m179 536: G4 C5
+  m179 536.5: B4 [G4]
+  m179 537: C#5
+  m179 537.5: G4 A4 B5
+  m179 538: F#4 B4 A5
+  m179 538.5: E4 C#5 G5
+  m180 539: D4 D5 F#5
+  m180 539.5: F#4 [D5 F#5]   <== the moment
+  m180 540: B4 D5 F#5
+  m180 540.5: A4 [D5 F#5]
+  m180 541: G4 [D5 F#5]
+  m180 541.5: F#4 D5 F#5
+  m181 542: G4 D5 E5
+  m181 542.5: E4 [D5 E5]
+  m181 543: A4 C#5 E5
+  m181 543.5: G4 [C#5 E5]
+  m181 544: F#4 [C#5 E5]
+  m181 544.5: E4 C#5 E5
+  m182 545: F#4 C5 A5
+  m182 545.5: D4 D5 F#5
+  m182 546: G3 D5 B5
+  m182 546.5: C5 A5
+  m182 547: B4 G5
+  m182 547.5: A4 F#5
+  m183 548: G4 E5
+  m183 548.5: F#4 D5
+  m183 549: A3 E4 C#5
+  m183 550.5: D5 [A3 E4]
+  m184 551: A3 F#4 D5
+  m184 552: D4 F#4 A4
+  m184 553.5: D4 F#4 A4
+  m185 554: C4 F#4 A4
+  m185 555: C4 F#4 A4
+  m185 556.5: F#4 A4 [C4]
+  m186 557: B3 G4 B4
+  m186 558: E4 G4 B4
+  m186 559.5: G4 B4 [E4]
+  m187 560: A3 G4 C#5
+  m187 560.5: F#4 D5 [A3]
+  m187 561: E4 D5
+  m187 561.5: D4 [D5]
+  m187 562: E4 [D5]
+  m187 562.5: C#5 [E4]
+  m188 563: D4 D5   (last onset heard by the judging point)

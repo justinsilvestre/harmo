@@ -1,0 +1,82 @@
+G065: openscore-liedercorpus-schubert-franz-das-rosenband-d-280, measure 28, time 107 (quarter notes from the start)
+judging point: time 131 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Ab: viiø7/V
+chord to judge: I7 in Db (D-flat major), as a Roman numeral
+
+=== openscore-liedercorpus-schubert-franz-das-rosenband-d-280 around 107
+--- expert (main)
+m26        99.00   Ab: I6 [AbM]
+m26       100.00   Ab: I+6 [Aba]
+m27       101.00   Ab: IV [DbM]
+m27       102.00   Ab: I6 [AbM]
+m27       103.00   Ab: V43 [EbMm7]
+m27       104.00   Ab: I [AbM]
+m28       105.00   Ab: ii6 [Bbm]
+m28       106.00   Ab: It6/vi [BIt+6]
+m28       107.00   Ab: viiø7/V [Ddm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m26 99: C3 Eb4 Eb5
+  m26 99.5: Ab4 [C3 Eb5]
+  m26 100: C5 E5 [C3 Ab4]
+  m26 100.5: G4 Bb4 [C3 E5]
+  m27 101: Db3 Ab4 F5
+  m27 101.5: F4 [Db3 F5]
+  m27 102: C3 Ab4 Eb5
+  m27 102.5: Eb4 [C3 Eb5]
+  m27 103: Bb2 G4 Db5
+  m27 103.5: Eb4 [Bb2 Db5]
+  m27 104: Ab2 Ab4 C5
+  m27 104.5: Eb4 [Ab2 C5]
+  m28 105: Db3 Bb4
+  m28 105.5: F4 [Db3 Bb4]
+  m28 106: B4 [Db3]
+  m28 106.5: F4 [Db3 B4]
+  m28 107: D3 Ab4 C5   <== the moment
+  m28 107.5: F4 [D3 C5]
+  m28 108: Ab4 [D3 C5]
+  m28 108.5: F4 Ab4 [D3 C5]
+  m29 109: Eb3 Ab4 C5 [C5]
+  m29 109.5: Eb4 [Eb3 C5]
+  m29 110: F#4 A4 [Eb3 C5]
+  m29 110.5: Eb4 [Eb3 A4 C5]
+  m29 111: G4 Bb4 [Eb3]
+  m29 111.5: Eb4 [Eb3 Bb4]
+  m29 112: Ab3 C4 C5
+  m29 112.5: Eb4 [Ab3 C4 C5]
+  m30 113: C4 Eb4 Eb5
+  m30 113.5: Ab4 [C4 Eb4 Eb5]
+  m30 114: C5 [C4 Eb4 Eb5]
+  m30 114.5: Eb5 [C4 Eb4 Eb5]
+  m30 115: Eb4 Gb4 A4 Gb5
+  m30 115.5: Eb5 [Eb4 Gb4 A4]
+  m30 116: C5 [Eb4 Gb4 A4]
+  m30 116.5: A4 [Eb4 Gb4 A4]
+  m31 117: Eb4 F4 Bb4 F5
+  m31 117.5: Bb4 [Eb4 F4 Bb4]
+  m31 118: A4 [Eb4 F4 Bb4]
+  m31 118.5: Bb4 [Eb4 F4 Bb4]
+  m31 119: Db4 F5 [F4 Bb4]
+  m31 119.5: Bb4 [Db4 F4 Bb4]
+  m31 120: C4 Eb4 C5 Eb5
+  m31 120.5: A4 [C4 Eb4 C5]
+  m32 121: Bb3 Db4 Bb4 Db5
+  m32 121.5: Db5 [Bb3 Db4 Db5]
+  m32 122: Bb4 [Bb3 Db4 Db5]
+  m32 122.5: F4 [Bb3 Db4 Db5]
+  m32 123: Eb3 Db4 G4
+  m32 123.5: Bb4 [Eb3 G4]
+  m32 124: G4 [Eb3 G4]
+  m32 124.5: Db4 [Eb3 G4]
+  m33 125: Ab2 Ab3 C4 Ab4
+  m33 125.5: Ab4 [Ab2 Ab3 Ab4]
+  m33 126: Eb4 [Ab2 Ab3 Ab4]
+  m33 126.5: C4 [Ab2 Ab3 Ab4]
+  m33 127: G3 Db4 [Ab2]
+  m33 127.5: Bb4 [Ab2 G3]
+  m33 128: Gb3 Eb4 [Ab2]
+  m33 128.5: C5 [Ab2 Gb3]
+  m34 129: F3 F4 [Ab2]
+  m34 129.5: Db5 [Ab2 F3]
+  m34 130: Ab4 [Ab2 F3]
+  m34 130.5: F4 [Ab2 F3]
+  m34 131: G3 Db4 [Ab2]   (last onset heard by the judging point)

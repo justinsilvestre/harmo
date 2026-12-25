@@ -1,0 +1,97 @@
+G056: quartets-haydn-franz-joseph-op20-no2-1, measure 4, time 13.5 (quarter notes from the start)
+judging point: time 37.5 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: I
+chord to judge: V in F (F major), as a Roman numeral
+
+=== quartets-haydn-franz-joseph-op20-no2-1 around 13.5
+--- expert (main)
+m3          8.50   C: I6 [CM]
+m3         11.50   C: V [GM]
+m4         12.50   C: I [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m2 5.5: E3 E4 G4
+  m2 6: G3 E4 G4
+  m2 6.5: C4 E4 G4
+  m2 7: C3 [E4 G4]
+  m2 7.25: C4 E4 [C3]
+  m2 7.5: E4 G4
+  m2 7.75: C4 E4
+  m2 8: E4 G4
+  m2 8.25: C4 E4
+  m3 8.5: C4 E4 G4
+  m3 9: C3 [E4 G4]
+  m3 9.25: C4 E4 [C3]
+  m3 9.5: E4 G4
+  m3 9.75: C4 E4
+  m3 10: C3 E4 G4
+  m3 10.25: C4 E4 [C3]
+  m3 10.5: F3 D4 F4
+  m3 11: C4 E4 [F3]
+  m3 11.5: G3 [C4 E4]
+  m3 12: B3 D4 [G3]
+  m4 12.5: C3 C4
+  m4 13: C3 [C4]
+  m4 13.5: C3 G3 E4   <== the moment
+  m4 14: C3 [G3 E4]
+  m4 14.5: C3 A3 F4
+  m4 15: C3 [A3 F4]
+  m4 15.5: C3 A3 F4
+  m4 16: C3 B3 D4
+  m5 16.5: C3 C4 E4
+  m5 17: C3 [C4 E4]
+  m5 17.5: C3 Bb3 E4
+  m5 18: C3 [Bb3 E4]
+  m5 18.5: C3 A3 F4
+  m5 19: C3 [A3 F4]
+  m5 19.5: C3 A3 F4
+  m5 19.6667: B3 [C3 F4]
+  m5 19.8333: C4 [C3 B3 F4]
+  m5 20: C3 B3 D4
+  m5 20.1667: C4 [C3 B3 D4]
+  m5 20.3333: D4 [C3 D4]
+  m6 20.5: C3 C4
+  m6 21: C4 [C4]
+  m6 21.5: B3 D4
+  m6 22: G3 [D4]
+  m6 22.25: C4 [G3]
+  m6 22.375: D4 [G3]
+  m6 22.5: C4 E4
+  m6 23: B3 [E4]
+  m6 23.5: A3 F#4
+  m6 24: D4 D5 [F#4]
+  m6 24.25: E4 [D4 D5]
+  m6 24.375: F#4 [D4 D5]
+  m7 24.5: G3 G4 G5
+  m7 25: G3 [G4 G5]
+  m7 25.5: B3 G5 [G5]
+  m7 26: E4 [G5]
+  m7 26.5: C4 A5 [G5]
+  m7 27: A3 [G5 A5]
+  m7 27.5: D4 F#5 [A5]
+  m7 28: D4 B5 [F#5]
+  m7 28.25: C6 [D4 F#5]
+  m8 28.5: G3 G5 B5
+  m8 29: G3 B5 D6
+  m8 29.5: B3 B5 D6
+  m8 30: D4 B5 D6
+  m8 30.5: G4 B5 D6
+  m8 31: G3 [B5 D6]
+  m8 31.25: G5 B5 [G3]
+  m8 31.5: B5 D6
+  m8 31.75: G5 B5
+  m8 32: B5 D6
+  m8 32.25: G5 B5
+  m9 32.5: G4 B5 D6
+  m9 33: G3 [B5 D6]
+  m9 33.25: G5 B5 [G3]
+  m9 33.5: B5 D6
+  m9 33.75: G5 B5
+  m9 34: G3 B5 D6
+  m9 34.25: G5 B5 [G3]
+  m9 34.5: C4 A5 C6
+  m9 35: G5 B5 [C4]
+  m9 35.5: D4 [G5 B5]
+  m9 36: F#5 A5 [D4]
+  m10 36.5: G3 G5
+  m10 37: G3 [G5]
+  m10 37.5: G3 D5 B5   (last onset heard by the judging point)

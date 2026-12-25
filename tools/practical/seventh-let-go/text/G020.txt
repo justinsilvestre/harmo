@@ -1,0 +1,76 @@
+G020: openscore-liedercorpus-burleigh-harry-thacker-5-songs-of-laurence-hope-5-till-i-wake, measure 29, time 86.5 (quarter notes from the start)
+judging point: time 110.5 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: I
+chord to judge: IV6 in g (G minor), as a Roman numeral
+
+=== openscore-liedercorpus-burleigh-harry-thacker-5-songs-of-laurence-hope-5-till-i-wake around 86.5
+--- expert (main)
+m28        81.00   C: V43 [GMm7]
+m29        84.00   C: I [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m27 78.5: B3 [G4 G5]
+  m27 79: D4 [G4 G5]
+  m27 79.5: G4 [G4 G5]
+  m27 80: B4 [G4 G5]
+  m27 80.5: D5 [G4 G5]
+  m28 81: D3 F5 [G4]
+  m28 81.5: G3 [G4 F5]
+  m28 82: B3 [G4 F5]
+  m28 82.5: F4 [G4 F5]
+  m28 83: B4 [F5]
+  m28 83.5: D5 [F5]
+  m29 84: C3 C5 E5
+  m29 84.5: G3 [C3 C5 E5]
+  m29 85: C4 [C5 E5]
+  m29 85.5: E4 B4 [E5]
+  m29 86: G4 A4 [E5]
+  m29 86.5: E4 C5 [E5]   <== the moment
+  m30 87: B2 G4 F5
+  m30 87.5: G3 [B2 G4 F5]
+  m30 88: D4 F4 [F5]
+  m30 88.5: F4 [F4 F5]
+  m30 89: B4 [F4 F5]
+  m30 89.5: E4 E5
+  m30 89.75: D#4 D#5
+  m31 90: Bb2 E4 E5
+  m31 90.5: G3 [Bb2 E4 E5]
+  m31 91: C4 [E4 E5]
+  m31 91.5: E4 [E4 E5]
+  m31 92: G4 [E4 E5]
+  m31 92.5: C5 [E4 E5]
+  m32 93: Bb2 D5 [E4]
+  m32 93.5: E3 [Bb2 E4 D5]
+  m32 94: G3 [E4 D5]
+  m32 94.5: C4 [E4 D5]
+  m32 95: E4 C5
+  m32 95.5: G4 [C5]
+  m33 96: A2 C5
+  m33 96.5: C3 [A2 C5]
+  m33 97: F3 [C5]
+  m33 97.5: A3 A4 [C5]
+  m33 98: C4 G4 [C5]
+  m33 98.5: F4 [C5]
+  m34 99: G2 Db5
+  m34 99.5: Db3 [G2 Db5]
+  m34 100: E3 [Db5]
+  m34 100.5: Bb3 [Db5]
+  m34 101: E4 [Db5]
+  m34 101.5: C5 [Db5]
+  m34 101.75: B4 [Db5]
+  m35 102: F#2 C5
+  m35 102.5: C3 [F#2 C5]
+  m35 103: Eb3 [C5]
+  m35 103.5: A3 A4 [C5]
+  m35 104: Eb4 G4 [C5]
+  m35 104.5: F#4 [C5]
+  m36 105: F2 A4 Eb5
+  m36 105.5: C3 [F2 A4 Eb5]
+  m36 106: Eb3 G4 [Eb5]
+  m36 106.5: A3 [G4 Eb5]
+  m36 107: C4 F4 [Eb5]
+  m37 108: E2 E4 A4 C5 E5
+  m37 108.5: E3 [E2 E4 A4 C5 E5]
+  m37 109: A3 [E2 E4 A4 C5 E5]
+  m37 109.5: C4 C5 E5 C6 [E2]
+  m37 110: E4 B4 E5 B5 [E2]
+  m37 110.5: A4 E5 A5 [E2]   (last onset heard by the judging point)

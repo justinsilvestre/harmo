@@ -1,0 +1,74 @@
+G026: piano-sonatas-beethoven-ludwig-van-op111-1, measure 68, time 268.625 (quarter notes from the start)
+judging point: time 292.625 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Ab: I
+chord to judge: ii2 in Bb (B-flat major), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op111-1 around 268.625
+--- expert (main)
+m66       262.12   Ab: V7 [EbMm7]
+m67       264.12   Ab: I [AbM]
+m67       266.12   Ab: V [EbM]
+m68       268.12   Ab: I [AbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m66 260.625: Eb2 F5
+  m66 260.875: Db2 G5
+  m66 261.125: C2 G5
+  m66 261.375: B1 [G5]
+  m66 261.625: C2 Ab5
+  m66 261.875: Ab1 [Ab5]
+  m66 262.125: G1
+  m66 262.375: Ab1
+  m66 262.625: Bb1 Eb4
+  m66 262.875: C2 [Eb4]
+  m66 263.125: Db2 Eb4
+  m66 263.375: Eb2 [Eb4]
+  m66 263.625: F2 F4
+  m66 263.875: G2 G4
+  m67 264.125: Ab2 Ab4
+  m67 264.375: Bb2 Bb4
+  m67 264.625: C3 C5
+  m67 264.875: B2 B4
+  m67 265.125: C3 C5
+  m67 265.375: Db3 Db5
+  m67 265.625: Ebb3 Ebb5
+  m67 265.875: Db3 Db5
+  m67 266.125: Ebb3 Ebb5
+  m67 266.375: Eb3 Eb5
+  m67 266.625: Fb3 Fb5
+  m67 266.875: Eb3 Eb5
+  m67 267.125: Fb3 Fb5
+  m67 267.375: F3 F5
+  m67 267.625: Gb3 Gb5
+  m67 267.875: G3 G5
+  m68 268.125: Ab3 Ab5
+  m68 268.375: Bb3 Bb5
+  m68 268.625: C4 C6   <== the moment
+  m68 268.875: B3 B5
+  m68 269.125: C4 C6
+  m68 269.375: Db4 Db6
+  m68 269.625: Ebb4 Ebb6
+  m68 269.875: Db4 Db6
+  m68 270.125: Ebb4 Ebb6
+  m68 270.375: Eb4 Eb6
+  m68 270.625: Fb4 Fb6
+  m68 270.875: Eb4 Eb6
+  m68 271.125: Fb4 Fb6
+  m68 271.375: F4 F6
+  m68 271.625: Gb4 Gb6
+  m68 271.875: G4 G6
+  m69 272.125: Ab4 Ab5 Ab6
+  m69 273.125: Ab1 Ab2 Ab3 Ab4
+  m70 277.125: G1 G2 G3 G4
+  m71 280.625: A4
+  m71 280.792: B4
+  m71 280.958: C#5 [B4]
+  m71 281.125: F#1 F#2 D4 A4 D5
+  m72 285.625: D2 D4
+  m72 285.792: E2 E4
+  m72 285.958: F#2 F#4 [E2 E4]
+  m72 286.125: G1 G2 G3 G4
+  m72 287.125: Bb1 Bb2 Bb3 Bb4
+  m73 288.125: F#1 F#2 F#3 F#4
+  m73 290.125: F1 F2 F3 F4
+  m73 291.125: Ab1 Ab2 Ab3 Ab4
+  m74 292.125: E1 E2 E3 E4   (last onset heard by the judging point)

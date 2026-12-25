@@ -2,7 +2,8 @@
 //! its source, and the notes it names. A reading that a step stopped is told as its trace tells it (`explain::trace`).
 
 use crate::explain::trace::steps::{
-    identifying_notes, kept_from_moment, not_borne_out, unproposed_says, where_borne, words_of_missing,
+    identifying_notes, kept_from_moment, let_go_of, not_borne_out, unproposed_says, where_borne,
+    words_of_missing,
 };
 use crate::explain::trace::words::{self, Music, listed, listed_or, pitch};
 use harmo::considered::{Passed, Stop, Stopped};
@@ -157,6 +158,7 @@ pub fn passed(passed: &Passed, reading: &Label, (at, until): (usize, usize), mus
                 Offered::LeftOpen => "left open",
                 Offered::NoneBorneOut => "as none is",
                 Offered::InKeyHeld(_) => "names the chord stated",
+                Offered::GoesOnAs(_) => "what is left of the seventh chord",
             };
             let condition = c::of_let_in(&LetIn::Held(*why));
             let Offered::BorneOut { bass: BassHeard::AtMoment | BassHeard::UnderLine, over } = why else {
@@ -410,6 +412,13 @@ fn not_offered(why: &NotOffered, reading: &Label, at: usize, music: Music) -> To
             };
             let says = not_borne_out(reading, *lacking, *over, music);
             Told::new(short, says, condition).naming(sounding(music, over.0..=over.1)).lacking(silent)
+        }
+        NotOffered::Pool(LeftOut::LetGo(let_go)) => {
+            let gone: Vec<String> = let_go.steps().map(|step| pitch(step.from.1.tpc)).collect();
+            let short = format!("{} has moved on", listed(&gone));
+            let left = let_go.steps().flat_map(|step| [step.from, step.to]);
+            Told::new(short, let_go_of(let_go, music), condition)
+                .naming(left.map(|(slice, note)| struck_at(music, slice, &note)))
         }
         NotOffered::Pool(LeftOut::KeptOut(stray)) => {
             let name = pitch(stray.note.tpc);
