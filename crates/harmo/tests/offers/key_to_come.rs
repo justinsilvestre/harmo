@@ -53,12 +53,27 @@ fn a_chord_after_which_the_old_key_is_heard_again_is_no_pivot() {
     assert!(!is_heard_again_in_g(&by_way_of_c, 3) && is_heard_again_in_g(&by_way_of_c, 6));
 }
 
-/// Before an applied chord "a change of tonic has not taken place" (p. 256), though G comes later.
+/// Before an applied chord "a change of tonic has not taken place" (p. 256), where G is a key area nowhere in the piece.
 #[test]
-fn a_chord_before_a_key_only_touched_is_no_pivot() {
-    let touched =
-        [C, G7, C, C, F_SHARP_DIMINISHED, G_OVER_B, C, F, G7, C, F, G7, C, D7, G, C, D7, G, G, D7, G];
+fn a_chord_before_a_key_only_ever_touched_is_no_pivot() {
+    let touched = [C, G7, C, C, F_SHARP_DIMINISHED, G_OVER_B, C, F, G7, C, F, G7, C];
     assert!(!is_heard_again_in_g(&touched, 3));
+}
+
+/// "G: IV–V⁴₂–I⁶" is so named though the music returns to C at once (Kostka, Payne and Almén 2023, p. 315), where G is a
+/// key area elsewhere in the piece: the chord leads into the dominant of G.
+#[test]
+fn a_chord_that_leads_into_a_passing_tonicization_is_heard_in_its_key() {
+    let touched = [C, G7, C, C, D7, G, G7, C, F, G7, C, D7, G, C, D7, G, G, D7, G];
+    assert!(is_heard_again_in_g(&touched, 3));
+}
+
+/// After D7–G the music may still be in G while no note tells C from it (Burstein and Straus 2016, p. 386), but not once
+/// "the seventh" of the old key's dominant has sounded (Caplin 2024, p. 121).
+#[test]
+fn a_chord_after_a_passing_tonic_is_heard_in_its_key_until_a_note_of_the_old_key_sounds() {
+    let touched = [C, G7, C, D7, G, C, G7, C, F, G7, C, D7, G, C, D7, G, G, D7, G];
+    assert!(is_heard_again_in_g(&touched, 5) && !is_heard_again_in_g(&touched, 7));
 }
 
 /// Chords of both keys, however many, form "a kind of pivot area" (Aldwell, Schachter and Cadwallader 2019, p. 251).

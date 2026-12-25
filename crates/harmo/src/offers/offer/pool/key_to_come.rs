@@ -109,7 +109,7 @@ impl Futures {
 }
 
 /// Whether a segment begins another chord than that of the hypothesis it follows.
-fn begins_chord(heard: &Heard, (at, segment, link): (KeyHypothesisId, &KeySegment, Link)) -> bool {
+pub(super) fn begins_chord(heard: &Heard, (at, segment, link): (KeyHypothesisId, &KeySegment, Link)) -> bool {
     match link {
         Link::Extends => false,
         Link::Opens => true,
@@ -118,7 +118,7 @@ fn begins_chord(heard: &Heard, (at, segment, link): (KeyHypothesisId, &KeySegmen
 }
 
 /// Returns the key other than `key` that a segment is in or tonicizes, the key first.
-fn other_key(segment: &KeySegment, key: Key) -> Option<Key> {
+pub(super) fn other_key(segment: &KeySegment, key: Key) -> Option<Key> {
     let label = segment.label();
     [Some(label.key), label.tonicized].into_iter().flatten().find(|k| *k != key)
 }
@@ -130,7 +130,7 @@ pub struct Keys(u128);
 impl Keys {
     const LOWEST_TONIC: i32 = -32;
 
-    fn of(key: Key) -> Keys {
+    pub fn of(key: Key) -> Keys {
         let index = (key.tonic - Keys::LOWEST_TONIC) * 2 + i32::from(key.mode == Mode::Minor);
         assert!((0..128).contains(&index), "key {} out of range", key.name());
         Keys(1 << index)
@@ -140,13 +140,20 @@ impl Keys {
         Keys(self.0 | other.0)
     }
 
-    fn holds(self, key: Key) -> bool {
+    pub fn holds(self, key: Key) -> bool {
         self.0 & Keys::of(key).0 != 0
+    }
+
+    /// The keys a hypothesis holds in play: the key established and its local tonics, none while the opening is unsettled.
+    pub fn in_play(heard: &Heard, hypothesis: KeyHypothesisId) -> Keys {
+        let play = heard.keys_in_play(hypothesis).map(|keys| keys.play).filter(|play| !play.opening);
+        let keys = play.into_iter().flat_map(|play| play.locals.keys().chain([play.established]));
+        keys.fold(Keys::default(), |found, key| found.with(Keys::of(key)))
     }
 
     /// The keys a hypothesis holds as a key area in itself, and not only as the goal of an applied chord (decision 17): the
     /// key established, a local tonic that came in by a sign other than an applied chord, or one in which a cadence is open.
-    fn areas_of(heard: &Heard, hypothesis: KeyHypothesisId) -> Keys {
+    pub fn areas_of(heard: &Heard, hypothesis: KeyHypothesisId) -> Keys {
         let Some(keys) = heard.keys_in_play(hypothesis) else { return Keys::default() };
         let play = keys.play;
         let established = if play.opening { Keys::default() } else { Keys::of(play.established) };
@@ -157,7 +164,7 @@ impl Keys {
         locals.fold(established, |found, key| found.with(Keys::of(key)))
     }
 
-    fn keys(self) -> impl Iterator<Item = Key> {
+    pub fn keys(self) -> impl Iterator<Item = Key> {
         let mut mask = self.0;
         std::iter::from_fn(move || {
             let index = (mask != 0).then(|| mask.trailing_zeros() as i32)?;
@@ -167,7 +174,7 @@ impl Keys {
         })
     }
 
-    fn filter(self, keep: impl Fn(Key) -> bool) -> Keys {
+    pub fn filter(self, keep: impl Fn(Key) -> bool) -> Keys {
         self.keys().filter(|&key| keep(key)).fold(Keys::default(), |set, key| set.with(Keys::of(key)))
     }
 }

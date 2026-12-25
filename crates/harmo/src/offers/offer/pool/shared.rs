@@ -5,6 +5,7 @@
 //! of them be built once for a moment whose readers run together. Keeping every pool of a piece would hold
 //! thousands of hypotheses for every slice and every lag at once.
 
+use super::extended_tonicization::KeysKept;
 use super::{Futures, OfferPool};
 use crate::engine::fast_hash::FastHashMap;
 use crate::engine::model::KeyHypothesisId;
@@ -70,6 +71,8 @@ pub struct SharedPools {
     /// The likeliest history of each hypothesis, found once for the analysis: it depends on nothing heard after the
     /// hypothesis.
     histories: OnceLock<LikeliestHistories>,
+    /// The keys of an extended tonicization that each hypothesis is still in, found once for the analysis in the same way.
+    kept: OnceLock<KeysKept>,
 }
 
 impl SharedPools {
@@ -97,6 +100,11 @@ impl SharedPools {
     /// The likeliest history of each hypothesis of the analysis that `heard` hears.
     pub fn likeliest_histories(&self, heard: &Heard) -> &LikeliestHistories {
         self.histories.get_or_init(|| LikeliestHistories::of(&heard.to_the_end()))
+    }
+
+    /// The keys of an extended tonicization that each hypothesis of the analysis that `heard` hears is still in.
+    pub fn keys_kept(&self, heard: &Heard) -> &KeysKept {
+        self.kept.get_or_init(|| KeysKept::of(&heard.to_the_end()))
     }
 
     /// The earliest start found for a hypothesis, if any.

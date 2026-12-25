@@ -71,7 +71,7 @@ impl LikeliestHistories {
 }
 
 /// The hypotheses, at the slice before, of the histories that left the state of `hypothesis`: its own and its pasts.
-pub(super) fn histories_before(
+pub(crate) fn histories_before(
     heard: &Heard,
     hypothesis: KeyHypothesisId,
 ) -> impl Iterator<Item = KeyHypothesisId> {

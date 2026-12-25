@@ -17,6 +17,7 @@ pub use shared::SharedPools;
 use std::sync::Arc;
 
 pub mod chord_bass;
+pub mod extended_tonicization;
 pub mod futures;
 mod judge;
 mod key_in_play;
@@ -247,9 +248,15 @@ impl OfferPool {
     }
 
     /// With futures, the keys other than `key` in which the chord that a history of the pool hears in `key` may be heard again
-    /// (`Futures::keys_to_come`).
+    /// (`Futures::keys_to_come`), or is part of an extended tonicization (`Futures::keys_tonicized_around`).
     pub fn keys_to_come(&self, heard: &Heard, hypothesis: KeyHypothesisId, key: Key) -> Vec<Key> {
         let futures = self.futures.as_ref();
-        futures.map_or(vec![], |futures| futures.keys_to_come(heard, (hypothesis, key)))
+        futures.map_or(vec![], |futures| {
+            let around = futures.keys_tonicized_around(heard, (hypothesis, key));
+            let mut keys = futures.keys_to_come(heard, (hypothesis, key));
+            let tonicized: Vec<Key> = around.keys().filter(|other| !keys.contains(other)).collect();
+            keys.extend(tonicized);
+            keys
+        })
     }
 }

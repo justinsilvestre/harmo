@@ -7,6 +7,7 @@
 //! followed it, the span of its chord, the members heard in it and how it came to be named, the keys in play by the
 //! report point and the chords that followed (`offer::common_chord`), is read along each future alike.
 
+use super::extended_tonicization::{goes_on_in, is_tonic};
 use super::key_to_come::{Keys, KeysToCome, entered_from};
 use crate::engine::fast_hash::{FastHashMap, FastHashSet};
 use crate::engine::model::KeyHypothesisId;
@@ -112,6 +113,10 @@ pub struct Futures {
     tonics: Vec<Tonics>,
     /// The keys that the music goes on in from each hypothesis until they are key areas (`key_to_come`).
     pub(super) entered: Vec<Keys>,
+    /// The keys held as key areas at each hypothesis and in the states that follow it (`areas_through`).
+    areas: Vec<Keys>,
+    /// The keys that the music goes on in from each hypothesis until their tonic sounds (`tonics_to_come`).
+    arriving: Vec<Keys>,
     /// The keys to come after each hypothesis on a chord of each key, once found (`key_to_come`).
     pub(super) to_come: Mutex<KeysToCome>,
 }
@@ -137,6 +142,8 @@ impl Futures {
         }
         let mut tonics = vec![Tonics::default(); count];
         let mut entered = vec![Keys::default(); count];
+        let mut areas = vec![Keys::default(); count];
+        let mut arriving = vec![Keys::default(); count];
         let mut edges: Vec<(u32, u32)> = Vec::new();
         let mut offsets = vec![0u32; count + 1];
         for at in (0..count).rev() {
@@ -146,6 +153,11 @@ impl Futures {
             let point = KeyHypothesisId::new(first + at as u32);
             tonics[at] = tonics[at].with(Tonics::in_play(heard, point));
             entered[at] = entered_from(heard, point, entered[at]);
+            areas[at] = areas[at].with(Keys::areas_of(heard, point));
+            let chord = heard.segment(point).heard.chord;
+            let slice = heard.slice_of(point);
+            let arrives = Keys::in_play(heard, point).filter(|key| is_tonic(chord, key));
+            arriving[at] = arriving[at].filter(|key| goes_on_in(heard, (point, slice), key)).with(arrives);
             let parent = heard.parent_of(point);
             let link = if heard.previous_of(point) == parent { Link::Opens } else { Link::Extends };
             let before = (parent != KeyHypothesisId::NONE).then_some((parent, link));
@@ -155,6 +167,8 @@ impl Futures {
                     on_path[from] = true;
                     tonics[from] = tonics[from].with(tonics[at]);
                     entered[from] = entered[from].with(entered[at]);
+                    areas[from] = areas[from].with(areas[at]);
+                    arriving[from] = arriving[from].with(arriving[at]);
                     offsets[from + 1] += 1;
                     edges.push((from as u32, Link::pack(at, link)));
                 }
@@ -188,6 +202,8 @@ impl Futures {
             labels: Mutex::default(),
             tonics,
             entered,
+            areas,
+            arriving,
             to_come: Mutex::default(),
         }
     }
@@ -392,6 +408,18 @@ impl Futures {
     /// that follow it by then.
     pub fn tonics_through(&self, hypothesis: KeyHypothesisId) -> Tonics {
         self.tonics[self.index_on_path(hypothesis)]
+    }
+
+    /// The keys held as key areas at a hypothesis on the way to a state held at the report point, and in the states that
+    /// follow it by then.
+    pub(super) fn areas_through(&self, hypothesis: KeyHypothesisId) -> Keys {
+        self.areas[self.index_on_path(hypothesis)]
+    }
+
+    /// The keys whose tonic sounds at a hypothesis on the way to a state held at the report point, or after it by then while the
+    /// music goes on in them.
+    pub(super) fn tonics_to_come(&self, hypothesis: KeyHypothesisId) -> Keys {
+        self.arriving[self.index_on_path(hypothesis)]
     }
 }
 
