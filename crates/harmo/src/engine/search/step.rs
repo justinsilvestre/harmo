@@ -2,6 +2,7 @@
 
 use crate::engine::bass::Bass;
 use crate::engine::hypothesis::Hypothesis;
+use crate::engine::listened::unrecorded;
 use crate::engine::merged::merge_key;
 use crate::engine::model::{ChordHypothesisId, KeyHypothesisId};
 use crate::engine::moment::Moment;
@@ -115,10 +116,12 @@ impl Search<'_> {
         (position, decision): (usize, Result<Opens, KeptOut>),
     ) -> trace::Tried {
         let exit = &exits.keys[position];
-        let stops = exits.stops(position, opening, moment, self.rules);
+        let stops = unrecorded(|| exits.stops(position, opening, moment, self.rules));
         debug_assert_eq!(stops.first().copied(), decision.err());
         let signs = match decision {
-            Err(KeptOut::NoSign | KeptOut::NotAdmitted) => exits.sign_tests(position, opening, moment),
+            Err(KeptOut::NoSign | KeptOut::NotAdmitted) => {
+                unrecorded(|| exits.sign_tests(position, opening, moment))
+            }
             _ => Vec::new(),
         };
         let owed = match decision {

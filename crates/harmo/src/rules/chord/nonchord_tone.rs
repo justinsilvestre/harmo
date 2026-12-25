@@ -10,7 +10,9 @@
 use crate::engine::chord::hooks::ChordSliceContext;
 use crate::pitch::letter_index;
 use crate::rules::chord::ornament_figure::LOOK_AHEAD;
-use crate::score::lines::{Adjacent, next_in_line, onset_index, previous_across_rest, previous_in_line};
+use crate::score::lines::{
+    Adjacent, next_in_line, onset_index, previous_across_rest, previous_in_line, release_index,
+};
 use crate::score::slicing::{Slice, SliceNote};
 
 /// The kinds of nonchord tone the sources define.
@@ -137,6 +139,13 @@ impl NoteLine {
             after_next_at: positions.get(1).copied(),
             end,
         }
+    }
+
+    /// Returns the line of note `note` of slice `index`, followed until it leaves the note, however late, with the last slice
+    /// examined to hear it leave.
+    pub fn until_it_moves(slices: &[Slice], index: usize, note: &SliceNote) -> (NoteLine, usize) {
+        let release = release_index(slices, index, note).unwrap_or(slices.len() - 1);
+        (NoteLine::heard_until(slices, index, note, slices[release].start), release)
     }
 
     /// Returns the line as the search hears it, as `heard_until` does, but with a

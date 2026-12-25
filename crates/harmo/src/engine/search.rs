@@ -117,6 +117,7 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
     let mut keys_heard = listener::given_up::KeysHeard::default();
     let mut states_held = 0;
     let bass_params = rules.memory.of(&BASS_HELD);
+    layers.listened.take_examined();
     for index in 0..slices.len() {
         layers.listened.begin_slice();
         for look_ahead in crate::rules::LOOK_AHEADS {
@@ -178,6 +179,7 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
         }
         layers.merged.record_pasts(&beam, held.pasts);
         layers.remember(slices);
+        layers.listened.take_examined();
         search.stopwatch.lap(SearchPart::Shared);
     }
     if std::env::var_os("HARMO_LISTENER_TRACE").is_some() {

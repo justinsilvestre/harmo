@@ -172,13 +172,15 @@ pub fn augmented_sixth(held: Key, heard: &Heard) -> Option<Key> {
 }
 
 /// Returns the key whose tonic triad the chord is, with its fifth in the bass, where the key's dominant follows
-/// over that bass within the look-ahead and the key held lacks its leading tone (Kostka, Payne and Almén 2023,
+/// before that bass moves and the key held lacks its leading tone (Kostka, Payne and Almén 2023,
 /// p. 304).
 fn tonic_six_four(held: Key, heard: &Heard) -> Option<Key> {
     let key = tonic_triad_key(heard)?;
     let foreign_leading_tone = !held.is_scale_tone(key.tonic + 5);
-    let resolves = resolves_to_dominant(key, heard.slices, heard.index);
-    (heard.bass == key.tonic + 1 && foreign_leading_tone && resolves).then_some(key)
+    let is_sign = heard.bass == key.tonic + 1
+        && foreign_leading_tone
+        && resolves_to_dominant(key, heard.slices, heard.index);
+    is_sign.then_some(key)
 }
 
 /// Returns the key whose tonic triad the chord is, after a dominant of it whose root is the tonic of neither key in
