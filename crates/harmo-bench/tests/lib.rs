@@ -32,7 +32,6 @@ mod run_comparison;
 mod search_census;
 mod settings;
 mod shared_reading;
-mod sign_within_chord;
 mod surface;
 mod sweep;
 mod texture_analysis_properties;

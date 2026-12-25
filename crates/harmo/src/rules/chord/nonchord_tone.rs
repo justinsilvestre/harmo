@@ -10,9 +10,7 @@
 use crate::engine::chord::hooks::ChordSliceContext;
 use crate::pitch::letter_index;
 use crate::rules::chord::ornament_figure::LOOK_AHEAD;
-use crate::score::lines::{
-    Adjacent, next_in_line, onset_index, previous_across_rest, previous_in_line, release_index,
-};
+use crate::score::lines::{Adjacent, next_in_line, onset_index, previous_across_rest, previous_in_line};
 use crate::score::slicing::{Slice, SliceNote};
 
 /// The kinds of nonchord tone the sources define.
@@ -141,13 +139,6 @@ impl NoteLine {
         }
     }
 
-    /// Returns the line of note `note` of slice `index`, followed until it leaves the note, however late, with the last slice
-    /// examined to hear it leave.
-    pub fn until_it_moves(slices: &[Slice], index: usize, note: &SliceNote) -> (NoteLine, usize) {
-        let release = release_index(slices, index, note).unwrap_or(slices.len() - 1);
-        (NoteLine::heard_until(slices, index, note, slices[release].start), release)
-    }
-
     /// Returns the line as the search hears it, as `heard_until` does, but with a
     /// pedal point heard to go on across a rest of any length in the line (`pedal_onset`).
     pub fn heard_by_listener(slices: &[Slice], index: usize, note: &SliceNote, until: f64) -> NoteLine {
@@ -233,27 +224,6 @@ impl NoteLine {
         let steps = (motion(&self.note, pitch), motion(leap_to, pitch));
         matches!(motion(&self.note, leap_to), Motion::Leap(_))
             && matches!(steps, (Motion::Step(from_note), Motion::Step(from_leap)) if from_note != from_leap)
-    }
-
-    /// Returns whether the line comes to the note by step from a note and returns to that same note, which is then "heard
-    /// both before and after the neighbor" (Kostka, Payne and Almén 2023, p. 195).
-    pub fn returns_by_step(&self) -> bool {
-        let same =
-            |previous: SliceNote| self.following.first().is_some_and(|next| next.midi == previous.midi);
-        matches!(self.approach(), Motion::Step(_)) && self.previous.is_some_and(same)
-    }
-
-    /// Returns whether the note is a chromatic passing or neighbor tone: a passing or neighboring tone whose line
-    /// moves into or out of it by a chromatic semitone, to or from the same letter, as B♭–B♮–C (Kostka, Payne and
-    /// Almén 2023, p. 187).
-    pub fn is_chromatic_tone(&self) -> bool {
-        let chromatic = |other: &SliceNote| {
-            letter_index(other.tpc) == letter_index(self.note.tpc) && (other.midi - self.note.midi).abs() == 1
-        };
-        let kind = self.moving_kind();
-        matches!(kind, Some(NonchordKind::PassingTone | NonchordKind::NeighboringTone))
-            && (self.previous.as_ref().is_some_and(chromatic)
-                || self.following.first().is_some_and(chromatic))
     }
 
     /// Returns whether the line goes on past the look-ahead after the notes followed.
