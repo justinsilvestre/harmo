@@ -4,7 +4,7 @@
 //! diatonic or chromatic"; a chromatic lower neighbor "acts as a leading tone to the tone it ornaments" (Kostka, Payne and
 //! Almén 2023, p. 195). So a leading tone that returns to the tone it left, while the chord goes on, is "nonessential
 //! chromaticism" and points to no key, against a note that "belong[s] to an F♯ major triad" (pp. 255–256).
-//! That the chord goes on is told by the notes around it, from the note before it until its line has moved on: one chord
+//! That the chord goes on is told by the notes around it, from the note before it until its line has returned: one chord
 //! of the key holds them all. This test is our inference from those pages.
 
 use crate::engine::listened::examined;
@@ -12,46 +12,30 @@ use crate::pitch::Tpc;
 use crate::rules::chord::nonchord_tone::{Motion, NoteLine};
 use crate::score::lines::onset_index;
 use crate::score::slicing::{Slice, SliceNote};
-use crate::theory::chord::{Chord, QUALITIES};
+use crate::theory::chord::{Chord, QUALITIES, Quality};
 use crate::theory::diatonic::is_diatonic;
 use crate::theory::key::{Key, Mode};
 use std::sync::LazyLock;
 
-/// Which notes count as ornaments by their lines.
-#[derive(Clone, Copy, PartialEq, Eq)]
-pub enum Figure {
-    /// Neighboring tones alone.
-    Neighbor,
-    /// Also incomplete neighbors, approached by leap and left by step: "appoggiaturas (also called incomplete neighbors)"
-    /// (Kostka, Payne and Almén 2023, pp. 205–206), or, as we infer, from silence.
-    NeighborOrLeaning,
-}
-
-/// The notes that sound around an ornament, from the note before it in its line until the line has moved on from it, but for
-/// the other ornaments foreign to the key it is heard in.
+/// The notes that sound around a neighboring tone, from the note before it in its line until the line has returned, but for
+/// the other neighboring tones foreign to the key it is heard in.
 pub struct Surroundings {
     tones: Vec<Tpc>,
 }
 
 impl Surroundings {
     /// Returns what sounds around a note of slice `at` foreign to the key, where a chord of the key goes on around it, or `None`
-    /// where none does or the note's line doesn't make it such a figure.
+    /// where none does or the note's line doesn't return.
     /// One diatonic chord then holds all the tones, its root and third among them.
-    pub fn in_chord_of(
-        key: Key,
-        slices: &[Slice],
-        (at, note): (usize, &SliceNote),
-        figure: Figure,
-    ) -> Option<Surroundings> {
+    pub fn in_chord_of(key: Key, slices: &[Slice], (at, note): (usize, &SliceNote)) -> Option<Surroundings> {
         if !chord_may_go_on(key, slices, (at, note)) {
             return None;
         }
-        let resolved = resolves_at(slices, (at, note), figure)?;
+        let returned = returns_at(slices, (at, note))?;
         let from = onset_index(slices, at, note).saturating_sub(1);
-        let sounding = (from..=resolved).flat_map(|s| slices[s].notes.iter().map(move |n| (s, n)));
-        let is_ornament = |at: (usize, &SliceNote)| {
-            !key.is_scale_tone(at.1.tpc) && resolves_at(slices, at, figure).is_some()
-        };
+        let sounding = (from..=returned).flat_map(|s| slices[s].notes.iter().map(move |n| (s, n)));
+        let is_ornament =
+            |at: (usize, &SliceNote)| !key.is_scale_tone(at.1.tpc) && returns_at(slices, at).is_some();
         let mut tones: Vec<Tpc> = Vec::new();
         for (slice, note) in sounding {
             if !tones.contains(&note.tpc) && !is_ornament((slice, note)) {
@@ -75,12 +59,41 @@ impl Surroundings {
 
 /// Reports whether a note is a neighboring tone, its line returning to the note it came from.
 pub fn is_neighbor(slices: &[Slice], at: (usize, &SliceNote)) -> bool {
-    resolves_at(slices, at, Figure::Neighbor).is_some()
+    returns_at(slices, at).is_some()
 }
 
 /// Reports whether a neighboring tone foreign to the key decorates a chord of the key that goes on around it.
 pub fn decorates_chord_of(key: Key, slices: &[Slice], at: (usize, &SliceNote)) -> bool {
-    Surroundings::in_chord_of(key, slices, at, Figure::Neighbor).is_some()
+    Surroundings::in_chord_of(key, slices, at).is_some()
+}
+
+/// The chords in which a note foreign to a key is a chord tone when they sound whole: the triads, and the seventh chords and
+/// augmented sixths that lead to another chord. A major seventh is left out, since a neighbor a half step below a chord's root
+/// sounds as one.
+const WHOLE: [Quality; 10] = [
+    Quality::Major,
+    Quality::Minor,
+    Quality::Diminished,
+    Quality::Augmented,
+    Quality::DominantSeventh,
+    Quality::HalfDiminishedSeventh,
+    Quality::DiminishedSeventh,
+    Quality::ItalianSixth,
+    Quality::FrenchSixth,
+    Quality::GermanSixth,
+];
+
+/// Reports whether the note `tpc` sounds in the slice with every other member of such a chord, but for the fifth of a dominant
+/// seventh, which is often left out (Kostka, Payne and Almén 2023, p. 224). It then "belong[s] to" the chord (p. 256).
+pub fn in_whole_chord(slice: &Slice, tpc: Tpc) -> bool {
+    let sounds = |tpc: Tpc| slice.notes.iter().any(|note| note.tpc == tpc);
+    let may_be_left_out =
+        |chord: Chord, member: Tpc| chord.quality == Quality::DominantSeventh && member == chord.root + 1;
+    let is_whole = |chord: Chord| {
+        chord.member_index(tpc).is_some()
+            && chord.members().all(|member| sounds(member) || may_be_left_out(chord, member))
+    };
+    slice.notes.iter().any(|note| WHOLE.iter().any(|&quality| is_whole(Chord::new(note.tpc, quality))))
 }
 
 /// Reports whether the notes heard so far leave open that a chord of the key goes on around a note, so that the music after
@@ -95,19 +108,16 @@ fn chord_may_go_on(key: Key, slices: &[Slice], (at, note): (usize, &SliceNote)) 
         .any(|chord| chord.root & (of_scale | others) != 0 && of_scale & !chord.all == 0)
 }
 
-/// Returns the slice at which a note's line moves on from it, if that makes it the figure. The music after the note is examined
-/// only where the way the line came to it allows that.
-fn resolves_at(slices: &[Slice], (at, note): (usize, &SliceNote), figure: Figure) -> Option<usize> {
-    let approach = NoteLine::heard_until(slices, at, note, slices[at].start).approach();
-    let may_lean = figure == Figure::NeighborOrLeaning
-        && matches!(approach, Motion::Leap(_) | Motion::Silence)
-        && onset_index(slices, at, note) > 0;
-    if !may_lean && !matches!(approach, Motion::Step(_)) {
+/// Returns the slice at which a note's line returns to the note it came from by step, if it does. The music after the note is
+/// examined only where the line came by step.
+fn returns_at(slices: &[Slice], (at, note): (usize, &SliceNote)) -> Option<usize> {
+    let line_so_far = NoteLine::heard_until(slices, at, note, slices[at].start);
+    if !matches!(line_so_far.approach(), Motion::Step(_)) {
         return None;
     }
     let (line, left) = NoteLine::until_it_moves(slices, at, note);
     examined(left);
-    (line.returns_by_step() || may_lean && matches!(line.departure(), Motion::Step(_))).then_some(left)
+    line.returns_by_step().then_some(left)
 }
 
 /// Reports whether one diatonic chord of the key holds all the tones, its root and third among them.

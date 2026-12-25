@@ -42,7 +42,7 @@ use crate::pitch::Tpc;
 use crate::rules::chord::nonchord_tone::NoteLine;
 use crate::rules::function::vocabulary::{interpret, reads_as_diatonic};
 use crate::rules::key::in_play::key_of_augmented_sixth;
-use crate::rules::key::ornament::{Figure, Surroundings, is_neighbor};
+use crate::rules::key::ornament::{Surroundings, in_whole_chord, is_neighbor};
 use crate::score::slicing::{Slice, SliceNote};
 use crate::theory::chord::{Chord, Quality};
 use crate::theory::key::Key;
@@ -298,11 +298,18 @@ struct NoteAhead {
     note: SliceNote,
     chromatic: OnceLock<bool>,
     neighbor: OnceLock<bool>,
+    in_whole_chord: OnceLock<bool>,
 }
 
 impl NoteAhead {
     fn new(at: usize, note: SliceNote) -> NoteAhead {
-        NoteAhead { at, note, chromatic: OnceLock::new(), neighbor: OnceLock::new() }
+        NoteAhead {
+            at,
+            note,
+            chromatic: OnceLock::new(),
+            neighbor: OnceLock::new(),
+            in_whole_chord: OnceLock::new(),
+        }
     }
 }
 
@@ -326,17 +333,25 @@ impl NotesAhead {
 /// Reports whether a note heard ahead, foreign to the key held, is an ornament and no accidental of the chord:
 /// "nonessential chromaticism", which leaves the harmony as it is, against the A♯s that "belong to an F♯ major triad"
 /// (Kostka, Payne and Almén 2023, pp. 255–256). It is one
-/// - as a chromatic passing or neighbor tone, or one whose line returns to the note it came from (p. 195), with no other
-///   member of the chord sounding beside it; or
-/// - beside other members, where its line returns, or comes by leap and moves on by step, while a chord of the key held goes
-///   on around it, whose notes the chord does not hold as well.
+/// - as a chromatic passing or neighbor tone with no other member of the chord sounding beside it;
+/// - as any neighbor tone, its line returning to the note it came from (p. 195), with none beside it either; or
+/// - beside other members, where its line returns while a chord of the key held goes on around it, whose notes the chord does
+///   not hold as well.
+///
+/// In the last two it must not sound in a whole chord (`in_whole_chord`).
 fn is_ornament(chord: Chord, held: Key, slices: &[Slice], ahead: &NoteAhead) -> bool {
     let at = (ahead.at, &ahead.note);
     let is_chromatic = || *ahead.chromatic.get_or_init(|| is_chromatic_line_tone(slices, at));
-    let decorates = |around: Surroundings| !around.belong_to(chord);
     let is_bare = is_bare(chord, &slices[ahead.at], &ahead.note);
-    is_bare && (is_chromatic() || *ahead.neighbor.get_or_init(|| is_neighbor(slices, at)))
-        || Surroundings::in_chord_of(held, slices, at, Figure::NeighborOrLeaning).is_some_and(decorates)
+    if is_bare && is_chromatic() {
+        return true;
+    }
+    if *ahead.in_whole_chord.get_or_init(|| in_whole_chord(&slices[ahead.at], ahead.note.tpc)) {
+        return false;
+    }
+    let decorates = |around: Surroundings| !around.belong_to(chord);
+    is_bare && *ahead.neighbor.get_or_init(|| is_neighbor(slices, at))
+        || Surroundings::in_chord_of(held, slices, at).is_some_and(decorates)
 }
 
 /// Reports whether no other member of the chord sounds beside a note in its slice.
@@ -390,11 +405,11 @@ pub fn has_chord_accidental_ahead(old: Key, new: Key, slices: &[Slice], index: u
     accidentals_ahead(old, new, slices, index).any(|at| !decorates_old_chord((old, new), slices, at))
 }
 
-/// Reports whether a note is a neighbor, complete or not, of a chord of the old key that goes on around it, where no chord of
+/// Reports whether a note is a neighbor to a chord of the old key that goes on around it, where no chord of
 /// the new key holds the note with what sounds around it.
 fn decorates_old_chord((old, new): (Key, Key), slices: &[Slice], at: (usize, &SliceNote)) -> bool {
-    Surroundings::in_chord_of(old, slices, at, Figure::NeighborOrLeaning)
-        .is_some_and(|around| !around.belong_with(at.1.tpc, new))
+    !in_whole_chord(&slices[at.0], at.1.tpc)
+        && Surroundings::in_chord_of(old, slices, at).is_some_and(|around| !around.belong_with(at.1.tpc, new))
 }
 
 /// Returns the notes in the new key's scale and outside the old key's from the slice up to the look-ahead, with their
@@ -540,35 +555,6 @@ mod tests {
     fn a_lower_neighbour_over_a_chord_that_goes_on_is_no_sign() {
         let neighbour = [("C", 48), ("E", 52), ("F#", 66)];
         assert!(!f_sharp_counts(d7(), key("C", "major"), &[&C_CHORD, &neighbour, &C_CHORD]));
-    }
-
-    /// The slices of Mozart, K. 354, mm. 22–23: an E♭ chord, A leaping in to B♭, then F♯ to G.
-    fn k_354() -> Vec<Slice> {
-        let over_chord = |start, inner, melody| slice_of(start, &[("Eb", 51), inner, melody]);
-        let (g, b_flat) = (("G", 55), ("Bb", 58));
-        vec![
-            over_chord(0.0, g, ("Eb", 63)),
-            over_chord(1.0, g, ("A", 69)),
-            over_chord(2.0, g, ("Bb", 70)),
-            over_chord(3.0, b_flat, ("F#", 66)),
-            over_chord(4.0, b_flat, ("G", 67)),
-        ]
-    }
-
-    /// The sign that brings a key in where the E♭ chord of K. 354 is read in it, E♭ major held.
-    fn sign_in_k_354(new: Key, index: usize) -> Option<Sign> {
-        let reading = diatonic(chord("Eb", Quality::Major), new);
-        sign_of(Some(key("Eb", "major")), None, (&reading, reading.chord.root), (&k_354(), index))
-    }
-
-    #[test]
-    fn an_incomplete_neighbour_to_the_fifth_of_a_chord_that_goes_on_is_no_sign() {
-        assert_eq!(sign_in_k_354(key("Bb", "major"), 0), None);
-    }
-
-    #[test]
-    fn an_incomplete_neighbour_to_the_third_of_a_chord_that_goes_on_is_no_sign() {
-        assert_eq!(sign_in_k_354(key("G", "minor"), 2), None);
     }
 
     #[test]
