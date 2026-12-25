@@ -1,0 +1,109 @@
+U009: quartets-haydn-franz-joseph-op20-no4-2, measure 98, time 194.5 (quarter notes from the start)
+judging point: time 218.5 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: d: iv
+chord to judge: v in c (C minor), as a Roman numeral
+
+=== quartets-haydn-franz-joseph-op20-no4-2 around 194.5
+--- expert (main)
+m94       186.50   d: i [Dm]
+m94       187.50   d: VI [BbM]
+m95       188.50   d: ii7/VI [Cmm7]
+m95       189.50   d: V7/VI [FMm7]
+m96       190.50   d: iv6 [Gm]
+m97       192.50   d: iv64/iv [Cm]
+m97       193.50   d: V65/iv [DMm7]
+m98       194.50   d: iv [Gm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m94 186.5: D4 F5 [A4]
+  m94 187: A4 [D4 A4 F5]
+  m94 187.5: Bb4 [D4 F5]
+  m94 188: F5 [D4 Bb4 F5]
+  m95 188.5: C4 Eb5 [Bb4]
+  m95 189: G4 [C4 Bb4 Eb5]
+  m95 189.5: F3 A4 [Eb5]
+  m95 190: E5 [F3 A4 Eb5]
+  m96 190.5: Bb3 D5 [A4]
+  m96 191: F#4 [Bb3 A4 D5]
+  m96 191.5: G4 [Bb3 D5]
+  m96 192: D5 [Bb3 G4 D5]
+  m97 192.5: A3 C5 [G4]
+  m97 193: Eb4 [A3 G4 C5]
+  m97 193.5: F#3 D4 A4 [C5]
+  m97 194: D4 C5 [F#3 C5]
+  m98 194.5: G3 Bb4 [D4]   <== the moment
+  m98 195: D4 [G3 D4 Bb4]
+  m98 195.5: Eb4 [G3 Bb4]
+  m98 196: Bb4 [G3 Eb4 Bb4]
+  m99 196.5: F3 Ab4 [Eb4]
+  m99 197: C4 [F3 Eb4 Ab4]
+  m99 197.5: Bb2 D4 [Ab4]
+  m99 198: Ab4 [Bb2 D4 Ab4]
+  m100 198.5: Eb3 G4 [D4]
+  m100 199: B3 [Eb3 D4 G4]
+  m100 199.5: E3 C4 [G4]
+  m100 200: Bb4 [E3 C4 G4]
+  m101 200.5: F3 A4 [C4]
+  m101 201: Eb4 [F3 C4 A4]
+  m101 201.5: F#3 D4 [A4]
+  m101 202: C5 [F#3 D4 A4]
+  m102 202.5: G3 Bb4 [D4]
+  m102 203: D4 [G3 D4 Bb4]
+  m102 203.5: Eb4 [G3 Bb4]
+  m102 204: D4 [G3 Bb4]
+  m103 204.5: C#4 E4 [G3 Bb4]
+  m103 204.75: E4 [G3 C#4 E4 Bb4]
+  m103 205: G4 [G3 C#4 E4 Bb4]
+  m103 205.25: Bb4 [G3 C#4 E4 Bb4]
+  m103 205.5: C#5 [G3 C#4 E4 Bb4]
+  m103 205.75: E5 [G3 C#4 E4 Bb4]
+  m103 206: G5 [G3 C#4 E4 Bb4]
+  m103 206.25: Bb5 [G3 C#4 E4 Bb4]
+  m104 206.5: Bb5 [G3 C#4 E4 Bb4]
+  m104 207.5: C#5
+  m105 208.5: G#2 G#3
+  m105 208.75: B2 B3
+  m105 209: D3 D4
+  m105 209.25: F3 F4
+  m105 209.5: G#3 G#4
+  m105 209.75: Bb3 Bb4
+  m105 210: D4 D5
+  m105 210.25: F4 F5
+  m106 210.5: F4 F5
+  m106 211.5: G#3 G#4
+  m107 212.5: A3 A4
+  m107 212.667: A4 [A3 A4]
+  m107 212.833: B4 [A3 A4]
+  m107 213: C#5
+  m107 213.167: B4
+  m107 213.333: A4
+  m107 213.5: G3 E4 C#5
+  m107 213.667: C#5 [G3 E4 C#5]
+  m107 213.833: D5 [G3 E4 C#5]
+  m107 214: E5
+  m107 214.167: D5
+  m107 214.333: C#5
+  m108 214.5: F3 D4 D5
+  m108 214.667: D5 [F3 D4 D5]
+  m108 214.833: E5 [F3 D4 D5]
+  m108 215: F5
+  m108 215.167: E5
+  m108 215.333: D5
+  m108 215.5: A3 C#4 G4
+  m108 215.667: E5 [A3 C#4 G4]
+  m108 215.833: F5 [A3 C#4 G4]
+  m108 216: G5
+  m108 216.167: F5
+  m108 216.333: E5
+  m109 216.5: A3 D4 F4
+  m109 216.667: D5 [A3 D4 F4]
+  m109 216.833: E5 [A3 D4 F4]
+  m109 217: F5
+  m109 217.167: E5
+  m109 217.333: D5
+  m109 217.5: Bb3 D4 F4 D6
+  m109 217.667: D5 [Bb3 D4 F4]
+  m109 217.833: E5 [Bb3 D4 F4]
+  m109 218: F5
+  m109 218.167: E5
+  m109 218.333: D5
+  m110 218.5: A3 D4 F4 D6   (last onset heard by the judging point)

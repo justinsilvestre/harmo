@@ -417,6 +417,12 @@ pub fn of_sign_test(test: SignTest, relative: bool) -> Condition {
             Some("KPA pp. 298, 305"),
             code,
         ),
+        SignTest::AugmentedSixth => condition(
+            "an augmented sixth chord brings in the key whose dominant it leads to",
+            Basis::Decision(29),
+            Some("KPA pp. 382–383"),
+            code,
+        ),
         SignTest::CommonChordBeforeAccidental => unnumbered(
             "the rule that a chord shared by both keys brings in the new key only with a note foreign to the current key",
             "a chord common to both keys brings in the new key where a note of the new key's scale foreign to the old sounds at it or within a half note after it",

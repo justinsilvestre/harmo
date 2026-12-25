@@ -1,0 +1,17 @@
+U027: textbooks-reger-max-modulation-64, measure 1, time 2 (quarter notes from the start)
+judging point: time 26 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: cb: V6
+chord to judge: Ger43 in bb (B-flat minor), as a Roman numeral
+
+=== textbooks-reger-max-modulation-64 around 2
+--- expert (main)
+m1          0.00   a: i [Am]
+m1          1.00   F: I6 [FM]
+m1          2.00   cb: V6 [GbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m1 0: A3 E4 C5
+  m1 1: C4 F4 [A3 C5]
+  m1 2: Bb3 Db4 Gb4 Bb4   <== the moment
+  m1 3: Gb3 [Db4 Gb4 Bb4]
+  m1 3.5: Fb4 [Gb3 Db4 Bb4]
+  m2 4: Cb3 Cb4 Ebb4 Cb5   (last onset heard by the judging point)

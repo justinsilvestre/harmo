@@ -1,0 +1,91 @@
+U050: quartets-haydn-franz-joseph-op20-no6-1, measure 77, time 230 (quarter notes from the start)
+judging point: time 254 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: f#: Ger7
+chord to judge: V in G (G major), as a Roman numeral
+
+=== quartets-haydn-franz-joseph-op20-no6-1 around 230
+--- expert (main)
+m75       222.00   f#: iio [G#d]
+m76       225.00   f#: V7 [C#Mm7]
+m77       228.00   f#: It6 [B#It+6]
+m77       229.50   f#: Ger7 [B#Ger+6]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m75 222: B3 D4 G#4 G#5
+  m75 222.5: B3 D4 G#4 B5
+  m75 223: B3 D4 G#4 A5
+  m75 223.5: B3 D4 G#4 G#5
+  m75 224: B3 D4 G#4 B5
+  m75 224.25: A5 [B3 D4 G#4]
+  m75 224.5: B3 D4 G#4 G#5
+  m75 224.75: F#5 [B3 D4 G#4]
+  m76 225: C#4 G#4 E#5
+  m76 225.5: C#4 G#4 [E#5]
+  m76 226: C#4 G#4 [E#5]
+  m76 226.5: C#4 E#4 G#4 C#5
+  m76 227: C#4 E#4 G#4 [C#5]
+  m76 227.5: C#4 E#4 G#4 [C#5]
+  m77 228: D4 F#4 C5
+  m77 228.5: A5 [D4 F#4]
+  m77 228.75: F#5 [D4 F#4]
+  m77 229: A5
+  m77 229.25: F#5
+  m77 229.5: C5
+  m77 230: D4 F#4 A4   <== the moment
+  m77 230.5: D4 F#4 A4
+  m78 231: D4 F#4 A4 B#4
+  m78 231.5: A5 [D4 F#4 A4]
+  m78 231.75: F#5 [D4 F#4 A4]
+  m78 232: A5
+  m78 232.25: F#5
+  m78 232.5: B#4
+  m78 233: D4 F#4 A4
+  m78 233.5: D4 F#4 A4
+  m79 234: D4 F#4 A4 A5
+  m79 234.5: D4 F#4 A4 [A5]
+  m79 235: D4 F#4 A4 [A5]
+  m79 235.5: D4 F#4 A4 C5
+  m79 236: D4 F#4 A4 [C5]
+  m79 236.5: D4 F#4 A4 [C5]
+  m80 237: D#4 F#4 A4 B4
+  m80 237.5: D#4 F#4 A4 [B4]
+  m80 238: D#4 F#4 A4 [B4]
+  m80 238.5: D#4 F#4 A4 B5
+  m80 239: D#4 F#4 A4 [B5]
+  m80 239.5: D#4 F#4 A4 [B5]
+  m81 240: E4 G#4 [B5]
+  m81 240.5: E4 G#4 [B5]
+  m81 241: E4 G#4 [B5]
+  m81 241.5: E4 G#4 B4 D5
+  m81 242: E4 G#4 B4 [D5]
+  m81 242.5: E4 G#4 B4 [D5]
+  m82 243: E#4 G#4 B4 C#5
+  m82 243.5: E#4 G#4 B4 [C#5]
+  m82 244: E#4 G#4 B4 [C#5]
+  m82 244.5: E#4 G#4 B4 C#6
+  m82 245: E#4 G#4 B4 [C#6]
+  m82 245.5: E#4 G#4 B4 [C#6]
+  m83 246: F#4 A4 [C#6]
+  m83 246.5: F#4 A4 [C#6]
+  m83 247: F#4 A4 [C#6]
+  m83 247.5: A3 F#4 C#5 F#5
+  m83 248: A3 F#4 C#5 [F#5]
+  m83 248.5: A3 F#4 C#5 [F#5]
+  m84 249: B3 F#4 D6
+  m84 249.25: B5 [B3 F#4]
+  m84 249.5: F#5
+  m84 249.75: D5
+  m84 250: B4
+  m84 250.25: D5
+  m84 250.5: B4
+  m84 251: B3 F#4 D5
+  m84 251.25: F#5 [B3 F#4]
+  m84 251.5: B3 F#4 D5
+  m84 251.75: F#5 [B3 F#4]
+  m85 252: G#3 B4 E5 D6
+  m85 252.25: B5 [G#3 B4 E5]
+  m85 252.5: G#5
+  m85 252.75: E5
+  m85 253: B4
+  m85 253.25: E5
+  m85 253.5: G#4
+  m85 254: G#3 B4 D5   (last onset heard by the judging point)

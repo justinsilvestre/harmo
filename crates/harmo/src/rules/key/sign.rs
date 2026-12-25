@@ -21,7 +21,10 @@
 //!   I64–V in the new key among the signs of a modulation);
 //! - **a common chord before the point**: the chord is diatonic in both keys and, within the two quarter notes
 //!   a rule may hear ahead, a note sounds that the new key's scale has and the old key's lacks, the accidental
-//!   that often marks the point of modulation, one chord after the common chord (p. 304; p. 299 on accidentals).
+//!   that often marks the point of modulation, one chord after the common chord (p. 304; p. 299 on accidentals);
+//! - **an augmented sixth chord of the new key**: its two tones a half step from the dominant approach it from both
+//!   sides, and it "is frequently used just after a modulation to make it clear to the listener that a modulation has, in
+//!   fact, occurred" (pp. 382–383). It needs no reading in the key held.
 //!
 //! For every sign, the chord's notes foreign to the key held must sound by the look-ahead: the chord at the point
 //! of modulation "contains an accidental not found in the first key" (p. 304), heard and not only named.
@@ -38,6 +41,7 @@ use crate::memory::key::KeyHeld;
 use crate::pitch::Tpc;
 use crate::rules::chord::nonchord_tone::NoteLine;
 use crate::rules::function::vocabulary::{interpret, reads_as_diatonic};
+use crate::rules::key::in_play::key_of_augmented_sixth;
 use crate::score::slicing::{Slice, SliceNote};
 use crate::theory::chord::{Chord, Quality};
 use crate::theory::key::Key;
@@ -63,6 +67,8 @@ pub enum Sign {
     TonicAfterDominant,
     /// A common chord, with a note of the new key foreign to the old within the look-ahead.
     CommonChordBeforeAccidental,
+    /// The chord is an augmented sixth leading to the new key's dominant.
+    AugmentedSixth,
 }
 
 /// A test that `sign_of` makes for a sign of a new key, in the order it makes them.
@@ -81,6 +87,8 @@ pub enum SignTest {
     /// Whether the chord is common to both keys, with a note of the new key foreign to the old within the
     /// look-ahead.
     CommonChordBeforeAccidental,
+    /// Whether the chord is an augmented sixth leading to the new key's dominant.
+    AugmentedSixth,
 }
 
 /// What hears the tests `sign_found` makes, each with whether it passed. `ON` is false where nothing hears them,
@@ -180,7 +188,11 @@ fn sign_tested<R: SignChecks>(
         return Some(Sign::TonicAfterDominant);
     }
     let common = diatonic_new && diatonic_old && has_accidental_ahead(held, key, slices, index);
-    check(SignTest::CommonChordBeforeAccidental, common).then_some(Sign::CommonChordBeforeAccidental)
+    if check(SignTest::CommonChordBeforeAccidental, common) {
+        return Some(Sign::CommonChordBeforeAccidental);
+    }
+    let augmented_sixth = key_of_augmented_sixth(chord) == Some(key);
+    check(SignTest::AugmentedSixth, augmented_sixth).then_some(Sign::AugmentedSixth)
 }
 
 /// Reports whether a chord diatonic in the new key functions more naturally there than in the key held: the key
@@ -477,5 +489,15 @@ mod tests {
     #[test]
     fn an_inner_voice_far_above_does_not_move_the_bass() {
         assert!(resolves(&[&[("G", 67), ("B", 71)], &[("D", 50), ("F#", 66), ("A", 69)]]));
+    }
+
+    #[test]
+    fn an_augmented_sixth_brings_in_the_key_whose_dominant_it_leads_to() {
+        // F♯–A♭–C–E♭ is the German sixth of C minor, and no chord of E major.
+        let chromatic = Function { key: key("C", "minor"), tonicized: None, category: Category::Chromatic };
+        let reading = Reading { chord: chord("F#", Quality::GermanSixth), function: chromatic };
+        let slices = [slice_of(0.0, &[("Ab", 44), ("C", 60), ("Eb", 63), ("F#", 66)])];
+        let sign = sign_of(Some(key("E", "major")), None, (&reading, reading.chord.root), (&slices, 0));
+        assert_eq!(sign, Some(Sign::AugmentedSixth));
     }
 }

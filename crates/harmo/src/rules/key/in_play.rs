@@ -157,16 +157,29 @@ fn applied_goal(held: Key, local: Option<Key>, heard: &Heard) -> Option<Key> {
 /// (`settle_mode`).
 pub fn augmented_sixth(held: Key, heard: &Heard) -> Option<Key> {
     let chord = heard.chord;
-    let (raised_fourth, lowered_sixth) = match chord.quality {
-        Quality::ItalianSixth | Quality::GermanSixth => (0, 1),
-        Quality::FrenchSixth => (1, 2),
-        _ => return None,
-    };
+    let (raised_fourth, lowered_sixth) = augmented_sixth_members(chord)?;
     let interval_heard =
         heard.members & (1 << raised_fourth | 1 << lowered_sixth) == 1 << raised_fourth | 1 << lowered_sixth;
     if !interval_heard || !sounds_foreign_members(chord, held, heard.slices, heard.index) {
         return None;
     }
+    key_of_augmented_sixth(chord)
+}
+
+/// Returns the places, from the root, of the raised fourth and the lowered sixth of an augmented sixth chord, in the key
+/// whose dominant it leads to; `None` for another chord.
+fn augmented_sixth_members(chord: Chord) -> Option<(usize, usize)> {
+    match chord.quality {
+        Quality::ItalianSixth | Quality::GermanSixth => Some((0, 1)),
+        Quality::FrenchSixth => Some((1, 2)),
+        _ => None,
+    }
+}
+
+/// Returns the minor key whose dominant an augmented sixth chord leads to, whether or not its notes sound
+/// (`augmented_sixth`).
+pub fn key_of_augmented_sixth(chord: Chord) -> Option<Key> {
+    let (raised_fourth, _) = augmented_sixth_members(chord)?;
     let raised_fourth = chord.members().nth(raised_fourth)?;
     Some(Key::new(raised_fourth - 6, Mode::Minor))
 }

@@ -1,0 +1,112 @@
+U045: openscore-liedercorpus-reichardt-louise-zwolf-deutsche-und-italianische-romantische-gesange-10-ida-aus-ariels-offenbarungen, measure 10, time 19 (quarter notes from the start)
+judging point: time 43 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: bb: i6
+chord to judge: V in Gb (G-flat major), as a Roman numeral
+
+=== openscore-liedercorpus-reichardt-louise-zwolf-deutsche-und-italianische-romantische-gesange-10-ida-aus-ariels-offenbarungen around 19
+--- expert (main)
+m7         12.00   Gb: I [GbM]
+m8         15.00   Gb: I7 [GbMM7]
+m9         16.00   bb: Ger65 [EGer+6]
+m10        18.00   bb: i64 [Bbm]
+m10        19.00   bb: i6 [Bbm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m6 11: Gb3 Db4 Gb4 Bb4
+  m6 11.5: Gb3 Db4 Gb4 Bb4
+  m7 12: Gb3 Db4 Gb4 Bb4
+  m7 12.5: Gb3 Db4 Gb4 Bb4 [Bb4]
+  m7 13: Gb3 Db4 Gb4 Bb4
+  m7 13.5: Gb3 Cb4 F4 Ab4
+  m8 14: Gb3 Bb3 Db4 Gb4
+  m8 14.5: Gb3 Bb3 Db4 Gb4 [Gb4]
+  m8 15: Gb3 Bb3 Db4 F4
+  m8 15.5: Gb3 Bb3 Db4 F4 [F4]
+  m9 16: Gb3 Bb3 Db4 E4
+  m9 16.5: Gb3 Bb3 Db4 E4 [E4]
+  m9 17: Gb3 Bb3 Db4 E4 [E4]
+  m9 17.5: Gb3 Bb3 Db4 E4 [E4]
+  m10 18: F3 Bb3 Db4 F4
+  m10 18.5: F3 Bb3 Db4 F4 [F4]
+  m10 19: Db3 Bb3 Db4 F4 Bb4   <== the moment
+  m10 19.5: Bb2 Bb3 Db4 F4 Db5
+  m11 20: Cb3 Ab3 Cb4 F4 Cb5
+  m11 20.5: Cb3 Ab3 Cb4 F4 [Cb5]
+  m11 21: Cb3 Gb3 Bb3 E4
+  m11 21.5: Cb3 Gb3 Bb3 E4 [E4]
+  m12 22: F2 Ab3 Cb4 F4
+  m12 22.5: F2 Ab3 Cb4 F4 [F4]
+  m12 23: F2 Ab3 Cb4 F4
+  m12 23.5: F2 Ab3 Cb4 F4
+  m13 24: Eb2 Bb3 Db4 G4
+  m13 24.5: Eb2 Bb3 Db4 G4
+  m13 25: Eb2 Bb3 Db4 G4
+  m13 25.5: Eb2 Bb3 Db4 G4
+  m14 26: Ab2 C4 C5
+  m14 26.25: Eb4 [Ab2 C5]
+  m14 26.5: Ab4 [Ab2 C5]
+  m14 26.75: Eb4 [Ab2 C5]
+  m14 27: C4 Db5 [Ab2]
+  m14 27.25: Eb4 [Ab2 Db5]
+  m14 27.5: Ab4 Eb5 [Ab2]
+  m14 27.75: Eb4 [Ab2 Eb5]
+  m15 28: Ab2 C4 Eb5
+  m15 28.25: Eb4 [Ab2 Eb5]
+  m15 28.5: Ab4 [Ab2 Eb5]
+  m15 28.75: Eb4 [Ab2 Eb5]
+  m15 29: C4 [Ab2 Eb5]
+  m15 29.25: Eb4 [Ab2 Eb5]
+  m15 29.5: Ab4 [Ab2]
+  m15 29.75: Eb4 [Ab2 Ab4]
+  m16 30: Eb3 Db4 Ab4
+  m16 30.25: Eb4 [Eb3 Ab4]
+  m16 30.5: G4 [Eb3 Ab4]
+  m16 30.75: Eb4 [Eb3 Ab4]
+  m16 31: Db4 G4 [Eb3]
+  m16 31.25: Eb4 [Eb3 G4]
+  m16 31.5: G4 [Eb3]
+  m16 31.75: Eb4 [Eb3]
+  m17 32: Eb3 Db4 Bb4
+  m17 32.25: Eb4 [Eb3 Bb4]
+  m17 32.5: G4 [Eb3 Bb4]
+  m17 32.75: Eb4 [Eb3 Bb4]
+  m17 33: Db4 G4 [Eb3]
+  m17 33.25: Eb4 [Eb3 G4]
+  m17 33.5: F4 G4 [Eb3]
+  m17 33.75: Eb4 [Eb3 F4]
+  m18 34: Eb3 Db4 Eb4
+  m18 34.25: Eb4 [Eb3 Eb4]
+  m18 34.5: G4 [Eb3 Eb4]
+  m18 34.75: Eb4 [Eb3 Eb4]
+  m18 35: Db4 [Eb3 Eb4]
+  m18 35.25: Eb4 [Eb3 Eb4]
+  m18 35.5: Db4 G4 [Eb3]
+  m18 35.75: Eb4 [Eb3 Db4]
+  m19 36: Ab2 Cb4 C4
+  m19 36.25: Eb4 [Ab2 Cb4]
+  m19 36.5: Ab4 [Ab2 Cb4]
+  m19 36.75: Eb4 [Ab2 Cb4]
+  m19 37: C4 [Ab2]
+  m19 37.25: Eb4 [Ab2]
+  m19 37.5: Ab4 [Ab2]
+  m19 37.75: Eb4 [Ab2]
+  m20 38: C3 Ab3 Eb5
+  m20 38.25: Eb4 [C3 Eb5]
+  m20 38.5: Ab4 [C3 Eb5]
+  m20 38.75: Eb4 [C3 Eb5]
+  m20 39: Ab3 Ab4 [C3]
+  m20 39.25: Eb4 [C3 Ab4]
+  m20 39.5: Ab4 [C3 Ab4]
+  m20 39.75: Eb4 [C3 Ab4]
+  m21 40: Db3 Db4 F5
+  m21 40.25: F4 [Db3 F5]
+  m21 40.5: Bb4 [Db3 F5]
+  m21 40.75: F4 [Db3 F5]
+  m21 41: Db4 Bb4 [Db3]
+  m21 41.25: F4 [Db3 Bb4]
+  m21 41.5: Bb4 [Db3]
+  m21 41.75: F4 [Db3 Bb4]
+  m22 42: D3 Cb4 Bb4
+  m22 42.25: F4 [D3 Bb4]
+  m22 42.5: Ab4 Cb5 [D3]
+  m22 42.75: F4 [D3 Cb5]
+  m22 43: Cb4 [D3 Cb5]   (last onset heard by the judging point)
