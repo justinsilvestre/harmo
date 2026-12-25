@@ -1,0 +1,105 @@
+[
+{"name":"P292","hearing":"F#-A-C# as pivot, iv in C# minor turning to ii in E, before D#-F#-A and B7 in E","readings":{
+"a":["good","F# A C# sound over F#, and B7 and E follow"],
+"b":["less usual","D# is only heard just before and just after; C# holds the beat"],
+"c":["less usual","C (B#) and D# only enter on the last sixteenth; C# sounds here"],
+"d":["less usual","B comes only in the next measure; C# is sounding, and the chord then belongs to E"],
+"e":["good","F# A C# follows the C# minor chord on beat 3"]},"best":["a","e"]},
+{"name":"P223","hearing":"V43 in C minor, D in the bass between i and i6","readings":{
+"a":["less usual","B D F fit, but G is struck in the chord and is a chord note"],
+"b":["good","D B F G all struck, passing between C and Eb in the bass"],
+"c":["wrong","leaves out the seventh F, which is struck and held with the chord"]},"best":["b"]},
+{"name":"P203","hearing":"G minor, bass walking down G F E D; F-A as a light v6 or passing chord","readings":{
+"a":["good","F and A sound over F, D is heard just before and after, in the descent from G in G minor"],
+"b":["wrong","F and A sound over F, not C E G Bb over G"],
+"c":["wrong","A sounds, no Bb; F and A do not make a G minor seventh"]},"best":["a"]},
+{"name":"P035","hearing":"ii in B-flat, F and Gb decorating Eb and G, then V7","readings":{
+"a":["less usual","the chord is C Eb G, but F7 and B-flat follow, so C minor is no key here"],
+"b":["good","C in the bass with Eb and G, going to F7 and B-flat"],
+"c":["wrong","Gb is a chromatic passing note to G, not a chord note"]},"best":["b"]},
+{"name":"P210","hearing":"I6 in A, in the parallel descent from IV to V","readings":{
+"a":["wrong","C# and E sound over C#; the D chord is over"],
+"b":["wrong","E sounds, no F# on this beat"],
+"c":["good","C# A E sound in A major, between IV and the dominant"],
+"d":["wrong","G# before and after keeps the music in A, not D"]},"best":["c"]},
+{"name":"P021","hearing":"V in F with passing seventh Bb, moving deceptively to D minor","readings":{
+"a":["good","C E G Bb over C, after F chords with Bb"],
+"b":["less usual","C E G lead to D minor, but Bb sounds and F is the key of the phrase"],
+"c":["less usual","notes fit, but Bb and the F chords already point to F, not C"],
+"d":["less usual","notes fit, but A minor was left before and does not return"],
+"e":["wrong","Bb sounds and denies A minor"]},"best":["a"]},
+{"name":"P298","hearing":"B-flat chord, III in G minor or I in B-flat, before F, Gm, D, Gm","readings":{
+"a":["good","Bb D F after F, in a passage that also cadences in B-flat"],
+"b":["less usual","chord fits, but no dominant of D minor supports the key"],
+"c":["good","Bb D F leading through F to Gm, D and Gm"],
+"d":["less usual","between two F chords, but the phrase goes on to G minor and B-flat"],
+"e":["wrong","Bb is in the bass; F and A come only later"]},"best":["a","c"]},
+{"name":"P108","hearing":"B minor with A passing in the bass from B to G","readings":{
+"a":["good","A D F# sound as a passing six-four in B minor"],
+"b":["good","F# and D are held from the B minor chord, A is a passing bass note"],
+"c":["less usual","notes fit, but A# before and D# after point to B minor and E minor, not D"]},"best":["b"]},
+{"name":"P090","hearing":"F chord as V of III (VII) in G minor, going to B-flat","readings":{
+"a":["good","F A C going to Bb D within G minor"],
+"b":["less usual","it does resolve to Bb, but G minor and A, D chords follow at once"],
+"c":["less usual","F is held long, but nothing confirms F as a key"],
+"d":["wrong","Bb and the G minor chords rule out G major"]},"best":["a"]},
+{"name":"P262","hearing":"V43 in B-flat minor, Gb and Eb around F, moving to F7 in root position","readings":{
+"a":["less usual","notes fit after D-flat, but B-flat minor is established next"],
+"b":["wrong","A natural before and F7 after make it the dominant of B-flat minor; Gb is an upper neighbor"],
+"c":["good","C and Eb with F and A just heard, then F7 and B-flat minor"],
+"d":["wrong","there is no G natural; Gb and A are heard"]},"best":["c"]},
+{"name":"P008","hearing":"unison D as i in D minor, between dominant notes A and C#","readings":{
+"a":["wrong","D sounds, C# has resolved"],
+"b":["less usual","Bb follows, but D is heard as the tonic resolving C#"],
+"c":["good","C# resolves to D in D minor"],
+"d":["less usual","A and C# surround it, with D as a decoration, but D is heard as a resolution"],
+"e":["wrong","D is in the bass, and C# resolves into it"],
+"f":["wrong","D is in the bass, not A, and no such seventh chord is heard"]},"best":["c"]},
+{"name":"P221","hearing":"A chord with D as a 4-3 suspension, V/V going to D in G minor","readings":{
+"a":["wrong","E sounds and D resolves to C#; no F#"],
+"b":["good","A and E with D suspended to C#, then the D major chord, V of G minor"],
+"c":["wrong","the third is C#, arriving on beat 4, not C"],
+"d":["less usual","it cadences on D, but F natural before and G minor after make D a dominant"],
+"e":["less usual","F natural suits D minor, but G was only passing and the goal is D major"]},"best":["b"]},
+{"name":"P134","hearing":"i in G minor, Eb a neighbor note above D","readings":{
+"a":["wrong","Bb is held and C has not yet come"],
+"b":["less usual","Eb G Bb with D just heard, but Eb only decorates D"],
+"c":["good","G G Bb with D struck on the beat, Eb a short neighbor"],
+"d":["less usual","C comes on the next beat; here Eb only decorates D"],
+"e":["less usual","G Bb Eb do sound, but Eb is a short unaccented neighbor"]},"best":["c"]},
+{"name":"P130","hearing":"I in E-flat","readings":{
+"a":["good","Eb Bb Eb G struck after the dominant"]},"best":["a"]},
+{"name":"P117","hearing":"V7 in D over A, answering the D major chord","readings":{
+"a":["less usual","A C# E fit, but G sounds throughout the measure"],
+"b":["good","A C# E G in the measure, between D major chords"],
+"c":["wrong","D major with F# is the established key; C major is left"],
+"d":["wrong","D major is the key, not C, and G is left out"]},"best":["b"]},
+{"name":"P258","hearing":"V43 in E-flat over F, C a neighbor to D, resolving to I","readings":{
+"a":["wrong","D sounds and C is only its lower neighbor"],
+"b":["wrong","C is a neighbor to D, and the music goes to E-flat"],
+"c":["good","F D Ab are the notes sounding, resolving to Eb"],
+"d":["good","F D Ab with Bb held earlier in the same harmony, resolving to Eb"],
+"e":["less usual","Bb D F began the harmony, but Ab now sounds as its seventh"],
+"f":["wrong","C is a neighbor to D; the harmony is a dominant"],
+"g":["wrong","Ab sounds and E-flat is the key here"]},"best":["d"]},
+{"name":"P212","hearing":"V7/IV in F, going to B-flat over an F pedal","readings":{
+"a":["good","F A C Eb in F major, resolving to Bb"],
+"b":["less usual","notes fit, but C and F chords at once confirm F as key"],
+"c":["wrong","Eb is held through the chord"],
+"d":["wrong","leaves out the held Eb"]},"best":["a"]},
+{"name":"P190","hearing":"V7 in F minor, Ab an appoggiatura to G","readings":{
+"a":["wrong","Ab resolves to G over C7; no Ab chord"],
+"b":["wrong","Ab is an appoggiatura; E natural and F minor follow"],
+"c":["good","C G Bb E around the moment, resolving to F minor"],
+"d":["less usual","notes fit and C minor returns later, but F minor is the nearer key"],
+"e":["wrong","Ab is an appoggiatura and Bb belongs to the chord"],
+"f":["wrong","Ab is an appoggiatura to G in a C7 chord"],
+"g":["wrong","no Ab chord; C7 leads to F minor"]},"best":["c"]},
+{"name":"P060","hearing":"half cadence on V in G minor","readings":{
+"a":["good","B-flat major came just before, and G minor can be heard as its vi"],
+"b":["good","D F# A after and before G minor"]},"best":["b"]},
+{"name":"P144","hearing":"G major chord as V/iv in G minor, after C minor","readings":{
+"a":["less usual","G B D after C minor, but no F sounds; the seventh was in the earlier chord"],
+"b":["less usual","B-flat follows, but the chord belongs with the C minor before it"],
+"c":["good","G B D, the dominant of the C minor chord just heard, in a G minor piece"]},"best":["c"]}
+]

@@ -1,0 +1,210 @@
+diff --git a/crates/harmo-bench/src/doubtful.rs b/crates/harmo-bench/src/doubtful.rs
+index aaf10488..1bcff23b 100644
+--- a/crates/harmo-bench/src/doubtful.rs
++++ b/crates/harmo-bench/src/doubtful.rs
+@@ -202,3 +202,104 @@ pub fn named(label: &Label) -> String {
+ fn as_name<S: serde::Serializer>(label: &Label, serializer: S) -> Result<S::Ok, S::Error> {
+     serializer.serialize_str(&named(label))
+ }
++
++/// Scratch: what the comparisons and the cost find in every reading offered, one line a stretch.
++pub fn dump(
++    piece: &BenchPiece,
++    lists: &OfferedLists,
++    (rules, config, point): (&RuleSet, &EvalConfig, JudgingPoint),
++) -> Result<Vec<String>, String> {
++    use harmo::offers::order::{Moment, cost, on_the_bass, standings};
++    use harmo::offers::told::{ToldHistory, chord_start};
++    use harmo::theory::label::matching::is_exact_match;
++    let analysis = analyze(&piece.slices, rules, &config.offers.engine);
++    let offers = point.config(config).offers;
++    let runs = lists.decode()?;
++    let ties = lists.ties.clone().unwrap_or_default();
++    let frames = first_frames(&piece.slices, piece.analyses[0].1.len());
++    let acceptable = AcceptableChords::of(&runs);
++    let mut lines = Vec::new();
++    let mut at_slice: Option<(usize, Vec<Given>, Vec<serde_json::Value>)> = None;
++    for (index, (run, numbers)) in runs.iter().zip(&lists.reading_numbers()?).enumerate() {
++        for (slice, first, end) in stretches(&frames, run) {
++            let experts: Vec<Option<Label>> =
++                piece.analyses.iter().map(|(_, labels)| labels.get(first).copied().flatten()).collect();
++            if at_slice.as_ref().is_none_or(|(known, _, _)| *known != slice) {
++                let given = offered_given_at(&analysis, &piece.slices, slice, &offers);
++                let given: Vec<Given> = given.into_iter().map(|(given, _)| given).collect();
++                let labels: Vec<Label> = given.iter().map(Given::label).collect();
++                let heard = Heard::at(&analysis, &piece.slices, slice, offers.offer_lag);
++                let _ordering = harmo::engine::unscored::ordering();
++                let moment = Moment::of(&heard);
++                let costs = cost::costs(&heard, &moment, &labels);
++                let levels = cost::unexplained_by_level(&heard, &moment, &labels);
++                let keys = cost::key_facts(&moment, &labels);
++                let facts = (0..labels.len())
++                    .map(|i| {
++                        let s = standings(&moment, &labels[i]);
++                        let c = &costs[i];
++                        let expert = experts.iter().flatten().next().copied().unwrap_or(labels[i]);
++                        let origin = ChordOrigin::of(&heard, (first, &expert), &given[i], &acceptable);
++                        let begun = chord_start(&heard, &given[i].givers());
++                        let told = ToldHistory::of(&heard, &given[i].givers());
++                        let told_start = told.chord_start();
++                        let before = begun.checked_sub(1).and_then(|at| told.label_at(at));
++                        let origin_rule = match given[i].why() {
++                            LetIn::Held(_) => "held",
++                            LetIn::Answer { question, .. } => question.rule(),
++                        };
++                        let l = &labels[i];
++                        let (ct, later) = s[0].outside_chord();
++                        serde_json::json!([
++                            c.on_beat, c.over_span, c.key, c.steps,
++                            ct, later, s[1].key_rank, s[2].outside.len(), s[3].missing_members(),
++                            s[4].is_unstable(), s[5].leaves_essential_notes(), s[6].fifths,
++                            on_the_bass(&s[7]), s[8].is_inverted,
++                            levels[i], keys[i].0, keys[i].1, keys[i].2,
++                            origin.since, origin.until, origin.sounds_whole, origin.another_stated,
++                            origin.outside, origin.outside_level,
++                            heard.slices()[slice].start - heard.slices()[begun].start,
++                            heard.slices()[begun].metric_level,
++                            heard.slices()[told_start].metric_level,
++                            before.map(|b| named(&b)),
++                            origin_rule,
++                            harmo::pitch::pitch_class(l.root), format!("{:?}", l.quality), l.inversion,
++                            l.tonicized.map(|k| k.name()), s[0].stands_for.len(), l.chord().members().count(),
++                        ])
++                    })
++                    .collect();
++                at_slice = Some((slice, given, facts));
++            }
++            let Some((_, given, facts)) = at_slice.as_ref() else { continue };
++            if !given.iter().map(Given::label).eq(run.offers.iter().map(|offer| offer.label)) {
++                return Err(format!("{}: other readings than the run", piece.id));
++            }
++            let options: Vec<usize> = numbers.clone().unwrap_or_else(|| (0..given.len()).collect());
++            let readings: Vec<serde_json::Value> = run
++                .offers
++                .iter()
++                .enumerate()
++                .map(|(i, offer)| {
++                    let verdict: String = offer.verdicts.iter().map(|v| format!("{v:?}").chars().next().unwrap()).collect();
++                    let exact: Vec<bool> = experts
++                        .iter()
++                        .map(|e| e.is_some_and(|e| is_exact_match(&e, &offer.label)))
++                        .collect();
++                    serde_json::json!([named(&offer.label), verdict, options[i], exact, facts[i]])
++                })
++                .collect();
++            let line = serde_json::json!({
++                "p": piece.id, "f": first, "n": end - first,
++                "pl": place_of(&piece.measures, first).unwrap_or_default(),
++                "thin": (first..end).filter(|&at| piece.thin.get(at).copied().unwrap_or(false)).count(),
++                "slice": slice, "t": ties.get(index),
++                "sounds": piece.slices[slice].notes.iter().map(|n| harmo::pitch::tpc_name(n.tpc)).collect::<Vec<_>>(),
++                "level": piece.slices[slice].metric_level,
++                "x": experts.iter().map(|e| e.map(|e| named(&e))).collect::<Vec<_>>(),
++                "r": readings,
++            });
++            lines.push(line.to_string());
++        }
++    }
++    Ok(lines)
++}
+diff --git a/crates/harmo-cli/src/doubtful.rs b/crates/harmo-cli/src/doubtful.rs
+index 24936482..bc88ffe5 100644
+--- a/crates/harmo-cli/src/doubtful.rs
++++ b/crates/harmo-cli/src/doubtful.rs
+@@ -36,6 +36,15 @@ pub fn run(args: &Args) -> Result<(), String> {
+         point,
+     };
+     let pieces = teller.pieces(args, &run);
++    if let Ok(folder) = std::env::var("HARMO_PREF_DUMP") {
++        return pieces.par_iter().with_max_len(1).try_for_each(|(record, piece)| {
++            let (loaded, failed) = load_pieces(&teller.manifest, &[piece]);
++            let Some(loaded) = loaded.first() else { return Err(format!("could not load {failed:?}")) };
++            let judged = record.judged.at(point).as_ref().ok_or("nothing judged")?;
++            let lines = harmo_bench::doubtful::dump(loaded, &judged.lists, (&teller.rules, &teller.config, point))?;
++            std::fs::write(format!("{folder}/{}.jsonl", record.id), lines.join("\n")).map_err(|e| e.to_string())
++        });
++    }
+     let is_json = args.has("json");
+     let told = |(record, piece): &(&PieceRecord, &ManifestPiece)| -> Result<Tally, String> {
+         let told = teller.tell(record, piece)?;
+diff --git a/crates/harmo/src/offers/order.rs b/crates/harmo/src/offers/order.rs
+index 7cb65b61..02d63f49 100644
+--- a/crates/harmo/src/offers/order.rs
++++ b/crates/harmo/src/offers/order.rs
+@@ -790,13 +790,13 @@ impl Standing {
+     }
+ 
+     /// How many members of the reading's chord count as missing from the notes of the beat (`COMPLETE`).
+-    fn missing_members(&self) -> usize {
++    pub fn missing_members(&self) -> usize {
+         self.missing.len() - self.stands_for.len() + self.not_counted()
+     }
+ 
+     /// How many notes count as outside the reading's chord, and whether it comes later among readings that hear as many,
+     /// since its seventh only decorates or its seventh chord lacks a member (`CHORD_TONES`).
+-    fn outside_chord(&self) -> (usize, bool) {
++    pub fn outside_chord(&self) -> (usize, bool) {
+         let count = self.outside.len() - self.stands_for.len()
+             + self.not_counted()
+             + usize::from(self.is_incomplete)
+@@ -805,13 +805,13 @@ impl Standing {
+     }
+ 
+     /// Whether the reading's chord is no more stable than a six-four, and so comes later (`SIX_FOUR`).
+-    fn is_unstable(&self) -> bool {
++    pub fn is_unstable(&self) -> bool {
+         self.is_six_four && !self.is_pedal || self.is_apparent_six_three
+     }
+ 
+     /// Whether the reading leaves outside its chord an essential note of the beat that does not stand for a member of it
+     /// (`ESSENTIAL_NOTES`).
+-    fn leaves_essential_notes(&self) -> bool {
++    pub fn leaves_essential_notes(&self) -> bool {
+         self.outside.len() > self.stands_for.len()
+     }
+ }
+@@ -1919,7 +1919,7 @@ pub fn position(label: &Label) -> Standing {
+ }
+ 
+ /// Whether the reading's bass is the note sounding lowest at the beat's onset, where one sounds there.
+-fn on_the_bass(standing: &Standing) -> bool {
++pub fn on_the_bass(standing: &Standing) -> bool {
+     let pc = |name: &Option<String>| name.as_deref().and_then(crate::pitch::tpc_from_name).map(pitch_class);
+     standing.lowest.is_none() || pc(&standing.lowest) == pc(&standing.bass)
+ }
+diff --git a/crates/harmo/src/offers/order/cost.rs b/crates/harmo/src/offers/order/cost.rs
+index a57facaf..88121e57 100644
+--- a/crates/harmo/src/offers/order/cost.rs
++++ b/crates/harmo/src/offers/order/cost.rs
+@@ -266,6 +266,31 @@ fn span_costs(slices: &[Slice], now: usize, chords: &[Judged]) -> Vec<(usize, &'
+     least
+ }
+ 
++/// Scratch: how many notes each reading's chord leaves unexplained over each unit of `SPANS`.
++pub fn unexplained_by_level(heard: &Heard, moment: &Moment, labels: &[Label]) -> Vec<Vec<usize>> {
++    let slices = heard.slices();
++    let now = heard.now();
++    let beat = chord_window(slices, now).0.window();
++    labels
++        .iter()
++        .map(|label| {
++            let judged = Judged::of(label, &chord_tones(&moment.notes, label));
++            SPANS.iter().map(|&level| judged.unexplained(slices, unit(slices, now, level).window(), beat)).collect()
++        })
++        .collect()
++}
++
++/// Scratch: by how much the key falls short of the likeliest over the passage and around the moment, and whether it is open.
++pub fn key_facts(moment: &Moment, labels: &[Label]) -> Vec<(f64, f64, u8)> {
++    let keys = &moment.keys;
++    let best = |fits: &[f64; KEYS]| fits.iter().copied().fold(f64::NEG_INFINITY, f64::max);
++    let passage = labels.iter().map(|label| keys.fits[index(label)]).fold(f64::NEG_INFINITY, f64::max);
++    labels
++        .iter()
++        .map(|l| (best(&keys.fits) - keys.fits[index(l)], best(&keys.around) - keys.around[index(l)], u8::from(index(l) == keys.main) + 2 * u8::from(Some(index(l)) == keys.closed_in) + 4 * u8::from(l.key.mode == Mode::Major && keys.fits[index(l) ^ 1] >= passage)))
++        .collect()
++}
++
+ /// Why a reading is offered beside the cheapest: it costs this much more, within one change of key.
+ #[derive(Clone, Copy, Debug, PartialEq)]
+ pub struct Affordable {

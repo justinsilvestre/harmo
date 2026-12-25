@@ -1,0 +1,106 @@
+[
+{"name":"P149","hearing":"V (V7) of A prolonged through the bar, F#-A passing between E-G# and G#-B, cadence in A follows","readings":{
+"a":["good","bar is G# B D E over E, dominant of A with D still in play from the D major before; F# A pass"],
+"b":["less usual","G# B D opens the bar, but E3 was just struck in the bass and E5 follows, so the root is E"],
+"c":["wrong","F# A are parallel passing thirds between E-G# and G#-B; no C# and no arrival on F#"],
+"d":["less usual","G# B D fits the first beat, but the E in bass and melody makes it a V7"],
+"e":["good","E G# B with F# A passing, leading to the cadence in A in m92-93"]},"best":["e"]},
+{"name":"P098","hearing":"I6 in F, G#3 and Bb3 neighbors of A3","readings":{
+"a":["good","F5 A5 over A3 F3, bass circles A3 with neighbors G# and Bb"],
+"b":["less usual","D minor arrives only with the C# of m209-210; here F major is still in force after its V7"],
+"c":["wrong","no D in the bar, and C major is not the key"],
+"d":["less usual","F3 was just heard, but the bass has moved to A3 and circles it"],
+"e":["wrong","Bb3 is only an upper neighbor of A3; no D"]},"best":["a"]},
+{"name":"P152","hearing":"final I in E major","readings":{
+"a":["good","E G# B in the closing bars of E major with D# and A in the scales"],
+"b":["wrong","nothing points to C-sharp minor; closing tonic of E"],
+"c":["wrong","D# throughout, no D natural, no A chord: E is the tonic"]},"best":["a"]},
+{"name":"P236","hearing":"half cadence on V of D minor, sounding on through the silence","readings":{
+"a":["wrong","last chord was A C# E, not D F A"],
+"b":["less usual","A C# E does point to D after an F major stretch, but D minor has been in force for three bars"],
+"c":["wrong","last chord was A C# E with C#5 and E4; no D or F"],
+"d":["good","A C# E after D minor chords, a half cadence held over the silence"]},"best":["d"]},
+{"name":"P104","hearing":"iiø65 in D minor (G Bb E D) going to V6","readings":{
+"a":["good","G3 Bb4 E4 D4 leading to C#4 and the A major arpeggio"],
+"b":["wrong","bass has moved to G3 and E4 follows; no longer Bb D F"],
+"c":["less usual","G Bb D are there, but the accented E4 belongs to the chord before the dominant"],
+"d":["wrong","G3 and E4 do not belong to Bb D F and Bb is not the bass"],
+"e":["wrong","the chord goes to C# and A major, dominant of D minor, not to F"],
+"f":["wrong","bass is G3 with E4; Bb3 and A3 were passing down the scale"]},"best":["a"]},
+{"name":"P177","hearing":"iv - i64 - V7 - i in E minor","readings":{
+"a":["less usual","notes fit and A minor opens, but D# follows at once and the goal is E minor"],
+"b":["wrong","no D# at the moment; it comes only with the next chord"],
+"c":["good","E G B over B, cadential 64 before B7 and E minor"]},"best":["c"]},
+{"name":"P001","hearing":"V in C minor after the cadential 64","readings":{
+"a":["wrong","Eb before and after: the key is C minor, not major"],
+"b":["good","G B D over G resolving to C minor"],
+"c":["wrong","the 64 has already resolved: B3 and D4 sound"],
+"d":["wrong","B3 D4 G4 sound, no C or Eb"]},"best":["b"]},
+{"name":"P017","hearing":"V7 (viio) in E-flat over a tonic pedal, G5 an appoggiatura to F5","readings":{
+"a":["wrong","no C; F Ab D sound over Eb"],
+"b":["wrong","D4 and D5, not C, sound with F and Ab: it is dominant harmony over the pedal"],
+"c":["wrong","no C; D and F make it dominant harmony, not Ab C Eb"]},"best":[]},
+{"name":"P051","hearing":"cadence on D: A with 4-3 suspension to D with raised third","readings":{
+"a":["less usual","D F# A could be V of G, but it is reached by a cadence A - D and goes on to C"],
+"b":["good","A with D-C# suspension resolves to D F# A, a cadence in D"],
+"c":["less usual","fits C major around it, but it arrives as a goal and goes to C, not G"],
+"d":["wrong","no Bb or Eb; G minor is nowhere in the passage"]},"best":["b"]},
+{"name":"P016","hearing":"half cadence on V in D minor, held over the rest","readings":{
+"a":["good","A E C# after the 64, a half cadence answering the one in C"],
+"b":["wrong","F3 and D4 have resolved to E3 and C#4; no augmented chord"],
+"c":["wrong","the 64 has already resolved to E3 and C#4"],
+"d":["wrong","the 64 has resolved to A C# E, and Bb and C# set D minor"]},"best":["a"]},
+{"name":"P057","hearing":"passing I64 in D between vi and IV","readings":{
+"a":["good","A3 D4 A4 F#5 is D F# A over A, the bass passing B A G"],
+"b":["wrong","no B sounds and the bass is A"],
+"c":["wrong","no G or B at the moment; bass is A"]},"best":["a"]},
+{"name":"P052","hearing":"I6 in B-flat after V7","readings":{
+"a":["less usual","notes fit, but F7 before and Eb-F-Bb after make B-flat the key"],
+"b":["wrong","F4, not G, sounds over D3 and Bb"],
+"c":["wrong","F4, not G, sounds over D3 and Bb"],
+"d":["good","Bb D F over D3, reached from F7 and going to ii65 V I in B-flat"]},"best":["d"]},
+{"name":"P070","hearing":"I in E after V7","readings":{
+"a":["wrong","bass has moved from D# to E and G# sounds: resolution, not dominant"],
+"b":["wrong","E and G# sound, not D# F# A"],
+"c":["wrong","E and G# sound, not D# F# A"],
+"d":["good","E3 and G#4 resolve the D# F# A before"],
+"e":["wrong","E and G# sound, not D# F# A C#"]},"best":["d"]},
+{"name":"P275","hearing":"V7 in C arpeggiated through the bar, bass now on D, C5 passing","readings":{
+"a":["wrong","B4 and F4 over G2-D2: the ii of m87 has given way to V7; no A"],
+"b":["less usual","B D F sound, but the G2 on the downbeat and G1 later make it V7"],
+"c":["good","G2 D2 B1 G1 with F and B above, D in the bass at this point; resolves to C"],
+"d":["wrong","C major throughout, the chord resolves to C; no sign of D minor"]},"best":["c"]},
+{"name":"P233","hearing":"V6 in G minor, going to i","readings":{
+"a":["good","D F# A over F#, a passing dominant of G minor before C and F return"],
+"b":["less usual","F# A with C just before, but D4 follows in the same beat, so the root is D"],
+"c":["wrong","no E at the moment; Eb belongs to the G minor here, and D4 follows"],
+"d":["good","F# A then A D, resolving to G Bb"],
+"e":["less usual","C4 belongs to the beat before and is not in this chord, though it can be kept in the ear"]},"best":["d"]},
+{"name":"P099","hearing":"passing viio6 (V43) in G between two I6 chords","readings":{
+"a":["less usual","B D before and B G after frame it, but A3 C4 F#5 form their own chord"],
+"b":["less usual","A C F# with D4 just before fits, but the music has turned to G and cadences there"],
+"c":["wrong","D is not in the bass; the bass goes B A B"],
+"d":["less usual","A C F# fits and C major came before, but G is the key from here on"],
+"e":["good","A3 C4 F#5 between B3 chords of G"]},"best":["e"]},
+{"name":"P148","hearing":"bare octaves in A minor, B the second step (dominant or neighbor of A)","readings":{
+"a":["wrong","only B in octaves, in A minor; G and F do not support a dominant of C"],
+"b":["wrong","no sign of F major; the line falls to A"],
+"c":["wrong","B sounds, not A, and the key is not G"],
+"d":["wrong","A minor and the bass B fit, but F natural was heard, not F#, and no D or F sounds here"],
+"e":["wrong","G major is not the key and no F# is heard"],
+"f":["wrong","G major is not the key and the B does not lead to C"]},"best":[]},
+{"name":"P064","hearing":"dominant (viio7/V7) over tonic pedal Bb, with A and Gb to F","readings":{
+"a":["less usual","C Eb Gb over Bb can be pieced together, but A4 with the Gb makes it dominant harmony over a pedal"],
+"b":["wrong","leaves out the struck C6 and the A4; Eb is not a root here"],
+"c":["less usual","C and Eb over Bb sound at the moment, but there is no G and A and Gb follow at once"]},"best":[]},
+{"name":"P199","hearing":"i in G minor after V","readings":{
+"a":["wrong","no F# sounds in the chord"],
+"b":["less usual","notes fit, but the D major chord before makes G the tonic"],
+"c":["wrong","Bb is the third and the setting is minor, so the key is G minor"],
+"d":["good","G Bb D over G, reached from D major"]},"best":["d"]},
+{"name":"P069","hearing":"IV in F, runs passing","readings":{
+"a":["good","Bb3 Bb4 D5 with F5 just before, in F major"],
+"b":["wrong","no G at the moment; G4 comes later as a passing note"],
+"c":["wrong","E natural throughout and C7-F around it: F is the key"],
+"d":["wrong","Bb and D sound, not A C E, and the bass is Bb"]},"best":["a"]}
+]
