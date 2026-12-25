@@ -23,7 +23,16 @@ pub fn holds_notes(key: Key, slice: &Slice) -> bool {
 /// Reports whether the notes heard up to slice `last` leave the key possible at the opening: no slice up to it
 /// rules the key out (`rules_out_at`).
 pub fn holds_notes_so_far(key: Key, slices: &[Slice], last: usize) -> bool {
-    (0..=last).all(|index| note_outside(key, slices, index).is_none())
+    slices.iter().take(last + 1).all(|slice| holds_notes(key, slice))
+}
+
+/// Reports whether the notes heard up to slice `last` leave the key the music opened in possible as the one its chords are
+/// named in: every note outside its scale decorates a chord of the key that goes on around it (`decorates_chord_of`).
+/// Chromatic notes "do not prevent a strong implication of C major" (Temperley 2001, p. 169).
+pub fn holds_chords_so_far(key: Key, slices: &[Slice], last: usize) -> bool {
+    let is_ornament = |at: usize, note: &SliceNote| decorates_chord_of(key, slices, (at, note));
+    (0..=last)
+        .all(|at| slices[at].notes.iter().all(|note| key.is_scale_tone(note.tpc) || is_ornament(at, note)))
 }
 
 /// Reports whether the notes heard at slice `index` rule the key out at the opening: a note outside its scale
@@ -34,9 +43,7 @@ pub fn rules_out_at(key: Key, slices: &[Slice], index: usize) -> bool {
 
 /// Returns the place among the notes of slice `index` of the first that lies outside the key's scale, if one does.
 pub fn note_outside(key: Key, slices: &[Slice], index: usize) -> Option<u32> {
-    let is_outside =
-        |note: &SliceNote| !key.is_scale_tone(note.tpc) && !decorates_chord_of(key, slices, (index, note));
-    slices[index].notes.iter().position(is_outside).map(|place| place as u32)
+    slices[index].notes.iter().position(|note| !key.is_scale_tone(note.tpc)).map(|place| place as u32)
 }
 
 /// Returns the key on whose tonic the music opens, given the slices heard: its tonic triad is the first chord, over its
@@ -135,7 +142,7 @@ mod tests {
     fn b_flat_holds_when_e_goes_to(next: (&str, i32)) -> bool {
         let slice = |start, melody| slice_of(start, &[("Bb", 46), ("D", 50), melody]);
         let heard = [slice(0.0, ("F", 65)), slice(1.0, ("E", 64)), slice(2.0, next)];
-        holds_notes_so_far(key("Bb", Mode::Major), &heard, 2)
+        holds_chords_so_far(key("Bb", Mode::Major), &heard, 2)
     }
 
     #[test]
