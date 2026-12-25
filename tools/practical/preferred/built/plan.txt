@@ -1,0 +1,34 @@
+A blind test of the two reasons narrowed in the rule for preferred readings: the plan, fixed before the sample was drawn
+
+The question. The first test (../plan.txt) led to narrowing two reasons of the rule in docs/design/preferred-readings.md, and
+the narrowing was found on the same verdicts that it improved. Does it hold on new places?
+
+The readings. Those that the engine offers at the end of the piece, in four groups. "Out" holds what the first proposal
+(../sorting.py) prefers and the engine, as built, does not; "in" holds what the engine prefers for the narrowed reason.
+- strong in: the chord of the last strong beat, while no later beat has stated another chord in full (letter s of the run).
+- strong out: the chord of the last strong beat, once a later beat has.
+- seventh in: V7 where vii° is preferred (letter v).
+- question out: the other answers to an open question: another bass, a seventh added or left out, vii° where V7 is
+  preferred.
+At each place the reading ranked first is judged too, and one reading that both lines call only possible.
+
+The music. All 975 tuning pieces, without any moment less than 8 quarter notes from one judged before, the 300 places of the
+first test among them.
+
+The size. 170 moments are drawn: 45 through the readings of each "out" group and 40 through those of each "in" group, by
+the method of ../draw.py, so that each reading has a known chance and stands for a known amount of music.
+
+The judges. Two Opus judges a place, in 9 batches each, with the instructions of the first test (../judging.txt), the places
+and readings in a different order for each judge. They see the notes and the readings. They don't see the piece's name, the
+experts' labels, or anything about harmo, ranks, groups or this plan.
+
+The figures. The share of the judgements that call a reading "wrong", each reading weighted by the music it stands for, with
+95% intervals from drawing the places again 2000 times. Beside it, the share called "good".
+
+What counts as support. For each of the two reasons:
+1. what the narrowing takes out is called wrong more often than what it keeps, with an interval clear of zero;
+2. what it keeps is nearer to the readings ranked first than to the possible ones of the first test: below 44% wrong, the
+   point halfway between them (11% and 78%);
+3. what it takes out is nearer to the possible ones: 44% or more.
+The narrowing is supported if all three hold for both reasons. If one fails, the rule isn't merged, and the result is
+reported.
