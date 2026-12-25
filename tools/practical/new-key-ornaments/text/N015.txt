@@ -1,0 +1,206 @@
+N015: keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-20, measure 25, time 111.5 (quarter notes from the start)
+judging point: time 135.5 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: a: V7
+chord to judge: V2/vi in C (C major), as a Roman numeral
+
+THE BEGINNING OF THE PIECE, its first 8 bars
+--- expert (main)
+m1          0.00   a: i [Am]
+m2          4.50   a: viio7 [G#dd7]
+m4         13.50   a: i [Am]
+m4         16.50   e: viio43 [D#dd7]
+m5         18.00   e: i [Em]
+m6         22.50   e: iiø7 [F#dm7]
+m7         27.00   e: viio65 [D#dd7]
+m8         31.50   e: i [Em]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m1 0: A2 A4
+  m1 0.25: B4 [A2]
+  m1 0.5: C5 [A2]
+  m1 1: E5 [A2]
+  m1 1.5: A3 C5
+  m1 1.75: G#3 [C5]
+  m1 2: A3 A4
+  m1 2.25: G#3 [A4]
+  m1 2.5: A3 E4
+  m1 2.75: G#3 [E4]
+  m1 3: A3 A4
+  m1 3.5: E3 C5
+  m1 4: C3 E5
+  m2 4.5: A2 B4
+  m2 4.75: C5 [A2]
+  m2 5: D5 [A2]
+  m2 5.5: F5 [A2]
+  m2 6: A3 D5
+  m2 6.25: G#3 [D5]
+  m2 6.5: A3 B4
+  m2 6.75: G#3 [B4]
+  m2 7: A3 G#4
+  m2 7.25: G#3 [G#4]
+  m2 7.5: A3 B4
+  m2 8: F3 D5
+  m2 8.5: D3 F5
+  m3 9: A2 D5
+  m3 9.25: E5 [A2]
+  m3 9.5: F5 [A2]
+  m3 10: G#5 [A2]
+  m3 10.5: A3 F5
+  m3 10.75: G#3 [F5]
+  m3 11: A3 D5
+  m3 11.25: G#3 [D5]
+  m3 11.5: A3 B4
+  m3 11.75: G#3 [B4]
+  m3 12: A3 D5
+  m3 12.5: F3 F5
+  m3 13: D3 G#5
+  m4 13.5: A2 A5
+  m4 14: G5 [A2]
+  m4 14.25: F5 [A2]
+  m4 14.5: E5 [A2]
+  m4 14.75: D5 [A2]
+  m4 15: C5
+  m4 15.5: A4
+  m4 16: E4
+  m4 16.5: C4
+  m4 17: A3
+  m4 17.5: D#4
+  m5 18: E3 B4 E5 G5
+  m5 18.25: F#3 [B4 E5 G5]
+  m5 18.5: G3 [B4 E5 G5]
+  m5 19: B3 [B4 E5 G5]
+  m5 19.5: G3 E5
+  m5 19.75: D#5 [G3]
+  m5 20: E3 E5
+  m5 20.25: D#5 [E3]
+  m5 20.5: B2 E5
+  m5 20.75: D#5 [B2]
+  m5 21: E3 E5
+  m5 21.25: B4 [E3]
+  m5 21.5: G3 A4
+  m5 21.75: G4 [G3]
+  m5 22: B3 F#4
+  m5 22.25: E4 [B3]
+  m6 22.5: F#3 E4 A4 C5
+  m6 22.75: G3 [E4 A4 C5]
+  m6 23: A3 [E4 A4 C5]
+  m6 23.5: C4 [E4 A4 C5]
+  m6 24: A3 [C5]
+  m6 24.25: B4 [A3]
+  m6 24.5: F#3 C5
+  m6 24.75: B4 [F#3]
+  m6 25: D#3 C5
+  m6 25.25: B4 [D#3]
+  m6 25.5: F#3 C5
+  m6 25.75: G5 [F#3]
+  m6 26: A3 F#5
+  m6 26.25: E5 [A3]
+  m6 26.5: C4 D#5
+  m6 26.75: E5 [C4]
+  m7 27: A3 F#4 A4 C5 D#5
+  m7 27.25: B3 [F#4 A4 C5 D#5]
+  m7 27.5: C4 [F#4 A4 C5 D#5]
+  m7 28: D#4 [F#4 A4 C5 D#5]
+  m7 28.5: C4 [D#5]
+  m7 28.75: E5 [C4]
+  m7 29: A3 F#5
+  m7 29.25: E5 [A3]
+  m7 29.5: F#3 F#5
+  m7 29.75: E5 [F#3]
+  m7 30: A3 F#5
+  m7 30.25: E5 [A3]
+  m7 30.5: C4 D#5
+  m7 30.75: F#5 [C4]
+  m7 31: D#4 B4
+  m7 31.25: A4 [D#4]
+  m8 31.5: E4 G4
+  m8 32: E3 [G4]
+  m8 32.25: F#3 [G4]
+  m8 32.5: G3 [G4]
+  m8 32.75: A3 [G4]
+  m8 33: B3 [G4]
+  m8 33.5: E4
+  m8 34: G4
+  m8 34.5: B4
+  m8 35: E5
+  m8 35.5: A#4
+
+THE MUSIC AROUND THE MOMENT
+--- expert (main)
+m24       103.50   a: viio [G#d]
+m25       108.00   a: i6 [Am]
+m25       109.50   a: VI64 [FM]
+m25       111.00   a: V7 [EMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m24 103.5: D3 F5
+  m24 103.75: E5 [D3]
+  m24 104: E3 D5
+  m24 104.25: C5 [E3]
+  m24 104.5: F3 B4
+  m24 104.75: A4 [F3]
+  m24 105: B2 D5
+  m24 105.25: C5 [B2]
+  m24 105.5: C3 B4
+  m24 105.75: A4 [C3]
+  m24 106: D3 G#4
+  m24 106.25: F#4 [D3]
+  m24 106.5: G#2 B4
+  m24 106.75: A4 [G#2]
+  m24 107: A2 G#4
+  m24 107.25: F#4 [A2]
+  m24 107.5: B2 E4
+  m24 107.75: D4 [B2]
+  m25 108: C2 E4
+  m25 108.25: A4 [C2]
+  m25 108.5: G4 [C2]
+  m25 108.75: F4 [C2]
+  m25 109: E4 [C2]
+  m25 109.25: D4 [C2]
+  m25 109.5: C4 [C2]
+  m25 109.75: F4 [C2]
+  m25 110: C3 E4
+  m25 110.25: D4 [C3]
+  m25 110.5: D3 C4
+  m25 110.75: B3 [D3]
+  m25 111: E3 A3
+  m25 111.25: D4 [E3]
+  m25 111.5: D3 C4   <== the moment
+  m25 111.75: B3 [D3]
+  m25 112: E3 A3
+  m25 112.25: G#3 [E3]
+  m26 112.5: A2 A3
+  m26 112.75: B3 [A2]
+  m26 113: C#4 [A2]
+  m26 113.25: D4 [A2]
+  m26 113.5: E4 [A2]
+  m26 113.75: F4 [A2]
+  m26 114: G4 [A2]
+  m26 114.25: B2 [A2 G4]
+  m26 114.5: C#3 E4 [A2]
+  m26 114.75: D3 [A2 E4]
+  m26 115: E3 C#4 [A2]
+  m26 115.25: F3 [A2 C#4]
+  m26 115.5: G3 Bb4 [A2]
+  m26 115.75: C#4 [A2 G3]
+  m26 116: F3 A4 [A2]
+  m26 116.25: C#4 [A2 F3]
+  m26 116.5: E3 G4 [A2]
+  m26 116.75: C#4 [A2 E3]
+  m27 117: A2 D3 F4
+  m27 117.25: A4 [A2 D3]
+  m27 117.5: B4 [A2 D3]
+  m27 117.75: C#5 [A2 D3]
+  m27 118: D5 [A2 D3]
+  m27 118.25: E5 [A2 D3]
+  m27 118.5: F5 [A2 D3]
+  m27 118.75: A3 [F5]
+  m27 119: B3 D5 [A3]
+  m27 119.25: C#4 [A3 D5]
+  m27 119.5: D4 B4 [A3]
+  m27 119.75: E4 [A3 B4]
+  m27 120: F4 A5 [A3 B4]
+  m27 120.25: G#5 [A3 F4 B4]
+  m27 120.5: E4 A5 [A3 B4]
+  m27 120.75: G#5 [A3 E4 B4]
+  m27 121: D4 A5 [A3 B4]
+  m27 121.25: G#5 [A3 D4 B4]
+  m28 121.5: E4 C#5 E5 A5 [A3]   (last onset heard by the judging point)

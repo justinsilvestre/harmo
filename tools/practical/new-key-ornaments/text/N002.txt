@@ -1,0 +1,166 @@
+N002: openscore-liedercorpus-reichardt-louise-zwolf-deutsche-und-italianische-romantische-gesange-01-fruhlingslied, measure 14, time 43 (quarter notes from the start)
+judging point: time 67 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: IV
+chord to judge: VI in d (D minor), as a Roman numeral
+
+THE BEGINNING OF THE PIECE, its first 8 bars
+--- expert (main)
+m0          0.00   F: I [FM]
+m1          3.00   F: IV64 [BbM]
+m2          4.50   F: I [FM]
+m3          9.00   F: V7 [CMm7]
+m4         10.50   F: I [FM]
+m4         12.00   F: V43/vi [AMm7]
+m5         13.50   F: vi [Dm]
+m5         15.00   F: V7/vi [AMm7]
+m6         16.50   F: vi [Dm]
+m6         18.00   F: V65 [CMm7]
+m7         19.50   F: I [FM]
+m7         21.00   F: V2 [CMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m0 0: F4
+  m0 0.5: A4
+  m0 1: Bb4
+  m1 1.5: F3 A3 C5
+  m1 1.75: C4 [F3 C5]
+  m1 2: F4 [F3 C5]
+  m1 2.25: C4 [F3 C5]
+  m1 2.5: A3 F4
+  m1 2.75: C4 [F4]
+  m1 3: F3 Bb3 Bb4
+  m1 3.25: D4 [F3 Bb4]
+  m1 3.5: F4 [F3 Bb4]
+  m1 3.75: D4 [F3 Bb4]
+  m1 4: Bb3 D5
+  m1 4.25: D4 [D5]
+  m2 4.5: F3 A3 C5
+  m2 4.75: C4 [F3 C5]
+  m2 5: F4 [F3 C5]
+  m2 5.25: C4 [F3 C5]
+  m2 5.5: A3
+  m2 5.75: C4
+  m2 6: F3 A3 F5
+  m2 6.25: C4 [F3 F5]
+  m2 6.5: F4 E5 [F3]
+  m2 6.75: C4 [F3 E5]
+  m2 7: A3 D5
+  m2 7.25: C4 [D5]
+  m3 7.5: F3 A3 C5
+  m3 7.75: C4 [F3 C5]
+  m3 8: F4 [F3 C5]
+  m3 8.25: C4 [F3 C5]
+  m3 8.5: A3 D5
+  m3 8.75: C4 [D5]
+  m3 9: C3 Bb3 G4
+  m3 9.25: C4 [C3 G4]
+  m3 9.5: E4 [C3 G4]
+  m3 9.75: C4 [C3 G4]
+  m3 10: Bb3 C5
+  m3 10.25: C4 [C5]
+  m4 10.5: F3 A3 A4
+  m4 10.75: C4 [F3 A4]
+  m4 11: F4 [F3 A4]
+  m4 11.25: C4 [F3 A4]
+  m4 11.5: A3
+  m4 11.75: C4
+  m4 12: E3 A3 A4
+  m4 12.25: C#4 [E3 A4]
+  m4 12.5: G4 A4 [E3]
+  m4 12.75: C#4 [E3 A4]
+  m4 13: A3 A4
+  m4 13.25: C#4 [A4]
+  m5 13.5: D3 A3 D5
+  m5 13.75: D4 [D3 D5]
+  m5 14: F4 [D3 D5]
+  m5 14.25: D4 [D3 D5]
+  m5 14.5: A3 D5
+  m5 14.75: D4 [D5]
+  m5 15: A2 A3 E5
+  m5 15.25: C#4 [A2 E5]
+  m5 15.5: G4 [A2 E5]
+  m5 15.75: C#4 [A2 E5]
+  m5 16: A3 E5
+  m5 16.25: C#4 [E5]
+  m6 16.5: D3 A3 F5
+  m6 16.75: D4 [D3 F5]
+  m6 17: F4 E5 [D3]
+  m6 17.25: D4 [D3 E5]
+  m6 17.5: A3 D5
+  m6 17.75: D4 [D5]
+  m6 18: E3 C4 C5
+  m6 18.25: G4 [E3 C5]
+  m6 18.5: Bb4 [E3 C5]
+  m6 18.75: G4 D5 [E3]
+  m6 19: C4 C5 [E3]
+  m6 19.25: G4 [E3 C5]
+  m7 19.5: F3 C4 C5
+  m7 19.75: F4 [F3 C5]
+  m7 20: A4 [F3 C5]
+  m7 20.25: F4 F5 [F3]
+  m7 20.5: C4 E5
+  m7 20.75: F4 D5
+  m7 21: Bb3 C4 C5
+  m7 21.25: E4 [Bb3 C5]
+  m7 21.5: G4 [Bb3 C5]
+  m7 21.75: E4 [Bb3 C5]
+  m7 22: C4 C5 [Bb3]
+  m7 22.25: E4 [Bb3 C5]
+
+THE MUSIC AROUND THE MOMENT
+--- expert (main)
+m13        39.00   F: V65/IV [FMm7]
+m14        42.00   F: IV [BbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m12 35: F4 [F2 F4]
+  m12 35.25: C4 [F2 F4]
+  m12 35.5: A3
+  m12 35.75: C4
+  m12 36: F3 A3 F4
+  m12 36.25: C4 [F3 F4]
+  m12 36.5: F4 A4 [F3]
+  m12 36.75: C4 [F3 A4]
+  m12 37: A3 Bb4
+  m12 37.25: C4 [Bb4]
+  mX2 37.5: A3 C4 C5
+  mX2 37.75: F4 [A3 C5]
+  mX2 38: A4 [A3]
+  mX2 38.25: F4 [A3 A4]
+  mX2 38.5: C4 F4
+  mX2 38.75: F4 [F4]
+  m13 39: A3 Eb4 Eb5
+  m13 39.25: F4 [A3 Eb5]
+  m13 39.5: C5 [A3 Eb5]
+  m13 39.75: F4 [A3 Eb5]
+  m13 40: Eb4 [Eb5]
+  m13 40.25: F4 [Eb5]
+  m13 40.5: A3 Eb4 Eb5
+  m13 40.75: F4 [A3 Eb5]
+  m13 41: C5 D5 [A3]
+  m13 41.25: F4 [A3 D5]
+  m13 41.5: Eb4 C#5
+  m13 41.75: F4 [C#5]
+  m14 42: Bb3 D4 D5
+  m14 42.25: F4 [Bb3 D5]
+  m14 42.5: Bb4 [Bb3 D5]
+  m14 42.75: F4 [Bb3 D5]
+  m14 43: D4   <== the moment
+  m14 43.25: F4
+  m14 43.5: Bb2 D4 D5
+  m14 43.75: F4 [Bb2 D5]
+  m14 44: Bb4 E5 [Bb2]
+  m14 44.25: F4 [Bb2 E5]
+  m14 44.5: D4 F5
+  m14 44.75: F4 [F5]
+  m15 45: C3 C4 C5
+  m15 45.25: F4 [C3 C5]
+  m15 45.5: A4 [C3 C5]
+  m15 45.75: F4 [C3 C5]
+  m15 46: C4 F4
+  m15 46.25: F4 [F4]
+  m15 46.5: C2 Bb3 A4
+  m15 46.75: E4 [C2 A4]
+  m15 47: G4 [C2 A4]
+  m15 47.25: E4 [C2 A4]
+  m15 47.5: Bb3 G4
+  m15 47.75: E4 [G4]
+  m16 48: F2 A3 C4 F4   (last onset heard by the judging point)

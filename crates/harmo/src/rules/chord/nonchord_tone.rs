@@ -235,6 +235,14 @@ impl NoteLine {
             && matches!(steps, (Motion::Step(from_note), Motion::Step(from_leap)) if from_note != from_leap)
     }
 
+    /// Returns whether the line comes to the note by step from a note and returns to that same note, which is then "heard
+    /// both before and after the neighbor" (Kostka, Payne and Almén 2023, p. 195).
+    pub fn returns_by_step(&self) -> bool {
+        let same =
+            |previous: SliceNote| self.following.first().is_some_and(|next| next.midi == previous.midi);
+        matches!(self.approach(), Motion::Step(_)) && self.previous.is_some_and(same)
+    }
+
     /// Returns whether the note is a chromatic passing or neighbor tone: a passing or neighboring tone whose line
     /// moves into or out of it by a chromatic semitone, to or from the same letter, as B♭–B♮–C (Kostka, Payne and
     /// Almén 2023, p. 187).

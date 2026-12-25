@@ -1,0 +1,112 @@
+N046: piano-sonatas-beethoven-ludwig-van-op002-no3-1, measure 91, time 361.125 (quarter notes from the start)
+judging point: time 385.125 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: G: I
+chord to judge: V in c (C minor), as a Roman numeral
+
+THE BEGINNING OF THE PIECE, its first 8 bars
+--- expert (main)
+m1          0.00   C: I [CM]
+m2          4.00   C: V [GM]
+m3          8.00   C: V7 [GMm7]
+m4         12.00   C: I [CM]
+m5         18.00   C: V7 [GMm7]
+m6         20.00   C: I [CM]
+m6         22.00   C: V7 [GMm7]
+m7         24.00   C: I [CM]
+m7         26.00   C: ii7 [Dmm7]
+m8         28.00   C: V [GM]
+m8         30.00   C: I [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m1 0: C3 G3 C4 E4
+  m1 2: B3 D4 [C3 G3]
+  m1 2.25: C4 E4 [C3 G3]
+  m1 2.5: B3 D4 [C3 G3]
+  m1 2.75: C4 E4 [C3 G3]
+  m1 3: D4 F4 [C3 G3]
+  m1 3.5: C4 E4 [C3 G3]
+  m2 4: G2 G3 B3 D4
+  m2 5: G2 G3 B3 G4
+  m3 8: G2 B3 D4 F4
+  m3 10: C#4 E4 [G2 B3]
+  m3 10.25: D4 F4 [G2 B3]
+  m3 10.5: C#4 E4 [G2 B3]
+  m3 10.75: D4 F4 [G2 B3]
+  m3 11: E4 G4 [G2 B3]
+  m3 11.5: D4 F4 [G2 B3]
+  m4 12: C3 G3 C4 E4
+  m4 13: C3 G3 E4 C5
+  m5 16: G3 E4 C5
+  m5 17: C3 [G3 E4 C5]
+  m5 18: D3 F4 B4 [G3]
+  m5 18.25: C5 [D3 G3 F4]
+  m5 18.5: B4 [D3 G3 F4]
+  m5 18.75: C5 [D3 G3 F4]
+  m5 19: G2 D5 [G3 F4]
+  m5 19.5: B4 [G2 G3 F4]
+  m6 20: G4 [G3]
+  m6 21: C3 G3 E4 C5
+  m6 22: D3 F4 B4 [G3]
+  m6 22.25: C5 [D3 G3 F4]
+  m6 22.5: B4 [D3 G3 F4]
+  m6 22.75: C5 [D3 G3 F4]
+  m6 23: G2 D5 [G3 F4]
+  m6 23.5: B4 [G2 G3 F4]
+  m7 24: E3 G4 [G3]
+  m7 25: C3 C5 [G3]
+  m7 26: F3 A3 C4 D4
+  m7 27: D3 A4 [A3 C4 D4]
+  m8 28: G3 B3 D4
+  m8 29: G2 G4 [B3]
+  m8 30: C3 C4 E4
+  m8 30.3333: G3 [C4 E4]
+  m8 30.6667: F#3 [C4 E4]
+  m8 31: F3
+  m8 31.3333: E3
+  m8 31.6667: D3
+
+THE MUSIC AROUND THE MOMENT
+--- expert (main)
+m89       354.00   G: V7 [DMm7]
+m90       356.00   G: I [GM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m89 354: D2 F#2 A2 D3 F#4 A4 C5 D5 F#5
+  m90 356: G1 B1 D2 G2 G4 B4 D5 G5
+  m90 358: D3 D4
+  m90 359: D3 D4
+  m91 360: D3 D4
+  m91 360.5: C#3 C#4
+  m91 360.75: D3 D4
+  m91 361: B2 B3   <== the moment, at time 361.125, while these notes sound
+  m91 362: F3 G3 D4 B4
+  m92 364: Eb3 G3 C4 C5
+  m92 366: G3 G4
+  m92 367: G3 G4
+  m93 368: G3 G4
+  m93 368.5: F3 F4
+  m93 368.75: G3 G4
+  m93 369: E3 E4
+  m93 370: Bb3 C4 G4 E5
+  m94 372: Ab3 C4 F4 F5
+  m94 374: Ab3 Ab4
+  m94 375: Ab3 Ab4
+  m95 376: Ab3 Ab4
+  m95 376.5: G3 G4
+  m95 376.75: A3 Ab4
+  m95 377: F3 F4
+  m95 378: D4 D5
+  m95 378.5: C4 C5
+  m95 378.75: D4 D5
+  m95 379: Bb3 Bb4
+  m96 380: F4 F5
+  m96 380.5: E4 E5
+  m96 380.75: F4 F5
+  m96 381: D4 D5
+  m96 382: Ab4 Ab5
+  m96 382.5: G4 G5
+  m96 382.75: Ab4 Ab5
+  m96 383: F4 F5
+  m97 384: Bb1 D2 F2 Bb2 F5
+  m97 384.25: D6 [Bb1 D2 F2 Bb2]
+  m97 384.5: Ab5 [Bb1 D2 F2 Bb2]
+  m97 384.75: F6 [Bb1 D2 F2 Bb2]
+  m97 385: D5 [Bb1 D2 F2 Bb2]   (last onset heard by the judging point)

@@ -1,0 +1,77 @@
+N001: quartets-beethoven-ludwig-van-op018-no2-4, measure 238, time 474.5 (quarter notes from the start)
+judging point: time 498.5 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Ab: V43
+chord to judge: V43/III in f (F minor), as a Roman numeral
+
+THE BEGINNING OF THE PIECE, its first 8 bars
+--- expert (main)
+m1          0.00   G: I [GM]
+m3          4.00   G: V7 [DMm7]
+m5          8.00   G: I [GM]
+m6         10.00   D: ii [Em]
+m7         12.00   D: I64 [DM]
+m7         13.00   D: V7 [AMm7]
+m8         14.00   D: I [DM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m1 0: D3
+  m1 1: G3
+  m2 2: B3
+  m2 3.5: A3
+  m2 3.75: G3
+  m3 4: F#3
+  m3 4.5: G3
+  m3 5: A3
+  m3 5.5: B3
+  m4 6: C4
+  m5 8: G3 B3 D4
+  m5 9: G3 B3 D4 G4
+  m6 10: E3 G3 G4 B4
+  m6 11.5: F#3 A3 F#4 A4
+  m6 11.75: G3 B3 E4 G4
+  m7 12: A3 D4 F#4
+  m7 12.5: A2 F#3 D4 A4
+  m7 13: A2 E3 C#4 G4
+  m7 13.5: A2 G3 C#4 E4
+  m8 14: D3 F#3 D4
+
+THE MUSIC AROUND THE MOMENT
+--- expert (main)
+m235      468.00   Ab: I [AbM]
+m237      472.00   Ab: V43 [EbMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m235 468: Ab2 Eb3 C4 Eb4
+  m235 469: Ab2 Eb3 C4 Ab4
+  m236 470: Ab2 Eb3 C4 C5
+  m236 471.5: Ab2 Eb3 C4 Bb4
+  m236 471.75: Ab4 [Ab2 Eb3 C4]
+  m237 472: Bb2 Eb3 Db4 G4
+  m237 472.5: Bb2 Eb3 Db4 Ab4
+  m237 473: Bb2 Eb3 Db4 Bb4
+  m237 473.5: Bb2 Eb3 Db4 C5
+  m238 474: Bb2 Eb3 Db4 Db5   <== the moment, at time 474.5, while these notes sound
+  m239 476: Bb3 E4 G4
+  m239 476.5: Bb3 E4 G4 Ab4
+  m239 477: Bb3 E4 G4 Bb4
+  m239 477.5: Bb3 E4 G4 C5
+  m240 478: Bb3 E4 G4 Db5
+  m241 480: A3 E4 G4 C#5
+  m241 480.5: A3 E4 G4 D5
+  m241 481: A3 E4 G4 E5
+  m241 481.5: A3 E4 G4 F#5
+  m242 482: A3 E4 G4 G5
+  m243 484: A3 D4 C5 F#5
+  m243 485: G3 D4 B4 G5
+  m244 486: F#3 D4 A4 A5
+  m244 487: E3 D4 G4 B5
+  m245 488: D3 D4 F#4 C6
+  m247 492: D3
+  m247 493: G3
+  m248 494: B3
+  m248 495.5: A3
+  m248 495.75: G3
+  m249 496: F#3
+  m249 496.5: G3
+  m249 497: A3 F#4
+  m249 497.5: B3 G4
+  m250 498: C4 A4
+  m250 498.5: B4 [C4]   (last onset heard by the judging point)

@@ -1,0 +1,191 @@
+N042: keyboard-other-chopin-frederic-etudes-op-10-12, measure 82, time 325.25 (quarter notes from the start)
+judging point: time 349.25 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c: V7/iv
+chord to judge: V/vi in Ab (A-flat major), as a Roman numeral
+
+THE BEGINNING OF THE PIECE, its first 8 bars
+--- expert (main)
+m1          0.00   c: V43 [GMm7]
+m2          6.00   c: i64 [Cm]
+m3          8.00   c: V65 [GMm7]
+m4         14.00   c: i64 [Cm]
+m5         16.00   c: V65 [GMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m1 0: B4 D5 G5 B5
+  m1 0.5: Ab4 [B4 D5 G5 B5]
+  m1 0.75: G4 [B4 D5 G5 B5]
+  m1 1: F4 [B4 D5 G5 B5]
+  m1 1.25: D4 [B4 D5 G5 B5]
+  m1 1.5: Eb4 [B4 D5 G5 B5]
+  m1 1.75: D4 [B4 D5 G5 B5]
+  m1 2: B3
+  m1 2.25: G3
+  m1 2.5: Ab3
+  m1 2.75: G3
+  m1 3: F3
+  m1 3.25: D3
+  m1 3.5: Eb3
+  m1 3.75: D3
+  m2 4: B2
+  m2 4.25: G2
+  m2 4.5: Ab2
+  m2 4.75: G2
+  m2 5: F2
+  m2 5.25: D2
+  m2 5.5: Eb2
+  m2 5.75: D2
+  m2 6: C2
+  m2 6.25: G1
+  m2 6.5: C2
+  m2 6.75: G1
+  m2 7: C2 Ab4 Eb5 F5 Ab5
+  m2 7.25: G1 [Ab4 Eb5 F5 Ab5]
+  m2 7.5: C2 [Ab4 Eb5 F5 Ab5]
+  m2 7.75: G1 G4 G5
+  m3 8: B1 D5 F5 G5 D6
+  m3 8.5: Ab4 [D5 F5 G5 D6]
+  m3 8.75: G4 [D5 F5 G5 D6]
+  m3 9: F4 [D5 F5 G5 D6]
+  m3 9.25: D4 [D5 F5 G5 D6]
+  m3 9.5: Eb4 [D5 F5 G5 D6]
+  m3 9.75: D4 [D5 F5 G5 D6]
+  m3 10: B3
+  m3 10.25: G3
+  m3 10.5: Ab3
+  m3 10.75: G3
+  m3 11: F3
+  m3 11.25: D3
+  m3 11.5: Eb3
+  m3 11.75: D3
+  m4 12: B2
+  m4 12.25: G2
+  m4 12.5: Ab2
+  m4 12.75: G2
+  m4 13: F2
+  m4 13.25: D2
+  m4 13.5: Eb2
+  m4 13.75: D2
+  m4 14: C2
+  m4 14.25: G1
+  m4 14.5: C2
+  m4 14.75: G1
+  m4 15: C2 Ab4 Eb5 F5 Ab5
+  m4 15.25: G1 [Ab4 Eb5 F5 Ab5]
+  m4 15.5: C2 [Ab4 Eb5 F5 Ab5]
+  m4 15.75: G1 G4 G5
+  m5 16: B1 F5 G5 D6 F6
+  m5 16.5: Ab5 Ab6
+  m5 16.75: G5 G6
+  m5 17: F5 F6
+  m5 17.25: D5 D6
+  m5 17.5: Eb5 Eb6
+  m5 17.75: D5 D6
+  m5 18: B4 B5
+  m5 18.25: G4 G5
+  m5 18.5: Ab4 Ab5
+  m5 18.75: G4 G5
+  m5 19: F4 F5
+  m5 19.25: D4 D5
+  m5 19.5: Eb4 Eb5
+  m5 19.75: D4 D5
+  m6 20: B3 B4
+  m6 20.25: G3 G4
+  m6 20.5: Ab3 Ab4
+  m6 20.75: G3 G4
+  m6 21: F3 F4
+  m6 21.25: D3 D4
+  m6 21.5: Eb3 Eb4
+  m6 21.75: D3 D4
+  m6 22: B2 B3
+  m6 22.25: G2 G3
+  m6 22.5: Ab2 Ab3
+  m6 22.75: G2 G3
+  m6 23: F2 F3
+  m6 23.25: D2 D3
+  m6 23.5: Eb2 Eb3
+  m6 23.75: D2 D3
+  m7 24: C2 C3
+  m7 24.25: B1 B2
+  m7 24.5: G2 G3
+  m7 24.75: F2 F3
+  m7 25: Eb2 Eb3
+  m7 25.25: D2 D3
+  m7 25.5: Eb2 Eb3
+  m7 25.75: D2 D3
+  m7 26: C2 C3
+  m7 26.25: B1 B2
+  m7 26.5: Bb2 Bb3
+  m7 26.75: Ab2 Ab3
+  m7 27: G2 G3
+  m7 27.25: F2 F3
+  m7 27.5: G2 G3
+  m7 27.75: F2 F3
+  m8 28: Eb2 Eb3
+  m8 28.25: D2 D3
+  m8 28.5: Eb3 Eb4
+  m8 28.75: D3 D4
+  m8 29: C3 C4
+  m8 29.25: B2 B3
+  m8 29.5: C3 C4
+  m8 29.75: B2 B3
+  m8 30: Ab2 Ab3
+  m8 30.25: G2 G3
+  m8 30.5: Ab2 Ab3
+  m8 30.75: G2 G3
+  m8 31: F2 F3
+  m8 31.25: Eb2 Eb3
+  m8 31.5: F2 F3
+  m8 31.75: Eb2 Eb3
+
+THE MUSIC AROUND THE MOMENT
+--- expert (main)
+m80       319.00   c: viio43 [Bdd7]
+m81       320.00   c: I [CM]
+m81       322.00   c: V7/iv [CMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m80 317.25: C2 [C4 G4 Ab4 C5]
+  m80 317.5: F2 [C4 G4 Ab4 C5]
+  m80 317.75: C2 [C4 G4 Ab4 C5]
+  m80 318: F2 F4 [C4 Ab4 C5]
+  m80 318.25: C2 [C4 F4 Ab4 C5]
+  m80 318.5: F2 [C4 F4 Ab4 C5]
+  m80 318.75: C2 [C4 F4 Ab4 C5]
+  m80 319: F2 B4 D5 [C4 F4 Ab4]
+  m80 319.25: C2 [C4 F4 Ab4 B4 D5]
+  m80 319.5: F2 [C4 F4 Ab4 B4 D5]
+  m80 319.75: C2 [C4 F4 Ab4 B4 D5]
+  m81 320: C3 E4 G4 C5 E5
+  m81 320.5: Ab5 Ab6
+  m81 320.75: G5 G6
+  m81 321: E5 E6
+  m81 321.25: C5 C6
+  m81 321.5: Db5 Db6
+  m81 321.75: C5 C6
+  m81 322: Bb4 Bb5
+  m81 322.25: G4 G5
+  m81 322.5: Ab4 Ab5
+  m81 322.75: G4 G5
+  m81 323: E4 E5
+  m81 323.25: C4 C5
+  m81 323.5: Db4 Db5
+  m81 323.75: C4 C5
+  m82 324: Bb3 Bb4
+  m82 324.25: G3 G4
+  m82 324.5: Ab3 Ab4
+  m82 324.75: G3 G4
+  m82 325: E3 E4
+  m82 325.25: C3 C4   <== the moment
+  m82 325.5: Db3 Db4
+  m82 325.75: C3 C4
+  m82 326: Bb2 Bb3
+  m82 326.25: G2 G3
+  m82 326.5: Ab2 Ab3
+  m82 326.75: G2 G3
+  m82 327: E2 E3
+  m82 327.25: C2 C3
+  m82 327.5: Db2 Db3
+  m82 327.75: C2 C3
+  m83 328: F1 F2 C3 F3 A3 C4
+  m83 330: F1 F2 C3 F3 Ab3 C4
+  m84 332: C1 C2 C3 F3 G3 C4
+  m84 333: C1 C2 C3 E3 G3 C4   (last onset heard by the judging point)

@@ -1,0 +1,366 @@
+[
+ {
+  "name": "N001",
+  "verdict": "less usual",
+  "difference": "same chord, another key",
+  "confidence": "medium",
+  "reason": "Eb7 over Bb belongs to the A-flat passage (Ab chord from 468). F minor is never stated: the E-G-Bb-Db that follows turns through A7 and D7 to G."
+ },
+ {
+  "name": "N002",
+  "verdict": "wrong",
+  "difference": "same chord, another key",
+  "confidence": "high",
+  "reason": "Bb-D-F is prepared by F7 and leads to F over C, then C7 and F. Nothing here points to D minor; the C#5 before it is only a chromatic note to D."
+ },
+ {
+  "name": "N003",
+  "verdict": "another hearing",
+  "difference": "another chord",
+  "confidence": "medium",
+  "reason": "The unaccompanied B-C-D-C-B-C can be heard as neighbours round C, leading to C over E, as well as an outline of B diminished; only B and D speak for the latter."
+ },
+ {
+  "name": "N004",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "high",
+  "reason": "E-D#-E-F-E-D continues the C chord reached at 285. No G# or B sounds until later, and E7 in D minor has no support."
+ },
+ {
+  "name": "N005",
+  "verdict": "same",
+  "difference": "no difference",
+  "confidence": "high",
+  "reason": "E and G# over E3/G#3 in E major; the reading and the label are identical."
+ },
+ {
+  "name": "N006",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "medium",
+  "reason": "VII43 in B-flat minor is Ab-C-Eb-Gb, but the figure has A natural (128) with Eb, Gb and C. That is the leading-note seventh, not the subtonic chord."
+ },
+ {
+  "name": "N007",
+  "verdict": "less usual",
+  "difference": "root left out",
+  "confidence": "medium",
+  "reason": "D, F and Ab over Ab fit, but Bb is struck in the chord at 43.5 and stressed in the melody at 45, so the full Bb7 over Ab is the usual label."
+ },
+ {
+  "name": "N008",
+  "verdict": "wrong",
+  "difference": "same chord, another key",
+  "confidence": "medium",
+  "reason": "C#-E-G-Bb resolves to D minor at 66 and is followed by A7 and D minor again. F major is not heard before or after, so it has no claim as the key."
+ },
+ {
+  "name": "N009",
+  "verdict": "same",
+  "difference": "no difference",
+  "confidence": "high",
+  "reason": "C-Eb-G over Eb3 in C minor; the reading and the label are identical."
+ },
+ {
+  "name": "N010",
+  "verdict": "wrong",
+  "difference": "same chord, another key",
+  "confidence": "medium",
+  "reason": "C#-E#-G# resolves to F# minor and the music turns at once to B minor with D natural and A#. E major is not established around it."
+ },
+ {
+  "name": "N011",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "high",
+  "reason": "E-D#-E-F#-E-D-C# runs over C#4 and E4 in A major. There is no A#, and D natural follows at once."
+ },
+ {
+  "name": "N012",
+  "verdict": "wrong",
+  "difference": "same chord, another key",
+  "confidence": "medium",
+  "reason": "B-D-F# over D goes to A over E, an E7 and A major. The passage is a cadence in A, with nothing establishing D major."
+ },
+ {
+  "name": "N013",
+  "verdict": "wrong",
+  "difference": "same chord, another key",
+  "confidence": "medium",
+  "reason": "The A chord with C# goes to D minor with F and Bb, the key of the whole passage. A minor is not the key on either side."
+ },
+ {
+  "name": "N014",
+  "verdict": "same",
+  "difference": "no difference",
+  "confidence": "high",
+  "reason": "C pedal chord with C5 decorated by B and D in F major; the reading and the label are identical."
+ },
+ {
+  "name": "N015",
+  "verdict": "wrong",
+  "difference": "another inversion, another key",
+  "confidence": "high",
+  "reason": "E3-D3-E3 with G# is the dominant of the A minor cadence at 112.5. C major is not the key here, and the D is only a passing bass note."
+ },
+ {
+  "name": "N016",
+  "verdict": "same",
+  "difference": "no difference",
+  "confidence": "high",
+  "reason": "D-F-Bb-Ab with D in the bass resolves to Eb; the reading and the label are identical."
+ },
+ {
+  "name": "N017",
+  "verdict": "same",
+  "difference": "no difference",
+  "confidence": "high",
+  "reason": "Bb-D-F over D3 in D minor; the reading and the label are identical."
+ },
+ {
+  "name": "N018",
+  "verdict": "wrong",
+  "difference": "same chord, another key",
+  "confidence": "high",
+  "reason": "F-A-C-Eb with Gb leads to Bb minor and back to F minor. C minor is not heard, and the chord acts as a dominant of Bb minor."
+ },
+ {
+  "name": "N019",
+  "verdict": "another hearing",
+  "difference": "another inversion",
+  "confidence": "low",
+  "reason": "Only D5 sounds, starting a solo run through Bb and G, so the bass is open: D may be taken as the lowest note, or the root position understood after F."
+ },
+ {
+  "name": "N020",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "F double sharp over D#3, A# and C# makes D#7, which resolves to G# minor at 245. The F# needed for an F#7 is contradicted."
+ },
+ {
+  "name": "N021",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "high",
+  "reason": "F3 is a passing bass note from G3 to Eb3 in G minor. No C chord with E natural over G sounds."
+ },
+ {
+  "name": "N022",
+  "verdict": "same",
+  "difference": "no difference",
+  "confidence": "high",
+  "reason": "A3-C#4 with C#5 decorated by B# in D major; the reading and the label are identical."
+ },
+ {
+  "name": "N023",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "high",
+  "reason": "A3 and C6 belong to an A minor chord; C natural is foreign to B7, and G# and G natural in the bass lead down to D7 in G."
+ },
+ {
+  "name": "N024",
+  "verdict": "less usual",
+  "difference": "other mode",
+  "confidence": "medium",
+  "reason": "The G chord first resolves to C with Eb4 (272), after Bb3 at the moment, so C minor is the closer key; E natural comes only at 274. Both labels treat the Bb3 as passing."
+ },
+ {
+  "name": "N025",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "high",
+  "reason": "G-Db-E-Bb sounds with G in the bass and C5 as an appoggiatura to B. A C7 or C major seventh over E in G major does not fit the Db."
+ },
+ {
+  "name": "N026",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "high",
+  "reason": "The octaves D-F#-A spell out the D major chord that arrives at 999, with E# and G# as neighbours. A is the fifth of D, and F# minor is not heard."
+ },
+ {
+  "name": "N027",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "medium",
+  "reason": "A3, D5 and F5 make a D minor chord; the B3 needed has already moved on. The line goes on towards A and E minor, not D minor."
+ },
+ {
+  "name": "N028",
+  "verdict": "same",
+  "difference": "no difference",
+  "confidence": "high",
+  "reason": "Ab-Bb-C-Bb-Ab run with E as a lower neighbour to F in E-flat; the reading and the label are identical."
+ },
+ {
+  "name": "N029",
+  "verdict": "less usual",
+  "difference": "seventh added",
+  "confidence": "medium",
+  "reason": "Only E, B and G# sound from 24.75 to 29.75. The D that would make the seventh comes at 30.25, so the plain triad is the usual label."
+ },
+ {
+  "name": "N030",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "high",
+  "reason": "The bass runs D-E-F#-G-A-B-C-C# from a D major chord to G7. C natural contradicts D major, and no F# minor chord is formed."
+ },
+ {
+  "name": "N031",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "high",
+  "reason": "D-E-F-E-D over D4 is a D minor chord with passing E. There is no G or B of a G7 at the moment."
+ },
+ {
+  "name": "N032",
+  "verdict": "wrong",
+  "difference": "same chord, another key",
+  "confidence": "high",
+  "reason": "G-B-D-F resolves straight to C major at 416.5 and again at 422.5. The piece is closing in C, with no F major."
+ },
+ {
+  "name": "N033",
+  "verdict": "less usual",
+  "difference": "same chord, another key",
+  "confidence": "medium",
+  "reason": "G#-A gives A a brief emphasis, but it follows a D major cadence and goes on to F, C# and D minor, so A is the dominant."
+ },
+ {
+  "name": "N034",
+  "verdict": "less usual",
+  "difference": "same chord, another key",
+  "confidence": "medium",
+  "reason": "D#-F#-A-C could be the leading-note seventh of E minor when it sounds, but it goes to A minor over E and then E7 and A minor."
+ },
+ {
+  "name": "N035",
+  "verdict": "less usual",
+  "difference": "another chord",
+  "confidence": "medium",
+  "reason": "F4 over Db3 with Bb4 and Ab4 starts the bar as Bb minor seventh. Eb and G take over only in the second half of the bar (82.5-83.75)."
+ },
+ {
+  "name": "N036",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "D6-C-Bb-A-G-F#-G outlines D7 going to G. The A natural and D natural rule out a G-flat chord."
+ },
+ {
+  "name": "N037",
+  "verdict": "less usual",
+  "difference": "root left out, another key",
+  "confidence": "medium",
+  "reason": "D2 is struck under F#-A-C, giving D7, and G minor over D follows at 26. B-flat major arrives only much later, at 41."
+ },
+ {
+  "name": "N038",
+  "verdict": "wrong",
+  "difference": "same chord, another key",
+  "confidence": "high",
+  "reason": "The octave run on D moves down to G at 70.25 and has C natural. D is the dominant of G here, not a tonic."
+ },
+ {
+  "name": "N039",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "high",
+  "reason": "Only D2 sounds, as the third of the Bb chord reached from F with Eb in the bass. No Eb major seventh is heard and Bb follows at 674."
+ },
+ {
+  "name": "N040",
+  "verdict": "wrong",
+  "difference": "same chord, another key",
+  "confidence": "medium",
+  "reason": "G and F with B2 below lead to C at 108.5, as its dominant. E minor is not the key on either side."
+ },
+ {
+  "name": "N041",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "high",
+  "reason": "The run Ab-G-F-Eb-D follows a full G7 over B natural and leads to C minor at 48. F-Ab-Cb in E-flat does not fit."
+ },
+ {
+  "name": "N042",
+  "verdict": "wrong",
+  "difference": "same chord, another key",
+  "confidence": "high",
+  "reason": "C-E-G-Bb resolves to F and the piece closes on C major. A-flat major is not heard as a key here."
+ },
+ {
+  "name": "N043",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "high",
+  "reason": "G#-B-D sounds, with F double sharp as a neighbour to G#. D natural contradicts an E major chord, and E is only a passing note."
+ },
+ {
+  "name": "N044",
+  "verdict": "wrong",
+  "difference": "same chord, another mode of the key",
+  "confidence": "medium",
+  "reason": "E7 over D resolves to A minor, with C natural in bass and melody (66, 67.25). A major is contradicted by those notes."
+ },
+ {
+  "name": "N045",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "high",
+  "reason": "The scale rises over an F-A-C chord in F major to A5 and C6. E diminished in D minor has no support in the harmony."
+ },
+ {
+  "name": "N046",
+  "verdict": "another hearing",
+  "difference": "same chord, another key",
+  "confidence": "medium",
+  "reason": "B in octaves continues the G chord, which gains F at 362 and resolves to C with Eb at 364. It can be heard as closing G or already as the dominant of C minor."
+ },
+ {
+  "name": "N047",
+  "verdict": "wrong",
+  "difference": "another inversion",
+  "confidence": "high",
+  "reason": "F3 and F4 are struck in octaves, so F is in the bass; A was the lowest note only at 368."
+ },
+ {
+  "name": "N048",
+  "verdict": "less usual",
+  "difference": "same chord, other mode",
+  "confidence": "medium",
+  "reason": "C natural at 51 hints at A minor, but C#5 (60) and E major with G# follow, within a movement in A major."
+ },
+ {
+  "name": "N049",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "high",
+  "reason": "C#7 with E# resolves to A4 and F#5, an F# minor chord. D# is absent until it passes at 546.7, and C# minor comes only later."
+ },
+ {
+  "name": "N050",
+  "verdict": "less usual",
+  "difference": "another inversion, another key",
+  "confidence": "medium",
+  "reason": "F-A-C-Eb runs down to Eb2 and resolves to D2 with Bb at 156, so it is the dominant of B-flat. G minor is confirmed only at 162, and C is a passing note."
+ },
+ {
+  "name": "N051",
+  "verdict": "same",
+  "difference": "no difference",
+  "confidence": "high",
+  "reason": "C#3 with E and A (Bb as a suspension) in D; the reading and the label are identical."
+ },
+ {
+  "name": "N052",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "high",
+  "reason": "G2-B-D-F-Ab spells the dominant of C minor over a G bass, leading to C minor at 100. B natural rules out the E-flat meaning and F minor."
+ }
+]

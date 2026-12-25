@@ -1,0 +1,176 @@
+N027: quartets-haydn-franz-joseph-op20-no2-4, measure 61, time 181 (quarter notes from the start)
+judging point: time 205 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: ii64
+chord to judge: viø2 in d (D minor), as a Roman numeral
+
+THE BEGINNING OF THE PIECE, its first 8 bars
+--- expert (main)
+m1          0.00   ?
+m2          3.00   C: I [CM]
+m2          4.50   C: ii6 [Dm]
+m3          6.00   C: I64 [CM]
+m3          7.50   C: ii [Dm]
+m4          9.00   C: V65 [GMm7]
+m4         10.50   C: I [CM]
+m5         13.50   C: IV [FM]
+m6         15.00   C: vi6 [Am]
+m6         16.50   C: V6/V [DM]
+m6         17.50   C: V [GM]
+m7         18.00   C: I6 [CM]
+m7         19.50   C: V7/V [DMm7]
+m8         21.00   C: V [GM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m1 0.5: G4
+  m1 1: G4
+  m1 1.5: G5
+  m1 2: F#5
+  m1 2.5: F5
+  m2 3: E5
+  m2 3.5: C5
+  m2 4: B4
+  m2 4.5: A4
+  m2 5: F4 [A4]
+  m2 5.5: F4 D5
+  m3 6: G4 [F4]
+  m3 6.5: G4 [G4]
+  m3 6.75: F4 [G4]
+  m3 7: E4 C5
+  m3 7.5: F4 [E4]
+  m3 8: D4 F5
+  m3 8.5: C4 F5
+  m4 9: B3 F5
+  m4 9.5: G5 [B3]
+  m4 9.75: F5 [B3]
+  m4 10: E5 [B3]
+  m4 10.25: D5 [B3]
+  m4 10.5: C4 E5
+  m4 11: C4 E4 [C4]
+  m4 11.25: F4 [C4]
+  m4 11.5: C4 E4 [C4]
+  m4 11.75: D4 [C4]
+  m5 12: C3 C4 C5
+  m5 12.5: D3 B4 [C4]
+  m5 13: E3 Bb4
+  m5 13.5: F3 A4
+  m5 14: A3 G4
+  m5 14.5: B3 F4
+  m6 15: C4 E4
+  m6 15.5: A3 C5 [E4]
+  m6 16: G3 A4 C5
+  m6 16.5: F#3 D4 [C5]
+  m6 17: D5 [F#3 D4]
+  m6 17.25: C5 [F#3 D4]
+  m6 17.5: G3 G4 B4
+  m7 18: C4 E4 [B4]
+  m7 18.5: A4 C5 [E4]
+  m7 19: G4 C5 [E4]
+  m7 19.5: D4 F#4 C5
+  m7 20: D5 [D4 F#4]
+  m7 20.25: C5 [D4 F#4]
+  m7 20.5: B4 [D4 F#4]
+  m7 20.75: A4 [D4 F#4]
+  m8 21: G4 B4
+  m8 21.5: G3 B3 [G4]
+  m8 21.75: C4 [G3 G4]
+  m8 22: G3 B3
+  m8 22.25: A3 [G3]
+  m8 22.5: G3 G4
+  m8 23: F#4 A4 [G3]
+  m8 23.5: F4 B4
+
+THE MUSIC AROUND THE MOMENT
+--- expert (main)
+m58       173.00   d: viio6/IV [F#d]
+m58       173.50   d: V65/VII [GMm7]
+m59       174.00   C: I [CM]
+m59       176.50   C: V7/IV [CMm7]
+m60       177.00   C: IV [FM]
+m60       178.50   C: V6 [GM]
+m60       179.00   C: I [CM]
+m60       179.50   C: iii64 [Em]
+m61       180.00   C: IV6 [FM]
+m61       180.50   C: viio [Bd]
+m61       181.00   C: ii64 [Dm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m58 173: A3 C5 F#5
+  m58 173.25: G4 [A3 F#5]
+  m58 173.5: B3 D5 F5
+  m58 173.75: G4 [B3 F5]
+  m59 174: C4 E5
+  m59 174.5: D4 C5 [C4 E5]
+  m59 175: E4 C5
+  m59 175.5: F4 E5 C6
+  m59 175.75: C5 [F4 C6]
+  m59 176: F5 B5 [F4]
+  m59 176.25: C5 [F4 B5]
+  m59 176.5: G5 Bb5 [F4]
+  m59 176.75: C5 [F4 Bb5]
+  m60 177: A5 [F4]
+  m60 177.5: D4 [F4 A5]
+  m60 178: C4 [F4 A5]
+  m60 178.5: B3 G5 [F4]
+  m60 179: C4 E4 [G5]
+  m60 179.5: B3 E5 [G5]
+  m61 180: A3 F5 [E5]
+  m61 180.5: B3 D5 [F5]
+  m61 180.75: C#5 [B3 F5]
+  m61 181: A3 D5 [F5]   <== the moment
+  m61 181.5: G#3 E5 [D5]
+  m61 182: A3 C5 [E5]
+  m61 182.5: G3 C5 [E5]
+  m62 183: F#3 D5 [C5]
+  m62 183.5: G3 B4 [D5]
+  m62 183.75: A4 [G3 D5]
+  m62 184: F#3 B4 [D5]
+  m62 184.5: E3 C5 [B4]
+  m62 185: F#3 A4 [C5]
+  m62 185.5: E3 A4 [C5]
+  m63 186: D#3 B4 [A4]
+  m63 186.5: E3 G4 [B4]
+  m63 187: D3 F#4 [B4]
+  m63 187.5: C3 E4 [B4]
+  m63 188: A4 [C3 E4]
+  m63 188.25: G#4 [C3 E4]
+  m63 188.5: A4 [C3 E4]
+  m64 189: B2 D#4 [A4]
+  m64 189.5: G4 B4 [B2 D#4]
+  m64 189.75: F#4 [B2 D#4 B4]
+  m64 190: E4 G4 B4 [B2]
+  m64 190.5: D#4 F#4 B5 [B2]
+  m64 190.75: B3 [B2 F#4 B5]
+  m64 191: C#3 E4 A#5 [F#4]
+  m64 191.25: B3 [C#3 F#4 A#5]
+  m64 191.5: D#3 F#4 A5
+  m64 191.75: B3 [D#3 A5]
+  m65 192: E3 G4 G5
+  m65 192.5: F#3 E5 [G4]
+  m65 193: G3 D5
+  m65 193.5: A3 C5
+  m65 194: F#4 A4 [A3 C5]
+  m65 194.5: E4 A4 F#5
+  m66 195: D#4 B4 [A4]
+  m66 195.5: B4 [D#4 B4]
+  m66 195.75: A4 [D#4 B4]
+  m66 196: E4 G4 E5
+  m66 196.5: C4 A4 [G4]
+  m66 197: F#4 A5 [C4]
+  m66 197.5: E4 A5 [C4]
+  m67 198: B3 D#4 A5
+  m67 198.5: B5 [B3 D#4]
+  m67 198.75: A5 [B3 D#4]
+  m67 199: G5 [B3 D#4]
+  m67 199.25: F#5 [B3 D#4]
+  m67 199.5: E4 G5
+  m67 200: E3 G4 [E4]
+  m67 200.25: A4 [E3 E4]
+  m67 200.5: E3 G4 [E4]
+  m67 200.75: F#4 [E3 E4]
+  m68 201: E4
+  m68 201.5: D#4 F#4 [E4]
+  m68 202: D4 G#4 [E4]
+  m68 202.5: C4 A4 [E4]
+  m68 203: B3 B4 [E4]
+  m68 203.5: A3 C5 [E4]
+  m69 204: G3 B4 [E4]
+  m69 204.5: E5 [G3 E4 B4]
+  m69 205: C4 E5 [B4]   (last onset heard by the judging point)

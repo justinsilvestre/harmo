@@ -1,0 +1,58 @@
+N024: early-choral-monteverdi-claudio-madrigals-book-3-20, measure 68, time 268 (quarter notes from the start)
+judging point: time 292 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c: V
+chord to judge: V in C (C major), as a Roman numeral
+
+THE BEGINNING OF THE PIECE, its first 8 bars
+--- expert (main)
+m1          0.00   g: v [Dm]
+m2          4.00   g: i [Gm]
+m4         12.00   g: iv [Cm]
+m6         20.00   g: bII [AbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m1 0: D3
+  m2 4: G3 D4
+  m3 8: G2 G3 G4
+  m3 10: F3 [G2 G4]
+  m4 12: C3 Eb3 G3 G4
+  m4 14: F4 [C3 Eb3 G3]
+  m5 16: C3 Eb3 C4 Eb4 G4
+  m5 18: Bb2 [Eb3 C4 Eb4 G4]
+  m6 20: Ab2 Eb3 C4 Eb4 C5
+  m6 22: Bb3 [Ab2 Eb3 Eb4 C5]
+  m7 24: Ab2 Eb3 Ab3 C4 C5
+  m7 26: G3 Bb4 [Ab2 Eb3 C4]
+  m8 28: Ab2 C3 F3 C4 Ab4
+  m8 30: Eb3 G4 [Ab2 C3 C4]
+
+THE MUSIC AROUND THE MOMENT
+--- expert (main)
+m66       260.00   g: I [GM]
+m68       268.00   c: V [GM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m66 260: G2 D3 G3 B3 D4
+  m66 261: D3 [G2 G3 B3 D4]
+  m66 262: D3 B3 D4 [G2 G3]
+  m67 264: G2 D3 G3 B3 D4
+  m67 265: G2 D3 B3 D4 [G3]
+  m67 266: G2 G3 B3 D4 [D3]
+  m67 267: G3 [G2 B3 D4]
+  m68 268: G2 D3 G3 Bb3 D4   <== the moment
+  m68 269: G2 [D3 G3 Bb3 D4]
+  m68 270: G2 D3 B3 D4 [G3]
+  m68 271: G3 [G2 D3 B3 D4]
+  m69 272: C3 G3 D4 Eb4
+  m69 273: D4 [C3 G3 Eb4]
+  m69 274: G3 E4 [C3 D4]
+  m69 275: C4 [C3 G3 E4]
+  m70 276: Bb2 Bb3 D4 F4
+  m71 280: Bb2 Bb3 D4 F4
+  m71 282: F3 [Bb2 Bb3 D4 F4]
+  m71 283: F3 [Bb2 Bb3 D4 F4]
+  m72 284: Bb2 F3 Bb3 D4
+  m72 285: Bb2 F3 Bb3 D4 [F3]
+  m72 286: Bb2 D3 F3 Bb3 D4
+  m73 288: Bb2 D3 F3 Bb3 D4
+  m73 289: Bb2 D3 F3 Bb3
+  m73 290: Ab2 Eb3 Ab3 C4 Eb4
+  m74 292: Ab2 Eb3 Ab3 C4 Eb4   (last onset heard by the judging point)

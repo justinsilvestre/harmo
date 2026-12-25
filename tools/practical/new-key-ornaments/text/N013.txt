@@ -1,0 +1,211 @@
+N013: variations-and-grounds-bach-johann-sebastian-partita-no2-bwv1004-5-chaconne, measure 235, time 706.25 (quarter notes from the start)
+judging point: time 730.25 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: d: V
+chord to judge: V/iv in a (A minor), as a Roman numeral
+
+THE BEGINNING OF THE PIECE, its first 8 bars
+--- expert (main)
+m0          0.00   d: i [Dm]
+m1          2.00   d: iiø2 [Edm7]
+m1          3.00   d: V65 [AMm7]
+m2          5.00   d: i [Dm]
+m2          6.00   d: VI [BbM]
+m3          8.00   d: iv [Gm]
+m3          9.00   d: i64 [Dm]
+m3         10.00   d: viio [C#d]
+m4         11.00   d: i [Dm]
+m5         14.00   d: iiø2 [Edm7]
+m5         15.00   d: V65 [AMm7]
+m6         17.00   d: i [Dm]
+m6         18.00   d: VI [BbM]
+m7         20.00   d: iv [Gm]
+m7         21.00   d: V7 [AMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m0 0: D4 F4 A4
+  m0 1.5: A4 [D4 F4]
+  m1 2: D4 G4 Bb4 E5
+  m1 3: C#4 G4 A4 E5
+  m1 4.5: E5 [C#4 G4 A4]
+  m2 5: D4 F4 A4 F5
+  m2 6: Bb3 F4 D5
+  m2 7.5: C5 [Bb3 F4]
+  m3 8: G3 G4 Bb4
+  m3 9: A3 F4 A4
+  m3 10: C#4 G4
+  m3 10.25: F4 [C#4]
+  m3 10.5: E4 [C#4]
+  m3 10.75: F4 [C#4]
+  m4 11: D4 G4
+  m4 11.25: E4 [D4]
+  m4 11.5: F4
+  m4 11.75: D4
+  m4 12: D4 F4 A4
+  m4 13.5: A4 [D4 F4]
+  m5 14: D4 G4 Bb4 E5
+  m5 15: C#4 G4 A4 E5
+  m5 16.5: E5 [C#4 G4 A4]
+  m6 17: D4 F4 A4 F5
+  m6 18: Bb3 F4 D5
+  m6 19.5: D5 [Bb3 F4]
+  m7 20: G3 E4 D5 Bb5
+  m7 21: A3 E4 C#5 A5
+  m7 21.75: G5
+  m7 21.875: F5
+  m7 22: G5
+  m7 22.75: E5
+
+THE MUSIC AROUND THE MOMENT
+--- expert (main)
+m234      701.00   d: VI7 [BbMM7]
+m235      704.00   d: V [AM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m233 698.25: A4
+  m233 698.5: G4
+  m233 698.75: A4
+  m233 699: F#4
+  m233 699.25: A4
+  m233 699.5: F4
+  m233 699.75: A4
+  m233 700: E4
+  m233 700.25: A4
+  m233 700.5: Eb4
+  m233 700.75: A4
+  m234 701: Bb3 D4
+  m234 701.25: A4
+  m234 701.5: E4
+  m234 701.75: A4
+  m234 702: F4
+  m234 702.25: A4
+  m234 702.5: F#4
+  m234 702.75: A4
+  m234 703: G4
+  m234 703.25: A4
+  m234 703.5: G#4
+  m234 703.75: A4
+  m235 704: A3 A4
+  m235 704.25: A4
+  m235 704.5: B3 A4
+  m235 704.75: A4
+  m235 705: C4 A4
+  m235 705.25: A4
+  m235 705.5: C#4 A4
+  m235 705.75: A4
+  m235 706: D4 B4
+  m235 706.25: A4   <== the moment
+  m235 706.5: E4 C#5
+  m235 706.75: A4
+  m236 707: F4 D5
+  m236 707.25: A4
+  m236 707.5: D4 C5
+  m236 707.75: A4
+  m236 708: G4 Bb4
+  m236 708.25: A4
+  m236 708.5: F4 Bb4
+  m236 708.75: A4
+  m236 709: E4 Bb4
+  m236 709.25: A4
+  m236 709.5: D4 Bb4
+  m236 709.75: A4
+  m237 710: E4 Bb4
+  m237 710.25: A4
+  m237 710.5: C4 Bb4
+  m237 710.75: A4
+  m237 711: F4 A4
+  m237 711.25: A4
+  m237 711.5: E4 A4
+  m237 711.75: A4
+  m237 712: D4 A4
+  m237 712.25: A4
+  m237 712.5: C4 A4
+  m237 712.75: A4
+  m238 713: D4 A4
+  m238 713.25: A4
+  m238 713.5: B3 A4
+  m238 713.75: A4
+  m238 714: E4 G4
+  m238 714.25: A4
+  m238 714.5: D4 G4
+  m238 714.75: A4
+  m238 715: C#4 G4
+  m238 715.25: A4
+  m238 715.5: B3 G4
+  m238 715.75: A4
+  m239 716: C#4 G4
+  m239 716.25: A4
+  m239 716.5: C#4 E4
+  m239 716.75: A4
+  m239 717: C#4 A4
+  m239 717.25: A4
+  m239 717.5: A3 G4
+  m239 717.75: A4
+  m239 718: B3 F4
+  m239 718.25: A4
+  m239 718.5: C#4 E4
+  m239 718.75: A4
+  m240 719: D4 F4
+  m240 719.25: A4
+  m240 719.5: D4
+  m240 719.667: F4
+  m240 719.833: A4
+  m240 720: F4
+  m240 720.167: A4
+  m240 720.333: D5
+  m240 720.5: A4
+  m240 720.667: D5
+  m240 720.833: F5
+  m240 721: Bb4
+  m240 721.167: D5
+  m240 721.333: G5
+  m240 721.5: G4
+  m240 721.667: D5
+  m240 721.833: Bb5
+  m241 722: E4
+  m241 722.167: C5
+  m241 722.333: Bb5
+  m241 722.5: C4
+  m241 722.667: E4
+  m241 722.833: G4
+  m241 723: E4
+  m241 723.167: G4
+  m241 723.333: C5
+  m241 723.5: G4
+  m241 723.667: C5
+  m241 723.833: E5
+  m241 724: A4
+  m241 724.167: C5
+  m241 724.333: F5
+  m241 724.5: F4
+  m241 724.667: C5
+  m241 724.833: A5
+  m242 725: D4
+  m242 725.167: Bb4
+  m242 725.333: A5
+  m242 725.5: Bb3
+  m242 725.667: D4
+  m242 725.833: F4
+  m242 726: D4
+  m242 726.167: F4
+  m242 726.333: Bb4
+  m242 726.5: F4
+  m242 726.667: Bb4
+  m242 726.833: D5
+  m242 727: G4
+  m242 727.167: Bb4
+  m242 727.333: Eb5
+  m242 727.5: Eb4
+  m242 727.667: Bb4
+  m242 727.833: G5
+  m243 728: E4
+  m243 728.167: C#5
+  m243 728.333: Bb5
+  m243 728.5: F4
+  m243 728.667: D5
+  m243 728.833: A5
+  m243 729: G4
+  m243 729.167: E5
+  m243 729.333: G5
+  m243 729.5: G#4
+  m243 729.667: D5
+  m243 729.833: F5
+  m243 730: A4
+  m243 730.167: D5   (last onset heard by the judging point)

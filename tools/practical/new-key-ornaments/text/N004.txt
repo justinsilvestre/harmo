@@ -1,0 +1,177 @@
+N004: quartets-beethoven-ludwig-van-op018-no4-2, measure 191, time 286 (quarter notes from the start)
+judging point: time 310 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: I
+chord to judge: V7/V in d (D minor), as a Roman numeral
+
+THE BEGINNING OF THE PIECE, its first 8 bars
+--- expert (main)
+m1          0.00   C: V [GM]
+m2          1.50   C: I [CM]
+m4          4.50   C: V6 [GM]
+m5          6.00   C: I [CM]
+m5          7.00   C: vi6 [Am]
+m6          7.50   G: V [DM]
+m6          8.50   G: V7 [DMm7]
+m7          9.00   G: I [GM]
+m8         10.50   G: IV6 [CM]
+m8         11.00   G: IV [CM]
+m8         11.50   G: ii [Am]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m1 0: G4
+  m1 0.5: G4
+  m1 1: G4
+  m2 1.5: C5
+  m2 2: C5
+  m2 2.5: C5
+  m2 2.75: B4
+  m3 3: A4
+  m3 3.25: G4
+  m3 3.5: F4
+  m3 3.75: E4
+  m3 4: D4
+  m3 4.25: C4
+  m4 4.5: B3
+  m4 5: D4
+  m4 5.5: G4
+  m5 6: E4
+  m5 6.5: C4
+  m5 7: A4
+  m6 7.5: D4 [A4]
+  m6 8: D4 F#4
+  m6 8.5: D4 C5
+  m7 9: G4 [C5]
+  m7 9.25: B4 [G4]
+  m7 9.5: G4 A4
+  m7 9.75: G4 [G4]
+  m7 10: G4 A4
+  m7 10.25: F4 B4
+  m8 10.5: E4 C5
+  m8 10.75: D4 D5
+  m8 11: C4 E5
+  m8 11.25: B3 C5
+  m8 11.5: A3 E5
+  m8 11.75: G3 C5
+
+THE MUSIC AROUND THE MOMENT
+--- expert (main)
+m186      278.00   C: V7 [GMm7]
+m186      278.50   C: I64 [CM]
+m187      279.00   C: V7 [GMm7]
+m188      280.50   C: I64 [CM]
+m188      281.00   C: V7 [GMm7]
+m188      281.50   C: I64 [CM]
+m189      282.00   C: V7 [GMm7]
+m191      285.00   C: I [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m186 278: B3 D5 F5 [G3]
+  m186 278.5: C4 C5 E5 [G3]
+  m187 279: G2 F4 B4 D6
+  m187 279.5: G3 [D6]
+  m187 280: D4 F5 B5 [G3]
+  m187 280.25: A5 [G3 D4 F5]
+  m187 280.375: B5 [G3 D4 F5]
+  m188 280.5: C4 E5 C6 [G3]
+  m188 281: B3 D5 F5 [G3]
+  m188 281.5: C4 C5 E5 [G3]
+  m189 282: G2 F4 B4 D6
+  m189 282.5: G3 D4 F5 [D6]
+  m189 283: G3 D4 F5 B5
+  m189 283.25: A5 [G3 D4 F5]
+  m189 283.375: B5 [G3 D4 F5]
+  m190 283.5: G3 B4 D5 F6
+  m190 284.5: G4
+  m191 285: E5
+  m191 285.25: D#5
+  m191 285.5: E5
+  m191 285.75: F5
+  m191 286: E5   <== the moment
+  m191 286.25: D5
+  m192 286.5: A4 C#5
+  m192 286.75: G#4 [C#5]
+  m192 287: A4 C#5
+  m192 287.25: Bb4 [C#5]
+  m192 287.5: A4 C#5
+  m192 287.75: G4 [C#5]
+  m193 288: F#4 D5
+  m193 288.25: C#5 [F#4]
+  m193 288.5: F#4 D5
+  m193 288.75: E5 [F#4]
+  m193 289: F#4 D5
+  m193 289.25: C5 [F#4]
+  m194 289.5: G4 B4
+  m194 289.75: F#4 [B4]
+  m194 290: G4 B4
+  m194 290.25: A4 [B4]
+  m194 290.5: G4 B4
+  m194 290.75: F4 [B4]
+  m195 291: E4 C5
+  m195 291.25: G4 [C5]
+  m195 291.5: E4 C6
+  m195 291.75: G4 [C6]
+  m195 292: C5 [C6]
+  m195 292.25: E4 B5
+  m196 292.5: F4 B5
+  m196 292.75: C5 [B5]
+  m196 293: F4 A5
+  m196 293.25: C5 [A5]
+  m196 293.5: E4 [A5]
+  m196 293.75: C5 G5
+  m197 294: D4 G5
+  m197 294.25: B4 F#5
+  m197 294.5: D4 F#5
+  m197 294.75: B4 F5
+  m197 295: C4 F5
+  m197 295.25: C5 E5
+  m198 295.5: G3 G5
+  m198 295.75: G4 [G5]
+  m198 295.875: E5 [G4]
+  m198 296: F#4 D5
+  m198 296.25: G4 [D5]
+  m198 296.5: B4
+  m198 296.75: D5
+  m199 297: E4 G5
+  m199 297.25: D#4 F#5
+  m199 297.5: E4 G5
+  m199 297.75: F4 A5
+  m199 298: E4 G5
+  m199 298.25: D4 F5
+  m200 298.5: A3 C#4 E5 A5
+  m200 298.75: G#5 [A3 C#4 E5]
+  m200 299: A3 C#4 E5 A5
+  m200 299.25: Bb5 [A3 C#4 E5]
+  m200 299.5: A3 C#4 E5 A5
+  m200 299.75: G5 [A3 C#4 E5]
+  m201 300: D3 D4 F5
+  m201 300.25: C#4 E5 [D3 F5]
+  m201 300.5: D4 F5
+  m201 300.75: E4 G5
+  m201 301: D4 F5
+  m201 301.25: C4 E5
+  m202 301.5: G3 B3 D5 G5
+  m202 301.75: F#5 [G3 B3 D5]
+  m202 302: G3 B3 D5 G5
+  m202 302.25: A5 [G3 B3 D5]
+  m202 302.5: G3 B3 D5 G5
+  m202 302.75: F5 [G3 B3 D5]
+  m203 303: C3 C4 E5
+  m203 303.25: B4 D#5 [C3 E5]
+  m203 303.5: C5 E5
+  m203 303.75: D5 F5
+  m203 304: C5 E5
+  m203 304.25: B4 D5
+  m204 304.5: A4 C5 C6
+  m204 304.75: G#4 C5 B5
+  m204 305: A4 C5 C6
+  m204 305.25: B4 C5 D6
+  m204 305.5: A4 C5 C6
+  m204 305.75: G4 C5 Bb5
+  m205 306: F4 C5 A5
+  m205 306.25: E4 C#5 G5
+  m205 306.5: D4 D5 F5
+  m205 306.75: C4 A4 E5
+  m205 307: B3 B4 D5
+  m205 307.25: A3 F#4 C5
+  m206 307.5: G3 G4 B4
+  m206 308: A3 G4 C5
+  m207 309: B3 G4 D5
+  m207 309.5: C4 G4 E5   (last onset heard by the judging point)
