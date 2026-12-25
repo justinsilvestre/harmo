@@ -183,7 +183,7 @@ test("each moment's questions are headed as a teacher would ask them", () => {
     chorale007: ["Tonic six-four or dominant?"],
     pivot: ["Mediant or dominant?"],
     suspension: ["Supertonic seventh or subdominant?"],
-    applied: ["Dominant seventh or leading-tone chord?", "Does the chord change at m. 6, beat 1?"],
+    applied: ["Dominant seventh or supertonic?", "Does the chord change at m. 6, beat 1?"],
     change: ["Leading-tone chord or supertonic?", "Does the chord change at m. 13, beat 1?"],
   });
 });

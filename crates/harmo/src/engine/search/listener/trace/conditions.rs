@@ -7,6 +7,7 @@ use super::record::{Fate, Settle};
 use crate::engine::search::audit::Outcome;
 use crate::engine::search::listener::chord::NoEntry;
 use crate::offers::evidence::notes::{BassHeard, Lacking};
+use crate::offers::offer::common_chord::Pivot;
 use crate::offers::offer::pool::reasons::{LeftOut, Offered};
 use crate::offers::offered::reasons::{LetIn, NotOffered, Question};
 use crate::rules::chord::condition::Ruled;
@@ -849,10 +850,25 @@ fn of_question(question: Question) -> Condition {
             code,
         ),
         Question::ParallelMode => PARALLEL_MODE,
-        Question::CommonChord => condition(
-            "a common chord is named in the new key once that key's sign is heard within the look-ahead",
+        Question::CommonChord(Pivot::ToKeyArea) => condition(
+            "a chord of both keys is named in the new key too where the music turns to that key and stays in it, and nothing \
+             before the turn tells the old key from the new one",
             Basis::Decision(6),
             Some("KPA p. 304"),
+            code,
+        ),
+        Question::CommonChord(Pivot::BeforeSign) => condition(
+            "a chord of both keys that is the other key's tonic, ii or IV is named in that key too where the next chord turns \
+             to that key and its tonic follows",
+            Basis::Decision(6),
+            Some("ASC p. 250"),
+            code,
+        ),
+        Question::CommonChord(Pivot::AfterTonic) => condition(
+            "a chord of both keys is named in the other key too after that key's tonic has been heard, as long as no chord or \
+             note has shown a return to the key held",
+            Basis::Decision(6),
+            Some("B&S p. 386"),
             code,
         ),
     }

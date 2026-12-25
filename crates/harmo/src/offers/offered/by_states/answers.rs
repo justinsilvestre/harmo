@@ -34,7 +34,7 @@ pub fn open_answers(
         (dominant_spelling(heard, holder, &label), Question::Dominant),
         (parallel_mode(heard, holder, &label), Question::ParallelMode),
     ];
-    let pivots = pivots.into_iter().map(|pivot| (Some(pivot), Question::CommonChord));
+    let pivots = pivots.into_iter().map(|(label, why)| (Some(label), Question::CommonChord(why)));
     answers.into_iter().chain(pivots).filter_map(|(answer, question)| Some((answer?, question))).collect()
 }
 

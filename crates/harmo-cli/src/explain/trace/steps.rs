@@ -12,7 +12,7 @@ use harmo::engine::search::listener::trace::{
 };
 use harmo::offers::evidence::notes::{BassHeard, Lacking};
 use harmo::offers::offer::pool::reasons::{LeftOut, Offered};
-use harmo::offers::offered::reasons::{LetIn, NotOffered};
+use harmo::offers::offered::reasons::{LetIn, NotOffered, Question};
 use harmo::pitch::Tpc;
 use harmo::rules::chord::condition::Ruled;
 use harmo::rules::chord::condition::stated::Missing;
@@ -1618,6 +1618,12 @@ fn offering(traced: &Traced, record: &Record, music: Music, is_offered: bool) ->
         let clause = match why {
             LetIn::Held(offered) => {
                 held_clause(offered, (&target.reading, target.at), (&at, &until, who), music)
+            }
+            LetIn::Answer { question: Question::CommonChord(_), .. } => {
+                format!(
+                    "it is the other answer to a question the music leaves open: {}",
+                    c::of_let_in(why).says
+                )
             }
             LetIn::Answer { .. } => "it is the other answer to a question the music leaves open".to_string(),
         };

@@ -19,6 +19,7 @@ use super::key_to_come::{Keys, begins_chord, other_key};
 use crate::engine::fast_hash::FastHashSet;
 use crate::engine::model::KeyHypothesisId;
 use crate::heard::Heard;
+use crate::offers::offer::common_chord::Pivot;
 use crate::offers::told::histories_before;
 use crate::pitch::Tpc;
 use crate::rules::key::sign::tells_old_key;
@@ -152,15 +153,22 @@ fn has_function(chord: Chord, key: Key) -> bool {
 }
 
 impl Futures {
-    /// Returns the keys other than `key` in which the chord of a hypothesis, heard in `key`, is part of an extended tonicization.
-    pub fn keys_tonicized_around(&self, heard: &Heard, (hypothesis, key): (KeyHypothesisId, Key)) -> Keys {
+    /// Returns the keys other than `key` in which the chord of a hypothesis, heard in `key`, is part of an extended tonicization,
+    /// with whether it leads into the key's sign or follows its tonic.
+    pub fn keys_tonicized_around(
+        &self,
+        heard: &Heard,
+        (hypothesis, key): (KeyHypothesisId, Key),
+    ) -> Vec<(Key, Pivot)> {
         let chord = heard.segment(hypothesis).heard.chord;
         let kept = heard.shared_pools().keys_kept(heard);
         let areas = kept.areas_before(hypothesis).with(self.areas_through(hypothesis));
         let after = kept.after_tonic(hypothesis).filter(|other| has_function(chord, other));
         let before =
             self.keys_led_into(heard, (hypothesis, key)).filter(|other| leads_to_dominant(chord, other));
-        after.with(before).filter(|other| other != key && areas.holds(other))
+        let before = before.keys().map(|other| (other, Pivot::BeforeSign));
+        let after = after.keys().map(|other| (other, Pivot::AfterTonic));
+        before.chain(after).filter(|&(other, _)| other != key && areas.holds(other)).collect()
     }
 
     /// Returns the keys to which the music turns at the chord after that of a hypothesis heard in `key`, and whose tonic follows

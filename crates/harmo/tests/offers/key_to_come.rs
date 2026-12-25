@@ -36,7 +36,7 @@ fn is_heard_again_in_g(progression: &[Notes], now: usize) -> bool {
     let mut held =
         pool.read_hypotheses().filter(|(_, label)| label.key == c && label.figure() == "I").peekable();
     assert!(held.peek().is_some(), "the chord is heard as I in C");
-    held.any(|(hypothesis, _)| pool.keys_to_come(&heard, hypothesis, c).contains(&g))
+    held.any(|(hypothesis, _)| pool.keys_to_come(&heard, hypothesis, c).iter().any(|&(key, _)| key == g))
 }
 
 /// "C (I = IV)" before the chord with F♯ that signals the modulation (Kostka, Payne and Almén 2023, p. 304, example 18-4).

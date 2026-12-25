@@ -2,6 +2,7 @@
 
 use crate::engine::decision::Reason;
 use crate::offers::offer::COMMON_CHORD_BEFORE_SIGN;
+use crate::offers::offer::common_chord::Pivot;
 use crate::offers::offer::filter::Unheard;
 use crate::offers::offer::pool::reasons::{LeftOut, Offered};
 use crate::offers::offered::left_behind::LeftBehind;
@@ -42,8 +43,8 @@ pub enum Question {
     Dominant,
     /// Whether a chord borrowed from the parallel minor is heard in that key.
     ParallelMode,
-    /// Whether a common chord belongs to the key that the music turns to next.
-    CommonChord,
+    /// Whether a common chord belongs to another key that the music turns to, with why it may.
+    CommonChord(Pivot),
 }
 
 /// Why a reading that a hypothesis gives, or an answer to a question it leaves open, is not offered.
@@ -97,7 +98,7 @@ impl Reason for Question {
             Question::LocalTonic => "open.local_tonic",
             Question::Dominant => "open.dominant",
             Question::ParallelMode => "open.parallel_mode",
-            Question::CommonChord => COMMON_CHORD_BEFORE_SIGN,
+            Question::CommonChord(_) => COMMON_CHORD_BEFORE_SIGN,
         }
     }
 }

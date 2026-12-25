@@ -7,6 +7,7 @@ use crate::engine::search::listener::trace;
 use crate::heard::Heard;
 use crate::offers::config::OfferConfig;
 use crate::offers::evidence::notes::chord_span;
+use crate::offers::offer::common_chord::Pivot;
 use crate::theory::key::Key;
 use crate::theory::label::Label;
 use chord_bass::Basses;
@@ -248,14 +249,18 @@ impl OfferPool {
     }
 
     /// With futures, the keys other than `key` in which the chord that a history of the pool hears in `key` may be heard again
-    /// (`Futures::keys_to_come`), or is part of an extended tonicization (`Futures::keys_tonicized_around`).
-    pub fn keys_to_come(&self, heard: &Heard, hypothesis: KeyHypothesisId, key: Key) -> Vec<Key> {
+    /// (`Futures::keys_to_come`), or is part of an extended tonicization (`Futures::keys_tonicized_around`), each once, with why.
+    pub fn keys_to_come(&self, heard: &Heard, hypothesis: KeyHypothesisId, key: Key) -> Vec<(Key, Pivot)> {
         let futures = self.futures.as_ref();
         futures.map_or(vec![], |futures| {
             let around = futures.keys_tonicized_around(heard, (hypothesis, key));
-            let mut keys = futures.keys_to_come(heard, (hypothesis, key));
-            let tonicized: Vec<Key> = around.keys().filter(|other| !keys.contains(other)).collect();
-            keys.extend(tonicized);
+            let to_come = futures.keys_to_come(heard, (hypothesis, key));
+            let mut keys: Vec<_> = to_come.into_iter().map(|other| (other, Pivot::ToKeyArea)).collect();
+            for (other, why) in around {
+                if !keys.iter().any(|&(found, _)| found == other) {
+                    keys.push((other, why));
+                }
+            }
             keys
         })
     }

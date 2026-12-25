@@ -18,6 +18,17 @@ use crate::theory::diatonic::is_diatonic;
 use crate::theory::key::Key;
 use crate::theory::label::Label;
 
+/// Why a common chord is named in another key than the one it is heard in.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Pivot {
+    /// The music turns to the key and goes on in it until it is a key area (`offer::pool::key_to_come`).
+    ToKeyArea,
+    /// The chord leads into the sign of a key whose tonic follows (`offer::pool::extended_tonicization`).
+    BeforeSign,
+    /// The key's tonic has been heard, and nothing has told the key held from it since.
+    AfterTonic,
+}
+
 /// How near the moment, in quarter notes, a single history must hear the other key for a reading of its chord in that key to be
 /// offered (`common_chord_reading`). Along the futures no distance is set.
 const PIVOT_WINDOW: f64 = 8.0;
@@ -51,21 +62,24 @@ pub fn common_chord_reading(heard: &Heard, (holder, first): &(KeyHypothesisId, L
 
 /// Returns the chord of a reading of the pool named in each key to come in which it may be heard again: a key that a future of
 /// the holder's history turns to and goes on in, before the key of the reading is heard again (`offer::pool::key_to_come`), and
-/// to which the moment's chord belongs as it does to its own.
+/// to which the moment's chord belongs as it does to its own; and in each key that it is part of an extended tonicization of
+/// (`offer::pool::extended_tonicization`). Each comes with why it is named so.
 pub fn common_chord_readings(
     heard: &Heard,
     pool: &OfferPool,
     (holder, first): &(KeyHypothesisId, Label),
-) -> Vec<Label> {
+) -> Vec<(Label, Pivot)> {
     if !pool.has_futures() {
-        return common_chord_reading(heard, &(*holder, *first)).into_iter().collect();
+        let reading = common_chord_reading(heard, &(*holder, *first));
+        return reading.map(|label| (label, Pivot::ToKeyArea)).into_iter().collect();
     }
     let chord = with_seventh_sounding(Chord::new(first.root, first.quality), &heard.slices()[heard.now()]);
     if first.tonicized.is_some() || !is_diatonic(chord, first.key) {
         return Vec::new();
     }
     let keys = pool.keys_to_come(heard, *holder, first.key).into_iter();
-    keys.filter(|&key| is_diatonic(chord, key)).map(|key| named_in(first, key)).collect()
+    let common = keys.filter(|&(key, _)| is_diatonic(chord, key));
+    common.map(|(key, why)| (named_in(first, key), why)).collect()
 }
 
 /// Returns the seventh chord on a triad whose seventh sounds in the slice, spelled as the chord spells it, or the
