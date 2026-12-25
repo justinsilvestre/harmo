@@ -1,0 +1,75 @@
+K008: openscore-liedercorpus-schubert-franz-schwanengesang-d-957-07-abschied, measure 58, time 229.5 (quarter notes from the start)
+judging point: time 253.5 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: V7
+chord to judge: IV in f (F minor), as a Roman numeral
+
+=== openscore-liedercorpus-schubert-franz-schwanengesang-d-957-07-abschied around 229.5
+--- expert (main)
+m57       224.00   Eb: ii [Fm]
+m58       228.00   Eb: V7 [BbMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m56 221.5: C4 Eb4
+  m56 222: C4 Eb4 Bb4
+  m56 222.5: C4 Eb4 Ab4
+  m56 223: Ab2 C4 Eb4 G4
+  m56 223.5: Ab2 C4 Eb4 Ab4
+  m57 224: F2 Ab4
+  m57 224.5: C4 F4
+  m57 225: F3 C5
+  m57 225.5: C4 F4
+  m57 226: F2 Ab4
+  m57 226.5: C4 F4
+  m57 227: F1 F2 Ab4 C5 Ab5
+  m57 227.5: Ab1 Ab2 Ab4 C5 F5
+  m58 228: Bb1 Eb5
+  m58 228.5: F4 Ab4
+  m58 229: Bb2 D5
+  m58 229.5: F4 Ab4   <== the moment
+  m58 230: Bb1 C5
+  m58 230.5: F4 Ab4
+  m58 231: Bb2 D5
+  m58 231.5: F4 Ab4 Bb4
+  m59 232: Eb2 Eb5
+  m59 232.5: G4 Bb4 [Eb5]
+  m59 233: Eb3 Bb4 [Eb5]
+  m59 233.5: Eb4 G4 [Eb5]
+  m59 234: G4 [Eb5]
+  m59 234.5: Bb3 Eb4 [Eb5]
+  m59 235: Eb2 Eb4
+  m59 235.5: Eb2 G3 Bb3 G4
+  m60 236: Eb2 Eb4 G4
+  m60 236.5: G3 Bb3 [G4]
+  m60 237: Eb3 Eb4 F4
+  m60 237.5: Bb3 Db4 G4
+  m60 238: Eb2 Eb4 Ab4
+  m60 238.5: Ab3 C4 [Ab4]
+  m60 239: Eb3 Eb4 Bb4
+  m60 239.5: F3 Ab3 C5
+  m61 240: Eb2 Eb4 Bb4
+  m61 240.5: G3 Bb3 [Bb4]
+  m61 241: Eb3 G4 [Bb4]
+  m61 241.5: Bb3 Eb4 [Bb4]
+  m61 242: Bb4
+  m61 242.5: Eb4 G4
+  m61 243: Bb1 Eb5
+  m61 243.5: Bb1 G4 Bb4
+  m62 244: Bb1 Bb4 G5
+  m62 244.5: Bb4 Eb5 [Bb4]
+  m62 245: Bb2 Eb5 [Bb4]
+  m62 245.5: G4 Bb4 [Bb4]
+  m62 246: Bb1 F5 [Bb4]
+  m62 246.5: Ab4 C5 [Bb4]
+  m62 247: Bb2 D5 [Bb4]
+  m62 247.5: F4 Bb4 [Bb4]
+  m63 248: Eb2 Eb5 [Bb4]
+  m63 248.5: G4 Bb4 [Bb4]
+  m63 249: Eb3 Bb4
+  m63 249.5: Eb4 G4
+  m63 250: G4
+  m63 250.5: Bb3 Eb4
+  m63 251: Bb1 Eb4
+  m63 251.5: Bb1 G3 Bb3 [Eb4]
+  m64 252: Bb1 D4 F4
+  m64 252.5: Ab3 Bb3 [D4]
+  m64 253: Bb2 D4 Bb4
+  m64 253.5: Ab3 Bb3 Bb4   (last onset heard by the judging point)

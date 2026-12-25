@@ -1,0 +1,85 @@
+K030: piano-sonatas-beethoven-ludwig-van-op054-1, measure 62, time 186 (quarter notes from the start)
+judging point: time 210 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: f: V
+chord to judge: IV64 in C (C major), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op054-1 around 186
+--- expert (main)
+m60       178.00   f: iv6 [Bbm]
+m61       181.00   f: It6 [BIt+6]
+m62       184.00   f: V [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m60 178: Bb3 F4 Bb4
+  m60 178.333: Eb3 [Bb3 F4 Bb4]
+  m60 178.667: C3 [Eb3 Bb3 F4 Bb4]
+  m60 179: Db3
+  m61 181: B3 F4 B4
+  m61 181.333: Eb2 [B3 F4 B4]
+  m61 181.667: C2 [Eb2 B3 F4 B4]
+  m61 182: Db2
+  m62 184: C2 C4 E4 C5
+  m62 184.333: Db4 [C2]
+  m62 184.667: B3 [C2 Db4]
+  m62 185: C4
+  m62 185.333: Db5
+  m62 185.667: B4 [Db5]
+  m62 186: C5   <== the moment
+  m62 186.333: Db6
+  m62 186.667: B5 [Db6]
+  m63 187: C6
+  m63 187.333: Db6
+  m63 187.667: B5 [Db6]
+  m63 188: C6
+  m63 188.333: Db6
+  m63 188.667: B5 [Db6]
+  m63 189: C6
+  m63 189.333: Db6
+  m63 189.667: B5 [Db6]
+  m64 190: C6
+  m64 192: C6
+  m64 192.333: Db6
+  m64 192.667: B5 [Db6]
+  m65 193: C6
+  m65 195: C6
+  m65 195.333: Db6
+  m65 195.667: B5 [Db6]
+  m66 196: C2 C6
+  m66 196.333: Db2 [C6]
+  m66 196.667: B1 [Db2 C6]
+  m66 197: C2
+  m66 197.333: Db2
+  m66 197.667: B1 [Db2]
+  m66 198: C2
+  m66 198.333: Db2
+  m66 198.667: B1 [Db2]
+  m67 199: C2
+  m67 199.333: Db2
+  m67 199.667: B1 [Db2]
+  m67 200: C2
+  m67 200.333: Db2
+  m67 200.667: B1 [Db2]
+  m67 201: C2
+  m67 201.333: D2
+  m67 201.667: B1 [D2]
+  m68 202: C2
+  m68 202.333: D2
+  m68 202.667: B1 [D2]
+  m68 203: C2
+  m68 203.333: D2
+  m68 203.667: B1 [D2]
+  m68 204: C2
+  m68 204.333: D2
+  m68 204.667: A1 [D2]
+  m69 205: Bb1
+  m69 205.333: C2
+  m69 205.667: A1 [C2]
+  m69 206: Bb1
+  m69 206.333: D2
+  m69 206.667: C2 [D2]
+  m69 207: Bb1 C3
+  m69 207.333: A1 [C3]
+  m69 207.667: G1 [A1 C3]
+  m69 207.75: E3 [G1]
+  m70 208: F1 F2 A2 F3
+  m70 209: G1 Bb2 [F2 F3]
+  m70 210: C4   (last onset heard by the judging point)

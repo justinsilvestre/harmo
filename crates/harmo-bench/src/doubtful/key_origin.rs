@@ -133,9 +133,8 @@ fn role(heard: &Heard, hypothesis: KeyHypothesisId, tonic: Tpc) -> Role {
     }
 }
 
-/// How many frames after a moment `KeyOrigin::offered_soon` looks: the eight quarter notes within which a common chord is named
-/// in the key to come (`harmo::offers::offer::common_chord::PIVOT_WINDOW`).
-const SOON: usize = (harmo::offers::offer::common_chord::PIVOT_WINDOW / FRAME) as usize;
+/// How many frames after a moment `KeyOrigin::offered_soon` looks: two bars, eight quarter notes.
+const SOON: usize = (8.0 / FRAME) as usize;
 
 /// Finds which readings are in a key that is held by an interpretation and offered soon after, given all those of a piece in time
 /// order.

@@ -1,0 +1,108 @@
+K027: piano-sonatas-beethoven-ludwig-van-op054-1, measure 39, time 117 (quarter notes from the start)
+judging point: time 141 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Ab: I6
+chord to judge: V64 in Ab (A-flat major), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op054-1 around 117
+--- expert (main)
+m37       109.00   C: V7 [GMm7]
+m38       112.00   C: I [CM]
+m39       115.00   Ab: I6 [AbM]
+m39       116.00   Ab: ii [Bbm]
+m39       117.00   Ab: I6 [AbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m37 109: G2 B4 B5
+  m37 109.333: G2 A4 A5
+  m37 109.667: A2 G4 G5
+  m37 110: B2 F4 F5
+  m37 110.333: C3 E4 E5
+  m37 110.667: D3 D4 D5
+  m37 111: E3 C4 C5
+  m37 111.333: F3 D4 D5
+  m37 111.667: G3 B3 B4
+  m38 112: C3 C4 C5
+  m38 112.333: D3 [C3]
+  m38 112.667: B2
+  m38 113: C3
+  m38 114: Eb2 Eb3
+  m38 114.333: Eb3 Eb4
+  m38 114.667: D3 D4
+  m39 115: Eb3 Eb4
+  m39 115.333: Db3 Db4
+  m39 115.667: C3 C4
+  m39 116: Bb2 Bb3
+  m39 116.333: C3 C4
+  m39 116.667: Db3 Db4
+  m39 117: C3 C4 Eb4 Eb5   <== the moment
+  m39 117.333: C3 C4 Eb5 Eb6
+  m39 117.667: B2 B3 D5 D6
+  m40 118: C3 C4 Eb5 Eb6
+  m40 118.333: Db3 Db4 Db5 Db6
+  m40 118.667: Eb3 Eb4 C5 C6
+  m40 119: Db3 Db4 Bb4 Bb5
+  m40 119.333: C3 C4 C5 C6
+  m40 119.667: Bb2 Bb3 Db5 Db6
+  m40 120: Ab2 Ab3 C5 C6
+  m40 120.333: Bb2 Bb3 Bb4 Bb5
+  m40 120.667: C3 C4 Ab4 Ab5
+  m41 121: Bb2 Bb3 G4 G5
+  m41 121.333: Ab2 Ab3 Ab4 Ab5
+  m41 121.667: G2 G3 Bb4 Bb5
+  m41 122: F2 F3 Ab4 Ab5
+  m41 122.333: G2 G3 G4 G5
+  m41 122.667: Ab2 Ab3 F4 F5
+  m41 123: G2 G3 Eb4 Eb5
+  m41 123.333: F2 F3 F4 F5
+  m41 123.667: Eb2 Eb3 G4 G5
+  m42 124: Db2 Db3 F4 F5
+  m42 124.333: C2 C3 Eb4 Eb5
+  m42 124.667: Db2 Db3 Db4 Db5
+  m42 125: D2 D3 C4 C5
+  m42 125.333: C2 C3 Bb3 Bb4
+  m42 125.667: D2 D3 Ab3 Ab4
+  m42 126: Eb2 Eb3 G3 G4
+  m42 126.333: Eb4 Eb5 [Eb2 Eb3]
+  m42 126.667: D4 D5
+  m43 127: Eb4 Eb5
+  m43 127.333: Db4 Db5
+  m43 127.667: C4 C5
+  m43 128: Bb3 Bb4
+  m43 128.333: C4 C5
+  m43 128.667: Db4 Db5 [C4 C5]
+  m43 129: Eb3 C4 C5
+  m43 129.333: Eb4 C5 C6
+  m43 129.667: D4 Eb4 B4 B5 [Eb4 C5 C6]
+  m44 130: Eb4 C5 C6
+  m44 130.333: Db4 Eb4 Bb4 Bb5
+  m44 130.667: C4 Eb4 Ab4 Ab5 [Db4 Eb4 Bb4 Bb5]
+  m44 131: Db4 Eb4 Bb4 G5
+  m44 131.333: C4 Eb4 C5 Ab5
+  m44 131.667: Bb3 Eb4 Db5 Bb5 [C4 Eb4 C5 Ab5]
+  m44 132: C4 Eb4 C5 Ab5
+  m44 132.333: Bb3 Eb4 Db5 Bb5
+  m44 132.667: Ab3 Eb4 Eb5 C6 [Bb3 Eb4 Db5 Bb5]
+  m45 133: Bb3 C4 G4 E5
+  m45 133.333: Ab3 C4 Ab4 F5
+  m45 133.667: G3 C4 Bb4 G5 [Ab3 C4 Ab4 F5]
+  m45 134: Ab3 C4 Ab4 F5
+  m45 134.333: G3 C4 Bb4 G5
+  m45 134.667: F3 C4 C5 Ab5 [G3 C4 Bb4 G5]
+  m45 135: Gb3 Ab3 Eb4 C5
+  m45 135.333: F3 Ab3 F4 Db5
+  m45 135.667: Eb3 Ab3 Gb4 Eb5 [F3 Ab3 F4 Db5]
+  m46 136: F3 Ab3 F4 Db5
+  m46 136.333: Eb3 Ab3 Gb4 Eb5
+  m46 136.667: Db3 Ab3 Ab4 F5 [Eb3 Ab3 Gb4 Eb5]
+  m46 137: Eb3 F3 C4 A4
+  m46 137.333: Db3 F3 Db4 Bb4
+  m46 137.667: C3 F3 Eb4 C5 [Db3 F3 Db4 Bb4]
+  m46 138: Db3 F3 Db4 Bb4
+  m46 138.333: C3 F3 Eb4 C5
+  m46 138.667: Bb2 F3 F4 Db5 [C3 F3 Eb4 C5]
+  m47 139: Db3 Eb3 Bb3 G4
+  m47 139.333: C3 Eb3 C4 Ab4
+  m47 139.667: Bb2 Eb3 Db4 Bb4 [C3 Eb3 C4 Ab4]
+  m47 140: C3 Eb3 C4 Ab4
+  m47 140.333: Bb2 Eb3 Db4 Bb4
+  m47 140.667: Ab2 Eb3 Eb4 C5 [Bb2 Eb3 Db4 Bb4]
+  m47 141: Eb3 F3 C4 A4   (last onset heard by the judging point)

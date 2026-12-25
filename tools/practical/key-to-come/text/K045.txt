@@ -1,0 +1,256 @@
+K045: quartets-beethoven-ludwig-van-op018-no3-2, measure 82, time 163.625 (quarter notes from the start)
+judging point: time 187.625 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: bb: i
+chord to judge: i6 in Bb (B-flat major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op018-no3-2 around 163.625
+--- expert (main)
+m79       156.00   f: iio6 [Gd]
+m79       157.00   f: i64 [Fm]
+m79       157.50   f: V7 [CMm7]
+m80       158.00   f: i [Fm]
+m80       159.00   f: viio43 [Edd7]
+m80       159.50   f: i6 [Fm]
+m81       160.00   f: i64 [Fm]
+m81       161.00   f: viio7 [Edd7]
+m81       161.50   f: viio43/iv [Add7]
+m82       162.00   f: iv [Bbm]
+m82       162.50   bb: i [Bbm]
+m82       163.00   bb: viio43 [Add7]
+m82       163.50   bb: i [Bbm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m78 155.75: Db4 [Ab3 F4 F5]
+  m79 156: Bb3 Db4 G4 G5
+  m79 156.25: Bb3 [Bb3 G4 G5]
+  m79 156.5: Bb3 Bb4 Db5 [G5]
+  m79 156.75: Bb3 Bb5 [Bb4 Db5]
+  m79 156.875: Db6 [Bb3 Bb4 Db5]
+  m79 157: C4 Ab4 C5 F5
+  m79 157.25: C4 [Ab4 C5 F5]
+  m79 157.5: C3 G4 Bb4 E5
+  m79 157.75: C3 [G4 Bb4 E5]
+  m80 158: F3 F4 Ab4 F5
+  m80 158.125: C6 [F3 F4 Ab4]
+  m80 158.25: B5 [F3 F4 Ab4]
+  m80 158.375: C6 [F3 F4 Ab4]
+  m80 158.5: Ab4 C5 Bb5
+  m80 158.625: Ab5 [Ab4 C5]
+  m80 158.75: G5 [Ab4 C5]
+  m80 158.875: F5 [Ab4 C5]
+  m80 159: Bb4 Db5 E5
+  m80 159.125: F5 [Bb4 Db5]
+  m80 159.25: G5 [Bb4 Db5]
+  m80 159.375: E5 [Bb4 Db5]
+  m80 159.5: Ab4 C5 F5
+  m80 159.625: G5 [Ab4 C5]
+  m80 159.75: Ab5 [Ab4 C5]
+  m80 159.875: F5 [Ab4 C5]
+  m81 160: F2 Ab4 F5
+  m81 160.125: C5 [F2 Ab4 F5]
+  m81 160.25: F3 B4 [Ab4 F5]
+  m81 160.375: C5 [F3 Ab4 F5]
+  m81 160.5: Bb4 C5 Ab5 [F3]
+  m81 160.625: Ab4 [F3 C5 Ab5]
+  m81 160.75: F3 G4 [C5 Ab5]
+  m81 160.875: F4 [F3 C5 Ab5]
+  m81 161: E4 Db5 Bb5 [F3]
+  m81 161.125: G4 [F3 Db5 Bb5]
+  m81 161.25: F3 F4 [Db5 Bb5]
+  m81 161.375: E4 [F3 Db5 Bb5]
+  m81 161.5: Eb4 C5 A5 [F3]
+  m81 161.625: Gb4 [F3 C5 A5]
+  m81 161.75: F3 F4 [C5 A5]
+  m81 161.875: Eb4 [F3 C5 A5]
+  m82 162: Bb2 Db4 Bb4 Bb5
+  m82 162.125: F5 [Bb2 Db4 Bb4]
+  m82 162.25: E5 [Bb2 Db4 Bb4]
+  m82 162.375: D5 [Bb2 Db4 Bb4]
+  m82 162.5: Db4 F4 Eb5
+  m82 162.625: Db5 [Db4 F4]
+  m82 162.75: C5 [Db4 F4]
+  m82 162.875: Bb4 [Db4 F4]
+  m82 163: Eb4 Gb4 A4
+  m82 163.125: Bb4 [Eb4 Gb4]
+  m82 163.25: C5 [Eb4 Gb4]
+  m82 163.375: A4 [Eb4 Gb4]
+  m82 163.5: Db4 F4 Bb4
+  m82 163.625: C5 [Db4 F4]   <== the moment
+  m82 163.75: Db5 [Db4 F4]
+  m82 163.875: Bb4 [Db4 F4]
+  m83 164: Bb2 Db5 Bb5
+  m83 164.125: F4 [Bb2 Db5 Bb5]
+  m83 164.25: Bb3 E4 [Db5 Bb5]
+  m83 164.375: F4 [Bb3 Db5 Bb5]
+  m83 164.5: Eb4 F5 Db6 [Bb3]
+  m83 164.625: Db4 [Bb3 F5 Db6]
+  m83 164.75: Bb3 C4 [F5 Db6]
+  m83 164.875: Bb3 [Bb3 F5 Db6]
+  m83 165: A3 Gb5 Eb6 [Bb3]
+  m83 165.125: C4 [Bb3 Gb5 Eb6]
+  m83 165.25: Bb3 [Gb5 Eb6]
+  m83 165.375: A3 [Bb3 Gb5 Eb6]
+  m83 165.5: Ab3 F5 D6 [Bb3]
+  m83 165.625: Cb4 [Bb3 F5 D6]
+  m83 165.75: Bb3 [F5 D6]
+  m83 165.875: Ab3 [Bb3 F5 D6]
+  m84 166: Eb3 Gb3 Eb5 Eb6
+  m84 166.125: Bb5 [Eb3 Gb3 Eb5]
+  m84 166.25: A5 [Eb3 Gb3 Eb5]
+  m84 166.375: Bb5 [Eb3 Gb3 Eb5]
+  m84 166.5: Gb4 Bb4 Ab5
+  m84 166.625: Gb5 [Gb4 Bb4]
+  m84 166.75: F5 [Gb4 Bb4]
+  m84 166.875: Eb5 [Gb4 Bb4]
+  m84 167: Ab4 Cb5 D5
+  m84 167.125: Eb5 [Ab4 Cb5]
+  m84 167.25: F5 [Ab4 Cb5]
+  m84 167.375: D5 [Ab4 Cb5]
+  m84 167.5: Gb4 Bb4 Eb5
+  m84 167.625: F5 [Gb4 Bb4]
+  m84 167.75: Gb5 [Gb4 Bb4]
+  m84 167.875: Eb5 [Gb4 Bb4]
+  m85 168: Eb2 Eb5 Gb5
+  m85 168.125: Bb4 [Eb2 Eb5 Gb5]
+  m85 168.25: Eb3 A4 [Eb5 Gb5]
+  m85 168.375: Bb4 [Eb3 Eb5 Gb5]
+  m85 168.5: Ab4 Gb5 Bb5 [Eb3]
+  m85 168.625: Gb4 [Eb3 Gb5 Bb5]
+  m85 168.75: Eb3 F4 [Gb5 Bb5]
+  m85 168.875: Eb4 [Eb3 Gb5 Bb5]
+  m85 169: D4 Ab5 Cb6 [Eb3]
+  m85 169.125: Eb4 [Eb3 Ab5 Cb6]
+  m85 169.25: Eb3 F4 [Ab5 Cb6]
+  m85 169.375: D4 [Eb3 Ab5 Cb6]
+  m85 169.5: Eb4 Gb5 Bb5 [Eb3]
+  m85 169.625: F4 [Eb3 Gb5 Bb5]
+  m85 169.75: Eb3 Gb4 [Gb5 Bb5]
+  m85 169.875: Eb4 [Eb3 Gb5 Bb5]
+  m86 170: Eb2 Gb3 Bb4
+  m86 170.125: Bb5 [Eb2 Gb3 Bb4]
+  m86 170.25: Bb3 A5 [Eb2 Bb4]
+  m86 170.375: Bb5 [Eb2 Bb3 Bb4]
+  m86 170.5: Gb2 Eb4 Ab5 [Bb3]
+  m86 170.625: Gb5 [Gb2 Bb3 Eb4]
+  m86 170.75: Bb3 F5 [Gb2 Eb4]
+  m86 170.875: Eb5 [Gb2 Bb3 Eb4]
+  m86 171: Ab2 D4 D5 [Bb3]
+  m86 171.125: Eb5 [Ab2 Bb3 D4]
+  m86 171.25: Cb4 F5 [Ab2 D4]
+  m86 171.375: D5 [Ab2 Cb4 D4]
+  m86 171.5: Gb2 Eb4 Eb5 [Cb4]
+  m86 171.625: F5 [Gb2 Cb4 Eb4]
+  m86 171.75: Bb3 Gb5 [Gb2 Eb4]
+  m86 171.875: Eb5 [Gb2 Bb3 Eb4]
+  m87 172: Bb3 C4 C5 [Gb2]
+  m87 172.125: Db5 [Gb2 Bb3 C4]
+  m87 172.25: A3 Eb5 [Gb2 C4]
+  m87 172.375: C5 [Gb2 A3 C4]
+  m87 172.5: Fb2 Db4 Db5 [A3]
+  m87 172.625: Eb5 [Fb2 A3 Db4]
+  m87 172.75: Ab3 Fb5 [Fb2 Db4]
+  m87 172.875: Db5 [Fb2 Ab3 Db4]
+  m87 173: Bb3 Bb4 [Fb2 Ab3]
+  m87 173.125: Cb5 [Fb2 Ab3 Bb3]
+  m87 173.25: G3 Db5 [Fb2 Bb3]
+  m87 173.375: Bb4 [Fb2 G3 Bb3]
+  m87 173.5: Eb2 Cb4 Cb5 [G3]
+  m87 173.625: Db5 [Eb2 G3 Cb4]
+  m87 173.75: Gb3 Eb5 [Eb2 Cb4]
+  m87 173.875: Cb5 [Eb2 Gb3 Cb4]
+  m88 174: A3 A4 [Eb2 Gb3]
+  m88 174.125: Bb4 [Eb2 Gb3 A3]
+  m88 174.25: F3 C5 [Eb2 A3]
+  m88 174.375: A4 [Eb2 F3 A3]
+  m88 174.5: Db2 F4 Bb4 [F3]
+  m88 174.625: C5 [Db2 F3 F4]
+  m88 174.75: F3 Db5 [Db2 F4]
+  m88 174.875: Bb4 [Db2 F3 F4]
+  m88 175: C2 Eb4 Ab4 [F3]
+  m88 175.125: Bb4 [C2 F3 Eb4]
+  m88 175.25: Eb3 C5 [C2 Eb4]
+  m88 175.375: Ab4 [C2 Eb3 Eb4]
+  m88 175.5: Bb2 Db4 Gb4 [Eb3]
+  m88 175.625: Ab4 [Bb2 Eb3 Db4]
+  m88 175.75: Db3 Bb4 [Bb2 Db4]
+  m88 175.875: Gb4 [Bb2 Db3 Db4]
+  m89 176: A2 C4 F4 [Db3]
+  m89 176.125: A5 [A2 Db3 C4]
+  m89 176.25: C3 G5 [A2 C4]
+  m89 176.375: F5 [A2 C3 C4]
+  m89 176.5: Ab2 C5 E5 [C3]
+  m89 176.625: F5 [Ab2 C3 C5]
+  m89 176.75: C4 G5 [Ab2 C5]
+  m89 176.875: F5 [Ab2 C4 C5]
+  m89 177: G2 Db5 E5 [C4]
+  m89 177.125: Db6 [G2 C4 Db5]
+  m89 177.25: Bb3 C6 [G2 Db5]
+  m89 177.375: Bb5 [G2 Bb3 Db5]
+  m89 177.5: Gb2 E4 A5 [Bb3]
+  m89 177.625: Bb5 [Gb2 Bb3 E4]
+  m89 177.75: A3 C6 [Gb2 E4]
+  m89 177.875: Bb5 [Gb2 A3 E4]
+  m90 178: F2 A3 F4 A5
+  m90 178.25: F3 [F2 F4 A5]
+  m90 178.5: A3 [F4]
+  m90 178.75: F3 [F4]
+  m90 179: Bb3 E4
+  m90 179.125: F4 [Bb3]
+  m90 179.25: F3 G4
+  m90 179.375: A4 [F3]
+  m90 179.5: Bb3 Bb4
+  m90 179.625: G4 [Bb3]
+  m90 179.75: F3 F4
+  m90 179.875: E4 [F3]
+  m91 180: F2 A3 C5
+  m91 180.25: F3 C4 [C5]
+  m91 180.375: A4 [F3 C4 C5]
+  m91 180.5: A3 F4 [C5]
+  m91 180.625: A5 [A3 F4]
+  m91 180.75: F3 A4 A5 [F4]
+  m91 180.875: F5 [F3 F4 A4]
+  m91 181: Bb3 C5 F5
+  m91 181.125: E5 [Bb3 C5]
+  m91 181.25: F3 C5 E5
+  m91 181.375: Bb5 [F3 C5]
+  m91 181.5: Bb3 C5 Bb5
+  m91 181.625: G5 [Bb3 C5]
+  m91 181.75: F3 C5 G5
+  m91 181.875: E5 [F3 C5]
+  m92 182: F3 A4 F5 C6
+  m92 182.25: F4 [F3 F5 C6]
+  m92 182.375: A5 [F3 F4 F5]
+  m92 182.5: A4 F5 [F5]
+  m92 182.625: A5 [A4 F5]
+  m92 182.75: F4 G5 [F5]
+  m92 182.875: F5 [F4 F5]
+  m92 183: Bb4 E5
+  m92 183.125: F5 [Bb4]
+  m92 183.25: F4 G5
+  m92 183.375: A5 [F4]
+  m92 183.5: Bb4 Bb5
+  m92 183.625: G5 [Bb4]
+  m92 183.75: F4 F5
+  m92 183.875: E5 [F4]
+  m93 184: F2 A3 C6 F6
+  m93 184.25: F3 C4 [C6 F6]
+  m93 184.375: A5 [F3 C4 F6]
+  m93 184.5: A3 F4 F5 [F6]
+  m93 184.625: A6 [A3 F4 F5]
+  m93 184.75: F3 A4 G6 [F5]
+  m93 184.875: F6 [F3 A4 F5]
+  m93 185: Bb3 C5 F6
+  m93 185.125: E6 [Bb3 C5]
+  m93 185.25: F3 Bb3 C4 E6
+  m93 185.375: Bb6 [F3 Bb3 C4]
+  m93 185.5: Bb3 C4 Bb6
+  m93 185.625: G6 [Bb3 C4]
+  m93 185.75: F3 Bb3 C4 G6
+  m93 185.875: E6 [F3 Bb3 C4]
+  m94 186: F3 A3 C4 F6
+  m94 186.25: A3 F4 [F3 F6]
+  m94 186.5: C4 A4
+  m94 186.75: E6
+  m94 186.875: G6
+  m94 187: F6
+  m94 187.25: F4 A4 [F6]
+  m94 187.5: A4 C5   (last onset heard by the judging point)

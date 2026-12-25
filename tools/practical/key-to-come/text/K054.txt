@@ -1,0 +1,77 @@
+K054: openscore-liedercorpus-burleigh-harry-thacker-5-songs-of-laurence-hope-5-till-i-wake, measure 19, time 55 (quarter notes from the start)
+judging point: time 79 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: d: viø65
+chord to judge: viio6 in C (C major), as a Roman numeral
+
+=== openscore-liedercorpus-burleigh-harry-thacker-5-songs-of-laurence-hope-5-till-i-wake around 55
+--- expert (main)
+m17        48.00   d: i6 [Dm]
+m18        51.00   d: Ger65 [G#Ger+6]
+m19        54.00   d: viø65 [Bdm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m16 47: A4
+  m16 47.5: E5
+  m17 48: F2 D5
+  m17 48.5: D3 [D5]
+  m17 49: A3 [D5]
+  m17 49.5: D4 F5
+  m17 50: A4 E5
+  m17 50.5: D5
+  m18 51: Bb2
+  m18 51.5: F3
+  m18 52: Bb3
+  m18 52.5: D4
+  m18 53: G#4
+  m18 53.5: D5
+  m19 54: D3 D5
+  m19 54.5: B3 [D5]
+  m19 55: F4 [D5]   <== the moment
+  m19 55.5: A4 F5
+  m19 56: D5 E5
+  m19 56.5: D5 A5
+  m20 57: E3
+  m20 57.5: B3
+  m20 58: E4
+  m20 58.5: G#4
+  m20 59: D5
+  m20 59.5: G#5
+  m21 60: F3 A4
+  m21 60.5: A3 [F3 A4]
+  m21 61: D4 [F3 A4]
+  m21 61.5: G#4 A4 [F3]
+  m21 62: A4 D5 [F3]
+  m21 62.5: B4 A5 [F3]
+  m22 63: F#3 C5 [A5]
+  m22 63.5: A3 B4 [F#3 A5]
+  m22 64: E4 A4 [F#3 A5]
+  m22 64.5: A4 [F#3 A4 A5]
+  m22 65: A4 C5 [F#3]
+  m22 65.5: A5 [F#3 A4]
+  m23 66: G3 C5 [A5]
+  m23 66.5: C4 [G3 C5 A5]
+  m23 67: E4 [G3 C5 A5]
+  m23 67.5: G4 B4 [G3 A5]
+  m23 68: C5 [G3 A5]
+  m23 68.5: D5 G5 [G3 A5]
+  m24 69: Ab3 Eb5 [G5]
+  m24 69.5: C4 D5 [Ab3 G5]
+  m24 70: D4 C5 [Ab3]
+  m24 70.5: F#4 [Ab3 C5]
+  m24 71: C5 [Ab3]
+  m24 71.5: F#5 [Ab3 C5]
+  m25 72: G3 E5 G5
+  m25 72.5: C4 [E5 G5]
+  m25 73: E4 [E5 G5]
+  m25 73.5: G4 C5 [G5]
+  m25 74: B4 C5 [G5]
+  m25 74.5: A4 E5 [G5]
+  m26 75: F#3 C5 A5
+  m26 75.5: C4 [C5 A5]
+  m26 76: E4 A4 [A5]
+  m26 76.5: A4 [A4 A5]
+  m26 77: C5 [A4 A5]
+  m26 77.5: E4 G5
+  m26 77.75: A4 F#5
+  m27 78: F3 G4 G5
+  m27 78.5: B3 [G4 G5]
+  m27 79: D4 [G4 G5]   (last onset heard by the judging point)

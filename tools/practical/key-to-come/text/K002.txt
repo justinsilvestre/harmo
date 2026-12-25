@@ -1,0 +1,27 @@
+K002: quartets-beethoven-ludwig-van-op059-no3-1, measure 5, time 12 (quarter notes from the start)
+judging point: time 36 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: vi64
+chord to judge: ii64 in g (G minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op059-no3-1 around 12
+--- expert (main)
+m3          6.00   C: IV7 [FMm7]
+m5         12.00   C: vi64 [Am]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m3 6: F3 C4 Eb4 A4
+  m5 12: E3 C4 E4 A4   <== the moment
+  m6 15: D3 F#4 [C4 A4]
+  m6 17: C3 D4 [F#4 A4]
+  m6 17.75: B2 [D4 F#4 A4]
+  m6 17.875: C3 [D4 F#4 A4]
+  m7 18: B2 D5 [D4 F#4]
+  m7 19: G4 B4 [B2 D5]
+  m7 20: A2 F#4 C5 [D5]
+  m8 21: Ab2 D4 F4 C5 D5
+  m9 24: B4 [Ab2 D4 F4 D5]
+  m10 27: Ab2 D4 F4 B4 D5
+  m11 30: Bb4 [Ab2 D4 F4 D5]
+  m11 32: Bb3 [Ab2 D4 F4 D5]
+  m12 33: Eb4 Eb5 [Ab2 Bb3]
+  m12 35: G2 [Bb3 Eb4 Eb5]
+  m13 36: G5 [G2 Bb3 Eb4]   (last onset heard by the judging point)

@@ -1,0 +1,90 @@
+K015: quartets-beethoven-ludwig-van-op074-1, measure 133, time 530.5 (quarter notes from the start)
+judging point: time 554.5 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: V43
+chord to judge: IV65 in f (F minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op074-1 around 530.5
+--- expert (main)
+m132      524.00   Eb: V65 [BbMm7]
+m133      528.00   Eb: V43 [BbMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m131 522.5: D3 [Ab3 D4]
+  m131 523: F3 [Ab3 D4]
+  m131 523.5: Bb3 [Ab3 D4]
+  m132 524: D3 Ab3 F4
+  m132 524.5: F3 [Ab3 F4]
+  m132 525: Bb3 [Ab3 F4]
+  m132 525.5: D4 [Ab3 F4]
+  m132 526: D3 [Ab3 F4]
+  m132 526.5: F3 [Ab3 F4]
+  m132 527: Bb3 [Ab3 F4]
+  m132 527.5: D4 [Ab3 F4]
+  m133 528: F3 [Ab3 F4]
+  m133 528.5: Bb3 [Ab3 F4]
+  m133 529: D4 [Ab3 F4]
+  m133 529.5: F4 [Ab3 F4]
+  m133 530: D4 [Ab3 F4]
+  m133 530.5: F4 [Ab3 F4]   <== the moment
+  m133 531: Bb4 [Ab3 F4]
+  m133 531.5: D5 [Ab3 F4]
+  m134 532: F4 [Ab3 F4]
+  m134 532.5: Bb4 [Ab3 F4]
+  m134 533: D5 [Ab3 F4]
+  m134 533.5: F5 [Ab3 F4]
+  m134 534: Bb2 [Ab3 F4]
+  m134 534.333: D3 [Ab3 F4]
+  m134 534.667: F3 [D3 Ab3 F4]
+  m134 535: Bb3 [Ab3 F4]
+  m134 535.333: D4 [Ab3 F4]
+  m134 535.667: F4 [Ab3 D4 F4]
+  m135 536: D3 F4 Ab4
+  m135 536.333: F3 [F4 Ab4]
+  m135 536.667: Bb3 [F3 F4 Ab4]
+  m135 537: D4 [F4 Ab4]
+  m135 537.333: F4 [F4 Ab4]
+  m135 537.667: Bb4 [F4 Ab4]
+  m135 538: Bb3 [F4 Ab4]
+  m135 538.333: D4 [F4 Ab4]
+  m135 538.667: F4 [D4 F4 Ab4]
+  m135 539: Bb4 [F4 Ab4]
+  m135 539.333: D5 [F4 Ab4]
+  m135 539.667: F5 [F4 Ab4 D5]
+  m136 540: Bb2 [F4 Ab4]
+  m136 540.333: D3 [F4 Ab4]
+  m136 540.667: F3 [D3 F4 Ab4]
+  m136 541: Ab3 [F4 Ab4]
+  m136 541.333: Bb3 [F4 Ab4]
+  m136 541.667: D4 [Bb3 F4 Ab4]
+  m136 542: D3 [F4 Ab4]
+  m136 542.333: F3 [F4 Ab4]
+  m136 542.667: Ab3 [F3 F4 Ab4]
+  m136 543: Bb3 [F4 Ab4]
+  m136 543.333: D4 [F4 Ab4]
+  m136 543.667: F4 [D4 F4 Ab4]
+  m137 544: Bb3 [F4 Ab4]
+  m137 544.333: D4 [F4 Ab4]
+  m137 544.667: F4 [D4 F4 Ab4]
+  m137 545: Ab4 [F4 Ab4]
+  m137 545.333: Bb4 [F4 Ab4]
+  m137 545.667: D5 [F4 Ab4 Bb4]
+  m137 546: D4 Ab4 D5 F5
+  m137 546.333: F4 D5 F5
+  m137 546.667: D4 Ab4 D5 F5 [F4 D5 F5]
+  m137 547: Bb3 Bb4 D5 F5
+  m137 547.333: Ab3 D5 F5
+  m137 547.667: F3 D5 F5 [Ab3 D5 F5]
+  m138 548: D3 F4 Ab4 D5 F5
+  m138 548.333: D4 F4 Ab4 Bb4
+  m138 548.667: Bb3 D4 F4 Ab4 D5 [D4 F4 Ab4 Bb4]
+  m138 549: Ab3 D4 F4 Ab4 F5
+  m138 549.333: F3 D4 F4 Ab4 Ab5
+  m138 549.667: D3 D4 F4 Ab4 Bb5 [F3 D4 F4 Ab4 Ab5]
+  m138 550: Bb2 D4 F4 Ab5 D6
+  m138 550.333: Bb2 F3 Ab3 F5 F6
+  m138 550.667: Bb2 F3 Ab3 D5 Ab6 [Bb2 F3 Ab3 F5 F6]
+  m138 551: Bb2 F3 Ab3 Bb4 Ab6
+  m138 551.333: Bb2 F3 Ab3 Ab4 [Ab6]
+  m138 551.5: D4 [Bb2 F3 Ab3 Ab4]
+  m138 551.667: Bb2 F3 Ab3 F4 [Bb2 F3 Ab3 D4 Ab4]
+  m139 552: Eb2 Eb3 G3 Eb4 Eb5
+  m139 554: Eb3 G3 Bb3 Eb4   (last onset heard by the judging point)
