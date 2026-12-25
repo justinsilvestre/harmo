@@ -3,12 +3,14 @@
 use crate::common::{fixture_document, held_at_last_moment, list, segments_held_after};
 use serde_json::{Value, json};
 
+/// The F of the second chord is foreign to G major, one of the keys possible, so whether it is an ornament there is known
+/// only at the third.
 #[test]
 fn the_document_times_every_slice() {
     let document = fixture_document("cadence");
     assert_eq!(
         list(&document, "slices")[1],
-        json!({"start": 4.0, "end": 8.0, "measure": "2", "given_slice": 1})
+        json!({"start": 4.0, "end": 8.0, "measure": "2", "given_slice": 2})
     );
 }
 
