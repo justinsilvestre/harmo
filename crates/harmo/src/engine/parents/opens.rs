@@ -12,7 +12,7 @@ use crate::engine::search::exits::{Exits, begins_again, restates};
 use crate::engine::search::listener::fires;
 use crate::engine::search::proposals::Opening;
 use crate::memory::key::play::KeyPlay;
-use crate::rules::chord::condition::unresolved::{NoteOutside, owed, pedal_left};
+use crate::rules::chord::condition::unresolved::{NoteOutside, pedal_left};
 use crate::rules::key::opening::note_outside;
 use crate::rules::key::sign::{Sign, SignTest, sign_found, sign_of_heard};
 use crate::theory::chord::Chord;
@@ -55,8 +55,8 @@ impl Passed for KeyLetIn {
 pub enum GivesWay {
     /// There is no chord before.
     FirstChord,
-    /// No note outside it owes a resolution within it any longer.
-    Resolved,
+    /// No pedal point under it keeps it from ending.
+    Ends,
     /// The notes rule it out, so that the interpretation hears its chord anew (`listener::rehear`).
     Reheard,
 }
@@ -74,8 +74,6 @@ pub enum KeptOut {
     BeginsAgain,
     /// A pedal point under the chord before is left there, and the new chord does not agree with it.
     PedalLeft(NoteOutside),
-    /// A note outside the chord before owes a resolution within it.
-    Unresolved(NoteOutside),
 }
 
 impl Reason for KeptOut {
@@ -86,7 +84,6 @@ impl Reason for KeptOut {
             KeptOut::NoSign => "key.sign",
             KeptOut::BeginsAgain => "chord.begins_again",
             KeptOut::PedalLeft(_) => "chord.ends_pedals",
-            KeptOut::Unresolved(_) => "chord.ends_resolved",
         }
     }
 }
@@ -205,10 +202,10 @@ impl Exits {
         ];
         let next = opening.reading.chord;
         let before = match self.rehears(position) {
-            true => [None, None],
-            false => [self.pedal_left(position, next, moment), self.unresolved(position, next, moment)],
+            true => None,
+            false => self.pedal_left(position, next, moment),
         };
-        key.into_iter().chain(before).flatten().collect()
+        key.into_iter().flatten().chain(before).collect()
     }
 
     /// Returns what the tests of the opening's key find for each class of exits.
@@ -322,36 +319,26 @@ impl Exits {
     }
 
     /// Tests whether the chord of an exit gives way where the chord `next` would begin: by the pedal points it held as
-    /// not yet ended, then by the notes outside it that owe a resolution within it. A chord reheard gives way whatever
-    /// these say.
+    /// not yet ended. A chord reheard gives way whatever these say.
     fn gives_way(&self, position: usize, opening: &Opening, moment: &Moment) -> Result<GivesWay, KeptOut> {
         let next = opening.reading.chord;
         if self.keys[position].segment.is_none() {
             return Ok(GivesWay::FirstChord);
         }
-        let kept = || {
-            stops(self.pedal_left(position, next, moment))?;
-            stops(self.unresolved(position, next, moment))
-        };
+        let kept = || stops(self.pedal_left(position, next, moment));
         if self.rehears(position) {
             if fires::is_on() && kept().is_err() {
                 self.print_rehearing(position, opening, moment);
             }
             return Ok(GivesWay::Reheard);
         }
-        kept().map(|()| GivesWay::Resolved)
+        kept().map(|()| GivesWay::Ends)
     }
 
     fn pedal_left(&self, position: usize, next: Chord, moment: &Moment) -> Option<KeptOut> {
         let heard = &self.keys[position].segment.as_ref()?.heard;
         let at = (moment.slices, moment.index, &self.pending_lines);
         pedal_left(at, &heard.listening, next).map(KeptOut::PedalLeft)
-    }
-
-    fn unresolved(&self, position: usize, next: Chord, moment: &Moment) -> Option<KeptOut> {
-        let heard = &self.keys[position].segment.as_ref()?.heard;
-        let at = (moment.slices, moment.index, &self.pending_lines);
-        owed(at, &heard.listening, (heard.chord, heard.start as usize), next).map(KeptOut::Unresolved)
     }
 
     /// Prints where a reading opens after an exit only because its history rehears its chord (`listener::rehear`).

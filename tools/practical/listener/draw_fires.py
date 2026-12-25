@@ -48,7 +48,6 @@ KEYLESS = {
     "pedal_rest",
     "settled_cleared",
     "group_after_rest",
-    "resolve_in_chord",
     "resolve_figure",
     "resolve_run",
 }

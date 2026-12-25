@@ -1,6 +1,4 @@
-//! A chord gives way only once its neighbor tones, suspensions, retardations and appoggiaturas have resolved within
-//! it, an unaccented neighbor tone or appoggiatura resolving at the slice where the next chord begins, and a passing
-//! tone moves to a note outside the chord of any kind, as any tone does where the notes state no chord
+//! A passing tone moves to a note outside the chord of any kind, as any tone does where the notes state no chord
 //! (docs/design/listener-state.md, "Notes outside the chord"),
 //! checked on the real score. It reads the corpus in `data/` and passes without it.
 
@@ -14,34 +12,9 @@ use harmo::theory::label::Label;
 use harmo_bench::manifest::Manifest;
 use std::path::Path;
 
-const CHORALE_007: &str = "early-choral-bach-johann-sebastian-chorales-007";
-const CHORALE_341: &str = "early-choral-bach-johann-sebastian-chorales-341";
 const MADRIGAL_4_6: &str = "early-choral-monteverdi-claudio-madrigals-book-4-06";
 const WETTERFAHNE: &str = "openscore-liedercorpus-schubert-franz-winterreise-d-911-02-die-wetterfahne";
 const PURCELL_Z807: &str = "variations-and-grounds-purcell-henry-sonata-z807";
-
-/// Chorale 007, m. 23, beat 1: B–B–D♯–B struck over the B minor chord that some histories carry from m. 22 as vi in
-/// D major. Its alto E, held into that chord from m. 22 and left by step down only after the chord gives way, is a
-/// suspension that never resolves within it; vi in D major is still held there, since a chord the notes rule
-/// out gives way whatever its unresolved notes say (docs/design/listener-state.md, "A chord heard wrong").
-#[test]
-fn vi_in_d_major_is_still_held_over_the_unresolved_e_of_chorale_007_m23() {
-    let at = ("23", 1.0);
-    if let Some(found) = given(CHORALE_007, "25", at, "D: vi") {
-        assert!(found);
-    }
-}
-
-/// Chorale 341, m. 7, beat 4.5: over E3, the soprano's F♯4 and the alto's D♯4 are unaccented neighbors of G♯4 and
-/// E4, which return on m. 8, beat 1, where the chord changes to A–C♯–E–G♯. Their tones are heard before and after
-/// them, so I in E major is still held there.
-#[test]
-fn i_in_e_major_is_held_under_the_unaccented_neighbors_of_chorale_341_m7() {
-    let at = ("7", 4.5);
-    if let Some(found) = given(CHORALE_341, "9", at, "E: I") {
-        assert!(found);
-    }
-}
 
 /// Madrigal 4/6, m. 5, beat 2.5: over D, the upper voice moves A4–G4–F4 and returns to G4 on beat 3, where the
 /// bass moves to B♭. Under the D major triad the G is a passing tone from A, moving to F, the lower neighbor of the

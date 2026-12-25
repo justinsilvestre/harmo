@@ -286,9 +286,6 @@ fn kept_out(why: KeptOut, key: &str, at: usize, music: Music) -> Told {
         KeptOut::PedalLeft(note) => {
             about(note, at, condition, music, |name| format!("the pedal point {name} moves on"))
         }
-        KeptOut::Unresolved(note) => {
-            about(note, at, condition, music, |name| format!("{name} still belongs to the chord before"))
-        }
     }
 }
 

@@ -276,13 +276,6 @@ pub fn of_outcome(outcome: Option<Outcome>) -> Condition {
                 "parents::opens::key_let_in",
             )
         },
-        Some(Outcome::Unresolved) => condition(
-            "a note outside the chord heard before it owes a resolution within that chord, as a neighbor tone, \
-             suspension, retardation or appoggiatura does, so that chord does not give way before it resolves",
-            Basis::Decision(10),
-            Some("KPA pp. 195–196; B&S pp. 129, 285"),
-            "unresolved::owed",
-        ),
         Some(Outcome::PedalLeft) => unnumbered(
             "the rule that a pedal point ends in agreement with a chord",
             "a pedal point under the chord heard before it moves on here, and the reading's chord does not agree with \

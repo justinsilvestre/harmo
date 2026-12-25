@@ -426,17 +426,6 @@ impl Music<'_> {
                     self.place(slice)
                 )
             }
-            NoKind::Unresolved(kind) => match kind {
-                Some(kind) => format!(
-                    "{note}, {moves}, is {} {} whose resolution the sources place within the chord it embellishes, \
-                     and its line has not resolved it while that chord lasted (KPA pp. 195–196; B&S pp. 129, 285)",
-                    if nonchord_kind(kind).starts_with(['a', 'e', 'i', 'o', 'u']) { "an" } else { "a" },
-                    nonchord_kind(kind)
-                ),
-                None => format!(
-                    "{note}, {moves}: no kind of nonchord tone moves so, and that chord gave way before its line left it"
-                ),
-            },
             NoKind::AnticipationMovedOn => {
                 format!(
                     "{note}, {moves}, was taken as an anticipation, but moves on before the chord changes"

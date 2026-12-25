@@ -35,9 +35,6 @@ pub enum Outcome {
     NotAdmitted,
     /// No sign in the notes brings the reading's key into play after the hypothesis.
     NoSign,
-    /// A note outside the chord of the hypothesis owes a resolution within it, so that chord does not give way
-    /// (`unresolved::owed`).
-    Unresolved,
     /// A pedal point under the chord of the hypothesis is left where the reading would open, whose chord does not
     /// agree with it (`unresolved::pedal_left`).
     PedalLeft,
@@ -73,7 +70,6 @@ impl From<KeptOut> for Outcome {
             KeptOut::NoSign => Outcome::NoSign,
             KeptOut::BeginsAgain => Outcome::Restated,
             KeptOut::PedalLeft(_) => Outcome::PedalLeft,
-            KeptOut::Unresolved(_) => Outcome::Unresolved,
         }
     }
 }

@@ -215,8 +215,8 @@ pub struct Tried {
     /// Where no sign was heard: for each key it holds, the tests of a sign of the reading's key made from it and
     /// whether each passed (`rules::key::sign::sign_found`).
     pub signs: Vec<(Key, Vec<(SignTest, bool)>)>,
-    /// Where a note outside its chord keeps that chord from giving way: that note.
-    pub owed: Option<Culprit>,
+    /// Where a pedal point under its chord keeps that chord from giving way: that note.
+    pub pedal: Option<Culprit>,
 }
 
 impl Tried {

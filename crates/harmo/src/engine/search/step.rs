@@ -124,10 +124,8 @@ impl Search<'_> {
             }
             _ => Vec::new(),
         };
-        let owed = match decision {
-            Err(KeptOut::PedalLeft(note) | KeptOut::Unresolved(note)) => {
-                Some(trace::Culprit::of(note, (moment.slices, moment.index)))
-            }
+        let pedal = match decision {
+            Err(KeptOut::PedalLeft(note)) => Some(trace::Culprit::of(note, (moment.slices, moment.index))),
             _ => None,
         };
         trace::Tried {
@@ -137,7 +135,7 @@ impl Search<'_> {
             previous: exit.segment.map(|s| s.label()),
             previous_start: exit.segment.map(|s| s.heard.start as usize),
             signs,
-            owed,
+            pedal,
         }
     }
 
