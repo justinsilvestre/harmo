@@ -6,20 +6,27 @@
 //!   and the note it moves to takes its place. The same goes for a root.
 //! - **By leap, or into a rest, it is still heard.** The notes of a broken chord are taken "as if they were played at the same
 //!   time" (Burstein and Straus 2016, p. 125).
-//! - **Through an ornament of the chord, it is still heard** (`gathered::is_ornament`).
+//! - **Through an ornament of the chord, it is still heard:** a passing or neighbor tone on "a weaker beat or part of the
+//!   beat" than the member, which goes on by step to a chord tone (Burstein and Straus 2016, p. 128).
 //! - **Where it sounds again before the chord ends, it never left.**
 //!
 //! A chord that pulls toward a goal, a dominant or diminished seventh or a leading-tone seventh, keeps its seventh until it
 //! ends: "the succession V–V7 is usually labeled simply as a V7" (Burstein and Straus 2016, p. 168).
 
 use crate::pitch::{Tpc, pitch_class};
-use crate::rules::chord::gathered::{is_ornament, is_step};
 use crate::rules::function::vocabulary::interpret;
 use crate::score::lines::{Adjacent, next_in_line};
 use crate::score::slicing::{Slice, SliceNote};
 use crate::theory::chord::{Chord, Quality};
 use crate::theory::label::Label;
 use crate::theory::label::equivalence::is_leading_tone_family;
+
+/// The widest step, in semitones.
+const STEP: i32 = 2;
+
+/// The most passing tones in a row between two chord tones: two fill a fourth, the widest space between neighboring notes of a
+/// triad (Kostka, Payne and Almén 2023, p. 187).
+const PASSING_TONES: usize = 2;
 
 const ROOT: usize = 0;
 const SEVENTH: usize = 3;
@@ -118,4 +125,35 @@ fn left_by_step(
     };
     let steps: Option<Vec<LeftByStep>> = sounding(from).map(step).collect();
     steps?.first().copied()
+}
+
+/// Reports whether `next`, struck in the slice as `note` ends, is an ornament of the chord that leaves `note` heard: it falls
+/// on a weaker beat and goes on by step to a member.
+fn is_ornament(slices: &[Slice], chord: Chord, note: &SliceNote, (slice, next): (usize, &SliceNote)) -> bool {
+    next.onset_level < note.onset_level && goes_on_to_member(slices, chord, (slice, next))
+}
+
+/// Reports whether a note outside the chord, struck in the slice, moves by step to a member, by itself or through further
+/// passing tones.
+fn goes_on_to_member(slices: &[Slice], chord: Chord, (slice, note): (usize, &SliceNote)) -> bool {
+    let is_member = |note: &SliceNote| chord.member_index_enharmonic(note.tpc).is_some();
+    let (mut at, mut note) = (slice, *note);
+    for _ in 0..PASSING_TONES {
+        let Adjacent::Note { slice, index } = next_in_line(slices, at, &note, f64::INFINITY) else {
+            return false;
+        };
+        let next = slices[slice].notes[index];
+        if is_member(&note) || !is_step(&note, &next) {
+            return false;
+        }
+        if is_member(&next) {
+            return true;
+        }
+        (at, note) = (slice, next);
+    }
+    false
+}
+
+fn is_step(note: &SliceNote, next: &SliceNote) -> bool {
+    (1..=STEP).contains(&(next.midi - note.midi).abs())
 }

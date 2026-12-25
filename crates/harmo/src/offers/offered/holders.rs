@@ -8,7 +8,6 @@ use crate::engine::search::Analysis;
 use crate::engine::search::listener::trace;
 use crate::heard::{Heard, lagged_slice};
 use crate::offers::config::OfferConfig;
-use crate::offers::evidence::notes::Lacking;
 use crate::offers::offer::filter::Unheard;
 use crate::offers::offer::pool::OfferPool;
 use crate::offers::offer::pool::reasons::LeftOut;
@@ -117,9 +116,8 @@ fn chosen(heard: &Heard, pool: &OfferPool, config: &OfferConfig) -> ByStates {
     given_by_states(heard, pool, config)
 }
 
-/// A reading whose cost is weighed: one chosen, or a reading left out only since its chord was not gathered
-/// (`Lacking::Gathering`) or has let go of its root or seventh (`LeftOut::LetGo`), which still shows how well the notes around the
-/// moment can be accounted for.
+/// A reading whose cost is weighed: one chosen, or a reading left out only since its chord has let go of its root or seventh
+/// (`LeftOut::LetGo`), which still shows how well the notes around the moment can be accounted for.
 enum Weighed {
     Chosen(Given),
     Yardstick(Label),
@@ -173,14 +171,12 @@ fn listed(
     (decided.kept.with_reasons(|_, (affordable, ())| affordable), not_listed)
 }
 
-/// The readings that the pool leaves out only since their chord was not gathered or has let go of its root or seventh, each once,
-/// besides those chosen.
+/// The readings that the pool leaves out only since their chord has let go of its root or seventh, each once, besides those
+/// chosen.
 fn yardsticks(pool: &OfferPool, chosen: &[Given]) -> Vec<Label> {
     let mut labels: Vec<Label> = Vec::new();
     for ((_, label), why) in pool.left_out() {
-        let accounts_for_notes =
-            matches!(why, LeftOut::NotBorneOut { lacking: Lacking::Gathering, .. } | LeftOut::LetGo(_));
-        if accounts_for_notes
+        if matches!(why, LeftOut::LetGo(_))
             && !labels.contains(label)
             && !chosen.iter().any(|given| given.label() == *label)
         {

@@ -1,5 +1,5 @@
 """Draws the blind sample of the readings that a change removes, adds and keeps beside those it removes, for the rule that a
-chord whose notes never sound together must have been gathered (crates/harmo/src/rules/chord/gathered.rs).
+chord whose notes never sound together must have been gathered (decision 60 of docs/design/listener-state.md, since removed).
 
 PLACES.jsonl is what `harmo compare-runs BEFORE.json AFTER.json --json --limit 1000000` prints. Each place is one frame, drawn
 with a chance in proportion to how long its stretch lasts, at most one to a piece in each group. The format is the one that

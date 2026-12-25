@@ -4,7 +4,6 @@ pub mod bass;
 pub mod cadential;
 pub mod condition;
 pub mod contradiction;
-pub mod gathered;
 pub mod let_go;
 pub mod nonchord_tone;
 pub mod ornament_figure;

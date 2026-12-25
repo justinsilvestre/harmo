@@ -273,7 +273,7 @@ Rank  Reading            Chord      Suggested  Let in  Survives  Borne out  Offe
 | Suggested | Do the notes suggest its chord? | the rules that propose chords; a chord held from before goes on |
 | Let in | Can the music enter its key, and can its chord begin after the one before? | `parents/opens.rs` |
 | Survives | Do the notes that follow leave its chord and key standing? | the chord conditions, the opening key and the keys in play, up to the slice at which the readings are offered |
-| Borne out | Have the notes that identify its chord sounded? | the pool of the moment (`offers/offer/pool/judge.rs`), with whether notes that sound one after another make one chord (`rules/chord/gathered.rs`), and the seventh-chord filter |
+| Borne out | Have the notes that identify its chord sounded? | the pool of the moment (`offers/offer/pool/judge.rs`) and the seventh-chord filter |
 | Offered | Is it likely enough beside the likeliest reading, and is its key still heard? | the cost of each reading (`offers/order/cost.rs`) and the keys left behind (`offers/offered/left_behind.rs`) |
 
 **The last column** says why a reading offered is [preferred](design/preferred-readings.md), by the first reason that holds, or that it is only possible. A possible reading may still be right. With `--reading`, the reason is given in full.

@@ -380,9 +380,6 @@ fn not_offered(why: &NotOffered, reading: &Label, at: usize, music: Music) -> To
             let (silent, missing) = words_of_missing(reading, *over, music);
             let short = match missing.as_slice() {
                 [] if *lacking == Lacking::Bass => format!("{} is not the bass", pitch(reading.bass())),
-                [] if *lacking == Lacking::Gathering => {
-                    "its notes come one by one and do not join".to_string()
-                }
                 [] => "its notes do not sound together".to_string(),
                 [one] => format!("{one} does not sound"),
                 notes => format!("{} do not sound", listed(notes)),
