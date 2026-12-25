@@ -8,7 +8,7 @@ use crate::common::{corpus_manifest, is_evidence_run, listener_setup, read_piece
 use harmo::engine::search::analyze;
 use harmo::offers::offered::holders::offered_at;
 use harmo::pitch::tpc_from_name;
-use harmo::rules::key::sign::sounds_foreign_members;
+use harmo::rules::key::sign::states_foreign_members;
 use harmo::score::slicing::{Slice, slice_score};
 use harmo::theory::chord::{Chord, Quality};
 use harmo::theory::key::Key;
@@ -77,7 +77,7 @@ fn a_foreign_member_heard_only_outside_the_chord_is_no_sign() {
         let at = slices.iter().position(|s| (s.start - place.at).abs() < 1e-6).expect("a slice starts there");
         let chord = Chord::new(tpc_from_name(place.chord.0).unwrap(), place.chord.1);
         let held = Key::parse(place.held.0, place.held.1).unwrap();
-        let sounds = sounds_foreign_members(chord, held, &slices, at);
+        let sounds = states_foreign_members(chord, held, &slices, at);
         assert_eq!(sounds, place.sounds, "{} at {}", place.piece, place.at);
     }
 }

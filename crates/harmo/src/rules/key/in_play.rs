@@ -23,7 +23,7 @@ use crate::engine::model::Category;
 use crate::pitch::Tpc;
 use crate::rules::function::vocabulary::interpret;
 use crate::rules::key::mode::{major_third_pending, third_raised};
-use crate::rules::key::sign::{resolves_to_dominant, sounds_foreign_members};
+use crate::rules::key::sign::{resolves_to_dominant, sounds_foreign_members, states_foreign_members};
 use crate::score::slicing::Slice;
 use crate::theory::chord::{Chord, Quality};
 use crate::theory::diatonic::is_diatonic;
@@ -136,7 +136,7 @@ pub fn sign_of_new_key(
 fn applied_goal(held: Key, local: Option<Key>, heard: &Heard) -> Option<Key> {
     let chord = heard.chord;
     let of_local = local.is_some_and(|local| is_diatonic(chord, local));
-    if is_diatonic(chord, held) || of_local || !sounds_foreign_members(chord, held, heard.slices, heard.index)
+    if is_diatonic(chord, held) || of_local || !states_foreign_members(chord, held, heard.slices, heard.index)
     {
         return None;
     }
@@ -160,7 +160,7 @@ pub fn augmented_sixth(held: Key, heard: &Heard) -> Option<Key> {
     let (raised_fourth, lowered_sixth) = augmented_sixth_members(chord)?;
     let interval_heard =
         heard.members & (1 << raised_fourth | 1 << lowered_sixth) == 1 << raised_fourth | 1 << lowered_sixth;
-    if !interval_heard || !sounds_foreign_members(chord, held, heard.slices, heard.index) {
+    if !interval_heard || !states_foreign_members(chord, held, heard.slices, heard.index) {
         return None;
     }
     key_of_augmented_sixth(chord)
@@ -214,7 +214,7 @@ fn tonic_after_dominant(held: Key, local: Option<Key>, lead: Option<Lead>, heard
 fn direct(held: Key, heard: &Heard) -> Option<Key> {
     let starts_phrase = heard.index > 0
         && heard.slices.get(heard.index).is_some_and(|s| s.phrase != heard.slices[heard.index - 1].phrase);
-    let foreign = sounds_foreign_members(heard.chord, held, heard.slices, heard.index)
+    let foreign = states_foreign_members(heard.chord, held, heard.slices, heard.index)
         && !is_diatonic(heard.chord, held);
     let key = tonic_triad_key(heard)?;
     (starts_phrase && foreign && interpret(held, heard.chord).is_empty()).then_some(key)
