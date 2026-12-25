@@ -337,6 +337,14 @@ fn is_ornamental_line_tone(slices: &[Slice], (at, note): (usize, &SliceNote)) ->
     line.is_chromatic_tone() || line.returns_by_step() && !in_whole_chord(&slices[at], note.tpc)
 }
 
+/// Reports whether a note's line makes it a chromatic passing or neighbor tone, on one letter with the note it
+/// ornaments, heard until the line leaves the note.
+fn is_chromatic_line_tone(slices: &[Slice], (at, note): (usize, &SliceNote)) -> bool {
+    let (line, left) = NoteLine::until_it_moves(slices, at, note);
+    examined(left);
+    line.is_chromatic_tone()
+}
+
 /// The chords in which a note foreign to a key is a chord tone when they sound whole: the triads, and the seventh chords and
 /// augmented sixths that lead to another chord. A major seventh is left out, since a neighbor a half step below a chord's root
 /// sounds as one.
