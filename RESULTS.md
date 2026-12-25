@@ -29,7 +29,7 @@ These are the 975 pieces we develop on. On 60 pieces held back for testing, the 
 ## Where it is weak
 
 - **Where nothing it offers is acceptable, the chord is usually the problem, not the key.** None of its readings has an acceptable chord for 6.8% of the music, and none has an acceptable key for 2.3%.
-- **Some of the readings it offers are doubtful.** Of all the readings it offers at the end, 70% are unexplained. Of the 40 that two AI judges read (above), both judges found only one as good as the expert's. That matters if a student is shown them as plausible. Readings that no comparison tells apart share a rank. Of the doubtful readings, 7.7% are ranked above every acceptable reading at their moment, 0.4% level with the first acceptable one, 79.8% below it, and 12.1% are at moments where nothing acceptable is offered. For 22.3% of the music the first rank holds only doubtful readings: 13.9% where an acceptable reading is offered further down, and 8.4% where none is. Counting readings in one rank as level, 18.7% of the doubtful readings are ranked above at least one acceptable reading of their moment, and 27.7% of the acceptable readings are ranked below at least one doubtful reading.
+- **Some of the readings it offers are doubtful.** Of all the readings it offers at the end, 70% are unexplained. Of the 40 that two AI judges read (above), both judges found only one as good as the expert's. That matters if a student is shown them as plausible. Readings that no comparison tells apart share a rank. Of the doubtful readings, 7.8% are ranked above every acceptable reading at their moment, 0.4% level with the first acceptable one, 79.7% below it, and 12.1% are at moments where nothing acceptable is offered. For 22.3% of the music the first rank holds only doubtful readings: 13.9% where an acceptable reading is offered further down, and 8.4% where none is. Counting readings in one rank as level, 18.7% of the doubtful readings are ranked above at least one acceptable reading of their moment, and 27.7% of the acceptable readings are ranked below at least one doubtful reading.
 - **Where two experts disagree, it often offers only one of their readings.** On the 150 pieces with two analyses, where the experts differ, it offers both their keys for 84% of the music, both their chords for 37%, and both whole labels for 42%.
 - **Where two experts agree, it sometimes misses their reading.** On the pieces we develop on, where two experts give the same label, one of the readings it offers at the end is right or written differently for 84.9% of the music; leaving out the Mozart and Beethoven variations, whose analyses carry errors at many cadences, for 89.9%. The misses there are among its clearest faults: the experts agree, and the label is usually plain from the notes.
 - **Where the notes state no chord, the harmony is harder to read, and we count it apart.** For 6.6% of the music only a single line, octaves or two voices sound, and they hold no complete chord within a beat; the harmony there is implied rather than stated, and several readings may fit. A good reading is offered for 79% of these moments, against 92% elsewhere.
@@ -44,10 +44,10 @@ Counted the way AugmentedNet counts, on the six collections it reports, harmo's 
 |---|---:|---:|---:|---:|
 | Songs, chorales and madrigals | 58.4% | 56.4% | 74.9% | 81.8% |
 | Beethoven string quartets | 44.9% | 44.5% | 76.7% | 83.6% |
-| Bach, The Well-Tempered Clavier | 40.3% | 46.2% | 71.2% | 77.2% |
+| Bach, The Well-Tempered Clavier | 40.3% | 46.2% | 71.3% | 77.2% |
 | Haydn string quartets, Op. 20 | 40.8% | 48.6% | 69.9% | 81.2% |
 | Mozart and Beethoven variations | 49.9% | 42.6% | 82.9% | 88.7% |
-| Beethoven piano sonatas, first movements | 47.0% | 45.4% | 78.4% | 85.0% |
+| Beethoven piano sonatas, first movements | 46.9% | 45.4% | 78.4% | 85.0% |
 | Mozart piano sonatas | 57.0% | – | 87.8% | – |
 | The six collections AugmentedNet reports | 47.8% | 46.4% | 77.6% | 82.9% |
 
