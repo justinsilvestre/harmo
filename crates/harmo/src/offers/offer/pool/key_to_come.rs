@@ -14,6 +14,7 @@
 //! No distance is set: the sources give none, and more than one chord may form "a kind of pivot area" (Aldwell, Schachter and
 //! Cadwallader 2019, p. 251).
 
+use super::extended_tonicization::is_applied_in;
 use super::futures::{Futures, Link, Tonics, lock};
 use crate::engine::fast_hash::FastHashMap;
 use crate::engine::model::{KeyHypothesisId, KeySegment};
@@ -42,7 +43,12 @@ pub fn entered_from(heard: &Heard, hypothesis: KeyHypothesisId, after: Keys) -> 
     let tells = |old: Key, key: Key| tells_old_key((old, key), at);
     let has_lapsed_only =
         |key: Key| is_diatonic(chord, key) && established.is_none_or(|old| !tells(old, key));
-    let goes_on = |key: Key| key.tonic == named || in_play.holds(key.tonic) || has_lapsed_only(key);
+    let goes_on = |key: Key| {
+        key.tonic == named
+            || in_play.holds(key.tonic)
+            || has_lapsed_only(key)
+            || is_applied_in(heard, hypothesis, key)
+    };
     after.filter(goes_on).with(Keys::areas_of(heard, hypothesis))
 }
 

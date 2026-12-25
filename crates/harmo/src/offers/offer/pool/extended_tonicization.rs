@@ -20,6 +20,7 @@ use crate::engine::fast_hash::FastHashSet;
 use crate::engine::model::KeyHypothesisId;
 use crate::heard::Heard;
 use crate::offers::told::histories_before;
+use crate::pitch::Tpc;
 use crate::rules::key::sign::tells_old_key;
 use crate::theory::chord::{Chord, Quality};
 use crate::theory::diatonic::is_diatonic;
@@ -95,6 +96,31 @@ pub(super) fn goes_on_in(heard: &Heard, (hypothesis, at): (KeyHypothesisId, usiz
         || is_diatonic(heard.segment(hypothesis).heard.chord, key) && !established.is_some_and(tells)
 }
 
+/// Whether the music goes on in a key at a hypothesis on a chord applied to another chord of the key: "V/V in the new key" is
+/// among the signs of a modulation (Kostka, Payne and Almén 2023, p. 299), not of the end of one. A chord applied to the tonic of
+/// the key established is none, since the seventh of that key's own dominant marks a return to it (Caplin 2024, p. 121).
+pub(super) fn is_applied_in(heard: &Heard, hypothesis: KeyHypothesisId, key: Key) -> bool {
+    let play = heard.keys_in_play(hypothesis).map(|keys| keys.play).filter(|play| !play.opening);
+    is_applied_within(heard.segment(hypothesis).heard.chord, (play.map(|play| play.established), key))
+}
+
+fn is_applied_within(chord: Chord, (established, key): (Option<Key>, Key)) -> bool {
+    let Some(goal) = goal_of(chord) else { return false };
+    let is_return = established.is_some_and(|old| old.tonic == goal);
+    let is_chord_of_key = |quality| is_diatonic(Chord::new(goal, quality), key);
+    !is_return && goal != key.tonic && [Quality::Major, Quality::Minor].into_iter().any(is_chord_of_key)
+}
+
+/// The root of the chord to which a chord leads as its dominant or leading-tone chord, if it is one.
+fn goal_of(chord: Chord) -> Option<Tpc> {
+    use Quality::{Diminished, DiminishedSeventh, DominantSeventh, HalfDiminishedSeventh, Major};
+    match chord.quality {
+        Major | DominantSeventh => Some(chord.root - 1),
+        Diminished | HalfDiminishedSeventh | DiminishedSeventh => Some(chord.root - 5),
+        _ => None,
+    }
+}
+
 /// Whether the chord is the key's tonic triad.
 pub(super) fn is_tonic(chord: Chord, key: Key) -> bool {
     chord.root == key.tonic
@@ -159,5 +185,29 @@ impl Futures {
         }
         let slice = self.slice_of(heard, hypothesis);
         found.filter(|other| !tells_old_key((key, other), (heard.slices(), slice)))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::pitch::tpc_from_name;
+
+    fn is_applied_within_g(root: &str) -> bool {
+        let major = |tonic| Key::parse(tonic, "major").unwrap();
+        let chord = Chord::new(tpc_from_name(root).unwrap(), Quality::DominantSeventh);
+        is_applied_within(chord, (Some(major("C")), major("G")))
+    }
+
+    /// B7 is V7/vi in G, as "V/V in the new key" is a sign of it (Kostka, Payne and Almén 2023, p. 299).
+    #[test]
+    fn a_chord_applied_to_a_chord_of_the_key_goes_on_in_it() {
+        assert!(is_applied_within_g("B"));
+    }
+
+    /// G7 is V7/IV in G, but its seventh marks the return to C (Caplin 2024, p. 121).
+    #[test]
+    fn the_dominant_of_the_key_established_does_not() {
+        assert!(!is_applied_within_g("G"));
     }
 }

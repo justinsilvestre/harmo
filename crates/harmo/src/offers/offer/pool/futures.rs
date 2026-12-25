@@ -7,7 +7,7 @@
 //! followed it, the span of its chord, the members heard in it and how it came to be named, the keys in play by the
 //! report point and the chords that followed (`offer::common_chord`), is read along each future alike.
 
-use super::extended_tonicization::{goes_on_in, is_tonic};
+use super::extended_tonicization::{goes_on_in, is_applied_in, is_tonic};
 use super::key_to_come::{Keys, KeysToCome, entered_from};
 use crate::engine::fast_hash::{FastHashMap, FastHashSet};
 use crate::engine::model::KeyHypothesisId;
@@ -157,7 +157,8 @@ impl Futures {
             let chord = heard.segment(point).heard.chord;
             let slice = heard.slice_of(point);
             let arrives = Keys::in_play(heard, point).filter(|key| is_tonic(chord, key));
-            arriving[at] = arriving[at].filter(|key| goes_on_in(heard, (point, slice), key)).with(arrives);
+            let goes_on = |key| goes_on_in(heard, (point, slice), key) || is_applied_in(heard, point, key);
+            arriving[at] = arriving[at].filter(goes_on).with(arrives);
             let parent = heard.parent_of(point);
             let link = if heard.previous_of(point) == parent { Link::Opens } else { Link::Extends };
             let before = (parent != KeyHypothesisId::NONE).then_some((parent, link));
