@@ -37,12 +37,12 @@ impl Tally {
 
     /// The share of the labels found, in percent, or `None` where there are none.
     pub fn found_share(&self) -> Option<f64> {
-        (self.labels > 0.0).then(|| 100.0 * self.found / self.labels)
+        (self.labels > 0.0).then_some(100.0 * self.found / self.labels)
     }
 
     /// The share of what is offered that no label accounts for, in percent, or `None` where nothing is offered.
     pub fn unmatched_share(&self) -> Option<f64> {
-        (self.offered > 0.0).then(|| 100.0 * self.unmatched / self.offered)
+        (self.offered > 0.0).then_some(100.0 * self.unmatched / self.offered)
     }
 }
 

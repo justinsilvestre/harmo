@@ -38,7 +38,7 @@ def rows(path):
     for line in pathlib.Path(path).read_text().splitlines():
         row = json.loads(line)
         if "piece" in row:
-            read = lambda side: {
+            read = lambda side, row=row: {
                 label: VERDICTS[letters[0]] for label, letters in (r.rsplit(" ", 1) for r in row[side])
             }
             yield row, read("before"), read("after")
