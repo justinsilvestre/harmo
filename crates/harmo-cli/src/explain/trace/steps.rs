@@ -418,7 +418,7 @@ fn why_key_absent_condition(
 
 /// How the reading's key, a local key, left the interpretations that lead to those held at the moment, by the last
 /// time it left them, as a condition and a clause: a sign of a third key bringing that key in in its
-/// place, the lapse after its applied chord, or the music going on in the key held. Where it was possible as a local
+/// place, the lapse at a chord not its own, or the music going on in the key held. Where it was possible as a local
 /// key only in other interpretations, the clause says so, by where it last stood in any (`standing[lost]`).
 pub fn local_left(record: &Record, key: Key, lost: usize, music: Music) -> (Condition, String) {
     let standing = &record.standing;

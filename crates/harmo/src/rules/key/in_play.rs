@@ -17,7 +17,8 @@
 //!   authentic cadence in that key" tonicized B minor (Kostka, Payne and Almén 2023, p. 256), and a common chord
 //!   followed "by a cadence in C" was no modulation (p. 304). The music goes on in K at a chord K has and X lacks,
 //!   its foreign notes heard, as "the seventh added to the B♭ harmony" signals the return to E♭ (Caplin 2024,
-//!   p. 121); at K's tonic after its dominant, the sign by which any key comes in; or at a cadence in K.
+//!   p. 121); at K's tonic after its dominant, the sign by which any key comes in; or at a cadence in K. Where an applied
+//!   chord brought X in, its span also ends at a chord after the resolution that is not X's own (`is_own_chord`).
 
 use crate::engine::model::Category;
 use crate::pitch::Tpc;
@@ -268,6 +269,17 @@ pub fn goes_on_in(held: Key, local: Key, lead: Option<Lead>, heard: &Heard) -> b
     let is_tonic = tonic_triad_key(heard).is_some_and(|key| key.tonic == held.tonic);
     let after_dominant = lead.is_some_and(|lead| lead.goal == held.tonic && lead.root != local.tonic);
     of_held_alone || is_tonic && after_dominant
+}
+
+/// Reports whether the chord is one of the key's own: a chord of its scale, or one applied to a chord of it. A tonicized key
+/// lasts past the goal of its applied chord while its own chords go on: "extended tonicizations" "involve multiple harmonies
+/// that lead toward a goal chord", among them "chords other than applied dominants, including Subdominant harmonies that
+/// relate to the goal chord", and they "may be labeled in relation to the tonicized key" (Burstein and Straus 2016,
+/// p. 386). A V/V in the key is among what may convince a listener of a modulation to it (Kostka, Payne and Almén 2023,
+/// p. 299). A chord that the key only borrows, or can't name, is not taken as one of the passage in that key.
+pub fn is_own_chord(chord: Chord, key: Key) -> bool {
+    let is_own = |category| matches!(category, Category::Diatonic | Category::Applied);
+    interpret(key, chord).iter().any(|function| is_own(function.category))
 }
 
 /// Returns the key of the authentic cadence that the chord completes: a root-position dominant, then its tonic

@@ -1,0 +1,30 @@
+A blind test of where a tonicized key ends: the plan, fixed before the sample was drawn
+
+The question. A key that an applied chord brings in used to lapse at the second chord after it. Now it goes on while the
+chords are its own (docs/design/listener-state.md, decision 17). Are the readings that this makes preferred good ones? And
+does it lose good ones that would be preferred if nothing but the main key's return ended a tonicized key?
+
+The readings. Those preferred at the end of the piece, on the 100 pieces of tune-order100, in three runs: the engine
+before the change, the engine with it, and a trial without any such end. The groups:
+- becomes: preferred with the change and not before it;
+- only without: preferred only in the trial without an end.
+At each place drawn one reading of each group present is judged, and beside them the reading that the engine before the
+change ranks first and one that is only possible in all three runs.
+
+The music. The 100 pieces, without any moment less than 8 quarter notes from one judged before.
+
+The size. 24 moments are drawn through each of the two groups, by ../preferred/draw.py's method, so that each reading
+stands for a known amount of music. This is a small sample: it can tell a clearly bad group from a good one, not a
+difference of ten points.
+
+The judges. Two Opus judges a place, with the instructions of ../preferred/judging.txt, the places and readings in a
+different order for each. They see the notes and the readings, and nothing about the piece's name, the experts' labels,
+the engine, the groups or this plan.
+
+The figures. The share of the judgements that call a reading "wrong", each reading weighted by the music it stands for,
+with 95% intervals from drawing the places again 2000 times. Beside it, the share called "good".
+
+What counts as support.
+1. The change holds up if what becomes preferred is below 44% wrong, halfway between the readings ranked first and the
+   possible ones of the first test (11% and 78%).
+2. Ending the key there loses little if what is preferred only without an end isn't better than what becomes preferred.

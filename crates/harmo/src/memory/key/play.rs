@@ -7,7 +7,8 @@
 //! whether such a span modulates or tonicizes is left to the listener). So the keys in play are derived from the
 //! chords and notes alone, by the events of `rules::key::in_play`: a sign brings X in, a cadence in X confirms it
 //! and drops K once a new group is heard to begin after its arrival, and X's span ends where the music goes on in
-//! K. A sign of a third key replaces X. Histories that differ only in their local tonic may hold the local tonics
+//! K, or, where an applied chord brought X in, at a chord after its resolution that is not X's own. A sign of a third
+//! key replaces X. Histories that differ only in their local tonic may hold the local tonics
 //! possible as one set (`Locals`, decision 18), each possibility following these events on its own. Nothing else
 //! ends a key in play: no source gives a time after which it lapses (decision 3).
 //!
@@ -20,8 +21,8 @@ use crate::engine::search::listener::trace::{self, Settle};
 use crate::rules::key::given_up::KeysLeft;
 use crate::rules::key::group_boundary::begins_group;
 use crate::rules::key::in_play::{
-    Heard, Lead, Sign, cadence, goes_on_in, is_local_tonic, is_tonic_triad, lead_of, picardy_over,
-    settle_mode, sign_of_new_key, triad_mode,
+    Heard, Lead, Sign, cadence, goes_on_in, is_local_tonic, is_own_chord, is_tonic_triad, lead_of,
+    picardy_over, settle_mode, sign_of_new_key, triad_mode,
 };
 use crate::rules::key::opening::{holds_notes_so_far, states_tonic};
 use crate::rules::key::sign::has_accidental_ahead;
@@ -143,7 +144,8 @@ struct One {
 /// How far the music has gone past the applied chord that brought the key in play in. An applied chord
 /// tonicizes "the chord being tonicized" (Kostka, Payne and Almén 2023, p. 256), which is still "heard in relation
 /// to the home tonic" (Caplin 2024, p. 121, note 198): its local tonic lasts through the applied chord and the chord
-/// it resolves to, its goal or, in a deceptive resolution, a chord named in relation to the goal (KPA p. 286). A
+/// it resolves to, its goal or, in a deceptive resolution, a chord named in relation to the goal (KPA p. 286), and past
+/// them while the chords are its own, an extended tonicization (`rules::key::in_play::is_own_chord`). A
 /// dominant foreign to the key held whose goal the key held does not name alone is an applied chord too, and its
 /// goal, heard after it, brings the goal's key in at its resolution.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -152,7 +154,7 @@ pub enum Tonicized {
     No,
     /// The applied chord, or the dominant after a tonic six-four, still sounds.
     AtApplied,
-    /// The chord after the applied chord sounds.
+    /// The chord after the applied chord sounds, or a later one, each of the key's own.
     AtResolution,
     /// The tonic six-four that brought the key in still sounds; the dominant it delays comes next and stands, with
     /// it, as the key's applied dominant: "the cadential I64 stands for the V that it is delaying" (Kostka, Payne
@@ -339,7 +341,7 @@ impl One {
         let heard = heard_of(segment, slices);
         let Heard { chord, bass, members, index: at, .. } = heard;
         let start = segment.heard.start as usize;
-        let before = self.settle(slices, at, start).past_applied(at == start, slices, at);
+        let before = self.settle(slices, at, start).past_applied(at == start, chord);
         let mut play = One { lead: lead_of(chord, bass, members), ..before };
         let settled = settles(before.lead, &heard, before.established);
         if settled && before.opening {
@@ -454,28 +456,20 @@ impl One {
         }
     }
 
-    /// Returns the keys in play as a chord begins, where `begins`, after an applied chord: the chord after it is
-    /// its resolution, and the local tonic it brought in lapses as the chord after that begins, unless a cadence in
-    /// that key is open. After a tonic six-four the chord after it is the dominant it delays, heard as the applied
-    /// chord. A further sign of the key brings it in again (`rules::key::in_play`).
-    ///
-    /// The dominant's key stays in play past that point while the last form of the key held's fourth degree heard is
-    /// the raised one: "the consistent use of accidentals that distinguish the second key from the first key" is
-    /// among what may convince a listener of a modulation (Kostka, Payne and Almén 2023, p. 299).
-    fn past_applied(self, begins: bool, slices: &[Slice], at: usize) -> One {
+    /// Returns the keys in play as `chord` begins, where `begins`, after an applied chord: the chord after it is its
+    /// resolution, and the local tonic it brought in goes on past that while the chords that begin are its own
+    /// (`rules::key::in_play::is_own_chord`). At a chord that is not, it lapses, unless a cadence in it is open. After a
+    /// tonic six-four the chord after it is the dominant it delays, heard as the applied chord. A further sign of the key
+    /// brings it in again (`rules::key::in_play`).
+    fn past_applied(self, begins: bool, chord: Chord) -> One {
         if !begins || self.cadence_open {
-            return self;
-        }
-        let stays = self.tonicized == Tonicized::AtResolution
-            && self.in_play.is_some_and(|local| is_dominant_key(local, self.established))
-            && raised_fourth_last(self.established, slices, at);
-        if stays {
             return self;
         }
         match self.tonicized {
             Tonicized::No => self,
             Tonicized::AtSixFour => One { tonicized: Tonicized::AtApplied, ..self },
             Tonicized::AtApplied => One { tonicized: Tonicized::AtResolution, ..self },
+            Tonicized::AtResolution if self.in_play.is_some_and(|local| is_own_chord(chord, local)) => self,
             Tonicized::AtResolution => One { in_play: None, tonicized: Tonicized::No, ..self },
         }
     }
@@ -505,27 +499,7 @@ fn print_picardy(old: Option<Key>, now: Option<Key>, (slices, start, at): (&[Sli
 /// dominant: "a cadential I64–V or V/V in the new key" is among the signs of a modulation (Kostka, Payne and
 /// Almén 2023, p. 299), so V/V in the dominant's key keeps that key in play, not only its dominant chord.
 fn keeps_dominant_key(held: Key, local: Key, goal: Key) -> bool {
-    is_dominant_key(local, held) && goal.tonic == local.tonic + 1
-}
-
-/// Reports whether the key is the dominant's key of the key held.
-fn is_dominant_key(key: Key, held: Key) -> bool {
-    key.tonic == held.tonic + 1
-}
-
-/// Reports whether the last form of the key's fourth degree heard up to slice `at` is the raised one, the
-/// accidental that distinguishes its dominant's key from it.
-fn raised_fourth_last(key: Key, slices: &[Slice], at: usize) -> bool {
-    let (raised, own) = (key.tonic + 6, key.tonic - 1);
-    let form = slices[..=at.min(slices.len().saturating_sub(1))].iter().rev().find_map(|slice| {
-        let has = |tpc| slice.notes.iter().any(|note| note.tpc == tpc);
-        match (has(own), has(raised)) {
-            (true, _) => Some(false),
-            (false, true) => Some(true),
-            _ => None,
-        }
-    });
-    form == Some(true)
+    local.tonic == held.tonic + 1 && goal.tonic == local.tonic + 1
 }
 
 /// Reports whether the key is the relative major of the minor key held, which its dominant and tonic bring in as a

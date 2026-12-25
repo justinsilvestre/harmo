@@ -1,0 +1,494 @@
+[
+ {
+  "name": "D035",
+  "hearing": "C/E in a chromatic bass rise Eb-E-F-F# to G minor: IV6 in G minor",
+  "readings": {
+   "a": [
+    "good",
+    "C E G over E; bass climbs Eb E F F# into G minor at m243"
+   ],
+   "b": [
+    "wrong",
+    "chord fits but nothing in A minor sounds; the line leads to G minor"
+   ],
+   "c": [
+    "wrong",
+    "the F chord that follows has A natural, not F minor, and C minor is never settled"
+   ]
+  },
+  "best": [
+   "a"
+  ]
+ },
+ {
+  "name": "D024",
+  "hearing": "C minor seventh (ii) in B-flat, Bb D held over and falling to A C, on the way to F7",
+  "readings": {
+   "a": [
+    "less usual",
+    "Eb G Bb D are all heard around the moment, but C has just entered and Bb D resolve down to A C"
+   ],
+   "b": [
+    "wrong",
+    "no Ab anywhere; Bb D and A C contradict it"
+   ],
+   "c": [
+    "wrong",
+    "no Ab; Bb D held and A C follow in B-flat"
+   ]
+  },
+  "best": []
+ },
+ {
+  "name": "D003",
+  "hearing": "bass steps up to G after A major, turning toward B minor, where G is the neighbor of F#",
+  "readings": {
+   "a": [
+    "wrong",
+    "A is still in the ear from the A chord and no D chord follows; the music leaves A major for B minor"
+   ],
+   "b": [
+    "wrong",
+    "the bass is G, not E, and G natural breaks A major"
+   ],
+   "c": [
+    "less usual",
+    "G under the A C# E just heard gives A7 over G and B minor follows, but no D chord comes and G acts as neighbor to F#"
+   ]
+  },
+  "best": []
+ },
+ {
+  "name": "D036",
+  "hearing": "G7, V7 of C, with Ab a neighbor to G, after a close in G major",
+  "readings": {
+   "a": [
+    "wrong",
+    "G7 fits but nothing suggests A minor; Ab contradicts it"
+   ],
+   "b": [
+    "wrong",
+    "G7 leads to C; D minor comes only later and has no hold here"
+   ],
+   "c": [
+    "good",
+    "G major has just been confirmed and F turns its tonic into the dominant of C, which arrives in m109"
+   ],
+   "d": [
+    "wrong",
+    "the bass is G, with Ab only its neighbor; B is part of the harmony"
+   ]
+  },
+  "best": [
+   "c"
+  ]
+ },
+ {
+  "name": "D020",
+  "hearing": "i6 in G minor, bass Bb, moving to G7 and C minor",
+  "readings": {
+   "a": [
+    "less usual",
+    "G Bb D over Bb is right, but the F# and D chord just before make G minor the key"
+   ],
+   "b": [
+    "wrong",
+    "chord and key fit but the bass is Bb, not G"
+   ],
+   "c": [
+    "wrong",
+    "the bass is Bb, not D"
+   ]
+  },
+  "best": []
+ },
+ {
+  "name": "D029",
+  "hearing": "IV64 in C-flat major over a Cb pedal",
+  "readings": {
+   "a": [
+    "wrong",
+    "Fb is not a tonic; it is a neighbor chord over the Cb pedal between Cb chords"
+   ],
+   "b": [
+    "less usual",
+    "Fb Ab Cb over Cb fits and E-flat is the wider key, but Cb major is the key heard here"
+   ],
+   "c": [
+    "wrong",
+    "right chord and key, but the bass is the Cb pedal, not Ab"
+   ]
+  },
+  "best": []
+ },
+ {
+  "name": "D039",
+  "hearing": "ii6 in C major, turning to A minor as iv6",
+  "readings": {
+   "a": [
+    "wrong",
+    "follows a C major chord and leads on to A minor; no C# or cadence in D minor"
+   ],
+   "b": [
+    "wrong",
+    "no Bb or F# with G minor; the passage is in C and A minor"
+   ],
+   "c": [
+    "good",
+    "D F A over F straight after the C major chord"
+   ]
+  },
+  "best": [
+   "c"
+  ]
+ },
+ {
+  "name": "D008",
+  "hearing": "Bb C under Gb Bb Eb leading to Db: vii half-diminished in D-flat, Ab an appoggiatura, in a sequence within F minor",
+  "readings": {
+   "a": [
+    "less usual",
+    "Eb Gb Bb over Bb do sound, but C on beat 2 belongs to the leading chord to Db"
+   ],
+   "b": [
+    "good",
+    "Bb Gb C Eb lead to Db F on beat 3"
+   ],
+   "c": [
+    "wrong",
+    "Gb and the goal Db do not fit A-flat major"
+   ],
+   "d": [
+    "good",
+    "same notes, heard as tonicizing Db inside the F minor that frames the sequence"
+   ]
+  },
+  "best": [
+   "b",
+   "d"
+  ]
+ },
+ {
+  "name": "D022",
+  "hearing": "i in E minor, C6 an upper neighbor to B",
+  "readings": {
+   "a": [
+    "good",
+    "E G B in the chord, C6 a neighbor of B5"
+   ],
+   "b": [
+    "wrong",
+    "B is struck throughout; C is only a neighbor"
+   ],
+   "c": [
+    "wrong",
+    "no A# until the next measure; B sounds"
+   ]
+  },
+  "best": [
+   "a"
+  ]
+ },
+ {
+  "name": "D048",
+  "hearing": "I in A major, cadence, before the turn to E minor",
+  "readings": {
+   "a": [
+    "good",
+    "A C# A after D/B minor and E7: a clear cadence in A"
+   ],
+   "b": [
+    "wrong",
+    "G# follows at once, G natural comes only on beat 3, and no D chord follows"
+   ],
+   "c": [
+    "less usual",
+    "B7 and E follow, so it can be a pivot, but the cadence is in A and the later key is E minor with G natural"
+   ]
+  },
+  "best": [
+   "a"
+  ]
+ },
+ {
+  "name": "D006",
+  "hearing": "viio7/V in E-flat minor, C missing, to B-flat major",
+  "readings": {
+   "a": [
+    "wrong",
+    "no G-flat major here, and the goal is B-flat major with D natural"
+   ],
+   "b": [
+    "good",
+    "A Eb Gb after A-flat minor resolve to the B-flat major chord, V of E-flat minor"
+   ],
+   "c": [
+    "wrong",
+    "the bass is A natural rising to Bb, not Bbb, and nothing is in D-flat minor"
+   ]
+  },
+  "best": [
+   "b"
+  ]
+ },
+ {
+  "name": "D046",
+  "hearing": "C major chord in root position, arpeggiated: long V in F major",
+  "readings": {
+   "a": [
+    "good",
+    "C has been held alone since m156 and the scale after it reaches C with F# and B natural"
+   ],
+   "b": [
+    "wrong",
+    "E3 is only part of the arpeggio; the bass is C3"
+   ],
+   "c": [
+    "good",
+    "C E G over C, after the cadence in F: a long dominant"
+   ]
+  },
+  "best": [
+   "c"
+  ]
+ },
+ {
+  "name": "D005",
+  "hearing": "I in A-flat major, with Eb7 to follow, reached from C minor",
+  "readings": {
+   "a": [
+    "good",
+    "Ab C Eb, then Eb7 and back to Ab"
+   ],
+   "b": [
+    "good",
+    "follows directly from C minor chords, as VI; Eb7 then turns to A-flat"
+   ],
+   "c": [
+    "wrong",
+    "no G in the chord; plain Ab C Eb"
+   ]
+  },
+  "best": [
+   "a"
+  ]
+ },
+ {
+  "name": "D034",
+  "hearing": "G ninth over D (V43 with ninth) in C major",
+  "readings": {
+   "a": [
+    "wrong",
+    "B natural and G sound; it is a dominant of C, not a D minor chord in G minor"
+   ],
+   "b": [
+    "wrong",
+    "G and B sound with D F A: a dominant ninth, not ii"
+   ],
+   "c": [
+    "less usual",
+    "B D F over D has the dominant sense, but the root G is in the chord"
+   ]
+  },
+  "best": []
+ },
+ {
+  "name": "D037",
+  "hearing": "i in E-flat minor after its dominant seventh",
+  "readings": {
+   "a": [
+    "wrong",
+    "Cb major has been left; Bb7 with D natural has just led to Eb"
+   ],
+   "b": [
+    "good",
+    "Eb Gb Bb over Eb after Bb7"
+   ],
+   "c": [
+    "wrong",
+    "the bass is Eb2, not Gb"
+   ]
+  },
+  "best": [
+   "b"
+  ]
+ },
+ {
+  "name": "D014",
+  "hearing": "unison scale C D E F: D passing within the C harmony",
+  "readings": {
+   "a": [
+    "wrong",
+    "D alone, a passing note; no G or Bb sounds"
+   ],
+   "b": [
+    "wrong",
+    "no Bb or F with it; D passes from C to E"
+   ],
+   "c": [
+    "wrong",
+    "no Bb sounds; D passes between C and E within the C harmony"
+   ]
+  },
+  "best": []
+ },
+ {
+  "name": "D002",
+  "hearing": "G7 to C minor, V7/ii in B-flat major",
+  "readings": {
+   "a": [
+    "good",
+    "G B D leading to C minor, then F7 and B-flat; the F is merely left out"
+   ],
+   "b": [
+    "good",
+    "G B D F resolving to C minor in m60"
+   ],
+   "c": [
+    "less usual",
+    "right chord and goal, but the passage is in B-flat with A natural, not E-flat"
+   ]
+  },
+  "best": [
+   "a",
+   "b"
+  ]
+ },
+ {
+  "name": "D040",
+  "hearing": "V in D minor, long arpeggio",
+  "readings": {
+   "a": [
+    "good",
+    "A C# E over A, with D minor before and after"
+   ],
+   "b": [
+    "less usual",
+    "a long A major chord, but Bb G and F around it make it the dominant of D minor"
+   ],
+   "c": [
+    "wrong",
+    "the bass is A; E is only part of the arpeggio, and D minor is the key"
+   ]
+  },
+  "best": [
+   "a"
+  ]
+ },
+ {
+  "name": "D021",
+  "hearing": "V2 in F major, bass Bb falling to A",
+  "readings": {
+   "a": [
+    "good",
+    "C E G over Bb, falling to A and the F chord"
+   ],
+   "b": [
+    "wrong",
+    "the bass has moved to Bb, the seventh"
+   ],
+   "c": [
+    "good",
+    "the cadence on C has just sounded and Bb turns it toward F"
+   ]
+  },
+  "best": [
+   "a"
+  ]
+ },
+ {
+  "name": "D004",
+  "hearing": "Ab/C in a chain of descending sixth chords, VII6 in B-flat minor, F a suspension to Eb",
+  "readings": {
+   "a": [
+    "wrong",
+    "the notes are C Eb Ab over C, not Gb Bb Db"
+   ],
+   "b": [
+    "wrong",
+    "chord and bass fit, but it moves to Gb/Bb and F, not to D-flat minor"
+   ],
+   "c": [
+    "wrong",
+    "no Gb in the chord and no Db chord follows; the passage is in B-flat minor"
+   ],
+   "d": [
+    "wrong",
+    "no Gb in the chord, no Db chord follows, and A-flat is not a key here"
+   ]
+  },
+  "best": []
+ },
+ {
+  "name": "D030",
+  "hearing": "C7 over E to F, V65/V in B-flat major, from G minor",
+  "readings": {
+   "a": [
+    "less usual",
+    "C E G Bb over E and G minor just before, but it acts as the dominant of F"
+   ],
+   "b": [
+    "less usual",
+    "it does resolve to F, but D minor was left some measures before for B-flat and G minor"
+   ],
+   "c": [
+    "wrong",
+    "the bass has moved from Eb to E natural"
+   ]
+  },
+  "best": []
+ },
+ {
+  "name": "D010",
+  "hearing": "A major as Bbb major, the flat second chord over A-flat",
+  "readings": {
+   "a": [
+    "wrong",
+    "chord fits, but no D minor or B-flat major is near; it falls back to A-flat as bII"
+   ]
+  },
+  "best": []
+ },
+ {
+  "name": "D009",
+  "hearing": "Gb in the bass with Db held and Ebb added, after D-flat: a colored IV at the start of a chromatic bass rise",
+  "readings": {
+   "a": [
+    "good",
+    "Gb bass and Db after the cadence in D-flat, with Ebb a chromatic addition and Bb left out"
+   ],
+   "b": [
+    "less usual",
+    "Gb and Db fit and E-flat minor is the wider key, but D-flat has just been tonicized"
+   ],
+   "c": [
+    "wrong",
+    "the bass has moved to Gb; no F or Ab"
+   ]
+  },
+  "best": [
+   "a"
+  ]
+ },
+ {
+  "name": "D047",
+  "hearing": "B D G# to C# E: viio in A major, D in the bass",
+  "readings": {
+   "a": [
+    "less usual",
+    "D under B and G# falls to C# E, but no E sounds and the key is A by now"
+   ],
+   "b": [
+    "good",
+    "D B G# resolving to C# and E, F# passing"
+   ],
+   "c": [
+    "wrong",
+    "no A sounds and G# is in the chord; it moves on to C# E"
+   ]
+  },
+  "best": [
+   "b"
+  ]
+ }
+]

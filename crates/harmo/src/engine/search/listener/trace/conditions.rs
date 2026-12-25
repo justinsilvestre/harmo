@@ -501,13 +501,14 @@ pub const KEY_HELD: Condition = condition(
     "memory::key::play",
 );
 
-/// A local key lapses after its applied chord and the chord after it, or gives way to another key's sign.
+/// A local key lapses at a chord that is not its own once the chord after its applied chord has been heard, or gives way to
+/// another key's sign.
 pub const LOCAL_LAPSED: Condition = condition(
-    "a local key an applied chord brings in lasts through that chord and the chord after it, and lapses as the next \
-     chord begins, unless a cadence in it is open or a further sign brings it in again; a sign of a third key \
-     replaces it",
+    "a local key an applied chord brings in lasts through that chord and the chord after it, and then while the chords \
+     are its own, of its scale or applied in it; it lapses as another chord begins, unless a cadence in it is open or a \
+     further sign brings it in again; a sign of a third key replaces it",
     Basis::Decision(17),
-    Some("KPA p. 256; Caplin p. 121"),
+    Some("B&S p. 386; KPA p. 256; Caplin p. 121"),
     "memory::key::play::past_applied",
 );
 
