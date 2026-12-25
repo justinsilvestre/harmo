@@ -16,6 +16,7 @@ use crate::order_change::order_broken;
 use crate::practical::CATEGORIES;
 use crate::report::RunRecord;
 use crate::report::checks::{check_decimals, judge_check, print_collection_checks, print_decision};
+use crate::report::summary::{FIRST_DOUBTFUL_COLUMNS, STANDING_COLUMNS};
 use crate::runner::PieceResult;
 use rayon::prelude::*;
 use std::collections::HashMap;
@@ -78,6 +79,18 @@ one.";
 const BY_CHANCE: &str = "How often a tie decides the first place, for information: the share of the music where the \
 first rank holds more than one reading, then, for the whole reading, the key alone and the chord alone, where it holds \
 both an acceptable reading and one that is not.";
+const STANDING: &str = "Where doubtful readings stand, for information: of all the doubtful readings offered, judging the \
+whole reading, the share ranked above every acceptable reading at their moment, level with the first acceptable one, \
+below it, and at moments where no acceptable reading is offered. Moments whose notes state no chord are left out.";
+const FIRST_DOUBTFUL: &str = "First rank holding only doubtful readings, for information: the share of the music where \
+no reading in the first rank is acceptable, and of it, where an acceptable reading is offered further down, and where \
+none is offered.";
+const ABOVE_SOME: &str = "Doubtful readings above acceptable ones, for information, readings in one rank being level: \
+of all the doubtful readings offered, the share ranked above at least one acceptable reading of their moment; of all the \
+acceptable readings offered, the share ranked below at least one doubtful reading; and the mean number of doubtful \
+readings ranked above an acceptable reading, over the acceptable readings offered.";
+const ABOVE_LOWER: &str = "Where two experts differ and a reading offered is exactly each of their labels, the mean \
+number of doubtful readings ranked above the lower of the two, for information.";
 const ORDER_DECIDES: &str = "The expected figures E1 and E2 decide only a change that leaves the readings offered at \
 every moment the same as a set; otherwise they are given for information. The rank figures are reported beside them \
 and decide nothing.";
@@ -403,6 +416,15 @@ pub fn print_headline(headline: &Headline) {
     check_section(headline, FIRST_K, &ORDER_CHECKS[0]);
     check_section(headline, DOUBTFUL_BEFORE, &ORDER_CHECKS[1]);
     section(headline, BY_CHANCE, &[(Figure::FirstByChance, &["first rank shared", "whole", "key", "chord"])]);
+    section(headline, STANDING, &[(Figure::DoubtfulStanding, &STANDING_COLUMNS)]);
+    section(headline, FIRST_DOUBTFUL, &[(Figure::FirstDoubtfulOnly, &FIRST_DOUBTFUL_COLUMNS)]);
+    let above: &[(Figure, &[&str])] = &[
+        (Figure::DoubtfulAboveSome, &["doubtful above some acceptable"]),
+        (Figure::AcceptableBelowSome, &["acceptable below some doubtful"]),
+        (Figure::DoubtfulAboveAcceptable, &["mean doubtful above an acceptable"]),
+    ];
+    section(headline, ABOVE_SOME, above);
+    section(headline, ABOVE_LOWER, &[(Figure::DoubtfulAboveLower, &["mean"])]);
     crate::report::summary::print_beside(headline);
     if headline.is_judged() {
         print_collection_checks(headline);
@@ -530,6 +552,7 @@ fn decimals(figure: Figure) -> Vec<usize> {
         Figure::AlternativesPerMoment(_) | Figure::DoubtfulPerMoment | Figure::LayerDoubtful => 4,
         Figure::NothingOffered | Figure::MeanOffered | Figure::RankReadings | Figure::EqualReadings => 2,
         Figure::RankDoubtfulBefore => 4,
+        Figure::DoubtfulAboveAcceptable | Figure::DoubtfulAboveLower => 3,
         _ => 1,
     };
     vec![decimals; 9]

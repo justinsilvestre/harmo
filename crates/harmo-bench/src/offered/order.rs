@@ -7,8 +7,11 @@
 //! Beside them, a summary at equal numbers of readings: each figure's expected value over every order of the readings
 //! within each rank, all equally likely, computed exactly.
 
-use crate::offered::lists::{Offer, OfferedLists};
+use crate::offered::lists::{ListRun, Offer, OfferedLists};
 use crate::practical::Category;
+use harmo::theory::label::Label;
+use harmo::theory::label::matching::is_exact_match;
+use serde::{Deserialize, Serialize};
 
 /// The longest beginning of the list judged: the figures are given for the first 1, 2 and 3 readings offered.
 pub const FIRST_K: usize = 3;
@@ -59,9 +62,128 @@ pub struct OrderCounts {
     /// For each layer, the frames at which the first group of tied readings holds both an acceptable reading and one
     /// that is not, so that chance decides whether the reading listed first is acceptable.
     pub chance_first: [u64; 3],
+    /// Where the doubtful readings of the whole reading stand among the acceptable ones (`Standing`): the readings
+    /// offered, summed over the frames, ranked above every acceptable reading, level with the first, below it, and at
+    /// frames with no acceptable reading.
+    pub standing: [u64; 4],
+    /// The frames at which the first rank holds only doubtful readings: where an acceptable reading is offered
+    /// further down, and where none is offered. Frames at which nothing is offered are left out.
+    pub first_doubtful: [u64; 2],
+    /// The doubtful readings offered, summed over the frames, that are ranked above at least one acceptable reading.
+    pub above_some: u64,
+    /// The acceptable readings offered, summed over the frames.
+    pub acceptable_readings: u64,
+    /// Of them, those ranked below at least one doubtful reading.
+    pub below_some: u64,
+    /// For each acceptable reading offered, the doubtful readings ranked above it, summed over the frames.
+    pub doubtful_above_acceptable: u64,
     /// Where this run is shown beside another, its readings at equal numbers: at each frame, as many of its first
     /// readings as the other run's first k ranks hold there (`OrderCounts::at_equal_numbers`).
     pub equal: Option<EqualCounts>,
+}
+
+/// Where a doubtful reading, judged as a whole, stands among the readings offered at its moment, by rank.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize)]
+pub enum Standing {
+    /// In a rank above that of every acceptable reading.
+    Above,
+    /// In the rank of the first acceptable reading.
+    Level,
+    /// In a rank below that of the first acceptable reading.
+    Below,
+    /// At a moment at which no reading offered is acceptable.
+    NoAcceptable,
+}
+
+impl Standing {
+    pub const ALL: [Standing; 4] =
+        [Standing::Above, Standing::Level, Standing::Below, Standing::NoAcceptable];
+
+    /// The place of this standing among `Standing::ALL`.
+    pub fn index(self) -> usize {
+        self as usize
+    }
+}
+
+/// Returns the standing of each reading of a list, `None` for an acceptable one, judged as a whole.
+pub fn standings(readings: &[([Category; 3], usize)]) -> Vec<Option<Standing>> {
+    let first = readings.iter().find(|(r, _)| r[0].is_acceptable()).map(|(_, group)| *group);
+    readings
+        .iter()
+        .map(|(verdicts, group)| {
+            if verdicts[0].is_acceptable() {
+                return None;
+            }
+            Some(match first {
+                None => Standing::NoAcceptable,
+                Some(first) if *group < first => Standing::Above,
+                Some(first) if *group == first => Standing::Level,
+                Some(_) => Standing::Below,
+            })
+        })
+        .collect()
+}
+
+/// Counts, for one list, ((doubtful readings ranked above some acceptable one, doubtful readings), (acceptable
+/// readings, those ranked below some doubtful one, doubtful readings above an acceptable one summed over the
+/// acceptable readings)). Readings in one rank are level: neither above nor below.
+fn ranked_against(readings: &[([Category; 3], usize)]) -> ((u64, u64), (u64, u64, u64)) {
+    let is_acceptable = |r: &([Category; 3], usize)| r.0[0].is_acceptable();
+    let last_acceptable = readings.iter().filter(|r| is_acceptable(r)).map(|r| r.1).max();
+    let first_doubtful = readings.iter().filter(|r| !is_acceptable(r)).map(|r| r.1).min();
+    let mut doubtful = (0, 0);
+    let mut acceptable = (0, 0, 0);
+    for reading in readings {
+        if is_acceptable(reading) {
+            acceptable.0 += 1;
+            acceptable.1 += u64::from(first_doubtful.is_some_and(|g| g < reading.1));
+            acceptable.2 += readings.iter().filter(|r| !is_acceptable(r) && r.1 < reading.1).count() as u64;
+        } else {
+            doubtful.1 += 1;
+            doubtful.0 += u64::from(last_acceptable.is_some_and(|g| reading.1 < g));
+        }
+    }
+    (doubtful, acceptable)
+}
+
+/// For a list whose first rank holds only doubtful readings, whether an acceptable reading is offered further down.
+pub fn first_rank_doubtful(readings: &[([Category; 3], usize)]) -> Option<bool> {
+    let group = readings.first()?.1;
+    let is_acceptable = |(verdicts, _): &([Category; 3], usize)| verdicts[0].is_acceptable();
+    let in_first = readings.iter().take_while(|r| r.1 == group);
+    if in_first.clone().any(is_acceptable) {
+        return None;
+    }
+    Some(readings.iter().any(is_acceptable))
+}
+
+impl OrderCounts {
+    /// Adds another piece's counts to these.
+    pub fn merge(&mut self, other: &OrderCounts) {
+        self.frames += other.frames;
+        for (mine, theirs) in self.rank_first.iter_mut().flatten().zip(other.rank_first.iter().flatten()) {
+            *mine += theirs;
+        }
+        for (mine, theirs) in self.rank_readings.iter_mut().zip(&other.rank_readings) {
+            *mine += theirs;
+        }
+        for layer in 0..3 {
+            self.rank_doubtful_before[layer] += other.rank_doubtful_before[layer];
+            self.acceptable[layer] += other.acceptable[layer];
+            self.doubtful_before[layer] += other.doubtful_before[layer];
+            self.chance_first[layer] += other.chance_first[layer];
+            for k in 0..FIRST_K {
+                self.first[layer][k] += other.first[layer][k];
+            }
+        }
+        self.tied_first += other.tied_first;
+        self.standing.iter_mut().zip(other.standing).for_each(|(mine, theirs)| *mine += theirs);
+        self.first_doubtful.iter_mut().zip(other.first_doubtful).for_each(|(mine, theirs)| *mine += theirs);
+        self.above_some += other.above_some;
+        self.acceptable_readings += other.acceptable_readings;
+        self.below_some += other.below_some;
+        self.doubtful_above_acceptable += other.doubtful_above_acceptable;
+    }
 }
 
 /// A run's readings counted at the numbers of readings of another run's ranks, frame by frame.
@@ -82,18 +204,93 @@ pub type Readings = Vec<([Category; 3], usize)>;
 
 /// The readings of each run of frames of a piece's lists: its first frame, its length and its readings.
 pub fn list_readings(lists: &OfferedLists, untied: Untied) -> Option<Vec<(usize, usize, Readings)>> {
+    let chosen = chosen_readings(lists, untied)?;
+    let verdicts =
+        |list: Vec<(Offer, usize)>| list.into_iter().map(|(offer, group)| (offer.verdicts, group)).collect();
+    Some(chosen.into_iter().map(|(first, length, list)| (first, length, verdicts(list))).collect())
+}
+
+/// A run of frames of a piece's lists: its first frame, its length and its readings, each as the offer that stands
+/// for it and its group of tied readings.
+type ChosenRun = (usize, usize, Vec<(Offer, usize)>);
+
+/// The readings of each run of frames of a piece's lists as `list_readings` takes them, each as the offer that stands
+/// for it (its best option) and its group of tied readings.
+fn chosen_readings(lists: &OfferedLists, untied: Untied) -> Option<Vec<ChosenRun>> {
     let runs = lists.decode().ok()?;
     let numbers = lists.reading_numbers().ok()?;
     let ties = lists.tie_groups().ok()?;
-    let read = |(index, (run, numbers)): (usize, (&crate::offered::lists::ListRun, Option<Vec<usize>>))| {
+    let read = |(index, (run, numbers)): (usize, (&ListRun, Option<Vec<usize>>))| {
         let groups = match (&ties, untied) {
             (Some(ties), _) => ties[index].clone(),
             (None, Untied::Scored) => (0..run.offers.len()).collect(),
             (None, Untied::Unordered) => vec![0; run.offers.len()],
         };
-        (run.first, run.length, readings(&run.offers, numbers.as_deref(), &groups))
+        let chosen = chosen(&run.offers, numbers.as_deref(), &groups);
+        (
+            run.first,
+            run.length,
+            chosen.into_iter().map(|(option, group)| (run.offers[option], group)).collect(),
+        )
     };
     Some(runs.iter().zip(numbers).enumerate().map(read).collect())
+}
+
+/// The readings of one list in order, each with the verdicts of its best option and its group of tied readings
+/// (`chosen`).
+#[cfg(test)]
+fn readings(offers: &[Offer], numbers: Option<&[usize]>, groups: &[usize]) -> Vec<([Category; 3], usize)> {
+    chosen(offers, numbers, groups)
+        .into_iter()
+        .map(|(option, group)| (offers[option].verdicts, group))
+        .collect()
+}
+
+/// The doubtful readings ranked above the lower of two experts' readings, where both are offered.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct ExpertRanks {
+    /// The frames where two experts differ and a reading offered is exactly each of their labels.
+    pub frames: u64,
+    /// At those frames, the doubtful readings ranked above the lower of the two, summed.
+    pub doubtful_above: u64,
+}
+
+impl ExpertRanks {
+    pub fn merge(&mut self, other: &ExpertRanks) {
+        self.frames += other.frames;
+        self.doubtful_above += other.doubtful_above;
+    }
+
+    /// Counts over the frames where two experts both label, `pairs` giving each frame with their two labels, in the
+    /// lists a run saved. Returns `None` where the lists are malformed.
+    pub fn of_lists<'a>(
+        lists: &OfferedLists,
+        pairs: impl Iterator<Item = (usize, (&'a Label, &'a Label))>,
+    ) -> Option<ExpertRanks> {
+        let runs = chosen_readings(lists, Untied::Unordered)?;
+        let at: std::collections::HashMap<usize, usize> = runs
+            .iter()
+            .enumerate()
+            .flat_map(|(index, (first, length, _))| (*first..first + length).map(move |f| (f, index)))
+            .collect();
+        let mut ranks = ExpertRanks::default();
+        for (frame, (first, second)) in pairs {
+            let Some(&index) = at.get(&frame) else { continue };
+            if is_exact_match(first, second) {
+                continue;
+            }
+            let list = &runs[index].2;
+            let place =
+                |label: &Label| list.iter().find(|(o, _)| is_exact_match(&o.label, label)).map(|r| r.1);
+            let (Some(a), Some(b)) = (place(first), place(second)) else { continue };
+            let lower = a.max(b);
+            ranks.frames += 1;
+            ranks.doubtful_above +=
+                list.iter().filter(|(o, group)| !o.verdicts[0].is_acceptable() && *group < lower).count()
+                    as u64;
+        }
+        Some(ranks)
+    }
 }
 
 /// For each k from 1 to `FIRST_K`, the number of readings within the first k ranks.
@@ -163,6 +360,17 @@ impl OrderCounts {
         let numbers = in_ranks(readings);
         for (sum, &n) in self.rank_readings.iter_mut().zip(&numbers) {
             *sum += n as u64 * frames;
+        }
+        for standing in standings(readings).into_iter().flatten() {
+            self.standing[standing.index()] += frames;
+        }
+        let (doubtful, acceptable) = ranked_against(readings);
+        self.above_some += doubtful.0 * frames;
+        self.acceptable_readings += acceptable.0 * frames;
+        self.below_some += acceptable.1 * frames;
+        self.doubtful_above_acceptable += acceptable.2 * frames;
+        if let Some(further_down) = first_rank_doubtful(readings) {
+            self.first_doubtful[usize::from(!further_down)] += frames;
         }
         for layer in 0..3 {
             let acceptable: Vec<bool> = readings.iter().map(|(r, _)| r[layer].is_acceptable()).collect();
@@ -278,25 +486,27 @@ pub fn same_offers(a: &OfferedLists, b: &OfferedLists) -> Option<bool> {
     )
 }
 
-/// The readings of one list in order, each with the verdicts of its best option and the group of tied readings of
-/// its first option, where `numbers` gives the reading each offer is an option of and `groups` the group of tied
-/// readings each offer falls in. The best option is the one judged best as a whole label, then on the chord, then on
-/// the key, as `offered::readings::reading_options` chooses it. A reading stands in the group of its first option,
-/// the earliest that any of its options falls in.
-fn readings(offers: &[Offer], numbers: Option<&[usize]>, groups: &[usize]) -> Vec<([Category; 3], usize)> {
+/// The readings of one list in order, each as the index of its best option and the group of tied readings of its first
+/// option, where `numbers` gives the reading each offer is an option of and `groups` the group of tied readings each
+/// offer falls in. The best option is the one judged best as a whole label, then on the chord, then on the key, as
+/// `offered::readings::reading_options` chooses it. A reading stands in the group of its first option, the earliest
+/// that any of its options falls in.
+fn chosen(offers: &[Offer], numbers: Option<&[usize]>, groups: &[usize]) -> Vec<(usize, usize)> {
     let Some(numbers) = numbers.filter(|n| n.len() == offers.len()) else {
-        return offers.iter().zip(groups).map(|(o, &group)| (o.verdicts, group)).collect();
+        return groups.iter().copied().take(offers.len()).enumerate().collect();
     };
     let rank = |[whole, key, chord]: [Category; 3]| (whole, chord, key);
-    let mut readings: Vec<(usize, [Category; 3], usize)> = vec![];
-    for ((offer, &number), &group) in offers.iter().zip(numbers).zip(groups) {
+    let mut readings: Vec<(usize, usize, usize)> = vec![];
+    for (option, (&number, &group)) in numbers.iter().zip(groups).enumerate() {
         match readings.iter_mut().find(|(seen, _, _)| *seen == number) {
-            Some((_, best, _)) if rank(offer.verdicts) < rank(*best) => *best = offer.verdicts,
+            Some((_, best, _)) if rank(offers[option].verdicts) < rank(offers[*best].verdicts) => {
+                *best = option
+            }
             Some(_) => {}
-            None => readings.push((number, offer.verdicts, group)),
+            None => readings.push((number, option, group)),
         }
     }
-    readings.into_iter().map(|(_, verdicts, group)| (verdicts, group)).collect()
+    readings.into_iter().map(|(_, option, group)| (option, group)).collect()
 }
 
 #[cfg(test)]
@@ -311,6 +521,47 @@ mod tests {
     /// Each reading in a group of its own.
     fn ordered(verdicts: &[[Category; 3]]) -> Vec<([Category; 3], usize)> {
         verdicts.iter().enumerate().map(|(group, &v)| (v, group)).collect()
+    }
+
+    #[test]
+    fn readings_in_one_rank_are_level_when_counting_doubtful_above_acceptable() {
+        // ranks: U | R U | R
+        let list = [([U, R, U], 0), ([R, R, R], 1), ([U, R, U], 1), ([R, R, R], 2)];
+        let (doubtful, acceptable) = ranked_against(&list);
+        // doubtful above some acceptable: both; acceptable below some doubtful: the two acceptable readings
+        // (rank 1 below rank 0; rank 2 below both); doubtful above an acceptable: 1 for the first, 2 for the second.
+        assert_eq!(doubtful, (2, 2));
+        assert_eq!(acceptable, (2, 2, 3));
+        let level = [([U, R, U], 0), ([R, R, R], 0)];
+        assert_eq!(ranked_against(&level), ((0, 1), (1, 0, 0)));
+    }
+
+    #[test]
+    fn doubtful_readings_stand_above_level_with_and_below_the_first_acceptable_one() {
+        let list = [([U, R, U], 0), ([T, R, U], 1), ([R, R, R], 1), ([U, R, U], 1), ([U, R, U], 2)];
+        let [a, b, c, d, e] = standings(&list)[..] else { panic!() };
+        assert_eq!(
+            (a, b, c, d, e),
+            (
+                Some(Standing::Above),
+                Some(Standing::Level),
+                None,
+                Some(Standing::Level),
+                Some(Standing::Below)
+            )
+        );
+        assert_eq!(standings(&[([U, R, U], 0)]), vec![Some(Standing::NoAcceptable)]);
+    }
+
+    #[test]
+    fn a_first_rank_of_doubtful_readings_is_split_by_whether_an_acceptable_one_is_further_down() {
+        assert_eq!(first_rank_doubtful(&[([U, R, U], 0), ([R, R, R], 1)]), Some(true));
+        assert_eq!(first_rank_doubtful(&[([U, R, U], 0), ([T, R, U], 1)]), Some(false));
+        assert_eq!(first_rank_doubtful(&[([U, R, U], 0), ([R, R, R], 0)]), None);
+        assert_eq!(first_rank_doubtful(&[]), None);
+        let mut counts = OrderCounts::default();
+        counts.add(&[([U, R, U], 0), ([R, R, R], 1), ([U, R, U], 1)], 3);
+        assert_eq!((counts.standing, counts.first_doubtful), ([3, 3, 0, 0], [3, 0]));
     }
 
     #[test]

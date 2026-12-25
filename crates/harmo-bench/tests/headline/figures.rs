@@ -12,6 +12,7 @@ fn a_saved_piece_without_settled_offers_has_no_best_offered_figure() {
         shared: None,
         layer_alternatives: None,
         order: None,
+        expert_ranks: None,
     };
     assert_eq!(Figure::Best(Layer::Whole).ratios(&piece), None);
 }
@@ -30,6 +31,7 @@ fn the_alternatives_are_shares_of_the_alternatives() {
         shared: None,
         layer_alternatives: None,
         order: None,
+        expert_ranks: None,
     };
     let ratios = Figure::Alternatives(Layer::Whole).ratios(&piece).unwrap();
     assert_eq!(ratios[0].whole, 2.0);
@@ -49,6 +51,7 @@ fn the_alternatives_per_moment_divide_by_the_moments() {
         shared: None,
         layer_alternatives: None,
         order: None,
+        expert_ranks: None,
     };
     let ratios = Figure::AlternativesPerMoment(Layer::Key).ratios(&piece).unwrap();
     assert_eq!((ratios[4].part, ratios[4].whole, ratios[4].scale), (2.0, 4.0, 1.0));
@@ -69,6 +72,7 @@ fn the_acceptable_share_counts_the_moments_whose_best_offered_is_not_unexplained
         shared: None,
         layer_alternatives: None,
         order: None,
+        expert_ranks: None,
     };
     assert_eq!(Figure::Acceptable.ratios(&piece).unwrap()[0].part, 2.0);
 }
@@ -90,6 +94,7 @@ fn the_acceptable_share_leaves_out_the_moments_whose_notes_state_no_chord() {
         shared: None,
         layer_alternatives: None,
         order: None,
+        expert_ranks: None,
     };
     let ratio = Figure::Acceptable.ratios(&piece).unwrap()[0];
     assert_eq!((ratio.part, ratio.whole), (1.0, 2.0));
@@ -105,6 +110,7 @@ fn a_saved_run_without_every_reading_offered_has_no_doubtful_figure() {
         shared: None,
         layer_alternatives: None,
         order: None,
+        expert_ranks: None,
     };
     assert_eq!(Figure::DoubtfulPerMoment.ratios(&piece), None);
 }
@@ -121,6 +127,7 @@ fn a_moment_that_offers_nothing_is_left_out_of_the_doubtful_readings_per_moment(
         shared: None,
         layer_alternatives: Some(&layers),
         order: None,
+        expert_ranks: None,
     };
     let ratios = Figure::DoubtfulPerMoment.ratios(&piece).unwrap();
     assert_eq!((ratios[0].part, ratios[0].whole), (6.0, 3.0));

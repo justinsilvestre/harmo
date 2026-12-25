@@ -8,6 +8,7 @@ use super::layer::coverage::{LayerCoverage, LayerSummary};
 use super::layer::judged::{LayerAlternatives, layer_alternatives};
 use super::offered::counts::{OfferedCounts, offered_counts};
 use super::offered::lists::{OfferedLists, dump_shared_miss};
+use super::offered::order::ExpertRanks;
 use super::offered::readings::by_reading;
 use super::offered::sources::write_sources;
 use super::practical::tally::{OfferedVerdict, PieceExperts};
@@ -47,10 +48,17 @@ pub struct ExpertsOffered {
     pub layers: LayerCoverage,
     /// Where the experts give the same reading, how often a reading offered keeps it.
     pub shared: SharedReading,
+    /// Where the experts differ and both their readings are offered, the doubtful readings ranked above the lower
+    /// of the two. Older runs lack it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ranks: Option<ExpertRanks>,
 }
 
 impl ExpertsOffered {
     pub fn merge(&mut self, other: &ExpertsOffered) {
+        if let Some(theirs) = &other.ranks {
+            self.ranks.get_or_insert_default().merge(theirs);
+        }
         self.layers.merge(&other.layers);
         self.shared.merge(&other.shared);
     }
@@ -104,9 +112,9 @@ impl Judge<'_> {
         let verdicts = &offers.verdicts;
         let labelled: Vec<bool> = (0..count).map(|frame| experts.is_labelled(frame)).collect();
         write_sources(self.analysis, piece, (&config.offers, self.rules, point), (verdicts, &labelled));
+        let lists = OfferedLists::with_places(&labels, verdicts, (&places, Some(&ties)), &labelled);
         JudgedOffers {
             counts: offered_counts(experts, &by_reading(verdicts, &places), &piece.thin),
-            lists: OfferedLists::with_places(&labels, verdicts, (&places, Some(&ties)), &labelled),
             layers: layer_alternatives(
                 self.analysis,
                 piece,
@@ -115,8 +123,9 @@ impl Judge<'_> {
             ),
             experts: (piece.analyses.len() >= 2).then(|| {
                 let layers = slice_values_by_frame(&piece.slices, count, &offers.layers);
-                experts_offered(piece, &layers, verdicts, point)
+                experts_offered(piece, &layers, verdicts, point, &lists)
             }),
+            lists,
             closure: self.config.measure_cadences.then(|| {
                 let (labels, ends) = (piece.cadence_labels.as_ref(), piece.phrase_ends.as_deref());
                 count_offered(&offers.hearings, &piece.slices, labels, ends)
@@ -138,10 +147,14 @@ fn experts_offered(
     layers: &[LayerOffers],
     verdicts: &[Vec<OfferedVerdict>],
     point: JudgingPoint,
+    lists: &OfferedLists,
 ) -> ExpertsOffered {
     let prints_misses = std::env::var_os("HARMO_SHARED_MISSES").is_some();
     let is_main_labelled = |frame: usize| piece.analyses[0].1.get(frame).is_some_and(Option::is_some);
-    let mut offered = ExpertsOffered::default();
+    let mut offered = ExpertsOffered {
+        ranks: ExpertRanks::of_lists(lists, piece.frames_of_two_experts()),
+        ..ExpertsOffered::default()
+    };
     for (frame, labels) in piece.frames_of_two_experts() {
         offered.layers.add_frame(&layers[frame], labels);
         if !is_main_labelled(frame) {

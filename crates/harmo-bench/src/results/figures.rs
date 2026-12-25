@@ -46,6 +46,16 @@ pub struct Figures {
     /// The music on `tune` for which one of the readings offered is acceptable, at the same two points.
     pub end_acceptable: f64,
     pub two_bars_acceptable: f64,
+    /// Of the doubtful readings offered at the end of the piece on `tune`, the share ranked above every acceptable
+    /// reading at their moment, level with the first, below it, and at moments with none.
+    pub standing: [f64; 4],
+    /// The music on `tune` where the first rank holds only doubtful readings, at the end of the piece: where an
+    /// acceptable reading is offered further down, and where none is.
+    pub first_doubtful: [f64; 2],
+    /// On `tune` at the end of the piece, the share of the doubtful readings ranked above at least one acceptable
+    /// reading, and of the acceptable readings ranked below at least one doubtful one.
+    pub above_some: f64,
+    pub below_some: f64,
     pub tune_pieces: usize,
     pub test_pieces: usize,
     /// The best of the readings offered at the end of the piece, on the test pieces: right and unexplained.
@@ -150,7 +160,13 @@ impl Figures {
         let acceptable = |best: &CategoryCounts| best.iter().sum::<u64>() - not_acceptable(best);
         let elsewhere = acceptable(&on_tune.best.whole) - acceptable(&thin.best.whole);
         let coverage = |layer: usize| layers.coverage.get(layer).map(|c| 100.0 * c).unwrap_or(f64::NAN);
+        let order = record.order.as_ref().ok_or("RESULTS.md needs the order figures of tune")?;
+        let standing_total = order.standing.iter().sum::<u64>();
         Ok(Figures {
+            above_some: per_frame(order.above_some, standing_total),
+            below_some: per_frame(order.below_some, order.acceptable_readings),
+            standing: order.standing.map(|part| per_frame(part, standing_total)),
+            first_doubtful: order.first_doubtful.map(|part| per_frame(part, order.frames)),
             rows: [
                 category_shares(&on_tune.best.whole),
                 category_shares(&on_tune.every.whole),

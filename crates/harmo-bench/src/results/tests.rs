@@ -10,6 +10,10 @@ fn figures() -> Figures {
         two_bars_offered: 3.05,
         end_acceptable: 92.0,
         two_bars_acceptable: 91.6,
+        standing: [7.7, 0.4, 78.6, 13.4],
+        first_doubtful: [13.7, 9.7],
+        above_some: 9.1,
+        below_some: 4.2,
         tune_pieces: 975,
         test_pieces: 60,
         test_right: 63.9,
@@ -145,4 +149,16 @@ fn refuses_to_say_labels_are_corrected_when_the_figure_does_not_rise() {
 #[test]
 fn refuses_to_call_the_systems_level_when_they_differ_by_more_than_the_corrections() {
     assert!(fails(|f| f.six.harmo[0] = 49.0));
+}
+
+#[test]
+fn says_where_doubtful_readings_stand_among_the_acceptable_ones() {
+    let text = document(&figures());
+    assert!(text.contains(
+        "7.7% are ranked above every acceptable reading at their moment, 0.4% level with the first"
+    ));
+    assert!(text.contains("78.6% below it, and 13.4% are at moments where nothing acceptable is offered"));
+    assert!(text.contains("holds only doubtful readings: 13.7% where an acceptable reading"));
+    assert!(text.contains("9.1% of the doubtful readings are ranked above at least one acceptable reading"));
+    assert!(text.contains("4.2% of the acceptable readings are ranked below at least one doubtful reading"));
 }

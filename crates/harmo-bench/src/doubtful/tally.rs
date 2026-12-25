@@ -17,6 +17,9 @@ pub struct Count {
     /// How many doubtful readings past judges were asked about, and how many of them every judge called wrong.
     pub judged: usize,
     pub wrong: usize,
+    /// Of the doubtful, where each stands among the acceptable readings by rank, in frames whose notes state a chord
+    /// (`Standing::ALL`): the order figures of the bench, so that they add up to the bench's.
+    pub standing: [usize; 4],
 }
 
 impl Count {
@@ -27,6 +30,9 @@ impl Count {
             return;
         }
         self.doubtful += told.frames;
+        if let Some(standing) = told.standing {
+            self.standing[standing.index()] += told.stated;
+        }
         let is_both = told.key_cause.is_some() && told.chord_cause.is_some();
         self.alone += if is_both { 0 } else { told.frames };
         if let Some(judged) = &told.judged {
@@ -42,6 +48,7 @@ impl Count {
         self.only_acceptable += other.only_acceptable;
         self.judged += other.judged;
         self.wrong += other.wrong;
+        self.standing.iter_mut().zip(other.standing).for_each(|(mine, theirs)| *mine += theirs);
     }
 }
 

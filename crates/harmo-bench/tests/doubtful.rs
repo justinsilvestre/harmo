@@ -112,6 +112,8 @@ fn doubtful_reading() -> Told {
         expert: label("C", "C", Quality::Major),
         verdicts: [Category::Unexplained, Category::Right, Category::Unexplained],
         acceptable: 1,
+        standing: Some(harmo_bench::offered::order::Standing::Above),
+        stated: 8,
         rules: Rules {
             suggested: "chord.propose_templates".into(),
             let_in: "key.held",

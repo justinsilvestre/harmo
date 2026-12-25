@@ -19,7 +19,7 @@ enum Row {
 }
 
 /// The figures in the order of docs/measures.md, each with the short name that the summary gives it.
-const ROWS: [Row; 14] = [
+const ROWS: [Row; 20] = [
     Row::Check("1 acceptable offered", &CHECKS[0]),
     Row::Check("2 doubtful per moment", &CHECKS[1]),
     Row::Check("2b doubtful by layer", &CHECKS[4]),
@@ -34,6 +34,32 @@ const ROWS: [Row; 14] = [
     Row::Check("E1 expected acceptable among first k", &ORDER_CHECKS[0]),
     Row::Check("E2 expected doubtful before first acceptable", &ORDER_CHECKS[1]),
     Row::Shown("  first decided by a tie", Figure::FirstByChance, &BY_CHANCE_COLUMNS, 2),
+    Row::Shown("doubtful readings by rank (for information)", Figure::DoubtfulStanding, &STANDING_COLUMNS, 2),
+    Row::Shown(
+        "first rank only doubtful (for information)",
+        Figure::FirstDoubtfulOnly,
+        &FIRST_DOUBTFUL_COLUMNS,
+        2,
+    ),
+    Row::Shown("doubtful above some acceptable (for information)", Figure::DoubtfulAboveSome, &["share"], 2),
+    Row::Shown(
+        "acceptable below some doubtful (for information)",
+        Figure::AcceptableBelowSome,
+        &["share"],
+        2,
+    ),
+    Row::Shown(
+        "doubtful above an acceptable, mean (for information)",
+        Figure::DoubtfulAboveAcceptable,
+        &["mean"],
+        3,
+    ),
+    Row::Shown(
+        "doubtful above the lower expert reading, mean (for information)",
+        Figure::DoubtfulAboveLower,
+        &["mean"],
+        3,
+    ),
 ];
 
 /// Returns the short name that the summary gives a check.
@@ -47,6 +73,13 @@ pub fn short_name(check: &Check) -> &'static str {
 
 /// The columns of `Figure::FirstByChance`.
 pub const BY_CHANCE_COLUMNS: [&str; 4] = ["first rank shared", "whole", "key", "chord"];
+
+/// The columns of `Figure::DoubtfulStanding`: the share of the doubtful readings above every acceptable one, level with
+/// the first, below it, and at moments with none.
+pub const STANDING_COLUMNS: [&str; 4] = ["above", "level", "below", "none acceptable"];
+
+/// The columns of `Figure::FirstDoubtfulOnly`.
+pub const FIRST_DOUBTFUL_COLUMNS: [&str; 3] = ["all", "acceptable below", "none offered"];
 
 /// The columns of the figures given for the whole reading, the key alone and the chord alone.
 const LAYERS: [&str; 3] = ["whole", "key", "chord"];

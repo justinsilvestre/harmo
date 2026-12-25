@@ -14,6 +14,7 @@ use crate::judgements::{Judged, Subject};
 use crate::judging_point::JudgingPoint;
 use crate::offered::contexts::first_frames;
 use crate::offered::lists::{ListRun, Offer, OfferedLists};
+use crate::offered::order::{Standing, Untied, list_readings, standings};
 use crate::offered::readings::saved_options;
 use crate::practical::Category;
 use crate::runner::{BenchPiece, EvalConfig};
@@ -47,6 +48,11 @@ pub struct Told {
     pub verdicts: [Category; 3],
     /// How many acceptable readings are offered at the moment.
     pub acceptable: usize,
+    /// Where it stands in the order among the acceptable readings, judged as a whole reading, or `None` where it
+    /// is acceptable (`offered::order::standings`).
+    pub standing: Option<Standing>,
+    /// How many of its frames have notes that state a chord, the frames the order figures of the bench count.
+    pub stated: usize,
     pub rules: Rules,
     pub key: KeyOrigin,
     pub chord: ChordOrigin,
@@ -86,10 +92,12 @@ pub fn tell(
     let runs = lists.decode()?;
     let frames = first_frames(&piece.slices, piece.analyses[0].1.len());
     let acceptable = AcceptableChords::of(&runs);
+    let ordered = list_readings(lists, Untied::Unordered).ok_or("the lists of the run cannot be read")?;
     let mut teller = Teller { piece, judged, rules, acceptable, keys: KeyOrigins::default() };
     let mut told: Vec<Told> = Vec::new();
     let mut at_slice: Option<(usize, Vec<Given>)> = None;
-    for (run, numbers) in runs.iter().zip(&lists.reading_numbers()?) {
+    for ((run, numbers), (_, _, readings)) in runs.iter().zip(&lists.reading_numbers()?).zip(&ordered) {
+        let standing = standings(readings);
         for (slice, first, end) in stretches(&frames, run) {
             if at_slice.as_ref().is_none_or(|(known, _)| *known != slice) {
                 let given = offered_given_at(&analysis, &piece.slices, slice, &offers);
@@ -107,7 +115,7 @@ pub fn tell(
             let options = saved_options(&run.offers, numbers.as_deref());
             let offered: Vec<(&Offer, &Given)> =
                 options.iter().map(|&option| (&run.offers[option], &given[option])).collect();
-            told.extend(teller.tell_stretch(&heard, (first, end), &offered));
+            told.extend(teller.tell_stretch(&heard, (first, end), (&offered, &standing)));
         }
     }
     tell_keys_offered(&mut told);
@@ -142,13 +150,13 @@ impl Teller<'_> {
         &mut self,
         heard: &Heard,
         (first, end): (usize, usize),
-        offered: &[(&Offer, &Given)],
+        (offered, standing): (&[(&Offer, &Given)], &[Option<Standing>]),
     ) -> Vec<Told> {
         let expert = self.piece.analyses.iter().find_map(|(_, labels)| labels.get(first).copied().flatten());
         let Some(expert) = expert else { return Vec::new() };
         let good = offered.iter().filter(|(offer, _)| offer.verdicts[0].is_acceptable()).count();
         let mut told: Vec<Told> = Vec::with_capacity(offered.len());
-        for (offer, given) in offered {
+        for ((offer, given), &standing) in offered.iter().zip(standing) {
             let label = offer.label;
             let judged = self.judged.iter().filter(|judged| (first..end).contains(&judged.frame()));
             let mut its =
@@ -161,6 +169,8 @@ impl Teller<'_> {
                 expert,
                 verdicts: offer.verdicts,
                 acceptable: good,
+                standing,
+                stated: (first..end).filter(|&f| !self.piece.thin.get(f).copied().unwrap_or(false)).count(),
                 rules: self.rules_of(heard, given),
                 key: self.keys.of(heard, (self.piece, first, &self.acceptable), (&label, given)),
                 chord: ChordOrigin::of(heard, (first, &expert), given, &self.acceptable),

@@ -6,7 +6,7 @@ use crate::judging_point::JudgingPoint;
 use crate::layer::coverage::LayerCoverage;
 use crate::layer::judged::LayerAlternatives;
 use crate::offered::counts::{LayerCounts, OfferedCounts};
-use crate::offered::order::{FIRST_K, OrderCounts};
+use crate::offered::order::{ExpertRanks, FIRST_K, OrderCounts};
 use crate::offered::shared_moments::{Shared, SharedMoments, Tally};
 use crate::practical::ACCEPTABLE;
 use crate::practical::counts::{CategoryCounts, PracticalCounts, by_category, not_acceptable};
@@ -26,6 +26,8 @@ pub struct PieceCounts<'a> {
     /// The counts behind the order figures, read from the lists offered (`OrderCounts::of_lists`). Neither a
     /// result nor a record holds them; `Headline` adds them.
     pub order: Option<&'a OrderCounts>,
+    /// Where two experts differ and both their readings are offered, the doubtful readings above the lower of the two.
+    pub expert_ranks: Option<&'a ExpertRanks>,
 }
 
 impl<'a> PieceCounts<'a> {
@@ -48,6 +50,7 @@ impl<'a> PieceCounts<'a> {
             shared: experts.map(|experts| &experts.shared),
             layer_alternatives: judged.map(|judged| &judged.layers),
             order: None,
+            expert_ranks: experts.and_then(|experts| experts.ranks.as_ref()),
         }
     }
 }
@@ -126,6 +129,25 @@ pub enum Figure {
     /// alone and the chord alone, where it holds both an acceptable reading and one that is not. Moments whose notes
     /// state no chord are left out.
     FirstByChance,
+    /// Where the doubtful readings of the whole reading stand among the acceptable ones, by rank, for information: the
+    /// share of all doubtful readings offered ranked above every acceptable reading, level with the first, below it,
+    /// and at moments with no acceptable reading. Moments whose notes state no chord are left out.
+    DoubtfulStanding,
+    /// For information, the share of the music where the first rank holds only doubtful readings: in all, where an
+    /// acceptable reading is offered further down, and where none is offered. Moments whose notes state no chord are
+    /// left out.
+    FirstDoubtfulOnly,
+    /// For information, of all doubtful readings offered, the share ranked above at least one acceptable reading of
+    /// their moment. Readings in one rank are level, neither above nor below.
+    DoubtfulAboveSome,
+    /// For information, of all acceptable readings offered, the share ranked below at least one doubtful reading.
+    AcceptableBelowSome,
+    /// For information, the mean number of doubtful readings above an acceptable reading, over the acceptable
+    /// readings offered.
+    DoubtfulAboveAcceptable,
+    /// For information, where two experts differ and both their readings are offered, the mean number of doubtful
+    /// readings ranked above the lower of the two.
+    DoubtfulAboveLower,
 }
 
 /// A ratio of two counts, shown multiplied by `scale`.
@@ -262,6 +284,34 @@ impl Figure {
                 let order = piece.order?;
                 let chance = order.chance_first.iter().map(|&part| Ratio::percent(part, order.frames));
                 std::iter::once(Ratio::percent(order.tied_first, order.frames)).chain(chance).collect()
+            }
+            Figure::DoubtfulStanding => {
+                let order = piece.order?;
+                let all: u64 = order.standing.iter().sum();
+                order.standing.iter().map(|&part| Ratio::percent(part, all)).collect()
+            }
+            Figure::FirstDoubtfulOnly => {
+                let order = piece.order?;
+                let [further_down, none] = order.first_doubtful;
+                [further_down + none, further_down, none]
+                    .map(|part| Ratio::percent(part, order.frames))
+                    .to_vec()
+            }
+            Figure::DoubtfulAboveSome => {
+                let order = piece.order?;
+                vec![Ratio::percent(order.above_some, order.standing.iter().sum())]
+            }
+            Figure::AcceptableBelowSome => {
+                let order = piece.order?;
+                vec![Ratio::percent(order.below_some, order.acceptable_readings)]
+            }
+            Figure::DoubtfulAboveAcceptable => {
+                let order = piece.order?;
+                vec![Ratio::per(order.doubtful_above_acceptable, order.acceptable_readings)]
+            }
+            Figure::DoubtfulAboveLower => {
+                let ranks = piece.expert_ranks?;
+                vec![Ratio::per(ranks.doubtful_above, ranks.frames)]
             }
             Figure::AtTime => {
                 let practical = piece.practical?;

@@ -62,7 +62,7 @@ These are the {} pieces we develop on. On {} pieces held back for testing, the b
 ## Where it is weak
 
 - **Where nothing it offers is acceptable, the chord is usually the problem, not the key.** None of its readings has an acceptable chord for {}% of the music, and none has an acceptable key for {}%.
-- **Some of the readings it offers are doubtful.** Of all the readings it offers at the end, {}% are unexplained. Of the 40 that two AI judges read (above), both judges found only one as good as the expert's. That matters if a student is shown them as plausible.
+- **Some of the readings it offers are doubtful.** Of all the readings it offers at the end, {}% are unexplained. Of the 40 that two AI judges read (above), both judges found only one as good as the expert's. That matters if a student is shown them as plausible. Readings that no comparison tells apart share a rank. Of the doubtful readings, {}% are ranked above every acceptable reading at their moment, {}% level with the first acceptable one, {}% below it, and {}% are at moments where nothing acceptable is offered. For {}% of the music the first rank holds only doubtful readings: {}% where an acceptable reading is offered further down, and {}% where none is. Counting readings in one rank as level, {}% of the doubtful readings are ranked above at least one acceptable reading of their moment, and {}% of the acceptable readings are ranked below at least one doubtful reading.
 - **Where two experts disagree, it often offers only one of their readings.** On the {} pieces with two analyses, where the experts differ, it offers both their keys for {}% of the music, both their chords for {}%, and both whole labels for {}%.
 - **Where two experts agree, it sometimes misses their reading.** On the pieces we develop on, where two experts give the same label, one of the readings it offers at the end is right or written differently for {}% of the music; leaving out the Mozart and Beethoven variations, whose analyses carry errors at many cadences, for {}%. The misses there are among its clearest faults: the experts agree, and the label is usually plain from the notes.
 - **Where the notes state no chord, the harmony is harder to read, and we count it apart.** For {}% of the music only a single line, octaves or two voices sound, and they hold no complete chord within a beat; the harmony there is implied rather than stated, and several readings may fit. A good reading is offered for {}% of these moments, against {}% elsewhere.
@@ -104,6 +104,15 @@ All figures on this page are produced by `harmo results`; the numbers change eac
         f.no_chord_text(),
         f.no_key_text(),
         whole(every[4]),
+        one_decimal(f.standing[0]),
+        one_decimal(f.standing[1]),
+        one_decimal(f.standing[2]),
+        one_decimal(f.standing[3]),
+        one_decimal(f.first_doubtful[0] + f.first_doubtful[1]),
+        one_decimal(f.first_doubtful[0]),
+        one_decimal(f.first_doubtful[1]),
+        one_decimal(f.above_some),
+        one_decimal(f.below_some),
         f.agreement_pieces,
         whole(both_key),
         whole(both_chord),

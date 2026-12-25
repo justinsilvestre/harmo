@@ -20,6 +20,7 @@ pub fn print(
     println!("in past rounds that every judge called wrong.");
     print_steps(tally);
     print_faults(tally);
+    print_standing(tally);
     println!();
     for (fault, _) in tally.faults() {
         println!("{fault}:");
@@ -70,6 +71,31 @@ fn print_faults(tally: &Tally) {
         "A reading whose key and chord are both doubtful is counted under both, so the shares add up to more than 100%."
     );
     println!("alone: those in which only the key, or only the chord, is doubtful.");
+}
+
+/// Prints where the doubtful readings of each fault stand among the acceptable readings of their moment, by rank.
+fn print_standing(tally: &Tally) {
+    println!(
+        "\n{:<72}{:>8}{:>8}{:>8}{:>10}",
+        "where a doubtful reading stands among the acceptable ones", "above", "level", "below", "none"
+    );
+    let row = |name: String, count: &Count| {
+        let all: usize = count.standing.iter().sum();
+        let cells: String =
+            count.standing.iter().map(|&part| format!("{:>7.1}%", share(part, all))).collect();
+        println!("{name:<72}{cells}{:>2}", "");
+    };
+    row("  all doubtful readings".to_string(), &tally.all);
+    for (fault, count) in tally.faults() {
+        row(format!("  {fault}"), count);
+        tally.cases_of(fault).into_iter().for_each(|(case, count)| row(format!("    {case}"), count));
+    }
+    println!(
+        "above, level, below: the doubtful readings ranked above every acceptable reading, level with the first, below it."
+    );
+    println!(
+        "none: at moments where no acceptable reading is offered. Moments whose notes state no chord are left out."
+    );
 }
 
 fn print_fault_row(name: &str, tally: &Tally, count: &Count) {
