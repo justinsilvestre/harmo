@@ -4,10 +4,11 @@
 //! same chords leave play.
 
 use super::state::ListenerState;
+use super::trace;
 use crate::engine::decision::{Decided, Kept, Passed, Reason, fails, found};
 use crate::engine::search::pending::PendingKeyHypothesis;
 use crate::memory::key::play::KeyPlay;
-use crate::rules::key::opening::{note_outside, opens_on_tonic, rules_out_at};
+use crate::rules::key::opening::{has_as_degree, note_outside, opening_tonic, rules_out_at};
 use crate::score::slicing::Slice;
 use crate::theory::key::Key;
 
@@ -92,7 +93,8 @@ impl<'a> OpeningTests<'a> {
     /// reading on so far, to which it adds those settled at the slice. Where the notes would rule out every hypothesis,
     /// the scale test is set aside, as the elimination model undoes such a step (Temperley 2001, p. 169). A sign is
     /// heard in the notes, not in one history: once a history's key is settled, every opening reading of that key is
-    /// settled with it, and the opening readings of other keys leave play.
+    /// settled with it, and the opening readings of other keys leave play, but for that of the key on whose tonic the
+    /// music opened, where it stays beside the keys settled (`stays_beside`): it is settled with them, as the last.
     pub fn at<K>(
         stated: &Kept<Stated, K>,
         (slices, index): (&'a [Slice], usize),
@@ -105,6 +107,12 @@ impl<'a> OpeningTests<'a> {
             if !settled.contains(&play.established) {
                 settled.push(play.established);
             }
+        }
+        let is_open = |key: Key| plays().any(|(play, _)| play.opening && play.established == key);
+        let opened = opening_tonic(&slices[..=index]).filter(|&key| is_open(key));
+        if let Some(opened) = opened.filter(|&key| stays_beside(key, settled)) {
+            trace::settle_way(index, opened, trace::Settle::OpeningTonic);
+            settled.push(opened);
         }
         OpeningTests { slices, index, settled, set_aside }
     }
@@ -143,7 +151,8 @@ impl<'a> OpeningTests<'a> {
         let Some(outside) = note_outside(play.established, self.slices, self.index) else {
             return Ok(InOpening::ScaleHolds);
         };
-        let opened = opens_on_tonic(play.established, self.slices).then_some(InOpening::OpenedOnTonic);
+        let opened = opening_tonic(&self.slices[..=self.index]) == Some(play.established);
+        let opened = opened.then_some(InOpening::OpenedOnTonic);
         found(opened, || OutOfOpening::OutsideScale(outside))
     }
 
@@ -155,4 +164,10 @@ impl<'a> OpeningTests<'a> {
     fn is_settled(&self, key: Key) -> bool {
         self.settled.contains(&key)
     }
+}
+
+/// Reports whether the key on whose tonic the music opened stays beside the keys that signs settled: it has the tonic of
+/// each as one of its chords, so that the sign is as well heard as an applied chord and its goal within it.
+fn stays_beside(opened: Key, settled: &[Key]) -> bool {
+    !settled.is_empty() && settled.iter().all(|&key| has_as_degree(opened, key))
 }

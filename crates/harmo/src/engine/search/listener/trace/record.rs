@@ -295,6 +295,8 @@ pub enum Settle {
     CadenceInLocal,
     /// A cadence in the opening reading's own key.
     Cadence,
+    /// The sign of another key, whose tonic is a chord of the key on whose tonic the music opened.
+    OpeningTonic,
 }
 
 /// Why the reading's key, a local key of an interpretation, is not among its keys in play after a slice.

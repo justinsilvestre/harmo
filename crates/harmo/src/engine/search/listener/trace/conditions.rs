@@ -114,6 +114,9 @@ pub const fn rule_name(basis: Basis) -> &'static str {
             "the rule that a key is given up once the music goes on in the key of a cadence"
         }
         Basis::Decision(59) => "the rule that a key left behind is no longer heard",
+        Basis::Decision(61) => {
+            "the rule that a dominant and its goal do not displace the key whose tonic opened the music"
+        }
         Basis::Decision(_) | Basis::Principle(_) => "a rule of the design",
         Basis::None => "no numbered rule",
     }
@@ -435,6 +438,9 @@ pub const KEY_ENTRY: Condition = unnumbered(
 
 /// The condition behind a sign that settles the opening reading.
 pub fn of_settle(way: Option<Settle>) -> Condition {
+    if way == Some(Settle::OpeningTonic) {
+        return OPENING_TONIC;
+    }
     let (name, says) = match way {
         Some(Settle::TonicAfterDominant) => (
             "the rule that the tonic after its dominant confirms a key possible from the start",
@@ -443,10 +449,20 @@ pub fn of_settle(way: Option<Settle>) -> Condition {
         Some(Settle::CadenceInLocal | Settle::Cadence) => {
             ("the rule that a cadence confirms a key possible from the start", "a cadence in the key")
         }
-        None => ("the rule that a sign confirms a key possible from the start", "a sign of the key"),
+        None | Some(Settle::OpeningTonic) => {
+            ("the rule that a sign confirms a key possible from the start", "a sign of the key")
+        }
     };
     Condition { name, ..condition(says, Basis::Decision(4), Some("Caplin p. 62"), "memory::key::play") }
 }
+
+/// The key whose tonic opened the music stays beside the key of the first sign.
+pub const OPENING_TONIC: Condition = condition(
+    "a dominant and its goal, both chords of the key whose tonic opened the music",
+    Basis::Decision(61),
+    Some("ASC pp. 119, 246"),
+    "listener::opening",
+);
 
 /// Before any sign, the key is one of those whose scale holds the notes heard so far.
 pub const OPENING_READING: Condition = condition(
