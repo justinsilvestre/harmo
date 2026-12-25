@@ -70,26 +70,10 @@ fn held_bass_on(previous: &ChordSegment, moment: &Moment, sound: impl Fn(i32) ->
     Some(HeldBass { midi: now.midi, tpc: now.tpc, began_as_chord_tone })
 }
 
-/// Returns a segment extended by one more slice, given the bass the listener holds there.
-/// Where the segment follows an answer among the members that may be the bass, the rules hear on from the bass
-/// they decided, and the segment keeps its answer.
+/// Returns a segment extended by one more slice, given the bass the listener holds there. The bass rules hear the slice
+/// that the segment opens on; after it, the segment keeps the bass it follows, and only the members that may be its bass
+/// are added to (`Bass::hear_possible`).
 pub fn extend_segment(
-    mut segment: ChordSegment,
-    slice: &Slice,
-    memory: &BassMemory,
-    rules: &RuleSet,
-) -> ChordSegment {
-    if !segment.bass.follows_answer {
-        return hear_slice(segment, slice, memory, rules);
-    }
-    let answer = segment.bass.note;
-    segment.bass.note = segment.bass.decided;
-    let mut segment = hear_slice(segment, slice, memory, rules);
-    (segment.bass.decided, segment.bass.note) = (segment.bass.note, answer);
-    segment
-}
-
-fn hear_slice(
     mut segment: ChordSegment,
     slice: &Slice,
     memory: &BassMemory,
@@ -97,7 +81,6 @@ fn hear_slice(
 ) -> ChordSegment {
     let remembered = memory.remembered.is_some();
     let lowest = slice.bass().map(|n| n.midi);
-    let bass_part = slice.notes.iter().map(|n| n.part).max();
     let opens_segment = segment.duration == 0.0;
     segment.duration += slice.duration;
     for note in &slice.notes {
@@ -107,19 +90,11 @@ fn hear_slice(
         segment.members_heard |= 1 << member;
         let (midi, tpc, metric_level) = (note.midi, note.tpc, slice.metric_level);
         let is_slice_bass = lowest == Some(midi);
-        let is_bass_part = bass_part == Some(note.part);
-        let attacked = note.attacked;
-        let heard = BassNote {
-            midi,
-            tpc,
-            member,
-            is_slice_bass,
-            attacked,
-            is_bass_part,
-            metric_level,
-            opens_segment,
-        };
-        segment.bass = rules.chord.hear_bass(segment.bass, &heard).hear_possible(&heard, remembered);
+        let heard = BassNote { midi, tpc, member, is_slice_bass, metric_level, opens_segment };
+        if opens_segment {
+            segment.bass = rules.chord.hear_bass(segment.bass, &heard);
+        }
+        segment.bass = segment.bass.hear_possible(&heard, remembered);
     }
     segment
 }

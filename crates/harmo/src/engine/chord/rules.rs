@@ -32,7 +32,6 @@ pub struct ChordRules {
     /// The id of the rule of each proposer, in the same order.
     pub proposer_ids: Vec<&'static str>,
     pub bass: Vec<(BassFn, Box<[f64]>)>,
-    pub bass_rival: Vec<(BassFn, Box<[f64]>)>,
 }
 
 impl ChordRules {
@@ -43,7 +42,6 @@ impl ChordRules {
                 self.proposer_ids.push(id);
             }
             ChordHook::Bass(f) => self.bass.push((f, params)),
-            ChordHook::BassRival(f) => self.bass_rival.push((f, params)),
         }
     }
 
@@ -108,11 +106,9 @@ impl ChordRules {
         }
     }
 
-    /// Returns a segment's bass evidence after the bass hooks, then the bass rival hooks,
-    /// hear one more chord tone.
+    /// Returns a segment's bass evidence after the bass hooks hear one more chord tone of its first slice.
     pub fn hear_bass(&self, bass: Bass, note: &BassNote) -> Bass {
-        let bass = self.bass.iter().fold(bass, |bass, (f, params)| f(bass, note, params));
-        self.bass_rival.iter().fold(bass, |bass, (f, params)| f(bass, note, params))
+        self.bass.iter().fold(bass, |bass, (f, params)| f(bass, note, params))
     }
 }
 

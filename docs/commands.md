@@ -32,8 +32,8 @@ Terms used below. A **slice** is a stretch of the score in which the set of soun
 Commands that search a score or the corpus (`analyze`, `view`, `explain`, `inspect`, `bench`, `differences`, `results`, `sweep`, `practical-sample` and the probes) take the same options for what the search does, what it offers and how the readings offered are scored.
 
 **Rule switches and parameters.** `--params FILE` names a JSON object whose keys are of three kinds:
-- a rule's id, such as `"chord.bass_rivals": 0`: 0 switches the rule off, any other value switches it on;
-- `<rule id>.<parameter name>` or `<memory kind id>.<parameter name>`, such as `{"chord.bass_note.root_register": 12}` or `{"memory.bass.span": 2}`: sets a parameter;
+- a rule's id, such as `"chord.propose_resolution": 0`: 0 switches the rule off, any other value switches it on;
+- `<rule id>.<parameter name>` or `<memory kind id>.<parameter name>`, such as `{"chord.propose_resolution.holds": 1}` or `{"memory.bass.span": 2}`: sets a parameter;
 - a setting's name, as listed below, such as `{"safety_stop": 0}`.
 
 A key that names no rule, parameter or setting is an error.

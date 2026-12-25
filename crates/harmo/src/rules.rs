@@ -19,8 +19,6 @@ pub fn default_rules() -> Vec<Rule> {
         chord::proposal::RULES,
         chord::cadential::dominant::RULES,
         chord::bass::note::RULES,
-        chord::bass::restruck::RULES,
-        chord::bass::rivals::RULES,
         key::proposal::RULES,
         key::entry::RULES,
         function::vocabulary::RULES,

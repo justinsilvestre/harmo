@@ -76,7 +76,7 @@ impl Extension<'_> {
                 self.rules,
             ),
         };
-        let extended = self.pending.add_with_rivals(next, &chord_hypothesis.unit.bass);
+        let extended = self.pending.add_over_each_bass(next, &chord_hypothesis.unit.bass);
         self.extended.insert(id, extended.clone());
         extended
     }

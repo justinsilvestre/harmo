@@ -8,19 +8,16 @@ use crate::theory::chord::Chord;
 
 /// Proposers receive every slice of the score and the index of the slice where a segment would open.
 pub type ProposeChordsFn = fn(&[Slice], usize, &[f64]) -> Vec<Chord>;
-/// Returns a segment's bass evidence after it hears one more chord tone.
+/// Returns a segment's bass evidence after it hears one more chord tone of its first slice.
 pub type BassFn = fn(Bass, &BassNote, &[f64]) -> Bass;
 
 #[derive(Clone, Copy)]
 pub enum ChordHook {
     /// Proposes chords that a new segment opening on this slice might have.
     Propose(ProposeChordsFn),
-    /// Decides a segment's bass note, and so its inversion, as the segment hears each chord tone.
+    /// Decides a segment's bass note, and so its inversion, as it hears each chord tone of the slice it opens on.
     /// Bass hooks run in rule order, each on the evidence the previous one returned.
     Bass(BassFn),
-    /// Hears rival bass notes for a segment, after the bass hooks have heard the same chord tone.
-    /// The engine opens a rival as its own chord hypothesis once it differs from the bass.
-    BassRival(BassFn),
 }
 
 impl ChordHook {
@@ -28,7 +25,6 @@ impl ChordHook {
         match self {
             ChordHook::Propose(_) => "chord_propose",
             ChordHook::Bass(_) => "chord_bass",
-            ChordHook::BassRival(_) => "chord_bass_rival",
         }
     }
 }

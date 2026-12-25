@@ -411,7 +411,7 @@ The rules in `crates/harmo/src/rules/`, which `harmo rules` lists under the chor
 
 | rule | the question |
 |---|---|
-| `chord.bass_note`, `chord.bass_restruck`, `chord.bass_rivals` | which note is the bass (KPA pp. 115, 134) |
+| `chord.bass_note` | which note is the bass (KPA pp. 115, 134) |
 | `chord.propose_cadential_dominant` | the cadential six-four written I64 or V64 (KPA p. 135); it holds the dominant over any six-four before its kind is shown |
 | `function.minor_scale` | in minor, whether a chord in the key's scale, such as IV7, is diatonic or applied to VII, and the subtonic triad VII or V/III (KPA pp. 65, 263) |
 

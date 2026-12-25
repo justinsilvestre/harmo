@@ -2,5 +2,3 @@
 
 pub mod arrival;
 pub mod note;
-pub mod restruck;
-pub mod rivals;

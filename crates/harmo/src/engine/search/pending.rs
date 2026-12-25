@@ -77,26 +77,19 @@ impl<U, R> Proposed<U, R> {
 }
 
 impl Proposed<ChordSegment, u32> {
-    /// Adds a chord hypothesis, followed by a copy for each rival bass that the bass rules
-    /// came to hear apart from the bass since the evidence `before`, and returns their indices.
-    pub fn add_with_rivals(
+    /// Adds a chord hypothesis over each bass that it may have (`listener::bass::answers`), given the evidence `before`
+    /// its slice, and returns their indices.
+    pub fn add_over_each_bass(
         &mut self,
         hypothesis: Hypothesis<ChordSegment, u32>,
         before: &Bass,
     ) -> std::ops::Range<u32> {
         let first = self.hypotheses.len() as u32;
-        if hypothesis.unit.bass.follows_answer {
-            self.hypotheses.extend(crate::engine::search::listener::bass::answers(hypothesis, before));
-            return first..self.hypotheses.len() as u32;
-        }
-        let rivals = hypothesis.unit.bass.new_rivals(before);
-        self.hypotheses.push(hypothesis);
-        let follow = |bass: Bass| Hypothesis { unit: ChordSegment { bass, ..hypothesis.unit }, ..hypothesis };
-        self.hypotheses.extend(rivals.into_iter().map(follow));
+        self.hypotheses.extend(crate::engine::search::listener::bass::answers(hypothesis, before));
         first..self.hypotheses.len() as u32
     }
 
-    /// Returns the chord hypotheses that `add_with_rivals` added.
+    /// Returns the chord hypotheses that `add_over_each_bass` added.
     pub fn ids_of(
         &self,
         added: std::ops::Range<u32>,

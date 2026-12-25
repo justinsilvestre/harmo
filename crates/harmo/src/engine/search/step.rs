@@ -213,8 +213,7 @@ impl Opened<'_> {
         predecessor: &Predecessor,
     ) -> Range<u32> {
         let parent = self.exits.keys[predecessor.exit].chord_hypothesis;
-        let mut unit =
-            crate::engine::search::listener::bass::opened(self.proposals.chords[opening.chord_index].segment);
+        let mut unit = self.proposals.chords[opening.chord_index].segment;
         if parent != ChordHypothesisId::NONE {
             unit.held_bass =
                 held_bass_after(&self.moment.layers.chord.get(parent).unit, unit.chord, self.moment);
@@ -224,7 +223,7 @@ impl Opened<'_> {
             .entry((parent, opening.chord_index))
             .or_insert_with(|| {
                 let hypothesis = Hypothesis { parent, previous: parent, reads, unit };
-                pending.chord.add_with_rivals(hypothesis, &Bass::default())
+                pending.chord.add_over_each_bass(hypothesis, &Bass::default())
             })
             .clone()
     }

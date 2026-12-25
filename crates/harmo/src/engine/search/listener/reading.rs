@@ -28,7 +28,7 @@ pub enum ChordReading {
     Dominant(Key),
 }
 
-/// A reading in the count: its chord, its bass or rival basses as pitch classes, and the keys in play, none
+/// A reading in the count: its chord, its bass as pitch classes, and the keys in play, none
 /// for the opening reading.
 pub type Reading = (ChordReading, Vec<u8>, Option<(Key, Option<Key>)>);
 
