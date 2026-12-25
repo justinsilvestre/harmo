@@ -1,0 +1,85 @@
+N009: openscore-liedercorpus-schumann-robert-frauenliebe-und-leben-op-42-1-seit-ich-ihn-gesehen, measure 6, time 16 (quarter notes from the start)
+judging point: time 40 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c: i6
+chord to judge: i6 in c (C minor), as a Roman numeral
+
+--- expert (main)
+m1          0.00   Bb: I [BbM]
+m1          1.00   Bb: IV [EbM]
+m1          2.50   Bb: V7 [FMm7]
+m2          3.00   Bb: I [BbM]
+m2          4.00   Bb: IV [EbM]
+m2          5.50   Bb: V7 [FMm7]
+m3          6.00   Bb: I [BbM]
+m3          7.00   Bb: vi [Gm]
+m4          9.00   c: viio2 [Bdd7]
+m4         10.00   c: i [Cm]
+m4         10.50   c: iv [Fm]
+m4         11.50   c: V [GM]
+m5         12.00   c: i [Cm]
+m5         13.00   c: iv [Fm]
+m5         14.50   c: V [GM]
+m6         15.00   c: i [Cm]
+m6         16.00   c: i6 [Cm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m1 0: Bb2 D3 Bb3 F4
+  m1 1: Eb2 Eb3 Bb3 G4
+  m1 2.5: F2 Eb3 A3 F4
+  m2 3: Bb2 D3 Bb3 F4
+  m2 3.5: F4 [Bb2 D3 Bb3 F4]
+  m2 4: Eb2 Eb3 Bb3 G4
+  m2 5.5: F2 Eb3 A3 F4
+  m3 6: Bb2 D3 Bb3 F4
+  m3 6.5: F4
+  m3 7: G2 D3 Bb3 D4 Bb4
+  m3 8: Bb4 [G2 D3 Bb3 D4 Bb4]
+  m3 8.5: G3 G4 [G2 D3 Bb3 D4]
+  m4 9: C3 Ab3 B3 F4
+  m4 9.75: G3 C4 Eb4 [C3]
+  m4 10: G3 C4 Eb4 [C3]
+  m4 10.5: F2 F3 C4 Ab4 [Eb4]
+  m4 11.5: G2 F3 B3 G4
+  m5 12: C3 Eb3 C4 G4
+  m5 12.5: G4 [C3 Eb3 C4 G4]
+  m5 13: F2 F3 C4 Ab4
+  m5 14.5: G2 F3 B3 G4
+  m6 15: C3 Eb3 C4 G4
+  m6 15.5: G4 [C3 Eb3 C4 G4]
+  m6 16: Eb3 G3 C4 G4 C5   <== the moment
+  m6 17: C5 [Eb3 G3 C4 G4 C5]
+  m6 17.5: Gb3 Gb4 Bb4 [Eb3 C4 C5]
+  m7 18: Eb3 F3 C4 F4 Bb4
+  m7 18.75: A4 [Eb3 F3 C4 F4 Bb4]
+  m7 19: A4 [Eb3 F3 C4 F4]
+  m7 20: Eb3 F3 C4 F4 A4
+  m7 20.5: D3 F3 Bb3 F4 Bb4
+  m8 21: C3 F3 Eb4 A4 Eb5
+  m8 22.5: Bb2 F3 D4 Bb4 D5
+  m8 23: Eb3 G3 C4 G4 C5
+  m8 23.5: E3 C4 G4 Bb4
+  m9 24: F3 C4 F4 Bb4
+  m9 25: A4 [F3 C4 F4]
+  m9 26: Eb3 F3 A3 C4 F4 A4
+  m9 26.75: D3 F3 Bb3 D4 F4 Bb4
+  m10 27: C3 F3 A3 Eb4 F4 Eb5
+  m10 28.5: Bb2 F3 Bb3 D4 F4 D5
+  m10 29: Eb3 F3 A3 C4 F4 C5
+  m10 29.5: B4 [Eb3 F3 A3 C4 F4]
+  m10 29.75: D3 F3 G3 B3 F4 [B4]
+  m11 30: D3 F3 G3 B3 F4 B4
+  m11 31: C3 C4 C5 [F3 G3 F4]
+  m11 32: B2 D4 D5 [F3 G3 F4]
+  m11 32.5: D5 [B2 F3 G3 D4 F4]
+  m12 33: Eb4 D5 [B2 G3 D4]
+  m12 34: C3 [G3 D4 Eb4 D5]
+  m12 34.5: C4 Eb4 [C3 G3 Eb4]
+  m12 35: A2 C5 [G3 C4 Eb4]
+  m12 35.5: F3 C5 [A2 C4 Eb4]
+  m13 36: D4 C5 [A2 F3 C4]
+  m13 37: Bb2 [F3 C4 D4 C5]
+  m13 37.5: Bb3 Bb4 [Bb2 F3 D4]
+  m13 38: Eb2 Eb3 G3 Bb4 [Bb3 D4]
+  m13 38.5: E2 E3 G4 [G3 Bb3 D4]
+  m14 39: F2 F3 Bb3 D4 F4
+  m14 39.5: Bb3 Bb4 [F2 F3 Bb3 D4]
+  m14 40: Eb3 C4 C5 [F2 F3 Bb3]   (last onset heard by the judging point)

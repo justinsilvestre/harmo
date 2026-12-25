@@ -1,0 +1,123 @@
+N034: piano-sonatas-beethoven-ludwig-van-op007-1, measure 168, time 502.125 (quarter notes from the start)
+judging point: time 526.125 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: a: viio7/V
+chord to judge: viio7 in e (E minor), as a Roman numeral
+
+THE BEGINNING OF THE PIECE, its first 8 bars
+--- expert (main)
+m1          0.00   Eb: I [EbM]
+m5         13.50   Eb: ii7 [Fmm7]
+m6         15.00   Eb: I6 [EbM]
+m7         18.00   Eb: V7 [BbMm7]
+m7         19.50   Eb: vi7 [Cmm7]
+m8         21.00   Eb: V65 [BbMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m1 0: Eb2 Bb3 Eb4 G4
+  m1 0.5: Eb3 [Bb3 Eb4 G4]
+  m1 1: Eb3 [Bb3 Eb4 G4]
+  m1 1.5: Eb3 [Bb3 Eb4 G4]
+  m1 2: Eb3 [Bb3 Eb4 G4]
+  m1 2.5: Eb3 [Bb3 Eb4 G4]
+  m2 3: Eb3 G3 Bb3 Eb4
+  m2 3.5: Eb3 [G3 Bb3 Eb4]
+  m2 4: Eb3
+  m2 4.5: Eb3
+  m2 5: Eb3
+  m2 5.5: Eb3
+  m3 6: Eb2 Bb3 Eb4 G4 Bb4
+  m3 6.5: Eb3 [Bb3 Eb4 G4 Bb4]
+  m3 7: Eb3 [Bb3 Eb4 G4 Bb4]
+  m3 7.5: Eb3 [Bb3 Eb4 G4 Bb4]
+  m3 8: Eb3 [Bb3 Eb4 G4 Bb4]
+  m3 8.5: Eb3 [Bb3 Eb4 G4 Bb4]
+  m4 9: Eb3 G3 Bb3 Eb4 G4
+  m4 9.5: Eb3 [G3 Bb3 Eb4 G4]
+  m4 10: Eb3
+  m4 10.5: Eb3
+  m4 11: Eb3
+  m4 11.5: Eb3 Bb4
+  m5 12: Eb3 G3 Eb4 Eb5
+  m5 12.5: D5 [Eb3 G3 Eb4]
+  m5 13: F5 [Eb3 G3 Eb4]
+  m5 13.5: F3 Ab3 Eb5 [Eb4]
+  m5 14: D5 [F3 Ab3 Eb4]
+  m5 14.5: F5 [F3 Ab3 Eb4]
+  m6 15: G3 Bb3 Eb5 [Eb4]
+  m6 15.5: D5 [G3 Bb3 Eb4]
+  m6 16: F5
+  m6 16.5: Eb5
+  m6 17: D5
+  m6 17.5: C5
+  m7 18: Bb3 D4 Bb4 Ab5
+  m7 18.5: G5 [Bb3 D4 Bb4]
+  m7 19: Bb5 [Bb3 D4 Bb4]
+  m7 19.5: C4 Eb4 Ab5 [Bb4]
+  m7 20: G5 [C4 Eb4 Bb4]
+  m7 20.5: Bb5 [C4 Eb4 Bb4]
+  m8 21: D4 F4 Ab5 [Bb4]
+  m8 21.5: G5 [D4 F4 Bb4]
+  m8 22: Bb5
+  m8 22.5: Ab5
+  m8 23: G5
+  m8 23.5: F5
+
+THE MUSIC AROUND THE MOMENT
+--- expert (main)
+m166      495.00   g: V [DM]
+m167      498.00   a: viio7/V [D#dd7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m165 494.502: C#5
+  m166 495.002: D5
+  m166 496.002: D5
+  m166 497.502: C#5
+  m167 498.002: D#3 F#3 A3 C4 C5
+  m167 499.002: C5
+  m167 500.502: B4
+  m168 501.002: C5
+  m168 502.002: C5   <== the moment, at time 502.125, while these notes sound
+  m168 503.502: B4
+  m169 504.002: E2 C4 E4 C5
+  m169 504.502: E3 [C4 E4 C5]
+  m169 505.002: E3 [C4 E4 C5]
+  m169 505.502: E3 [C4 E4 C5]
+  m169 506.002: E3 [C4 E4 C5]
+  m169 506.502: E3 [C4 E4 C5]
+  m170 507.002: E3 A4 [C4 E4]
+  m170 507.502: E3 [C4 E4 A4]
+  m170 508.002: E3
+  m170 508.502: E3
+  m170 509.002: E3
+  m170 509.502: E3
+  m171 510.002: E2 D4 E4 G#4 B4 D5
+  m171 510.502: E3 [D4 E4 G#4 B4 D5]
+  m171 511.002: E3 [D4 E4 G#4 B4 D5]
+  m171 511.502: E3 [D4 E4 G#4 B4 D5]
+  m171 512.002: E3 [D4 E4 G#4 B4 D5]
+  m171 512.502: E3 [D4 E4 G#4 B4 D5]
+  m172 513.002: E3 G#4 [D4 E4]
+  m172 513.502: E3 [D4 E4 G#4]
+  m172 514.002: E3
+  m172 514.502: E3
+  m172 515.002: E3
+  m172 515.502: E3
+  m173 516.002: A2 C4 C5
+  m173 516.502: E3 [A2 C4 C5]
+  m173 517.002: E3 [A2 C4 C5]
+  m173 517.502: A2 C3 [C4 C5]
+  m173 518.002: E3 [A2 C4 C5]
+  m173 518.502: E3 E4 E5 [A2]
+  m174 519.002: B2 E4 E5
+  m174 519.502: E3 [B2 E4 E5]
+  m174 520.002: E3 D4 D5 [B2]
+  m174 520.502: G#2 C4 C5
+  m174 521.002: E3 [G#2 C4 C5]
+  m174 521.502: E3 B3 B4 [G#2]
+  m175 522.002: A2 C4 C5
+  m175 522.502: E3 [A2 C4 C5]
+  m175 523.002: E3 [A2 C4 C5]
+  m175 523.502: A2 C3 [C4 C5]
+  m175 524.002: E3 [A2 C4 C5]
+  m175 524.502: E3 E4 E5 [A2]
+  m176 525.002: B2 E4 E5
+  m176 525.502: E3 [B2 E4 E5]
+  m176 526.002: E3 D4 D5 [B2]   (last onset heard by the judging point)

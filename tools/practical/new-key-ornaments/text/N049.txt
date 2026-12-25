@@ -1,0 +1,162 @@
+N049: variations-and-grounds-beethoven-ludwig-van-woo-71, measure 260, time 543 (quarter notes from the start)
+judging point: time 567 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: i/vi | A: i/vi
+chord to judge: iio64 in c# (C-sharp minor), as a Roman numeral
+
+THE BEGINNING OF THE PIECE, its first 8 bars
+--- expert (main)
+m0          0.00   A: I [AM]
+m1          1.00   A: V65 [EMm7]
+m1          2.00   A: I [AM]
+m2          3.00   A: V [EM]
+m2          4.00   A: V2 [EMm7]
+m3          5.00   A: I6 [AM]
+m3          6.00   A: I [AM]
+m4          7.00   A: V65 [EMm7]
+m4          8.00   A: I [AM]
+m5          9.00   A: V [EM]
+m5         10.00   A: I [AM]
+m6         11.00   A: V65 [EMm7]
+m6         12.00   A: I [AM]
+m7         13.00   A: V [EM]
+m7         14.00   A: V2 [EMm7]
+--- expert (B)
+m0          0.00   A: I [AM]
+m1          1.00   A: V65 [EMm7]
+m1          2.00   A: I [AM]
+m2          3.00   A: V [EM]
+m2          4.00   A: V2 [EMm7]
+m3          5.00   A: I6 [AM]
+m3          6.00   A: I [AM]
+m4          7.00   A: V65 [EMm7]
+m4          8.00   A: I [AM]
+m5          9.00   A: V [EM]
+m5         10.00   A: I [AM]
+m6         11.00   A: V65 [EMm7]
+m6         12.00   A: I [AM]
+m7         13.00   A: V [EM]
+m7         14.00   A: V2 [EMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m0 0: A3 E4 A4 C#5
+  m0 0.5: E5 [A3 E4]
+  m1 1: G#3 E4 B4 D5
+  m1 1.5: E5 [G#3 E4]
+  m1 2: A3 E4 A4 C#5
+  m1 2.5: E5 [A3 E4]
+  m2 3: E3 E4 G#4 B4
+  m2 3.5: E5 [E3 E4]
+  m2 4: D3 E4 G#4 B4
+  m2 4.5: C#5 [D3 E4]
+  m3 5: C#3 A4
+  m3 5.5: E4 [C#3 A4]
+  m3 6: A2 A4 [E4]
+  m3 6.5: B4 [A2 E4]
+  m3 6.75: C#5 [A2 E4]
+  m4 7: G#2 D5 [E4]
+  m4 7.5: B4 [G#2 E4]
+  m4 7.75: D5 [G#2 E4]
+  m4 8: A2 C#5 [E4]
+  m4 8.5: A4 [A2 E4]
+  m4 8.75: C#5 [A2 E4]
+  m5 9: E2 G#4 B4
+  m5 10: A3 A4 C#5
+  m5 10.5: E4 E5 [A3]
+  m6 11: G#3 B4 D5
+  m6 11.5: E4 E5 [G#3]
+  m6 12: A3 A4 C#5
+  m6 12.5: E4 E5 [A3]
+  m7 13: E3 G#4 B4
+  m7 13.5: E4 E5 [E3]
+  m7 14: D3 G#4 B4
+  m7 14.5: E4 C#5 [D3]
+
+THE MUSIC AROUND THE MOMENT
+--- expert (main)
+m257      535.49   A: I6 [AM]
+m258      536.99   A: V43 [EMm7]
+m258      538.49   A: vi6 [F#m]
+m259      539.99   A: ii7/vi [G#mm7]
+m259      541.49   A: V7/vi [C#Mm7]
+m260      542.99   A: i/vi [F#m]
+--- expert (B)
+m257      535.49   A: I6 [AM]
+m258      536.99   A: V43 [EMm7]
+m258      538.49   A: vi6 [F#m]
+m259      539.99   A: ii7/vi [G#mm7]
+m259      541.49   A: V7/vi [C#Mm7]
+m260      542.99   A: i/vi [F#m]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m257 535.487: C#5
+  m257 535.987: A5 [C#5]
+  m257 536.487: E5 A5
+  m258 536.987: B4 A5 D6
+  m258 537.487: G#5 [B4 D6]
+  m258 537.737: F#5 [B4 D6]
+  m258 537.987: E5 G#5 [D6]
+  m258 538.487: A4
+  m258 538.987: C#6 [A4]
+  m258 539.487: C#5 F#5
+  m259 539.987: G#4
+  m259 540.487: B5 [G#4]
+  m259 540.987: D5 F#5
+  m259 541.487: C#4
+  m259 541.987: B5 [C#4]
+  m259 542.487: C#5 E#5
+  m260 542.987: A4   <== the moment, at time 543, while these notes sound
+  m260 543.237: B4
+  m260 543.487: A4 F#5
+  m260 543.737: G#4 [F#5]
+  m260 543.987: F#4 G#5
+  m260 544.487: A5
+  m260 544.987: F#5 [A5]
+  m260 545.487: F#5 C#6
+  m261 545.987: F#5 B5
+  m261 546.487: E#5 [B5]
+  m261 546.737: D#5 [B5]
+  m261 546.987: E#5 C#6
+  m261 547.487: A5
+  m261 547.987: F#5 [A5]
+  m261 548.487: F#5 C#6
+  m262 548.987: F#5 G#5
+  m262 549.487: E5 [G#5]
+  m262 549.737: D#5 [G#5]
+  m262 549.987: E5 C#6
+  m262 550.487: G#5
+  m262 550.987: E5 [G#5]
+  m262 551.487: E5 C#6
+  m263 551.987: F#5
+  m263 552.487: D#5 [F#5]
+  m263 552.987: D#5 C#6
+  m263 553.487: F#5
+  m263 553.987: G#4 [F#5]
+  m263 554.487: G#4 B#5
+  m264 554.987: C#5 E5 C#6
+  m264 555.237: F#5 [C#5 C#6]
+  m264 555.487: E5 [C#5 C#6]
+  m264 555.737: D#5 [C#5 C#6]
+  m264 555.987: C#5
+  m264 556.487: E3 C#4 G#4
+  m264 556.987: C#5 [E3 C#4 G#4]
+  m264 557.487: G#3 C#5 [C#4 G#4]
+  m265 557.987: F#3 D#4 G#4 C#5
+  m265 558.487: B#4 [F#3 D#4 G#4]
+  m265 558.737: A#4 [F#3 D#4 G#4]
+  m265 558.987: G#3 B#4 [D#4 G#4]
+  m265 559.487: E3 C#4 G#4
+  m265 559.987: C#5 [E3 C#4 G#4]
+  m265 560.487: G#3 C#5 [C#4 G#4]
+  m266 560.987: D#3 F#4 C#5 F#5
+  m266 561.487: B#4 [D#3 F#4 F#5]
+  m266 561.737: A#4 [D#3 F#4 F#5]
+  m266 561.987: G#3 B#4 [F#4 F#5]
+  m266 562.487: D3
+  m266 562.987: B#4 F#5 [D3]
+  m266 563.487: G#3 B#4 F#5
+  m267 563.987: C#3 B4 F#5
+  m267 564.487: E#5 [C#3 B4]
+  m267 564.737: D#5 [C#3 B4]
+  m267 564.987: G#3 E#5 [B4]
+  m267 565.487: C#3 B5
+  m267 565.987: E#5 [C#3 B5]
+  m267 566.487: C#4 E#5 [B5]
+  m268 566.987: F#3 E5 [B5]   (last onset heard by the judging point)
