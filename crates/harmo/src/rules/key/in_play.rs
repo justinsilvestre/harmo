@@ -122,7 +122,7 @@ pub fn sign_of_new_key(
     let signs = [
         (applied_goal(held, local, heard), Sign::Applied),
         (tonic_six_four(held, heard), Sign::TonicSixFour),
-        (tonic_after_dominant(held, local, lead, heard), Sign::TonicAfterDominant),
+        (tonic_after_dominant(held, lead, heard), Sign::TonicAfterDominant),
         (direct(held, heard), Sign::Direct),
         (subtonic(held, local, lead, heard), Sign::Subtonic),
         (augmented_sixth(held, heard), Sign::AugmentedSixth),
@@ -196,17 +196,14 @@ fn tonic_six_four(held: Key, heard: &Heard) -> Option<Key> {
     is_sign.then_some(key)
 }
 
-/// Returns the key whose tonic triad the chord is, after a dominant of it whose root is the tonic of neither key in
-/// play: a tonic followed by its subdominant is no sign of the subdominant's key. A dominant diatonic in the key
+/// Returns the key whose tonic triad the chord is, after a dominant of it. A dominant diatonic in the key
 /// held is a sign only of the relative major of a minor key held, whose subtonic is its dominant (decision 8):
 /// otherwise a chord of the key held that is identical to an applied chord "would usually be analyzed" as that
 /// chord, as V/VI in minor is III (Kostka, Payne and Almén 2023, p. 257).
-fn tonic_after_dominant(held: Key, local: Option<Key>, lead: Option<Lead>, heard: &Heard) -> Option<Key> {
+fn tonic_after_dominant(held: Key, lead: Option<Lead>, heard: &Heard) -> Option<Key> {
     let (key, lead) = (tonic_triad_key(heard)?, lead?);
-    let off_tonic = lead.root != held.tonic && local.is_none_or(|local| lead.root != local.tonic);
-    let diatonic = lead.diatonic;
     let relative = held.mode == Mode::Minor && key == Key::new(held.tonic - 3, Mode::Major);
-    (lead.goal == key.tonic && off_tonic && (relative || !diatonic)).then_some(key)
+    (lead.goal == key.tonic && (relative || !lead.diatonic)).then_some(key)
 }
 
 /// Returns the key of a direct modulation: at the first slice of a phrase, the tonic triad of a key, its notes

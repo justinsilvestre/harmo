@@ -2,7 +2,7 @@ use harmo::engine::bass::Bass;
 use harmo::engine::model::{Category, ChordSegment, Function, KeySegment, Reading};
 use harmo::engine::test_layers::key_segment;
 use harmo::memory::key::KeyMemory;
-use harmo::memory::key::play::KeyPlay;
+use harmo::memory::key::play::{KeyPlay, KeysNow};
 use harmo::pitch::tpc_from_name;
 use harmo::score::slicing::{Slice, SliceNote};
 use harmo::theory::chord::{Chord, Quality};
@@ -80,6 +80,15 @@ fn play_through(held: Key, steps: &[Step], last_level: u8) -> KeyPlay {
         memory = memory.after(&segment, &slices);
     }
     memory.play
+}
+
+/// Returns the keys in play once the second of two chords is heard, as the search hears it: the first as a dominant
+/// awaiting its goal (`KeysNow::opening`).
+fn play_after_awaiting(held: Key, steps: [Step; 2]) -> KeyPlay {
+    let slices: Vec<Slice> = steps.iter().enumerate().map(|(i, s)| slice(s, i, 1)).collect();
+    let before = KeyPlay { opening: false, ..KeyPlay::opening(held) }.after(&segment(&steps[0], 0), &slices);
+    let next = segment(&steps[1], 1);
+    KeysNow::opening(before, next.heard.chord).after(&next, &slices).play
 }
 
 /// Returns the keys in play once the last step is heard, as `play_through` does, step i lasting `lengths[i]`
@@ -270,16 +279,16 @@ fn the_relative_major_comes_into_play_at_its_own_dominant_and_tonic() {
 #[test]
 fn the_subdominant_after_the_tonic_brings_no_key() {
     let c = major("C");
-    let steps = vec![step("C", Quality::Major, diatonic(c)), step("F", Quality::Major, diatonic(c))];
-    assert_eq!(play_through(c, &steps, 1).in_play(), None);
+    let steps = [step("C", Quality::Major, diatonic(c)), step("F", Quality::Major, diatonic(c))];
+    assert_eq!(play_after_awaiting(c, steps).in_play(), None);
 }
 
 #[test]
 fn a_chord_borrowed_from_the_parallel_minor_brings_no_key() {
     let c = major("C");
     let mixture = Function { key: c, tonicized: None, category: Category::Mixture };
-    let steps = vec![step("C", Quality::Major, diatonic(c)), step("F", Quality::Minor, mixture)];
-    assert_eq!(play_through(c, &steps, 1).in_play(), None);
+    let steps = [step("C", Quality::Major, diatonic(c)), step("F", Quality::Minor, mixture)];
+    assert_eq!(play_after_awaiting(c, steps).in_play(), None);
 }
 
 #[test]

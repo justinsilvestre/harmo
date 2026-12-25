@@ -9,9 +9,8 @@
 //!   V7 in D and V7/V in G (p. 313), or only as borrowed from the new key where the two are parallel; or the
 //!   key held has no reading of it and it is the new key's tonic or dominant, as where a phrase begins directly
 //!   in a new key (pp. 322–323);
-//! - **the new key's tonic after its dominant**: the chord is the new key's tonic and follows a dominant of it,
-//!   heard as applied to it in the key held or standing on another root than the key held's tonic, as the
-//!   subtonic of a minor key stands as the dominant of its relative major (p. 305): the line between
+//! - **the new key's tonic after its dominant**: the chord is the new key's tonic and follows a dominant of it, as
+//!   the subtonic of a minor key stands as the dominant of its relative major (p. 305): the line between
 //!   tonicization and modulation "is not clearly defined", and a very short passage tonicizing a key can make a
 //!   convincing modulation (p. 298); a dominant followed by its tonic is the progression of a cadence, which
 //!   confirms a key (Caplin 2024, p. 588);
@@ -181,8 +180,7 @@ fn sign_tested<R: SignChecks>(
     if check(SignTest::TonicSixFour, six_four()) {
         return Some(Sign::TonicSixFour);
     }
-    let after_dominant =
-        is_tonic && previous.is_some_and(|p| tonicizes(p, key) || is_dominant_off_tonic(p.chord, held, key));
+    let after_dominant = is_tonic && previous.is_some_and(|p| is_dominant_of(p.chord, key));
     if check(SignTest::TonicAfterDominant, after_dominant) {
         return Some(Sign::TonicAfterDominant);
     }
@@ -213,19 +211,6 @@ fn points_from(chord: Chord, held: Key, new: Key) -> bool {
 /// Reports whether the vocabulary reads the chord as a diatonic chord of the key.
 pub fn is_diatonic_chord(chord: Chord, key: Key) -> bool {
     reads_as_diatonic(key, chord)
-}
-
-/// Reports whether the segment was heard as a dominant applied to the key's tonic, in the key held then.
-fn tonicizes(reading: Reading, key: Key) -> bool {
-    let target = reading.function.tonicized.is_some_and(|target| target.tonic == key.tonic);
-    target && is_dominant_of(reading.chord, key)
-}
-
-/// Reports whether the chord is a dominant of the new key on another root than the key held's tonic, as the
-/// subtonic triad of a minor key is the dominant of its relative major; a tonic followed by its subdominant is no
-/// sign of the subdominant's key.
-fn is_dominant_off_tonic(chord: Chord, held: Key, key: Key) -> bool {
-    chord.root != held.tonic && is_dominant_of(chord, key)
 }
 
 /// Reports whether the chord is a dominant of the key: a major triad or dominant seventh on its fifth degree,
@@ -388,10 +373,13 @@ mod tests {
     }
 
     #[test]
-    fn the_subdominant_after_the_tonic_brings_no_key() {
+    fn the_subdominant_after_the_tonic_brings_its_key() {
         let previous = diatonic(chord("C", Quality::Major), key("C", "major"));
         let reading = diatonic(chord("F", Quality::Major), key("F", "major"));
-        assert_eq!(sign_after_c(Some(previous), reading, &[("F", 53), ("A", 57), ("C", 60)]), None);
+        assert_eq!(
+            sign_after_c(Some(previous), reading, &[("F", 53), ("A", 57), ("C", 60)]),
+            Some(Sign::TonicAfterDominant)
+        );
     }
 
     #[test]
