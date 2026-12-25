@@ -40,14 +40,6 @@ pub fn print_chord(kind: &str, at: f64, chord: crate::theory::chord::Chord) {
     eprintln!("FIRE {kind} {at} {at} {root}:{third}");
 }
 
-/// Prints where the test of a new chord's entry keeps a chord from entering (`listener::chord`): `entry_line`, where the
-/// notes state no chord, and the line stays in the chord held or the new chord would not hold the line.
-pub fn print_entry(kind: &str, at: f64) {
-    if is_on() {
-        print(kind, at, at, None);
-    }
-}
-
 /// Prints, for the hypotheses kept at the slice, the places where the local tonic of an applied chord or a tonic
 /// six-four lapses (decisions 17 and 19).
 pub fn report_kept(pending: &Pending, moment: &Moment, stated: &Named) {

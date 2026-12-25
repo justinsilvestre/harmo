@@ -38,8 +38,6 @@ pub struct Exits {
     pub keys: Vec<KeyExit>,
     /// The exits grouped by what the tests of a new reading's key read of them, found once needed.
     pub key_classes: std::sync::OnceLock<crate::engine::parents::opens::KeyClasses>,
-    /// For each exit in `keys`, what the test of a new chord's entry reads of its history, found once needed.
-    pub entries: std::sync::OnceLock<Vec<crate::engine::search::listener::chord::EntryRead>>,
     /// The exits grouped by what the merge at an opening reads of them, found once needed.
     pub merge_classes: std::sync::OnceLock<crate::engine::parents::by_state::MergeClasses>,
     /// What the tests of a new reading's key that the history alone settles have found, by class and key.
@@ -74,7 +72,6 @@ impl Exits {
         Exits {
             keys,
             key_classes: std::sync::OnceLock::new(),
-            entries: std::sync::OnceLock::new(),
             merge_classes: std::sync::OnceLock::new(),
             settled_keys: Default::default(),
             notes_ahead: Default::default(),

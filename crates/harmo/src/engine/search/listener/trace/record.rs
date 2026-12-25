@@ -4,8 +4,6 @@ use crate::engine::key::hooks::Admitted;
 use crate::engine::model::KeyHypothesisId;
 use crate::engine::parents::opens::{GivesWay, KeptOut, Opens};
 use crate::engine::search::audit::Outcome;
-use crate::engine::search::evidence::Contradicted;
-use crate::engine::search::listener::chord::NoEntry;
 use crate::engine::search::listener::keys::{NamedIn, OutOfPlay};
 use crate::engine::search::listener::merge::{MergedInto, Stands};
 use crate::engine::search::listener::opening::OutOfOpening;
@@ -13,8 +11,8 @@ use crate::memory::key::play::KeyPlay;
 use crate::offers::offer::pool::reasons::LeftOut;
 use crate::offers::offered::reasons::{LetIn, NotOffered};
 use crate::pitch::Tpc;
-use crate::rules::chord::condition::Ruled;
 use crate::rules::chord::condition::unresolved::{NoKind, NoteOutside};
+use crate::rules::chord::condition::{Ruled, RuledBy};
 use crate::rules::chord::nonchord_tone::{Motion, NoteLine};
 use crate::rules::chord::ornament_figure::LOOK_AHEAD;
 use crate::rules::key::given_up::Left;
@@ -60,8 +58,6 @@ pub enum Fate {
     Merged,
     /// A chord condition rules its chord out.
     Ruled(Ruled),
-    /// Its new chord does not enter.
-    NoEntry(NoEntry),
     /// Its opening key leaves play: a note sounds outside the key's scale.
     OpeningScale,
     /// Its opening key leaves play: a sign settled the opening reading on another key.
@@ -74,12 +70,9 @@ pub enum Fate {
     PivotUnborne,
 }
 
-impl From<Contradicted> for Fate {
-    fn from(why: Contradicted) -> Fate {
-        match why {
-            Contradicted::Ruled(by) => Fate::Ruled(by.ruled),
-            Contradicted::NoEntry(why) => Fate::NoEntry(why),
-        }
+impl From<RuledBy> for Fate {
+    fn from(why: RuledBy) -> Fate {
+        Fate::Ruled(why.ruled)
     }
 }
 

@@ -10,8 +10,6 @@ use harmo::considered::{Passed, Stop, Stopped};
 use harmo::engine::parents::opens::{GivesWay, KeptOut, KeyLetIn, Opens};
 use harmo::engine::search::audit::Outcome;
 use harmo::engine::search::decisions::DropReason;
-use harmo::engine::search::evidence::Contradicted;
-use harmo::engine::search::listener::chord::{Enters, NoEntry};
 use harmo::engine::search::listener::keys::{NamedIn, OutOfPlay};
 use harmo::engine::search::listener::opening::OutOfOpening;
 use harmo::engine::search::listener::trace::conditions::{self as c, Condition};
@@ -130,15 +128,8 @@ pub fn passed(passed: &Passed, reading: &Label, (at, until): (usize, usize), mus
                 c::NAMED_ANEW,
             )
         }
-        Passed::LetIn { why, at: began } => {
-            let enters = match why.began.enters {
-                Enters::FirstChord => "it opens the piece",
-                Enters::Suggested => "the notes suggest it",
-                _ => "a note of the line leaves the chord before",
-            };
-            opened(&why.began.opens, &key, (music.place(*began), Some(enters)))
-        }
-        Passed::Opens(opens) => opened(opens, &key, (music.place(at), None)),
+        Passed::LetIn { why, at: began } => opened(&why.began.opens, &key, music.place(*began), true),
+        Passed::Opens(opens) => opened(opens, &key, music.place(at), false),
         Passed::Survives { held, of } => Told {
             short: "yes".to_string(),
             says: format!(
@@ -199,8 +190,8 @@ pub fn passed(passed: &Passed, reading: &Label, (at, until): (usize, usize), mus
     }
 }
 
-/// Tells why a chord may begin in its key, and at what place.
-fn opened(opens: &Opens, key: &str, (place, enters): (String, Option<&str>)) -> Told {
+/// Tells why a chord may begin in its key and, where it `began`, at what place.
+fn opened(opens: &Opens, key: &str, place: String, began: bool) -> Told {
     let (short, let_in) = match opens.key {
         KeyLetIn::FirstChord => ("first chord", format!("{key}'s scale holds the notes of the first chord")),
         KeyLetIn::Held | KeyLetIn::Sign(Sign::Held) => ("yes", format!("{key} is the key held")),
@@ -221,13 +212,12 @@ fn opened(opens: &Opens, key: &str, (place, enters): (String, Option<&str>)) -> 
             },
         ),
     };
-    let before = match opens.before {
-        GivesWay::Reheard => Some("the notes rule out the chord before"),
-        _ => enters,
-    };
-    let says = match before {
-        Some(before) => format!("{let_in}; its chord begins at {place}, where {before}"),
-        None => let_in,
+    let says = match (opens.before, began) {
+        (GivesWay::Reheard, _) => {
+            format!("{let_in}; its chord begins at {place}, where the notes rule out the chord before")
+        }
+        (_, true) => format!("{let_in}; its chord begins at {place}"),
+        (_, false) => let_in,
     };
     Told { condition: None, ..Told::new(short, says, c::KEY_HELD) }
 }
@@ -321,15 +311,7 @@ fn dropped(why: DropReason, reading: &Label, at: usize, music: Music) -> Told {
     let condition = c::of_fate(fate_of(why));
     let plain = |short: String| Told::new(short.clone(), format!("{short}: {}", condition.says), condition);
     match why {
-        DropReason::Chord(Contradicted::Ruled(by)) => ruled(by, reading, at, music),
-        DropReason::Chord(Contradicted::NoEntry(why)) => plain(
-            match why {
-                NoEntry::LineStays => "the line stays in the chord before",
-                NoEntry::LacksLine => "it lacks a note of the line",
-            }
-            .to_string(),
-        )
-        .naming(sounding(music, at..=at)),
+        DropReason::Chord(by) => ruled(by, reading, at, music),
         DropReason::Opening(OutOfOpening::OutsideScale(note)) => {
             let name = words::pitch_against(music.slices[at].notes[note as usize].tpc, reading.key);
             plain(format!("{name} is outside {key}")).naming([(at, note as usize)])

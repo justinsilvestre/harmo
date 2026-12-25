@@ -205,7 +205,7 @@ Where the dominant's root does not sound, "dominant, V or vii°" is open: the tw
 
 Where the notes state no chord, the reading is "the harmony these notes imply", unsettled among the chords that hold the notes sounding (decision 13). "The harmonies implied are not fully stated" (Temperley 2001, p. 159), and "more than one good solution is possible" (KPA p. 131). A chord that takes a note of the line as outside it is no option of this reading, since "NCT analyses based on melodies alone are arbitrary" (KPA p. 213); it is a reading of its own, the line heard as decorating a chord heard earlier, held and offered alone.
 
-The options narrow as the line goes on: each note joins the line heard so far while some triad holds every note of it, and otherwise begins a new implied harmony. A seventh chord is not an option until its root and seventh have sounded (KPA p. 224). In a line C–A–F after a G major chord, the C brings in the chords that hold C, the A narrows them to A minor and F major, and the F to F major. A new chord enters only where a note of the line lies outside the chord held.
+A seventh chord is not an option until its root and seventh have sounded (KPA p. 224). The rule that a new chord in a bare line must hold every note of the line, and begin at a note outside the chord held, was removed: the preferred readings are as good without it.
 
 ## Keys
 

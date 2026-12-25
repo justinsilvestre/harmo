@@ -1,7 +1,7 @@
 //! Follows the readings of a moment through the search: how the chord of each came in, in its key, and whether the
 //! interpretations with it go on until its readings are offered.
 
-use super::{Passed, Step, Stop, Stopped, step_of};
+use super::{Passed, Step, Stop, Stopped};
 use crate::engine::decision::Reason;
 use crate::engine::model::KeyHypothesisId;
 use crate::engine::parents::opens::KeptOut;
@@ -171,19 +171,11 @@ fn suggested(heard: &Heard, rules: &RuleSet, (reading, since): (Label, Option<us
 fn dropped_at_once(heard: &Heard, rules: &RuleSet, reading: Label) -> Path {
     let now = heard.now();
     let dropped = heard.decisions(now).dropped.iter().filter(|d| same_chord(&d.reading, &reading));
-    // The interpretations that got past the test of their chord's beginning tell more than those that did not.
-    let furthest = dropped.clone().map(|d| step_of(&d.why)).max().unwrap_or(Step::Survives);
-    let dropped = dropped.filter(|d| step_of(&d.why) == furthest);
     let since = dropped.clone().map(|d| d.start).min().filter(|&start| start < now);
     let mut passed = vec![suggested(heard, rules, (reading, since))];
-    if furthest > Step::LetIn {
-        let gone_on = dropped
-            .clone()
-            .filter(|d| d.start < now)
-            .min_by_key(|d| d.start)
-            .map(|d| let_in(heard, d.parent));
-        passed.extend(gone_on.or_else(|| opens(heard.decisions(now), &reading)));
-    }
+    let gone_on =
+        dropped.clone().filter(|d| d.start < now).min_by_key(|d| d.start).map(|d| let_in(heard, d.parent));
+    passed.extend(gone_on.or_else(|| opens(heard.decisions(now), &reading)));
     let stopped = Some(stop(most(dropped.map(|dropped| dropped.why)), now));
     Path { reading, passed, stopped }
 }
@@ -207,10 +199,7 @@ fn never_begun(heard: &Heard, rules: &RuleSet, reading: Label) -> Option<Path> {
 }
 
 fn stop(why: Option<DropReason>, slice: usize) -> Stop {
-    match why {
-        Some(why) => Stop { step: step_of(&why), slice, why: Stopped::Dropped(why) },
-        None => Stop { step: Step::Survives, slice, why: Stopped::NotGiven },
-    }
+    Stop { step: Step::Survives, slice, why: why.map_or(Stopped::NotGiven, Stopped::Dropped) }
 }
 
 /// The reason given most often: of the rule that dropped the most, the reason that it gave most.

@@ -10,7 +10,6 @@ use crate::engine::moment::Moment;
 use crate::engine::parents::opens::OpenExits;
 use crate::engine::search::Config;
 use crate::engine::search::exits::{Exits, KeyExit, Predecessor};
-use crate::engine::search::listener::chord::{EntryRead, entry_read};
 use crate::engine::search::listener::keys::pivot_pending;
 use crate::engine::search::listener::state::{ListenerState, state_of};
 use crate::engine::search::proposals::Opening;
@@ -20,8 +19,8 @@ use crate::theory::chord::Chord;
 use crate::theory::key::Key;
 
 /// The exits grouped by all that the merge at an opening reads of them:
-/// the keys in play, the bass that may be held into the new segment, and what the test of a new chord's entry
-/// reads (`MergedBy`). The exits of one class are merged alike after every opening, so the state they leave is
+/// the keys in play and the bass that may be held into the new segment (`MergedBy`).
+/// The exits of one class are merged alike after every opening, so the state they leave is
 /// looked up once for each class rather than once for each exit.
 pub struct MergeClasses {
     /// For each exit, its class.
@@ -32,7 +31,7 @@ pub struct MergeClasses {
 }
 
 impl MergeClasses {
-    fn of(exits: &Exits, entries: &[EntryRead], moment: &Moment) -> MergeClasses {
+    fn of(exits: &Exits, moment: &Moment) -> MergeClasses {
         let mut basses = Vec::new();
         let mut index: FastHashMap<_, u32> = FastHashMap::default();
         let mut found: FastHashMap<ChordHypothesisId, Option<(Chord, Option<HeldBass>)>> =
@@ -45,17 +44,17 @@ impl MergeClasses {
                 })
             })
         };
-        let mut class_of = |position: usize, exit: &KeyExit| {
+        let class_of = |exit: &KeyExit| {
             let chord_hypothesis = exit.chord_hypothesis;
             let bass = bass_of(chord_hypothesis);
             let pivot = pivot_pending(moment.layers, exit.hypothesis, (moment.slices, moment.index));
-            let read = (exit.memory.map(|memory| memory.play), bass, entries[position], pivot);
+            let read = (exit.memory.map(|memory| memory.play), bass, pivot);
             *index.entry(read).or_insert_with(|| {
                 basses.push(bass);
                 basses.len() as u32 - 1
             })
         };
-        let of: Vec<u32> = exits.keys.iter().enumerate().map(|(p, exit)| class_of(p, exit)).collect();
+        let of: Vec<u32> = exits.keys.iter().map(class_of).collect();
         MergeClasses { of, basses }
     }
 
@@ -66,9 +65,8 @@ impl MergeClasses {
 }
 
 /// What histories must share to be merged at an opening in the search: the state
-/// they leave, what the test of a new chord's entry reads of them, what the tests of keys read of the keys in
-/// play before the opening (`Exits::keys_before_read`).
-type MergedBy = (Option<ListenerState>, EntryRead, Option<(Option<Key>, bool, Option<Key>)>);
+/// they leave, and what the tests of keys read of the keys in play before the opening (`Exits::keys_before_read`).
+type MergedBy = (Option<ListenerState>, Option<(Option<Key>, bool, Option<Key>)>);
 
 /// The states that the exits leave once one opening's reading opens after them, each found once for
 /// the keys in play and the held bass that make it: within one opening, those are all that `state_of` reads that
@@ -115,18 +113,16 @@ impl Exits {
     ) -> Vec<(Predecessor, Vec<KeyHypothesisId>)> {
         let mut groups: Vec<Vec<usize>> = Vec::new();
         let mut by_state: FastHashMap<MergedBy, usize> = FastHashMap::default();
-        let entries = self.entries_read(moment);
         let mut states = StatesAfter { exits: self, opening, opened, moment, found: FastHashMap::default() };
-        let classes = self.merge_classes.get_or_init(|| MergeClasses::of(self, entries, moment));
+        let classes = self.merge_classes.get_or_init(|| MergeClasses::of(self, moment));
         let mut group_of_class: Vec<usize> = vec![usize::MAX; classes.basses.len()];
         for &(position, _) in exits.iter() {
             let fresh = groups.len();
             let class = classes.of[position] as usize;
             if group_of_class[class] == usize::MAX {
-                let entry = entries[position];
                 let read = self.keys_before_read(position, opening, moment);
                 let state = states.of(position, classes.held_bass_into(class, opened.chord));
-                group_of_class[class] = *by_state.entry((state, entry, read)).or_insert(fresh);
+                group_of_class[class] = *by_state.entry((state, read)).or_insert(fresh);
             }
             let group = group_of_class[class];
             if group == fresh {
@@ -171,18 +167,6 @@ impl Exits {
         let pivot =
             pivot_pending(moment.layers, self.keys[position].hypothesis, (moment.slices, moment.index));
         Some((play.opening.then_some(play.established), play.holds(opening.reading.function.key), pivot))
-    }
-
-    /// Returns, for each exit, what the test of a new chord's entry reads of its history. Histories that leave the
-    /// same state are merged only where this test reads the same of them, since it is made after the merge, on
-    /// the history held for the state.
-    pub(crate) fn entries_read(&self, moment: &Moment) -> &[EntryRead] {
-        let mut found: FastHashMap<Option<Chord>, EntryRead> = FastHashMap::default();
-        let mut read = |exit: &KeyExit| {
-            let chord = exit.segment.map(|segment| segment.heard.chord);
-            *found.entry(chord).or_insert_with(|| entry_read(moment, exit.hypothesis))
-        };
-        self.entries.get_or_init(|| self.keys.iter().map(&mut read).collect())
     }
 
     /// Returns the listener state that the history of one exit leaves once the opening's reading opens after it

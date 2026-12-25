@@ -149,7 +149,6 @@ fn a_reading_that_does_not_survive_stops_where_its_trace_ends() {
 fn rule_of(fate: Fate) -> Option<&'static str> {
     match fate {
         Fate::Ruled(ruled) => Some(ruled.name()),
-        Fate::NoEntry(why) => Some(why.rule()),
         Fate::OpeningScale => Some("opening.scale"),
         Fate::OpeningSettled => Some("opening.settled"),
         Fate::OpeningKeyLacks => Some("key.opening_lacks"),

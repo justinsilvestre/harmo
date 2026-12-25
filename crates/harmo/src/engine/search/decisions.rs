@@ -7,13 +7,13 @@ use crate::engine::chord::rules::Proposers;
 use crate::engine::decision::Reason;
 use crate::engine::model::{KeyHypothesisId, Reading};
 use crate::engine::parents::opens::{KeptOut, Opens, OpensAfter};
-use crate::engine::search::evidence::Contradicted;
 use crate::engine::search::listener::keys::OutOfPlay;
 use crate::engine::search::listener::merge::opening_merged;
 use crate::engine::search::listener::opening::OutOfOpening;
 use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
 use crate::engine::search::proposals::{Opening, Proposals};
 use crate::pitch::Tpc;
+use crate::rules::chord::condition::RuledBy;
 use crate::theory::chord::Chord;
 use crate::theory::label::Label;
 
@@ -67,7 +67,7 @@ pub struct Dropped {
 /// Why an interpretation was dropped, by the step that dropped it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum DropReason {
-    Chord(Contradicted),
+    Chord(RuledBy),
     Opening(OutOfOpening),
     Key(OutOfPlay),
 }
@@ -82,8 +82,8 @@ impl Reason for DropReason {
     }
 }
 
-impl From<Contradicted> for DropReason {
-    fn from(why: Contradicted) -> DropReason {
+impl From<RuledBy> for DropReason {
+    fn from(why: RuledBy) -> DropReason {
         DropReason::Chord(why)
     }
 }

@@ -12,10 +12,10 @@ use crate::engine::model::ChordSegment;
 use crate::engine::model::KeyHypothesisId;
 use crate::engine::moment::Moment;
 use crate::engine::parents::opens::{KeptOut, OpensAfter};
-use crate::engine::search::evidence::Contradicted;
 use crate::engine::search::exits::{Exits, Predecessor};
 use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
 use crate::engine::search::proposals::Opening;
+use crate::rules::chord::condition::RuledBy;
 use std::collections::{BTreeMap, HashMap};
 
 /// The most cases of each outcome that breaks the design described per slice.
@@ -42,15 +42,12 @@ pub enum Outcome {
     /// agree with it (`unresolved::pedal_left`).
     PedalLeft,
     /// The reading opens after another hypothesis whose state differs in what the search's own tests read later:
-    /// the keys in play, or what the test of a new chord's entry reads.
+    /// the keys in play.
     MergedApart,
     /// The hypothesis proposed is held.
     Kept,
     /// The notes contradict the chord of the hypothesis proposed.
     Contradicted,
-    /// The hypothesis proposed opens a new chord where the notes state none, and the test of entry keeps it out
-    /// (`search::listener::chord`).
-    NoChordEntry,
     /// Before any key is settled, a note outside the scale of the hypothesis's opening key rules it out, or keeps a
     /// first chord from opening in that key.
     OutsideOpeningScale,
@@ -175,17 +172,14 @@ impl View<'_> {
 
     /// Returns what the search's own tests read later of the state an exit leaves once the reading opens after it
     /// and is remembered: the tests of entry read the key held and the keys in play (`Exits::opens_after`,
-    /// `search::listener::keys`), and the test of a new chord's entry, made on the history held for a state, reads
-    /// the chord before (`search::listener::chord::entry_read`). The admission hooks read only the key held, which
-    /// the reading's own key fixes.
+    /// `search::listener::keys`). The admission hooks read only the key held, which the reading's own key fixes.
     fn tested_state(
         &self,
         p: usize,
         (opening, opened): (&Opening, &ChordSegment),
     ) -> impl PartialEq + std::fmt::Debug {
         let state = self.exits.listener_state_after(p, opening, opened, self.moment);
-        let entry = self.exits.entries_read(self.moment)[p];
-        (state.map(|state| state.play), entry)
+        state.map(|state| state.play)
     }
 
     fn describe(&self, p: usize, opening: &Opening) -> String {
@@ -206,16 +200,10 @@ impl View<'_> {
 pub fn record_held(
     audit: &mut SliceAudit,
     pending: &Pending,
-    contradicted: &[(PendingKeyHypothesis, Contradicted)],
+    contradicted: &[(PendingKeyHypothesis, RuledBy)],
     held: usize,
 ) {
-    for (_, why) in contradicted {
-        let outcome = match why {
-            Contradicted::Ruled(_) => Outcome::Contradicted,
-            Contradicted::NoEntry(_) => Outcome::NoChordEntry,
-        };
-        audit.add(outcome, 1, String::new);
-    }
+    audit.add(Outcome::Contradicted, contradicted.len(), String::new);
     let listener = audit.listener.as_ref().map(|r| (r.ruled, r.merged(), r.proposed));
     if let Some((opening, merged, _)) = listener {
         audit.add(Outcome::OutsideOpeningScale, opening.by_scale, String::new);

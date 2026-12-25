@@ -24,15 +24,13 @@ use crate::engine::model::Reading;
 use crate::engine::model::{KeyHypothesisId, KeySegment};
 use crate::engine::moment::Moment;
 use crate::engine::ruleset::RuleSet;
-use crate::engine::search::evidence::{ByEvidence, Contradicted, Fits, all_contradicting};
-use crate::engine::search::listener::chord::ChordsHeard;
+use crate::engine::search::evidence::{ByEvidence, Fits, all_contradicting};
 use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
 use crate::engine::search::proposals::{ProposedChord, Readings};
 use crate::memory::key::play::{KeyPlay, Tonicized};
 use crate::offers::offer::filter::Unheard;
 use crate::offers::offer::pool::reasons::{LeftOut, Outcome};
 use crate::offers::offered::reasons::{LetIn, NotOffered};
-use crate::rules::chord::condition::RuledBy;
 use crate::rules::key::given_up::KeysLeft;
 use crate::rules::key::in_play::Sign;
 use crate::theory::chord::Chord;
@@ -150,21 +148,17 @@ pub fn opening_out(moment: &Moment, left_out: &[(Stated, OutOfOpening)]) {
 
 /// Records what was decided of the hypotheses proposed at the slice by their chords: each one left out, and whether the
 /// notes fit no chord that any holds or could hear begin there, so that each goes on with the chord it held.
-pub fn contradicted(pending: &Pending, moment: &Moment, heard: &ChordsHeard, decided: &ByEvidence) {
+pub fn contradicted(pending: &Pending, moment: &Moment, decided: &ByEvidence) {
     with_record(|record| {
         if decided.kept.iter().any(|(_, why)| *why == Fits::NothingFits) {
             record.unfitted.push(moment.index);
         }
         for (h, why) in &decided.left_out {
             let Some((reading, now)) = followed(record, pending, moment, h) else { continue };
-            let every = all_contradicting(pending, moment, heard, h);
+            let every = all_contradicting(pending, moment, h);
             debug_assert_eq!(every.first(), Some(why));
             let also = every.into_iter().skip(1).map(Fate::from).collect();
-            let culprit = match why {
-                Contradicted::Ruled(RuledBy { note, .. }) => *note,
-                Contradicted::NoEntry(_) => None,
-            };
-            let culprit = culprit.map(|note| Culprit::of(note, (moment.slices, moment.index)));
+            let culprit = why.note.map(|note| Culprit::of(note, (moment.slices, moment.index)));
             record.count(moment.index, ((*why).into(), reading, now), culprit, also);
         }
     });

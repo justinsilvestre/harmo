@@ -5,7 +5,6 @@
 
 use super::record::{Fate, Settle};
 use crate::engine::search::audit::Outcome;
-use crate::engine::search::listener::chord::NoEntry;
 use crate::offers::evidence::notes::{BassHeard, Lacking};
 use crate::offers::offer::pool::reasons::{LeftOut, Offered};
 use crate::offers::offered::reasons::{LetIn, NotOffered, Question};
@@ -159,18 +158,6 @@ pub fn of_fate(fate: Fate) -> Condition {
             "listener::merge",
         ),
         Fate::Ruled(ruled) => of_ruled(ruled),
-        Fate::NoEntry(NoEntry::LineStays) => condition(
-            "where the notes state no chord, a new chord enters only where a note struck lies outside the chord before",
-            Decision(13),
-            Some("KPA p. 213"),
-            "listener::chord::enters",
-        ),
-        Fate::NoEntry(NoEntry::LacksLine) => condition(
-            "where the notes state no chord, a new chord enters only as one that holds the whole line",
-            Decision(13),
-            Some("KPA p. 213"),
-            "listener::chord::enters",
-        ),
         Fate::OpeningScale => condition(
             "while no sign has settled the key, a key is possible only while its scale holds every note so far, unless the \
              music opened on its tonic",

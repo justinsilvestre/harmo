@@ -4,7 +4,6 @@ use crate::engine::chord::rules::Proposers;
 use crate::engine::layers::Layers;
 use crate::engine::model::KeyHypothesisId;
 use crate::engine::parents::opens::Opens;
-use crate::engine::search::listener::chord::Enters;
 use crate::engine::search::listener::keys::{NamedIn, WhyNamed};
 use crate::engine::search::listener::merge::Stands;
 
@@ -18,8 +17,6 @@ pub struct Began {
     pub by: Proposers,
     /// Why the reading opens after the hypothesis before.
     pub opens: Opens,
-    /// Why the chord enters.
-    pub enters: Enters,
 }
 
 /// Why the reading that a hypothesis gives its last chord was let in.

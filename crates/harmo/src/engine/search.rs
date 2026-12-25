@@ -28,7 +28,6 @@ use super::layers::Layers;
 use super::model::KeyHypothesisId;
 use super::moment::Moment;
 use super::ruleset::RuleSet;
-use crate::engine::search::evidence::Contradicted;
 use crate::engine::search::pending::commit;
 use crate::memory::bass::{BASS_HELD, BassMemory};
 use crate::offers::offer::pool::SharedPools;
@@ -127,15 +126,11 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
         let (held, carried) = beam.split_at(states_held);
         let moment = Moment { slices, index, layers: &layers };
         let mut pending = search.step(&moment, (held, carried));
-        let heard = listener::chord::hear_all(&mut pending, &moment);
-        let mut decided = evidence::hold_by_evidence(&mut pending, &moment, &heard);
-        let fate = |why: &Contradicted| match why {
-            Contradicted::Ruled(by) => format!("ruled: {}", by.ruled.name()),
-            Contradicted::NoEntry(_) => "no chord entry".to_string(),
-        };
-        let left_out = decided.left_out.iter().map(|(h, why)| (h, fate(why)));
+        let ruled = listener::chord::hear_all(&mut pending, &moment);
+        let mut decided = evidence::hold_by_evidence(&mut pending, &moment, &ruled);
+        let left_out = decided.left_out.iter().map(|(h, by)| (h, format!("ruled: {}", by.ruled.name())));
         listener::watch::dropped(&pending, &moment, left_out);
-        listener::trace::contradicted(&pending, &moment, &heard, &decided);
+        listener::trace::contradicted(&pending, &moment, &decided);
         let record = search.audit.as_mut().map(|audit| audit.listener.insert(Default::default()));
         config.listener_order.apply(decided.kept.as_mut_slice(), index);
         let held = listener::hold(

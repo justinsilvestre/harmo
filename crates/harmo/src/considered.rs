@@ -11,7 +11,6 @@ use crate::engine::layers::reasons::LetIn as LetInBy;
 use crate::engine::parents::opens::{KeptOut, Opens};
 use crate::engine::ruleset::RuleSet;
 use crate::engine::search::decisions::DropReason;
-use crate::engine::search::evidence::Contradicted;
 use crate::heard::Heard;
 use crate::offers::config::OfferConfig;
 use crate::offers::offer::pool::OfferPool;
@@ -322,12 +321,4 @@ fn asked_about(
     };
     let stopped = Some(Stop { step, slice: heard.now(), why });
     Considered { reading, passed, stopped, through: None }
-}
-
-/// The step at which a dropped interpretation stops: letting its chord begin, or surviving the notes.
-fn step_of(why: &DropReason) -> Step {
-    match why {
-        DropReason::Chord(Contradicted::NoEntry(_)) => Step::LetIn,
-        _ => Step::Survives,
-    }
 }

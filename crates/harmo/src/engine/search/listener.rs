@@ -142,8 +142,8 @@ mod tests {
     /// The interpretations that come to the tests of their keys at a slice.
     fn stated(moment: &Moment, held: &[KeyHypothesisId], rules: &RuleSet) -> (Pending, Kept<Stated, Fits>) {
         let mut pending = proposed(moment, held, rules);
-        let heard = chord::hear_all(&mut pending, moment);
-        let kept = hold_by_evidence(&mut pending, moment, &heard).kept;
+        let ruled = chord::hear_all(&mut pending, moment);
+        let kept = hold_by_evidence(&mut pending, moment, &ruled).kept;
         let mut memories = Memories::new(moment.layers, moment.slices);
         let stated = kept.map(|h| (h, memories.state(&pending, &h)));
         (pending, stated)

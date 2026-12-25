@@ -3,7 +3,6 @@
 
 use harmo::engine::search::analyze;
 use harmo::engine::search::audit::Outcome;
-use harmo::engine::search::listener::chord::NoEntry;
 use harmo::engine::search::listener::trace::conditions::{self, Basis};
 use harmo::engine::search::listener::trace::{self, Fate, LocalLeft, Record, Target};
 use harmo::heard::{Heard, lagged_slice};
@@ -173,8 +172,6 @@ fn every_condition_the_trace_names_cites_a_decision_the_design_numbers() {
         Fate::Held,
         Fate::Answer,
         Fate::Merged,
-        Fate::NoEntry(NoEntry::LineStays),
-        Fate::NoEntry(NoEntry::LacksLine),
         Fate::OpeningScale,
         Fate::OpeningSettled,
         Fate::OpeningKeyLacks,

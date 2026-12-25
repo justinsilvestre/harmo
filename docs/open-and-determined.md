@@ -110,7 +110,7 @@ Each question below is one the sources leave to the analyst. For each, the page 
 - **The readings:** several, each consistent with the notes heard.
 - **What must hold:** the notes nearby state no complete chord.
 - **The sources:** analyses of nonchord tones in "melodies alone are arbitrary", and an analysis given is "one interpretation (others are possible)" (Kostka, Payne and Almén 2023, p. 213); with two lines, "the chords are necessarily incomplete" (p. 153); for implied harmonies, "more than one good solution is possible" (p. 131); the harmonies of a melody "are not uniquely identified by the pitches present" (Temperley 2001, p. 160).
-- **In the engine:** the chords that hold the notes of the line are the options of one unsettled reading, which narrows as the line goes on (decision 13; `crates/harmo/src/rules/chord/line.rs`). Moments whose notes state no chord are measured apart ([measures.md](measures.md#thin-textures)). The sources leave these harmonies open, but don't say how to tell which chords answer. Another chord that only fits the notes as well as the expert's isn't counted as defensible, since judges mostly found such chords wrong ([measures.md](measures.md#unsourced)).
+- **In the engine:** the chords that hold the notes sounding are the options of one unsettled reading (decision 13). Moments whose notes state no chord are measured apart ([measures.md](measures.md#thin-textures)). The sources leave these harmonies open, but don't say how to tell which chords answer. Another chord that only fits the notes as well as the expert's isn't counted as defensible, since judges mostly found such chords wrong ([measures.md](measures.md#unsourced)).
 
 ### A chord with an added sixth
 
