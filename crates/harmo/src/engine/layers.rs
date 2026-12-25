@@ -6,6 +6,7 @@ pub mod reasons;
 
 use super::hypothesis::{Hypothesis, HypothesisId};
 use super::key::memories::KeyMemories;
+use super::listened::Listened;
 use super::merged::MergedHearings;
 use super::model::{ChordHypothesis, ChordHypothesisId, ChordSegment, Function, KeyHypothesisId, KeySegment};
 use crate::engine::layers::ranking::Ranking;
@@ -25,6 +26,8 @@ pub struct Layers {
     pub key_memory: KeyMemories,
     /// The hearings merged at each new segment kept, when the search records them.
     pub merged: MergedHearings,
+    /// How far the rules listened to form the states held after each slice.
+    pub listened: Listened,
 }
 
 /// Layers that hold nothing.
@@ -35,6 +38,7 @@ pub static NO_LAYERS: Layers = Layers {
     bass: Vec::new(),
     key_memory: KeyMemories::new(),
     merged: MergedHearings::new(),
+    listened: Listened::new(),
 };
 
 /// The hypotheses of the layer whose unit is `U`, each reading an `R`,
@@ -133,6 +137,7 @@ impl Layers {
             bass: self.bass.iter().take(last + 1).cloned().collect(),
             key_memory: self.key_memory.of_first(key.len()),
             merged: self.merged.of_first(key.len()),
+            listened: self.listened.of_first(last + 1),
             reasons: self.reasons[..key.len()].to_vec(),
             key,
         }

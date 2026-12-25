@@ -32,7 +32,8 @@ struct Request<'a> {
     reading: Option<&'a str>,
     /// Why the reading is not offered, as its trace says, where it is not.
     unoffered: Option<String>,
-    /// How many quarter notes after the moment the readings offered are read, and how many the bench waits.
+    /// How many quarter notes after the moment the states are held from which the readings offered are read, and how many
+    /// the bench waits, with how many pass before the readings can be given.
     lags: Lags,
     /// The readings offered at the listener's own delay, where the readings explained are read later.
     early: Option<Vec<moment::RankedReading>>,
@@ -46,6 +47,8 @@ struct Lags {
     offer: f64,
     settled: f64,
     early: f64,
+    given: f64,
+    early_given: f64,
 }
 
 /// A decision of the search, outside the rules, that shaped what is offered at the span, with where it is made.
@@ -101,6 +104,8 @@ pub fn run(args: &Args) -> Result<(), String> {
             offer: search.config.offers.offer_lag,
             settled: search.config.offers.settled_lag,
             early: early_lag,
+            given: moment.given_after(search.config.offers.offer_lag),
+            early_given: moment.given_after(early_lag),
         },
         early: (early_lag != search.config.offers.offer_lag).then(|| moment.offered_after(early_lag)),
         sources: args.has("sources"),

@@ -111,7 +111,7 @@ fn described(check: Change) -> &'static str {
     match check {
         Change::Transposed => "the piece a minor third higher or lower",
         Change::CutHalfway => {
-            "the piece cut off after half its bars, for the moments whose rules look no further than the cut"
+            "the piece cut off after half its bars, for the moments whose readings can be given by the cut"
         }
         Change::Halved => "the piece in notes half as long, its metre and the listener's delays halved too",
     }

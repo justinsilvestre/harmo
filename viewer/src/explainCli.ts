@@ -12,7 +12,6 @@ import type {
 } from "./analysisDocument";
 import { catalogOf } from "./catalog";
 import { explanation } from "./wording/explanation";
-import { capitalized } from "./wording/grammar";
 import { isSameReading } from "./wording/readingWords";
 import type { ExplanationSection, Sentence, Source } from "./wording/explanationTypes";
 
@@ -41,8 +40,11 @@ interface Request {
   sources: boolean;
   code: boolean;
   decisions: Decision[];
-  /** How many quarter notes after the moment the readings offered are read, and how many the bench waits. */
-  lags: { offer: number; settled: number; early: number };
+  /**
+   * How many quarter notes after the moment the states are held from which the readings offered are read, and how many
+   * the bench waits, with how many pass before the readings can be given.
+   */
+  lags: { offer: number; settled: number; early: number; given: number; early_given: number };
   /** The readings offered at the listener's own delay, each with its rank, where the readings explained are read later. */
   early: RankedReading[] | null;
 }
@@ -212,16 +214,16 @@ function numberList(numbers: number[]): string {
     .join(", ");
 }
 
-/** Says when the readings offered are read, and what was offered at the listener's own delay if that differs. */
+/** Says when the readings offered are read and can be given, and what was offered at the listener's own delay if that differs. */
 function delayLine(request: Request, offered: JointOffer[]): string {
-  const { offer, settled, early } = request.lags;
+  const { offer, settled, early, given, early_given } = request.lags;
   const when =
     offer === settled
-      ? `Offered as the bench judges them, ${quarters(offer)} after the moment, by rank: `
-      : `Offered ${quarters(offer)} after the moment (the bench judges them ${quarters(settled)} after), by rank: `;
+      ? `Offered as the bench judges them, from the interpretations held ${quarters(offer)} after the moment, and known once ${quarters(given)} have been heard, by rank: `
+      : `Offered from the interpretations held ${quarters(offer)} after the moment (the bench judges those held ${quarters(settled)} after), and known once ${quarters(given)} have been heard, by rank: `;
   const line = `${when}${rankedNames(offered)}.`;
   return request.early
-    ? `${line} ${capitalized(quarters(early))} after: ${rankedNames(request.early)}.`
+    ? `${line} From those held ${quarters(early)} after, known once ${quarters(early_given)} have been heard: ${rankedNames(request.early)}.`
     : line;
 }
 
@@ -245,7 +247,7 @@ function rankedNames(offered: RankedReading[]): string {
 }
 
 function quarters(count: number): string {
-  return count === 1 ? "one quarter note" : `${count} quarter notes`;
+  return count === 1 ? "one quarter note" : `${Math.round(count * 100) / 100} quarter notes`;
 }
 
 /** Says why a reading is not offered, in the words of its trace. */

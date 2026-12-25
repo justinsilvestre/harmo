@@ -12,7 +12,7 @@ import { keyChangeSection } from "./pivotInspector";
 import { offeredSection } from "./offeredSection";
 import { tonicizationSection } from "./tonicizationInspector";
 import { readingAtTheTime } from "../lanes/numeralLane";
-import { offerLagsOf, spanOffers } from "../listening/listening";
+import { offersAtTheTime, spanOffers } from "../listening/listening";
 
 /** Builds the inspector for a Roman-numeral reading of a span: the first-ranked reading's, or another one offered for the span. */
 export function numeralInspector(
@@ -42,10 +42,7 @@ export function numeralInspector(
     offer ? null : atTheTimeSection(context, segment),
     offeredSection({
       ...shown,
-      atTheTime: segment.settled && {
-        offered: segment.offered,
-        lag: offerLagsOf(context.document).atTheTime,
-      },
+      atTheTime: segment.settled && offersAtTheTime(context.document, segment),
       top: segment.reading,
       topTag: "ranked first",
       selected: { offer: offerIndex },
@@ -70,7 +67,7 @@ export function numeralInspector(
 function atTheTimeSection(context: InspectorContext, segment: Segment): HTMLElement | null {
   const before = readingAtTheTime(segment);
   if (!before) return null;
-  const lag = countWords(context.document.offer_settings.lag, "quarter note");
+  const lag = countWords(offersAtTheTime(context.document, segment).lag, "quarter note");
   return section("Heard differently at the time", [
     el(
       "p",

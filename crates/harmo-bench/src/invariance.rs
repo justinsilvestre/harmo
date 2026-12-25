@@ -2,7 +2,7 @@
 //! readings offered at each moment are compared with those of the piece as written.
 //! - **Another key:** a listener without absolute pitch hears a transposed piece alike.
 //! - **Cut off halfway:** what is heard at a moment cannot depend on music that has not sounded. The moments compared
-//!   are those that `tests/prefix_invariance.rs` compares: the rules look two quarter notes past the slice they judge.
+//!   are those whose readings can be given by the cut (`Heard::given_at`), as in `tests/prefix_invariance.rs`.
 //! - **Note lengths halved:** the same music may be written in quarters or in eighths, at a tempo that makes them sound
 //!   the same. The metre is halved with the notes, and the listener's delays are halved too, so that both versions are
 //!   heard for as long after each moment.
@@ -15,11 +15,10 @@ pub use changed::{halved, transposed, transposition_towards_c};
 
 use harmo::engine::ruleset::RuleSet;
 use harmo::engine::search::analyze;
-use harmo::heard::lagged_slice;
+use harmo::heard::Heard;
 use harmo::offers::config::OfferConfig;
 use harmo::offers::offered::holders::offered_at;
 use harmo::pitch::Tpc;
-use harmo::rules::key::group_boundary::LOOK_AHEAD;
 use harmo::score::model::{Offset, Score};
 use harmo::score::slicing::slice_score;
 use harmo::theory::key::Key;
@@ -53,8 +52,8 @@ impl Change {
 pub struct OfferedMoment {
     pub start: Offset,
     pub duration: Offset,
-    /// Where the last slice heard when the readings are offered ends.
-    pub heard_to: Offset,
+    /// When the readings can be given: once the music that the rules listened to has been heard.
+    pub given_at: Offset,
     pub offered: Vec<Label>,
 }
 
@@ -106,11 +105,9 @@ pub fn compared_with(
         }
         Change::CutHalfway => {
             let cut = score.first_bars(score.measures.len() / 2);
-            // The states are formed with the rules' look-ahead past the last slice heard, so a moment is the same in both
-            // only where that lies before the cut as well.
-            let known = cut.end() - LOOK_AHEAD + 1e-6;
+            let known = cut.end() + 1e-6;
             let changed = offered_moments(&cut, rules, config);
-            let comparable = written.iter().take_while(|m| m.heard_to <= known).count().min(changed.len());
+            let comparable = written.iter().take_while(|m| m.given_at <= known).count().min(changed.len());
             comparison(&written[..comparable], &changed[..comparable])
         }
         Change::Halved => {
@@ -125,18 +122,15 @@ pub fn halved_delays(config: &OfferConfig) -> OfferConfig {
     OfferConfig { offer_lag: config.offer_lag / 2.0, settled_lag: config.settled_lag / 2.0, ..config.clone() }
 }
 
-/// Returns the readings offered for each slice of a score, `offer_lag` after it begins.
+/// Returns the readings offered for each slice of a score, from the states held `offer_lag` after it begins.
 pub fn offered_moments(score: &Score, rules: &RuleSet, config: &OfferConfig) -> Vec<OfferedMoment> {
     let slices = slice_score(score);
     let analysis = analyze(&slices, rules, &config.engine);
-    let moment = |at: usize| {
-        let last = &slices[lagged_slice(&slices, at, config.offer_lag)];
-        OfferedMoment {
-            start: slices[at].start,
-            duration: slices[at].duration,
-            heard_to: last.start + last.duration,
-            offered: offered_at(&analysis, &slices, at, config),
-        }
+    let moment = |at: usize| OfferedMoment {
+        start: slices[at].start,
+        duration: slices[at].duration,
+        given_at: Heard::at(&analysis, &slices, at, config.offer_lag).given_at(),
+        offered: offered_at(&analysis, &slices, at, config),
     };
     (0..slices.len()).map(moment).collect()
 }
@@ -147,7 +141,7 @@ fn back_from(moments: &[OfferedMoment], stretch: f64, fifths: Tpc) -> Vec<Offere
     let back = |m: &OfferedMoment| OfferedMoment {
         start: m.start * stretch,
         duration: m.duration * stretch,
-        heard_to: m.heard_to * stretch,
+        given_at: m.given_at * stretch,
         offered: m.offered.iter().map(|label| moved(label, -fifths)).collect(),
     };
     moments.iter().map(back).collect()

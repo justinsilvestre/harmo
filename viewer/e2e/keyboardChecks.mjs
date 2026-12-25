@@ -48,6 +48,7 @@ function readLandmarks(page) {
   return page.evaluate(() => {
     const analysis = JSON.parse(document.getElementById("harmo-analysis").textContent);
     const { segments, cadences, phrases, slices } = analysis;
+    const givenAt = (slice) => slices[slices[slice].given_slice ?? slice].start;
     const turns = analysis.tonicizations?.top ?? [];
     const isWithinTurn = (change) =>
       turns.some(
@@ -58,12 +59,12 @@ function readLandmarks(page) {
           change.time <= turn.end,
       );
     const tonicizations = turns.map((turn) => ({
-      stop: turn.heard ? slices[turn.heard.slice].start : turn.start,
+      stop: turn.heard ? givenAt(turn.heard.slice) : turn.start,
       start: turn.start,
     }));
     const allKeyChanges = (analysis.key_changes?.top ?? []).map((change) => ({
       isWithinTurn: isWithinTurn(change),
-      stop: change.heard ? slices[change.heard.slice].start : change.time,
+      stop: change.heard ? givenAt(change.heard.slice) : change.time,
       pivot: change.pivot ? segments[change.pivot_span].start : null,
       label: change.pivot?.label ?? null,
       agreesWithNumeral:
@@ -94,12 +95,12 @@ function readLandmarks(page) {
         .sort((a, b) => a - b)[0];
     const phraseStops = phrases.top.map((ending) => {
       const moment = firstHeldEnding(ending);
-      const stop = moment === undefined ? ending.time : slices[moment].start;
+      const stop = moment === undefined ? ending.time : givenAt(moment);
       return { time: ending.time, stop, isOpen: isOpen(ending) };
     });
     const cadenceStops = cadences.top.map((cadence) => {
       const moment = firstHeld(cadence);
-      const stop = moment === undefined ? cadence.time : slices[moment].start;
+      const stop = moment === undefined ? cadence.time : givenAt(moment);
       return { time: cadence.time, stop, isHeard: moment !== undefined, isOpen: isOpen(cadence) };
     });
     return {
@@ -187,20 +188,33 @@ async function movePlayhead(page) {
   };
 }
 
-/** Opens the inspector with the keyboard, lets it follow the playhead, and closes it. */
+/** Counts the slices heard before the listener can report the states held after the first one. */
+function slicesBeforeFirstReading(page) {
+  return page.evaluate(() => {
+    const { slices } = JSON.parse(document.getElementById("harmo-analysis").textContent);
+    return slices[0].given_slice ?? 0;
+  });
+}
+
+/**
+ * Opens the inspector with the keyboard where the first reading is shown, lets it follow the playhead, and closes it.
+ * It shows the chord at the playhead, or the latest one before it whose reading can be given by then.
+ */
 async function inspect(page) {
-  const opened = await after(page, "Home", "Enter");
+  const toFirstReading = ["Home"];
+  toFirstReading.push(...Array(await slicesBeforeFirstReading(page)).fill("ArrowRight"));
+  const opened = await after(page, ...toFirstReading, "Enter");
   const followed = await after(page, ".", ".");
-  const covers = ({ selected, time }) =>
-    selected !== null && selected.start <= time && time < selected.end;
-  const cadence = await after(page, "Home", "Enter", "c");
-  const hasCadence = cadence.position > 0;
-  const keyChange = await after(page, "Home", "Enter", "k");
+  const hasFollowed = ({ selected, time }) =>
+    selected !== null && selected.start <= time && selected.start > opened.selected?.start;
+  const cadence = await after(page, ...toFirstReading, "Enter", "c");
+  const hasCadence = cadence.position > opened.position;
+  const keyChange = await after(page, ...toFirstReading, "Enter", "k");
   const pivot = (await readLandmarks(page)).keyChanges.find(
     (mark) => mark.stop === keyChange.time && mark.pivot !== null,
   );
-  const tonicization = await after(page, "Home", "Enter", "t");
-  const hasTonicization = tonicization.position > 0;
+  const tonicization = await after(page, ...toFirstReading, "Enter", "t");
+  const hasTonicization = tonicization.position > opened.position;
   const closed = await after(page, "Escape");
   return {
     tonicizationInspected:
@@ -209,7 +223,7 @@ async function inspect(page) {
     selected: opened.selected !== null,
     focused: opened.selectedHasFocus,
     inspectorOpen: opened.inspectorOpen,
-    inspectorFollows: followed.inspectorOpen && covers(followed) && followed.selectedHasFocus,
+    inspectorFollows: followed.inspectorOpen && hasFollowed(followed) && followed.selectedHasFocus,
     cadenceInspected: !hasCadence || cadence.inspectorTitle !== opened.inspectorTitle,
     closedByEscape: !closed.inspectorOpen && closed.focusInViewer,
   };

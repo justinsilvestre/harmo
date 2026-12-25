@@ -19,6 +19,10 @@
 //! slice taken away and the analysis cut to what the search had stored by then (`Analysis::heard_by`). The two must
 //! be the same, and reading from what has been heard must not panic.
 //!
+//! The states stored by the report slice were formed by rules that may have listened past it, as far as the search
+//! recorded (`Heard::given_through`). So for some report slices the search runs again on the slices up to the one
+//! recorded and no others, and must offer the same.
+//!
 //! The tests are slow, so they run only with `HARMO_EVIDENCE_TESTS` set.
 //!
 //! The pieces come from `data/`, which `tools/prepare_corpus.py` writes. Without it the test does nothing.
@@ -37,6 +41,9 @@ use std::panic::{AssertUnwindSafe, catch_unwind};
 
 /// The most bars of a piece that are read, which keeps the test quick.
 const BARS: usize = 40;
+
+/// How many report slices of a piece the search runs again for, evenly spread.
+const SEARCHED_AGAIN: usize = 12;
 
 /// The most differences listed for one piece.
 const LISTED: usize = 3;
@@ -69,6 +76,25 @@ fn piece_differences(manifest: &Manifest, id: &str, setup: Setup) -> Vec<String>
     let configs = [("at the time", config.clone()), ("settled", config.settled())];
     let reports = configs.each_ref().map(|(_, config)| report_slices(&slices, config.offer_lag));
     let mut found = vec![];
+    for step in 0..SEARCHED_AGAIN {
+        let last = step * slices.len() / SEARCHED_AGAIN;
+        let given = Heard::through(&analysis, &slices, last, last).given_through();
+        let known = &slices[..=given];
+        let again = analyze(known, &rules, &config.engine);
+        for ((when, config), reports) in configs.iter().zip(&reports) {
+            for at in (0..=last).filter(|&at| reports[at] == last) {
+                let (full, again) =
+                    (offers(&analysis, &slices, at, config), offers(&again, known, at, config));
+                for ((what, with), (_, without)) in full.iter().zip(&again).filter(|(a, b)| a != b) {
+                    found.push(format!(
+                        "{id}: slice {at} ({:.2}), {what} {when}, which can be given once slice {given} is heard\n  \
+                         from the whole piece: {with}\n  from the music up to then: {without}",
+                        slices[at].start
+                    ));
+                }
+            }
+        }
+    }
     for last in 0..slices.len() {
         let heard_slices = without_notes_after(&slices, last);
         let heard_analysis = analysis.heard_by(last);

@@ -54,6 +54,11 @@ impl OfferSettings {
 pub struct OffersOutput {
     /// The slice whose beam offers them: the last one that begins within the lag of the slice.
     pub beam_slice: usize,
+    /// The last slice that must have been heard before they can be given, which the rules that formed the beam may
+    /// have listened to past `beam_slice`.
+    pub given_slice: usize,
+    /// When that slice ends, in quarter notes from the start of the piece.
+    pub given_at: f64,
     /// Whole readings, in offer order.
     pub joint: Vec<JointOfferOutput>,
     /// Keys, in offer order.
@@ -184,6 +189,8 @@ pub struct OfferContext<'a> {
 pub fn offers_output(context: &OfferContext) -> OffersOutput {
     OffersOutput {
         beam_slice: context.heard.last(),
+        given_slice: context.heard.given_through(),
+        given_at: context.heard.given_at(),
         joint: joint_offers(context),
         keys: key_offers(context),
         chords: chord_offers(context),

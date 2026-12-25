@@ -2,7 +2,7 @@ import { expect, test } from "vitest";
 import { chorale001 } from "../testing/chorale001";
 import { readingInKey } from "../wording/readingWords";
 import { cadencesHeldAt, finalCadenceOf, firstHeldAfter, givenUpAfter } from "./heldCadences";
-import { listeningOf, offeredBy, segmentAt, sliceAt } from "./listening";
+import { latestHeld, listeningOf, offeredBy, segmentAt, sliceAt, spanOffers } from "./listening";
 import { barStep, endPosition, nearestStop, timeOfPosition } from "./playheadSteps";
 
 const listening = listeningOf(chorale001)!;
@@ -36,6 +36,18 @@ test("a chord's readings offered once settled replace those offered at the time 
   const heard = listeningOf({ ...chorale001, segments })!;
   const at = (slice: number) => offeredBy(heard, slice, span.start)?.offered;
   expect([at(settled.beam_slice - 1), at(settled.beam_slice)]).toEqual([span.offered, settled]);
+});
+
+test("a listener can report the states of a slice only once the music the rules listened to has been heard", () => {
+  const slices = chorale001.slices!.map((slice, index) => ({ ...slice, given_slice: index + 3 }));
+  const heard = listeningOf({ ...chorale001, slices })!;
+  expect([2, 3, 10].map((slice) => latestHeld(heard, slice))).toEqual([-1, 0, 7]);
+});
+
+test("the readings offered for a span say how long after it began they could be given", () => {
+  const span = chorale001.segments[5]!;
+  const offered = { ...span.offered, given_at: span.start + 3.25 };
+  expect(spanOffers(chorale001, { start: span.start, offered }).lag).toBe(3.25);
 });
 
 test("a document without moments has no listening", () => {
