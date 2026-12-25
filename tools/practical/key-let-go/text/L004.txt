@@ -1,0 +1,118 @@
+L004: quartets-beethoven-ludwig-van-op132-1, measure 178, time 708 (quarter notes from the start)
+judging point: time 732 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: V43/V
+chord to judge: V43/VII in a (A minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op132-1 around 708
+--- expert (main)
+m176      700.00   C: V2 [GMm7]
+m177      704.00   C: I6 [CM]
+m177      706.00   C: V43/V [DMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m176 700: F3 B3 D4 G4
+  m176 700.25: E3 C4 A4
+  m176 700.5: D3 B3 D4 B4
+  m176 700.75: C3 A3 E4 C5
+  m176 701: B2 G3 F4 D5
+  m176 701.25: C3 A3 E4 C5
+  m176 701.5: D3 B3 D4 B4
+  m176 701.75: E3 C4 A4
+  m176 702: F3 B3 D4 G4
+  m176 702.25: E3 C4 A4
+  m176 702.5: D3 B3 D4 B4
+  m176 702.75: C3 A3 E4 C5
+  m176 703: B2 G3 F4 D5
+  m176 703.25: A2 F3 G4 E5
+  m176 703.5: G2 E3 A4 F5
+  m176 703.75: F2 D3 B4 G5
+  m177 704: E2 C3 C5 G5
+  m177 704.25: F2 D3 [C5 G5]
+  m177 704.5: G2 E3 [C5 G5]
+  m177 704.75: A2 F3 [C5 G5]
+  m177 705: B2 G3
+  m177 705.25: C3 A3
+  m177 705.5: D3 B3
+  m177 705.75: E3 C4
+  m177 706: A2 F#3 D5 C6
+  m177 706.25: E5 B5 [A2 F#3]
+  m177 706.5: F#5 A5 [A2 F#3]
+  m177 706.75: G5 [A2 F#3]
+  m177 707: F#5 A5 [A2 F#3]
+  m177 707.25: E5 B5 [A2 F#3]
+  m177 707.5: D5 C6 [A2 F#3]
+  m177 707.75: C5 D6 [A2 F#3]
+  m178 708: C5 D6 [A2 F#3]   <== the moment
+  m178 708.25: C6 [A2 F#3 C5]
+  m178 708.5: B5 [A2 F#3 C5]
+  m178 708.75: C6 [A2 F#3 C5]
+  m178 709: A2 F#3 D4 C5 B5
+  m178 709.25: C6 [A2 F#3 D4 C5]
+  m178 709.5: B5 [A2 F#3 D4 C5]
+  m178 709.75: A5 [A2 F#3 D4 C5]
+  m178 710: B2 G3 D4 A5
+  m178 710.25: G5 [B2 G3 D4]
+  m178 710.5: F#5 [B2 G3 D4]
+  m178 710.75: G5 [B2 G3 D4]
+  m178 711: D3 F3 B3 G4 G5
+  m178 711.25: F5 [D3 F3 B3 G4]
+  m178 711.5: E5 [D3 F3 B3 G4]
+  m178 711.75: D5 [D3 F3 B3 G4]
+  m179 712: E3 G3 C4 G4 D5
+  m179 712.25: C5 [E3 G3 C4 G4]
+  m179 712.5: B4 [E3 G3 C4 G4]
+  m179 712.75: C5 [E3 G3 C4 G4]
+  m179 713: F#4 B4 F#5
+  m179 713.25: C5 [F#4 F#5]
+  m179 713.5: B4 [F#4 F#5]
+  m179 713.75: A4 [F#4 F#5]
+  m179 714: G2 E3 G4 A4 G5
+  m179 714.25: G4 [G2 E3 G4 G5]
+  m179 714.5: F#4 [G2 E3 G4 G5]
+  m179 714.75: G4 [G2 E3 G4 G5]
+  m179 715: D3 G4 B4 B5 [G2]
+  m179 715.25: F4 [G2 D3 B4 B5]
+  m179 715.5: E4 [G2 D3 B4 B5]
+  m179 715.75: D4 [G2 D3 B4 B5]
+  m180 716: D3 C4 D5 D6
+  m180 716.25: C3 C5 C6 [C4]
+  m180 716.5: B2 B4 B5 [C4]
+  m180 716.75: C3 C5 C6 [C4]
+  m180 717: B2 B4 F#5 B5
+  m180 717.25: C3 C5 C6 [F#5]
+  m180 717.5: B2 B4 B5 [F#5]
+  m180 717.75: A2 A4 A5 [F#5]
+  m180 718: A2 A4 G5 A5
+  m180 718.25: G2 G4 G5 [G5]
+  m180 718.5: F#2 F#4 F#5 [G5]
+  m180 718.75: G2 G4 G5 [G5]
+  m180 719: G2 G4 G5 B5
+  m180 719.25: F2 F4 F5 [B5]
+  m180 719.5: E2 E4 E5 [B5]
+  m180 719.75: D2 D4 D5 [B5]
+  m181 720: F2 F4 F5 B5
+  m181 720.25: E2 E4 E5 C6
+  m181 720.5: D2 D4 D5 D6
+  m181 720.75: C2 C4 C5 E6
+  m181 721: C3 C4 C5 E5
+  m181 721.25: B2 B3 B4 F5
+  m181 721.5: A2 A3 A4 G5
+  m181 721.75: G2 G3 G4 A5
+  m181 722: G3 C4 E4 G5
+  m181 722.25: B3 F4 A5 [G3]
+  m181 722.5: A3 G4 B5 [G3]
+  m181 722.75: G3 A4 C6 [G3]
+  m181 723: G2 F3 B4 D6
+  m181 723.25: E3 C5 E6 [G2]
+  m181 723.5: D3 D5 F6 [G2]
+  m181 723.75: D4 F5 B5 [G2]
+  m182 724: C3 G3 E5 C6
+  m182 724.75: D3 F3 F4 B5
+  m182 725: F3 B4 Ab5
+  m182 725.75: Ab3 D4 F5
+  m182 726: B3 F4 Ab4 D5
+  m182 726.75: D4 F4 B4
+  m182 727: B3 F4 D5 Ab5
+  m182 727.75: C4 E4 E5 G5
+  m183 728: F#2 C4 Eb4 A4
+  m183 730: G2 D3 B3 G4
+  m184 732: C3 E3 E4 G4   (last onset heard by the judging point)

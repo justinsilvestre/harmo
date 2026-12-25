@@ -1,0 +1,110 @@
+L018: piano-sonatas-beethoven-ludwig-van-op031-no1-1, measure 286, time 571.25 (quarter notes from the start)
+judging point: time 595.25 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: G: I
+chord to judge: iv6 in e (E minor), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op031-no1-1 around 571.25
+--- expert (main)
+m283      564.25   G: V7 [DMm7]
+m284      566.25   G: I [GM]
+m285      568.25   G: V7 [DMm7]
+m286      570.25   G: I [GM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m282 563.25: A3 A4
+  m282 563.5: G3 G4
+  m282 563.75: F#3 F#4
+  m282 564: E3 E4
+  m283 564.25: D3 D4
+  m283 564.5: D#3 D#4
+  m283 564.75: E3 E4
+  m283 565: B2 B3
+  m283 565.25: D3 D4
+  m283 565.5: C3 C4
+  m283 565.75: B2 B3
+  m283 566: A2 A3
+  m284 566.25: G2 G3
+  m284 566.5: A#2 A#3
+  m284 566.75: B2 B3
+  m284 567: F#2 F#3
+  m284 567.25: A2 A3
+  m284 567.5: G2 G3
+  m284 567.75: F#2 F#3
+  m284 568: E2 E3
+  m285 568.25: D2 D3
+  m285 568.5: D#2 D#3
+  m285 568.75: E2 E3
+  m285 569: B1 B2
+  m285 569.25: D2 D3
+  m285 569.5: C2 C3
+  m285 569.75: B1 B2
+  m285 570: A1 A2
+  m286 570.25: G1 G2
+  m286 570.5: F#1 F#2
+  m286 570.75: G1 G2
+  m286 571: A1 A2
+  m286 571.25: Bb1 Bb2   <== the moment
+  m286 571.5: B1 B2
+  m286 571.75: C2 C3
+  m286 572: C#2 C#3
+  m287 572.25: D2 D3
+  m287 572.5: C#2 C#3
+  m287 572.75: D2 D3
+  m287 573: E2 E3
+  m287 573.25: F#2 F#3
+  m287 573.5: D2 D3
+  m287 573.75: E2 E3
+  m287 574: F#2 F#3
+  m288 574.25: G2 G3
+  m288 574.5: F#2 F#3
+  m288 574.75: G2 G3
+  m288 575: A2 A3
+  m288 575.25: Bb2 Bb3
+  m288 575.5: B2 B3
+  m288 575.75: C3 C4
+  m288 576: C#3 C#4
+  m289 576.25: D3 D4
+  m289 576.5: D3 D4
+  m289 576.75: F#3 F#4
+  m289 577: A3 A4
+  m289 577.25: D4 D5
+  m289 577.5: D4 D5
+  m289 577.75: F#4 F#5
+  m289 578: A4 A5
+  m290 578.25: D5 D6
+  m290 578.5: D5 D6
+  m290 578.75: A4 A5
+  m290 579: F#4 F#5
+  m290 579.25: D4 D5
+  m290 579.5: D4 D5
+  m290 579.75: A3 A4
+  m290 580: F#3 F#4
+  m291 580.25: D3 D4
+  m291 580.5: D3 D4
+  m291 580.75: F#3 F#4
+  m291 581: A3 A4
+  m291 581.25: D4 D5
+  m291 581.5: D4 D5
+  m291 581.75: F#4 F#5
+  m291 582: A4 A5
+  m292 582.25: D5 D6
+  m292 582.5: D5 D6
+  m292 582.75: A4 A5
+  m292 583: F#4 F#5
+  m292 583.25: D4 D5
+  m292 583.5: D4 D5
+  m292 583.75: A3 A4
+  m292 584: F#3 F#4
+  m293 584.25: D3 D4
+  m293 584.5: D4 D5
+  m293 584.75: A3 A4
+  m293 585: F#3 F#4
+  m293 585.25: D3 D4
+  m293 585.5: D3 D4
+  m293 585.75: A2 A3
+  m293 586: F#2 F#3
+  m294 586.25: D2 D3
+  m295 590: D4 F#4 A4
+  m296 590.25: D3 A3 C4 [D4 F#4 A4]
+  m297 592.25: A4 A5
+  m297 593.25: C5 C6
+  m298 594.25: D4 D5   (last onset heard by the judging point)

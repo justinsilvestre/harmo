@@ -1,0 +1,35 @@
+L033: quartets-beethoven-ludwig-van-op018-no6-1, measure 170, time 680 (quarter notes from the start)
+judging point: time 704 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: viiø7
+chord to judge: i43 in g (G minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op018-no6-1 around 680
+--- expert (main)
+m168      672.00   Bb: viiø7 [Adm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m168 672: C5 Eb5
+  m168 673: Bb4 D5
+  m168 674: C4 Eb4
+  m168 675: Bb3 D4
+  m169 676: D5 F5
+  m169 677: C#5 E5
+  m169 678: D4 F4
+  m169 679: C#4 E4
+  m170 680: Eb5 G5   <== the moment
+  m170 681: D5 F5
+  m170 682: Eb4 G4
+  m170 683: D4 F4
+  m171 684: C4 Eb4
+  m171 686: C5 Eb5
+  m173 692: F3 C4
+  m173 694: F4 C5 [F3 C4]
+  m175 700: Bb2 Bb3
+  m175 700.5: F4 [Bb2 Bb3]
+  m175 701: Bb3 D4 [Bb3]
+  m175 701.5: F4 [Bb3]
+  m175 702: Bb3 D4 [Bb3]
+  m175 702.5: F4 [Bb3]
+  m175 703: Bb3 D4 F4
+  m175 703.5: E4 F4 [Bb3]
+  m175 703.75: F4 [Bb3 F4]
+  m176 704: Bb3 D4   (last onset heard by the judging point)

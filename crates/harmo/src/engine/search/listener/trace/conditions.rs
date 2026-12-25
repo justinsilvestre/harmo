@@ -113,6 +113,8 @@ pub const fn rule_name(basis: Basis) -> &'static str {
         Basis::Decision(56) => {
             "the rule that a key is given up once the music goes on in the key of a cadence"
         }
+        Basis::Decision(59) => "the rule that a key left behind is no longer heard",
+        Basis::Decision(60) => "the rule that notes left by step belong to no broken chord",
         Basis::Decision(_) | Basis::Principle(_) => "a rule of the design",
         Basis::None => "no numbered rule",
     }
@@ -712,7 +714,7 @@ pub const IDENTIFYING_MEMBER: Condition = condition(
 /// A reading that costs more to believe than the cheapest by more than a change of key is not offered.
 pub const GATHERED: Condition = condition(
     "notes that sound one after another make a chord where each is still heard as the next comes in",
-    Basis::Decision(59),
+    Basis::Decision(60),
     Some("B&S p. 125; Temperley 2001, p. 152"),
     "rules::chord::gathered",
 );
@@ -722,6 +724,15 @@ pub const TOO_COSTLY: Condition = condition(
     Basis::Decision(57),
     Some("Temperley 2001, pp. 207–208, 219; 2007, pp. 83–90"),
     "offers::order::cost",
+);
+
+/// A reading is not offered in a key that the music has left behind for the key of a cadence.
+pub const LEFT_BEHIND: Condition = condition(
+    "a key is left behind once the key of a cadence is confirmed again by its own dominant and tonic, until its own dominant or its tonic shows it \
+     again",
+    Basis::Decision(59),
+    Some("ASC pp. 248, 252"),
+    "offered::left_behind",
 );
 
 /// The readings of a moment are offered from each state held at its slice that leads on to the report point.
@@ -767,6 +778,7 @@ pub fn of_not_offered(why: &NotOffered) -> Condition {
         },
         NotOffered::LacksMember(_) => IDENTIFYING_MEMBER,
         NotOffered::TooCostly(_) => TOO_COSTLY,
+        NotOffered::LeftBehind(_) => LEFT_BEHIND,
     }
 }
 

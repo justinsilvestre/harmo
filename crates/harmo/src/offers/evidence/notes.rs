@@ -58,7 +58,7 @@ pub enum Lacking {
     /// The members that identify its chord have not all sounded together with that bass.
     Members,
     /// They sound only one after another and were not gathered into one chord, and what sounds at the moment speaks against
-    /// it (`rules::chord::gathered`; decision 59).
+    /// it (`rules::chord::gathered`; decision 60).
     Gathering,
 }
 

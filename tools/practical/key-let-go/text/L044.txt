@@ -1,0 +1,89 @@
+L044: quartets-beethoven-ludwig-van-op018-no2-3, measure 22, time 66.5 (quarter notes from the start)
+judging point: time 90.5 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: G: viio/vi
+chord to judge: V43 in e (E minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op018-no2-3 around 66.5
+--- expert (main)
+m20        59.00   G: V [DM]
+m21        61.00   G: viio64 [F#d]
+m22        64.00   G: viio/vi [D#d]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m20 59: D2 D3 F#4
+  m20 60: A3 A4
+  m20 60.5: A3 A4
+  m20 60.75: F#3 F#4
+  m21 61: C4 C5
+  m21 61.5: F#4 F#5 [C4 C5]
+  m21 61.75: A4 A5 [C4 C5]
+  m21 62: C5 C6
+  m21 63: A3 A4
+  m21 63.5: A3 A4
+  m21 63.75: F#3 F#4
+  m22 64: D#3 D#4
+  m22 64.5: A4 A5 [D#3 D#4]
+  m22 64.75: F#4 F#5 [D#3 D#4]
+  m22 65: D#4 D#5
+  m22 66: F#3 F#4
+  m22 66.5: F#3 F#4   <== the moment
+  m22 66.75: D#3 D#4
+  m23 67: B2 B3
+  m23 67.5: F#3 F#4 F#5
+  m23 67.75: D#3 D#4 D#5
+  m23 68: B2 B3 B4
+  m23 68.5: F#3 F#4
+  m23 68.75: D#3 D#4
+  m23 69: B2 B3
+  m23 69.5: F#3 F#4
+  m23 69.75: D#3 D#4
+  m24 70: B2 B3
+  m24 70.5: G3 G4
+  m24 70.75: E3 E4
+  m24 71: B2 B3
+  m24 71.5: G3 G4
+  m24 71.75: E3 E4
+  m24 72: B2 B3
+  m24 72.5: G3 G4
+  m24 72.75: E3 E4
+  m25 73: B2 B3
+  m25 73.5: C#3 E4 G4 G5
+  m25 74: D3 F4 [G4 G5]
+  m25 74.5: C#3 E4 G4 G5
+  m25 75: D3 F4 [G4 G5]
+  m25 75.5: C3 E4 G4 G5
+  m26 76: B2 D4 [G4 G5]
+  m26 76.5: A2 C4 G4 G5
+  m26 77: G2 B3 [G4 G5]
+  m26 77.5: F#2 A3 G4 G5
+  m26 78: E2 G3 [G4 G5]
+  m26 78.5: D2 F3 G4 G5
+  m26 78.75: E4 E5 [D2 F3]
+  m27 79: C2 E3 C5 C6
+  m27 79.5: C2 C3 [C5 C6]
+  m27 79.75: E2 E3 [C5 C6]
+  m27 80: G2 G3
+  m27 81: G4 G5
+  m27 81.5: G4 G5
+  m27 81.75: E4 E5
+  m28 82: C4 C5
+  m28 82.5: C2 C3 [C4 C5]
+  m28 82.75: E2 E3 [C4 C5]
+  m28 83: A2 A3
+  m28 84: E4 E5
+  m28 84.5: E4 E5
+  m28 84.75: C4 C5
+  m29 85: D2 D3 B3 B4
+  m29 85.5: G2 G3 G4 C#5
+  m29 85.75: B2 B3 D5 [G4]
+  m29 86: D3 B3 D4 B4
+  m29 86.5: G4 C#5 [D3 D4]
+  m29 86.75: D5 [D3 D4 G4]
+  m29 87: D3 C4 D4 A4
+  m29 87.5: F#4 C#5 [D4]
+  m29 87.75: D5 [D4 F#4]
+  m30 88: G2 B3 D4 G4
+  m30 88.5: C#4 [G2 D4 G4]
+  m30 89: D4
+  m30 89.5: A#3 F#4 [D4]
+  m30 90: B3 G4 [D4]
+  m30 90.5: D3 B3 G#4 [D4]   (last onset heard by the judging point)

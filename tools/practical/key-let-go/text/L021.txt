@@ -1,0 +1,93 @@
+L021: piano-sonatas-mozart-wolfgang-amadeus-k533-3, measure 175, time 698.5 (quarter notes from the start)
+judging point: time 722.5 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: I
+chord to judge: i6 in d (D minor), as a Roman numeral
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k533-3 around 698.5
+--- expert (main)
+m174      692.00   F: V7 [CMm7]
+m175      696.00   F: I [FM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m173 690.5: A5 [F4 A4]
+  m173 690.75: G5 [F4 A4]
+  m173 691: C4 Bb5 [A4]
+  m173 691.25: A5 [C4 A4]
+  m173 691.5: C6 [C4 A4]
+  m173 691.75: Bb5 [C4 A4]
+  m174 692: E4 Bb4 D6
+  m174 692.5: C6 [E4 Bb4]
+  m174 693: C4 C6 [Bb4]
+  m174 694: E4 [Bb4 C6]
+  m174 694.25: B5 [E4 Bb4]
+  m174 694.5: Bb5 [E4 Bb4]
+  m174 694.75: A5 [E4 Bb4]
+  m174 695: C4 C6 [Bb4]
+  m174 695.25: Bb5 [C4 Bb4]
+  m174 695.5: A5 [C4 Bb4]
+  m174 695.75: G5 [C4 Bb4]
+  m175 696: F4 A4 F5
+  m175 696.5: G5 [F4 A4]
+  m175 696.625: F5 [F4 A4]
+  m175 696.75: E5 [F4 A4]
+  m175 696.875: F5 [F4 A4]
+  m175 697: A5
+  m175 698: F3 A3 [A5]
+  m175 698.5: D5 [F3 A3]   <== the moment
+  m175 698.625: C5 [F3 A3]
+  m175 698.75: B4 [F3 A3]
+  m175 698.875: C5 [F3 A3]
+  m175 699: F5
+  m176 700: F2 A2 [F5]
+  m176 700.333: A4 [F2 A2]
+  m176 700.667: C5 [F2 A2 A4]
+  m176 701: F4
+  m176 701.333: A4
+  m176 701.667: C4 [A4]
+  m176 702: F4
+  m176 702.333: A3
+  m176 702.667: C4 [A3]
+  m176 703: F3
+  m176 703.333: A3
+  m176 703.667: C3 [A3]
+  m177 704: F2 F3
+  m177 704.5: G2 [F3]
+  m177 705: A2 [F3]
+  m177 705.5: G2 [F3]
+  m177 706: F2 A3
+  m177 706.5: E2 [A3]
+  m177 707: D2 [A3]
+  m177 707.5: C2 [A3]
+  m178 708: Bb1 A3
+  m178 708.5: G1 G3
+  m178 709: C2 G3
+  m178 709.5: Bb1 E3
+  m178 710: A1 F3
+  m178 710.5: F1 [F3]
+  m178 711: D2 [F3]
+  m178 711.5: C2 A3
+  m179 712: Bb1 A3
+  m179 712.5: G1 G3
+  m179 713: C2 G3
+  m179 713.5: Bb1 E3
+  m179 714: A1 C4
+  m179 714.5: C2 [C4]
+  m179 715: F2 [C4]
+  m179 715.5: E2 [C4]
+  m180 716: D2 [C4]
+  m180 716.5: G1 D4
+  m180 717: A1 Bb3
+  m180 717.5: Bb1 A3
+  m180 717.75: G3 [Bb1]
+  m180 718: C2 F3
+  m180 718.5: B1 [F3]
+  m180 719: C2 E3
+  m180 719.5: Bb1 [E3]
+  m181 720: A1 F3
+  m181 720.5: F2 [F3]
+  m181 721: A2 [F3]
+  m181 721.5: G2 G3
+  m181 721.625: F3 [G2]
+  m181 721.75: E3 [G2]
+  m181 721.875: F3 [G2]
+  m181 722: F2 A3
+  m181 722.5: E2 [A3]   (last onset heard by the judging point)

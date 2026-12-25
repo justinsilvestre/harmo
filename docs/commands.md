@@ -38,7 +38,7 @@ Commands that search a score or the corpus (`analyze`, `view`, `explain`, `inspe
 
 A key that names no rule, parameter or setting is an error.
 
-`harmo rules` lists every rule with its hooks, summary, citations and parameters (each with default, unit and provenance), the kinds of memory, the rules of the readers that run after the search, the offer rules, the test that leaves out readings too costly to believe and the sources. Every rule is on by default.
+`harmo rules` lists every rule with its hooks, summary, citations and parameters (each with default, unit and provenance), the kinds of memory, the rules of the readers that run after the search, the offer rules, the tests that leave out readings too costly to believe or in a key left behind, and the sources. Every rule is on by default.
 
 **Settings.** Each setting can be given in `--params` by name or as an option with dashes for underscores: `--offer-lag 4`, `--safety-stop 0`. A run records every setting by name, so that `bench` and `compare-runs` can show where two runs differ. A switch is off at 0 and on at any other value.
 
@@ -274,7 +274,7 @@ Rank  Reading            Chord      Suggested  Let in  Survives  Borne out  Offe
 | Let in | Can the music enter its key, and can its chord begin after the one before? | `parents/opens.rs`, and the entry of a new chord (`listener/chord.rs`) |
 | Survives | Do the notes that follow leave its chord and key standing? | the chord conditions, the opening key and the keys in play, up to the slice at which the readings are offered |
 | Borne out | Have the notes that identify its chord sounded? | the pool of the moment (`offers/offer/pool/judge.rs`), with whether notes that sound one after another make one chord (`rules/chord/gathered.rs`), and the seventh-chord filter |
-| Offered | Is it likely enough beside the likeliest reading? | the cost of each reading (`offers/order/cost.rs`) |
+| Offered | Is it likely enough beside the likeliest reading, and is its key still heard? | the cost of each reading (`offers/order/cost.rs`) and the keys left behind (`offers/offered/left_behind.rs`) |
 
 The readings are those offered from the states held `settled_lag` quarter notes after the moment, as `explain` shows them, or `--offer-lag` after it. The heading says by which place the music that they rest on has been heard. Those offered come first, in their order, then the experts' readings where the score is a piece of the corpus, then the others, those that went furthest first. A reading offered as another name of a chord that an interpretation holds, such as V6 beside vii°, shows `·` for the steps that the other reading took. Each reason is the one that the step returned as it decided, so the table and `explain --trace` can't differ.
 
@@ -417,7 +417,7 @@ Each has a 95% interval from resampling the pieces and, with `--compare`, its ch
 
 ### How the readings offered are chosen
 
-The readings offered at a moment are those that the listener's states held at its slice give it, on a way the music went on to a state held at the report point, where the notes heard by then bear them out, each open question answered both ways ([search.md](search.md); decisions 1, 24 and 31 of [the listener-state design](design/listener-state.md)). No count limits them, but those that cost more to believe than the cheapest one by more than a change of key are left out ([design](design/listener-state.md#the-readings-too-costly-to-offer)). One offer rule, `offer.common_chord_before_sign`, adds the new key for a chord named in the key held before the sign of the key its interpretation turns to. The same readings are offered in `bench`, in the documents of `analyze` and `view`, and in `explain`.
+The readings offered at a moment are those that the listener's states held at its slice give it, on a way the music went on to a state held at the report point, where the notes heard by then bear them out, each open question answered both ways ([search.md](search.md); decisions 1, 24 and 31 of [the listener-state design](design/listener-state.md)). No count limits them, but those that cost more to believe than the cheapest one by more than a change of key are left out ([design](design/listener-state.md#the-readings-too-costly-to-offer)), and so are those in a key that the music has left behind ([design](design/listener-state.md#a-key-left-behind)). One offer rule, `offer.common_chord_before_sign`, adds the new key for a chord named in the key held before the sign of the key its interpretation turns to. The same readings are offered in `bench`, in the documents of `analyze` and `view`, and in `explain`.
 
 ## judged
 

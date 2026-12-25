@@ -1,0 +1,74 @@
+L025: piano-sonatas-beethoven-ludwig-van-op007-1, measure 141, time 421.125 (quarter notes from the start)
+judging point: time 445.125 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c: i
+chord to judge: vi in Eb (E-flat major), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op007-1 around 421.125
+--- expert (main)
+m139      414.00   c: V7 [GMm7]
+m141      420.00   c: i [Cm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m138 413.502: G2
+  m139 414.002: G1 B3 D4 F4
+  m139 414.502: G2 [B3 D4 F4]
+  m139 415.002: G2 [B3 D4 F4]
+  m139 415.502: G2 [B3 D4 F4]
+  m139 416.002: G2 [B3 D4 F4]
+  m139 416.502: G2 [B3 D4 F4]
+  m140 417.002: G2 F3 B3 D4
+  m140 417.502: G2 [F3 B3 D4]
+  m140 418.002: G2
+  m140 418.502: G2
+  m140 419.002: G2
+  m140 419.502: G2
+  m141 420.002: C2 C3 Eb3 G3 C4
+  m141 420.502: D3
+  m141 421.002: Eb3   <== the moment, at time 421.125, while these notes sound
+  m141 421.502: F3
+  m141 422.002: G3
+  m141 422.502: Ab3
+  m142 423.002: B3
+  m142 423.502: C4
+  m142 424.002: D4
+  m142 424.502: Eb4
+  m142 425.002: F4
+  m142 425.502: G4
+  m143 426.002: F4 B4
+  m143 426.502: Eb4 C5
+  m143 427.002: D4 D5
+  m143 427.502: C4 Eb5
+  m143 428.002: B3 F5
+  m143 428.502: Ab3 G5
+  m144 429.002: G3 Ab5
+  m144 429.502: F3 B5
+  m144 430.002: Eb3 C6
+  m144 430.502: D3 D6
+  m144 431.002: C3 Eb6
+  m144 431.502: B2 F6
+  m145 432.002: C3 Eb6
+  m145 432.502: Db6 [C3]
+  m145 433.002: C6
+  m145 433.502: Bb5
+  m145 434.002: Ab5
+  m145 434.502: G5
+  m146 435.002: F5
+  m146 435.502: Eb5
+  m146 436.002: Db5
+  m146 436.502: C5
+  m146 437.002: Bb4
+  m146 437.502: Ab4
+  m147 438.002: Db4 G4
+  m147 438.502: C4 Ab4
+  m147 439.002: Bb3 Bb4
+  m147 439.502: Ab3 C5
+  m147 440.002: G3 Db5
+  m147 440.502: F3 Eb5
+  m148 441.002: Eb3 F5
+  m148 441.502: Db3 G5
+  m148 442.002: C3 Ab5
+  m148 442.502: Bb2 Bb5
+  m148 443.002: Ab2 C6
+  m148 443.502: G2 Db6
+  m149 444.002: Ab2 C6
+  m149 444.502: Bb5 [Ab2]
+  m149 445.002: Ab5   (last onset heard by the judging point)

@@ -177,16 +177,17 @@ pub fn print_rules() {
         }
         println!("    {}", comparison.provenance);
     }
-    let removal = &harmo::offers::order::cost::TOO_COSTLY;
-    println!(
-        "\nremoval (shortens the list of the readings offered, once they are in order):\n{}",
-        removal.id
-    );
-    println!("    {}", removal.summary);
-    for citation in removal.citations {
-        println!("    - {} {}", citation.source, citation.locator);
+    println!("\nremovals (shorten the list of the readings offered, once they are in order):");
+    for removal in
+        [&harmo::offers::order::cost::TOO_COSTLY, &harmo::offers::offered::left_behind::LEFT_BEHIND]
+    {
+        println!("{}", removal.id);
+        println!("    {}", removal.summary);
+        for citation in removal.citations {
+            println!("    - {} {}", citation.source, citation.locator);
+        }
+        println!("    {}", removal.provenance);
     }
-    println!("    {}", removal.provenance);
     println!("\nsources:");
     for source in SOURCES {
         println!("  {}: {}", source.id, source.reference);

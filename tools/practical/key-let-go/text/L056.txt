@@ -1,0 +1,57 @@
+L056: orchestral-haydn-franz-joseph-symphony-104-1, measure 215, time 858 (quarter notes from the start)
+judging point: time 882 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: I
+chord to judge: i6 in b (B minor), as a Roman numeral
+
+=== orchestral-haydn-franz-joseph-symphony-104-1 around 858
+--- expert (main)
+m214      852.00   D: IV64 [GM]
+m215      856.00   D: I [DM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m213 850: D3 D4 [F#3 A3]
+  m213 851: D3 F#3 A3 D4
+  m214 852: D2 D3 B4 G5 B5
+  m214 853: D3 G3 B3 D4
+  m214 853.25: C#4 [D3 G3 B3]
+  m214 853.5: D4 [D3 G3 B3]
+  m214 853.75: C#4 [D3 G3 B3]
+  m214 854: D3 D4 [G3 B3]
+  m214 855: D3 G3 B3 D4
+  m215 856: D2 D3 A4 F#5 A5
+  m215 857: D3 F#3 A3 D4
+  m215 857.25: C#4 [D3 F#3 A3]
+  m215 857.5: D4 [D3 F#3 A3]
+  m215 857.75: C#4 [D3 F#3 A3]
+  m215 858: D3 D4 [F#3 A3]   <== the moment
+  m215 859: D3 A3 D4
+  m216 860: B3 D4 D5 D6
+  m216 861: D4 D5 [B3 D6]
+  m216 861.5: D5 [B3 D4 D6]
+  m216 862: D4 D5 [B3 D6]
+  m216 863: A#3 D4 D5 C#6
+  m217 864: B3 D4 D5 D6
+  m217 865: A3 D4 D5 C#6
+  m217 866: G3 D4 D5 B5
+  m217 867: F#3 D4 D5 A#5
+  m218 868: G3 D4 D5 B5
+  m218 869: D4 D5 [G3 B5]
+  m218 869.5: D5 [G3 D4 B5]
+  m218 870: D4 D5 [G3 B5]
+  m218 871: F#3 D4 D5 A#5
+  m219 872: G3 D4 D5 B5
+  m219 873: F#3 D4 D5 A5
+  m219 874: E3 D4 D5 G5
+  m219 875: D3 D4 D5 F#5
+  m220 876: E3 B3 D4 G4 G5
+  m220 876.5: D5 [E3 B3 D4]
+  m220 877: E3 B4 [B3 D4]
+  m220 877.5: D5 [E3 B3 D4]
+  m220 878: E3 B3 D4 G5
+  m220 878.5: D5 [E3 B3 D4]
+  m220 879: E3 B3 D4 G5
+  m220 879.5: D5 [E3 B3 D4]
+  m221 880: A3 C#4 G4 G5
+  m221 880.5: E5 [A3 C#4]
+  m221 881: A3 C#5 [C#4]
+  m221 881.5: E5 [A3 C#4]
+  m221 882: A3 C#4 G5   (last onset heard by the judging point)

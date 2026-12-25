@@ -1,0 +1,59 @@
+L031: orchestral-haydn-franz-joseph-symphony-104-1, measure 285, time 1139 (quarter notes from the start)
+judging point: time 1163 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: I
+chord to judge: I43 in D (D major), as a Roman numeral
+
+=== orchestral-haydn-franz-joseph-symphony-104-1 around 1139
+--- expert (main)
+m284     1132.00   D: I [DM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m284 1132: D3 D4
+  m284 1132.5: C#3 C#4
+  m284 1133: D3 D4
+  m284 1133.5: C#3 C#4
+  m284 1134: D3 D4
+  m284 1134.5: A2 A3
+  m284 1135: B2 B3
+  m284 1135.5: C#3 C#4
+  m285 1136: D3 D4
+  m285 1136.5: C#3 C#4
+  m285 1137: D3 D4
+  m285 1137.5: C#3 C#4
+  m285 1138: D3 D4
+  m285 1138.5: A2 A3
+  m285 1139: B2 B3   <== the moment
+  m285 1139.5: C#3 C#4
+  m286 1140: D3 D4
+  m286 1141: D2 D3 F#3
+  m286 1141.5: F#4 [D2 D3]
+  m286 1142: E2 E3 G3
+  m286 1142.5: G4 [E2 E3]
+  m286 1143: F#2 F#3 A3
+  m286 1143.5: A4 [F#2 F#3]
+  m287 1144: G2 G3 B3
+  m287 1144.5: B4 [G2 G3]
+  m287 1145: A2 A3 C#4
+  m287 1145.5: C#5 [A2 A3]
+  m287 1146: B2 B3 D4
+  m287 1146.5: D5 [B2 B3]
+  m287 1147: C#3 C#4 E4
+  m287 1147.5: E5 [C#3 C#4]
+  m288 1148: D3 D4 F#4 F#5
+  m288 1150: G2 G3 D5 G5 B5
+  m289 1152: A2 A3 D5 F#5 A5
+  m289 1154: A1 A2 E5 G5 A5 C#6
+  m290 1156: D2 D5 F#5 A5 D6
+  m290 1156.5: D3 [D5 F#5 A5 D6]
+  m290 1157: D2 D5 D6
+  m290 1157.5: D3 D5 D6
+  m290 1158: D2 D5 D6
+  m290 1158.5: D3 [D5 D6]
+  m290 1159: D2 D5 D6
+  m290 1159.5: D3 [D5 D6]
+  m291 1160: D2 A4 D5 F#5 A5
+  m291 1160.5: D3 [A4 D5 F#5 A5]
+  m291 1161: D2 A4 A5
+  m291 1161.5: D3 A4 A5
+  m291 1162: D2 A4 A5
+  m291 1162.5: D3 [A4 A5]
+  m291 1163: D2 A4 A5   (last onset heard by the judging point)

@@ -14,6 +14,8 @@ use crate::offers::offer::pool::OfferPool;
 use crate::offers::offer::pool::reasons::LeftOut;
 use crate::offers::offered::by_states::unsettled::unsettled_places;
 use crate::offers::offered::by_states::{ByStates, Given, given_by_states};
+use crate::offers::offered::left_behind::withhold;
+use crate::offers::offered::reasons::NotOffered;
 use crate::offers::order::cost::{Affordable, ByCost, Cost, TooCostly, by_cost, costs, margin, reasons};
 use crate::offers::order::{Moment, ordered};
 use crate::score::slicing::Slice;
@@ -99,15 +101,15 @@ pub struct Offering {
     pub offered: Kept<Given, Affordable>,
     /// Those left out for a member of their chord that has not sounded, each with its hypothesis.
     pub lacking: Vec<((KeyHypothesisId, Label), Unheard)>,
-    /// Those too costly to believe, each with the reason in a sentence.
-    pub too_costly: Vec<(Given, String)>,
+    /// Those left out beside the others of the list, as too costly to believe or in a key left behind.
+    pub not_listed: Vec<(Given, NotOffered)>,
 }
 
 /// Decides which readings to offer, as `offered_given` does, and returns those left out as well, each with why.
 pub fn offering(heard: &Heard, pool: &OfferPool, config: &OfferConfig) -> Offering {
     let ByStates { given, lacking } = chosen(heard, pool, config);
-    let (offered, too_costly) = listed((heard, pool), given, true);
-    Offering { offered, lacking, too_costly }
+    let (offered, not_listed) = listed((heard, pool), given, true);
+    Offering { offered, lacking, not_listed }
 }
 
 fn chosen(heard: &Heard, pool: &OfferPool, config: &OfferConfig) -> ByStates {
@@ -139,14 +141,13 @@ impl Weighed {
 }
 
 /// Puts the readings chosen in order (`offers::order`) and leaves out those that cost too much to believe beside the cheapest
-/// (`offers::order::cost`), of those chosen and those that serve only to compare them with. Both are done once the readings
-/// are chosen, so that no score has a part in what is held. Where `tells` is set, returns those left out too, each with the
-/// reason in a sentence.
+/// (`offers::order::cost`), then those in a key left behind (`left_behind`). All is done once the readings are chosen, so that
+/// no score has a part in what is held. Where `tells` is set, returns those left out too, each with the reason.
 fn listed(
     (heard, pool): (&Heard, &OfferPool),
     chosen: Vec<Given>,
     tells: bool,
-) -> (Kept<Given, Affordable>, Vec<(Given, String)>) {
+) -> (Kept<Given, Affordable>, Vec<(Given, NotOffered)>) {
     if chosen.len() < 2 {
         let kept = Decided::each(chosen, |_| Ok::<_, TooCostly>(Affordable { more: 0.0 })).kept;
         return (kept, Vec::new());
@@ -158,14 +159,17 @@ fn listed(
     let decided = decided_by_cost(heard, &moment, readings.collect(), yardsticks);
     let told = if tells { reasons(&decided, Weighed::label) } else { Vec::new() };
     let of_chosen = |(weighed, reason): (&Weighed, String)| match weighed {
-        Weighed::Chosen(given) => Some((given.clone(), reason)),
+        Weighed::Chosen(given) => Some((given.clone(), NotOffered::TooCostly(reason))),
         Weighed::Yardstick(_) => None,
     };
-    let too_costly: Vec<(Given, String)> = told.into_iter().filter_map(of_chosen).collect();
-    for (given, reason) in &too_costly {
-        trace::offer_too_costly(heard.now(), (given.first(), given.label()), reason);
+    let mut not_listed: Vec<(Given, NotOffered)> = told.into_iter().filter_map(of_chosen).collect();
+    let decided = withhold(heard, decided.kept.filter_map(|(weighed, _)| weighed.chosen()));
+    let left_behind = decided.left_out.into_iter().filter(|_| tells);
+    not_listed.extend(left_behind.map(|(given, why)| (given, NotOffered::LeftBehind(why))));
+    for (given, why) in &not_listed {
+        trace::offer_not_listed(heard.now(), (given.first(), given.label()), why);
     }
-    (decided.kept.filter_map(|(weighed, _)| weighed.chosen()), too_costly)
+    (decided.kept.with_reasons(|_, (affordable, ())| affordable), not_listed)
 }
 
 /// The readings that the pool leaves out only since their chord was not gathered, each once, besides those chosen.

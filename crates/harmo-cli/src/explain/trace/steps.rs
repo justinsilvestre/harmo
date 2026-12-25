@@ -2016,6 +2016,7 @@ fn left_out(record: &Record, music: Music) -> (String, Condition) {
     let Some(why) = record.not_offered() else { return not_given(record, &until) };
     let sentence = match why {
         NotOffered::TooCostly(reason) => reason.trim_end_matches('.').to_string(),
+        NotOffered::LeftBehind(why) => words::left_behind(why),
         NotOffered::LacksMember(_) => "its root or seventh has not sounded".to_string(),
         NotOffered::Pool(LeftOut::KeyNotInPlay) => format!(
             "{} is not in force at {until} in any interpretation that continues there",

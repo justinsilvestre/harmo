@@ -145,7 +145,11 @@ pub const STEPS: [StepOutput; 5] = [
         name: "Borne out",
         asks: "Have the notes that identify its chord sounded?",
     },
-    StepOutput { id: "offered", name: "Offered", asks: "Is it likely enough beside the likeliest reading?" },
+    StepOutput {
+        id: "offered",
+        name: "Offered",
+        asks: "Is it likely enough beside the likeliest reading, and is its key still heard?",
+    },
 ];
 
 /// Collects the tables of moments, listing each reading and reason once.

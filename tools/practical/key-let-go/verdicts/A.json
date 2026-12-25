@@ -1,0 +1,394 @@
+[
+ {
+  "name": "L001",
+  "verdict": "wrong",
+  "difference": "another key and another chord",
+  "confidence": "medium",
+  "reason": "The bar opens on G-Bb-D after F7, a deceptive cadence in B flat; the lone D only passes on to Eb and F, with C minor not yet in play."
+ },
+ {
+  "name": "L002",
+  "verdict": "less usual",
+  "difference": "same chord, the local goal taken as the key",
+  "confidence": "medium",
+  "reason": "B-Ab-F resolves up to C under Ab and Eb, a single touch of C inside unbroken A flat major; most would keep the key of A flat."
+ },
+ {
+  "name": "L003",
+  "verdict": "same",
+  "difference": "same chord, key written directly instead of as a tonicized VI",
+  "confidence": "medium",
+  "reason": "Eb-G is IV of B flat in both labels; D minor is not sounding anywhere in the passage, so only the notation differs."
+ },
+ {
+  "name": "L004",
+  "verdict": "wrong",
+  "difference": "another key",
+  "confidence": "high",
+  "reason": "A-F#-C-D is D7 going to G and then C major; nothing before or after sets up A minor."
+ },
+ {
+  "name": "L005",
+  "verdict": "wrong",
+  "difference": "another key and another chord",
+  "confidence": "high",
+  "reason": "Ab over C and Eb, within a descending line in A flat; no Gb or F7 supports B flat minor, and the G natural contradicts it."
+ },
+ {
+  "name": "L006",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "D-A-D-F is a plain D minor triad on the beat after C7; the G comes later as a passing tenor note."
+ },
+ {
+  "name": "L007",
+  "verdict": "wrong",
+  "difference": "another chord and another key",
+  "confidence": "high",
+  "reason": "A-E are held under passing D and B between A minor chords; there is no F for B-D-F-A."
+ },
+ {
+  "name": "L008",
+  "verdict": "wrong",
+  "difference": "another key",
+  "confidence": "high",
+  "reason": "The low D closes a long D major arpeggio; nothing suggests B minor."
+ },
+ {
+  "name": "L009",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "Bare C octaves are filled in by E-G-Bb and resolve to F, so this is the dominant, not A minor over C."
+ },
+ {
+  "name": "L010",
+  "verdict": "wrong",
+  "difference": "another key",
+  "confidence": "medium",
+  "reason": "F sits in a chromatic run over F, the dominant of B flat; the F7 is prolonged and no E flat tonic appears."
+ },
+ {
+  "name": "L011",
+  "verdict": "wrong",
+  "difference": "another key and another chord",
+  "confidence": "high",
+  "reason": "E-G falls between F-A and D-F over an implied C, in a plain C major cadence; there is no B or A minor context."
+ },
+ {
+  "name": "L012",
+  "verdict": "same",
+  "difference": "identical label",
+  "confidence": "high",
+  "reason": "A-C-E with a passing G is the tonic of A minor, and both labels say so."
+ },
+ {
+  "name": "L013",
+  "verdict": "same",
+  "difference": "same chord, key written directly instead of as a tonicized vi",
+  "confidence": "medium",
+  "reason": "F#-A-C leads to E minor and its D#, exactly what iio/vi says; one expert merely keeps E minor through the beat."
+ },
+ {
+  "name": "L014",
+  "verdict": "wrong",
+  "difference": "another key and seventh added",
+  "confidence": "high",
+  "reason": "The arpeggio is D-F#-A with C# only as a lower neighbour to D; G natural and the D bass keep it in D major."
+ },
+ {
+  "name": "L015",
+  "verdict": "wrong",
+  "difference": "another key",
+  "confidence": "medium",
+  "reason": "C-Eb-G moves to a long G major chord with B natural, i to V in C minor; A flat is not a key here."
+ },
+ {
+  "name": "L016",
+  "verdict": "wrong",
+  "difference": "another chord and another key",
+  "confidence": "high",
+  "reason": "A belongs to the figure C-A-F over an F bass, so the chord is F major, not A minor."
+ },
+ {
+  "name": "L017",
+  "verdict": "less usual",
+  "difference": "same chord, the local goal taken as the key",
+  "confidence": "medium",
+  "reason": "B-Ab-F resolves to C under Ab and Eb and A flat major continues at once; a brief tonicization rather than a key."
+ },
+ {
+  "name": "L018",
+  "verdict": "wrong",
+  "difference": "another chord and another key",
+  "confidence": "high",
+  "reason": "Bb is a chromatic passing note in the octave line G-A-Bb-B-C-C#-D in G major; no A minor chord over C is present."
+ },
+ {
+  "name": "L019",
+  "verdict": "wrong",
+  "difference": "another key and another chord",
+  "confidence": "high",
+  "reason": "Repeated bare A is the dominant leading to D and A7; nothing supports D as III of B minor."
+ },
+ {
+  "name": "L020",
+  "verdict": "less usual",
+  "difference": "seventh added",
+  "confidence": "medium",
+  "reason": "The scale in A flat passes through G as an ordinary step on the way down, so a chordal seventh is not normally counted."
+ },
+ {
+  "name": "L021",
+  "verdict": "wrong",
+  "difference": "another chord and another key",
+  "confidence": "high",
+  "reason": "D is the start of a turn around C over held F-A, within a long F major tonic."
+ },
+ {
+  "name": "L022",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "A-E-C-A is a complete A minor triad at the moment; the F enters only two beats later."
+ },
+ {
+  "name": "L023",
+  "verdict": "less usual",
+  "difference": "same chord, the local goal taken as the key",
+  "confidence": "medium",
+  "reason": "B-Ab-F moves to C under Ab and Eb between A flat major chords; the key does not really leave A flat."
+ },
+ {
+  "name": "L024",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "medium",
+  "reason": "Held G and Eb are both foreign to F-A-C, and F and A come only later in the run."
+ },
+ {
+  "name": "L025",
+  "verdict": "wrong",
+  "difference": "another key",
+  "confidence": "high",
+  "reason": "C-Eb-G arrives directly from G7 with B natural and the B naturals continue, so it is the tonic of C minor."
+ },
+ {
+  "name": "L026",
+  "verdict": "another hearing",
+  "difference": "another inversion",
+  "confidence": "medium",
+  "reason": "Bb in the bass with A resolving to G, then G in the bass: the chord can be heard from its sounding Bb or from the G that follows."
+ },
+ {
+  "name": "L027",
+  "verdict": "same",
+  "difference": "same chord, key written directly instead of as a tonicized VI",
+  "confidence": "medium",
+  "reason": "C-Eb after G major is ii of B flat in both labels; only the way of naming the key differs."
+ },
+ {
+  "name": "L028",
+  "verdict": "expert questionable",
+  "difference": "another chord and another key",
+  "confidence": "high",
+  "reason": "The notes F#-A-C# are the tonic of F sharp minor between C#7 chords, not the G sharp minor of the expert's ii; the proposed A major is not supported either."
+ },
+ {
+  "name": "L029",
+  "verdict": "same",
+  "difference": "identical label",
+  "confidence": "high",
+  "reason": "F-A-C is VII in G minor in both labels."
+ },
+ {
+  "name": "L030",
+  "verdict": "same",
+  "difference": "same chord, key written directly instead of as a tonicized VI",
+  "confidence": "medium",
+  "reason": "G-Bb-Eb is Eb major over G, IV6 of B flat in both labels."
+ },
+ {
+  "name": "L031",
+  "verdict": "wrong",
+  "difference": "another inversion and seventh added",
+  "confidence": "high",
+  "reason": "B is a passing note in a unison D major line running A-B-C#-D; no tonic seventh chord over A is heard."
+ },
+ {
+  "name": "L032",
+  "verdict": "wrong",
+  "difference": "another key",
+  "confidence": "high",
+  "reason": "Eb-G-Bb is held for bars and moves through Bb7 within E flat major; no C minor cadence or B natural leads to it."
+ },
+ {
+  "name": "L033",
+  "verdict": "wrong",
+  "difference": "another chord and another key",
+  "confidence": "high",
+  "reason": "Eb-G belongs with the preceding C and Eb over an implied A-C-Eb-G leading to F and B flat; Eb is not in a G minor seventh chord."
+ },
+ {
+  "name": "L034",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "F is held under Bb-C-D-E, the dominant over a tonic pedal; there is no A until the next bar resolves it."
+ },
+ {
+  "name": "L035",
+  "verdict": "wrong",
+  "difference": "another key and another chord root",
+  "confidence": "medium",
+  "reason": "Cb-Ab-F-D continues the Bb7 of this bar and goes to Eb, but nothing makes C minor the key."
+ },
+ {
+  "name": "L036",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "The bass is A with G and Eb above, resolving to B flat; this is a leading-tone chord and not Eb over G."
+ },
+ {
+  "name": "L037",
+  "verdict": "same",
+  "difference": "identical label",
+  "confidence": "high",
+  "reason": "E-G#-B is V in A major in both labels."
+ },
+ {
+  "name": "L038",
+  "verdict": "wrong",
+  "difference": "another key",
+  "confidence": "medium",
+  "reason": "C-E-G goes from D minor to F and then A major, the usual VII-III in D minor; no G minor is suggested."
+ },
+ {
+  "name": "L039",
+  "verdict": "wrong",
+  "difference": "another key",
+  "confidence": "high",
+  "reason": "A-B-D#-F# resolves to E over G# within A major; C sharp minor is nowhere prepared."
+ },
+ {
+  "name": "L040",
+  "verdict": "less usual",
+  "difference": "same chord, another key",
+  "confidence": "low",
+  "reason": "Eb-Gb-Ab-C goes to D flat minor, the nearest reference; E flat arrives only through the later Bb7, and its VII would normally be D flat major."
+ },
+ {
+  "name": "L041",
+  "verdict": "wrong",
+  "difference": "another chord and another key",
+  "confidence": "high",
+  "reason": "F-F-A followed by G and C is IV in C major; there is no D for a D minor chord."
+ },
+ {
+  "name": "L042",
+  "verdict": "wrong",
+  "difference": "another chord and another key",
+  "confidence": "high",
+  "reason": "A# lies in a run from F# with F#-A#-C# struck above it straight after; it is the tonic of F sharp, not A#-C#-E-G# in G sharp minor."
+ },
+ {
+  "name": "L043",
+  "verdict": "wrong",
+  "difference": "another key",
+  "confidence": "high",
+  "reason": "C-E-G arrives from G major and goes on to F and G, so it is the tonic of C; E flat major is absent."
+ },
+ {
+  "name": "L044",
+  "verdict": "another hearing",
+  "difference": "another chord, and the tonicized chord taken as the key",
+  "confidence": "medium",
+  "reason": "D#-F#-A is completed by B on the next beat and leads to a long E minor chord, so B7 in E minor is as good as a leading-tone chord of vi."
+ },
+ {
+  "name": "L045",
+  "verdict": "same",
+  "difference": "identical label",
+  "confidence": "high",
+  "reason": "A-C-E is iv in E minor in both labels."
+ },
+ {
+  "name": "L046",
+  "verdict": "wrong",
+  "difference": "another key and a seventh in the bass",
+  "confidence": "medium",
+  "reason": "B-D#-F# over a passing A goes to E minor with G natural, so it is not the dominant of an E major VII, and F sharp minor has not begun."
+ },
+ {
+  "name": "L047",
+  "verdict": "wrong",
+  "difference": "another key and another chord",
+  "confidence": "medium",
+  "reason": "C-E-Gb-A resolves to B flat minor over F; D minor is not reached until much later."
+ },
+ {
+  "name": "L048",
+  "verdict": "wrong",
+  "difference": "another chord and another key",
+  "confidence": "high",
+  "reason": "F is a passing note in a chromatic run from D up to D, all dominant of G; the Eb chord ended before it."
+ },
+ {
+  "name": "L049",
+  "verdict": "wrong",
+  "difference": "another chord and another key",
+  "confidence": "high",
+  "reason": "E is a chromatic passing note in a rising run between F and F, the dominant of B flat."
+ },
+ {
+  "name": "L050",
+  "verdict": "another hearing",
+  "difference": "same chord, another key",
+  "confidence": "medium",
+  "reason": "Eb-G-Bb follows G minor but leads on to B flat and F chords as well as back to G minor, so either relative key can claim it."
+ },
+ {
+  "name": "L051",
+  "verdict": "wrong",
+  "difference": "another chord and another key",
+  "confidence": "high",
+  "reason": "G-B over the held F passes between F major chords in C major; it is not an F chord in A minor."
+ },
+ {
+  "name": "L052",
+  "verdict": "wrong",
+  "difference": "another key",
+  "confidence": "high",
+  "reason": "Eb-G-Bb is approached by Bb7 and returns to A flat; F minor is not suggested."
+ },
+ {
+  "name": "L053",
+  "verdict": "wrong",
+  "difference": "another key",
+  "confidence": "high",
+  "reason": "D-F over a repeated Bb is the tonic of B flat between Eb and Eb; no D7 points to G minor."
+ },
+ {
+  "name": "L054",
+  "verdict": "wrong",
+  "difference": "seventh added",
+  "confidence": "high",
+  "reason": "D-D-F with a running inner voice contains no C at or around the moment, so the seventh has no basis."
+ },
+ {
+  "name": "L055",
+  "verdict": "wrong",
+  "difference": "another chord and another key",
+  "confidence": "high",
+  "reason": "G# leads to A over a C pedal in F major; there is no Eb with F and A here, and B flat does not follow."
+ },
+ {
+  "name": "L056",
+  "verdict": "wrong",
+  "difference": "another chord and another key",
+  "confidence": "high",
+  "reason": "D-F#-A is a root-position D major chord; the B arrives only in the next bar."
+ }
+]

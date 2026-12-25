@@ -378,6 +378,10 @@ fn not_offered(why: &NotOffered, reading: &Label, at: usize, music: Music) -> To
         NotOffered::TooCostly(reason) => {
             Told::new("much less likely than another", reason.trim_end_matches('.'), condition)
         }
+        NotOffered::LeftBehind(why) => {
+            let short = format!("{} has been left behind", words::key(why.key));
+            Told::new(short, words::left_behind(why), condition)
+        }
         NotOffered::LacksMember(member) => {
             let (place, name) = if *member == Unheard::Root { (0, "root") } else { (3, "seventh") };
             let tpc = reading.chord().members().nth(place).unwrap_or(reading.root);

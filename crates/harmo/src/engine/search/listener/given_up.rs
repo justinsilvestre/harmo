@@ -11,6 +11,7 @@
 use super::opening::Stated;
 use super::trace;
 use crate::memory::key::key_set::KeySet;
+use crate::memory::key::left_behind::Established;
 use crate::rules::key::given_up::{KeysLeft, stays_in};
 use crate::rules::key::opening::states_tonic;
 use crate::score::slicing::Slice;
@@ -25,12 +26,15 @@ pub struct KeysHeard {
     cadence: Option<Key>,
     /// The keys that no history holds established any longer, as they left last.
     left: KeySet,
+    /// The keys held established as the slice heard last began, and the cadence that arrived there.
+    pub established: Established,
 }
 
 impl KeysHeard {
     /// Has every history give up the keys that the music leaves at slice `index` for the key of the last cadence, then
     /// hears a cadence that arrives there.
     pub fn give_up<K>(&mut self, stated: &mut [(Stated, K)], (slices, index): (&[Slice], usize)) {
+        let established = keys_established(stated).collect();
         if let Some(cadence) = self.cadence {
             let others = keys_established(stated).filter(|key| key.tonic != cadence.tonic);
             let others: Vec<Key> = others.collect::<KeySet>().iter().collect();
@@ -48,7 +52,9 @@ impl KeysHeard {
             }
         }
         self.note_left(stated);
-        self.cadence = cadence_arriving(stated, &slices[index]).or(self.cadence);
+        let arriving = cadence_arriving(stated, &slices[index]);
+        self.cadence = arriving.or(self.cadence);
+        self.established = Established { keys: established, cadence: arriving };
     }
 
     /// Records the keys that no history holds established any longer after the slice, whether given up here or dropped as

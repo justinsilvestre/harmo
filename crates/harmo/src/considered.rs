@@ -37,7 +37,7 @@ pub enum Step {
     Survives,
     /// The notes of the moment bear it out.
     BorneOut,
-    /// It costs too little more to believe than the cheapest reading to be left out.
+    /// It costs too little more to believe than the cheapest reading to be left out, and its key has not been left behind.
     Offered,
 }
 
@@ -164,7 +164,7 @@ pub fn considered(heard: &Heard, rules: &RuleSet, config: &OfferConfig, asked: &
     let mut rows: Vec<Considered> =
         offering.iter().flat_map(|offering| offered(heard, offering, &paths)).collect();
     if let Some((pool, offering)) = pool.as_deref().zip(offering.as_ref()) {
-        rows.extend(too_costly(heard, offering, &paths));
+        rows.extend(not_listed(heard, offering, &paths));
         add_not_borne_out(heard, (pool, offering), &paths, &mut rows);
     }
     for path in &paths {
@@ -203,13 +203,14 @@ fn offered(heard: &Heard, offering: &Offering, paths: &[Path]) -> Vec<Considered
     offering.offered.iter().zip(tied_groups(heard, &labels)).map(row).collect()
 }
 
-fn too_costly(heard: &Heard, offering: &Offering, paths: &[Path]) -> Vec<Considered> {
-    let row = |(given, reason): &(Given, String)| {
-        let why = Stopped::NotOffered(NotOffered::TooCostly(reason.clone()));
+/// Returns the readings left out beside the others of the list, each with the reason.
+fn not_listed(heard: &Heard, offering: &Offering, paths: &[Path]) -> Vec<Considered> {
+    let row = |(given, why): &(Given, NotOffered)| {
+        let why = Stopped::NotOffered(why.clone());
         let stop = Stop { step: Step::Offered, slice: heard.now(), why };
         given_row(heard, given, paths, (None, Some(stop)))
     };
-    offering.too_costly.iter().map(row).collect()
+    offering.not_listed.iter().map(row).collect()
 }
 
 /// A row for a reading that the states held give: along the path of its own chord in its key where a state holds it, or else
