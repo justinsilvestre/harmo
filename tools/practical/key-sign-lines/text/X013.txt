@@ -1,0 +1,59 @@
+X013: piano-sonatas-beethoven-ludwig-van-op007-1, measure 234, time 701.625 (quarter notes from the start)
+judging point: time 725.625 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: I
+chord to judge: iii in Eb (E-flat major), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op007-1 around 701.625
+--- expert (main)
+m232      694.50   Eb: I [EbM]
+m233      696.00   Eb: V7 [BbMm7]
+m234      700.50   Eb: I [EbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m232 694.002: Ab2 D4
+  m232 694.502: G2 Eb4
+  m232 695.002: F2 F4
+  m232 695.502: Eb2 G4
+  m233 696.002: Bb3 D4
+  m233 696.502: A3 Bb5
+  m233 697.002: Ab3 [Bb5]
+  m233 697.502: F3 [Bb5]
+  m233 698.002: D3 [Bb5]
+  m233 698.502: Bb2 [Bb5]
+  m234 699.002: A2 [Bb5]
+  m234 699.502: Bb2 [Bb5]
+  m234 700.002: Ab2 D4
+  m234 700.502: G2 Eb4
+  m234 701.002: F2 F4
+  m234 701.502: Eb2 G4   <== the moment, at time 701.625, while these notes sound
+  m235 702.002: B2 F4
+  m235 702.502: B3 D5
+  m235 703.002: D4 F5
+  m235 703.502: C4 Eb5
+  m235 704.002: D4 D5
+  m235 704.502: Eb4 C5
+  m236 705.002: G3 Db5
+  m236 705.502: Bb3 Bb4
+  m236 706.002: G3 Db5
+  m236 706.502: Ab3 C5
+  m236 707.002: Bb3 Bb4
+  m236 707.502: C4 Ab4
+  m237 708.002: E3 Bb4
+  m237 708.502: G3 G4
+  m237 709.002: E3 Bb4
+  m237 709.502: F3 Ab4
+  m237 710.002: G3 G4
+  m237 710.502: Ab3 F4
+  m238 711.002: Bb3 Eb4
+  m238 711.502: G3 G4
+  m238 712.002: Bb2 Bb4
+  m238 712.502: Ab3 F4
+  m238 713.002: F3 Ab4
+  m238 713.502: Bb2 D5
+  m239 714.002: Eb3 G3 G4 Eb5
+  m239 715.502: Eb2 Bb2 Eb3 G3 G4
+  m240 717.002: F2 D3 Ab3 F4 [Bb2]
+  m240 718.502: G2 Eb3 Bb3 Eb4 [Bb2]
+  m241 720.002: Ab2 C3 C4
+  m241 721.502: F2 C3 F3 Ab3 Ab4
+  m242 723.002: G2 E3 Bb3 G4 [C3]
+  m242 724.502: Ab2 F3 C4 F4 [C3]   (last onset heard by the judging point)

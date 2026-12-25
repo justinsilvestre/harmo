@@ -1,0 +1,450 @@
+[
+ {
+  "name": "W001",
+  "verdict": "wrong",
+  "difference": "another mode, tonicized key as home key",
+  "confidence": "medium",
+  "reason": "The C7 (C G Bb E) moves to chords with A natural and reaches F major (F A C), never F minor with Ab."
+ },
+ {
+  "name": "W002",
+  "verdict": "same",
+  "difference": "seventh left out",
+  "confidence": "medium",
+  "reason": "C2 E3 are struck and Bb follows half a beat later over the same bass; both labels name the dominant of F."
+ },
+ {
+  "name": "W003",
+  "verdict": "wrong",
+  "difference": "another key, tonic instead of dominant",
+  "confidence": "high",
+  "reason": "F Bb F C with Bb falling to A, then Eb, resolves to Bb: a decorated dominant cadence in B-flat with no sign of F as tonic."
+ },
+ {
+  "name": "W004",
+  "verdict": "another hearing",
+  "difference": "another key, same chord",
+  "confidence": "medium",
+  "reason": "E-G-B follows V7-I in G and moves on to C before D# brings E minor, so it works as a pivot, vi in G or i in E minor."
+ },
+ {
+  "name": "W005",
+  "verdict": "wrong",
+  "difference": "another key, another function",
+  "confidence": "high",
+  "reason": "The D-F#-A arpeggio prolongs the dominant after G; the C natural that comes later only leads back to G, so D is not the key."
+ },
+ {
+  "name": "W006",
+  "verdict": "wrong",
+  "difference": "another chord, root left out",
+  "confidence": "medium",
+  "reason": "C5 sounds with G E Bb and is held into F-A-C, so the chord is a complete C7 over G, not a diminished triad on E."
+ },
+ {
+  "name": "W007",
+  "verdict": "wrong",
+  "difference": "another key, seventh left out",
+  "confidence": "high",
+  "reason": "C G Bb over C, then E and A natural, is a dominant of F; nothing around it makes A-flat the key."
+ },
+ {
+  "name": "W008",
+  "verdict": "wrong",
+  "difference": "another key, another chord",
+  "confidence": "high",
+  "reason": "The G# above Bb and D rises to A over F and then A in D minor, an augmented sixth; no Bb7 leading to E-flat or key of G minor is heard."
+ },
+ {
+  "name": "W009",
+  "verdict": "wrong",
+  "difference": "another key, same chord",
+  "confidence": "high",
+  "reason": "G-B natural-D has just resolved to this closing C-Eb-G, which confirms C minor and not E-flat."
+ },
+ {
+  "name": "W010",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "Bb D D followed by Bb gives the B-flat tonic after V7; there is no G."
+ },
+ {
+  "name": "W011",
+  "verdict": "wrong",
+  "difference": "another key, same chord",
+  "confidence": "high",
+  "reason": "G minor is followed by C-E-G-Bb and F, so it is ii in F; E natural rules out B-flat as the key."
+ },
+ {
+  "name": "W012",
+  "verdict": "wrong",
+  "difference": "another key, seventh added",
+  "confidence": "medium",
+  "reason": "Ab D F C is a dominant of E-flat over Ab, but the music opens and cadences in A-flat, with no F minor around it."
+ },
+ {
+  "name": "W013",
+  "verdict": "another hearing",
+  "difference": "another key, same chord",
+  "confidence": "medium",
+  "reason": "The lone C chord moves straight to E7 with G# and A minor, so it can be heard afterwards as III in A minor as well as the opening tonic C."
+ },
+ {
+  "name": "W014",
+  "verdict": "another hearing",
+  "difference": "another key, same chord",
+  "confidence": "high",
+  "reason": "Bb-D-F comes straight after C and G and passes on through C7 to F; it can be bVII in C or a brief local tonic."
+ },
+ {
+  "name": "W015",
+  "verdict": "another hearing",
+  "difference": "another key, seventh added",
+  "confidence": "medium",
+  "reason": "G B with F just heard (and E as a suspension) goes to C between passages in A minor with E7, so a dominant of III in A minor is as good as V in C."
+ },
+ {
+  "name": "W016",
+  "verdict": "wrong",
+  "difference": "another key, another chord",
+  "confidence": "high",
+  "reason": "B natural sounds with D F Ab and leads to C minor; in E-flat the chord would not hold B natural."
+ },
+ {
+  "name": "W017",
+  "verdict": "wrong",
+  "difference": "another chord, minor dominant",
+  "confidence": "high",
+  "reason": "G C F D resolves C to B natural, so it is the dominant seventh of C; no Bb is present."
+ },
+ {
+  "name": "W018",
+  "verdict": "wrong",
+  "difference": "another inversion and mode",
+  "confidence": "medium",
+  "reason": "C-Eb-G stands over a repeated low G2 in C minor; Eb3 is only a figure note, and nothing suggests C major."
+ },
+ {
+  "name": "W019",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "F D A D is D minor in first inversion; there is no B for a diminished triad on B."
+ },
+ {
+  "name": "W020",
+  "verdict": "wrong",
+  "difference": "another key, same chord",
+  "confidence": "high",
+  "reason": "C#-E# is the dominant in a passage that stays and cadences in F-sharp minor, with no A major around it."
+ },
+ {
+  "name": "W021",
+  "verdict": "same",
+  "difference": "seventh added",
+  "confidence": "medium",
+  "reason": "Bb F Ab C Eb, with C falling to D, leads to Eb7; Ab is sounding, so V7/V only spells out the same secondary dominant."
+ },
+ {
+  "name": "W022",
+  "verdict": "wrong",
+  "difference": "another chord, another mode",
+  "confidence": "high",
+  "reason": "D F F Bb is a B-flat triad over D; G arrives only half a beat later with E in the bass, and Ab follows."
+ },
+ {
+  "name": "W023",
+  "verdict": "wrong",
+  "difference": "another key, same chord",
+  "confidence": "high",
+  "reason": "F# A# C# resolves to B D F# as the dominant of B minor; G natural soon after excludes A major."
+ },
+ {
+  "name": "W024",
+  "verdict": "wrong",
+  "difference": "another key, another chord",
+  "confidence": "high",
+  "reason": "G E Bb C is C7 over G resolving to F-A-C; there is no F or A in it, and Bb is foreign to C."
+ },
+ {
+  "name": "W025",
+  "verdict": "wrong",
+  "difference": "another key, another chord",
+  "confidence": "high",
+  "reason": "G Eb Db F resolves to Ab-C-Eb as a dominant of A-flat; there is no C at the moment for a C minor chord."
+ },
+ {
+  "name": "W026",
+  "verdict": "wrong",
+  "difference": "another key, same chord",
+  "confidence": "high",
+  "reason": "C E G lies between G chords in the opening G major phrase; the A minor turn with G# comes only two bars later."
+ },
+ {
+  "name": "W027",
+  "verdict": "less usual",
+  "difference": "another key, seventh left out",
+  "confidence": "medium",
+  "reason": "B E G# D has its seventh D struck, resolving to C; A minor is a fair key, but the plain 6/4 figure hides the seventh."
+ },
+ {
+  "name": "W028",
+  "verdict": "wrong",
+  "difference": "another key, another chord",
+  "confidence": "high",
+  "reason": "C E D F# is dominant harmony in G resolving to B-D-G; there is no E minor seventh chord on D."
+ },
+ {
+  "name": "W029",
+  "verdict": "wrong",
+  "difference": "another key, same chord",
+  "confidence": "medium",
+  "reason": "The opening C goes to G and so stands as tonic; the A chord with C# and D minor come only after C has been set."
+ },
+ {
+  "name": "W030",
+  "verdict": "another hearing",
+  "difference": "another key, same chord",
+  "confidence": "high",
+  "reason": "D# B F# B resolves to E minor within a G major chorale; it can be a passing V/vi in G or the start of a phrase in E minor."
+ },
+ {
+  "name": "W031",
+  "verdict": "wrong",
+  "difference": "another chord, added note",
+  "confidence": "medium",
+  "reason": "Only E and B sound, after two bars of E-G-B; C# comes with the next bar and its A#, as the harmony changes."
+ },
+ {
+  "name": "W032",
+  "verdict": "wrong",
+  "difference": "another key, another inversion",
+  "confidence": "high",
+  "reason": "The repeated D belongs to G-B-D over B in a G major passage with F#; nothing points to C as key."
+ },
+ {
+  "name": "W033",
+  "verdict": "wrong",
+  "difference": "another key, another chord",
+  "confidence": "high",
+  "reason": "F Ab F C is an F minor triad, iv before the cadential 6/4 in C minor; there is no D for a diminished triad."
+ },
+ {
+  "name": "W034",
+  "verdict": "less usual",
+  "difference": "another key, seventh left out",
+  "confidence": "medium",
+  "reason": "D over F# can be the Neapolitan in C# half a beat earlier, but C natural now sounds and the chord resolves to G as D7."
+ },
+ {
+  "name": "W035",
+  "verdict": "another hearing",
+  "difference": "another key, same chord",
+  "confidence": "medium",
+  "reason": "A C E comes from E7 but goes straight to C7 over G and F, so it is a pivot, i in A minor or iii in F."
+ },
+ {
+  "name": "W036",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "A in the bass follows the E major dominant and is the tonic; G and Bb later colour A into A7 going to D minor."
+ },
+ {
+  "name": "W037",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "F Bb F Db is a B-flat minor chord over F; Bb sounds and there is no Ab."
+ },
+ {
+  "name": "W038",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "F A C is F major, IV of C; an A minor chord would need E."
+ },
+ {
+  "name": "W039",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "Eb G G Bb is E-flat major in root position; there is no F or D at the moment."
+ },
+ {
+  "name": "W040",
+  "verdict": "another hearing",
+  "difference": "another key, same chord",
+  "confidence": "medium",
+  "reason": "G and D over the preceding D minor chord lead on through Bb and G minor to F# and a G cadence, so D minor can be v in G or still i in D."
+ },
+ {
+  "name": "W041",
+  "verdict": "same",
+  "difference": "identical label",
+  "confidence": "high",
+  "reason": "The reading is the expert's label; E# B D# with G# just heard fits it."
+ },
+ {
+  "name": "W042",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "A in the bass and B above it are passing notes between G#-E-D and B-E-G#; there is no F# minor seventh chord."
+ },
+ {
+  "name": "W043",
+  "verdict": "wrong",
+  "difference": "another key, another chord",
+  "confidence": "high",
+  "reason": "E G E C is C major over E, followed by E7 with G# and A minor; no B sounds and E minor has gone."
+ },
+ {
+  "name": "W044",
+  "verdict": "less usual",
+  "difference": "another inversion",
+  "confidence": "medium",
+  "reason": "B4 is just one note of an unaccompanied E7 arpeggio begun over E4; most would not call each new low note a bass."
+ },
+ {
+  "name": "W045",
+  "verdict": "wrong",
+  "difference": "another key, same chord",
+  "confidence": "medium",
+  "reason": "A C# E is reached by its dominant E7 and closes the modulation; no D minor follows to make it V/ii in C."
+ },
+ {
+  "name": "W046",
+  "verdict": "wrong",
+  "difference": "another key, same chord",
+  "confidence": "high",
+  "reason": "F A follows E G Bb as the tonic of F, and the music turns to D minor with B natural and C#; Bb arrives only a bar later."
+ },
+ {
+  "name": "W047",
+  "verdict": "wrong",
+  "difference": "another chord, seventh added",
+  "confidence": "low",
+  "reason": "A lone line moves A-Bb-C as passing motion around F harmony; nothing shows a B-flat chord with A as its seventh."
+ },
+ {
+  "name": "W048",
+  "verdict": "same",
+  "difference": "identical label",
+  "confidence": "high",
+  "reason": "The reading is the expert's label; C G C E fits it."
+ },
+ {
+  "name": "W049",
+  "verdict": "same",
+  "difference": "identical label",
+  "confidence": "high",
+  "reason": "The reading is the expert's label; Bb D F fits it."
+ },
+ {
+  "name": "W050",
+  "verdict": "wrong",
+  "difference": "another key, same chord",
+  "confidence": "high",
+  "reason": "F A C resolves to Bb-D-F and alternates with it as the dominant of B-flat; E-flat is never the key."
+ },
+ {
+  "name": "W051",
+  "verdict": "another hearing",
+  "difference": "cadential 6/4 read as dominant",
+  "confidence": "medium",
+  "reason": "Eb G over Bb resolves to D and Ab over the same Bb, so the bar can be heard as a decorated dominant, though the seventh comes only in the next bar."
+ },
+ {
+  "name": "W052",
+  "verdict": "wrong",
+  "difference": "another key, another chord",
+  "confidence": "high",
+  "reason": "Bb F with Eb falling to D is a suspended B-flat dominant going to E-flat; it is not an E-flat chord in F minor."
+ },
+ {
+  "name": "W053",
+  "verdict": "same",
+  "difference": "identical label",
+  "confidence": "high",
+  "reason": "The reading is the expert's label; E G# B fits it."
+ },
+ {
+  "name": "W054",
+  "verdict": "wrong",
+  "difference": "another key, another chord",
+  "confidence": "medium",
+  "reason": "A# E G C# with G natural goes to E over B in E major; F# is at most passing or a resolution, and B is not the key."
+ },
+ {
+  "name": "W055",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "D B F B is a diminished triad on B; there is no A for a D minor chord."
+ },
+ {
+  "name": "W056",
+  "verdict": "another hearing",
+  "difference": "another key, same chord",
+  "confidence": "high",
+  "reason": "C E A C follows the opening A minor chord and precedes the G major cadence, so it is the pivot, i6 in A minor or ii6 in G."
+ },
+ {
+  "name": "W057",
+  "verdict": "less usual",
+  "difference": "another key, same chord",
+  "confidence": "medium",
+  "reason": "The long E-G#-B leads to a theme in A major with C#, so it is best heard as a dominant of A, though C is the main key."
+ },
+ {
+  "name": "W058",
+  "verdict": "same",
+  "difference": "identical label",
+  "confidence": "high",
+  "reason": "The reading is the expert's label; F F A C fits it."
+ },
+ {
+  "name": "W059",
+  "verdict": "less usual",
+  "difference": "root left out, ninth added",
+  "confidence": "medium",
+  "reason": "A C Eb G do sound in turn, but F2 falls on the beat just before and G is a passing note, so F7 going to Bb is the usual reading."
+ },
+ {
+  "name": "W060",
+  "verdict": "wrong",
+  "difference": "another key, another chord",
+  "confidence": "high",
+  "reason": "Ab C F is F minor over Ab leading to Gb; G major has already gone."
+ },
+ {
+  "name": "W061",
+  "verdict": "less usual",
+  "difference": "another key, another chord",
+  "confidence": "low",
+  "reason": "E and G# over G# can spell E major over G#, but A4 C# E have just sounded over a dominant pedal in C# minor, before G# minor is settled."
+ },
+ {
+  "name": "W062",
+  "verdict": "wrong",
+  "difference": "another key, same chord",
+  "confidence": "high",
+  "reason": "F# A C comes from G major and goes through G# B D F to A minor; no C minor or G as its dominant is prepared."
+ },
+ {
+  "name": "W063",
+  "verdict": "wrong",
+  "difference": "another mode, tonicized key as home key",
+  "confidence": "medium",
+  "reason": "G E Bb Db resolves to F-Ab-C, which is F minor, and is one step of a rising sequence; F major is not heard."
+ },
+ {
+  "name": "W064",
+  "verdict": "wrong",
+  "difference": "another inversion, seventh added",
+  "confidence": "medium",
+  "reason": "D F Bb with the upper notes doubled is a plain B-flat triad; Ab enters only in the next bar, and the bass is not D."
+ }
+]

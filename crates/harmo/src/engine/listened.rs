@@ -5,7 +5,27 @@
 
 use crate::heard::lagged_slice;
 use crate::score::slicing::Slice;
+use std::cell::Cell;
 use std::sync::atomic::{AtomicU32, Ordering};
+
+thread_local! {
+    /// The last slice that a rule has examined on this thread since `Listened::take_examined` read it.
+    static EXAMINED: Cell<usize> = const { Cell::new(0) };
+}
+
+/// Notes that a rule has examined the music through `slice`, where the rule holds no `Layers` to record it in. The
+/// search, which runs on one thread, adds it to its own record once the slice it is at has been searched.
+pub fn examined(slice: usize) {
+    EXAMINED.with(|last| last.set(last.get().max(slice)));
+}
+
+/// Returns what `f` returns, leaving out of the record what the rules examine in it, as where a trace asks them again.
+pub fn unrecorded<T>(f: impl FnOnce() -> T) -> T {
+    let before = EXAMINED.with(Cell::get);
+    let found = f();
+    EXAMINED.with(|last| last.set(before));
+    found
+}
 
 /// For each slice searched, the last slice that any rule had listened to once the states after it were formed.
 #[derive(Debug, Default)]
@@ -31,6 +51,12 @@ impl Listened {
         if let Some(through) = self.through.last() {
             through.fetch_max(slice as u32, Ordering::Relaxed);
         }
+    }
+
+    /// Records what the rules have examined on this thread since this was last called (`examined`), for the slice begun
+    /// last; before the first slice is begun, it only forgets it.
+    pub fn take_examined(&self) {
+        self.extend(EXAMINED.with(Cell::take));
     }
 
     /// Records that a rule judging the slice begun last listened for `look_ahead` quarter notes after its start.

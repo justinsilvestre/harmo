@@ -1,0 +1,361 @@
+[
+ {
+  "name": "X001",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-18",
+  "time": 136.0,
+  "measure": "35",
+  "judging_point": 160.0,
+  "experts": [
+   "d: i"
+  ],
+  "chord": "i7 in d (D minor), as a Roman numeral"
+ },
+ {
+  "name": "X002",
+  "piece": "textbooks-rimsky-korsakov-nicolai-practical-manual-of-harmony-23a",
+  "time": 10.0,
+  "measure": "3",
+  "judging_point": 34.0,
+  "experts": [
+   "E: I"
+  ],
+  "chord": "I in E (E major), as a Roman numeral"
+ },
+ {
+  "name": "X003",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "time": 39.0,
+  "measure": "10",
+  "judging_point": 63.0,
+  "experts": [
+   "Bb: V6",
+   "Bb: V6"
+  ],
+  "chord": "vi43 in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "X004",
+  "piece": "textbooks-rimsky-korsakov-nicolai-practical-manual-of-harmony-23a",
+  "time": 8.0,
+  "measure": "3",
+  "judging_point": 32.0,
+  "experts": [
+   "C: V7/III"
+  ],
+  "chord": "viio6 in a (A minor), as a Roman numeral"
+ },
+ {
+  "name": "X005",
+  "piece": "keyboard-other-chopin-frederic-etudes-op-10-12",
+  "time": 309.75,
+  "measure": "78",
+  "judging_point": 333.75,
+  "experts": [
+   "c: iv64"
+  ],
+  "chord": "viiø2/VII in f (F minor), as a Roman numeral"
+ },
+ {
+  "name": "X006",
+  "piece": "openscore-liedercorpus-mayer-emilie-3-lieder-op-7-1-du-bist-wie-eine-blume",
+  "time": 85.75,
+  "measure": "22",
+  "judging_point": 109.75,
+  "experts": [
+   "A: V43"
+  ],
+  "chord": "viio64 in a (A minor), as a Roman numeral"
+ },
+ {
+  "name": "X007",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "time": 927.5,
+  "measure": "342",
+  "judging_point": 951.5,
+  "experts": [
+   "Bb: V7",
+   "Bb: V"
+  ],
+  "chord": "viio/vi in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "X008",
+  "piece": "openscore-liedercorpus-hensel-fanny-mendelssohn-6-lieder-op-1-2-wanderlied",
+  "time": 36.5,
+  "measure": "19",
+  "judging_point": 60.5,
+  "experts": [
+   "D: V7"
+  ],
+  "chord": "viio64 in D (D major), as a Roman numeral"
+ },
+ {
+  "name": "X009",
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-16",
+  "time": 75.0,
+  "measure": "19",
+  "judging_point": 99.0,
+  "experts": [
+   "g: I"
+  ],
+  "chord": "V in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "X010",
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k179",
+  "time": 364.25,
+  "measure": "122",
+  "judging_point": 388.25,
+  "experts": [
+   "C: I6",
+   "C: I6"
+  ],
+  "chord": "iv64 in e (E minor), as a Roman numeral"
+ },
+ {
+  "name": "X011",
+  "piece": "textbooks-rimsky-korsakov-nicolai-practical-manual-of-harmony-23a",
+  "time": 8.0,
+  "measure": "3",
+  "judging_point": 32.0,
+  "experts": [
+   "C: V7/III"
+  ],
+  "chord": "I43 in E (E major), as a Roman numeral"
+ },
+ {
+  "name": "X012",
+  "piece": "openscore-liedercorpus-mayer-emilie-3-lieder-op-7-1-du-bist-wie-eine-blume",
+  "time": 87.375,
+  "measure": "22",
+  "judging_point": 111.375,
+  "experts": [
+   "A: V43"
+  ],
+  "chord": "viio64 in A (A major), as a Roman numeral"
+ },
+ {
+  "name": "X013",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op007-1",
+  "time": 701.625,
+  "measure": "234",
+  "judging_point": 725.625,
+  "experts": [
+   "Eb: I"
+  ],
+  "chord": "iii in Eb (E-flat major), as a Roman numeral"
+ },
+ {
+  "name": "X014",
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "time": 925.0,
+  "measure": "340",
+  "judging_point": 949.0,
+  "experts": [
+   "Bb: V7",
+   "Bb: V"
+  ],
+  "chord": "III in d (D minor), as a Roman numeral"
+ },
+ {
+  "name": "X015",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op031-no3-1",
+  "time": 490.5,
+  "measure": "164",
+  "judging_point": 514.5,
+  "experts": [
+   "Eb: V7"
+  ],
+  "chord": "iio6 in c (C minor), as a Roman numeral"
+ },
+ {
+  "name": "X016",
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-04",
+  "time": 229.5,
+  "measure": "39",
+  "judging_point": 253.5,
+  "experts": [
+   "c#: iv64"
+  ],
+  "chord": "VI6 in c# (C-sharp minor), as a Roman numeral"
+ },
+ {
+  "name": "X017",
+  "piece": "variations-and-grounds-bach-johann-sebastian-partita-no2-bwv1004-5-chaconne",
+  "time": 60.0,
+  "measure": "20",
+  "judging_point": 84.0,
+  "experts": [
+   "d: i"
+  ],
+  "chord": "V64 in d (D minor), as a Roman numeral"
+ },
+ {
+  "name": "X018",
+  "piece": "openscore-liedercorpus-schubert-franz-schwanengesang-d-957-07-abschied",
+  "time": 492.5,
+  "measure": "124",
+  "judging_point": 516.5,
+  "experts": [
+   "f: i"
+  ],
+  "chord": "III+ in f (F minor), as a Roman numeral"
+ },
+ {
+  "name": "X019",
+  "piece": "quartets-haydn-franz-joseph-op20-no6-1",
+  "time": 458.5,
+  "measure": "153",
+  "judging_point": 482.5,
+  "experts": [
+   "A: I"
+  ],
+  "chord": "V in D (D major), as a Roman numeral"
+ },
+ {
+  "name": "X020",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-3-16",
+  "time": 258.0,
+  "measure": "65",
+  "judging_point": 282.0,
+  "experts": [
+   "a: iio6"
+  ],
+  "chord": "VII64 in a (A minor), as a Roman numeral"
+ },
+ {
+  "name": "X021",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op081a-les-adieux-1",
+  "time": 224.0,
+  "measure": "65",
+  "judging_point": 248.0,
+  "experts": [
+   "Bb: I"
+  ],
+  "chord": "i64 in g (G minor), as a Roman numeral"
+ },
+ {
+  "name": "X022",
+  "piece": "quartets-beethoven-ludwig-van-op135-4",
+  "time": 348.125,
+  "measure": "81",
+  "judging_point": 372.125,
+  "experts": [
+   "A: #vo7"
+  ],
+  "chord": "viio in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "X023",
+  "piece": "textbooks-rimsky-korsakov-nicolai-practical-manual-of-harmony-23a",
+  "time": 10.0,
+  "measure": "3",
+  "judging_point": 34.0,
+  "experts": [
+   "E: I"
+  ],
+  "chord": "I7 in E (E major), as a Roman numeral"
+ },
+ {
+  "name": "X024",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k281-3",
+  "time": 143.5,
+  "measure": "36",
+  "judging_point": 167.5,
+  "experts": [
+   "F: ii6",
+   "F: ii6"
+  ],
+  "chord": "I7 in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "X025",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k280-3",
+  "time": 48.5,
+  "measure": "33",
+  "judging_point": 72.5,
+  "experts": [
+   "C: V",
+   "C: V"
+  ],
+  "chord": "VI64 in e (E minor), as a Roman numeral"
+ },
+ {
+  "name": "X026",
+  "piece": "early-choral-bach-johann-sebastian-chorales-270",
+  "time": 33.0,
+  "measure": "10",
+  "judging_point": 57.0,
+  "experts": [
+   "G: vi"
+  ],
+  "chord": "I65 in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "X027",
+  "piece": "quartets-beethoven-ludwig-van-op135-4",
+  "time": 503.0,
+  "measure": "120",
+  "judging_point": 527.0,
+  "experts": [
+   "D: I64"
+  ],
+  "chord": "IV64 in A (A major), as a Roman numeral"
+ },
+ {
+  "name": "X028",
+  "piece": "variations-and-grounds-bach-johann-sebastian-partita-no2-bwv1004-5-chaconne",
+  "time": 459.25,
+  "measure": "153",
+  "judging_point": 483.25,
+  "experts": [
+   "D: V6"
+  ],
+  "chord": "V64 in D (D major), as a Roman numeral"
+ },
+ {
+  "name": "X029",
+  "piece": "keyboard-other-chopin-frederic-etudes-op-10-12",
+  "time": 306.25,
+  "measure": "77",
+  "judging_point": 330.25,
+  "experts": [
+   "c: V7/iv"
+  ],
+  "chord": "I+6 in Ab (A-flat major), as a Roman numeral"
+ },
+ {
+  "name": "X030",
+  "piece": "quartets-haydn-franz-joseph-op20-no2-4",
+  "time": 301.5,
+  "measure": "101",
+  "judging_point": 325.5,
+  "experts": [
+   "F: IV"
+  ],
+  "chord": "i43 in d (D minor), as a Roman numeral"
+ },
+ {
+  "name": "X031",
+  "piece": "quartets-haydn-franz-joseph-op20-no4-4",
+  "time": 45.0,
+  "measure": "12",
+  "judging_point": 69.0,
+  "experts": [
+   "D: I"
+  ],
+  "chord": "i65 in f# (F-sharp minor), as a Roman numeral"
+ },
+ {
+  "name": "X032",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k281-3",
+  "time": 523.375,
+  "measure": "131",
+  "judging_point": 547.375,
+  "experts": [
+   "Bb: I6",
+   "Bb: I6"
+  ],
+  "chord": "V6/III in c (C minor), as a Roman numeral"
+ }
+]

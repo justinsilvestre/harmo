@@ -24,6 +24,8 @@ pub enum Admitted {
     InScale,
     /// The chord is a chord of the key held too, a common chord.
     CommonChord,
+    /// The chord is an augmented sixth leading to the dominant of its key.
+    AugmentedSixth,
     /// A unit test switched off the rule that did not admit it.
     #[cfg(test)]
     SwitchedOff,

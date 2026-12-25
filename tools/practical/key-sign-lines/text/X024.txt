@@ -1,0 +1,84 @@
+X024: piano-sonatas-mozart-wolfgang-amadeus-k281-3, measure 36, time 143.5 (quarter notes from the start)
+judging point: time 167.5 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: ii6 | F: ii6
+chord to judge: I7 in F (F major), as a Roman numeral
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k281-3 around 143.5
+--- expert (main)
+m34       136.00   F: ii6 [Gm]
+m34       137.00   F: V [CM]
+m35       138.00   F: I6 [FM]
+m36       142.00   F: ii6 [Gm]
+--- expert (DT)
+m34       136.00   F: ii6 [Gm]
+m34       137.00   F: V [CM]
+m35       138.00   F: I6 [FM]
+m36       142.00   F: ii6 [Gm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m34 135.5: A5 [D5]
+  m34 136: Bb4 A5
+  m34 136.5: G5 [Bb4]
+  m34 137: C5 F5
+  m34 137.5: E5 [C5]
+  m35 138: A4
+  m35 138.333: C6 [A4]
+  m35 138.667: Bb5 [A4 C6]
+  m35 139: A5
+  m35 139.333: A5
+  m35 139.667: G5 [A5]
+  m35 140: F5
+  m35 140.333: F5
+  m35 140.667: Eb5 [F5]
+  m35 141: D5
+  m35 141.333: D5
+  m35 141.667: C#5 [D5]
+  m36 142: Bb4 D5
+  m36 142.5: E5 [Bb4]
+  m36 143: F5
+  m36 143.5: F#5   <== the moment
+  m36 144: G5
+  m36 144.5: F#4 A5
+  m36 145: G4 Bb5
+  m36 145.5: A4 C6
+  m37 146: Bb4 D6
+  m37 146.5: C5 E6
+  m37 147: D5 F6
+  m37 147.5: C#5 E6
+  m37 148: D5 F6
+  m37 148.5: C#5 E6
+  m37 149: D5 F6
+  m37 149.5: C#5 E6
+  m38 150: D5 F6
+  m38 150.5: D6 [D5]
+  m38 151: Bb3 F4 Bb5
+  m38 151.5: G5 [Bb3 F4]
+  m38 152: C4 G5 [F4]
+  m38 153: E4 [C4 G5]
+  m39 154: F4 F5
+  m39 154.5: C5 [F5]
+  m39 155: A4 Eb5
+  m39 155.5: F4 [Eb5]
+  m39 156: A4 [Eb5]
+  m39 156.5: F4 [Eb5]
+  m39 157: A4 [Eb5]
+  m39 157.5: F4 [Eb5]
+  m40 158: Bb4 D5
+  m40 158.5: F4 [D5]
+  m40 159: G4 Bb4 E5
+  m40 159.5: F4 [Bb4 E5]
+  m40 160: G4 [Bb4 E5]
+  m40 160.5: F4 [Bb4 E5]
+  m40 161: G4 [Bb4 E5]
+  m40 161.5: F4 [Bb4 E5]
+  m41 162: A4 F5
+  m41 162.5: F4 [F5]
+  m41 163: A4 C5 Eb5
+  m41 163.5: F4 [C5 Eb5]
+  m41 164: A4 [C5 Eb5]
+  m41 164.5: F4 [C5 Eb5]
+  m41 165: A4 [C5 Eb5]
+  m41 165.5: F4 [C5 Eb5]
+  m42 166: Bb4 D5
+  m42 166.5: F4 [D5]
+  m42 167: G4 Bb4 E5
+  m42 167.5: F4 [Bb4 E5]   (last onset heard by the judging point)

@@ -1,0 +1,139 @@
+U003: variations-and-grounds-beethoven-ludwig-van-woo-68, measure 150, time 596 (quarter notes from the start)
+judging point: time 620 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: I | C: I
+chord to judge: I65 in C (C major), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-68 around 596
+--- expert (main)
+m149      589.50   C: I [CM]
+m149      592.50   C: V [GM]
+m150      593.50   C: I [CM]
+--- expert (B)
+m149      589.50   C: I [CM]
+m149      592.50   C: V [GM]
+m150      593.50   C: I [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m148 588: C5 [B3 D4]
+  m148 588.25: B4 [B3 D4]
+  m148 588.5: G3 B3 A4
+  m148 588.75: G4 [G3 B3]
+  m148 589: A4 [G3 B3]
+  m148 589.25: F4 [G3 B3]
+  m149 589.5: C3 C4 E4
+  m149 589.75: G4 [C3 C4]
+  m149 590: F4 [C3 C4]
+  m149 590.25: E4 [C3 C4]
+  m149 590.5: D4
+  m149 590.75: C4
+  m149 591: B3
+  m149 591.25: A3
+  m149 591.5: G3
+  m149 591.75: C4
+  m149 592: B3
+  m149 592.25: A3
+  m149 592.5: G3
+  m149 592.75: F3
+  m149 593: E3
+  m149 593.25: D3
+  m150 593.5: C3 E3
+  m150 594: E6 [C3 E3]
+  m150 594.25: D#6 [C3 E3]
+  m150 594.5: E6 [C3 E3]
+  m150 594.75: D#6 [C3 E3]
+  m150 595: E6 [C3 E3]
+  m150 595.25: D3 F3 D#6
+  m150 595.5: E3 G3 E6
+  m150 595.75: D6 [E3 G3]
+  m150 596: C6 [E3 G3]   <== the moment
+  m150 596.25: B5 [E3 G3]
+  m150 596.5: C3 E3 A5
+  m150 596.75: G5 [C3 E3]
+  m150 597: F5 [C3 E3]
+  m150 597.25: E5 [C3 E3]
+  m151 597.5: F2 D5
+  m151 598: A5 [F2]
+  m151 598.25: G#5 [F2]
+  m151 598.5: A5 [F2]
+  m151 598.75: G#5 [F2]
+  m151 599: A5 [F2]
+  m151 599.25: G2 G#5
+  m151 599.5: A2 A5
+  m151 599.75: G5 [A2]
+  m151 600: F5 [A2]
+  m151 600.25: E5 [A2]
+  m151 600.5: F#2 D5
+  m151 600.75: C5 [F#2]
+  m151 601: B4 [F#2]
+  m151 601.25: A4 [F#2]
+  m152 601.5: G2 C3 E3 G4
+  m152 601.75: C5 [G2 C3 E3]
+  m152 602: B4 [G2 C3 E3]
+  m152 602.25: A4 [G2 C3 E3]
+  m152 602.5: G4
+  m152 602.75: F4
+  m152 603: E4
+  m152 603.25: D4
+  m152 603.5: G2 D3 F3 C4
+  m152 603.75: B3 [G2 D3 F3]
+  m152 604: A3 [G2 D3 F3]
+  m152 604.25: G3 [G2 D3 F3]
+  m152 604.5: F#3
+  m152 604.75: G3
+  m152 605: A3
+  m152 605.25: B3
+  m153 605.5: C4
+  m153 605.75: G3
+  m153 606: E3
+  m153 606.25: G3
+  m153 606.5: E3
+  m153 606.75: C3
+  m153 607: G2
+  m153 607.25: E2
+  m153 607.5: C2
+  m153 608: F#4
+  m153 608.25: G4
+  m153 608.5: F#4
+  m153 608.75: G4
+  m153 609: F#4
+  m153 609.25: G4
+  m154 609.5: B4 D5
+  m154 610: G3 [B4 D5]
+  m154 610.25: F#3 [B4 D5]
+  m154 610.5: G3 [B4 D5]
+  m154 610.75: F3 [B4 D5]
+  m154 611: E3 [B4 D5]
+  m154 611.25: D3 C5 E5
+  m154 611.5: C3 D5 F5
+  m154 611.75: B2 [D5 F5]
+  m154 612: A2 [D5 F5]
+  m154 612.25: G2 [D5 F5]
+  m154 612.5: F#2 B4 D5
+  m154 612.75: G2 [B4 D5]
+  m154 613: A2 [B4 D5]
+  m154 613.25: G2 [B4 D5]
+  m155 613.5: C5 E5
+  m155 614: G3 [C5 E5]
+  m155 614.25: F#3 [C5 E5]
+  m155 614.5: G3 [C5 E5]
+  m155 614.75: F3 [C5 E5]
+  m155 615: E3 [C5 E5]
+  m155 615.25: D3 D5 F5
+  m155 615.5: C3 E5 G5
+  m155 615.75: B2 [E5 G5]
+  m155 616: A2 [E5 G5]
+  m155 616.25: G2 [E5 G5]
+  m155 616.5: F#2 C5 E5
+  m155 616.75: G2 [C5 E5]
+  m155 617: A2 [C5 E5]
+  m155 617.25: G2 [C5 E5]
+  m156 617.5: B4 D5 B5
+  m156 617.75: G3 [B4 D5 B5]
+  m156 618: F3 [B4 D5 B5]
+  m156 618.25: E3 [B4 D5 B5]
+  m156 618.5: D3 C5 E5 C6
+  m156 618.75: C3 [C5 E5 C6]
+  m156 619: B2 [C5 E5 C6]
+  m156 619.25: A2 [C5 E5 C6]
+  m156 619.5: G2 D5 F5 D6
+  m156 619.75: G2 [D5 F5 D6]
+  m156 620: F2 [D5 F5 D6]   (last onset heard by the judging point)

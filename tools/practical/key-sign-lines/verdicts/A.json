@@ -1,0 +1,226 @@
+[
+ {
+  "name": "X001",
+  "verdict": "wrong",
+  "difference": "seventh added",
+  "confidence": "high",
+  "reason": "Only D3 and D4 sound, then D-F-A at 139-140; no C sounds with this chord, and C arrives only with the later A minor and C chords."
+ },
+ {
+  "name": "X002",
+  "verdict": "same",
+  "difference": "none: the same label",
+  "confidence": "high",
+  "reason": "E4 G#4 B4 E5 is a plain E major triad after B7; the reading is identical to the expert's."
+ },
+ {
+  "name": "X003",
+  "verdict": "wrong",
+  "difference": "another chord and another key",
+  "confidence": "high",
+  "reason": "A3 C5 then F4 is F major over A between Bb chords, with Eb just before and after; no D sounds, and Bb major is clear."
+ },
+ {
+  "name": "X004",
+  "verdict": "wrong",
+  "difference": "another chord and another key",
+  "confidence": "high",
+  "reason": "B A B D# is B7 without its fifth and resolves to E major; viio6 in A minor needs G# and D natural, and D# contradicts it."
+ },
+ {
+  "name": "X005",
+  "verdict": "wrong",
+  "difference": "another chord and another key",
+  "confidence": "medium",
+  "reason": "F Ab C sounds over an F-C bass figure; D5 enters only afterwards in place of C5 and leads to C major, so nothing points to E-flat (VII of F minor)."
+ },
+ {
+  "name": "X006",
+  "verdict": "wrong",
+  "difference": "dominant's root left out, bass and mode changed",
+  "confidence": "high",
+  "reason": "E4 sounds at the moment and throughout the bar with G# B D, over a beat bass of B2; this is E7 in A major, not a diminished triad on D in A minor."
+ },
+ {
+  "name": "X007",
+  "verdict": "wrong",
+  "difference": "another chord and another key",
+  "confidence": "high",
+  "reason": "B5 is a passing note in a chromatic scale rising from a held F2 to a trill on C; no C#-E-G harmony is formed, and Bb major is prolonged."
+ },
+ {
+  "name": "X008",
+  "verdict": "less usual",
+  "difference": "dominant's root left out, another bass",
+  "confidence": "medium",
+  "reason": "The bar's arpeggio does spell C# E G without A until 37.83, but it continues the A7 begun over A2 in the bar before; G4 is only an arpeggio note, not a real bass."
+ },
+ {
+  "name": "X009",
+  "verdict": "wrong",
+  "difference": "same chord, another key",
+  "confidence": "high",
+  "reason": "G-D-G-B is the closing major tonic after F#-A-C-Eb over a G pedal in G minor; the music stops there with no move to C."
+ },
+ {
+  "name": "X010",
+  "verdict": "wrong",
+  "difference": "another chord and another key",
+  "confidence": "high",
+  "reason": "E in the bass with C5 and repeated G4 is C major in first inversion; A4 is only a passing neighbour, and nothing suggests E minor."
+ },
+ {
+  "name": "X011",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "B A B D# contains neither E nor G#; it is B7, which resolves to the E major chord at 10."
+ },
+ {
+  "name": "X012",
+  "verdict": "wrong",
+  "difference": "dominant's root left out, another bass",
+  "confidence": "high",
+  "reason": "E3 is struck with G#4 at the moment and E is in every arpeggio of the bar with B and D; the chord is E7, and D is not its bass."
+ },
+ {
+  "name": "X013",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "Eb2 with G4 follows the dominant and is the tonic arrival; Eb is the bass and neither Bb nor D sounds with it."
+ },
+ {
+  "name": "X014",
+  "verdict": "wrong",
+  "difference": "same underlying chord, another key",
+  "confidence": "high",
+  "reason": "Ab4 is a passing note in a chromatic scale over the F dominant; the passage before and the later Eb keep it in Bb major, with nothing of D minor."
+ },
+ {
+  "name": "X015",
+  "verdict": "wrong",
+  "difference": "dominant's root left out, another key",
+  "confidence": "high",
+  "reason": "The bar's arpeggio F Ab D F Bb D spells Bb7 and resolves to Eb, exactly as in 483-486; there is no C minor here."
+ },
+ {
+  "name": "X016",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "F# sounds in two voices with C# and the A just heard, giving F# minor over C#; no E sounds, so A major does not fit."
+ },
+ {
+  "name": "X017",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "D5 F5 at the bar line, then D E F, is the D minor tonic after the A7; no A-C#-E chord sounds and F5 contradicts it."
+ },
+ {
+  "name": "X018",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "F2 C3 F4 C5 then Ab3 C4 is a plain F minor chord; E4 arrives only on the next beat with the C bass, as part of the dominant."
+ },
+ {
+  "name": "X019",
+  "verdict": "wrong",
+  "difference": "same chord, another key and another bass",
+  "confidence": "high",
+  "reason": "C#3 E4 A4 follows E major chords with G# and continues to a cadence on A; the key is A and the bass is C#, not the root."
+ },
+ {
+  "name": "X020",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "D F B D sounds with F4 struck and no G, so it is a B diminished chord over D, not G major."
+ },
+ {
+  "name": "X021",
+  "verdict": "wrong",
+  "difference": "another chord and another key",
+  "confidence": "high",
+  "reason": "Only D sounds, in a descending two-part Bb major scale passage reaching Bb at 225-226; G is only passing and no G minor chord is formed."
+ },
+ {
+  "name": "X022",
+  "verdict": "wrong",
+  "difference": "another chord and another key",
+  "confidence": "high",
+  "reason": "E# B D G# is a full diminished seventh on E#, coming from A major over E; G# and the low E#/F do not fit a root-position B-D-F triad in C."
+ },
+ {
+  "name": "X023",
+  "verdict": "wrong",
+  "difference": "seventh added",
+  "confidence": "high",
+  "reason": "E G# B E has no D#; the D#5 of the chord before has resolved up to E5."
+ },
+ {
+  "name": "X024",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "Bb4 and D5 with G5 to come make G minor over Bb; F5 and F#5 are chromatic passing notes to G, and there is no A or C chord."
+ },
+ {
+  "name": "X025",
+  "verdict": "wrong",
+  "difference": "another chord and another key",
+  "confidence": "high",
+  "reason": "F#2 rises to G2 after a G major chord, so G2 is the root of the dominant in C; the C and E that follow come with F# as the neighbouring chord, not as C over G."
+ },
+ {
+  "name": "X026",
+  "verdict": "wrong",
+  "difference": "another chord and another key",
+  "confidence": "medium",
+  "reason": "Only E and B sound; neither C nor G is present, and the C5 before has moved down to B4, so a C major seventh over E does not fit."
+ },
+ {
+  "name": "X027",
+  "verdict": "wrong",
+  "difference": "same chord, another key",
+  "confidence": "medium",
+  "reason": "D F# A over A follows C# G A and D, and G natural returns at 510 and 516 before the cadence on D; nothing establishes A major."
+ },
+ {
+  "name": "X028",
+  "verdict": "wrong",
+  "difference": "another inversion",
+  "confidence": "medium",
+  "reason": "The A major arpeggio starts from the low C#4 on the downbeat and returns to it at 460, so the bass is C#; E4 is only passed through."
+ },
+ {
+  "name": "X029",
+  "verdict": "wrong",
+  "difference": "another chord and another key",
+  "confidence": "high",
+  "reason": "C E G Bb is outlined over C and resolves to F minor; Ab is a decoration of G, and there is no Ab major."
+ },
+ {
+  "name": "X030",
+  "verdict": "wrong",
+  "difference": "another chord and another key",
+  "confidence": "high",
+  "reason": "Bb3 is held in the bass with D and F, giving Bb major; A5 at 300 has already moved down through G to F, and no C sounds."
+ },
+ {
+  "name": "X031",
+  "verdict": "wrong",
+  "difference": "another chord and another key",
+  "confidence": "high",
+  "reason": "F# G A in a solo line follows a long A dominant and leads to D F# A; G natural and the arrival on D exclude F# minor."
+ },
+ {
+  "name": "X032",
+  "verdict": "wrong",
+  "difference": "same chord, another key",
+  "confidence": "medium",
+  "reason": "Bb over D follows ii6-V7 in Bb with A natural; the Ab later leans toward Eb, but nothing makes C minor the key here."
+ }
+]

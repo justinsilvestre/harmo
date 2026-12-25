@@ -1,0 +1,59 @@
+U040: openscore-liedercorpus-chaminade-cecile-sur-la-plage, measure 23, time 67 (quarter notes from the start)
+judging point: time 91 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: d: i6
+chord to judge: v6 in g (G minor), as a Roman numeral
+
+=== openscore-liedercorpus-chaminade-cecile-sur-la-plage around 67
+--- expert (main)
+m20        59.00   d: i6 [Dm]
+m21        60.00   d: VI [BbM]
+m22        63.00   d: bII7 [EbMM7]
+m22        65.00   d: viio6 [C#d]
+m23        66.00   d: i6 [Dm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m20 59: F2 F3 A3 D4 A4
+  m20 59.5: A4 [F2 F3 A3 D4 A4]
+  m21 60: Bb1 Bb2 D3 Bb3 D4
+  m21 61: Bb2 F3 Bb3 D4 F4 Bb4 D5 [D4]
+  m21 62: D4 [Bb2 F3 Bb3 D4 F4 Bb4 D5]
+  m21 62.5: D4 [Bb2 F3 Bb3 D4 F4 Bb4 D5]
+  m22 63: Eb1 Eb2 D3 G3 D4 D5
+  m22 64: Eb3 D4 Eb4 G4 D5 [D5]
+  m22 65: E2 E3 C#4 G4 C#5
+  m22 65.5: C#5 [E2 E3 C#4 G4 C#5]
+  m23 66: F1 F2 A3 D4 A4
+  m23 67: F3 D4 F4 A4 D5 A5 [F1 F2 A4]   <== the moment
+  m23 68: A4 [F1 F2 F3 D4 F4 A4 D5 A5]
+  m24 69: Bb1 Bb2 G#3 D4 G#4
+  m24 69.5: A4 [Bb1 Bb2 G#3 D4 G#4]
+  m24 70: G#4 [Bb1 Bb2 G#3 D4 G#4]
+  m24 70.5: D4 [Bb1 Bb2 G#3 D4 G#4]
+  m24 71: F1 F2 A3 D4 A4
+  m25 72: Bb1 Bb2 G#3 D4 G#4
+  m25 72.5: D4 [Bb1 Bb2 G#3 D4 G#4]
+  m25 73: G3 D4 G4 [Bb1 Bb2]
+  m25 74: Bb1 Bb2 [G3 D4 G4]
+  m25 74.5: D4 [Bb1 Bb2 G3 D4 G4]
+  m26 75: A1 A2 F3 D4 F4
+  m26 76: A3 D4 F4 D5 F5 [A1 A2 F4]
+  m26 77: F4 [A1 A2 A3 D4 F4 D5 F5]
+  m26 77.3333: A4 [A1 A2 A3 D4 F4 D5 F5]
+  m26 77.6667: D5 [A1 A2 A3 D4 F4 D5 F5]
+  m27 78: Ab1 Ab2 F3 Ab3 Db4 F4 F5
+  m27 79: Ab3 D4 F4 Ab4 Db5 F5 Ab5 Db6 [Ab1 Ab2]
+  m27 80: C5 C6 [Ab1 Ab2 Ab3 D4 F4 Ab4]
+  m28 81: Db2 Db3 B3 F4 B4
+  m28 82: Db4 Ab4 B4 F5 B5 [Db2 Db3]
+  m28 82.5: B4 [Db2 Db3 Db4 Ab4 B4 F5 B5]
+  m28 83: B4 [Db2 Db3 Db4 Ab4 B4 F5 B5]
+  m28 83.5: B4 [Db2 Db3 Db4 Ab4 B4 F5 B5]
+  m29 84: Ab1 Ab2 C4 F4 C5
+  m29 85: Ab3 C4 F4 C5 F5 C6 [Ab1 Ab2 C5]
+  m29 86: G1 G2 C#4 E4 A4 C#5
+  m30 87: F1 F2 D4 A4 D5
+  m30 88: F3 A3 D4 D5 A5 D6 [F1 F2 D5]
+  m30 88.5: A4 [F1 F2 F3 A3 D4 D5 A5 D6]
+  m30 89: F4 [F1 F2 F3 A3 D4 D5 A5 D6]
+  m30 89.5: D4 [F1 F2 F3 A3 D4 D5 A5 D6]
+  m31 90: G1 G2 F3 Bb3 D4 F4
+  m31 91: F4 Bb4 D5 [G1 G2 F4]   (last onset heard by the judging point)

@@ -1,0 +1,19 @@
+U030: textbooks-reger-max-modulation-43b, measure 1, time 2 (quarter notes from the start)
+judging point: time 26 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Ab: iii
+chord to judge: ii in bb (B-flat minor), as a Roman numeral
+
+=== textbooks-reger-max-modulation-43b around 2
+--- expert (main)
+m1          0.00   C#: I [C#M]
+m1          1.00   c: V6/V [DM]
+m1          1.50   c: V [GM]
+m1          2.00   Ab: iii [Cm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m1 0: C#3 G#3 E#4 C#5
+  m1 1: F#3 A3 F#4 D5
+  m1 1.25: A4 [F#3 A3 D5]
+  m1 1.5: G3 B3 G4 [D5]
+  m1 2: C3 C4 Eb5 [G4]   <== the moment
+  m1 3: Eb3 Db4 Bb4 [G4]
+  m2 4: Ab2 Cb4 Eb4 Ab4   (last onset heard by the judging point)

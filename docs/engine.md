@@ -56,7 +56,7 @@ A memory holds facts, not judgments. The authentic cadences it keeps are those t
 
 `Layers::listened` (`crates/harmo/src/engine/listened.rs`) holds, for each slice, the last slice that any rule had listened to once the states after it were formed. Since each slice's states grow from the states before, the record never goes back.
 - **A rule with a fixed look-ahead** adds its constant to `LOOK_AHEADS` in `crates/harmo/src/rules.rs`. The search records each of these at every slice, whether or not the rule had anything to judge there.
-- **A rule whose look-ahead varies,** such as one that listens up to the next chord, calls `layers.listened.extend(slice)` with the last slice it examined, also where it found nothing there.
+- **A rule whose look-ahead varies,** such as one that listens up to the next chord, calls `layers.listened.extend(slice)` with the last slice it examined, also where it found nothing there. A rule that is given no `Layers`, such as the signs of a new key, calls `listened::examined(slice)` instead, and the search adds that to the record at the end of each slice.
 
 What is read from the states held after a slice can be given once the last slice recorded for it has ended. Where that slice is long, this is later than the look-ahead itself reaches: the engine takes music in slice by slice and doesn't say what was known partway through one. The time is written with the readings offered in the analysis document (`given_slice` and `given_at`), and `harmo table`, `harmo explain` and the viewer use it wherever they say when readings are given.
 

@@ -1,0 +1,131 @@
+U023: piano-sonatas-beethoven-ludwig-van-op031-no1-1, measure 79, time 158 (quarter notes from the start)
+judging point: time 182 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: V65
+chord to judge: V65/V in G (G major), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op031-no1-1 around 158
+--- expert (main)
+m76       150.25   b: V65 [F#Mm7]
+m78       154.25   b: i [Bm]
+m78       155.25   D: viio2/iii [E#dd7]
+m79       156.25   D: V65 [AMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m75 150: F#4 [B2]
+  m76 150.25: A#2 C#4 E4
+  m76 150.5: F#4 [A#2]
+  m76 150.75: F#3 C#4 E4
+  m76 151: F#4 [F#3]
+  m76 151.25: A#3 C#4 [F#3]
+  m76 151.5: F#4 [F#3]
+  m76 151.75: F#3 A#3 C#4
+  m76 152: F#4 [F#3]
+  m77 152.25: A#3 C#4 [F#3]
+  m77 152.5: F#4 [F#3]
+  m77 152.75: G3 A#3 C#4
+  m77 153: F#3 F#4
+  m77 153.25: E3 A#3 C#4
+  m77 153.5: D3 F#4
+  m77 153.75: E3 A#3 C#4
+  m77 154: C#3 F#4
+  m78 154.25: B2 B3 D4
+  m78 154.5: F#4 [B2]
+  m78 154.75: D3 B3 D4
+  m78 155: F#4 [D3]
+  m78 155.25: B3 E#4 [D3]
+  m78 155.5: G#4 [D3]
+  m78 155.75: D3 B3 E#4
+  m78 156: G#4 [D3]
+  m79 156.25: C#3 E4 G4
+  m79 156.5: A4 [C#3]
+  m79 156.75: E3 E4 G4
+  m79 157: D3 A4
+  m79 157.25: C#3 E4 G4
+  m79 157.5: D3 A4
+  m79 157.75: E3 E4 G4
+  m79 158: C#3 A4   <== the moment
+  m80 158.25: D3 D4 F#4
+  m80 158.5: A4 [D3]
+  m80 158.75: F#3 D4 F#4
+  m80 159: A4 [F#3]
+  m80 159.25: D#4 A4 [F#3]
+  m80 159.5: B#4 [F#3]
+  m80 159.75: F#3 D#4 A4
+  m80 160: B#4 [F#3]
+  m81 160.25: E#3 G#4 B4
+  m81 160.5: C#5 [E#3]
+  m81 160.75: G#3 G#4 B4
+  m81 161: F#3 C#5
+  m81 161.25: E#3 G#4 B4
+  m81 161.5: F#3 C#5
+  m81 161.75: G#3 G#4 B4
+  m81 162: E#3 C#5
+  m82 162.25: F#3 F#4 A4
+  m82 162.5: C#5 [F#3]
+  m82 162.75: A3 F#4 A4
+  m82 163: C#5 [A3]
+  m82 163.25: F#4 A4 [A3]
+  m82 163.5: C#5 [A3]
+  m82 163.75: A3 F#4 A4
+  m82 164: C#5 [A3]
+  m83 164.25: A3 F#4
+  m83 164.5: D#5 [A3]
+  m83 164.75: B2 B4
+  m83 165: D#5 [B2]
+  m83 165.25: G4 [B2]
+  m83 165.5: E5 [B2]
+  m83 165.75: G3 B4
+  m83 166: E5 [G3]
+  m84 166.25: G3 E4
+  m84 166.5: C#5 [G3]
+  m84 166.75: A2 A4
+  m84 167: C#5 [A2]
+  m84 167.25: F#4 [A2]
+  m84 167.5: D5 [A2]
+  m84 167.75: F#3 A4
+  m84 168: D5 [F#3]
+  m85 168.25: F#3 D4
+  m85 168.5: B4 [F#3]
+  m85 168.75: G2 G4
+  m85 169: B4 [G2]
+  m85 169.25: E4 [G2]
+  m85 169.5: C#5 [G2]
+  m85 169.75: E3 G4
+  m85 170: C#5 [E3]
+  m86 170.25: E3 C#4
+  m86 170.5: A#4 [E3]
+  m86 170.75: F#2 F#4 [E3]
+  m86 171: A#4 [F#2 E3]
+  m86 171.25: G2 B3 [E3]
+  m86 171.5: B4 [G2 E3]
+  m86 171.75: D3 B3 [G2]
+  m86 172: B4 [G2 D3]
+  m87 172.25: E2 D3 G4
+  m87 172.5: G5 [E2 D3]
+  m87 172.75: C#3 G4 [E2]
+  m87 173: G5 [E2 C#3]
+  m87 173.25: F#2 B2 C#4
+  m87 173.5: C#5 [F#2 B2]
+  m87 173.75: A#2 F#4 [F#2]
+  m87 174: F#5 [F#2 A#2]
+  m88 174.25: B1 B2 B3 B4
+  m88 174.75: B3 D4 D5
+  m88 175.25: B3 D4 [D5]
+  m88 175.75: B3 D4 D5
+  m89 176.25: A2 C#5
+  m89 176.75: A3 C#4 E4 E5
+  m89 177: D5 [A3 C#4 E4]
+  m89 177.25: A3 C#4 E4 C#5
+  m89 177.5: D5 [A3 C#4 E4]
+  m89 177.75: A3 C#4 E4 E5
+  m89 178: C#5 [A3 C#4 E4]
+  m90 178.25: D3 D5
+  m90 178.75: D4 F#4 F#5
+  m90 179.25: D4 F#4 [F#5]
+  m90 179.75: D4 F#4 F#5
+  m91 180.25: C#3 E#5
+  m91 180.75: C#4 E#4 G#4 G#5
+  m91 181: F#5 [C#4 E#4 G#4]
+  m91 181.25: C#4 E#4 G#4 E#5
+  m91 181.5: F#5 [C#4 E#4 G#4]
+  m91 181.75: C#4 E#4 G#4 G#5
+  m91 182: E#5 [C#4 E#4 G#4]   (last onset heard by the judging point)

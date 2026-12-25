@@ -1,0 +1,76 @@
+X018: openscore-liedercorpus-schubert-franz-schwanengesang-d-957-07-abschied, measure 124, time 492.5 (quarter notes from the start)
+judging point: time 516.5 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: f: i
+chord to judge: III+ in f (F minor), as a Roman numeral
+
+=== openscore-liedercorpus-schubert-franz-schwanengesang-d-957-07-abschied around 492.5
+--- expert (main)
+m122      486.00   Ab: V7 [EbMm7]
+m123      488.00   Ab: I [AbM]
+m124      492.00   f: i [Fm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m122 484.5: Eb3 Ab3 [Eb5]
+  m122 485: Ab2 Eb4 C5
+  m122 485.5: Eb3 C4 C5
+  m122 486: Eb2 Eb4 Bb4
+  m122 486.5: Eb3 Db4 [Bb4]
+  m122 487: Eb3 Eb4 G4
+  m122 487.5: Eb3 Bb3 G4
+  m123 488: Ab1 Eb4 C5
+  m123 488.5: Eb3 C4 [C5]
+  m123 489: Ab2 Eb3 Ab4
+  m123 489.5: Ab2 Eb3 C4 Eb4 [Ab4]
+  m123 490: Ab2 Eb3 Eb4 C5
+  m123 490.5: C4 Eb4 [Eb4]
+  m123 491: Ab4
+  m123 491.5: C4 Eb4 Ab4
+  m124 492: F2 C3 F4 C5
+  m124 492.5: Ab3 C4 [C5]   <== the moment
+  m124 493: C2 C3 E4 [C5]
+  m124 493.5: C2 C3 G3 C4 [C5]
+  m124 494: F2 C3 F4 [C5]
+  m124 494.5: Ab3 C4 [C5]
+  m124 495: C2 C3 G4
+  m124 495.5: C2 C3 C4 E4 C5
+  m125 496: F2 C3 Ab4 C5
+  m125 496.5: C4 F4 [C5]
+  m125 497: C2 C3 G4 C5
+  m125 497.5: C2 C3 E4 G4
+  m125 498: F2 C3 Ab4 C5
+  m125 498.5: F4 Ab4 [Ab4]
+  m125 499: C2 C3 C5 E5
+  m125 499.5: C2 C3 G4 C5
+  m126 500: F2 C3 C5 F5
+  m126 500.5: Ab4 C5 [C5]
+  m126 501: C2 C3 E5 [C5]
+  m126 501.5: C2 C3 G4 C5 [C5]
+  m126 502: F2 C3 F5
+  m126 502.5: Ab4 C5
+  m126 503: Bb1 Bb2 D5 G5
+  m126 503.5: Bb4 D5 [D5]
+  m127 504: Eb2 Eb5
+  m127 504.5: G4 Bb4 [Eb5]
+  m127 505: Eb3 Bb4 [Eb5]
+  m127 505.5: Eb4 G4 [Eb5]
+  m127 506: G4 [Eb5]
+  m127 506.5: Bb3 Eb4 [Eb5]
+  m127 507: Eb2 Eb4 [Eb5]
+  m127 507.5: Eb2 G3 Bb3 [Eb5]
+  m128 508: Eb2 Eb4 [Eb5]
+  m128 508.5: G3 Bb3 [Eb5]
+  m128 509: Eb3 G4
+  m128 509.5: G3 Bb3
+  m128 510: Eb2 Eb4
+  m128 510.5: G3 Bb3
+  m128 511: Eb3 G4
+  m128 511.5: G3 Bb3
+  m129 512: Eb2 Eb4
+  m129 512.5: G3 Bb3
+  m129 513: Eb3 G4
+  m129 513.5: G3 Bb3
+  m129 514: G3 Bb3 F4
+  m129 514.5: G3 Bb3 Eb4
+  m129 515: Eb2 G3 Bb3 D4
+  m129 515.5: Eb2 G3 Bb3 Eb4
+  m130 516: Eb2 Eb4
+  m130 516.5: Gb3 Bb3   (last onset heard by the judging point)

@@ -16,12 +16,15 @@
 //!   convincing modulation (p. 298); a dominant followed by its tonic is the progression of a cadence, which
 //!   confirms a key (Caplin 2024, p. 588);
 //! - **the new key's cadential six-four**: the chord is the new key's tonic triad with its fifth in the bass,
-//!   which often marks the point of modulation (p. 304), and within the look-ahead the new key's leading tone
+//!   which often marks the point of modulation (p. 304), and before that bass moves the new key's leading tone
 //!   sounds over the same bass, as the six-four resolves to the dominant (p. 135; p. 299 names the cadential
 //!   I64–V in the new key among the signs of a modulation);
 //! - **a common chord before the point**: the chord is diatonic in both keys and, within the two quarter notes
 //!   a rule may hear ahead, a note sounds that the new key's scale has and the old key's lacks, the accidental
-//!   that often marks the point of modulation, one chord after the common chord (p. 304; p. 299 on accidentals).
+//!   that often marks the point of modulation, one chord after the common chord (p. 304; p. 299 on accidentals);
+//! - **an augmented sixth chord of the new key**: its two tones a half step from the dominant approach it from both
+//!   sides, and it "is frequently used just after a modulation to make it clear to the listener that a modulation has, in
+//!   fact, occurred" (pp. 382–383). It needs no reading in the key held.
 //!
 //! For every sign, the chord's notes foreign to the key held must sound by the look-ahead: the chord at the point
 //! of modulation "contains an accidental not found in the first key" (p. 304), heard and not only named.
@@ -31,10 +34,14 @@
 //!
 //! One test takes a key out of play again, at a new chord heard in it: `returns_to_key_before`.
 
+use crate::engine::listened::examined;
 use crate::engine::model::{Category, Reading};
+use crate::memory::bass::LEAP;
 use crate::memory::key::KeyHeld;
 use crate::pitch::Tpc;
+use crate::rules::chord::nonchord_tone::NoteLine;
 use crate::rules::function::vocabulary::{interpret, reads_as_diatonic};
+use crate::rules::key::in_play::key_of_augmented_sixth;
 use crate::score::slicing::{Slice, SliceNote};
 use crate::theory::chord::{Chord, Quality};
 use crate::theory::key::Key;
@@ -60,6 +67,8 @@ pub enum Sign {
     TonicAfterDominant,
     /// A common chord, with a note of the new key foreign to the old within the look-ahead.
     CommonChordBeforeAccidental,
+    /// The chord is an augmented sixth leading to the new key's dominant.
+    AugmentedSixth,
 }
 
 /// A test that `sign_of` makes for a sign of a new key, in the order it makes them.
@@ -78,6 +87,8 @@ pub enum SignTest {
     /// Whether the chord is common to both keys, with a note of the new key foreign to the old within the
     /// look-ahead.
     CommonChordBeforeAccidental,
+    /// Whether the chord is an augmented sixth leading to the new key's dominant.
+    AugmentedSixth,
 }
 
 /// What hears the tests `sign_found` makes, each with whether it passed. `ON` is false where nothing hears them,
@@ -177,7 +188,11 @@ fn sign_tested<R: SignChecks>(
         return Some(Sign::TonicAfterDominant);
     }
     let common = diatonic_new && diatonic_old && has_accidental_ahead(held, key, slices, index);
-    check(SignTest::CommonChordBeforeAccidental, common).then_some(Sign::CommonChordBeforeAccidental)
+    if check(SignTest::CommonChordBeforeAccidental, common) {
+        return Some(Sign::CommonChordBeforeAccidental);
+    }
+    let augmented_sixth = key_of_augmented_sixth(chord) == Some(key);
+    check(SignTest::AugmentedSixth, augmented_sixth).then_some(Sign::AugmentedSixth)
 }
 
 /// Reports whether a chord diatonic in the new key functions more naturally there than in the key held: the key
@@ -236,7 +251,7 @@ pub fn sounds_foreign_members(chord: Chord, held: Key, slices: &[Slice], index: 
     }
     let ahead = (index..slices.len()).take_while(|&at| slices[at].start < end);
     let counts = |at: usize, note: &SliceNote| {
-        let is_chromatic = || is_chromatic_line_tone(slices, (at, note), end);
+        let is_chromatic = || is_chromatic_line_tone(slices, (at, note));
         !is_bare(chord, (&slices[at], note), is_chromatic)
     };
     let heard = ahead.flat_map(|at| slices[at].notes.iter().map(move |note| (at, note)));
@@ -257,7 +272,7 @@ fn sounds_foreign_members_ahead(
     if foreign.peek().is_none() {
         return true;
     }
-    let counts = |note: &NoteAhead| !is_bare_chromatic_tone(chord, (slices, index), note);
+    let counts = |note: &NoteAhead| !is_bare_chromatic_tone(chord, slices, note);
     foreign.all(|member| ahead.spelled(slices, index, member).iter().any(counts))
 }
 
@@ -268,8 +283,8 @@ pub struct NotesAhead {
     heard: OnceLock<Vec<NoteAhead>>,
 }
 
-/// A note heard within the look-ahead: the slice where it sounds, the note, and whether its line, heard up to the
-/// look-ahead, makes it a chromatic passing or neighbor tone.
+/// A note heard within the look-ahead: the slice where it sounds, the note, and whether its line
+/// makes it a chromatic passing or neighbor tone.
 struct NoteAhead {
     at: usize,
     note: SliceNote,
@@ -294,13 +309,10 @@ impl NotesAhead {
     }
 }
 
-/// Reports whether a note heard ahead of slice `index` is a bare chromatic tone of the chord (`is_bare`).
-fn is_bare_chromatic_tone(chord: Chord, (slices, index): (&[Slice], usize), ahead: &NoteAhead) -> bool {
+/// Reports whether a note heard ahead is a bare chromatic tone of the chord (`is_bare`).
+fn is_bare_chromatic_tone(chord: Chord, slices: &[Slice], ahead: &NoteAhead) -> bool {
     let (at, note) = (ahead.at, &ahead.note);
-    let is_chromatic = || {
-        let until = slices[index].start + LOOK_AHEAD;
-        *ahead.chromatic.get_or_init(|| is_chromatic_line_tone(slices, (at, note), until))
-    };
+    let is_chromatic = || *ahead.chromatic.get_or_init(|| is_chromatic_line_tone(slices, (at, note)));
     is_bare(chord, (&slices[at], note), is_chromatic)
 }
 
@@ -311,21 +323,38 @@ fn is_bare_chromatic_tone(chord: Chord, (slices, index): (&[Slice], usize), ahea
 fn is_bare(chord: Chord, (slice, note): (&Slice, &SliceNote), is_chromatic: impl FnOnce() -> bool) -> bool {
     let other_member =
         |other: &&SliceNote| other.tpc != note.tpc && chord.member_index_enharmonic(other.tpc).is_some();
-    is_chromatic() && !slice.notes.iter().any(|other| other_member(&other))
+    !slice.notes.iter().any(|other| other_member(&other)) && is_chromatic()
 }
 
-/// Reports whether a note is a chromatic passing or neighbor tone in its line, heard up to `until`.
-fn is_chromatic_line_tone(slices: &[Slice], (at, note): (usize, &SliceNote), until: f64) -> bool {
-    crate::rules::chord::nonchord_tone::NoteLine::heard_until(slices, at, note, until).is_chromatic_tone()
+/// Reports whether a note is a chromatic passing or neighbor tone in its line, heard until the line leaves the note,
+/// however long that takes: such tones are told apart "according to the ways in which they are approached and left"
+/// (Kostka, Payne and Almén 2023, p. 186).
+fn is_chromatic_line_tone(slices: &[Slice], (at, note): (usize, &SliceNote)) -> bool {
+    let (line, left) = NoteLine::until_it_moves(slices, at, note);
+    examined(left);
+    line.is_chromatic_tone()
 }
 
-/// Reports whether, within the look-ahead, the key's leading tone sounds over its fifth degree in the bass.
+/// Reports whether the key's leading tone sounds over its fifth degree in the bass before the bass moves: the six-four
+/// resolves "to a root-position V chord" (Kostka, Payne and Almén 2023, p. 135), over the bass it stands on.
 pub fn resolves_to_dominant(key: Key, slices: &[Slice], index: usize) -> bool {
-    let Some(end) = slices.get(index).map(|slice| slice.start + LOOK_AHEAD) else { return false };
-    let over_dominant = |slice: &&Slice| slice.bass().is_some_and(|note| note.tpc == key.tonic + 1);
-    let leading_tone = |slice: &&Slice| slice.notes.iter().any(|note| note.tpc == key.tonic + 5);
-    let ahead = slices[index..].iter().take_while(|slice| slice.start < end);
-    ahead.filter(over_dominant).any(|slice| leading_tone(&slice))
+    let mut over_bass = slices_over_bass(key.tonic + 1, slices, index);
+    over_bass.any(|at| slices[at].notes.iter().any(|note| note.tpc == key.tonic + 5))
+}
+
+/// Returns the slices from `index` on over the bass `bass`, held or struck again, across rests: up to the first whose
+/// lowest note is another within a leap of it. A lowest note farther above belongs to an inner voice (`memory::bass`).
+fn slices_over_bass(bass: Tpc, slices: &[Slice], index: usize) -> impl Iterator<Item = usize> + '_ {
+    let last = index.min(slices.len().saturating_sub(1));
+    let on_bass = |at: usize| slices.get(at).and_then(Slice::bass).filter(|low| low.tpc == bass);
+    let held = (0..=last).rev().find_map(on_bass).map(|low| low.midi);
+    let moves = move |low: &SliceNote| {
+        low.tpc != bass && held.is_none_or(|held| low.midi - held <= LEAP.default as i32)
+    };
+    (index..slices.len()).take_while(move |&at| {
+        examined(at);
+        !slices[at].bass().is_some_and(moves)
+    })
 }
 
 /// Reports whether a note in the new key's scale and outside the old key's sounds from the slice up to the
@@ -437,5 +466,38 @@ mod tests {
     fn a_chord_named_with_an_accidental_that_does_not_sound_brings_no_key() {
         let reading = diatonic(chord("F#", Quality::Diminished), key("G", "major"));
         assert_eq!(sign_after_c(None, reading, &[("A", 57), ("C", 60)]), None);
+    }
+
+    /// The six-four of G over D, then the bars given.
+    fn resolves(after: &[&[(&str, i32)]]) -> bool {
+        let six_four: &[(&str, i32)] = &[("D", 50), ("G", 67), ("B", 71)];
+        let bars = std::iter::once(&six_four).chain(after).enumerate();
+        let slices: Vec<Slice> = bars.map(|(at, notes)| slice_of(4.0 * at as f64, notes)).collect();
+        resolves_to_dominant(key("G", "major"), &slices, 0)
+    }
+
+    #[test]
+    fn a_six_four_resolves_over_its_bass_however_late() {
+        assert!(resolves(&[&[("D", 50), ("G", 67)], &[("D", 50), ("F#", 66), ("A", 69)]]));
+    }
+
+    #[test]
+    fn a_six_four_whose_bass_moves_first_does_not_resolve() {
+        assert!(!resolves(&[&[("C", 48), ("E", 64)], &[("D", 50), ("F#", 66), ("A", 69)]]));
+    }
+
+    #[test]
+    fn an_inner_voice_far_above_does_not_move_the_bass() {
+        assert!(resolves(&[&[("G", 67), ("B", 71)], &[("D", 50), ("F#", 66), ("A", 69)]]));
+    }
+
+    #[test]
+    fn an_augmented_sixth_brings_in_the_key_whose_dominant_it_leads_to() {
+        // F♯–A♭–C–E♭ is the German sixth of C minor, and no chord of E major.
+        let chromatic = Function { key: key("C", "minor"), tonicized: None, category: Category::Chromatic };
+        let reading = Reading { chord: chord("F#", Quality::GermanSixth), function: chromatic };
+        let slices = [slice_of(0.0, &[("Ab", 44), ("C", 60), ("Eb", 63), ("F#", 66)])];
+        let sign = sign_of(Some(key("E", "major")), None, (&reading, reading.chord.root), (&slices, 0));
+        assert_eq!(sign, Some(Sign::AugmentedSixth));
     }
 }

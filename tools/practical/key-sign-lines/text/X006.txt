@@ -1,0 +1,123 @@
+X006: openscore-liedercorpus-mayer-emilie-3-lieder-op-7-1-du-bist-wie-eine-blume, measure 22, time 85.75 (quarter notes from the start)
+judging point: time 109.75 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: V43
+chord to judge: viio64 in a (A minor), as a Roman numeral
+
+=== openscore-liedercorpus-mayer-emilie-3-lieder-op-7-1-du-bist-wie-eine-blume around 85.75
+--- expert (main)
+m20        78.00   Ab: iv [Dbm]
+m21        80.00   A: I [AM]
+m22        84.00   A: V43 [EMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m20 78: Db3 Ab3 Fb4 Ab4
+  m20 78.5: Db3 Ab3 Fb4 Ab4
+  m20 79.5: Db3 Ab3 Fb4 Ab4
+  m21 80: A2 C#4 C#5
+  m21 80.3333: C#3 E4 [C#5]
+  m21 80.6667: E3 A4 [C#5]
+  m21 81: A3 C#5
+  m21 81.3333: E3 A4 [C#5]
+  m21 81.5: B4 [E3 A4]
+  m21 81.6667: C#3 E4 [B4]
+  m21 82: A2 C#4 A4
+  m21 82.3333: C#3 E4 [A4]
+  m21 82.5: G#4 [C#3 E4]
+  m21 82.6667: E3 A4 [G#4]
+  m21 82.75: A4 [E3 A4]
+  m21 83: A3 C#5
+  m21 83.3333: E3 A4 [C#5]
+  m21 83.5: B4 [E3 A4]
+  m21 83.6667: C#3 E4 [B4]
+  m22 84: B2 D4 A4
+  m22 84.3333: D3 E4 [A4]
+  m22 84.6667: E3 G#4 [A4]
+  m22 84.75: G#4 [E3 G#4]
+  m22 85: G#3 G#4 B4
+  m22 85.3333: E3 G#4 [G#4]
+  m22 85.6667: D3 E4 [G#4]   <== the moment, at time 85.75, while these notes sound
+  m22 86: B2 D4
+  m22 86.3333: D3 E4
+  m22 86.6667: E3 G#4
+  m22 87: G#3 B4
+  m22 87.3333: E3 G#4
+  m22 87.6667: D3 E4
+  m23 88: B2 D4 D5
+  m23 88.3333: D3 E4 [D5]
+  m23 88.6667: E3 G#4 [D5]
+  m23 89: G#3 B4 D5
+  m23 89.3333: E3 G#4 [D5]
+  m23 89.5: C#5 [E3 G#4]
+  m23 89.6667: D3 E4 [C#5]
+  m23 90: B2 D4 B4
+  m23 90.3333: D3 E4 [B4]
+  m23 90.5: A#4 [D3 E4]
+  m23 90.6667: E3 G#4 [A#4]
+  m23 90.75: B4 [E3 G#4]
+  m23 91: G#3 B4 D5
+  m23 91.3333: E3 G#4 [D5]
+  m23 91.5: C#5 [E3 G#4]
+  m23 91.6667: D3 E4 [C#5]
+  m24 92: C#3 E4 B4
+  m24 92.3333: E3 G4 [B4]
+  m24 92.6667: G3 A#4 [B4]
+  m24 92.75: A#4 [G3 A#4]
+  m24 93: A#3 A#4 C#5
+  m24 93.3333: G3 A#4 [A#4]
+  m24 93.6667: E3 G4 [A#4]
+  m24 94: D3 F4
+  m24 94.3333: F3 Ab4
+  m24 94.6667: Ab3 B4
+  m24 95: B3 B4 D5
+  m24 95.3333: Ab3 B4 [B4]
+  m24 95.6667: F3 Ab4 [B4]
+  m25 96: Eb3 Ab4 C5 Eb5
+  m25 96.3333: Ab3 [Ab4 C5 Eb5]
+  m25 96.6667: C4 [Ab4 C5 Eb5]
+  m25 97: Eb4 [C5]
+  m25 97.3333: C4 [C5]
+  m25 97.5: C5 [C4]
+  m25 97.6667: Ab3 [C5]
+  m25 98: Db3 Bb4 Eb5 G5
+  m25 98.3333: Eb3 [Bb4 Eb5 G5]
+  m25 98.5: Db5 [Eb3 Bb4 Eb5 G5]
+  m25 98.6667: G3 [Bb4 Db5 Eb5 G5]
+  m25 99: Bb3 G4 Bb4
+  m25 99.3333: G3 [G4 Bb4]
+  m25 99.5: G4 [G3 G4]
+  m25 99.6667: Eb3 [G4]
+  m26 100: C3 Ab4
+  m26 100.333: Eb3 [Ab4]
+  m26 100.667: Ab3 [Ab4]
+  m26 101: C4 Ab5
+  m26 101.333: Ab3 [Ab5]
+  m26 101.667: Eb3 [Ab5]
+  m26 102: Db3 [Ab5]
+  m26 102.167: G5 [Db3]
+  m26 102.333: F3 Bb5 [G5]
+  m26 102.5: Ab5 [F3]
+  m26 102.667: Bb3 G5
+  m26 102.833: F5 [Bb3 G5]
+  m26 103: Db4 E5
+  m26 103.167: F5 [Db4]
+  m26 103.333: Bb3 Eb5 [F5]
+  m26 103.5: Db5 [Bb3]
+  m26 103.667: F3 C5
+  m26 103.833: Bb4 [F3 C5]
+  m27 104: Eb3 Ab4 C5
+  m27 104.333: Ab3 [Ab4 C5]
+  m27 104.667: C4 [Ab4 C5]
+  m27 105: Eb4 C5 [Ab4 C5]
+  m27 105.333: C4 [Ab4 C5]
+  m27 105.667: Ab3 [Ab4 C5]
+  m27 106: Eb3 Bb4 Db5
+  m27 106.333: G3 [Eb3 Bb4 Db5]
+  m27 106.667: Bb3 [Eb3 Bb4 Db5]
+  m27 107: Db3 Eb4 G4
+  m27 107.333: Eb3 [Db3 Eb4 G4]
+  m27 107.667: Bb3 [Db3 Eb4 G4]
+  m28 108: C3 Eb4 Ab4
+  m28 108.333: Eb3 [Eb4 Ab4]
+  m28 108.667: Ab3 [Eb4 Ab4]
+  m28 109: C4 Ab5 [Eb4 Ab4]
+  m28 109.333: Ab3 [Eb4 Ab4 Ab5]
+  m28 109.667: Eb3 [Eb4 Ab4 Ab5]   (last onset heard by the judging point)

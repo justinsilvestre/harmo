@@ -1,0 +1,144 @@
+U044: variations-and-grounds-mozart-wolfgang-amadeus-k179, measure 318, time 952 (quarter notes from the start)
+judging point: time 976 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: I | C: I
+chord to judge: iii7 in C (C major), as a Roman numeral
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k179 around 952
+--- expert (main)
+m315      944.00   C: V2 [GMm7]
+m316      945.00   C: I6 [CM]
+m316      946.00   C: V43 [GMm7]
+m316      947.00   C: I [CM]
+m317      948.00   C: V [GM]
+m318      951.00   C: I [CM]
+--- expert (B)
+m315      944.00   C: V2 [GMm7]
+m316      945.00   C: I [CM]
+m317      948.00   C: V [GM]
+m318      951.00   C: I [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m315 944: F3 B3 D4
+  m315 944.125: G4 [F3 B3 D4]
+  m315 944.25: A4 [F3 B3 D4]
+  m315 944.375: B4 [F3 B3 D4]
+  m315 944.5: C5 [F3 B3 D4]
+  m315 944.625: D5 [F3 B3 D4]
+  m315 944.75: E5 [F3 B3 D4]
+  m315 944.875: F5 [F3 B3 D4]
+  m316 945: E3 G3 C4 G5
+  m316 945.5: C5 [E3 G3 C4]
+  m316 946: D3 G3 B3 B4
+  m316 946.5: F5 [D3 G3 B3]
+  m316 947: C3 G3 C4
+  m316 947.375: E5 [C3 G3 C4]
+  m316 947.5: E5 [C3 G3 C4]
+  m317 948: G3 E4 G5
+  m317 949.25: D#4 F#5 [G3]
+  m317 949.375: E4 G5 [G3]
+  m317 949.5: F4 A5 [G3]
+  m317 949.625: E4 G5 [G3]
+  m317 949.75: D#4 F5 [G3]
+  m317 949.875: C4 E5 [G3]
+  m317 950: B3 D5
+  m318 951: G5
+  m318 951.75: F#5
+  m318 951.875: G5
+  m318 952: E4 C6   <== the moment
+  m318 952.75: D4 [C6]
+  m318 952.875: E4 [C6]
+  m318 953: C4
+  m318 953.5: E5 [C4]
+  m319 954: D4 [E5]
+  m319 954.5: G5 [D4]
+  m319 955: A3 [G5]
+  m319 955.5: F#5 [A3]
+  m319 956: B3 [F#5]
+  m319 956.5: F5 [B3]
+  m320 957: C4 [F5]
+  m320 957.25: E5 [C4]
+  m320 957.5: F5 [C4]
+  m320 957.75: G5 [C4]
+  m320 958: F3 G#5
+  m320 958.25: A5 [F3]
+  m320 958.5: B5 [F3]
+  m320 958.75: A5 [F3]
+  m320 959: A3 G5
+  m320 959.25: F5 [A3]
+  m320 959.5: E5 [A3]
+  m320 959.75: D5 [A3]
+  m321 960: G2 G3 D4 D5
+  m321 960.25: C4 C5 [G2 G3]
+  m321 960.5: C4 C5 [G2 G3]
+  m321 961: G3 E4 [C5]
+  m321 961.25: D5 [G3 E4]
+  m321 961.375: E5 [G3 E4]
+  m321 961.5: D5 [G3 E4]
+  m321 961.75: C5 [G3 E4]
+  m321 962: F3 G3 D4 [C5]
+  m321 962.25: B4 [F3 G3 D4]
+  m321 962.5: F5 [F3 G3 D4]
+  m321 962.75: B4 [F3 G3 D4]
+  m322 963: E3 G3 C4
+  m322 963.125: B4 [E3 G3 C4]
+  m322 963.25: C5 [E3 G3 C4]
+  m322 963.375: C#5 [E3 G3 C4]
+  m322 963.5: D5 [E3 G3 C4]
+  m322 963.625: D#5 [E3 G3 C4]
+  m322 963.75: E5 [E3 G3 C4]
+  m322 963.875: F5 [E3 G3 C4]
+  m322 964: F#5 [E3 G3 C4]
+  m322 964.125: G5 [E3 G3 C4]
+  m322 964.25: G#5 [E3 G3 C4]
+  m322 964.375: A5 [E3 G3 C4]
+  m322 964.5: Bb5 [E3 G3 C4]
+  m322 964.625: B5 [E3 G3 C4]
+  m322 964.75: C6 [E3 G3 C4]
+  m322 964.875: C#6 [E3 G3 C4]
+  m322 965: D6 [E3 G3 C4]
+  m322 965.125: D#6 [E3 G3 C4]
+  m322 965.25: E6 [E3 G3 C4]
+  m322 965.375: B5 [E3 G3 C4]
+  m322 965.5: C6 [E3 G3 C4]
+  m322 965.625: G5 [E3 G3 C4]
+  m322 965.75: A5 [E3 G3 C4]
+  m322 965.875: E5 [E3 G3 C4]
+  m323 966: D3 A3 C4 G5
+  m323 966.25: F#5 [D3 A3 C4]
+  m323 966.5: F6 [D3 A3 C4]
+  m323 967: G3 B3 [F6]
+  m323 967.125: E6 [G3 B3]
+  m323 967.25: D6 [G3 B3]
+  m323 967.375: C6 [G3 B3]
+  m323 967.5: B5 [G3 B3]
+  m323 967.625: A5 [G3 B3]
+  m323 967.75: G5 [G3 B3]
+  m323 967.875: F5 [G3 B3]
+  m323 968: C3 G3 C4 E5
+  m323 968.125: D5 [C3 G3 C4]
+  m323 968.25: C5 [C3 G3 C4]
+  m323 968.375: B4 [C3 G3 C4]
+  m323 968.5: A4 [C3 G3 C4]
+  m323 968.625: G4 [C3 G3 C4]
+  m323 968.75: F4 [C3 G3 C4]
+  m323 968.875: E4 [C3 G3 C4]
+  m324 969: F2 A2 D4
+  m324 969.375: G#4 [F2 A2]
+  m324 969.5: A4 [F2 A2]
+  m324 969.667: F4 [F2 A2]
+  m324 969.833: D4 [F2 A2]
+  m324 970: G2 E3 G#4
+  m324 970.375: E4 [G2 E3]
+  m324 970.5: C4 [G2 E3]
+  m324 970.75: C4 [G2 E3]
+  m324 971: G2 F3 E4
+  m324 971.25: D4 [G2 F3]
+  m324 971.5: C4 [G2 F3]
+  m324 971.75: B3 [G2 F3]
+  m325 972: C3 D3 F3 G3 B3
+  m325 973: G2 [D3 F3 G3 B3]
+  m325 974: C2 C3 E3 G3 C4
+  m326 975: C3 G5
+  m326 975.25: C4 [G5]
+  m326 975.5: E4 [G5]
+  m326 975.75: C4 [G5]
+  m326 976: G3 [G5]   (last onset heard by the judging point)

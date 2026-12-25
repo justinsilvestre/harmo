@@ -71,11 +71,16 @@ pub fn sounds_to_end(slices: &[Slice], index: usize, note: &SliceNote) -> bool {
     slices[index + 1..].iter().all(|slice| sounds(slice, note) && !is_struck(slice, note))
 }
 
+/// Returns the slice at whose start `note`, sounding in slice `index`, stops or is struck again; `None` where it goes on
+/// to the end of the slices.
+pub fn release_index(slices: &[Slice], index: usize, note: &SliceNote) -> Option<usize> {
+    (index + 1..slices.len()).find(|&i| is_struck(&slices[i], note) || !sounds(&slices[i], note))
+}
+
 /// Returns the note of `note`'s line just after it: among the line's notes struck as it stops, the one nearest
 /// in pitch, or `Beyond` where it stops after `until`.
 pub fn next_in_line(slices: &[Slice], index: usize, note: &SliceNote, until: Offset) -> Adjacent {
-    let release =
-        (index + 1..slices.len()).find(|&i| is_struck(&slices[i], note) || !sounds(&slices[i], note));
+    let release = release_index(slices, index, note);
     let end =
         release.map_or_else(|| slices.last().map_or(0.0, |s| s.start + s.duration), |i| slices[i].start);
     if end > until {

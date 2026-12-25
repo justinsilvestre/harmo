@@ -20,6 +20,7 @@ use harmo::rules::chord::condition::stray::{Stray, Why};
 use harmo::rules::chord::proposal::Unproposed;
 use harmo::rules::key::given_up::Left;
 use harmo::rules::key::in_play::Sign;
+use harmo::rules::key::in_play::key_of_augmented_sixth;
 use harmo::rules::key::sign::{SignTest, is_diatonic_chord};
 use harmo::theory::key::{Key, Mode};
 use harmo::theory::label::Label;
@@ -1231,6 +1232,11 @@ fn signs_missing(
                         }
                         format!("no note that belongs to {name} but not to that key EXAMPLE sounds {ahead}")
                     }
+                    // Only an augmented sixth chord of another key is told to be none of this one.
+                    SignTest::AugmentedSixth => match key_of_augmented_sixth(chord) {
+                        Some(other) => format!("{chord_name} leads to the dominant of {}", words::key(other)),
+                        None => continue,
+                    },
                     SignTest::Opening => format!("{chord_name} is neither {name}'s tonic nor its dominant"),
                 };
                 let condition = c::of_sign_test(test, relative);

@@ -1,0 +1,28 @@
+X027: quartets-beethoven-ludwig-van-op135-4, measure 120, time 503 (quarter notes from the start)
+judging point: time 527 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: I64
+chord to judge: IV64 in A (A major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op135-4 around 503
+--- expert (main)
+m119      496.00   D: IV6 [GM]
+m119      498.00   D: V65 [AMm7]
+m120      500.00   D: I [DM]
+m120      502.00   D: I64 [DM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m119 496: B3 G4 B4
+  m119 498: C#4 G4 A4
+  m120 500: D3 D4 F#4 A4
+  m120 502: A2 [D4 F#4 A4]   <== the moment, at time 503, while these notes sound
+  m121 504: A2 D5 F#5 D6
+  m121 506: B2 D5 F#5 A5
+  m122 508: B2 D5 F#5 A5
+  m122 510: A2 D5 G5 B5
+  m123 512: A2 D5 G5 B5
+  m123 514: D5 F#5 A5 [A2]
+  m124 516: G4 C#5 E5 A5
+  m124 518: F#4 A4 D5 [A5]
+  m125 520: F#4 A4 D5 G5
+  m125 522: F#5 [F#4 A4 D5]
+  m126 524: E4 F#4 A4 F#5
+  m126 526: D4 F#4 A4 [F#5]   (last onset heard by the judging point)

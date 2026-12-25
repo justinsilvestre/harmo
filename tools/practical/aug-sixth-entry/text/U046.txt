@@ -1,0 +1,126 @@
+U046: quartets-beethoven-ludwig-van-op018-no4-2, measure 203, time 303.25 (quarter notes from the start)
+judging point: time 327.25 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: I
+chord to judge: i7 in c (C minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op018-no4-2 around 303.25
+--- expert (main)
+m198      295.50   C: I64 [CM]
+m198      296.00   C: V [GM]
+m199      297.00   C: V/VI [EM]
+m200      298.50   C: VI [AM]
+m201      300.00   C: V7/V [DMm7]
+m202      301.50   C: V [GM]
+m202      302.75   C: V7 [GMm7]
+m203      303.00   C: I [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m197 295.25: C5 E5
+  m198 295.5: G3 G5
+  m198 295.75: G4 [G5]
+  m198 295.875: E5 [G4]
+  m198 296: F#4 D5
+  m198 296.25: G4 [D5]
+  m198 296.5: B4
+  m198 296.75: D5
+  m199 297: E4 G5
+  m199 297.25: D#4 F#5
+  m199 297.5: E4 G5
+  m199 297.75: F4 A5
+  m199 298: E4 G5
+  m199 298.25: D4 F5
+  m200 298.5: A3 C#4 E5 A5
+  m200 298.75: G#5 [A3 C#4 E5]
+  m200 299: A3 C#4 E5 A5
+  m200 299.25: Bb5 [A3 C#4 E5]
+  m200 299.5: A3 C#4 E5 A5
+  m200 299.75: G5 [A3 C#4 E5]
+  m201 300: D3 D4 F5
+  m201 300.25: C#4 E5 [D3 F5]
+  m201 300.5: D4 F5
+  m201 300.75: E4 G5
+  m201 301: D4 F5
+  m201 301.25: C4 E5
+  m202 301.5: G3 B3 D5 G5
+  m202 301.75: F#5 [G3 B3 D5]
+  m202 302: G3 B3 D5 G5
+  m202 302.25: A5 [G3 B3 D5]
+  m202 302.5: G3 B3 D5 G5
+  m202 302.75: F5 [G3 B3 D5]
+  m203 303: C3 C4 E5
+  m203 303.25: B4 D#5 [C3 E5]   <== the moment
+  m203 303.5: C5 E5
+  m203 303.75: D5 F5
+  m203 304: C5 E5
+  m203 304.25: B4 D5
+  m204 304.5: A4 C5 C6
+  m204 304.75: G#4 C5 B5
+  m204 305: A4 C5 C6
+  m204 305.25: B4 C5 D6
+  m204 305.5: A4 C5 C6
+  m204 305.75: G4 C5 Bb5
+  m205 306: F4 C5 A5
+  m205 306.25: E4 C#5 G5
+  m205 306.5: D4 D5 F5
+  m205 306.75: C4 A4 E5
+  m205 307: B3 B4 D5
+  m205 307.25: A3 F#4 C5
+  m206 307.5: G3 G4 B4
+  m206 308: A3 G4 C5
+  m207 309: B3 G4 D5
+  m207 309.5: C4 G4 E5
+  m208 310.5: F4 A4 G5
+  m208 310.875: D4 D5 F5
+  m208 311: G4 C5 E5
+  m208 311.5: G3 B4 D5
+  m209 312: E3 C4 G5
+  m209 312.25: E4 C5 F#5
+  m209 312.5: E4 C5 G5
+  m209 312.75: E4 C5 A5
+  m209 313: E4 C5 G5
+  m209 313.25: D4 B4 F5
+  m210 313.5: C3 G3 E5 E6
+  m210 313.75: C4 G4 D#5 D#6
+  m210 314: C4 G4 E5 E6
+  m210 314.25: C4 G4 F5 F6
+  m210 314.5: C4 G4 E5 E6
+  m210 314.75: B3 G#4 D5 D6
+  m211 315: A3 A4 C5 C6
+  m211 315.25: G3 E4 B4 B5
+  m211 315.5: F3 F4 A4 A5
+  m211 315.75: E3 C4 G4 G5
+  m211 316: D3 B3 F4 F5
+  m211 316.25: C3 C4 E4 E5
+  m212 316.5: B2 G3 F4 D5
+  m212 317: Bb2 C3 G4 E5
+  m213 318: A2 C4 A4 F5
+  m213 318.5: E3 C4 Bb4 G#5
+  m214 319.5: F3 C4 A4 A5
+  m214 319.875: D3 A4 D5 F5
+  m214 320: G3 G4 C5 E5
+  m214 320.5: G2 F4 B4 D5
+  m215 321: C3 E4 C5
+  m215 321.25: G5 [C3 E4 C5]
+  m215 321.5: F5
+  m215 321.75: E5
+  m215 322: D5
+  m215 322.25: C5
+  m216 322.5: B4 G5
+  m216 322.75: A4 [G5]
+  m216 323: G4 G5
+  m216 323.25: F4 [G5]
+  m216 323.5: E4 G5
+  m216 323.75: D4 [G5]
+  m217 324: C4 G5
+  m217 324.25: D4 [G5]
+  m217 324.5: C3 E4 [G5]
+  m217 324.75: D3 F4 [G5]
+  m217 325: E3 G4 [G5]
+  m217 325.25: F3 A4 [G5]
+  m218 325.5: G3 B4 G5
+  m218 325.75: A3 C5 [G5]
+  m218 326: B3 D5 G5
+  m218 326.25: C4 E5 [G5]
+  m218 326.5: D4 F5 G5
+  m218 326.75: B3 D5 [G5]
+  m219 327: C4 E5 G5
+  m219 327.25: G6 [C4 E5]   (last onset heard by the judging point)

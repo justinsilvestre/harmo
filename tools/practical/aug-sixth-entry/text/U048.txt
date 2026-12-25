@@ -1,0 +1,22 @@
+U048: textbooks-reger-max-modulation-21, measure 2, time 6 (quarter notes from the start)
+judging point: time 30 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bbb: I
+chord to judge: IV in Fb (F-flat major), as a Roman numeral
+
+=== textbooks-reger-max-modulation-21 around 6
+--- expert (main)
+m1          0.00   C: I [CM]
+m1          1.00   Gb: V6 [DbM]
+m1          2.00   cb: V [GbM]
+m1          3.00   Bbb: ii [Cbm]
+m2          4.00   Bbb: I64 [BbbM]
+m2          5.00   Bbb: V [FbM]
+m2          6.00   Bbb: I [BbbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m1 0: C3 G3 E4 C5
+  m1 1: F3 Ab3 F4 Db5
+  m1 2: Gb3 Db4 Bb4
+  m1 3: Cb3 Ebb4 Cb5 [Gb3]
+  m2 4: Fb3 Db4 Bbb4
+  m2 5: Cb4 Ab4 [Fb3]
+  m2 6: Bbb2 Db4 Bbb4 [Fb3]   <== the moment

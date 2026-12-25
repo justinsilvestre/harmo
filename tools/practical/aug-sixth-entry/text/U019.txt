@@ -1,0 +1,84 @@
+U019: piano-sonatas-mozart-wolfgang-amadeus-k570-3, measure 50, time 198.5 (quarter notes from the start)
+judging point: time 222.5 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: viio7 | Eb: viio7
+chord to judge: viio in eb (E-flat minor), as a Roman numeral
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k570-3 around 198.5
+--- expert (main)
+m48       190.50   Bb: I [BbM]
+m49       192.50   Bb: viio2/V [Edd7]
+m49       194.50   Bb: viio7/V [Edd7]
+m50       196.50   Eb: viio2 [Ddd7]
+m50       198.50   Eb: viio7 [Ddd7]
+--- expert (DT)
+m48       190.50   Bb: I [BbM]
+m49       192.50   Bb: viio2/V [Edd7]
+m49       194.50   Bb: viio7/V [Edd7]
+m50       196.50   Eb: viio2 [Ddd7]
+m50       198.50   Eb: viio7 [Ddd7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m48 190.5: Bb3 Bb4
+  m48 191: F3 [Bb4]
+  m48 191.5: D3
+  m48 192: Bb2
+  m49 192.5: Db4
+  m49 193: Db4 Bb4
+  m49 193.5: Db4 Db5
+  m49 194: Db4 E5
+  m49 194.5: E3 G5
+  m49 195: E3 Db5
+  m49 195.5: E3 C5
+  m49 196: E3 Bb4
+  m50 196.5: Cb4 A4
+  m50 197: Cb4 Ab4
+  m50 197.5: Cb4 D5
+  m50 198: Cb4 Eb5
+  m50 198.5: D3 F5   <== the moment
+  m50 199: D3 Cb5
+  m50 199.5: D3 Bb4
+  m50 200: D3 Ab4
+  m51 200.5: Eb3 G4
+  m51 201: Eb3 Gb4
+  m51 201.5: D3 F4
+  m51 202: Db3 Bb4
+  m51 202.5: C3 Eb4
+  m51 203: Cb3 A4
+  m51 203.5: Bb2 D4
+  m51 204: A2 Eb4 Gb4
+  m52 204.5: Bb2 D4 F4
+  m52 205: A2 Eb4 Gb4
+  m52 205.5: Bb2 D4 F4
+  m52 206: A2 Eb4 Gb4
+  m52 206.5: Bb2 D4 F4
+  m52 207: Eb4 G4 [Bb2]
+  m52 207.5: F4 Ab4
+  m52 208: D4 F4
+  m53 208.5: Eb4
+  m53 209: Eb4
+  m53 209.5: G3 Bb3 Eb4
+  m53 210: Eb4 [G3 Bb3]
+  m53 210.5: C5
+  m53 211: C5
+  m53 211.5: Ab3 Eb4 C5
+  m53 212: C5 [Ab3 Eb4]
+  m54 212.5: F4
+  m54 213: F4
+  m54 213.5: D3 F3 Bb4
+  m54 214: Bb4 [D3 F3]
+  m54 214.5: Eb3 Bb3 Ab4
+  m54 215: G4
+  m54 215.5: F4
+  m54 216: Eb4
+  m55 216.5: C5
+  m55 217: Ab4 C6
+  m55 217.5: G4 B5
+  m55 218: E4 Bb5
+  m55 218.5: F4 A5
+  m55 219: D4 Ab5
+  m55 219.5: Eb4 G5
+  m55 220: A3 Gb5 [Eb4]
+  m56 220.5: Bb3 F5 [Eb4]
+  m56 221: F5 [Bb3 Eb4]
+  m56 221.5: D4 Bb5 [Bb3]
+  m56 222: Bb5 [Bb3 D4]
+  m56 222.5: Eb4 Eb5   (last onset heard by the judging point)

@@ -1,0 +1,18 @@
+X002: textbooks-rimsky-korsakov-nicolai-practical-manual-of-harmony-23a, measure 3, time 10 (quarter notes from the start)
+judging point: time 34 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: E: I
+chord to judge: I in E (E major), as a Roman numeral
+
+=== textbooks-rimsky-korsakov-nicolai-practical-manual-of-harmony-23a around 10
+--- expert (main)
+m1          2.00   C: V43/vi [EMm7]
+m2          4.00   C: vi [Am]
+m2          6.00   C: I64/III [EM]
+m3          8.00   C: V7/III [BMm7]
+m3         10.00   E: I [EM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m1 2: B3 G#4 D5 E5
+  m2 4: A3 A4 C5 E5
+  m2 6: B3 G#4 B4 E5
+  m3 8: B3 A4 B4 D#5
+  m3 10: E4 G#4 B4 E5   <== the moment
