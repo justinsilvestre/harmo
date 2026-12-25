@@ -376,8 +376,7 @@ pub fn tells_old_key((old, new): (Key, Key), (slices, index): (&[Slice], usize))
     let slice = &slices[index];
     let tells =
         |note: &SliceNote| note.attacked && old.is_scale_tone(note.tpc) && !new.is_scale_tone(note.tpc);
-    let is_chromatic =
-        |note: &SliceNote| is_chromatic_line_tone(slices, (index, note), slice.start + LOOK_AHEAD);
+    let is_chromatic = |note: &SliceNote| is_chromatic_line_tone(slices, (index, note));
     slice.notes.iter().any(|note| tells(note) && !is_chromatic(note))
 }
 
