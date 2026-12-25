@@ -17,6 +17,7 @@ use harmo::pitch::Tpc;
 use harmo::rules::chord::condition::Ruled;
 use harmo::rules::chord::condition::stated::Missing;
 use harmo::rules::chord::condition::stray::{Stray, Why};
+use harmo::rules::chord::let_go::LetGo;
 use harmo::rules::chord::proposal::Unproposed;
 use harmo::rules::key::given_up::Left;
 use harmo::rules::key::in_play::Sign;
@@ -1664,6 +1665,10 @@ fn held_clause(
             "although its chord's bass and identifying notes, {notes}, have not all sounded, the notes bear out no \
              reading of {at}, so they leave none out, and every reading whose key is in force is offered"
         ),
+        Offered::GoesOnAs(let_go) => format!(
+            "{}, so the seventh chord held there goes on as this triad, {notes}",
+            let_go_of(let_go, music)
+        ),
         Offered::InKeyHeld(stray) => {
             return format!(
                 "an interpretation still followed at {until} hears {} at {at}; the {}, struck at {}, keeps that \
@@ -2034,6 +2039,9 @@ fn left_out(record: &Record, music: Music) -> (String, Condition) {
         NotOffered::Pool(LeftOut::NotBorneOut { lacking, over }) => {
             not_borne_out(&target.reading, *lacking, *over, music)
         }
+        NotOffered::Pool(LeftOut::LetGo(let_go)) => {
+            format!("{} and does not come back before the chord ends", let_go_of(let_go, music))
+        }
         NotOffered::Pool(LeftOut::KeptOut(stray)) => kept_from_moment(stray, music),
     };
     (sentence, c::of_not_offered(why))
@@ -2127,6 +2135,20 @@ pub fn kept_from_moment(stray: &Stray, music: Music) -> String {
             music.place(stray.onset)
         ),
     }
+}
+
+/// Says how the root or seventh of a chord moved on: "its E moved by step to F♯ at m. 25, beat 1".
+pub fn let_go_of(let_go: &LetGo, music: Music) -> String {
+    let steps = let_go.steps().map(|step| {
+        let ((_, from), (at, to)) = (step.from, step.to);
+        format!(
+            "its {} moved by step to {} at {}",
+            words::pitch(from.tpc),
+            words::pitch(to.tpc),
+            music.place(at)
+        )
+    });
+    steps.collect::<Vec<_>>().join(" and ")
 }
 
 /// Says why readings named in a step are not offered, from the records of their chord, readings that end alike told

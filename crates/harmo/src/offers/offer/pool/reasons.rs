@@ -3,6 +3,7 @@
 use crate::engine::decision::Reason;
 use crate::offers::evidence::notes::{BassHeard, Lacking};
 use crate::rules::chord::condition::stray::{Stray, Why};
+use crate::rules::chord::let_go::LetGo;
 
 /// The first and last slice of a chord, as one history hears it along one way the music goes on.
 pub type ChordSpan = (usize, usize);
@@ -19,6 +20,9 @@ pub enum Offered {
     /// The note given keeps out the hypothesis's own chord. The hypothesis goes on in its key, in which this names the chord
     /// that the notes state.
     InKeyHeld(Stray),
+    /// The hypothesis's own seventh chord has let go of its root or seventh, and this names the triad it goes on as, which the
+    /// notes bear out.
+    GoesOnAs(LetGo),
 }
 
 /// Why a reading is not offered from a hypothesis.
@@ -28,6 +32,8 @@ pub enum LeftOut {
     KeyNotInPlay,
     /// The notes do not bear it out over the span of its chord.
     NotBorneOut { lacking: Lacking, over: ChordSpan },
+    /// Its chord has let go of its root or seventh.
+    LetGo(LetGo),
     /// A note sounding at the moment keeps it out.
     KeptOut(Stray),
 }
@@ -54,14 +60,15 @@ impl Offered {
 
 impl LeftOut {
     /// How many tests a reading faces.
-    pub const TESTS: usize = 3;
+    pub const TESTS: usize = 4;
 
     /// How many of them it had passed when it was left out.
     pub fn tests_passed(&self) -> usize {
         match self {
             LeftOut::KeyNotInPlay => 0,
             LeftOut::NotBorneOut { .. } => 1,
-            LeftOut::KeptOut(_) => 2,
+            LeftOut::LetGo(_) => 2,
+            LeftOut::KeptOut(_) => 3,
         }
     }
 }
@@ -76,6 +83,7 @@ impl Reason for Offered {
             Offered::LeftOpen => "pool.left_open",
             Offered::NoneBorneOut => "pool.none_borne_out",
             Offered::InKeyHeld(_) => "pool.in_key_held",
+            Offered::GoesOnAs(_) => "pool.goes_on_as",
         }
     }
 }
@@ -85,6 +93,7 @@ impl Reason for LeftOut {
         match self {
             LeftOut::KeyNotInPlay => "pool.key_not_in_play",
             LeftOut::NotBorneOut { .. } => "pool.not_borne_out",
+            LeftOut::LetGo(_) => "pool.let_go",
             LeftOut::KeptOut(stray) => match stray.why {
                 Why::PedalLeft => "pool.kept_out.pedal_left",
                 Why::ChordNotSuggested => "pool.kept_out.chord_not_suggested",

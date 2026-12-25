@@ -754,6 +754,14 @@ pub const IDENTIFYING_MEMBER: Condition = condition(
     "offer::filter::lacks_identifying_member",
 );
 
+/// A seventh chord that has let go of its root or seventh goes on as a triad.
+pub const LET_GO: Condition = condition(
+    "a seventh chord goes on as a triad once its root or seventh has moved on by step, unless it is a dominant or leading-tone seventh",
+    Basis::Decision(65),
+    Some("KPA p. 219; B&S p. 168"),
+    "rules::chord::let_go",
+);
+
 /// A reading that costs more to believe than the cheapest by more than a change of key is not offered.
 pub const GATHERED: Condition = condition(
     "notes that sound one after another make a chord where each is still heard as the next comes in",
@@ -803,6 +811,7 @@ fn of_offered(offered: &Offered) -> Condition {
         Offered::LeftOpen => LEFT_OPEN,
         Offered::NoneBorneOut => NONE_BORNE_OUT,
         Offered::InKeyHeld(_) => NAMED_IN_KEY_HELD,
+        Offered::GoesOnAs(_) => LET_GO,
     }
 }
 
@@ -812,6 +821,7 @@ pub fn of_not_offered(why: &NotOffered) -> Condition {
         NotOffered::Pool(LeftOut::KeyNotInPlay) => KEY_HEARD,
         NotOffered::Pool(LeftOut::NotBorneOut { lacking: Lacking::Gathering, .. }) => GATHERED,
         NotOffered::Pool(LeftOut::NotBorneOut { .. }) => BORNE_OUT,
+        NotOffered::Pool(LeftOut::LetGo(_)) => LET_GO,
         NotOffered::Pool(LeftOut::KeptOut(stray)) => match stray.why {
             Why::PedalLeft => STRAY,
             Why::ChordNotSuggested => CHORD_NOT_SUGGESTED,

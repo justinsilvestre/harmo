@@ -10,6 +10,7 @@ use crate::heard::Heard;
 use crate::offers::evidence::notes::{BassHeard, Lacking, MomentNotes};
 use crate::offers::offer::common_chord::named_in;
 use crate::rules::chord::condition::stray::{Stray, Why, stray_note, unresolved_notes};
+use crate::rules::chord::let_go::{self, LetGo};
 use crate::rules::chord::sounding;
 use crate::score::slicing::SliceNote;
 use crate::theory::chord::Chord;
@@ -26,6 +27,8 @@ pub struct Reading {
     pub spans: Vec<Span>,
     /// Whether its chord is heard above a tonic pedal.
     pub is_over_pedal: bool,
+    /// For a triad that a seventh chord of the history goes on as (`triads_gone_on_as`), what that chord let go of.
+    pub goes_on_from: Option<LetGo>,
 }
 
 /// A reading with what became of it over each of its spans, in their order.
@@ -36,6 +39,7 @@ pub struct Judged {
     pub failed: Vec<LeftOut>,
 }
 
+#[derive(Clone, Copy)]
 pub struct Span {
     pub start: usize,
     /// The latest slice at which a history that came to the state began the chord (`Futures::latest_start`).
@@ -80,6 +84,8 @@ impl Judged {
 /// another chord (`stray_note`), unless that would leave no reading that the notes bear out. Its history goes on, and
 /// hears in its key the chord that the notes state there (`named_in_keys_held`). Where none that stands
 /// accounts for the notes of the moment, the chords that those notes leave open stand beside them (`offer_left_open`).
+/// Nor does a seventh chord stand that has let go of its root or seventh: its history names the triad it goes on as
+/// (`triads_gone_on_as`).
 /// Nor does an inversion stand that only a note of a broken chord makes (`over_figure_notes`).
 /// A reading whose key is not in play by the report point is a common chord named before a sign that has not come
 /// (`key_in_play`; decision 6), and is left out as well; with futures, the key must be in play
@@ -87,6 +93,9 @@ impl Judged {
 pub fn judge(heard: &Heard, mut entries: Vec<Reading>) -> Vec<Judged> {
     let notes = MomentNotes::of(heard);
     write_without_inversion_over_pedals(heard, &mut entries);
+    let let_go = let_go(heard, &entries);
+    let triads = triads_gone_on_as(heard, &entries, &let_go);
+    entries.extend(triads);
     let mut found: FastHashMap<(usize, usize, Label), Result<BassHeard, Lacking>> = FastHashMap::default();
     let mut bear_out = |reading: &Reading, span: &Span| {
         let (label, over) = (reading.label, (span.start, span.end));
@@ -95,18 +104,28 @@ pub fn judge(heard: &Heard, mut entries: Vec<Reading>) -> Vec<Judged> {
         if let Err(lacking) = *borne {
             fails(true, || LeftOut::NotBorneOut { lacking, over })?;
         }
+        if let Some(let_go) = reading.goes_on_from {
+            return Ok(Offered::GoesOnAs(let_go));
+        }
         let bass = if reading.is_over_pedal { Ok(BassHeard::TonicPedal) } else { *borne };
         Ok(Offered::BorneOut { bass: bass.unwrap_or(BassHeard::AtMoment), over })
     };
     let key_heard = |reading: &Reading, span: &Span| {
         fails(!is_key_in_play(heard, reading, span), || LeftOut::KeyNotInPlay)
     };
-    let mut of_span = |reading: &Reading, span: &Span| {
+    let has_let_go = |let_go: Option<LetGo>| let_go.map_or(Ok(()), |go| fails(true, || LeftOut::LetGo(go)));
+    let mut of_span = |reading: &Reading, (span, let_go): (&Span, Option<LetGo>)| {
         key_heard(reading, span)?;
-        bear_out(reading, span)
+        let offered = bear_out(reading, span)?;
+        has_let_go(let_go).map(|()| offered)
     };
-    let borne: Vec<Vec<Outcome>> =
-        entries.iter().map(|r| r.spans.iter().map(|span| of_span(r, span)).collect()).collect();
+    let let_go_of =
+        |index: usize| let_go.get(index).into_iter().flatten().copied().chain(std::iter::repeat(None));
+    let borne: Vec<Vec<Outcome>> = entries
+        .iter()
+        .enumerate()
+        .map(|(index, r)| r.spans.iter().zip(let_go_of(index)).map(|span| of_span(r, span)).collect())
+        .collect();
     let mut strays = strays(heard, &entries);
     let unresolved = unresolved(heard, &entries);
     add_harmonies_outside(heard, (&entries, &unresolved), &kept_out(&borne, &strays), &mut strays);
@@ -122,7 +141,8 @@ pub fn judge(heard: &Heard, mut entries: Vec<Reading>) -> Vec<Judged> {
     if outcomes.iter().any(|outcomes| any_stands(outcomes)) {
         offer_left_open((heard, &notes), (&entries, &unresolved), &strays, &mut outcomes);
     } else {
-        let in_play = |outcome: &&mut Outcome| !matches!(outcome, Err(LeftOut::KeyNotInPlay));
+        let in_play =
+            |outcome: &&mut Outcome| !matches!(outcome, Err(LeftOut::KeyNotInPlay | LeftOut::LetGo(_)));
         outcomes.iter_mut().flatten().filter(in_play).for_each(|out| *out = Ok(Offered::NoneBorneOut));
     }
     let mut failed: Vec<Vec<LeftOut>> = vec![Vec::new(); entries.len()];
@@ -136,6 +156,7 @@ pub fn judge(heard: &Heard, mut entries: Vec<Reading>) -> Vec<Judged> {
             *failed = tests_failed([
                 &mut reading.spans.iter().map(|span| key_heard(reading, span).err()),
                 &mut reading.spans.iter().map(|span| bear_out(reading, span).err()),
+                &mut reading.spans.iter().zip(let_go_of(index)).map(|(_, let_go)| has_let_go(let_go).err()),
                 &mut strays.iter().map(|stray| stray.map(LeftOut::KeptOut)),
                 &mut std::iter::once(figure_note.map(LeftOut::KeptOut)),
             ]);
@@ -147,11 +168,47 @@ pub fn judge(heard: &Heard, mut entries: Vec<Reading>) -> Vec<Judged> {
 }
 
 /// Returns, for each test, given what it finds over each span of a reading, why the reading fails it, where every span does.
-fn tests_failed(tests: [&mut dyn Iterator<Item = Option<LeftOut>>; 4]) -> Vec<LeftOut> {
+fn tests_failed(tests: [&mut dyn Iterator<Item = Option<LeftOut>>; LeftOut::TESTS + 1]) -> Vec<LeftOut> {
     let failed = |test: &mut dyn Iterator<Item = Option<LeftOut>>| {
         test.collect::<Option<Vec<LeftOut>>>()?.first().copied()
     };
     tests.into_iter().filter_map(failed).collect()
+}
+
+/// Returns what the seventh chord of each reading has let go of at the moment (`rules::chord::let_go`), for each of its spans.
+fn let_go(heard: &Heard, entries: &[Reading]) -> Vec<Vec<Option<LetGo>>> {
+    let slices = &heard.slices()[..=heard.last()];
+    let mut found: FastHashMap<(usize, usize, Label), Option<LetGo>> = FastHashMap::default();
+    let mut of_span = |label: Label, span: &Span| {
+        let over = (span.start, span.end);
+        let found = found.entry((over.0, over.1, label));
+        *found.or_insert_with(|| let_go::let_go(slices, over, heard.now(), &label))
+    };
+    entries.iter().map(|entry| entry.spans.iter().map(|span| of_span(entry.label, span)).collect()).collect()
+}
+
+/// Returns the triads that the seventh chords of the readings go on as (`let_go::goes_on_as`), each over the spans in which its
+/// chord has let go of the same member. `let_go` says what each has let go of over each span.
+fn triads_gone_on_as(heard: &Heard, entries: &[Reading], let_go: &[Vec<Option<LetGo>>]) -> Vec<Reading> {
+    let slice = &heard.slices()[heard.now()];
+    let mut triads: Vec<Reading> = Vec::new();
+    for (entry, let_go) in entries.iter().zip(let_go) {
+        let first = triads.len();
+        for (span, let_go) in entry.spans.iter().zip(let_go) {
+            let Some(let_go) = let_go else { continue };
+            let Some(label) = let_go::goes_on_as(&entry.label, let_go, slice) else { continue };
+            // The triad above a root let go of has the seventh chord's third as its root.
+            let members = if let_go.root.is_some() { span.members >> 1 } else { span.members & 0b111 };
+            let span = Span { members, ..*span };
+            match triads[first..].iter_mut().find(|triad| triad.label == label) {
+                Some(triad) => triad.spans.push(span),
+                None => {
+                    triads.push(Reading { label, spans: vec![span], goes_on_from: Some(*let_go), ..*entry })
+                }
+            }
+        }
+    }
+    triads
 }
 
 /// Returns, for each span of each reading, the note sounding at the moment that keeps its chord from being offered there,
@@ -228,7 +285,7 @@ fn named_at_moment(heard: &Heard, (hypothesis, label): (KeyHypothesisId, Label),
     let members = members.fold(0u8, |set, member| set | 1 << member);
     let span = Span { start: now, latest_start: now, end: now, members, key_in_play: None };
     Judged {
-        reading: Reading { hypothesis, label, spans: vec![span], is_over_pedal: false },
+        reading: Reading { hypothesis, label, spans: vec![span], is_over_pedal: false, goes_on_from: None },
         outcomes: vec![Ok(Offered::InKeyHeld(stray))],
         failed: Vec::new(),
     }
@@ -370,7 +427,7 @@ fn offer_left_open(
     let each = entries.iter().zip(strays).zip(outcomes).filter(|((entry, _), _)| is_open(entry));
     for ((entry, strays), outcomes) in each {
         for ((span, stray), outcome) in entry.spans.iter().zip(strays).zip(outcomes) {
-            let is_out = matches!(outcome, Err(left_out) if !matches!(left_out, LeftOut::KeyNotInPlay));
+            let is_out = matches!(outcome, Err(LeftOut::NotBorneOut { .. } | LeftOut::KeptOut(_)));
             if is_out && stray.is_none() && notes.is_bass_borne_out(heard, &entry.label, span.start) {
                 *outcome = Ok(Offered::LeftOpen);
             }
@@ -447,6 +504,6 @@ mod tests {
             }
         }
         rules_seen.sort_unstable();
-        assert_eq!(rules_seen, ["pool.kept_out.chord_not_suggested", "pool.not_borne_out"]);
+        assert_eq!(rules_seen, ["pool.kept_out.chord_not_suggested", "pool.let_go", "pool.not_borne_out"]);
     }
 }

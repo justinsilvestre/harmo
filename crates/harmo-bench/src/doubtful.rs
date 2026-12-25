@@ -178,7 +178,7 @@ impl Teller<'_> {
     /// reading that it answers did.
     fn rules_of(&self, heard: &Heard, given: &Given) -> Rules {
         let (named_first, borne_out, offered) = match given.why() {
-            LetIn::Held(held @ Offered::InKeyHeld(_)) => {
+            LetIn::Held(held @ (Offered::InKeyHeld(_) | Offered::GoesOnAs(_))) => {
                 (heard.reading_at(given.first(), heard.now()).unwrap_or(given.label()), held, "held")
             }
             LetIn::Held(held) => (given.label(), held, "held"),

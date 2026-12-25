@@ -1,0 +1,121 @@
+//! Whether a seventh chord has let go of its root or seventh, and which triad it then goes on as (decision 65 of
+//! docs/design/listener-state.md).
+//!
+//! What tells is how the line that sounded the member went on:
+//! - **By step, the member is gone.** A seventh "almost always resolves down by step" (Kostka, Payne and Almén 2023, p. 219),
+//!   and the note it moves to takes its place. The same goes for a root.
+//! - **By leap, or into a rest, it is still heard.** The notes of a broken chord are taken "as if they were played at the same
+//!   time" (Burstein and Straus 2016, p. 125).
+//! - **Through an ornament of the chord, it is still heard** (`gathered::is_ornament`).
+//! - **Where it sounds again before the chord ends, it never left.**
+//!
+//! A chord that pulls toward a goal, a dominant or diminished seventh or a leading-tone seventh, keeps its seventh until it
+//! ends: "the succession V–V7 is usually labeled simply as a V7" (Burstein and Straus 2016, p. 168).
+
+use crate::pitch::{Tpc, pitch_class};
+use crate::rules::chord::gathered::{is_ornament, is_step};
+use crate::rules::function::vocabulary::interpret;
+use crate::score::lines::{Adjacent, next_in_line};
+use crate::score::slicing::{Slice, SliceNote};
+use crate::theory::chord::{Chord, Quality};
+use crate::theory::label::Label;
+use crate::theory::label::equivalence::is_leading_tone_family;
+
+const ROOT: usize = 0;
+const SEVENTH: usize = 3;
+
+/// The step by which a line left a member of a chord: the note that sounded it last and the one that took its place, each
+/// with its slice.
+#[derive(Clone, Copy, Debug)]
+pub struct LeftByStep {
+    pub from: (usize, SliceNote),
+    pub to: (usize, SliceNote),
+}
+
+/// What a seventh chord has let go of. At least one is given.
+#[derive(Clone, Copy, Debug)]
+pub struct LetGo {
+    pub root: Option<LeftByStep>,
+    pub seventh: Option<LeftByStep>,
+}
+
+impl LetGo {
+    /// The steps that left the chord's root and seventh.
+    pub fn steps(&self) -> impl Iterator<Item = LeftByStep> + use<> {
+        self.root.into_iter().chain(self.seventh)
+    }
+}
+
+/// Returns what the seventh chord of a reading has let go of at slice `now`, if anything, given the span of the music heard
+/// over which the chord lasts.
+pub fn let_go(slices: &[Slice], span: (usize, usize), now: usize, label: &Label) -> Option<LetGo> {
+    let chord = label.chord();
+    if chord.quality.triad().is_none() || pulls_toward_a_goal(label) {
+        return None;
+    }
+    let left = |member: usize| left_by_step(slices, span, now, (chord, chord.members().nth(member)?));
+    let let_go = LetGo { root: left(ROOT), seventh: left(SEVENTH) };
+    (let_go.root.is_some() || let_go.seventh.is_some()).then_some(let_go)
+}
+
+/// Returns the triad that a reading's seventh chord goes on as once it has let go of its root or seventh, in the key and
+/// function of the reading, over the reading's bass, or where that is gone, over the lowest note sounding in `slice`. A chord
+/// that has let go of both, or whose lowest note is no member of the triad, goes on as none.
+pub fn goes_on_as(label: &Label, let_go: &LetGo, slice: &Slice) -> Option<Label> {
+    let chord = label.chord();
+    let triad = match (let_go.root, let_go.seventh) {
+        (None, Some(_)) => Chord::new(chord.root, chord.quality.triad()?),
+        (Some(_), None) => upper_triad(chord)?,
+        _ => return None,
+    };
+    let is_member = |tpc: &Tpc| triad.member_index_enharmonic(*tpc).is_some();
+    let lowest = || slice.bass().map(|note| note.tpc);
+    let bass = Some(label.bass()).filter(is_member).or_else(lowest).filter(is_member)?;
+    let functions = interpret(label.key, triad);
+    let function = functions.iter().find(|function| function.tonicized == label.tonicized)?;
+    Some(Label::new(function.key, function.tonicized, triad, bass))
+}
+
+/// Returns the triad of a seventh chord's third, fifth and seventh.
+fn upper_triad(chord: Chord) -> Option<Chord> {
+    let quality = match chord.quality {
+        Quality::MinorSeventh => Quality::Major,
+        Quality::MajorSeventh | Quality::HalfDiminishedSeventh => Quality::Minor,
+        Quality::MinorMajorSeventh => Quality::Augmented,
+        _ => return None,
+    };
+    Some(Chord::new(chord.members().nth(1)?, quality))
+}
+
+fn pulls_toward_a_goal(label: &Label) -> bool {
+    matches!(label.quality, Quality::DominantSeventh | Quality::DiminishedSeventh)
+        || is_leading_tone_family(label)
+}
+
+/// Returns the step by which the member was left, where it sounded in the span before slice `now`, every line that sounded it
+/// last left it by step for no ornament of the chord, and it sounds neither at `now` nor again in the span.
+fn left_by_step(
+    slices: &[Slice],
+    (first, last): (usize, usize),
+    now: usize,
+    (chord, member): (Chord, Tpc),
+) -> Option<LeftByStep> {
+    let sounding = |slice: usize| {
+        slices[slice].notes.iter().filter(move |note| pitch_class(note.tpc) == pitch_class(member))
+    };
+    let sounds = |slice: &usize| sounding(*slice).next().is_some();
+    if (now..=last).any(|slice| sounds(&slice)) {
+        return None;
+    }
+    let from = (first..now).rev().find(sounds)?;
+    let step = |note: &SliceNote| match next_in_line(slices, from, note, f64::INFINITY) {
+        Adjacent::Note { slice, index } => {
+            let next = slices[slice].notes[index];
+            let is_left = is_step(note, &next) && !is_ornament(slices, chord, note, (slice, &next));
+            is_left.then_some(LeftByStep { from: (from, *note), to: (slice, next) })
+        }
+        Adjacent::Silence | Adjacent::Beyond => None,
+    };
+    let steps: Option<Vec<LeftByStep>> = sounding(from).map(step).collect();
+    steps?.first().copied()
+}

@@ -16,6 +16,8 @@ use super::Given;
 use crate::engine::model::KeyHypothesisId;
 use crate::engine::search::listener::chord_kind::{ChordKind, kind_heard};
 use crate::heard::Heard;
+use crate::offers::offer::pool::reasons::Offered;
+use crate::offers::offered::reasons::LetIn;
 use crate::pitch::pitch_class;
 use crate::theory::chord::Chord;
 use crate::theory::key::Key;
@@ -44,7 +46,7 @@ pub fn unsettled_places(heard: &Heard, offered: &[Given]) -> Vec<usize> {
     for (index, given) in offered.iter().enumerate() {
         let label = &given.label;
         let mut each: Vec<Options> =
-            given.from.iter().filter_map(|&(h, _)| options_of(heard, h, label)).collect();
+            given.from.iter().filter_map(|&from| options_of(heard, from, label)).collect();
         each.sort_unstable();
         each.dedup();
         for options in each {
@@ -83,8 +85,12 @@ pub fn unsettled_places(heard: &Heard, offered: &[Given]) -> Vec<usize> {
 }
 
 /// Returns the key of a reading held by `holder`, with the members heard and bass named of its chord, or none for
-/// the members where the notes state no chord.
-fn options_of(heard: &Heard, holder: KeyHypothesisId, label: &Label) -> Option<Options> {
-    let (kind, (members, _)) = kind_heard(heard, holder)?;
+/// the members where the notes state no chord. A triad that the holder's seventh chord goes on as has not the member that chord
+/// has let go of.
+fn options_of(heard: &Heard, (holder, why): (KeyHypothesisId, LetIn), label: &Label) -> Option<Options> {
+    let (kind, (mut members, _)) = kind_heard(heard, holder)?;
+    if let LetIn::Held(Offered::GoesOnAs(let_go)) = why {
+        members = let_go.steps().fold(members, |set, step| set & !(1 << pitch_class(step.from.1.tpc)));
+    }
     Some((label.key, (kind != ChordKind::Implied).then_some((members, pitch_class(label.bass())))))
 }
