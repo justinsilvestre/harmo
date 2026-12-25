@@ -1,7 +1,7 @@
 //! End-to-end tests of the tonicizations in the analysis document.
 //!
 //! The tonicization fixture is in C for four measures and in G for four more.
-//! In measure 3, beat 1, its first-ranked reading has an applied chord of V in C, V6/V, which moves to V on beat 3:
+//! From measure 2, beat 3, to the end of measure 3, its first-ranked reading has an applied chord of V in C, V2/V:
 //! a tonicization of V within C. From measure 5 it modulates to G, which is confirmed and is not a tonicization.
 
 use crate::common::fixture_document;
@@ -26,7 +26,7 @@ fn an_applied_dominant_and_the_tonic_it_reaches_tonicize_the_dominant_within_the
 #[test]
 fn a_tonicization_covers_its_chords_from_the_first_to_the_end_of_the_last() {
     let turn = &top()[0];
-    assert_eq!([&turn["start"], &turn["last"], &turn["end"]], [&json!(8.0), &json!(8.0), &json!(10.0)]);
+    assert_eq!([&turn["start"], &turn["last"], &turn["end"]], [&json!(6.0), &json!(6.0), &json!(12.0)]);
 }
 
 #[test]
@@ -40,7 +40,7 @@ fn a_tonicization_lies_inside_spans_of_the_key_around_it() {
 }
 
 #[test]
-fn the_listener_hears_an_applied_chord_as_a_tonicization_when_it_sounds() {
+fn the_listener_hears_an_applied_chord_as_a_tonicization_while_it_sounds() {
     assert_eq!(top()[0]["heard"]["time"], json!(8.0));
 }
 

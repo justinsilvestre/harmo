@@ -84,13 +84,13 @@ impl ChordRules {
     }
 
     /// Prints each chord that the resolution proposer's test of the pitches held (`chord.propose_resolution.holds`)
-    /// or of a beat that states a triad over its root keeps from being proposed at the slice, which no
-    /// proposer proposes there now but the test of any two pitches, from every note that moves by step, would, as `FIRE resolution_held AT AT ROOT:THIRD:QUALITY` (`fires::print_chord`, with the chord's quality).
+    /// keeps from being proposed at the slice, which no proposer proposes there now but the test of any two pitches
+    /// would, as `FIRE resolution_held AT AT ROOT:THIRD:QUALITY` (`fires::print_chord`, with the chord's quality).
     pub fn report_held_resolutions(&self, slices: &[Slice], index: usize, chords: &[(Chord, Proposers)]) {
         let proposers = self.proposers.iter().zip(&self.proposer_ids);
         let loose = |(&(propose, ref params), &id): (&(ProposeChordsFn, Box<[f64]>), &&str)| match id {
             "chord.propose_resolution" => {
-                crate::rules::chord::proposal::loose_resolutions(slices, index, &[0.0])
+                crate::rules::chord::proposal::propose_resolutions(slices, index, &[0.0])
             }
             _ => propose(slices, index, params),
         };

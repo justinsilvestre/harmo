@@ -234,11 +234,6 @@ pub fn unproposed_says(
              past the half note it looks ahead"
                 .to_string()
         }
-        Unproposed::StatesTriad => {
-            "and the notes there already state a whole triad over its root, so the voices that move go on to the \
-             next chord rather than resolve into it"
-                .to_string()
-        }
         Unproposed::Silent => "nothing sounds there".to_string(),
         Unproposed::ResolvesElsewhere => {
             "and the notes its voices move into do not make this chord over its bass".to_string()
