@@ -143,7 +143,7 @@ pub fn carried(context: &ChordSliceContext, unresolved: Unresolved) -> Result<Op
 /// seventh have sounded before the note. Where the three notes and those sounding with them hold a whole major or minor
 /// triad that has the note, the leaps arpeggiate that triad, "a movement from one tone to another, with both tones
 /// belonging to the same chord" (Kostka, Payne and Almén 2023, p. 189), and the note is a tone of it.
-pub(super) fn resolves_in_implied_voice(
+fn resolves_in_implied_voice(
     slices: &[Slice],
     (chord, start): (Chord, usize),
     onset: usize,

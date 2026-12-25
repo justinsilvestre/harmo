@@ -97,7 +97,6 @@ impl Reason for LeftOut {
             LeftOut::KeptOut(stray) => match stray.why {
                 Why::PedalLeft => "pool.kept_out.pedal_left",
                 Why::ChordNotSuggested => "pool.kept_out.chord_not_suggested",
-                Why::BesideImpliedVoice => "pool.kept_out.beside_implied_voice",
                 Why::HarmonyOfTheirOwn => "pool.kept_out.harmony_of_their_own",
                 Why::FigureNote => "pool.kept_out.figure_note",
             },

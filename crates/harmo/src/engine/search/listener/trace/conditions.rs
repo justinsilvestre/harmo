@@ -631,16 +631,6 @@ pub const CHORD_NOT_SUGGESTED: Condition = condition(
     "condition::stray::stray_note",
 );
 
-/// A reading is left out at a moment where its chord goes on only through one voice of a compound melody and the notes
-/// speak for another chord.
-pub const BESIDE_IMPLIED_VOICE: Condition = condition(
-    "a chord that goes on through a leaping line, because one voice the line implies moves by step, is not offered where \
-     the notes sounding speak for another chord",
-    Basis::Decision(47),
-    Some("ASC p. 367"),
-    "condition::stray::stray_note",
-);
-
 /// A reading is offered though a member that identifies its chord is silent, where no other accounts for the moment.
 pub const LEFT_OPEN: Condition = condition(
     "where every reading that the notes bear out leaves a note of the moment outside its chord that does not resolve \
@@ -799,7 +789,6 @@ pub fn of_not_offered(why: &NotOffered) -> Condition {
         NotOffered::Pool(LeftOut::KeptOut(stray)) => match stray.why {
             Why::PedalLeft => STRAY,
             Why::ChordNotSuggested => CHORD_NOT_SUGGESTED,
-            Why::BesideImpliedVoice => BESIDE_IMPLIED_VOICE,
             Why::HarmonyOfTheirOwn => HARMONY_OF_THEIR_OWN,
             Why::FigureNote => FIGURE_NOTE,
         },

@@ -1,4 +1,4 @@
-//! Whether a note that sounds at a moment keeps a chord that lacks it from being offered there (decisions 45 to 47 of
+//! Whether a note that sounds at a moment keeps a chord that lacks it from being offered there (decisions 45 and 46 of
 //! docs/design/listener-state.md). The search lets such a note stand: a history that lost its chord there would lose its
 //! key with it, and the key heard does not rest on that one note. So the history goes on, and its chord is not offered at
 //! the moments when the note sounds.
@@ -13,13 +13,10 @@
 //! as chord-tones rather than ornamental dissonances" (Temperley 2001, p. 153). So a note struck on a beat and staying
 //! for a beat or more, while the chord that lacks it has not even two notes sounding, is heard as a note of another
 //! chord, unless it resolves within the chord that lacks it (decision 46).
-//!
-//! A chord that goes on through a note only because the line implies two voices (`unresolved::resolves_in_implied_voice`)
-//! is heard in the notes that hold it, not where other notes speak for another chord (decision 47).
 
 use super::change::foreign_members;
 use super::is_ninth;
-use super::unresolved::{is_upper_pedal, resolves_in_implied_voice};
+use super::unresolved::is_upper_pedal;
 use crate::pitch::pitch_class;
 use crate::rules::chord::contradiction::states_no_chord;
 use crate::rules::chord::nonchord_tone::{Motion, NoteLine};
@@ -38,7 +35,7 @@ const STAYS: f64 = 1.0;
 /// A note that keeps a chord from being offered while it sounds.
 #[derive(Clone, Copy, Debug)]
 pub struct Stray {
-    /// The slice where it was struck, or for `Why::BesideImpliedVoice` and `Why::HarmonyOfTheirOwn` the moment's.
+    /// The slice where it was struck, or for `Why::HarmonyOfTheirOwn` the moment's.
     pub onset: usize,
     pub note: SliceNote,
     pub why: Why,
@@ -51,8 +48,6 @@ pub enum Why {
     PedalLeft,
     /// Struck on a beat, it stays while fewer than two notes of the chord sound.
     ChordNotSuggested,
-    /// It sounds under a chord that goes on only through another note, in a voice the line implies.
-    BesideImpliedVoice,
     /// It is one of three or more notes outside the chord that do not resolve within it, where the notes state another
     /// chord (decision 50).
     HarmonyOfTheirOwn,
@@ -64,9 +59,6 @@ pub enum Why {
 /// being offered there, if one does. `slices` are those heard by the report point, so that a note whose line has not been
 /// heard to leave it keeps no chord from being offered.
 pub fn stray_note(slices: &[Slice], chord: Chord, (start, end): (usize, usize), now: usize) -> Option<Stray> {
-    if let Some(note) = beside_implied_voice(slices, chord, (start, end), now) {
-        return Some(Stray { onset: now, note, why: Why::BesideImpliedVoice });
-    }
     let why = |onset: usize, note: &SliceNote| {
         let is_outside = note.attacked && !is_member(chord, note) && !is_ninth(chord, note.tpc);
         if !is_outside
@@ -118,36 +110,6 @@ fn stays_unresolved(slices: &[Slice], chord: Chord, (onset, note): (usize, &Slic
         }
         None => line.departure() == Motion::Silence,
     }
-}
-
-/// Returns a note sounding at slice `now` outside a chord that lasts from slice `start` to slice `end` and goes on there
-/// through a note that resolves only in a voice its line implies (`resolves_in_implied_voice`), where the notes state
-/// another chord, with two or more notes outside the chord.
-fn beside_implied_voice(
-    slices: &[Slice],
-    chord: Chord,
-    (start, end): (usize, usize),
-    now: usize,
-) -> Option<SliceNote> {
-    let is_outside = |note: &&SliceNote| !is_member(chord, note) && !is_ninth(chord, note.tpc);
-    let outside = || slices[now].notes.iter().filter(is_outside);
-    if foreign_members(&slices[now], chord) == 0 {
-        return None;
-    }
-    let until = heard_until(slices);
-    let is_implied = |onset: usize, note: &SliceNote| {
-        let line = NoteLine::heard_by_listener(slices, onset, note, until);
-        matches!((line.approach(), line.departure()), (Motion::Leap(_), Motion::Leap(_)))
-            && line.next_at.is_some_and(|(next, _)| next <= end)
-            && !is_upper_pedal(slices, onset, note)
-            && resolves_in_implied_voice(slices, (chord, start), onset, &line)
-    };
-    (start..=end).find_map(|onset| {
-        let struck = slices[onset].notes.iter().filter(is_outside).filter(|note| note.attacked);
-        struck.filter(|note| is_implied(onset, note)).find_map(|implied| {
-            outside().find(|other| pitch_class(other.tpc) != pitch_class(implied.tpc)).copied()
-        })
-    })
 }
 
 /// Returns the notes sounding at slice `now` outside a chord that lasts to slice `end` and that do not resolve within it:

@@ -2112,10 +2112,6 @@ pub fn kept_from_moment(stray: &Stray, music: Music) -> String {
             "{struck}; it falls on a beat and stays, where fewer than two notes of the chord sound, and it does not \
                      resolve by step within the chord"
         ),
-        Why::BesideImpliedVoice => format!(
-            "its chord goes on here only because a leaping line implies a voice that moves by step through it, \
-                     while the {note}, outside the chord, sounds with notes that speak for another chord"
-        ),
         Why::HarmonyOfTheirOwn => format!(
             "three or more notes sounding, among them {note}, are outside its chord and do not go on by step to a note \
                      of it, and the notes state another chord"
