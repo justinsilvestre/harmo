@@ -8,11 +8,13 @@ use crate::engine::search::Analysis;
 use crate::engine::search::listener::trace;
 use crate::heard::{Heard, lagged_slice};
 use crate::offers::config::OfferConfig;
+use crate::offers::evidence::notes::Lacking;
 use crate::offers::offer::filter::Unheard;
 use crate::offers::offer::pool::OfferPool;
+use crate::offers::offer::pool::reasons::LeftOut;
 use crate::offers::offered::by_states::unsettled::unsettled_places;
 use crate::offers::offered::by_states::{ByStates, Given, given_by_states};
-use crate::offers::order::cost::{Affordable, ByCost, TooCostly, by_cost, costs, reasons};
+use crate::offers::order::cost::{Affordable, ByCost, Cost, TooCostly, by_cost, costs, margin, reasons};
 use crate::offers::order::{Moment, ordered};
 use crate::score::slicing::Slice;
 use crate::theory::label::Label;
@@ -87,7 +89,7 @@ pub fn offered_given_at(
 /// The readings are put in order after they are chosen, and those too costly to believe left out (`listed`); no score has a
 /// part in choosing them.
 pub fn offered_given(heard: &Heard, pool: &OfferPool, config: &OfferConfig) -> Vec<Given> {
-    let (listed, _) = listed(heard, chosen(heard, pool, config).given, trace::is_on());
+    let (listed, _) = listed((heard, pool), chosen(heard, pool, config).given, trace::is_on());
     listed.into_items().into_iter().map(|(given, _)| given).collect()
 }
 
@@ -104,7 +106,7 @@ pub struct Offering {
 /// Decides which readings to offer, as `offered_given` does, and returns those left out as well, each with why.
 pub fn offering(heard: &Heard, pool: &OfferPool, config: &OfferConfig) -> Offering {
     let ByStates { given, lacking } = chosen(heard, pool, config);
-    let (offered, too_costly) = listed(heard, given, true);
+    let (offered, too_costly) = listed((heard, pool), given, true);
     Offering { offered, lacking, too_costly }
 }
 
@@ -113,29 +115,89 @@ fn chosen(heard: &Heard, pool: &OfferPool, config: &OfferConfig) -> ByStates {
     given_by_states(heard, pool, config)
 }
 
+/// A reading whose cost is weighed: one chosen, or a reading left out only since its chord was not gathered
+/// (`Lacking::Gathering`), which still shows how well the notes of the moment can be accounted for.
+enum Weighed {
+    Chosen(Given),
+    Yardstick(Label),
+}
+
+impl Weighed {
+    fn label(&self) -> Label {
+        match self {
+            Weighed::Chosen(given) => given.label(),
+            Weighed::Yardstick(label) => *label,
+        }
+    }
+
+    fn chosen(self) -> Option<Given> {
+        match self {
+            Weighed::Chosen(given) => Some(given),
+            Weighed::Yardstick(_) => None,
+        }
+    }
+}
+
 /// Puts the readings chosen in order (`offers::order`) and leaves out those that cost too much to believe beside the cheapest
-/// (`offers::order::cost`). Both are done once the readings are chosen, so that no score has a part in what is held. Where
-/// `tells` is set, returns those left out too, each with the reason in a sentence.
-fn listed(heard: &Heard, chosen: Vec<Given>, tells: bool) -> (Kept<Given, Affordable>, Vec<(Given, String)>) {
+/// (`offers::order::cost`), of those chosen and those that serve only to compare them with. Both are done once the readings
+/// are chosen, so that no score has a part in what is held. Where `tells` is set, returns those left out too, each with the
+/// reason in a sentence.
+fn listed(
+    (heard, pool): (&Heard, &OfferPool),
+    chosen: Vec<Given>,
+    tells: bool,
+) -> (Kept<Given, Affordable>, Vec<(Given, String)>) {
     if chosen.len() < 2 {
         let kept = Decided::each(chosen, |_| Ok::<_, TooCostly>(Affordable { more: 0.0 })).kept;
         return (kept, Vec::new());
     }
     let _ordering = crate::engine::unscored::ordering();
     let moment = Moment::of(heard);
-    let decided = decided_by_cost(heard, &moment, ordered(&moment, chosen, Given::label));
-    let told = if tells { reasons(&decided, Given::label) } else { Vec::new() };
-    let too_costly: Vec<(Given, String)> =
-        told.into_iter().map(|(given, reason)| (given.clone(), reason)).collect();
+    let yardsticks = yardsticks(pool, &chosen);
+    let readings = ordered(&moment, chosen, Given::label).into_iter().map(Weighed::Chosen);
+    let decided = decided_by_cost(heard, &moment, readings.collect(), yardsticks);
+    let told = if tells { reasons(&decided, Weighed::label) } else { Vec::new() };
+    let of_chosen = |(weighed, reason): (&Weighed, String)| match weighed {
+        Weighed::Chosen(given) => Some((given.clone(), reason)),
+        Weighed::Yardstick(_) => None,
+    };
+    let too_costly: Vec<(Given, String)> = told.into_iter().filter_map(of_chosen).collect();
     for (given, reason) in &too_costly {
         trace::offer_too_costly(heard.now(), (given.first(), given.label()), reason);
     }
-    (decided.kept.map(|(given, _)| given), too_costly)
+    (decided.kept.filter_map(|(weighed, _)| weighed.chosen()), too_costly)
 }
 
-fn decided_by_cost(heard: &Heard, moment: &Moment, readings: Vec<Given>) -> ByCost<Given> {
-    let labels: Vec<Label> = readings.iter().map(Given::label).collect();
-    by_cost(readings, costs(heard, moment, &labels))
+/// The readings that the pool leaves out only since their chord was not gathered, each once, besides those chosen.
+fn yardsticks(pool: &OfferPool, chosen: &[Given]) -> Vec<Label> {
+    let mut labels: Vec<Label> = Vec::new();
+    for ((_, label), why) in pool.left_out() {
+        let is_ungathered = matches!(why, LeftOut::NotBorneOut { lacking: Lacking::Gathering, .. });
+        if is_ungathered && !labels.contains(label) && !chosen.iter().any(|given| given.label() == *label) {
+            labels.push(*label);
+        }
+    }
+    labels
+}
+
+/// Decides which readings can compete with the cheapest, the yardsticks among them, or where no reading chosen can, with the
+/// cheapest of those chosen.
+fn decided_by_cost(
+    heard: &Heard,
+    moment: &Moment,
+    mut readings: Vec<Weighed>,
+    yardsticks: Vec<Label>,
+) -> ByCost<Weighed> {
+    let count = readings.len();
+    readings.extend(yardsticks.into_iter().map(Weighed::Yardstick));
+    let labels: Vec<Label> = readings.iter().map(Weighed::label).collect();
+    let mut costs = costs(heard, moment, &labels);
+    let total = |costs: &[Cost]| costs.iter().map(Cost::total).fold(f64::INFINITY, f64::min);
+    if total(&costs[..count]) - total(&costs) >= margin() {
+        readings.truncate(count);
+        costs.truncate(count);
+    }
+    by_cost(readings, costs)
 }
 
 /// Returns the distinct readings of the slice heard now that `pool` offers.

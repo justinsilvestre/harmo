@@ -6,7 +6,7 @@
 use super::record::{Fate, Settle};
 use crate::engine::search::audit::Outcome;
 use crate::engine::search::listener::chord::NoEntry;
-use crate::offers::evidence::notes::BassHeard;
+use crate::offers::evidence::notes::{BassHeard, Lacking};
 use crate::offers::offer::pool::reasons::{LeftOut, Offered};
 use crate::offers::offered::reasons::{LetIn, NotOffered, Question};
 use crate::rules::chord::condition::Ruled;
@@ -710,6 +710,13 @@ pub const IDENTIFYING_MEMBER: Condition = condition(
 );
 
 /// A reading that costs more to believe than the cheapest by more than a change of key is not offered.
+pub const GATHERED: Condition = condition(
+    "notes that sound one after another make a chord where each is still heard as the next comes in",
+    Basis::Decision(59),
+    Some("B&S p. 125; Temperley 2001, p. 152"),
+    "rules::chord::gathered",
+);
+
 pub const TOO_COSTLY: Condition = condition(
     "a reading is offered only if believing it asks for no more than the cheapest reading and one change of key",
     Basis::Decision(57),
@@ -749,6 +756,7 @@ fn of_offered(offered: &Offered) -> Condition {
 pub fn of_not_offered(why: &NotOffered) -> Condition {
     match why {
         NotOffered::Pool(LeftOut::KeyNotInPlay) => KEY_HEARD,
+        NotOffered::Pool(LeftOut::NotBorneOut { lacking: Lacking::Gathering, .. }) => GATHERED,
         NotOffered::Pool(LeftOut::NotBorneOut { .. }) => BORNE_OUT,
         NotOffered::Pool(LeftOut::KeptOut(stray)) => match stray.why {
             Why::PedalLeft => STRAY,

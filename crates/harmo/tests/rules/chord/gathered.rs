@@ -1,41 +1,101 @@
-//! Tests of `harmo::rules::chord::gathered`: a line of eighth notes, by itself unless a note is held under it.
+//! Tests of `harmo::rules::chord::gathered`.
 
-use super::condition::{chord, slices};
-use harmo::rules::chord::gathered::is_gathered;
+use super::condition::{Spec, chord, slices};
+use harmo::rules::chord::gathered::{is_gathered, speaks_against};
+use harmo::score::slicing::Slice;
 use harmo::theory::chord::Quality;
 
-/// Reports whether a line played alone in even notes gathers a chord.
-fn gathers(line: &[(&'static str, i32)], root: &str, quality: Quality) -> bool {
-    let notes: Vec<_> = line.iter().map(|&(name, midi)| [(name, midi, 1, true)]).collect();
-    let specs: Vec<(f64, &[_])> = notes.iter().enumerate().map(|(i, n)| (i as f64 * 0.5, &n[..])).collect();
-    is_gathered(&slices(&specs), (0, line.len() - 1), chord(root, quality))
+/// A line played alone in even notes, each a name, a pitch and the metric level it falls on.
+fn line(notes: &[(&'static str, i32, u8)]) -> Vec<Slice> {
+    let struck: Vec<[Spec; 1]> = notes.iter().map(|&(name, midi, _)| [(name, midi, 1, true)]).collect();
+    let specs: Vec<(f64, &[Spec])> =
+        struck.iter().enumerate().map(|(i, note)| (i as f64 * 0.5, &note[..])).collect();
+    let mut slices = slices(&specs);
+    slices.iter_mut().zip(notes).for_each(|(slice, &(.., level))| slice.notes[0].onset_level = level);
+    slices
+}
+
+fn gathers(notes: &[(&'static str, i32, u8)], root: &str, quality: Quality) -> bool {
+    is_gathered(&line(notes), (0, notes.len() - 1), chord(root, quality))
 }
 
 #[test]
 fn a_broken_chord_is_gathered() {
-    assert!(gathers(&[("C", 60), ("G", 67), ("E", 64), ("G", 67)], "C", Quality::Major));
+    assert!(gathers(&[("C", 60, 2), ("G", 67, 0), ("E", 64, 1), ("G", 67, 0)], "C", Quality::Major));
 }
 
 /// As in Haydn's op. 20 no. 3, third movement, m. 108.
+const RUN: &[(&str, i32, u8)] = &[
+    ("E", 64, 0),
+    ("F", 65, 1),
+    ("F#", 66, 0),
+    ("G", 67, 2),
+    ("A", 69, 0),
+    ("Bb", 70, 1),
+    ("B", 71, 0),
+    ("C", 72, 2),
+];
+
 #[test]
-fn a_chromatic_run_gathers_no_chord() {
-    let run = [("F", 65), ("F#", 66), ("G", 67), ("A", 69), ("Bb", 70), ("B", 71), ("C", 72)];
-    assert!(!gathers(&run, "F", Quality::Major));
+fn a_chromatic_run_gathers_no_chord_of_its_weak_notes() {
+    assert!(!gathers(RUN, "F", Quality::Major));
 }
 
 #[test]
-fn a_step_to_another_note_ends_a_note_that_was_left_by_leap() {
-    assert!(!gathers(&[("C", 60), ("G", 67), ("D", 62), ("E", 64)], "C", Quality::Major));
+fn a_weaker_passing_tone_to_a_chord_tone_leaves_the_note_before_heard() {
+    assert!(gathers(&[("C", 60, 2), ("D", 62, 1), ("E", 64, 2)], "C", Quality::Major));
+}
+
+#[test]
+fn a_passing_tone_as_strong_as_the_note_before_leaves_it() {
+    assert!(!gathers(&[("C", 60, 1), ("D", 62, 1), ("E", 64, 1)], "C", Quality::Major));
+}
+
+#[test]
+fn a_weak_note_that_goes_on_to_no_chord_tone_leaves_the_note_before_it() {
+    assert!(!gathers(&[("C", 60, 2), ("Bb", 58, 1), ("F", 53, 2), ("E", 52, 1)], "C", Quality::Major));
+}
+
+#[test]
+fn a_step_to_a_stronger_note_ends_a_note_left_by_leap_before() {
+    assert!(!gathers(&[("C", 60, 1), ("G", 67, 0), ("D", 62, 2), ("E", 64, 1)], "C", Quality::Major));
 }
 
 #[test]
 fn a_root_that_steps_down_to_the_seventh_is_still_heard() {
-    assert!(gathers(&[("B", 59), ("G", 67), ("F", 65)], "G", Quality::DominantSeventh));
+    assert!(gathers(&[("G", 67, 1), ("F", 65, 2)], "G", Quality::DominantSeventh));
+}
+
+#[test]
+fn a_diminished_seventh_chord_is_gathered_without_its_fifth() {
+    assert!(gathers(&[("B", 59, 1), ("D", 62, 1), ("Ab", 68, 1)], "B", Quality::DiminishedSeventh));
 }
 
 #[test]
 fn a_step_in_another_line_leaves_a_note_heard() {
-    let specs: [(f64, &[_]); 2] =
+    let specs: [(f64, &[Spec]); 2] =
         [(0.0, &[("C", 60, 1, true), ("D", 74, 2, true)]), (0.5, &[("E", 64, 1, true), ("D", 62, 2, true)])];
-    assert!(is_gathered(&slices(&specs), (0, 1), chord("C", Quality::Major)));
+    let mut slices = slices(&specs);
+    slices[1].notes.iter_mut().for_each(|note| note.onset_level = 2);
+    assert!(is_gathered(&slices, (0, 1), chord("C", Quality::Major)));
+}
+
+/// Whether the notes sounding together speak against a C major triad.
+fn speak_against_c(notes: &[Spec]) -> bool {
+    speaks_against(&slices(&[(0.0, notes)])[0], chord("C", Quality::Major))
+}
+
+#[test]
+fn a_whole_triad_speaks_against_another_chord() {
+    assert!(speak_against_c(&[("D", 62, 1, true), ("F", 65, 2, true), ("A", 69, 3, true)]));
+}
+
+#[test]
+fn a_note_alone_outside_a_chord_speaks_against_it() {
+    assert!(speak_against_c(&[("D", 62, 1, true)]));
+}
+
+#[test]
+fn two_notes_that_state_no_chord_leave_it_open() {
+    assert!(!speak_against_c(&[("D", 62, 1, true), ("G", 67, 2, true)]));
 }

@@ -2052,6 +2052,11 @@ pub fn not_borne_out(label: &Label, lacking: Lacking, (start, end): (usize, usiz
             "{}, the bass it names, is not heard as the bass at the moment",
             words::pitch(label.bass())
         ),
+        [] if lacking == Lacking::Gathering => format!(
+            "the notes that identify its chord, {}, sound only one after another, {over}: a line moves on by step from one \
+             before the last comes, and what sounds at the moment speaks against the chord",
+            listed(&identifying_notes(label))
+        ),
         [] => format!(
             "the notes that identify its chord, {}, do not all sound together with its bass, neither in its beat nor over \
              the chord, {over}",

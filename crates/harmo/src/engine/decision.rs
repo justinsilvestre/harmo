@@ -80,6 +80,12 @@ impl<T, K> Kept<T, K> {
     pub fn map<U>(self, mut f: impl FnMut(T) -> U) -> Kept<U, K> {
         Kept { items: self.items.into_iter().map(|(item, why)| (f(item), why)).collect() }
     }
+
+    /// The items for which `f` gives something, each kept for its own reason. For items that take part in a decision only to
+    /// compare the others with, not for leaving any out: that needs a reason (`then`).
+    pub fn filter_map<U>(self, mut f: impl FnMut(T) -> Option<U>) -> Kept<U, K> {
+        Kept { items: self.items.into_iter().filter_map(|(item, why)| Some((f(item)?, why))).collect() }
+    }
 }
 
 /// What a step decided for each of its items.
