@@ -277,18 +277,18 @@ fn the_relative_major_comes_into_play_at_its_own_dominant_and_tonic() {
 }
 
 #[test]
-fn the_subdominant_after_the_tonic_brings_no_key() {
+fn the_subdominant_after_the_tonic_comes_into_play_as_its_goal() {
     let c = major("C");
     let steps = [step("C", Quality::Major, diatonic(c)), step("F", Quality::Major, diatonic(c))];
-    assert_eq!(play_after_awaiting(c, steps).in_play(), None);
+    assert_eq!(play_after_awaiting(c, steps).in_play(), Some(major("F")));
 }
 
 #[test]
-fn a_chord_borrowed_from_the_parallel_minor_brings_no_key() {
+fn a_borrowed_subdominant_after_the_tonic_comes_into_play_in_minor() {
     let c = major("C");
     let mixture = Function { key: c, tonicized: None, category: Category::Mixture };
     let steps = [step("C", Quality::Major, diatonic(c)), step("F", Quality::Minor, mixture)];
-    assert_eq!(play_after_awaiting(c, steps).in_play(), None);
+    assert_eq!(play_after_awaiting(c, steps).in_play(), Some(minor("F")));
 }
 
 #[test]
