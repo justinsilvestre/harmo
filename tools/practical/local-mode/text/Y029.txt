@@ -1,0 +1,170 @@
+Y029: early-choral-bach-johann-sebastian-chorales-015, measure 12, time 45 (quarter notes from the start)
+judging point: time 69 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: d: I | d: I
+chord to judge: I7 in D (D major), as a Roman numeral
+
+THE BEGINNING OF THE PIECE, its first 8 bars
+--- expert (main)
+m0          0.00   d: i [Dm]
+m1          1.00   a: V2 [EMm7]
+m1          2.00   a: i6 [Am]
+m1          2.50   a: viio6 [G#d]
+m1          3.00   a: i [Am]
+m1          4.00   a: iiø2 [Bdm7]
+m1          4.50   a: V65 [EMm7]
+m2          5.00   a: i [Am]
+m2          5.50   a: VI [FM]
+m2          6.00   a: iiø65 [Bdm7]
+m2          6.50   a: V [EM]
+m2          6.75   a: V7 [EMm7]
+m2          7.00   a: I [AM]
+m2          8.00   d: V6 [AM]
+m3          9.00   d: i [Dm]
+m3          9.50   d: i6 [Dm]
+m3         10.00   d: viio65 [C#dd7]
+m3         11.00   d: V6 [AM]
+m3         11.50   d: V [AM]
+m3         12.00   d: i [Dm]
+m4         13.00   d: V [AM]
+m4         13.50   d: i64 [Dm]
+m4         14.00   d: V7 [AMm7]
+m4         15.00   d: i [Dm]
+m5         18.00   d: iv6 [Gm]
+m5         19.00   d: iv [Gm]
+m6         20.00   d: i [Dm]
+m6         21.00   F: ii65 [Gmm7]
+m6         21.50   F: V [CM]
+m6         22.00   F: I [FM]
+m7         24.00   F: vi [Dm]
+m7         24.50   d: VI6 [BbM]
+m7         25.00   d: viio65 [C#dd7]
+m7         26.00   d: I6 [DM]
+m7         27.00   a: V6 [EM]
+m7         27.50   a: V65 [EMm7]
+--- expert (BCMH)
+m0          0.00   d: i [Dm]
+m1          1.00   a: V2 [EMm7]
+m1          2.00   a: i6 [Am]
+m1          2.50   a: viio6 [G#d]
+m1          3.00   a: i [Am]
+m1          4.00   a: iiø2 [Bdm7]
+m1          4.50   a: V65 [EMm7]
+m2          5.00   a: i [Am]
+m2          5.50   a: VI [FM]
+m2          6.00   a: iiø65 [Bdm7]
+m2          6.50   a: V7 [EMm7]
+m2          7.00   a: I [AM]
+m2          8.00   d: V6 [AM]
+m3          9.00   d: i [Dm]
+m3         10.00   d: viio65 [C#dd7]
+m3         11.00   d: V6 [AM]
+m3         12.00   d: i [Dm]
+m4         13.00   d: V [AM]
+m4         14.00   d: V7 [AMm7]
+m4         15.00   d: i [Dm]
+m5         18.00   d: iv6 [Gm]
+m5         19.00   d: iv [Gm]
+m6         20.00   d: i [Dm]
+m6         21.00   F: ii65 [Gmm7]
+m6         21.50   F: V [CM]
+m6         22.00   F: I [FM]
+m7         24.00   F: vi [Dm]
+m7         24.50   d: VI6 [BbM]
+m7         25.00   d: V43 [AMm7]
+m7         26.00   d: I6 [DM]
+m7         27.00   a: V65 [EMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m0 0: D3 D4 F4 A4
+  m0 0.5: C4 [D3 F4 A4]
+  m1 1: D3 B3 F4 G#4
+  m1 1.5: E4 [D3 B3 G#4]
+  m1 2: C3 C4 A4 [E4]
+  m1 2.5: B2 D4 G#4 B4
+  m1 3: A2 E4 A4 C5
+  m1 3.5: A3 [E4 A4 C5]
+  m1 4: F4 B4 D5 [A3]
+  m1 4.5: G#3 E4 [B4 D5]
+  m2 5: A3 E4 B4 C5
+  m2 5.5: F3 F4 A4 [C5]
+  m2 6: D3 B4 [F4 A4]
+  m2 6.5: E3 E4 G#4 [B4]
+  m2 6.75: D4 [E3 G#4 B4]
+  m2 7: A2 C#4 E4 A4
+  m2 8: C#3 A3 E4 A4
+  m3 9: D3 A3 E4 F4
+  m3 9.5: F3 D4 [A3 F4]
+  m3 10: E3 Bb3 C#4 G4
+  m3 10.5: D3 D4 [Bb3 G4]
+  m3 11: C#3 A3 E4 A4
+  m3 11.5: A2 [A3 E4 A4]
+  m3 12: D3 A3 G4 [E4]
+  m3 12.5: D4 F4 [D3 A3]
+  m4 13: A3 C#4 E4
+  m4 13.5: F3 D4 [A3]
+  m4 14: A2 G3 E4 [D4]
+  m4 14.5: E3 C#4 [A2 E4]
+  m4 15: D3 F3 A3 D4
+  m5 16: D3 F3 A3 D4
+  m5 16.5: G3 E4 [D3 A3]
+  m5 17: A3 D4 F4 [D3]
+  m5 17.5: C3 [A3 D4 F4]
+  m5 18: Bb2 G3 D4 G4
+  m5 18.5: A2 A3 C4 [G4]
+  m5 19: G2 Bb3 D4
+  m5 19.5: C4 E4 [G2 Bb3]
+  m6 20: D3 A3 D4 F4
+  m6 20.5: C3 A3 F4 [F4]
+  m6 21: Bb2 D4 F4 G4
+  m6 21.5: C3 C4 E4 [G4]
+  m6 22: F2 C4 F4 A4
+  m6 23: F3 C4 F4 A4
+  m6 23.5: E3 G4 [C4 A4]
+  m7 24: D3 F3 A4 D5
+  m7 24.5: Bb4 [D3 F3 D5]
+  m7 25: E3 G3 Bb4 C#5
+  m7 25.5: A4 [E3 G3 C#5]
+  m7 26: F#3 D4 A4 D5
+  m7 26.5: C4 [F#3 A4 D5]
+  m7 27: G#3 B3 E4 E5
+  m7 27.5: D5 [G#3 B3 E4]
+
+THE MUSIC AROUND THE MOMENT
+--- expert (main)
+m10        37.00   d: iiø65 [Edm7]
+m10        37.50   d: V [AM]
+m10        37.75   d: V7 [AMm7]
+m10        38.00   d: VI [BbM]
+m11        40.00   d: V6/iv [DM]
+m11        40.50   d: V65/iv [DMm7]
+m11        41.00   d: iv [Gm]
+m11        41.50   d: iio6 [Ed]
+m11        42.00   d: i64 [Dm]
+m11        43.00   d: V7 [AMm7]
+m12        44.00   d: I [DM]
+--- expert (BCMH)
+m10        37.00   d: iiø65 [Edm7]
+m10        37.50   d: V7 [AMm7]
+m10        38.00   d: VI [BbM]
+m11        40.00   d: V65/iv [DMm7]
+m11        41.00   d: iv [Gm]
+m11        41.50   d: iio6 [Ed]
+m11        42.00   d: i64 [Dm]
+m11        43.00   d: V7 [AMm7]
+m12        44.00   d: I [DM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m10 37: G2 Bb3 E4 [D4]
+  m10 37.5: A2 A3 C#4 [E4]
+  m10 37.75: G3 [A2 C#4 E4]
+  m10 38: Bb2 F3 D4
+  m11 40: F#2 A3 D4 A4
+  m11 40.5: C4 [F#2 D4 A4]
+  m11 41: G2 Bb3 G4 [D4]
+  m11 41.5: E4 [G2 Bb3 G4]
+  m11 42: A2 A3 C#4 F4
+  m11 42.5: D4 [A2 A3 F4]
+  m11 43: G3 E4 [A2 D4]
+  m11 43.5: C#4 [A2 G3 E4]
+  m12 44: D2 G3 A3 D4
+  m12 45: F#3 [D2 A3 D4]   <== the moment
+  m12 45.5: E3 [D2 A3 D4]
+  m12 46: F#3 [D2 A3 D4]   (last onset heard by the judging point)

@@ -7,6 +7,7 @@
 use super::piece::{LabelSpan, PieceFit};
 use super::rekey::root_motion;
 use super::sounding::{Fit, pitch_class_set};
+use harmo::score::meter::beat_length_of;
 use harmo::theory::key::{Key, Mode};
 use serde::Serialize;
 
@@ -84,7 +85,7 @@ pub fn altered_fit(piece: &PieceFit, span: &LabelSpan, alteration: Alteration) -
     let measure = piece.measure_at(span.start);
     let offset = match alteration {
         Alteration::Bars(bars) => f64::from(bars) * measure.nominal_duration(),
-        Alteration::Beats(beats) => f64::from(beats) * beat_length(measure.beats, measure.beat_type),
+        Alteration::Beats(beats) => f64::from(beats) * beat_length_of(measure.beats, measure.beat_type),
         Alteration::Key { fifths, other_mode } => {
             let mode = match (span.label.key.mode, other_mode) {
                 (Mode::Major, false) | (Mode::Minor, true) => Mode::Major,
@@ -98,12 +99,6 @@ pub fn altered_fit(piece: &PieceFit, span: &LabelSpan, alteration: Alteration) -
     let (start, end) = (span.start + offset, span.end + offset);
     let score_end = piece.measures.last().map_or(0.0, |m| m.start + m.duration);
     (start >= 0.0 && end <= score_end + 1e-6).then(|| piece.sounding.fit(start, end, span.chord))
-}
-
-/// Returns the length of a beat in quarter notes, counting compound meters such as 6/8 in dotted beats.
-fn beat_length(beats: u32, beat_type: u32) -> f64 {
-    let unit = 4.0 / f64::from(beat_type);
-    if beat_type >= 8 && beats.is_multiple_of(3) && beats > 3 { 3.0 * unit } else { unit }
 }
 
 fn gain(span: &LabelSpan, altered: Option<Fit>) -> f64 {
@@ -259,10 +254,5 @@ mod tests {
     fn separate_runs_are_both_found() {
         let gains = [40.0, -100.0, 50.0];
         assert_eq!(best_runs(&gains, (0, gains.len()), MINIMUM_GAIN), vec![(0, 0), (2, 2)]);
-    }
-
-    #[test]
-    fn compound_meter_beats_are_dotted() {
-        assert_eq!(beat_length(6, 8), 1.5);
     }
 }

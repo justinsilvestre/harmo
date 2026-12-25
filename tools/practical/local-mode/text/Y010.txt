@@ -1,0 +1,134 @@
+Y010: openscore-liedercorpus-lang-josephine-6-lieder-op-26-1-wiegenlied, measure 47, time 140.5 (quarter notes from the start)
+judging point: time 164.5 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: i6
+chord to judge: i64 in Bb (B-flat major), as a Roman numeral
+
+THE BEGINNING OF THE PIECE, its first 8 bars
+--- expert (main)
+m1          0.00   Eb: #iio2 [F#dd7]
+m3          6.00   Eb: V7 [BbMm7]
+m4         11.00   Eb: I [EbM]
+m5         12.00   Eb: #iio2 [F#dd7]
+m6         15.00   Eb: V2/V [FMm7]
+m7         18.00   Eb: V7 [BbMm7]
+m8         21.00   Eb: I [EbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m1 0: Eb2 Eb3 Eb5
+  m1 0.5: F#3 [Eb2 Eb5]
+  m1 1: A3 D5
+  m1 1.5: C4 Eb4 [D5]
+  m1 2: F#4 C5
+  m1 2.5: A4 [C5]
+  m2 3: Eb2 Eb3 Eb5
+  m2 3.5: F#3 [Eb2 Eb5]
+  m2 4: A3 D5
+  m2 4.5: C4 Eb4 [D5]
+  m2 5: F#4 C5
+  m2 5.5: A4 [C5]
+  m3 6: Bb1 Bb2 Bb4
+  m3 6.5: D3 [Bb1 Bb4]
+  m3 7: F3 F4
+  m3 7.5: Ab3 [F4]
+  m3 8: Bb3 G4
+  m3 8.5: D4 [G4]
+  m4 9: Ab4
+  m4 9.5: D4 [Ab4]
+  m4 10: Bb2 F4 [Ab4]
+  m4 10.5: Bb3 [Bb2 Ab4]
+  m4 11: Eb2 Eb4 G4
+  m4 11.5: G3 [Eb2 G4]
+  m5 12: Eb2 Eb3 Eb5
+  m5 12.5: F#3 [Eb2 Eb5]
+  m5 13: A3 D5
+  m5 13.5: C4 Eb4 [D5]
+  m5 14: F#4 C5
+  m5 14.5: A4 [C5]
+  m6 15: Eb2 F3 Eb5
+  m6 15.5: A3 [Eb2 Eb5]
+  m6 16: C4 D5
+  m6 16.5: Eb4 [D5]
+  m6 17: F4 C5
+  m6 17.5: A4 [C5]
+  m7 18: Bb1 Bb2 Bb4
+  m7 18.5: D3 [Bb1 Bb4]
+  m7 19: F3 F4
+  m7 19.5: Ab3 [F4]
+  m7 20: Bb3 G4
+  m7 20.5: D4 [G4]
+  m8 21: Eb2 Eb4
+  m8 21.5: Bb2 [Eb4]
+  m8 22: Eb3 [Eb4]
+  m8 22.5: G3 [Eb4]
+  m8 23: Bb3 [Eb4]
+  m8 23.5: G4 [Eb4]
+
+THE MUSIC AROUND THE MOMENT
+--- expert (main)
+m46       135.00   Bb: i [Bbm]
+m47       138.00   Bb: i6 [Bbm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m45 132.5: F3 [F4 D5]
+  m45 133: Bb3 [F4 D5]
+  m45 133.5: D4 [F4]
+  m45 134: F4
+  m45 134.5: Bb4 [F4]
+  m46 135: Bb1 Bb2 Bb4 Db5
+  m46 135.5: F3 [Bb4 Db5]
+  m46 136: Bb3 [Bb4 Db5]
+  m46 136.5: Db4 [Bb4]
+  m46 137: F4
+  m46 137.5: Bb4 [F4]
+  m47 138: Db2 Db3 F4 F5
+  m47 138.5: F3 [F4 F5]
+  m47 139: Bb3 [F4 F5]
+  m47 139.5: Db4 [F4]
+  m47 140: F4 [F4]
+  m47 140.5: E4 Bb4   <== the moment
+  m48 141: C2 C3 G4 E5
+  m48 141.5: G3 [G4 E5]
+  m48 142: C4 [G4 E5]
+  m48 142.5: E4 [G4]
+  m48 143: G4
+  m48 143.5: C5 [G4]
+  m49 144: F2 F3 Ab4 F5
+  m49 144.5: Ab3 [Ab4 F5]
+  m49 145: C4 [Ab4 F5]
+  m49 145.5: C4 [Ab4]
+  m49 146: F4 Ab4
+  m49 146.5: Ab4 [Ab4]
+  m50 147: F2 C3 Ab4 C5
+  m50 147.5: F3 [Ab4 C5]
+  m50 148: Ab3 [C5]
+  m50 148.5: C4
+  m50 149: F4 Ab4
+  m50 149.5: Ab4 [Ab4]
+  m51 150: Eb2 Eb3 Ab4 F5
+  m51 150.5: F3 [Ab4 F5]
+  m51 151: Ab3 Bb4 [F5]
+  m51 151.5: C4 [Bb4]
+  m51 152: F4 C5
+  m51 152.5: Ab4 [C5]
+  m52 153: D2 Bb2 Bb4
+  m52 153.5: D3 [D2 Bb4]
+  m52 154: F3 [Bb4]
+  m52 154.5: Ab3 [Bb4]
+  m52 155: Bb3 [Bb4]
+  m52 155.5: D4 [Bb4]
+  m53 156: F4 [Bb4]
+  m53 156.5: Ab4 [Bb4]
+  m53 157: Bb4 [Bb4]
+  m53 157.5: D5 [Bb4]
+  m53 158: F5 [Bb4 D5]
+  m53 158.5: Ab5 [Bb4 D5 F5]
+  m54 159: D5 Bb5 [F5 Ab5]
+  m54 159.5: Bb4 F5 Ab5 Bb5
+  m54 160: D5 F5 Ab5 Bb5
+  m54 160.5: Bb4 [F5 Ab5 Bb5]
+  m54 161: Eb5 F5 Ab5 C6
+  m54 161.5: Bb4 [F5 Ab5 C6]
+  m55 162: Eb5 F5 Ab5 C6
+  m55 162.5: Bb4 [F5 Ab5 C6]
+  m55 163: F4 Eb5 [F5 Ab5 C6]
+  m55 163.5: Bb4 [F4 F5 Ab5 C6]
+  m55 164: Bb4 D5 Bb5 F6 [F5 Ab5]
+  m55 164.5: Bb4 [Bb4]   (last onset heard by the judging point)

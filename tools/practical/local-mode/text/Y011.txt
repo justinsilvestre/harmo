@@ -1,0 +1,154 @@
+Y011: openscore-liedercorpus-schubert-franz-schwanengesang-d-957-07-abschied, measure 52, time 204.5 (quarter notes from the start)
+judging point: time 228.5 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: bb: i
+chord to judge: v64 in Eb (E-flat major), as a Roman numeral
+
+THE BEGINNING OF THE PIECE, its first 8 bars
+--- expert (main)
+m1          0.00   Eb: I [EbM]
+m3          8.00   Eb: ii6 [Fm]
+m3         11.50   Eb: V65/V [FMm7]
+m4         12.00   Eb: V7 [BbMm7]
+m5         16.00   Eb: I [EbM]
+m6         23.00   Eb: V7/ii [CMm7]
+m7         24.00   Eb: ii [Fm]
+m8         28.00   Eb: V7 [BbMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m1 0: Eb2 Eb4
+  m1 0.5: G3 Bb3
+  m1 1: Eb3 G4
+  m1 1.5: G3 Bb3
+  m1 2: Eb2 Eb4
+  m1 2.5: G3 Bb3
+  m1 3: Eb3 G4
+  m1 3.5: G3 Bb3
+  m2 4: Eb2 Eb4
+  m2 4.5: G3 Bb3
+  m2 5: Eb3 G4
+  m2 5.5: G3 Bb3
+  m2 6: G3 Bb3 F4
+  m2 6.5: G3 Bb3 Eb4
+  m2 7: Eb2 G3 Bb3 D4
+  m2 7.5: Eb2 G3 Bb3 Eb4
+  m3 8: Ab1 F4
+  m3 8.5: Ab3 C4
+  m3 9: Ab2 Ab4
+  m3 9.5: Ab3 C4
+  m3 10: Ab1 F4
+  m3 10.5: Ab3 C4
+  m3 11: Ab1 Ab2 F4 C5 F5
+  m3 11.5: A1 A2 F4 C5 Eb5
+  m4 12: Bb1 D5
+  m4 12.5: F4 Bb4
+  m4 13: Bb2 C5
+  m4 13.5: Eb4 Ab4
+  m4 14: Bb1 Bb4
+  m4 14.5: D4 F4
+  m4 15: Bb1 Ab4
+  m4 15.5: Bb1 Ab3 D4 F4
+  m5 16: Eb2 Eb4
+  m5 16.5: G3 Bb3
+  m5 17: Eb3 G4
+  m5 17.5: G3 Bb3
+  m5 18: Eb2 Eb4
+  m5 18.5: G3 Bb3
+  m5 19: Eb3 G4
+  m5 19.5: G3 Bb3
+  m6 20: Eb2 Eb4
+  m6 20.5: G3 Bb3
+  m6 21: Eb3 G4
+  m6 21.5: G3 Bb3
+  m6 22: G3 Bb3 F4
+  m6 22.5: G3 Bb3 E4
+  m6 23: C2 G3 Bb3 D4
+  m6 23.5: C2 G3 Bb3 E4
+  m7 24: F1 F4
+  m7 24.5: Ab3 C4
+  m7 25: F2 Ab4
+  m7 25.5: Ab3 C4
+  m7 26: F1 F4
+  m7 26.5: Ab3 C4
+  m7 27: F1 F2 Ab4 C5 Ab5
+  m7 27.5: Ab1 Ab2 Ab4 C5 F5
+  m8 28: Bb1 Eb5
+  m8 28.5: F4 Ab4
+  m8 29: Bb2 D5
+  m8 29.5: F4 Ab4
+  m8 30: Bb1 C5
+  m8 30.5: F4 Ab4
+  m8 31: Bb2 D5
+  m8 31.5: Bb2 F4 Ab4 Bb4
+
+THE MUSIC AROUND THE MOMENT
+--- expert (main)
+m51       200.00   bb: i [Bbm]
+m51       201.00   bb: V [FM]
+m51       202.00   bb: i [Bbm]
+m51       203.00   bb: V [FM]
+m52       204.00   bb: i [Bbm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m50 196.5: Ab3 F4 [Db5]
+  m50 197: Db3 Ab3 Ab4 Db5
+  m50 197.5: Db3 Ab3 F4 Ab4
+  m50 198: Db3 Ab3 Db4 F5
+  m50 198.5: F4 Ab4 [Db4]
+  m50 199: Db5
+  m50 199.5: F4 Ab4 Db5
+  m51 200: Bb2 F3 Bb4 F5
+  m51 200.5: Db4 F4 [F5]
+  m51 201: F2 F3 A4 [F5]
+  m51 201.5: F2 F3 C4 F4 [F5]
+  m51 202: Bb2 F3 Bb4 [F5]
+  m51 202.5: Db4 F4 [F5]
+  m51 203: F2 F3 C5
+  m51 203.5: F2 F3 F4 A4 F5
+  m52 204: Bb2 F3 Db5 F5
+  m52 204.5: F4 Bb4 [F5]   <== the moment
+  m52 205: F2 F3 C5 F5
+  m52 205.5: F2 F3 A4 C5
+  m52 206: Bb2 F3 Db5 F5
+  m52 206.5: Bb4 Db5 [Db5]
+  m52 207: F2 F3 F5 A5
+  m52 207.5: F2 F3 C5 F5
+  m53 208: Bb2 F3 F5 Bb5
+  m53 208.5: Db5 F5 [F5]
+  m53 209: F2 F3 A5 [F5]
+  m53 209.5: F2 F3 C5 F5 [F5]
+  m53 210: Bb2 F3 Bb5
+  m53 210.5: Db5 F5
+  m53 211: Eb2 Eb3 Eb5 C6
+  m53 211.5: Eb2 Eb3 Eb5 G5 [Eb5]
+  m54 212: Ab2 Eb3 C5 Ab5
+  m54 212.5: C5 Eb5 [C5]
+  m54 213: Ab3 Eb5 [C5]
+  m54 213.5: Ab4 C5 [C5]
+  m54 214: C5 [C5]
+  m54 214.5: Eb4 Ab4 [C5]
+  m54 215: Ab4 [C5]
+  m54 215.5: C4 Eb4 [C5]
+  m55 216: Ab2 Ab4 [C5]
+  m55 216.5: C4 Eb4 [C5]
+  m55 217: Ab3 C5
+  m55 217.5: C4 Eb4
+  m55 218: Ab2 Ab4
+  m55 218.5: C4 Eb4
+  m55 219: Ab3 C5
+  m55 219.5: C4 Eb4
+  m56 220: Ab2 Ab4
+  m56 220.5: C4 Eb4
+  m56 221: Ab3 C5
+  m56 221.5: C4 Eb4
+  m56 222: C4 Eb4 Bb4
+  m56 222.5: C4 Eb4 Ab4
+  m56 223: Ab2 C4 Eb4 G4
+  m56 223.5: Ab2 C4 Eb4 Ab4
+  m57 224: F2 Ab4
+  m57 224.5: C4 F4
+  m57 225: F3 C5
+  m57 225.5: C4 F4
+  m57 226: F2 Ab4
+  m57 226.5: C4 F4
+  m57 227: F1 F2 Ab4 C5 Ab5
+  m57 227.5: Ab1 Ab2 Ab4 C5 F5
+  m58 228: Bb1 Eb5
+  m58 228.5: F4 Ab4   (last onset heard by the judging point)

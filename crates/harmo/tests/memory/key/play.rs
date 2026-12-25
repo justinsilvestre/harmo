@@ -292,3 +292,15 @@ fn the_major_chord_on_the_fourth_degree_of_a_minor_key_brings_in_the_key_on_its_
     ];
     assert_eq!(play_through(d, &steps, 1).in_play(), Some(major("C")));
 }
+
+#[test]
+fn a_minor_tonic_leaves_a_major_local_tonic_possible_in_both_modes() {
+    // Mozart, K. 332, first movement, mm. 56-58: C major in F, then G and C minor.
+    let steps = [
+        step("G", Quality::DominantSeventh, applied(major("F"), major("C"))),
+        step("C", Quality::Minor, diatonic(minor("C"))),
+    ];
+    let mut keys: Vec<Key> = play_through(major("F"), &steps, 1).locals.keys().collect();
+    keys.sort_by_key(|key| key.name());
+    assert_eq!(keys, [major("C"), minor("C")]);
+}
