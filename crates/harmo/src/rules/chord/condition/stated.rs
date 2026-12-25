@@ -21,25 +21,19 @@
 //! (docs/design/listener-state.md, principles 1 and 2): its raised fifth is the member that identifies it, so it is
 //! not in play until that member has sounded.
 //!
-//! For the root, seventh and raised fifth, the members heard are those of the state; the notes up to the look-ahead past
-//! the slice count too, since the look-ahead is the point at which a moment is reported, and a seventh that
-//! sounds by then is heard as part of the chord from its start (p. 219). Either counts only where it sounds while the
-//! chord itself is stated: not while another chord the notes state is in play over it (`change`), as a neighbor
-//! chord over a pedal, nor at its first slice where the notes there state another chord. A note sounding there
-//! belongs to the chord the notes state; the chord goes on through it only as the coarser hearing of a passing or
-//! neighbor chord or a pedal point (decision 9), and "in identifying the underlying harmony, these embellishing
-//! tones may be ignored" (B&S p. 128). So A–C–E–G is not in play over C–E–G held on a pedal C whose A sounds only
-//! in the neighbor chord F–A–C.
+//! The root, seventh and raised fifth need not sound at once. Where one is silent the chord is held as not yet settled, as
+//! long as those that have sounded are still heard (`gathered::last_heard`), and is ruled out where one has been left before
+//! the others join it. No length of time bounds the wait. A member joins only while the chord itself is stated: not while
+//! another chord the notes state is in play over it (`change`), as a neighbor chord over a pedal, since "in identifying the
+//! underlying harmony, these embellishing tones may be ignored" (B&S p. 128).
 
-use super::change;
 use crate::engine::chord::hooks::ChordSliceContext;
 use crate::engine::chord::listening::ChangeInPlay;
 use crate::engine::search::listener::fires;
 use crate::pitch::{Tpc, letter_index, pitch_class};
+use crate::rules::chord::gathered::{LeftBy, indispensable, last_heard};
 use crate::rules::chord::nonchord_tone::{NonchordKind, NoteLine};
-use crate::rules::chord::ornament_figure::LOOK_AHEAD;
 use crate::score::slicing::SliceNote;
-use crate::theory::chord::Quality;
 
 /// The member whose absence rules a chord out.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
@@ -52,14 +46,58 @@ pub enum Missing {
     Altered,
 }
 
-/// Returns the member whose absence rules the context's chord out at its slice, if any, given the change in
-/// play after the slice (`change`).
-pub fn missing(context: &ChordSliceContext, change: Option<ChangeInPlay>) -> Option<Missing> {
-    let chord = context.chord;
-    let members: Vec<Tpc> = chord.members().collect();
-    if let Some(missing) = identifying_missing(context, change, &members) {
-        return Some(missing);
+impl Missing {
+    /// Names a member that a chord cannot be heard without (`gathered::indispensable`) by its place from the root.
+    fn member(place: usize) -> Missing {
+        match place {
+            0 => Missing::Root,
+            2 => Missing::Fifth,
+            _ => Missing::Seventh,
+        }
     }
+}
+
+/// Returns whether the context's chord awaits a member that identifies it after its slice, given whether it did before and
+/// the change in play after the slice (`change`), or the member whose absence rules it out.
+pub fn awaits_member(
+    context: &ChordSliceContext,
+    awaited: bool,
+    change: Option<ChangeInPlay>,
+) -> Result<bool, Missing> {
+    let members: Vec<Tpc> = context.chord.members().collect();
+    let awaits = match awaited || context.is_opening {
+        true => awaits_identifying(context, change, &members)?,
+        false => false,
+    };
+    altered(context, &members).map_or(Ok(awaits), Err)
+}
+
+/// Returns whether a member that identifies the chord, a seventh chord's root or seventh or an augmented triad's raised
+/// fifth, has yet to join the others, or the member missing where one that has sounded is no longer heard
+/// (`gathered::last_heard`) or none has sounded.
+fn awaits_identifying(
+    context: &ChordSliceContext,
+    change: Option<ChangeInPlay>,
+    members: &[Tpc],
+) -> Result<bool, Missing> {
+    let needed = indispensable(context.chord.quality);
+    let has_sounded = |member: &usize| context.members_heard & 1 << member != 0;
+    let is_lost = |member: &usize| {
+        let (at, is_member) = ((context.slices, context.index), |tpc: Tpc| tpc == members[*member]);
+        has_sounded(member) && last_heard(at, context.chord, *member, is_member, LeftBy::StrongStep).is_none()
+    };
+    let silent = needed.iter().find(|member| !has_sounded(member));
+    let lost = needed.iter().find(|member| is_lost(member));
+    let none_has_sounded = needed.len() > 1 && !needed.iter().any(has_sounded);
+    match silent.or(lost).filter(|_| lost.is_some() || none_has_sounded) {
+        Some(&member) => Err(Missing::member(member)),
+        None => Ok(silent.is_some() || !needed.is_empty() && change.is_some()),
+    }
+}
+
+/// Returns `Missing::Altered` where a member's letter sounds altered in the member's place.
+fn altered(context: &ChordSliceContext, members: &[Tpc]) -> Option<Missing> {
+    let chord = context.chord;
     let is_chromatic_tone = |note: &&SliceNote| {
         let line = NoteLine::of(context.slices, context.index, note);
         let kind = line.kind(false, false);
@@ -74,70 +112,10 @@ pub fn missing(context: &ChordSliceContext, change: Option<ChangeInPlay>) -> Opt
     });
     let is_altered = |heard: Tpc| members.iter().filter(|&&tpc| !sounds(tpc)).any(against(heard));
     let altered = judged.map(|note| note.tpc).any(is_altered);
-    if !altered && fires::is_on() && was_altered(context, &members) {
+    if !altered && fires::is_on() && was_altered(context, members) {
         fires::print("altered", context.slice.start, context.slice.start, None);
     }
     altered.then_some(Missing::Altered)
-}
-
-/// Returns the member that identifies the chord, a seventh chord's root or seventh or an augmented triad's raised
-/// fifth, that has not sounded while the chord itself is stated, by the slice or up to the look-ahead, if any.
-fn identifying_missing(
-    context: &ChordSliceContext,
-    change: Option<ChangeInPlay>,
-    members: &[Tpc],
-) -> Option<Missing> {
-    let needed: &[(usize, Missing)] = match context.chord.quality {
-        quality if is_seventh_chord(quality) => &[(0, Missing::Root), (3, Missing::Seventh)],
-        Quality::Augmented => &[(2, Missing::Fifth)],
-        _ => return None,
-    };
-    let heard = match context.is_opening && change.is_some() {
-        true => 0,
-        false => context.members_heard,
-    };
-    let ahead = stated_ahead(context, change);
-    let is_spelled = |member: usize| heard & 1 << member != 0 || ahead.contains(&members[member]);
-    let missing = needed.iter().find(|(member, _)| !is_spelled(*member)).map(|&(_, missing)| missing);
-    if missing.is_some() && fires::is_on() && was_stated(context, members, needed) {
-        fires::print_chord("seventh_stated", context.slice.start, context.chord);
-    }
-    missing
-}
-
-/// Reports whether the identifying members had sounded as the test read them before only the slices where the
-/// chord itself is stated counted: the members heard by the state, and every note up to the look-ahead.
-fn was_stated(context: &ChordSliceContext, members: &[Tpc], needed: &[(usize, Missing)]) -> bool {
-    let slices = context.slices;
-    let until = slices[context.index].start + LOOK_AHEAD;
-    let ahead = slices[context.index..].iter().take_while(|slice| slice.start <= until);
-    let sounds = |tpc: Tpc| ahead.clone().any(|slice| slice.notes.iter().any(|note| note.tpc == tpc));
-    needed.iter().all(|&(member, _)| context.members_heard & 1 << member != 0 || sounds(members[member]))
-}
-
-/// Returns the notes sounding from the context's slice up to the look-ahead past it, at the slices where the chord
-/// itself is stated: where no other chord the notes state is in play over it after the slice, the change followed
-/// as the state follows it (`change::follow`), and up to where the notes rule the chord out by a change.
-fn stated_ahead(context: &ChordSliceContext, change: Option<ChangeInPlay>) -> Vec<Tpc> {
-    let slices = context.slices;
-    let until = slices[context.index].start + LOOK_AHEAD;
-    let notes = |index: usize| slices[index].notes.iter().map(|note| note.tpc);
-    let mut ahead: Vec<Tpc> = match change {
-        None => notes(context.index).collect(),
-        Some(_) => Vec::new(),
-    };
-    let mut in_play = change;
-    for index in (context.index + 1..slices.len()).take_while(|&i| slices[i].start <= until) {
-        let next = ChordSliceContext::at(slices, index, context.chord, false)
-            .over(context.held_bass)
-            .from(context.start);
-        let Ok(after) = change::follow(&next, in_play) else { break };
-        if after.is_none() {
-            ahead.extend(notes(index));
-        }
-        in_play = after;
-    }
-    ahead
 }
 
 /// Reports whether a member's letter sounded altered as the test read it before notes were judged by pitch and
@@ -159,17 +137,4 @@ fn was_altered(context: &ChordSliceContext, members: &[Tpc]) -> bool {
     let is_altered =
         |heard: Tpc| members.iter().filter(|&&tpc| context.is_opening || !sounds(tpc)).any(against(heard));
     judged.map(|note| note.tpc).any(is_altered)
-}
-
-fn is_seventh_chord(quality: Quality) -> bool {
-    use Quality::*;
-    matches!(
-        quality,
-        DominantSeventh
-            | MinorSeventh
-            | MajorSeventh
-            | DiminishedSeventh
-            | HalfDiminishedSeventh
-            | MinorMajorSeventh
-    )
 }

@@ -31,6 +31,8 @@ pub enum Outcome {
     /// The reading would restate the hypothesis's last segment, or begin again the chord it holds
     /// (`exits::begins_again`); the segment goes on instead.
     Restated,
+    /// The chord of the hypothesis is a seventh chord whose root has not sounded, so no chord was heard for another to follow.
+    Rootless,
     /// An admission hook does not let the reading open after the key the hypothesis holds.
     NotAdmitted,
     /// No sign in the notes brings the reading's key into play after the hypothesis.
@@ -75,6 +77,7 @@ impl From<KeptOut> for Outcome {
             KeptOut::OutsideFirstScale(_) => Outcome::OutsideOpeningScale,
             KeptOut::NoSign => Outcome::NoSign,
             KeptOut::BeginsAgain => Outcome::Restated,
+            KeptOut::Rootless => Outcome::Rootless,
             KeptOut::PedalLeft(_) => Outcome::PedalLeft,
             KeptOut::Unresolved(_) => Outcome::Unresolved,
         }

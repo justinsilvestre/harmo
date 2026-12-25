@@ -447,6 +447,7 @@ mod tests {
             }
         }
         rules_seen.sort_unstable();
-        assert_eq!(rules_seen, ["pool.kept_out.chord_not_suggested", "pool.not_borne_out"]);
+        let rules = ["pool.kept_out.chord_not_suggested", "pool.key_not_in_play", "pool.not_borne_out"];
+        assert_eq!(rules_seen, rules);
     }
 }

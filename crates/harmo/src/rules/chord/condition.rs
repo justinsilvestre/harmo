@@ -84,7 +84,7 @@ impl Reason for RuledBy {
 /// include the slice's.
 pub fn hear(context: &ChordSliceContext, before: ChordListening) -> Result<ChordListening, RuledBy> {
     let change = change_in_play(context, before);
-    states_members(context, &change)?;
+    let awaits_member = states_members(context, before, &change)?;
     let mut notes = Vec::new();
     for pending in before.unresolved() {
         notes.extend(unresolved::carried(context, pending)?);
@@ -96,7 +96,7 @@ pub fn hear(context: &ChordSliceContext, before: ChordListening) -> Result<Chord
         Ok(change) => change,
         Err(ruled) => stops(Some(RuledBy::from(ruled))).map(|()| None)?,
     };
-    Ok(ChordListening { change, ..ChordListening::default() }.with_unresolved(&notes))
+    Ok(ChordListening { change, awaits_member, ..ChordListening::default() }.with_unresolved(&notes))
 }
 
 /// Returns every reason for which the notes rule the context's chord out, in the order in which `hear` tests for them.
@@ -104,7 +104,7 @@ pub fn all_ruling(context: &ChordSliceContext, before: ChordListening) -> Vec<Ru
     let change = change_in_play(context, before);
     let carried = before.unresolved().filter_map(|n| unresolved::carried(context, n).err());
     let struck = unresolved::struck_outside(context).filter_map(|n| unresolved::struck(context, n).err());
-    let members = states_members(context, &change).err();
+    let members = states_members(context, before, &change).err();
     members.into_iter().chain(carried).chain(struck).chain(change.err().map(RuledBy::from)).collect()
 }
 
@@ -119,12 +119,16 @@ fn change_in_play(
     }
 }
 
-/// Tests whether the members that the context's chord needs have sounded (`stated::missing`).
+/// Tests whether the members that the context's chord needs have sounded or may still join it, and returns whether one is
+/// awaited (`stated::awaits_member`).
 fn states_members(
     context: &ChordSliceContext,
+    before: ChordListening,
     change: &Result<Option<ChangeInPlay>, Ruled>,
-) -> Result<(), RuledBy> {
-    stops(stated::missing(context, change.unwrap_or(None)).map(|missing| Ruled::Unstated(missing).into()))
+) -> Result<bool, RuledBy> {
+    let awaits = stated::awaits_member(context, before.awaits_member, change.unwrap_or(None));
+    let missing = awaits.as_ref().err().map(|&missing| Ruled::Unstated(missing).into());
+    stops(missing).map(|()| awaits.unwrap_or(false))
 }
 
 /// Reports whether a pitch lies a ninth above the root of a dominant seventh chord, major or minor, or a major

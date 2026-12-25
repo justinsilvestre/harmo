@@ -305,6 +305,12 @@ pub fn of_outcome(outcome: Option<Outcome>) -> Condition {
             Some("Temperley 2001, p. 169"),
             "parents::opens::key_let_in",
         ),
+        Some(Outcome::Rootless) => condition(
+            "a chord follows a seventh chord only once its root has sounded",
+            Basis::Decision(59),
+            Some("KPA p. 224"),
+            "parents::opens::gives_way",
+        ),
         Some(Outcome::Restated) => condition(
             "the chord already heard continues, and the reading would begin it again",
             Basis::Decision(20),

@@ -325,6 +325,11 @@ fn never_entered_reason(record: &Record, music: Music) -> String {
         Outcome::Restated => {
             format!("at {at}, the chord already sounding continues, so it does not begin as a new chord")
         }
+        Outcome::Rootless => {
+            format!(
+                "at {at}, the seventh chord before it has not sounded its root, so no chord was heard for another to follow"
+            )
+        }
         Outcome::Unresolved => {
             format!("at {at}, a note outside the chord before it has not yet resolved, so that chord goes on")
         }

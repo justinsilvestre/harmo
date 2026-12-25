@@ -13,6 +13,9 @@ pub struct ChordListening {
     pub unresolved: [u32; UNRESOLVED],
     /// Another chord stated by the notes over a bass approached by step or held, while the chord goes on.
     pub change: Option<ChangeInPlay>,
+    /// Whether a member that identifies the chord, such as a seventh chord's seventh, has not yet joined the others, so that
+    /// the chord is not settled.
+    pub awaits_member: bool,
 }
 
 /// A note outside the chord whose kind its leaving has not yet shown.

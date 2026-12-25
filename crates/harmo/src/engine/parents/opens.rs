@@ -5,7 +5,7 @@
 
 use crate::engine::decision::{Decided, Kept, Passed, Reason, fails, found, stops};
 use crate::engine::key::hooks::Admitted;
-use crate::engine::model::KeySegment;
+use crate::engine::model::{ChordSegment, KeySegment};
 use crate::engine::moment::Moment;
 use crate::engine::ruleset::RuleSet;
 use crate::engine::search::exits::{Exits, begins_again, restates};
@@ -72,6 +72,8 @@ pub enum KeptOut {
     NoSign,
     /// It would begin again the chord that goes on.
     BeginsAgain,
+    /// The chord before is a seventh chord whose root has not sounded, so that no chord has been heard yet.
+    Rootless,
     /// A pedal point under the chord before is left there, and the new chord does not agree with it.
     PedalLeft(NoteOutside),
     /// A note outside the chord before owes a resolution within it.
@@ -85,6 +87,7 @@ impl Reason for KeptOut {
             KeptOut::OutsideFirstScale(_) => "key.opening_scale",
             KeptOut::NoSign => "key.sign",
             KeptOut::BeginsAgain => "chord.begins_again",
+            KeptOut::Rootless => "chord.ends_rooted",
             KeptOut::PedalLeft(_) => "chord.ends_pedals",
             KeptOut::Unresolved(_) => "chord.ends_resolved",
         }
@@ -208,7 +211,9 @@ impl Exits {
             true => [None, None],
             false => [self.pedal_left(position, next, moment), self.unresolved(position, next, moment)],
         };
-        key.into_iter().chain(before).flatten().collect()
+        let rootless = self.keys[position].segment.is_some_and(|before| is_rootless(&before.heard));
+        let rootless = rootless.then_some(KeptOut::Rootless);
+        key.into_iter().chain([rootless]).chain(before).flatten().collect()
     }
 
     /// Returns what the tests of the opening's key find for each class of exits.
@@ -326,9 +331,8 @@ impl Exits {
     /// these say.
     fn gives_way(&self, position: usize, opening: &Opening, moment: &Moment) -> Result<GivesWay, KeptOut> {
         let next = opening.reading.chord;
-        if self.keys[position].segment.is_none() {
-            return Ok(GivesWay::FirstChord);
-        }
+        let Some(before) = &self.keys[position].segment else { return Ok(GivesWay::FirstChord) };
+        fails(is_rootless(&before.heard), || KeptOut::Rootless)?;
         let kept = || {
             stops(self.pedal_left(position, next, moment))?;
             stops(self.unresolved(position, next, moment))
@@ -368,6 +372,13 @@ impl Exits {
 fn print_begin(last: Option<&KeySegment>, opening: &Opening, moment: &Moment) {
     let start = last.map_or(0.0, |last| moment.slices[last.heard.start as usize].start);
     fires::print("begin", start, moment.slice().start, Some(opening.reading.function.key));
+}
+
+/// Reports whether a chord awaits its root. A seventh chord left before its seventh sounds was heard as its triad, but
+/// one left before its root sounds names no chord that was heard: the root cannot be omitted (Kostka, Payne and Almén 2023,
+/// p. 224).
+fn is_rootless(chord: &ChordSegment) -> bool {
+    chord.listening.awaits_member && !chord.has_heard_member(0)
 }
 
 #[cfg(test)]

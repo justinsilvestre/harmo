@@ -289,6 +289,7 @@ fn kept_out(why: KeptOut, key: &str, at: usize, music: Music) -> Told {
             condition,
         ),
         KeptOut::BeginsAgain => plain("its chord goes on already".to_string()),
+        KeptOut::Rootless => plain("the root of the chord before has not sounded".to_string()),
         KeptOut::PedalLeft(note) => {
             about(note, at, condition, music, |name| format!("the pedal point {name} moves on"))
         }
