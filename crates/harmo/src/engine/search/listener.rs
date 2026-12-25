@@ -62,7 +62,6 @@ pub fn hold(
     trace::opening_out(moment, &opening.left_out);
     watch::dropped(pending, moment, opening.left_out.iter().map(|(s, _)| (&s.0, "opening key".into())));
     let mut ruled = opening::RuledOut::by_opening(&opening.left_out, tests.set_aside);
-    keys_heard.reopen(&mut opening.kept, at);
     keys_heard.give_up(opening.kept.as_mut_slice(), at);
     trace::opening_settled(moment.index, &keys_heard.settled);
     let by_key = keys::rule_out(pending, opening.kept, moment);
