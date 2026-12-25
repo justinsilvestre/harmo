@@ -14,8 +14,9 @@ import random
 import re
 import subprocess
 import sys
-import xml.etree.ElementTree as ET
-import zipfile
+
+sys.path.insert(0, "tools/inspection")
+from score_notes import score_root
 
 BEFORE, AFTER = 32.0, 24.0
 SLICE = re.compile(r"^m(\S+)\s+(\S+)\s+([\d.]+) len (\S+)\s+level \d\s*(.*)$")
@@ -68,10 +69,8 @@ def described(reading):
 
 def signs(score):
     """Returns, for each measure number of the score, the key and time signature in force, as the lowest part has them."""
-    archive = zipfile.ZipFile(score)
-    name = next(n for n in archive.namelist() if not n.startswith("META-INF") and n.endswith(("xml", "musicxml")))
     fifths, metre, found = 0, "", {}
-    for measure in ET.fromstring(archive.read(name)).findall("part")[-1].findall("measure"):
+    for measure in score_root(score).findall("part")[-1].findall("measure"):
         for attributes in measure.findall("attributes"):
             fifths = int(attributes.findtext("key/fifths") or fifths)
             if attributes.find("time/beats") is not None:
@@ -90,10 +89,13 @@ def music(harmo, score, time):
             continue
         struck = " ".join(note[:-1] for note in notes.split() if note.endswith("*"))
         held = " ".join(note for note in notes.split() if not note.endswith("*"))
-        line = f"  m{measure} beat {beat}, lasting {float(length):g}: {struck}{f' [{held}]' if held else ''}"
-        if abs(float(start) - time) < 0.01:
-            at, line = measure, line + "   <== THE MOMENT"
-        lines.append(line if notes else line + "(silence)")
+        sounding = f"{struck} [{held}]" if held else struck
+        line = f"  m{measure} beat {round(float(beat), 2):g}, lasting {round(float(length), 2):g}: {sounding or '(silence)'}"
+        since = time - float(start)
+        if -0.01 < since < float(length) - 0.01:
+            into = f", {round(since, 2):g} quarter notes into this" if since > 0.13 else ""
+            at, line = measure, f"{line}   <== THE MOMENT{into}"
+        lines.append(line)
     if at is None:
         raise ValueError(f"no slice at {time} in {score}")
     return at, lines
