@@ -7,7 +7,8 @@ use crate::offers::beat::{BEAT_LEVEL, end_after, unit};
 use crate::offers::offer::pool::chord_bass::Basses;
 use crate::offers::offer::pool::member_bass;
 use crate::pitch::{Tpc, pitch_class};
-use crate::score::slicing::Slice;
+use crate::rules::chord::gathered::is_gathered;
+use crate::score::slicing::{Slice, SliceNote};
 use crate::theory::chord::{Chord, Quality};
 use crate::theory::label::Label;
 use crate::theory::pitch_class_fit::{PcSet, PcWeights, fit};
@@ -176,11 +177,15 @@ impl MomentNotes {
         member: &dyn Fn() -> Option<Tpc>,
         own: Option<(usize, usize)>,
     ) -> Result<BassHeard, Lacking> {
-        let spans =
-            [Some(self.spans[0]), Some(self.spans[1]), self.before_silence_at.map(|at| (at, at)), own];
+        let near = [Some(self.spans[0]), Some(self.spans[1]), self.before_silence_at.map(|at| (at, at))];
         let is_identified = |span| identifying_members_sound(label.chord(), classes_of(heard.slices(), span));
         let is_bass_heard = self.is_bass_or_member_heard(heard, label, member);
-        if is_bass_heard && spans.into_iter().flatten().any(is_identified) {
+        let (slices, chord) = (heard.slices(), label.chord());
+        let holds = |note: &SliceNote| chord.member_index_enharmonic(note.tpc).is_some();
+        let holds_all = slices[heard.now()].notes.iter().all(holds);
+        let stands = |span| is_identified(span) && (holds_all || is_gathered(slices, span, chord));
+        let is_near = || near.into_iter().flatten().any(is_identified);
+        if is_bass_heard && (is_near() || own.is_some_and(stands)) {
             return Ok(BassHeard::AtMoment);
         }
         let still_heard = own.and_then(|(start, _)| bass_still_heard(heard, label, start));
