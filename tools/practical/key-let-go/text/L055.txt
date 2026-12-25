@@ -1,0 +1,91 @@
+L055: quartets-beethoven-ludwig-van-op059-no3-1, measure 144, time 544.5 (quarter notes from the start)
+judging point: time 568.5 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: V
+chord to judge: V43 in Bb (B-flat major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op059-no3-1 around 544.5
+--- expert (main)
+m142      537.00   F: V65 [CMm7]
+m142      537.50   F: viio6/V [Bd]
+m142      538.00   F: V7 [CMm7]
+m143      539.00   F: I [FM]
+m143      541.00   F: V [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m142 536.5: A3 C5 A5
+  m142 536.75: F3 A4 [A5]
+  m142 537: E3 G4 Bb5
+  m142 537.25: G3 Bb4 [Bb5]
+  m142 537.5: F3 A4 B5
+  m142 537.75: D3 F4 [B5]
+  m142 538: C3 E4 C6
+  m142 538.5: D3 F4 Bb5
+  m142 538.75: E3 G4 [Bb5]
+  m143 539: F2 F3 A4 A5
+  m143 539.25: A2 [F3 A4 A5]
+  m143 539.5: G2
+  m143 539.75: Bb2
+  m143 540: A2
+  m143 540.25: C3
+  m143 540.5: Bb2
+  m143 540.75: D3
+  m143 541: C3
+  m143 541.5: C3
+  m143 542: C3
+  m143 542.5: C3
+  m144 543: C3
+  m144 544: G#4 [C3]   <== the moment, at time 544.5, while these notes sound
+  m144 545: A4 [C3]
+  m144 546: F#3 Eb4 [C3 A4]
+  m145 547: G3 D4 [C3 A4]
+  m145 548: A4 [C3 G3 D4]
+  m145 549: Bb3 E4 C5 [C3]
+  m145 550: Bb4 [C3 Bb3 E4]
+  m145 550.5: G4 [C3 Bb3 E4]
+  m146 551: A3 F4 [C3]
+  m146 552: F3 G#4 [C3 F4]
+  m146 553: A4 [C3 F3 F4]
+  m146 554: F#3 Eb4 [C3 A4]
+  m147 555: G3 D4 [C3 A4]
+  m147 556: A4 [C3 G3 D4]
+  m147 557: Bb3 E4 C5 [C3]
+  m147 558: Bb4 [C3 Bb3 E4]
+  m147 558.5: G4 [C3 Bb3 E4]
+  m148 559: F3 A3 F4 A4
+  m148 559.25: D4 [F3 A3 F4]
+  m148 559.5: F4 [F3]
+  m148 559.75: A4 [F3]
+  m148 560: G#3 D5 [F3]
+  m148 560.25: F4 [F3 G#3]
+  m148 560.5: A4 [F3]
+  m148 560.75: D5 [F3]
+  m148 561: A3 F5 [F3]
+  m148 561.25: A4 [F3 A3]
+  m148 561.5: D5 [F3 A3]
+  m148 561.75: F5 [F3 A3]
+  m148 562: D3 A5 [A3]
+  m148 562.25: D5 [D3 A3]
+  m148 562.5: F5 [A3]
+  m148 562.75: A5 [A3]
+  m149 563: C#3 G5 [A3]
+  m149 563.25: E5 [C#3 A3 G5]
+  m149 563.5: C#5 [C#3]
+  m149 563.75: A4 [C#3]
+  m149 564: G#3 E5 [C#3]
+  m149 564.25: C#5 [C#3 G#3]
+  m149 564.5: A4 [C#3]
+  m149 564.75: E4 [C#3]
+  m149 565: A3 A4 [C#3]
+  m149 565.25: E4 [C#3 A3]
+  m149 565.5: C#4 [C#3 A3]
+  m149 565.75: E4 [C#3 A3]
+  m149 566: C#3 A3 [A3]
+  m149 566.25: C#4 [C#3 A3]
+  m149 566.5: E4 [A3]
+  m149 566.75: G4 [A3]
+  m150 567: D3 F4 [A3]
+  m150 567.25: D4 [D3 A3 F4]
+  m150 567.5: F4 [D3 A3 F4]
+  m150 567.75: A4 [D3 A3 F4]
+  m150 568: G#3 D5 [D3]
+  m150 568.25: F4 [D3 G#3]
+  m150 568.5: A4 [D3]   (last onset heard by the judging point)

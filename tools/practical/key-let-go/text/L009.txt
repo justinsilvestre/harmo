@@ -1,0 +1,83 @@
+L009: piano-sonatas-beethoven-ludwig-van-op053-1, measure 239, time 952 (quarter notes from the start)
+judging point: time 976 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: V7
+chord to judge: iii6 in F (F major), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op053-1 around 952
+--- expert (main)
+m237      944.00   c: iv [Fm]
+m237      946.00   c: bII6 [DbM]
+m238      948.00   c: i64 [Cm]
+m238      950.00   c: V7 [GMm7]
+m239      952.00   F: V7 [CMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m237 944: F4 Ab4 Ab5
+  m237 944.25: Bb5 [F4 Ab4]
+  m237 944.5: Ab5 [F4 Ab4]
+  m237 944.75: G5 [F4 Ab4]
+  m237 945: F5
+  m237 945.25: E5
+  m237 945.5: F5
+  m237 945.75: G5
+  m237 946: F3 Ab3 Db4 F4 Ab4 Ab5
+  m237 947: F5 [F3 Ab3 Db4 F4 Ab4]
+  m237 947.5: Db5 [F3 Ab3 Db4 F4 Ab4]
+  m238 948: G3 C4 Eb4 G4 G5
+  m238 949: Eb5 [G3 C4 Eb4 G4]
+  m238 949.5: C5 [G3 C4 Eb4 G4]
+  m238 950: G3 B3 D4 F4 F5
+  m238 951: D5 [G3 B3 D4 F4]
+  m238 951.5: B4 [G3 B3 D4 F4]
+  m239 952: C3 C4 C5   <== the moment
+  m239 954: E3 G3 Bb3 [C3 C5]
+  m239 955: C5 [C3 E3 G3 Bb3]
+  m239 955.25: Bb4 [C3 E3 G3 Bb3]
+  m239 955.5: A4 [C3 E3 G3 Bb3]
+  m239 955.75: G4 [C3 E3 G3 Bb3]
+  m240 956: F3 A3 A4 [C3]
+  m240 956.25: G4 [C3 F3 A3]
+  m240 956.5: F4 [C3 F3 A3]
+  m240 956.75: E4 [C3 F3 A3]
+  m240 957: F4 [C3 F3 A3]
+  m240 957.25: G4 [C3 F3 A3]
+  m240 957.5: A4 [C3 F3 A3]
+  m240 957.75: Bb4 [C3 F3 A3]
+  m240 958: E3 G3 Bb3 C5 [C3]
+  m240 958.25: D5 [C3 E3 G3 Bb3]
+  m240 958.5: C5 [C3 E3 G3 Bb3]
+  m240 958.75: B4 [C3 E3 G3 Bb3]
+  m240 959: C5 [C3 E3 G3 Bb3]
+  m240 959.25: Bb4 [C3 E3 G3 Bb3]
+  m240 959.5: A4 [C3 E3 G3 Bb3]
+  m240 959.75: G4 [C3 E3 G3 Bb3]
+  m241 960: F3 A3 A4
+  m241 960.25: Bb4 [F3 A3]
+  m241 960.5: A4 [F3 A3]
+  m241 960.75: G4 [F3 A3]
+  m241 961: F4
+  m241 961.25: E4
+  m241 961.5: F4
+  m241 961.75: G4
+  m241 962: F2 A2 D3 A3 A4
+  m241 963: F4 [F2 A2 D3 A3]
+  m241 963.5: D4 [F2 A2 D3 A3]
+  m242 964: G2 C3 E3 G3 G4
+  m242 965: E4 [G2 C3 E3 G3]
+  m242 965.5: C4 [G2 C3 E3 G3]
+  m242 966: D3 F3 F4 [G2 G3]
+  m242 967: D4 [G2 D3 F3 G3]
+  m242 967.5: B3 [G2 D3 F3 G3]
+  m243 968: C3 E3 G3 C4
+  m243 969: E2 C3 C5
+  m243 969.5: B4 [E2 C3]
+  m243 970: F2 A4 [C3]
+  m243 970.5: D3 [F2 A4]
+  m243 971: E3 F4 [F2]
+  m243 971.5: F3 D4 [F2]
+  m244 972: G2 E3 G3 G4
+  m244 973: E4 [G2 E3 G3]
+  m244 973.5: C4 [G2 E3 G3]
+  m244 974: D3 F3 F4 [G2]
+  m244 975: D4 [G2 D3 F3]
+  m244 975.5: B3 [G2 D3 F3]
+  m245 976: C3 E3 C4   (last onset heard by the judging point)

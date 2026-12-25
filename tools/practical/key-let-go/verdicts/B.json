@@ -1,0 +1,394 @@
+[
+ {
+  "name": "L001",
+  "verdict": "wrong",
+  "difference": "another chord and another key",
+  "confidence": "medium",
+  "reason": "Only a bare D in octaves sounds after the G minor chord, as a line D-Eb-F in B-flat; nothing makes it a B-flat chord in C minor."
+ },
+ {
+  "name": "L002",
+  "verdict": "less usual",
+  "difference": "same chord, another key",
+  "confidence": "medium",
+  "reason": "B-D-F-Ab points to C, but it moves to C-Eb-Ab, the tonic's first inversion, and the music stays in A-flat, so a passing applied chord is the usual label."
+ },
+ {
+  "name": "L003",
+  "verdict": "same",
+  "difference": "same chord, applied label written in its own key",
+  "confidence": "medium",
+  "reason": "IV/VI in D minor is E-flat as IV of B-flat; the music has left D minor (Ab, Bb, Eb), so naming B-flat outright says the same."
+ },
+ {
+  "name": "L004",
+  "verdict": "wrong",
+  "difference": "same chord, another key",
+  "confidence": "medium",
+  "reason": "A-C-D-F# is V43 of G, but G7 and C chords surround it and no G# appears; A minor has no support."
+ },
+ {
+  "name": "L005",
+  "verdict": "wrong",
+  "difference": "another chord and another key",
+  "confidence": "high",
+  "reason": "C-Eb-Ab sounds, with Bb and G as decorations of the line; there is no Gb and no cadence to B-flat minor."
+ },
+ {
+  "name": "L006",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "D-A-D-F is a plain D minor triad after V7; there is no G or Bb for ii43 at the moment."
+ },
+ {
+  "name": "L007",
+  "verdict": "wrong",
+  "difference": "another chord and another key",
+  "confidence": "high",
+  "reason": "A and E are held while D and B pass between C and A; there is no F, and the held E contradicts B-D-F-A."
+ },
+ {
+  "name": "L008",
+  "verdict": "wrong",
+  "difference": "same chord, another key",
+  "confidence": "high",
+  "reason": "The low D closes a long D major arpeggio; nothing suggests B minor."
+ },
+ {
+  "name": "L009",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "Bare C octaves are filled in as C-E-G-Bb and resolve to F; there is no A for an A minor chord."
+ },
+ {
+  "name": "L010",
+  "verdict": "wrong",
+  "difference": "same chord, another key",
+  "confidence": "medium",
+  "reason": "The run over F, the C-D trill and the descending scale with A natural all stay in B-flat; E-flat is never the key."
+ },
+ {
+  "name": "L011",
+  "verdict": "wrong",
+  "difference": "another chord and another key",
+  "confidence": "high",
+  "reason": "E and G over the C harmony lead to G7 and C; there is no B and nothing in A minor."
+ },
+ {
+  "name": "L012",
+  "verdict": "same",
+  "difference": "none",
+  "confidence": "high",
+  "reason": "The reading and the expert's label are identical; A-C-E sounds with G passing."
+ },
+ {
+  "name": "L013",
+  "verdict": "less usual",
+  "difference": "same chord, applied label written as a key",
+  "confidence": "medium",
+  "reason": "F#-A-C leads to E minor with D#, but this lasts a bar or so in a sequence (E minor, C, A minor) within G, so an applied label is usual."
+ },
+ {
+  "name": "L014",
+  "verdict": "wrong",
+  "difference": "seventh added, another inversion, another key",
+  "confidence": "high",
+  "reason": "Only D-F#-A is arpeggiated, with C# a neighbour to D; there is no A major context."
+ },
+ {
+  "name": "L015",
+  "verdict": "wrong",
+  "difference": "same chord, another key",
+  "confidence": "medium",
+  "reason": "C-Eb-G moves to G major with B natural, i to V in C minor; A-flat is not established as a key."
+ },
+ {
+  "name": "L016",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "A5 belongs to an F-A-C arpeggio over F in the bass; an A minor chord over E does not sound."
+ },
+ {
+  "name": "L017",
+  "verdict": "less usual",
+  "difference": "same chord, another key",
+  "confidence": "medium",
+  "reason": "B-Ab-F moves to C-Eb-Ab and the music continues in A-flat, so C minor is not a key here but at most a passing goal."
+ },
+ {
+  "name": "L018",
+  "verdict": "wrong",
+  "difference": "another chord and another key",
+  "confidence": "high",
+  "reason": "Bb is a chromatic passing note between A and B in a G major line; no A minor chord or E minor key is present."
+ },
+ {
+  "name": "L019",
+  "verdict": "wrong",
+  "difference": "another chord and another key",
+  "confidence": "high",
+  "reason": "Only A in octaves sounds, the dominant between A7 and D; it is not a D chord in B minor."
+ },
+ {
+  "name": "L020",
+  "verdict": "less usual",
+  "difference": "seventh added",
+  "confidence": "medium",
+  "reason": "C over a C bass is part of a descending scale; G5 only passed by, as did Db and Bb, so the plain triad in first inversion is preferred."
+ },
+ {
+  "name": "L021",
+  "verdict": "wrong",
+  "difference": "another chord and another key",
+  "confidence": "high",
+  "reason": "D5 is an ornamental note turning to C over F and A; the harmony is F major throughout."
+ },
+ {
+  "name": "L022",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "A-E-C-A is a complete A minor triad; the F that makes F over A arrives only two quarters later."
+ },
+ {
+  "name": "L023",
+  "verdict": "less usual",
+  "difference": "same chord, another key",
+  "confidence": "medium",
+  "reason": "B-Ab-F resolves to C-Eb-Ab, the tonic's first inversion in A-flat, and no C minor follows."
+ },
+ {
+  "name": "L024",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "G and Eb sound, followed by C and A; neither is in an F major triad, whose F comes only later."
+ },
+ {
+  "name": "L025",
+  "verdict": "wrong",
+  "difference": "same chord, another key",
+  "confidence": "high",
+  "reason": "G7 with B natural resolves to C minor and B natural returns directly; there is no E-flat major key here."
+ },
+ {
+  "name": "L026",
+  "verdict": "another hearing",
+  "difference": "another inversion",
+  "confidence": "medium",
+  "reason": "Bb is in the bass at the moment with A falling to G, and the root G comes half a beat later; the label depends on which bass note is counted."
+ },
+ {
+  "name": "L027",
+  "verdict": "same",
+  "difference": "same chord, applied label written in its own key",
+  "confidence": "medium",
+  "reason": "ii/VI in D minor is C minor as ii of B-flat; both hear the same chord against the same local tonic."
+ },
+ {
+  "name": "L028",
+  "verdict": "expert questionable",
+  "difference": "another chord and another key",
+  "confidence": "high",
+  "reason": "F#-A-C# alternates with C#7 containing E#, so this is i in F# minor; the expert's ii names a G# minor chord that is absent. The reading has the right chord but A major does not fit."
+ },
+ {
+  "name": "L029",
+  "verdict": "same",
+  "difference": "none",
+  "confidence": "high",
+  "reason": "The reading and the expert's label are identical; F-A-C sounds."
+ },
+ {
+  "name": "L030",
+  "verdict": "same",
+  "difference": "same chord, applied label written in its own key",
+  "confidence": "medium",
+  "reason": "IV6/VI in D minor is E-flat over G as IV6 of B-flat; both name the same chord and local tonic."
+ },
+ {
+  "name": "L031",
+  "verdict": "wrong",
+  "difference": "seventh added, another inversion",
+  "confidence": "high",
+  "reason": "B and C# are passing notes in a unison figure around D; no D major seventh chord over A sounds."
+ },
+ {
+  "name": "L032",
+  "verdict": "wrong",
+  "difference": "same chord, another key",
+  "confidence": "high",
+  "reason": "A long E-flat triad leads on through Ab and Bb7 chords in E-flat; there is no C minor."
+ },
+ {
+  "name": "L033",
+  "verdict": "wrong",
+  "difference": "another chord and another key",
+  "confidence": "high",
+  "reason": "Eb and G belong to parallel thirds over the A-C-Eb-F dominant area leading to F and B-flat; there is no G minor chord over D."
+ },
+ {
+  "name": "L034",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "Bb, C, D and E sound over an F pedal, a dominant that resolves to F-A at the next bar; D is passing and no A sounds."
+ },
+ {
+  "name": "L035",
+  "verdict": "wrong",
+  "difference": "same resolution, another key and chord without the Bb root",
+  "confidence": "medium",
+  "reason": "Cb-Ab-F-D does lead to E-flat, but it is a ninth on the held-over Bb7 and the piece stays in B-flat; C minor has no support."
+ },
+ {
+  "name": "L036",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "A in the bass with G and Eb resolves to B-flat as a leading-tone seventh; E-flat over G would need G, not A, in the bass."
+ },
+ {
+  "name": "L037",
+  "verdict": "same",
+  "difference": "none",
+  "confidence": "high",
+  "reason": "The reading and the expert's label are identical; E-G#-B sounds."
+ },
+ {
+  "name": "L038",
+  "verdict": "wrong",
+  "difference": "same chord, another key",
+  "confidence": "medium",
+  "reason": "C-E-G goes to F and then to A major with C#, which points to D minor; no G minor follows."
+ },
+ {
+  "name": "L039",
+  "verdict": "wrong",
+  "difference": "same chord, another key",
+  "confidence": "high",
+  "reason": "B7 over A resolves to E over G# within A and E major; C# minor is never suggested."
+ },
+ {
+  "name": "L040",
+  "verdict": "less usual",
+  "difference": "same chord, another key",
+  "confidence": "medium",
+  "reason": "Ab7 over Eb goes to Db minor, then Cb and Bb7 to E-flat; hearing E-flat minor already is possible in hindsight but roundabout beside V43 of Db."
+ },
+ {
+  "name": "L041",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "F and A over F, followed by G and then C, is an F chord; there is no D."
+ },
+ {
+  "name": "L042",
+  "verdict": "wrong",
+  "difference": "another chord and another key",
+  "confidence": "high",
+  "reason": "A# is part of a bass line filling an F# major chord; no A#-C#-E-G# chord in G# minor is present."
+ },
+ {
+  "name": "L043",
+  "verdict": "wrong",
+  "difference": "same chord, another key",
+  "confidence": "high",
+  "reason": "C-E-G after G is the tonic of C, followed by F, G and C; nothing suggests E-flat."
+ },
+ {
+  "name": "L044",
+  "verdict": "another hearing",
+  "difference": "root added, another inversion, applied label written as a key",
+  "confidence": "low",
+  "reason": "D#-F#-A sounds without B, but the line reaches B in the next bar and E minor after it, so the dominant seventh of E is a fair hearing."
+ },
+ {
+  "name": "L045",
+  "verdict": "same",
+  "difference": "none",
+  "confidence": "high",
+  "reason": "The reading and the expert's label are identical; A-C-E sounds."
+ },
+ {
+  "name": "L046",
+  "verdict": "wrong",
+  "difference": "another inversion, another key",
+  "confidence": "high",
+  "reason": "B is in the bass at the moment under D#-F#-B and it resolves to E minor; the A has passed and F# minor comes only later."
+ },
+ {
+  "name": "L047",
+  "verdict": "wrong",
+  "difference": "another chord and another key",
+  "confidence": "low",
+  "reason": "E-Gb-A-C sounds between B-flat minor chords and moves back to B-flat; D minor comes only much later. The expert's chord, with Eb and G, does not fit exactly either."
+ },
+ {
+  "name": "L048",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "F is a chromatic passing note in a run rising from D over the dominant; the E-flat chord ended before it."
+ },
+ {
+  "name": "L049",
+  "verdict": "wrong",
+  "difference": "another chord and another key",
+  "confidence": "high",
+  "reason": "E is one step of a chromatic scale prolonging F7 before B-flat; there is no C chord or G major."
+ },
+ {
+  "name": "L050",
+  "verdict": "another hearing",
+  "difference": "same chord, another key",
+  "confidence": "medium",
+  "reason": "A long E-flat chord follows G minor and leads towards B-flat and F chords before G minor returns; these notes allow either G minor or B-flat."
+ },
+ {
+  "name": "L051",
+  "verdict": "wrong",
+  "difference": "another chord and another key",
+  "confidence": "high",
+  "reason": "G and B sound over F as a passing dominant between F chords in C; it is neither an F chord nor in A minor."
+ },
+ {
+  "name": "L052",
+  "verdict": "wrong",
+  "difference": "same chord, another key",
+  "confidence": "high",
+  "reason": "E-flat alternates with its dominant and then returns to A-flat; there is no sign of F minor."
+ },
+ {
+  "name": "L053",
+  "verdict": "wrong",
+  "difference": "same chord, another key",
+  "confidence": "high",
+  "reason": "B-flat over D lies between E-flat chords and before F7 to B-flat; the key is B-flat with no G minor."
+ },
+ {
+  "name": "L054",
+  "verdict": "wrong",
+  "difference": "seventh added",
+  "confidence": "high",
+  "reason": "Only D and F sound, with C# and E as neighbours; there is no C for a seventh."
+ },
+ {
+  "name": "L055",
+  "verdict": "wrong",
+  "difference": "another chord and another key",
+  "confidence": "high",
+  "reason": "C is held with G# rising to A, leading to C7 and F; there is no C-Eb-F-A chord and B-flat is not the key."
+ },
+ {
+  "name": "L056",
+  "verdict": "wrong",
+  "difference": "another chord and another key",
+  "confidence": "high",
+  "reason": "D, F# and A sound over D, a complete D major chord; the B arrives only in the next bar."
+ }
+]

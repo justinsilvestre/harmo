@@ -1,0 +1,69 @@
+L020: piano-sonatas-beethoven-ludwig-van-op007-1, measure 146, time 436.625 (quarter notes from the start)
+judging point: time 460.625 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Ab: I6
+chord to judge: I65 in Ab (A-flat major), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op007-1 around 436.625
+--- expert (main)
+m144      429.00   c: V2 [GMm7]
+m145      432.00   Ab: I6 [AbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m144 429.002: G3 Ab5
+  m144 429.502: F3 B5
+  m144 430.002: Eb3 C6
+  m144 430.502: D3 D6
+  m144 431.002: C3 Eb6
+  m144 431.502: B2 F6
+  m145 432.002: C3 Eb6
+  m145 432.502: Db6 [C3]
+  m145 433.002: C6
+  m145 433.502: Bb5
+  m145 434.002: Ab5
+  m145 434.502: G5
+  m146 435.002: F5
+  m146 435.502: Eb5
+  m146 436.002: Db5
+  m146 436.502: C5   <== the moment, at time 436.625, while these notes sound
+  m146 437.002: Bb4
+  m146 437.502: Ab4
+  m147 438.002: Db4 G4
+  m147 438.502: C4 Ab4
+  m147 439.002: Bb3 Bb4
+  m147 439.502: Ab3 C5
+  m147 440.002: G3 Db5
+  m147 440.502: F3 Eb5
+  m148 441.002: Eb3 F5
+  m148 441.502: Db3 G5
+  m148 442.002: C3 Ab5
+  m148 442.502: Bb2 Bb5
+  m148 443.002: Ab2 C6
+  m148 443.502: G2 Db6
+  m149 444.002: Ab2 C6
+  m149 444.502: Bb5 [Ab2]
+  m149 445.002: Ab5
+  m149 445.502: G5
+  m149 446.002: F5
+  m149 446.502: Eb5
+  m150 447.002: Db5
+  m150 447.502: C5
+  m150 448.002: Bb4
+  m150 448.502: Ab4
+  m150 449.002: G4
+  m150 449.502: F4
+  m151 450.002: Bb3 E4
+  m151 450.502: Ab3 F4
+  m151 451.002: G3 G4
+  m151 451.502: F3 Ab4
+  m151 452.002: E3 Bb4
+  m151 452.502: Db3 C5
+  m152 453.002: C3 Db5
+  m152 453.502: Bb2 E5
+  m152 454.002: Ab2 F5
+  m152 454.502: G2 G5
+  m152 455.002: F2 Ab5
+  m152 455.502: E2 Bb5
+  m153 456.002: F2 Ab5
+  m153 457.002: Ab2 Ab3
+  m153 458.502: F2 F3
+  m154 459.002: C2 C3
+  m154 460.002: C3 Bb3 E4 Db5   (last onset heard by the judging point)

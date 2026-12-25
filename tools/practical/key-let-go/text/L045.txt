@@ -1,0 +1,67 @@
+L045: quartets-beethoven-ludwig-van-op059-no2-1, measure 228, time 682.5 (quarter notes from the start)
+judging point: time 706.5 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: e: iv
+chord to judge: iv in e (E minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op059-no2-1 around 682.5
+--- expert (main)
+m226      675.00   e: #iii [G#m]
+m227      678.00   e: I6 [EM]
+m228      681.00   e: iv [Am]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m226 676.5: G#3 [G#2 B4 D#5]
+  m226 677: D#3 [G#2 B4 D#5]
+  m226 677.5: B3 [G#2 B4 D#5]
+  m227 678: G#4 E5 [G#2 B3]
+  m227 678.5: E4 [G#2 B3 E5]
+  m227 679: B4 [G#2 B3 E5]
+  m228 681: A2 C5 [B3 E5]
+  m228 682.5: A3 [A2 C5 E5]   <== the moment
+  m228 683: E3 [A2 C5 E5]
+  m228 683.5: C4 [A2 C5 E5]
+  m229 684: F2 A4 D5 [C4]
+  m229 684.5: D4 [F2 C4 D5]
+  m229 685: C5 [F2 C4 D5]
+  m229 685.5: F3 [F2 C5 D5]
+  m229 686: D3 [F2 C5 D5]
+  m229 686.5: A3 [F2 C5 D5]
+  m230 687: G2 G3 E4 C5
+  m230 687.5: C4 [G2 G3 C5]
+  m230 688: G4 [G2 G3 C5]
+  m230 688.5: E3 [G2 G4 C5]
+  m230 689: C3 [G2 G4 C5]
+  m230 689.5: G3 [G2 G4 C5]
+  m231 690: G#2 F3 D4 B4
+  m231 690.5: B3 [G#2 F3 B4]
+  m231 691: F4 [G#2 F3 B4]
+  m231 691.5: B3 [G#2 F4 B4]
+  m231 692: F3 [G#2 F4 B4]
+  m231 692.5: D4 [G#2 F4 B4]
+  m232 693: A2 E4 C5 [D4]
+  m232 693.5: E3 [A2 E4 C5]
+  m232 694: C4 [A2 E4 C5]
+  m232 694.5: E3 A4 [A2 E4]
+  m232 695: C4 [A2 E4 A4]
+  m232 695.5: E3 [A2 E4 A4]
+  m233 696: B2 B3 G4 [E4]
+  m233 696.5: E3 [B2 E4 G4]
+  m233 697: B3 [B2 E4 G4]
+  m233 697.5: C3 F#3 D#4 F#4
+  m233 698: A3 [C3 D#4 F#4]
+  m233 698.5: F#3 [C3 D#4 F#4]
+  m234 699: C3 A3 D#4 F#4
+  m234 699.5: D#4 F#4
+  m234 700: C3 A3 [D#4 F#4]
+  m234 700.5: D#4 F#4
+  m234 701: C3 A3 [D#4 F#4]
+  m234 701.5: D#4 F#4
+  m235 702: C3 A3 [D#4 F#4]
+  m235 702.5: D#4 F#4
+  m235 703: C3 A3 [D#4 F#4]
+  m235 703.5: D#4 F#4
+  m235 704: C3 A3 [D#4 F#4]
+  m235 704.5: D#4 F#4
+  m236 705: B2 F#3 A3 [D#4 F#4]
+  m236 705.5: F#4 A4
+  m236 706: B2 F#3 A3 [F#4 A4]
+  m236 706.5: F#4 A4   (last onset heard by the judging point)

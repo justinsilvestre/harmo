@@ -1,0 +1,111 @@
+L037: variations-and-grounds-beethoven-ludwig-van-woo-66, measure 455, time 1010 (quarter notes from the start)
+judging point: time 1034 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: V | A: V
+chord to judge: V in A (A major), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-66 around 1010
+--- expert (main)
+m453     1003.50   A: V6 [EM]
+m454     1005.50   A: I [AM]
+m454     1007.50   A: V [EM]
+m454     1008.50   A: I [AM]
+m455     1009.50   A: V [EM]
+--- expert (B)
+m453     1003.50   A: V65 [EMm7]
+m454     1005.50   A: I [AM]
+m454     1007.50   A: V43 [EMm7]
+m454     1008.50   A: I [AM]
+m455     1009.50   A: V [EM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m453 1002: A3 B3 [D#5]
+  m453 1002.5: A3 B3 E5
+  m453 1003: A3 B3 [E5]
+  m453 1003.5: G#3 E4 [E5]
+  m453 1003.75: E#5 [G#3 E4]
+  m453 1004: G#3 E4 F#5
+  m453 1004.25: E5 [G#3 E4]
+  m453 1004.5: G#3 E4 G#5
+  m453 1004.75: F#5 [G#3 E4]
+  m453 1005: G#3 E4 E5
+  m453 1005.25: D5 [G#3 E4]
+  m454 1005.5: A3 D5
+  m454 1005.75: E4 [D5]
+  m454 1006: D#4 C#5
+  m454 1006.25: E4 [C#5]
+  m454 1006.5: C#4
+  m454 1006.75: E4
+  m454 1007: D#4 A4
+  m454 1007.25: E4 [A4]
+  m454 1007.5: B3 G#4 E5
+  m454 1007.75: E4 [G#4 E5]
+  m454 1008: D#4 D5
+  m454 1008.25: E4 [D5]
+  m454 1008.5: A3
+  m454 1008.75: E4
+  m454 1009: D#4 A4 C#5
+  m454 1009.25: E4 [A4 C#5]
+  m455 1009.5: E3 G#4 B4   <== the moment, at time 1010, while these notes sound
+  m455 1010.5: D#5
+  m455 1011: E5
+  m455 1011.5: D#5
+  m455 1012: E5
+  m455 1012.5: D#5
+  m455 1013: E5
+  m456 1013.5: D#3 B3 B4
+  m456 1014: D#3 B3 [B4]
+  m456 1014.5: D#3 B3 [B4]
+  m456 1015: D#3 B3 D#5
+  m456 1015.5: D#3 B3 F#5
+  m456 1016: D#3 B3 [F#5]
+  m456 1016.5: D#3 B3 [F#5]
+  m456 1017: D#3 B3 A4
+  m457 1017.5: E3 B3 G#4
+  m457 1018: E3 B3 [G#4]
+  m457 1018.5: E3 B3 G#4
+  m457 1018.75: B4 [E3 B3]
+  m457 1019: E3 B3 A4
+  m457 1019.25: G#4 [E3 B3]
+  m457 1019.5: E3 B3 A4
+  m457 1019.75: B4 [E3 B3]
+  m457 1020: E3 B3 C#5
+  m457 1020.25: D#5 [E3 B3]
+  m457 1020.5: E3 B3 E5
+  m457 1021: E3 B3 [E5]
+  m458 1021.5: D#3 B3 B4
+  m458 1021.75: C#5 [D#3 B3]
+  m458 1022: D#3 B3 B4
+  m458 1022.25: A#4 [D#3 B3]
+  m458 1022.5: D#3 B3 B4
+  m458 1022.75: C#5 [D#3 B3]
+  m458 1023: D#3 B3 D#5
+  m458 1023.25: E5 [D#3 B3]
+  m458 1023.5: D#3 B3 F#5
+  m458 1023.75: G#5 [D#3 B3]
+  m458 1024: D#3 B3 F#5
+  m458 1024.25: E5 [D#3 B3]
+  m458 1024.5: D#3 B3 D#5
+  m458 1024.75: C#5 [D#3 B3]
+  m458 1025: D#3 B3 B4
+  m458 1025.25: A4 [D#3 B3]
+  m459 1025.5: E3 B3 G#4
+  m459 1026: E3 B3 [G#4]
+  m459 1026.5: E3 B3 G#4
+  m459 1026.75: B4 [E3 B3]
+  m459 1027: E3 B3 A4
+  m459 1027.25: G#4 [E3 B3]
+  m459 1027.5: F#3 B3 A4
+  m459 1027.75: B4 [F#3 B3]
+  m459 1028: F#3 B3 C#5
+  m459 1028.25: D#5 [F#3 B3]
+  m459 1028.5: G#3 B3 E5
+  m459 1029: G#3 B3 B4
+  m460 1029.5: A3 B#4
+  m460 1030: C#5 [A3]
+  m460 1030.5: F#5
+  m460 1031: A3 E5
+  m460 1031.5: B3 E5
+  m460 1032: D#5 [B3]
+  m460 1032.5: G#5
+  m460 1033: B3 A4 F#5
+  m461 1033.5: E4 G#4 F#5
+  m461 1034: E5 [E4 G#4]   (last onset heard by the judging point)

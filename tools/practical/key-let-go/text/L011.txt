@@ -1,0 +1,39 @@
+L011: quartets-haydn-franz-joseph-op20-no2-1, measure 104, time 412.5 (quarter notes from the start)
+judging point: time 436.5 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: I
+chord to judge: v in a (A minor), as a Roman numeral
+
+=== quartets-haydn-franz-joseph-op20-no2-1 around 412.5
+--- expert (main)
+m102      404.50   C: i64 [Cm]
+m102      408.00   C: V7 [GMm7]
+m103      408.50   C: I [CM]
+m103      410.00   C: viio [Bd]
+m103      410.50   C: I [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m102 404.5: G3 C4 E4 G4
+  m102 406: F4 A4 [G3 C4]
+  m102 406.25: D4 F4 [G3 C4]
+  m102 406.5: C4 E4 [G3 C4]
+  m102 408: G2 F3 B3 D4
+  m103 408.5: C3 E3 C4
+  m103 410: B3 F4
+  m103 410.5: C4 E4
+  m103 412: A4 C5
+  m103 412.25: F4 A4
+  m104 412.5: E4 G4   <== the moment
+  m104 414: F4 A4
+  m104 414.25: D4 F4
+  m104 414.5: C4 E4
+  m104 416: G2 F3 B3 D4
+  m105 416.5: C3 E3 C4
+  m105 418: B3 F4
+  m105 418.5: C4 E4
+  m105 419: F4 A4
+  m105 419.5: E4 G4
+  m105 420: B4 F5
+  m106 420.5: C5 E5
+  m106 421: F4 D5
+  m106 421.5: E4 C5
+  m106 422: G2 D3 B3 F4
+  m106 422.5: C2 C3 C4 E4   (last onset heard by the judging point)

@@ -1,0 +1,75 @@
+L054: quartets-beethoven-ludwig-van-op059-no3-4, measure 145, time 581.5 (quarter notes from the start)
+judging point: time 605.5 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: d: i
+chord to judge: i7 in d (D minor), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op059-no3-4 around 581.5
+--- expert (main)
+m144      576.00   d: VI6 [BbM]
+m144      578.00   d: i [Dm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m143 573.5: D4 [D4 F5]
+  m143 574: D3 A3
+  m143 574.5: A3 [D3]
+  m143 575: Bb3 D4 F5
+  m143 575.5: A3 [D4 F5]
+  m144 576: D3 Bb3
+  m144 576.5: Bb3 [D3]
+  m144 577: C4 D4 F5
+  m144 577.5: Bb3 [D4 F5]
+  m144 578: D3 C#4
+  m144 578.5: C#4 [D3]
+  m144 579: D4 F5
+  m144 579.5: C#4 [D4 F5]
+  m145 580: D3 D4
+  m145 580.5: D4 [D3]
+  m145 581: E4 D5 F5
+  m145 581.5: D4 [D5 F5]   <== the moment
+  m145 582: D3 E4
+  m145 582.5: E4 [D3]
+  m145 583: F4 D5 F5
+  m145 583.5: E4 [D5 F5]
+  m146 584: D3 F4
+  m146 584.5: F4 [D3]
+  m146 585: G4 D5 F5
+  m146 585.5: F4 [D5 F5]
+  m146 586: D3 G4
+  m146 586.5: G4 [D3]
+  m146 587: A4 D5 F5
+  m146 587.5: G4 [D5 F5]
+  m147 588: C3 Eb4 A4 A5
+  m147 588.5: A4 [C3 Eb4 A4 A5]
+  m147 589: Bb4 [C3 Eb4 A4 A5]
+  m147 589.5: A4 [C3 Eb4 A4 A5]
+  m147 590: G4 [C3 Eb4 A4 A5]
+  m147 590.5: G4 [C3 Eb4 A4 A5]
+  m147 591: A4 [C3 Eb4 A4 A5]
+  m147 591.5: G4 [C3 Eb4 A4 A5]
+  m148 592: F4 [C3 Eb4 A4 A5]
+  m148 592.5: F4 [C3 Eb4 A4 A5]
+  m148 593: G4 [C3 Eb4 A4 A5]
+  m148 593.5: F4 [C3 Eb4 A4 A5]
+  m148 594: E4 C5 [C3 A4 A5]
+  m148 594.5: E4 [C3 A4 C5 A5]
+  m148 595: F4 [C3 A4 C5 A5]
+  m148 595.5: E4 [C3 A4 C5 A5]
+  m149 596: F4 Eb5 [C3 A4 A5]
+  m149 596.5: F4 [C3 A4 Eb5 A5]
+  m149 597: Eb4 G4 C5 A5
+  m149 597.5: F4 [Eb4 C5 A5]
+  m149 598: F2 Eb4
+  m149 598.5: Eb4 [F2]
+  m149 599: C4 F4 C5 A5
+  m149 599.5: Eb4 [C4 C5 A5]
+  m150 600: F2 C4
+  m150 600.5: C4 [F2]
+  m150 601: F3 D4 C5 A5
+  m150 601.5: C4 [F3 C5 A5]
+  m150 602: F2 F4
+  m150 602.5: F4 [F2]
+  m150 603: F3 G4 C5 A5
+  m150 603.5: F4 [F3 C5 A5]
+  m151 604: Bb2 Bb3 D5 Bb5
+  m151 604.5: Bb4 [Bb2 Bb3]
+  m151 605: Bb4 C5 D5
+  m151 605.5: Bb4 [Bb4 D5]   (last onset heard by the judging point)

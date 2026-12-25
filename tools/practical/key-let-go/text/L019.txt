@@ -1,0 +1,41 @@
+L019: variations-and-grounds-beethoven-ludwig-van-op76, measure 175, time 422 (quarter notes from the start)
+judging point: time 446 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: V | D: V
+chord to judge: III in b (B minor), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-op76 around 422
+--- expert (main)
+m172      415.00   D: V7 [AMm7]
+m173      417.00   D: I [DM]
+m174      419.00   D: V [AM]
+--- expert (B)
+m172      415.00   D: V7 [AMm7]
+m173      417.00   D: I [DM]
+m174      419.00   D: V [AM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m171 414.5: F#5 F#6
+  m172 415: E5 E6
+  m172 415.25: D5 D6
+  m172 415.5: C#5 C#6
+  m172 415.75: B4 B5
+  m172 416: A4 A5
+  m172 416.5: A4 E5 G5 C#6
+  m173 417: D5 F#5 D6
+  m173 418.5: F#3 F#4
+  m174 419: E3 E4
+  m174 419.25: D3 D4
+  m174 419.5: C#3 C#4
+  m174 419.75: B2 B3
+  m174 420: A2 A3
+  m174 420.5: A2 A3
+  m175 421: A2 A3   <== the moment, at time 422, while these notes sound
+  m175 422.5: D3 F#3 F#5
+  m176 423: A2 E3 G3 E5
+  m176 423.25: D5 [A2 E3 G3]
+  m176 423.5: A2 E3 G3 C#5
+  m176 423.75: B4 [A2 E3 G3]
+  m176 424: A2 E3 G3 A4
+  m176 424.5: A2 E3 G3 E4 G4 A4 C#5
+  m177 425: D3 F#3 D4 F#4 A4 D5
+  m177 426: D2 F#2 A2 D3 D4 F#4 A4 D5
+  m178 427: D2 F#2 A2 D3 D4 F#4 A4 D5   (last onset heard by the judging point)

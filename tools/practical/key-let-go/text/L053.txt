@@ -1,0 +1,82 @@
+L053: piano-sonatas-mozart-wolfgang-amadeus-k333-3, measure 215, time 886 (quarter notes from the start)
+judging point: time 910 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: I | Bb: I
+chord to judge: III6 in g (G minor), as a Roman numeral
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k333-3 around 886
+--- expert (main)
+m214      881.00   Bb: V7/IV [BbMm7]
+m215      885.00   Bb: IV6 [EbM]
+m215      886.00   Bb: I [BbM]
+--- expert (DT)
+m214      881.00   Bb: V7/IV [BbMm7]
+m215      885.00   Bb: IV64 [EbM]
+m215      886.00   Bb: I [BbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m213 878: D4
+  m213 878.5: Bb3
+  m213 879: D4
+  m213 879.5: Bb3
+  m213 880: D4
+  m213 880.5: Bb3 Bb4
+  m214 881: F4 Ab5
+  m214 881.5: Bb3 [Ab5]
+  m214 882: F4 [Ab5]
+  m214 882.5: Bb3 F5
+  m214 883: Ab4 D5
+  m214 883.5: Bb3 [D5]
+  m214 884: Ab4 D5
+  m214 884.5: Bb3 [D5]
+  m215 885: G4 Eb5
+  m215 885.5: Bb3 [Eb5]
+  m215 886: D4 F5   <== the moment
+  m215 886.5: Bb3 [F5]
+  m215 887: Eb4 G5
+  m215 887.5: Bb3 [G5]
+  m215 888: Eb4
+  m215 888.5: Bb3 G5
+  m216 889: C4 F5
+  m216 889.5: Bb3 Eb5
+  m216 890: C4 D5
+  m216 890.5: Bb3 C5
+  m216 891: C4 Bb4
+  m216 891.5: Bb3 A4
+  m216 892: C4 Eb5
+  m216 892.5: Bb3 A4
+  m217 893: Bb3 D4 Bb4
+  m217 893.5: C5 [Bb3 D4]
+  m217 894: D5
+  m217 894.5: Eb5
+  m217 895: E5
+  m217 895.5: F5
+  m217 896: F#5
+  m217 896.5: G5
+  m218 897: F4 Ab5
+  m218 897.5: Bb3 [Ab5]
+  m218 898: F4 [Ab5]
+  m218 898.5: Bb3 G5
+  m218 898.667: F5 [Bb3]
+  m218 898.833: Eb5 [Bb3]
+  m218 899: Ab4 D5
+  m218 899.5: Bb3 D5
+  m218 900: Ab4 D5
+  m218 900.5: Bb3 D5
+  m219 901: G4 Eb5
+  m219 901.5: Bb3 [Eb5]
+  m219 902: D4 F5
+  m219 902.5: Bb3 [F5]
+  m219 902.75: Eb5 [Bb3]
+  m219 902.875: F5 [Bb3]
+  m219 903: Eb4 G5
+  m219 903.5: Bb3 [G5]
+  m219 904: Eb4
+  m219 904.5: Bb3 G5
+  m220 905: C4 F5
+  m220 905.5: Bb3 Eb5
+  m220 906: C4 D5
+  m220 906.5: Bb3 C5
+  m220 907: C4 Bb4
+  m220 907.5: Bb3 A4
+  m220 908: C4 Eb5
+  m220 908.5: Bb3 A4
+  m221 909: Bb3 D4 Bb4   (last onset heard by the judging point)
