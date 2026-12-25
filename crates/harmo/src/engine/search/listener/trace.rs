@@ -497,14 +497,14 @@ pub fn offer_lacks<'a>(
     });
 }
 
-/// Records why the offering left out a reading of the moment `now`, offered from `hypothesis` first, as too costly to believe
-/// beside the cheapest.
-pub fn offer_too_costly(now: usize, (hypothesis, label): (KeyHypothesisId, Label), reason: &str) {
+/// Records why the offering left out a reading of the moment `now`, offered from `hypothesis` first, beside the others of the
+/// list.
+pub fn offer_not_listed(now: usize, (hypothesis, label): (KeyHypothesisId, Label), why: &NotOffered) {
     with_record(|record| {
         if now != record.target.at || !record.target.holds_chord(&label) {
             return;
         }
-        let outcome = Err(NotOffered::TooCostly(reason.to_string()));
+        let outcome = Err(why.clone());
         record.offer_entries.retain(|entry| entry.label != label || entry.outcome.is_err());
         record.offer_entries.push(OfferEntry { hypothesis, label, outcome, also: Vec::new() });
     });

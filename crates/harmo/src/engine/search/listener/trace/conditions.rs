@@ -113,6 +113,7 @@ pub const fn rule_name(basis: Basis) -> &'static str {
         Basis::Decision(56) => {
             "the rule that a key is given up once the music goes on in the key of a cadence"
         }
+        Basis::Decision(59) => "the rule that a minor key left behind is no longer heard",
         Basis::Decision(_) | Basis::Principle(_) => "a rule of the design",
         Basis::None => "no numbered rule",
     }
@@ -717,6 +718,15 @@ pub const TOO_COSTLY: Condition = condition(
     "offers::order::cost",
 );
 
+/// A reading is not offered in a key that the music has left behind for the key of a cadence.
+pub const LEFT_BEHIND: Condition = condition(
+    "a minor key is left behind once the music has gone on in the key of a cadence, until its own dominant or its tonic shows it \
+     again",
+    Basis::Decision(59),
+    Some("B&S p. 300; ASC pp. 248, 252, 265"),
+    "offered::left_behind",
+);
+
 /// The readings of a moment are offered from each state held at its slice that leads on to the report point.
 pub const OFFERED_FROM_STATES: Condition = condition(
     "the readings of a moment are offered from each interpretation at the moment that continues to the point of judgement",
@@ -759,6 +769,7 @@ pub fn of_not_offered(why: &NotOffered) -> Condition {
         },
         NotOffered::LacksMember(_) => IDENTIFYING_MEMBER,
         NotOffered::TooCostly(_) => TOO_COSTLY,
+        NotOffered::LeftBehind(_) => LEFT_BEHIND,
     }
 }
 

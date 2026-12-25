@@ -10,6 +10,7 @@ use super::merged::MergedHearings;
 use super::model::{ChordHypothesis, ChordHypothesisId, ChordSegment, Function, KeyHypothesisId, KeySegment};
 use crate::engine::layers::ranking::Ranking;
 use crate::memory::bass::BassMemory;
+use crate::memory::key::left_behind::KeysBehind;
 
 /// What the search keeps of every layer, in order: the chord layer's hypotheses,
 /// and the key layer's hypotheses, each of which reads one chord hypothesis;
@@ -22,6 +23,8 @@ pub struct Layers {
     /// For each hypothesis of the key layer, why it is held.
     pub reasons: Vec<reasons::WhyHeld>,
     pub bass: Vec<BassMemory>,
+    /// The keys that the music has left behind after each slice heard.
+    pub keys_behind: Vec<KeysBehind>,
     pub key_memory: KeyMemories,
     /// The hearings merged at each new segment kept, when the search records them.
     pub merged: MergedHearings,
@@ -33,6 +36,7 @@ pub static NO_LAYERS: Layers = Layers {
     key: Store::new(),
     reasons: Vec::new(),
     bass: Vec::new(),
+    keys_behind: Vec::new(),
     key_memory: KeyMemories::new(),
     merged: MergedHearings::new(),
 };
@@ -131,6 +135,7 @@ impl Layers {
         Layers {
             chord: self.chord.stored_by(last),
             bass: self.bass.iter().take(last + 1).cloned().collect(),
+            keys_behind: self.keys_behind.iter().take(last + 1).copied().collect(),
             key_memory: self.key_memory.of_first(key.len()),
             merged: self.merged.of_first(key.len()),
             reasons: self.reasons[..key.len()].to_vec(),

@@ -3,6 +3,7 @@
 use harmo::engine::model::Category;
 use harmo::engine::search::listener::trace::conditions::{Basis, Condition};
 use harmo::engine::search::listener::trace::{Culprit, Record};
+use harmo::offers::offered::left_behind::LeftBehind;
 use harmo::output::analysis::reading_output;
 use harmo::pitch::{Tpc, tpc_name};
 use harmo::rules::chord::condition::unresolved::NoKind;
@@ -191,6 +192,14 @@ pub fn pitch_against(tpc: Tpc, key: Key) -> String {
 pub fn key(key: Key) -> String {
     let mode = if key.mode == Mode::Major { "major" } else { "minor" };
     format!("{} {mode}", pitch(key.tonic))
+}
+
+/// Says why a reading in a key left behind is withheld.
+pub fn left_behind(LeftBehind { key: left, cadence }: &LeftBehind) -> String {
+    let (left, cadence) = (key(*left), key(*cadence));
+    format!(
+        "the music has gone on in {cadence} since its cadence, and neither {left}'s own dominant nor its tonic shows {left} again"
+    )
 }
 
 /// Names a chord: "the D major triad", "the G dominant seventh chord".

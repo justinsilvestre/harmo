@@ -1,3 +1,4 @@
+mod left_behind;
 mod play;
 
 use harmo::engine::bass::Bass;

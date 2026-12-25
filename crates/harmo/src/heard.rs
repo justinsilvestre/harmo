@@ -22,6 +22,7 @@ use crate::engine::search::decisions::SliceDecisions;
 use crate::engine::trace::trace_findings;
 use crate::memory::bass::BassMemory;
 use crate::memory::key::KeyMemory;
+use crate::memory::key::left_behind::KeysBehind;
 use crate::memory::key::play::KeysNow;
 use crate::offers::offer::pool::SharedPools;
 use crate::score::model::Measure;
@@ -147,6 +148,11 @@ impl<'a> Heard<'a> {
     /// Returns what the listener holds as the bass at slice `at`, which must have been heard.
     pub fn bass_memory(&self, at: usize) -> Option<BassMemory> {
         self.analysis.layers.bass.get(self.checked(at)).copied()
+    }
+
+    /// Returns the keys that the music has left behind after slice `at`, which must have been heard.
+    pub fn keys_behind(&self, at: usize) -> Option<KeysBehind> {
+        self.analysis.layers.keys_behind.get(self.checked(at)).copied()
     }
 
     /// Returns the beam after the last slice heard.

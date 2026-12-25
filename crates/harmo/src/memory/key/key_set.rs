@@ -31,6 +31,20 @@ impl KeySet {
         KeySet(self.0 | other.0)
     }
 
+    /// The keys of this set that the other lacks.
+    pub fn without(self, other: KeySet) -> KeySet {
+        KeySet(self.0 & !other.0)
+    }
+
+    /// The keys of both sets.
+    pub fn intersection(self, other: KeySet) -> KeySet {
+        KeySet(self.0 & other.0)
+    }
+
+    pub fn contains(self, key: Key) -> bool {
+        self.0 & bit(key) != 0
+    }
+
     pub fn is_empty(self) -> bool {
         self.0 == 0
     }
