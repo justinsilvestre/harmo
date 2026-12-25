@@ -2104,10 +2104,6 @@ pub fn kept_from_moment(stray: &Stray, music: Music) -> String {
         music.place(stray.onset)
     );
     match stray.why {
-        Why::PedalLeft => format!(
-            "{struck}; it was held from a chord it belonged to, as a pedal point is, but its line leaves it before \
-                     any chord agrees with it again"
-        ),
         Why::ChordNotSuggested => format!(
             "{struck}; it falls on a beat and stays, where fewer than two notes of the chord sound, and it does not \
                      resolve by step within the chord"

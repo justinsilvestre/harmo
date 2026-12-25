@@ -613,15 +613,6 @@ pub const BORNE_OUT: Condition = condition(
     "offer::pool::judge",
 );
 
-/// A reading is left out at a moment where a note sounds under its chord that is no kind of nonchord tone.
-pub const STRAY: Condition = condition(
-    "a note above the bass held from a chord it belonged to is a pedal point only if a chord agrees with it again before \
-     its line leaves it; while one left sooner sounds, the chord that lacks it is not offered",
-    Basis::Decision(45),
-    Some("KPA pp. 210-211"),
-    "condition::stray::stray_note",
-);
-
 /// A reading is left out at a moment where a note struck on a beat stays while its chord is hardly heard.
 pub const CHORD_NOT_SUGGESTED: Condition = condition(
     "a note struck on a beat that stays for a beat, while fewer than two notes of a chord that lacks it sound, is a note of \
@@ -787,7 +778,6 @@ pub fn of_not_offered(why: &NotOffered) -> Condition {
         NotOffered::Pool(LeftOut::NotBorneOut { .. }) => BORNE_OUT,
         NotOffered::Pool(LeftOut::LetGo(_)) => LET_GO,
         NotOffered::Pool(LeftOut::KeptOut(stray)) => match stray.why {
-            Why::PedalLeft => STRAY,
             Why::ChordNotSuggested => CHORD_NOT_SUGGESTED,
             Why::HarmonyOfTheirOwn => HARMONY_OF_THEIR_OWN,
             Why::FigureNote => FIGURE_NOTE,

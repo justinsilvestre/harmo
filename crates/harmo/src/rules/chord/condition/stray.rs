@@ -1,20 +1,13 @@
-//! Whether a note that sounds at a moment keeps a chord that lacks it from being offered there (decisions 45 and 46 of
+//! Whether a note that sounds at a moment keeps a chord that lacks it from being offered there (decision 46 of
 //! docs/design/listener-state.md). The search lets such a note stand: a history that lost its chord there would lose its
 //! key with it, and the key heard does not rest on that one note. So the history goes on, and its chord is not offered at
 //! the moments when the note sounds.
 //!
-//! A pedal point "begins as a chord tone, then becomes an NCT as the harmonies around it change, and finally ends up as a
-//! chord tone when the harmony is once more in agreement with it" (Kostka, Payne and Almén 2023, p. 210), and so does an
-//! inverted pedal point, above the bass (p. 211). The search lets a note stand that began as a chord tone, held or struck
-//! again (`unresolved::is_upper_pedal`), without asking how it ends. One that its line is heard to leave under the chord
-//! that lacks it was no pedal point (decision 45).
-//!
 //! A chord is suggested where two of its notes sound together, and there is "always a preference for considering events
 //! as chord-tones rather than ornamental dissonances" (Temperley 2001, p. 153). So a note struck on a beat and staying
 //! for a beat or more, while the chord that lacks it has not even two notes sounding, is heard as a note of another
-//! chord, unless it resolves within the chord that lacks it (decision 46).
+//! chord, unless it resolves within the chord that lacks it.
 
-use super::change::foreign_members;
 use super::is_ninth;
 use super::unresolved::is_upper_pedal;
 use crate::pitch::pitch_class;
@@ -44,8 +37,6 @@ pub struct Stray {
 /// Why a note keeps a chord from being offered.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Why {
-    /// Let stand as a pedal point above the bass, it is left while the chord goes on.
-    PedalLeft,
     /// Struck on a beat, it stays while fewer than two notes of the chord sound.
     ChordNotSuggested,
     /// It is one of three or more notes outside the chord that do not resolve within it, where the notes state another
@@ -59,23 +50,16 @@ pub enum Why {
 /// being offered there, if one does. `slices` are those heard by the report point, so that a note whose line has not been
 /// heard to leave it keeps no chord from being offered.
 pub fn stray_note(slices: &[Slice], chord: Chord, (start, end): (usize, usize), now: usize) -> Option<Stray> {
-    let why = |onset: usize, note: &SliceNote| {
+    let is_stray = |onset: usize, note: &SliceNote| {
         let is_outside = note.attacked && !is_member(chord, note) && !is_ninth(chord, note.tpc);
-        if !is_outside
-            || !slices[onset + 1..=now].iter().all(|slice| holds(slice, note))
-            || is_own_seventh(chord, note)
-        {
-            return None;
-        }
-        let at = (onset, note);
-        if is_pedal_left(slices, at, (start, end)) && !is_of_other_chord(slices, chord, at) {
-            return Some(Why::PedalLeft);
-        }
-        stays_unresolved(slices, chord, at, end).then_some(Why::ChordNotSuggested)
+        is_outside
+            && slices[onset + 1..=now].iter().all(|slice| holds(slice, note))
+            && !is_own_seventh(chord, note)
+            && stays_unresolved(slices, chord, (onset, note), end)
     };
     (start..=now).find_map(|onset| {
-        let mut notes = slices[onset].notes.iter();
-        notes.find_map(|note| why(onset, note).map(|why| Stray { onset, note: *note, why }))
+        let note = slices[onset].notes.iter().find(|note| is_stray(onset, note))?;
+        Some(Stray { onset, note: *note, why: Why::ChordNotSuggested })
     })
 }
 
@@ -145,44 +129,6 @@ fn is_member(chord: Chord, note: &SliceNote) -> bool {
 /// Returns the time up to which the music is heard.
 fn heard_until(slices: &[Slice]) -> f64 {
     slices.last().map_or(0.0, |slice| slice.start + slice.duration)
-}
-
-/// Reports whether a note above the bass, struck at slice `onset` and outside a chord that lasts from slice `start` to
-/// slice `end`, could only be a pedal point and is left for another pitch class within the chord. A pedal point struck
-/// again, in any octave, goes on in the note struck. A note whose line shows it to be of another kind is no pedal point
-/// that must end so, nor is one entering after silence and left by step, which is taken as an appoggiatura.
-fn is_pedal_left(
-    slices: &[Slice],
-    (mut onset, note): (usize, &SliceNote),
-    (start, end): (usize, usize),
-) -> bool {
-    let until = heard_until(slices);
-    let class = note.midi.rem_euclid(12);
-    let mut note = *note;
-    loop {
-        let line = NoteLine::heard_by_listener(slices, onset, &note, until);
-        let is_bass = slices[onset].bass().is_some_and(|bass| bass.midi == note.midi);
-        let Some((next, at)) = line.next_at.filter(|&(next, _)| next <= end) else { return false };
-        if is_bass || !is_upper_pedal(slices, onset, &note) {
-            return false;
-        }
-        let following = slices[next].notes[at];
-        if following.midi.rem_euclid(12) != class {
-            let is_after_silence =
-                line.approach() == Motion::Silence && matches!(line.departure(), Motion::Step(_));
-            return !is_after_silence && line.kind(onset < start, false).is_none();
-        }
-        (onset, note) = (next, following);
-    }
-}
-
-/// Reports whether a note struck at slice `onset` belongs to another chord that the notes state there, with two or more
-/// notes outside the chord. The tones of a passing, neighbor or pedal chord leap among themselves as those of any chord do
-/// (Burstein and Straus 2016, p. 125), and over a tonic reached in the bass "it is better to analyze the upper notes as
-/// suspensions and retardations" (Kostka, Payne and Almén 2023, p. 211), however each of them leaves. Whether the chord is
-/// heard through the other is asked of the other chord as a whole (`change`), not of one of its notes.
-fn is_of_other_chord(slices: &[Slice], chord: Chord, (onset, note): (usize, &SliceNote)) -> bool {
-    foreign_members(&slices[onset], chord) & 1 << pitch_class(note.tpc) != 0
 }
 
 /// Reports whether a note is the seventh above a triad's root: "the chord may be labeled either as a 7th chord or as a
