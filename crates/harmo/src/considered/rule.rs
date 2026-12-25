@@ -38,6 +38,7 @@ fn key_rule(opens: &Opens) -> &'static str {
             Sign::TonicSixFour => "key.sign.tonic_six_four",
             Sign::TonicAfterDominant => "key.sign.tonic_after_dominant",
             Sign::CommonChordBeforeAccidental => "key.sign.common_chord",
+            Sign::AugmentedSixth => "key.sign.augmented_sixth",
         },
         #[cfg(test)]
         KeyLetIn::SwitchedOff => "key.switched_off",

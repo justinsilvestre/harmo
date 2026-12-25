@@ -213,6 +213,9 @@ fn opened(opens: &Opens, key: &str, (place, enters): (String, Option<&str>)) -> 
                 Sign::PointOfModulation => format!("the chord belongs to {key} and not to the key held"),
                 Sign::TonicSixFour => format!("the chord is {key}'s tonic six-four, going to its dominant"),
                 Sign::TonicAfterDominant => format!("the chord is {key}'s tonic after its dominant"),
+                Sign::AugmentedSixth => {
+                    format!("the chord is an augmented sixth, leading to the dominant of {key}")
+                }
                 _ => format!("the chord is common to both keys, and a note that only {key} has follows"),
             },
         ),

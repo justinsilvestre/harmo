@@ -5,6 +5,7 @@ use crate::engine::key::hooks::{Admitted, KeyAdmitContext, KeyHook};
 use crate::engine::rule::{Citation, Hook, Principle, Rule, Topic};
 use crate::pitch::{pitch_class, tpc_name};
 use crate::rules::function::vocabulary::interpret;
+use crate::rules::key::in_play::key_of_augmented_sixth;
 use crate::rules::sources::{BURSTEIN_STRAUS_2016, CAPLIN_2024, KOSTKA_PAYNE_ALMEN_2023, TEMPERLEY_2007};
 use crate::theory::chord::{Chord, QUALITIES};
 use crate::theory::diatonic::is_diatonic;
@@ -18,12 +19,17 @@ pub const RULES: &[Rule] = &[Rule {
     summary: "Hear a chord in the key held before it, as the vocabulary allows, or in another key only \
               where the music can enter that key at the chord: where the chord's notes all lie in the \
               new key's scale, or where the chord is also a chord of the key held (diatonic, borrowed, \
-              applied or chromatic there, its notes respelled if need be), a common chord. The first \
+              applied or chromatic there, its notes respelled if need be), a common chord, or where it is \
+              an augmented sixth chord leading to the new key's dominant. The first \
               chord of the piece, before any key is held, may be heard in any key.",
     citations: &[
         Citation {
             source: KOSTKA_PAYNE_ALMEN_2023,
             locator: "pp. 302, 304 (a modulation enters the new key through a chord common to both keys, or at a chord that functions more naturally in the new key)",
+        },
+        Citation {
+            source: KOSTKA_PAYNE_ALMEN_2023,
+            locator: "p. 383 (an augmented sixth chord makes it clear to the listener that a modulation has occurred)",
         },
         Citation {
             source: KOSTKA_PAYNE_ALMEN_2023,
@@ -48,8 +54,8 @@ pub const RULES: &[Rule] = &[Rule {
     ],
     principles: &[Principle {
         about: "not_entered",
-        text: "A chord is heard in the key the music holds, or as the way into a new key: a chord of the new key's own scale, or a chord that the old key also has, diatonic, borrowed, applied or chromatic there, as when an altered or enharmonically respelled chord serves as the common chord. Heard in a key that is neither held nor being entered this way, the chord would belong to no key the listener knows.",
-        citation: 1,
+        text: "A chord is heard in the key the music holds, or as the way into a new key: a chord of the new key's own scale, or a chord that the old key also has, diatonic, borrowed, applied or chromatic there, as when an altered or enharmonically respelled chord serves as the common chord. An augmented sixth chord is a way in as well, since it leads to the new key's dominant. Heard in a key that is neither held nor being entered this way, the chord would belong to no key the listener knows.",
+        citation: 2,
         pages: "pp. 313–314, 370–371, 406–407",
     }],
     explainers: &[Explainer::KeyAdmit(assess)],
@@ -62,7 +68,7 @@ fn admits(context: &KeyAdmitContext, params: &[f64]) -> Option<Admitted> {
 }
 
 /// Admits a reading in the key held, or a reading in another key whose chord lies in that key's scale or is a
-/// chord of the key held. Records a reading it does not admit, with the two keys and the chord.
+/// chord of the key held, or an augmented sixth of the other key. Records a reading it does not admit, with the two keys and the chord.
 pub fn assess<R: Recorder>(context: &KeyAdmitContext, _: &[f64], recorder: &mut R) -> Option<Admitted> {
     let Some(held) = context.held else { return Some(Admitted::FirstChord) };
     let (chord, key) = (context.next.chord, context.next.function.key);
@@ -74,6 +80,9 @@ pub fn assess<R: Recorder>(context: &KeyAdmitContext, _: &[f64], recorder: &mut 
     }
     if is_chord_of(chord, held) {
         return Some(Admitted::CommonChord);
+    }
+    if key_of_augmented_sixth(chord) == Some(key) {
+        return Some(Admitted::AugmentedSixth);
     }
     if R::ON {
         let finding = Finding::new("not_entered")
@@ -184,6 +193,14 @@ mod tests {
         let german = chord("E#", Quality::GermanSixth);
         let chromatic = Function { key: key("B", "minor"), tonicized: None, category: Category::Chromatic };
         assert!(admitted(key("C", "major"), Reading { chord: german, function: chromatic }));
+    }
+
+    #[test]
+    fn an_augmented_sixth_of_a_new_key_is_admitted_though_the_key_held_has_no_reading_of_it() {
+        // B♭–D–F–G♯, the German sixth of D minor, in E minor.
+        let german = chord("G#", Quality::GermanSixth);
+        let chromatic = Function { key: key("D", "minor"), tonicized: None, category: Category::Chromatic };
+        assert!(admitted(key("E", "minor"), Reading { chord: german, function: chromatic }));
     }
 
     #[test]
