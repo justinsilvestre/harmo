@@ -297,11 +297,12 @@ struct NoteAhead {
     at: usize,
     note: SliceNote,
     chromatic: OnceLock<bool>,
+    neighbor: OnceLock<bool>,
 }
 
 impl NoteAhead {
     fn new(at: usize, note: SliceNote) -> NoteAhead {
-        NoteAhead { at, note, chromatic: OnceLock::new() }
+        NoteAhead { at, note, chromatic: OnceLock::new(), neighbor: OnceLock::new() }
     }
 }
 
@@ -334,7 +335,7 @@ fn is_ornament(chord: Chord, held: Key, slices: &[Slice], ahead: &NoteAhead) -> 
     let is_chromatic = || *ahead.chromatic.get_or_init(|| is_chromatic_line_tone(slices, at));
     let decorates = |around: Surroundings| !around.belong_to(chord);
     let is_bare = is_bare(chord, &slices[ahead.at], &ahead.note);
-    is_bare && (is_chromatic() || is_neighbor(slices, at))
+    is_bare && (is_chromatic() || *ahead.neighbor.get_or_init(|| is_neighbor(slices, at)))
         || Surroundings::in_chord_of(held, slices, at, Figure::NeighborOrLeaning).is_some_and(decorates)
 }
 

@@ -14,7 +14,8 @@ use crate::score::lines::onset_index;
 use crate::score::slicing::{Slice, SliceNote};
 use crate::theory::chord::{Chord, QUALITIES};
 use crate::theory::diatonic::is_diatonic;
-use crate::theory::key::Key;
+use crate::theory::key::{Key, Mode};
+use std::sync::LazyLock;
 
 /// Which notes count as ornaments by their lines.
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -86,12 +87,12 @@ pub fn decorates_chord_of(key: Key, slices: &[Slice], at: (usize, &SliceNote)) -
 /// the note need be examined: one diatonic chord holds those of the key's scale, from just before the note.
 fn chord_may_go_on(key: Key, slices: &[Slice], (at, note): (usize, &SliceNote)) -> bool {
     let from = onset_index(slices, at, note).saturating_sub(1);
-    let heard = || slices[from..=at].iter().flat_map(|slice| &slice.notes).map(|note| note.tpc);
-    let holds = |chord: Chord| {
-        let is_member = |tpc| !key.is_scale_tone(tpc) || chord.member_index(tpc).is_some();
-        is_diatonic(chord, key) && heard().all(is_member)
-    };
-    chords_on(heard()).any(holds)
+    let heard = slices[from..=at].iter().flat_map(|slice| &slice.notes).map(|note| note.tpc);
+    let (of_scale, others): (Vec<Tpc>, Vec<Tpc>) = heard.partition(|&tpc| key.is_scale_tone(tpc));
+    let (of_scale, others) = (tones_from(key, &of_scale), tones_from(key, &others));
+    chords_of(key.mode)
+        .iter()
+        .any(|chord| chord.root & (of_scale | others) != 0 && of_scale & !chord.all == 0)
 }
 
 /// Returns the slice at which a note's line moves on from it, if that makes it the figure. The music after the note is examined
@@ -111,14 +112,41 @@ fn resolves_at(slices: &[Slice], (at, note): (usize, &SliceNote), figure: Figure
 
 /// Reports whether one diatonic chord of the key holds all the tones, its root and third among them.
 fn belong_to_chord_of(key: Key, tones: &[Tpc]) -> bool {
-    let holds = |chord: Chord| {
-        chord.members().take(2).all(|member| tones.contains(&member))
-            && tones.iter().all(|&tpc| chord.member_index(tpc).is_some())
-            && is_diatonic(chord, key)
-    };
-    chords_on(tones.iter().copied()).any(holds)
+    let tones = tones_from(key, tones);
+    chords_of(key.mode).iter().any(|chord| chord.root_and_third & !tones == 0 && tones & !chord.all == 0)
 }
 
-fn chords_on(roots: impl Iterator<Item = Tpc>) -> impl Iterator<Item = Chord> {
-    roots.flat_map(|root| QUALITIES.iter().map(move |&quality| Chord::new(root, quality)))
+/// A set of spelled notes, bit `i + MIDDLE` standing for the note `i` fifths above a key's tonic. The signs of a key are
+/// asked for at every slice, so that these tests take a large share of the time.
+type Tones = u128;
+const MIDDLE: i32 = 64;
+
+fn tones_from(key: Key, tones: &[Tpc]) -> Tones {
+    tones.iter().fold(0, |set, tpc| set | 1 << (tpc - key.tonic + MIDDLE))
+}
+
+/// A diatonic chord of a key, by the notes from its tonic.
+struct ChordTones {
+    root: Tones,
+    root_and_third: Tones,
+    all: Tones,
+}
+
+/// Returns the diatonic chords of a key in the mode.
+fn chords_of(mode: Mode) -> &'static [ChordTones] {
+    static CHORDS: LazyLock<[Vec<ChordTones>; 2]> =
+        LazyLock::new(|| [Mode::Major, Mode::Minor].map(find_chords));
+    &CHORDS[usize::from(mode == Mode::Minor)]
+}
+
+fn find_chords(mode: Mode) -> Vec<ChordTones> {
+    let key = Key::new(0, mode);
+    let roots = (-MIDDLE / 2..MIDDLE / 2).filter(|&tpc| key.is_scale_tone(tpc));
+    let chords = roots.flat_map(|root| QUALITIES.iter().map(move |&quality| Chord::new(root, quality)));
+    let tones = |chord: Chord| {
+        let members: Vec<Tpc> = chord.members().collect();
+        let of_first = |count: usize| tones_from(key, &members[..count]);
+        ChordTones { root: of_first(1), root_and_third: of_first(2), all: tones_from(key, &members) }
+    };
+    chords.filter(|&chord| is_diatonic(chord, key)).map(tones).collect()
 }
