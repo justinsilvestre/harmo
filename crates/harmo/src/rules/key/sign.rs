@@ -42,8 +42,10 @@ use crate::pitch::Tpc;
 use crate::rules::chord::nonchord_tone::NoteLine;
 use crate::rules::function::vocabulary::{interpret, reads_as_diatonic};
 use crate::rules::key::in_play::key_of_augmented_sixth;
+use crate::score::lines::onset_index;
 use crate::score::slicing::{Slice, SliceNote};
-use crate::theory::chord::{Chord, Quality};
+use crate::theory::chord::{Chord, QUALITIES, Quality};
+use crate::theory::diatonic::is_diatonic;
 use crate::theory::key::Key;
 use std::sync::OnceLock;
 
@@ -250,12 +252,11 @@ pub fn sounds_foreign_members(chord: Chord, held: Key, slices: &[Slice], index: 
         return true;
     }
     let ahead = (index..slices.len()).take_while(|&at| slices[at].start < end);
-    let counts = |at: usize, note: &SliceNote| {
-        let is_chromatic = || is_chromatic_line_tone(slices, (at, note));
-        !is_bare(chord, (&slices[at], note), is_chromatic)
-    };
-    let heard = ahead.flat_map(|at| slices[at].notes.iter().map(move |note| (at, note)));
-    foreign.all(|member| heard.clone().any(|(at, note)| note.tpc == member && counts(at, note)))
+    let heard = ahead.flat_map(|at| slices[at].notes.iter().map(move |note| NoteAhead::new(at, *note)));
+    foreign.all(|member| {
+        let mut spelled = heard.clone().filter(|ahead| ahead.note.tpc == member);
+        spelled.any(|ahead| !is_ornament(chord, held, slices, &ahead))
+    })
 }
 
 /// Returns what `sounds_foreign_members` returns, reading the notes ahead of the slice from `ahead`.
@@ -272,23 +273,37 @@ fn sounds_foreign_members_ahead(
     if foreign.peek().is_none() {
         return true;
     }
-    let counts = |note: &NoteAhead| !is_bare_chromatic_tone(chord, slices, note);
+    let counts = |note: &NoteAhead| !is_ornament(chord, held, slices, note);
     foreign.all(|member| ahead.spelled(slices, index, member).iter().any(counts))
 }
 
 /// The notes that sound from a slice up to the look-ahead, by spelling, found once when first needed, each with
-/// whether its line makes it a chromatic passing or neighbor tone, found once when first asked.
+/// what its line makes of it, found once when first asked.
 #[derive(Default)]
 pub struct NotesAhead {
     heard: OnceLock<Vec<NoteAhead>>,
 }
 
-/// A note heard within the look-ahead: the slice where it sounds, the note, and whether its line
-/// makes it a chromatic passing or neighbor tone.
+/// A note heard within the look-ahead: the slice where it sounds, the note, whether its line makes it a chromatic
+/// passing or neighbor tone, and, where its line returns to the note it came from, what sounds beside it until then.
 struct NoteAhead {
     at: usize,
     note: SliceNote,
     chromatic: OnceLock<bool>,
+    decorated: OnceLock<Option<Vec<Tone>>>,
+}
+
+/// A note spelled `tpc` that sounds beside an ornament, and whether its line also returns to the note it came from.
+#[derive(PartialEq)]
+struct Tone {
+    tpc: Tpc,
+    returns: bool,
+}
+
+impl NoteAhead {
+    fn new(at: usize, note: SliceNote) -> NoteAhead {
+        NoteAhead { at, note, chromatic: OnceLock::new(), decorated: OnceLock::new() }
+    }
 }
 
 impl NotesAhead {
@@ -298,8 +313,7 @@ impl NotesAhead {
             let end = slices[index].start + LOOK_AHEAD;
             let ahead = (index..slices.len()).take_while(|&at| slices[at].start < end);
             let heard = ahead.flat_map(|at| slices[at].notes.iter().map(move |note| (at, *note)));
-            let mut heard: Vec<NoteAhead> =
-                heard.map(|(at, note)| NoteAhead { at, note, chromatic: OnceLock::new() }).collect();
+            let mut heard: Vec<NoteAhead> = heard.map(|(at, note)| NoteAhead::new(at, note)).collect();
             heard.sort_by_key(|ahead| ahead.note.tpc);
             heard
         });
@@ -309,21 +323,76 @@ impl NotesAhead {
     }
 }
 
-/// Reports whether a note heard ahead is a bare chromatic tone of the chord (`is_bare`).
-fn is_bare_chromatic_tone(chord: Chord, slices: &[Slice], ahead: &NoteAhead) -> bool {
-    let (at, note) = (ahead.at, &ahead.note);
-    let is_chromatic = || *ahead.chromatic.get_or_init(|| is_chromatic_line_tone(slices, (at, note)));
-    is_bare(chord, (&slices[at], note), is_chromatic)
+fn trial() -> u8 {
+    static T: OnceLock<u8> = OnceLock::new();
+    *T.get_or_init(|| std::env::var("TRIAL").ok().and_then(|t| t.parse().ok()).unwrap_or(0))
 }
 
-/// Reports whether a note is a chromatic passing or neighbor tone in its line (as `is_chromatic` tells), with no other
-/// member of the chord sounding beside it in its slice: "nonessential chromaticism", which leaves the harmony as it
-/// is, against the A♯s that "belong to an F♯ major triad" (Kostka, Payne and Almén 2023, pp. 255–256). Such a note
-/// is no accidental of the chord.
-fn is_bare(chord: Chord, (slice, note): (&Slice, &SliceNote), is_chromatic: impl FnOnce() -> bool) -> bool {
+/// Reports whether a note foreign to the key held is an ornament and no accidental of the chord.
+fn is_ornament(chord: Chord, held: Key, slices: &[Slice], ahead: &NoteAhead) -> bool {
+    let (at, note) = (ahead.at, &ahead.note);
+    let bare = is_bare(chord, &slices[at], note);
+    let decorated = || ahead.decorated.get_or_init(|| decorated_by(slices, (at, note))).as_ref();
+    if bare && *ahead.chromatic.get_or_init(|| is_chromatic_line_tone(slices, (at, note))) {
+        return true;
+    }
+    let one = |shown| decorated().is_some_and(|tones| belong_to_one_chord(tones, held, shown));
+    match trial() {
+        0 => false,
+        1 => bare && decorated().is_some(),
+        2 => bare && one(false),
+        3 => bare && one(true),
+        4 => bare && decorated().is_some() || one(true),
+        5 => bare && one(false) || one(true),
+        6 => one(false),
+        _ => bare && decorated().is_some() || one(false),
+    }
+}
+
+/// Reports whether no other member of the chord sounds beside a note in its slice.
+fn is_bare(chord: Chord, slice: &Slice, note: &SliceNote) -> bool {
     let other_member =
-        |other: &&SliceNote| other.tpc != note.tpc && chord.member_index_enharmonic(other.tpc).is_some();
-    !slice.notes.iter().any(|other| other_member(&other)) && is_chromatic()
+        |other: &SliceNote| other.tpc != note.tpc && chord.member_index_enharmonic(other.tpc).is_some();
+    !slice.notes.iter().any(other_member)
+}
+
+/// Returns the notes that sound beside a note from the note before it in its line until the line has returned to that
+/// same note; `None` where the line doesn't return.
+fn decorated_by(slices: &[Slice], (at, note): (usize, &SliceNote)) -> Option<Vec<Tone>> {
+    let returned = returns_at(slices, at, note)?;
+    let mut tones = Vec::new();
+    for (slice, other) in (onset_index(slices, at, note) - 1..=returned)
+        .flat_map(|slice| slices[slice].notes.iter().map(move |other| (slice, other)))
+    {
+        let tone = Tone { tpc: other.tpc, returns: returns_at(slices, slice, other).is_some() };
+        if !tones.contains(&tone) {
+            tones.push(tone);
+        }
+    }
+    Some(tones)
+}
+
+/// Returns the slice at which a note's line returns to the note it came from by step, if it does.
+fn returns_at(slices: &[Slice], at: usize, note: &SliceNote) -> Option<usize> {
+    let (line, left) = NoteLine::until_it_moves(slices, at, note);
+    examined(left);
+    line.returns_by_step().then_some(left)
+}
+
+/// Reports whether one chord of the key holds all the tones, leaving out the notes foreign to the key whose lines return.
+fn belong_to_one_chord(tones: &[Tone], key: Key, shown: bool) -> bool {
+    let left =
+        || tones.iter().filter(|tone| !tone.returns || key.is_scale_tone(tone.tpc)).map(|tone| tone.tpc);
+    let holds = |chord: Chord| {
+        left().all(|tpc| chord.member_index(tpc).is_some())
+            && (!shown || chord.members().take(2).all(|member| left().any(|tpc| tpc == member)))
+    };
+    let on = |root: Tpc| QUALITIES.iter().map(move |&quality| Chord::new(root, quality));
+    left().next().is_some_and(|_| {
+        (-6..=12)
+            .flat_map(|degree| on(key.tonic + degree))
+            .any(|chord| is_diatonic(chord, key) && holds(chord))
+    })
 }
 
 /// Reports whether a note is a chromatic passing or neighbor tone in its line, heard until the line leaves the note,
