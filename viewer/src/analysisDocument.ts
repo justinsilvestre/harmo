@@ -56,7 +56,7 @@ export interface CommittedKey {
   key: string;
   /** The key of the strongest reading at the time. */
   leading_key: string;
-  /** The slice after which the listener knows of the stretch. */
+  /** The slice whose states the stretch is read from. */
   beam_slice: number;
 }
 
@@ -64,6 +64,8 @@ export interface Slice {
   start: number;
   end: number;
   measure: string;
+  /** The last slice that must have been heard before what is read from the states held after this slice can be given. */
+  given_slice?: number;
 }
 
 /** A chord in a key over a stretch of music, as some reading has it. */
@@ -79,9 +81,9 @@ export interface Moment {
 
 export interface OfferSettings {
   count: number;
-  /** How many quarter notes after a chord begins the readings offered at the time are read. */
+  /** How many quarter notes after a chord begins the states are held that offer its readings at the time. */
   lag: number;
-  /** How many quarter notes after a chord begins the readings offered once settled are read. */
+  /** How many quarter notes after a chord begins the states are held that offer its readings once settled. */
   settled_lag?: number;
 }
 
@@ -419,9 +421,11 @@ export interface ChordOffer {
   heard_as?: Reading;
   held_by: Reading;
 }
-/** The readings offered for a slice, as they stood after the slice `beam_slice`. */
+/** The readings offered for a slice, from the states held after the slice `beam_slice`. */
 export interface Offered {
   beam_slice: number;
+  /** When they can be given: once the music that the rules listened to has been heard, in quarter notes. */
+  given_at?: number;
   joint: JointOffer[];
   chords?: ChordOffer[];
 }

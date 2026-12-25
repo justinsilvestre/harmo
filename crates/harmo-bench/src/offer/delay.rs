@@ -6,6 +6,8 @@
 //! and for keys and chords, as the keys or chords it offers one layer at a time (see `layer_offers`).
 //! The delay is the time from the label's onset
 //! to the start of the first slice whose beam offers the label's reading in either of those.
+//! What that beam offers can be given only later, once the music that the rules listened to has been heard
+//! (`Heard::given_at`), so the delay tells how soon the states hold the reading, not when a listener is told of it.
 //! The search ends two bars after the onset or at the end of the label, whichever is later.
 
 use crate::offer::layer::{OFFER_LAYERS, OfferLayer};

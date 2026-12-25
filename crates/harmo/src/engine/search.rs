@@ -118,6 +118,10 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
     let mut states_held = 0;
     let bass_params = rules.memory.of(&BASS_HELD);
     for index in 0..slices.len() {
+        layers.listened.begin_slice();
+        for look_ahead in crate::rules::LOOK_AHEADS {
+            layers.listened.extend_by(slices, look_ahead);
+        }
         layers.bass.push(BassMemory::after(layers.bass.last(), slices, index, bass_params));
         let (held, carried) = beam.split_at(states_held);
         let moment = Moment { slices, index, layers: &layers };

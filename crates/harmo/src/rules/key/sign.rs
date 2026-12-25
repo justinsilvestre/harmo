@@ -41,7 +41,7 @@ use crate::theory::key::Key;
 use std::sync::OnceLock;
 
 /// How far past the slice it judges a rule may hear, in quarter notes.
-const LOOK_AHEAD: f64 = 2.0;
+pub const LOOK_AHEAD: f64 = 2.0;
 /// The weakest metric level of a cadence's arrival that bears an area out (3 = mid-measure in duple meters).
 const STRONG_BEAT: u8 = 3;
 

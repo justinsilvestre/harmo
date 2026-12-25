@@ -1711,7 +1711,7 @@ fn offered_lines(traced: &Traced, music: Music) -> Vec<String> {
     let mut lines = vec![format!(
         "Readings offered for {}, as heard by {}:",
         music.place(target.at),
-        music.place(target.until)
+        music.place(traced.given)
     )];
     if traced.offered.is_empty() {
         lines.push("- none.".to_string());

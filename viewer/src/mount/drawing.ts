@@ -50,7 +50,9 @@ export function showPlayhead(viewer: Viewer, reveal: boolean): void {
   const time = playheadTime(viewer);
   const line = xAtTime(state.axis, time);
   const heard = heardOf(viewer);
-  const unheardFrom = heard ? xAtTime(state.axis, piece.listening.slices[heard.slice]!.end) : null;
+  const unheardFrom = heard
+    ? xAtTime(state.axis, piece.listening.slices[state.position]!.end)
+    : null;
   placePlayhead(parts.strip, { line, unheardFrom });
   placeMapPlayhead(parts.map, line / state.axis.width);
   const readout = isAtEnd(viewer) ? "the end" : placeIn(piece, { time, measure: "" });

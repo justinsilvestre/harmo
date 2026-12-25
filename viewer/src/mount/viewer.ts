@@ -1,7 +1,7 @@
 import type { InspectorContext } from "../inspector/inspectorContext";
 import type { Heard } from "../lanes/heard";
 import type { Lane, LaneBox } from "../lanes/lane";
-import { sliceAt } from "../listening/listening";
+import { latestHeld, sliceAt } from "../listening/listening";
 import { endPosition, timeOfPosition } from "../listening/playheadSteps";
 import type { DrawnScore } from "../score/drawScore";
 import { type Selection, selectionKey } from "../selection";
@@ -46,7 +46,7 @@ export function isAtEnd({ piece, state }: Viewer): boolean {
 export function heardOf(viewer: Viewer): Heard {
   const { listening } = viewer.piece;
   if (!listening || viewer.state.showsFinal || isAtEnd(viewer)) return undefined;
-  return { listening, slice: viewer.state.position };
+  return { listening, slice: latestHeld(listening, viewer.state.position) };
 }
 
 export function playheadTime({ piece, state }: Viewer): number {

@@ -18,7 +18,7 @@ pub fn print(tables: &TableOutput, (score, slices): (&Score, &[Slice]), asked: &
     println!(
         "Readings considered for {}, as heard by {}\n",
         music.where_sounding(moment.slice),
-        music.place(moment.until)
+        music.place(moment.given)
     );
     lines(tables, moment).iter().for_each(|line| println!("{line}"));
     println!();

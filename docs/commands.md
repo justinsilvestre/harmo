@@ -46,8 +46,8 @@ A key that names no rule, parameter or setting is an error.
 | --- | --- | --- |
 | `texture_analysis` | 0 | Finds the voices that a passage implies before the search ([the listener-state design](design/listener-state.md), "Texture"). No condition uses the result; `explain --code` and `notes --texture` list the notes found. |
 | `safety_stop` | 20000 | The most states held after a slice. A guard on running time only: where more remain, the search stops with a report. 0 sets no limit. |
-| `offer_lag` | 2 | Quarter notes after a moment at which the readings offered at the time are taken. `analyze` and `view` show the readings offered at this delay. |
-| `settled_lag` | 8 | Quarter notes after a moment at which the readings offered count as settled. `analyze`, `view` and `explain` show them then, and the bench's [second check](measures.md#judging-points) judges them then. The bench's main figures, judged at the end of the piece, don't depend on it. |
+| `offer_lag` | 2 | Quarter notes after a moment at which the states are held from which the readings offered at the time are read. `analyze` and `view` show these readings. They can be given only [once the music that the rules listened to has been heard](engine.md#when-the-readings-can-be-given), which is later. |
+| `settled_lag` | 8 | Quarter notes after a moment at which the states are held from which the readings offered once settled are read. `analyze`, `view` and `explain` show these readings, and the bench's [second check](measures.md#judging-points) judges them. The bench's main figures, judged at the end of the piece, don't depend on it. |
 | `timing_tolerance` | 0.5 | How far, in quarter notes, the timing equivalence looks for a shifted label. |
 | `detail_limit` | 1 | The longest brief chord, in quarter notes, that the level-of-detail equivalence credits. |
 | `pivot_limit` | 8 | The farthest apart, in quarter notes, that two readings may write one change of key for the pivot equivalence to credit the chords between them. |
@@ -74,12 +74,12 @@ harmo analyze SCORE [--json]
 
 `SCORE` is a MusicXML or compressed MusicXML file. It takes the options and settings above.
 
-**Span lines.** Each line gives the measure, the start in quarter notes, the key and Roman numeral of the reading ranked first at the end, a `?` where the span is open to interpretation (more than one reading is offered for its first slice), and up to three other readings offered for the span `offer_lag` quarter notes after it begins, as `KEY: FIGURE`. After `two bars on:` come the readings offered at `settled_lag`, or `none` where only the span's own reading is left. `(at the beat)` marks a reading that is the chord as sounding at the beat; `(named by the notes)` marks a chord or key that the notes support, named otherwise than its holder names it. From Mozart's K. 279/i:
+**Span lines.** Each line gives the measure, the start in quarter notes, the key and Roman numeral of the reading ranked first at the end, a `?` where the span is open to interpretation (more than one reading is offered for its first slice), and up to three other readings offered for the span at the time, from the states `offer_lag` quarter notes after it begins, as `KEY: FIGURE`. After `once settled:` come the readings offered at `settled_lag`, or `none` where only the span's own reading is left. `(at the beat)` marks a reading that is the chord as sounding at the beat; `(named by the notes)` marks a chord or key that the notes support, named otherwise than its holder names it. From Mozart's K. 279/i:
 
 ```
-m1        0.00  C    I         ? C: I7, G: IV, G: IV7; two bars on: C: I7
+m1        0.00  C    I         ? C: I7, G: IV, G: IV7; once settled: C: I7
             key open, common chord: I in C, or IV in G (since m1)
-m2        4.00  C    V2        ? C: IV, C: ii65, C: viio64; two bars on: C: IV, C: ii65, C: viio64
+m2        4.00  C    V2        ? C: IV, C: ii65, C: viio64; once settled: C: IV, C: ii65, C: viio64
 ```
 
 Where the readings offered for a span hold more than one key, an indented line says how the two relate and where they part.
@@ -94,13 +94,13 @@ Where the readings offered for a span hold more than one key, an indented line s
 | `rules` | The rule catalog (topics `Chord`, `Key`, `Function`, `Cadence`, `Modulation`, `Tonicization`, `Memory`), each rule with summary, citations, `location`, `hooks` and `principles` where it has them. |
 | `segments` | The spans of the reading ranked first at the end (below). |
 | `cadences`, `phrases`, `key_changes`, `tonicizations` | Events (below). |
-| `slices` | Each slice's `start`, `end` (quarter notes) and `measure`. A slice index anywhere in the document is a position in this list. |
+| `slices` | Each slice's `start`, `end` (quarter notes) and `measure`, and `given_slice`, the last slice that must have been heard before what is read from the states held after this slice can be given: the entries of `moments`, the runs of slices in the `held` lists, and the places named `heard` among the events. A slice index anywhere in the document is a position in this list. |
 | `moments` | The reading ranked first after each slice (below). |
 | `held_starts` | The readings offered at each place where a segment held at some moment begins and no final span does. |
-| `committed_keys` | The key the listener is committed to, as stretches with `slice`, `time`, `measure`, `key`, `leading_key` and `beam_slice`. It changes only when no state held holds the committed key. |
+| `committed_keys` | The key the listener is committed to, as stretches with `slice`, `time`, `measure`, `key`, `leading_key`, `beam_slice`, the slice whose states it is read from, and `given_slice`, the slice that must have been heard before the listener knows of it. It changes only when no state held holds the committed key. |
 
 **`segments`.** Each has `start`, `end`, `measure`, `reading`, `status` (`Interpretive` or `Determined`) and:
-- `offered`, and `settled` (the same at `settled_lag`): `beam_slice`, the slice after which the listener knows the readings; `joint`, the whole readings in offer order, each with its `reading`, its `rank` from 1 (readings that no comparison tells apart share a rank, and their order within it expresses no preference), `order` (what each comparison found in it), the `findings` of the rules that report findings (`rule`, `kind`, `slice`, notes and values) and `remembered` (the key held as the chord arrived, its confirmation, the dominant awaited and the last cadence, all from the reading's likeliest history); and `keys` and `chords`, those offered by layer, each once.
+- `offered`, and `settled` (the same at `settled_lag`): `beam_slice`, the slice whose states offer the readings; `given_slice`, the last slice that must have been heard before they can be given, and `given_at`, when it ends in quarter notes; `joint`, the whole readings in offer order, each with its `reading`, its `rank` from 1 (readings that no comparison tells apart share a rank, and their order within it expresses no preference), `order` (what each comparison found in it), the `findings` of the rules that report findings (`rule`, `kind`, `slice`, notes and values) and `remembered` (the key held as the chord arrived, its confirmation, the dominant awaited and the last cadence, all from the reading's likeliest history); and `keys` and `chords`, those offered by layer, each once.
 - `key_status`: `open`, `leading_key`, `leading_reading` and `rival` (the first reading offered in another key, with its `rivalry` and where the interpretations part).
 - `revisions`: each place where the listener heard the span otherwise before coming round to the final reading, with `from`, `to` and the `rules` that found something since.
 
@@ -149,8 +149,8 @@ The page holds everything it needs except the music engraver: the analysis docum
   - **Roman numerals:** a stack of readings for each span, in offer order, from the readings offered two bars on. A heavier outline marks a span open to interpretation.
 
   A `?` on a box marks a cadence or phrase ending open to interpretation. Double-outlined boxes show what the readings offered contain that the reading shown does not (`HC in G`, `end`, `G`, `→ V`).
-- **Playhead:** shows what the listener knew as the piece went on, from `slices`, `moments`, `held_starts`, `committed_keys` and the `held` lists. Click or drag on the score to move it, or use the keys below. At the end the lanes show the final reading.
-- **Table** (the button in the top bar, or `r`): the readings considered at the playhead, as [`harmo table`](#table) prints them. Pressing a cell shows its reason in full and marks in the score the notes that it names; where a note that a chord needs is silent, the marked notes are those that sound. The table uses the music up to two bars after the playhead, as its heading says. With `--expert`, a tag marks the expert's reading and any that past rounds' judges were asked about; pressing it shows their reasons.
+- **Playhead:** shows what the listener can report as the piece goes on, from `slices`, `moments`, `held_starts`, `committed_keys` and the `held` lists. Click or drag on the score to move it, or use the keys below. The lanes stop a little before the playhead, since a reading is shown only [once the music that settles it has been heard](engine.md#when-the-readings-can-be-given). At the end they show the final reading.
+- **Table** (the button in the top bar, or `r`): the readings considered at the playhead, as [`harmo table`](#table) prints them. Pressing a cell shows its reason in full and marks in the score the notes that it names; where a note that a chord needs is silent, the marked notes are those that sound. The table gives the readings once settled, and its heading says by which place the music that they rest on has been heard. With `--expert`, a tag marks the expert's reading and any that past rounds' judges were asked about; pressing it shows their reasons.
 - **Inspector:** opens on a selected label (a click, or Enter for the reading at the playhead) and follows the playhead. It names the chord, says whether the span is settled, and gives the readings offered, key changes and tonicizations the chord belongs to, what each rule found with its sources, and when the listener first heard the event so. Where the readings carry `findings` it opens with an explanation (`viewer/src/wording/explanation*.ts`), the same text that `harmo explain` prints.
 
 With the playhead on a slice, the page shows only what was known then: music after the playhead is dimmed, the Key lane shows the committed key, and no label says that it will be revised. The **Whole piece** switch shows the final reading in every lane; a chord that the listener heard otherwise has a folded corner and a dashed underline.
@@ -245,9 +245,9 @@ harmo explain score.mxl 15.2 --reading "V7 in C" --trace  # and the listener's s
 | `--code` | Adds where each rule is registered in the source, and lists the search's decisions with where each is made. With `--texture-analysis 1` it also lists the notes found in implied voices at the moment. |
 | `--trace` | Adds the listener's steps to the reading (below). |
 | `--all` | With `--trace`, traces every reading offered. |
-| `--offer-lag N` | Takes the states N quarter notes after the slice in place of `settled_lag`. |
+| `--offer-lag N` | Reads the states held N quarter notes after the slice in place of `settled_lag`. |
 
-The readings compared are those offered at `settled_lag` after the slice that holds the moment. To see those the bench's main figures judge, at the end of the piece, give a delay longer than the piece, such as `--offer-lag 100000`. The line under the heading lists them by rank, readings that share a rank together, then those offered at `offer_lag`. *Why the readings come in this order* says what each comparison found, gives each reading's rank, and says that readings sharing a rank are equally likely by the comparisons. The explanation also says how the hearing of that slice changed later.
+The readings compared are those offered from the states `settled_lag` after the slice that holds the moment. To see those the bench's main figures judge, at the end of the piece, give a delay longer than the piece, such as `--offer-lag 100000`. The line under the heading lists them by rank, readings that share a rank together, then those offered from the states at `offer_lag`, each with how long after the moment they can be given. *Why the readings come in this order* says what each comparison found, gives each reading's rank, and says that readings sharing a rank are equally likely by the comparisons. The explanation also says how the hearing of that slice changed later.
 
 A reading that is not offered gets *Why this reading is not offered* first: where its path ended and by which rule, in the words of the summary that begins its `--trace`. For a reading left out by its cost, it gives the difference from the cheapest reading and what makes it up.
 
@@ -276,7 +276,7 @@ Rank  Reading            Chord      Suggested  Let in  Survives  Borne out  Offe
 | Borne out | Have the notes that identify its chord sounded? | the pool of the moment (`offers/offer/pool/judge.rs`) and the seventh-chord filter |
 | Offered | Is it likely enough beside the likeliest reading, and is its key still heard? | the cost of each reading (`offers/order/cost.rs`) and the keys left behind (`offers/offered/left_behind.rs`) |
 
-The readings are those offered at `settled_lag`, as `explain` shows them, or `--offer-lag` quarter notes after the moment. Those offered come first, in their order, then the experts' readings where the score is a piece of the corpus, then the others, those that went furthest first. A reading offered as another name of a chord that an interpretation holds, such as V6 beside vii°, shows `·` for the steps that the other reading took. Each reason is the one that the step returned as it decided, so the table and `explain --trace` can't differ.
+The readings are those offered from the states held `settled_lag` quarter notes after the moment, as `explain` shows them, or `--offer-lag` after it. The heading says by which place the music that they rest on has been heard. Those offered come first, in their order, then the experts' readings where the score is a piece of the corpus, then the others, those that went furthest first. A reading offered as another name of a chord that an interpretation holds, such as V6 beside vii°, shows `·` for the steps that the other reading took. Each reason is the one that the step returned as it decided, so the table and `explain --trace` can't differ.
 
 **Past judgements.** Where blind judges of past rounds were asked about a reading at the moment, the table marks it, `(judged wrong by 2 of 2)`, adds a row for it if it has none, and gives each judge's verdict and reason below. They are read from the folders of the rounds, `tools/practical`, or the folder that `--judgements DIR` names, each time the command runs, so a new round's verdicts show as soon as they are saved. A verdict on a chord or a key is given as such.
 
@@ -291,7 +291,7 @@ The readings are those offered at `settled_lag`, as `explain` shows them, or `--
 - `readings`: `key`, `figure`, `chord` and `notes`, the notes of the chord.
 - `reasons`: `step`, `stops` (whether it stopped the reading), `rule` (the name of the rule that decided, the same wherever it decides), `short`, `says`, `source`, the `slice` at which it was decided, `notes` (the notes it names) and `silent` (the notes that would have to sound and do not).
 - `judged`: what the judges of past rounds were asked about, with `subject` (`reading`, `chord` or `key`), `named` and `judgements` (`verdict`, `reason` and `by`, the judge's file). A row names those about its reading, chord or key in its own `judged`.
-- `moments`: `slice`, `until` (the slice at which its readings are offered), `rows` (`reading`, `rank` where it is offered, `reasons` in the order of the steps, and `through`, the reading that took the earlier steps), `experts` (their readings) and `others` (how many readings stopped at the moment itself and are left out).
+- `moments`: `slice`, `until` (the slice whose states offer its readings), `given` (the last slice that must have been heard before they can be given), `rows` (`reading`, `rank` where it is offered, `reasons` in the order of the steps, and `through`, the reading that took the earlier steps), `experts` (their readings) and `others` (how many readings stopped at the moment itself and are left out).
 
 So a count of readings by the step that let them in, a comparison of two runs with different `--params`, or a map of the reasons over a score needs only this file. In code, `harmo::considered::considered` returns the same rows with the reasons as the steps gave them.
 
@@ -395,7 +395,7 @@ By default `bench` prints a summary: a main table, whose figures judge the readi
 - the time taken, and what the search holds after each slice (hypotheses held, distinct keys, hypotheses by how their latest chord is heard), recorded per piece under `search_census`;
 - the second check, with the order figures as well;
 - for the test pieces, how often the reading listed first is exactly the expert's label, beside AugmentedNet's published figure, at the end of the piece and two bars after each moment, with the key alone, the chord alone and any reading offered. Where several readings share the first rank, the share of them that is exact counts, and the last two columns give how often that happens and how often one of them is exact;
-- the listener's figures: `revision window`, changes per bar, `key status at the time`, `committed key at the time`, and `offer delay` (the median delay in quarter notes before the expert's own label is first offered, and the shares offered within a beat, within a bar and not at all);
+- the listener's figures: `revision window`, changes per bar, `key status at the time`, `committed key at the time`, and `offer delay` (the median delay in quarter notes before the states held offer the expert's own label, which can be [given](engine.md#when-the-readings-can-be-given) only later, and the shares offered within a beat, within a bar and not at all);
 - with `--compare`, the change in these and in `stability`, `verdict ranked first at the end`, `offered verdict`, `alternatives per frame` and `by layer`; some need a previous run that saved the matching counts.
 
 `HARMO_EXTRA_DECIMALS=N` prints each change and its interval with N more decimals.
@@ -526,14 +526,14 @@ A point ranked first still needs `bench --compare` and the checks.
 
 ## invariance
 
-Checks the engine without any expert: it changes a piece in a way that should leave what a listener hears the same, and compares the readings offered at every slice, `offer_lag` after it, with those of the piece as written.
+Checks the engine without any expert: it changes a piece in a way that should leave what a listener hears the same, and compares the readings offered for every slice, from the states `offer_lag` after it, with those of the piece as written.
 
 ```sh
 harmo invariance [--set NAME]... [--check transpose|cut|halve]... [--pieces FILE] [--limit N] [--out FILE.json]
 ```
 
 - **`transpose`** moves the piece a minor third, up or down, whichever brings its notes nearer to C major. A difference means that a rule depends on where the keys lie. Pieces that reach the sharpest or flattest key the engine has can differ, since the keys beyond it are missing: Reger's modulations 76 and 77, which end in A♯ and E♯ major, are two.
-- **`cut`** takes away the second half of the bars. A difference means that a rule used later music. Only the moments whose rules look no further than the cut are compared, as in the [prefix-invariance test](engine.md#keeping-the-readers-after-the-search-causal), which checks every report on fewer pieces.
+- **`cut`** takes away the second half of the bars. A difference means that a rule used later music. Only the moments whose readings can be given by the cut are compared, as in the [prefix-invariance test](engine.md#keeping-the-readers-after-the-search-causal), which checks every report on fewer pieces.
 - **`halve`** writes the piece in notes half as long, with its metre (4/4 becomes 4/8) and the listener's delays halved too. A difference comes from a duration that a rule gives in quarter notes. The engine has such durations, so this check does not pass.
 
 For each check it prints the share of the music offered other readings, the share offered the same ones in another order, how many readings a moment only one version offers, and the ten pieces that change most, with the first difference in each. `--out` saves the figures of every piece. The set is `tune-order100` unless `--set` names others. `cargo test` runs the first two checks on a fixture, and on ten real pieces with `HARMO_EVIDENCE_TESTS` set.

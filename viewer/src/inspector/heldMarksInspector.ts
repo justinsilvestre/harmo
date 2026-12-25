@@ -2,7 +2,7 @@ import type { HeldSegment } from "../analysisDocument";
 import { el } from "../dom/element";
 import type { Heard } from "../lanes/heard";
 import { cadencesHeldAt } from "../listening/heldCadences";
-import { segmentAt } from "../listening/listening";
+import { givenSlice, segmentAt } from "../listening/listening";
 import { PIVOT_MEANING, pivotStatusSentence } from "../wording/pivotWords";
 import {
   cadenceArrivalWords,
@@ -27,7 +27,7 @@ import { section } from "./parts";
 const FINAL_ONLY =
   "What each rule found is recorded once the whole piece has been heard, not at each moment.";
 
-/** Something of the reading held at the playhead, with the place where the listener first held it in the present run. */
+/** Something of the reading held at the playhead, with the place from which the listener has known of it in the present run. */
 interface HeldMark<Mark> {
   mark: Mark;
   heard: NonNullable<Heard>;
@@ -43,7 +43,7 @@ function heldMark<Mark extends { moments: [number, number][] }>(
   const run =
     heard && mark?.moments.find(([first, last]) => first <= heard.slice && heard.slice <= last);
   if (!heard || !mark || !run) return undefined;
-  const slice = heard.listening.slices[run[0]]!;
+  const slice = heard.listening.slices[givenSlice(heard.listening, run[0])]!;
   return { mark, heard, since: context.place({ time: slice.start, measure: slice.measure }) };
 }
 

@@ -5,7 +5,6 @@
 
 use crate::engine::search::Analysis;
 use crate::heard::Heard;
-use crate::heard::lagged_slice;
 use crate::offers::committed_key::{HeldKey, KeyOrder, commit, held_keys};
 use crate::offers::config::OfferConfig;
 use crate::score::model::Score;
@@ -23,9 +22,10 @@ pub struct CommittedKeyOutput {
     pub key: String,
     /// The key of the first hypothesis held, which is another key while a later one still holds the committed key.
     pub leading_key: String,
-    /// The slice whose beam the first slice of the stretch is read from:
-    /// the listener knows of the stretch once this slice has been heard.
+    /// The slice whose beam the first slice of the stretch is read from.
     pub beam_slice: usize,
+    /// The last slice that must have been heard before the listener knows of the stretch.
+    pub given_slice: usize,
 }
 
 /// What reading the committed key needs.
@@ -66,13 +66,15 @@ fn stretches(pairs: impl Iterator<Item = Stretch>) -> Vec<Stretch> {
 
 fn stretch_output(context: &CommittedKeyContext, (at, key, leading_key): Stretch) -> CommittedKeyOutput {
     let slice = &context.slices[at];
+    let heard = Heard::at(context.analysis, context.slices, at, context.config.offer_lag);
     CommittedKeyOutput {
         slice: at,
         time: slice.start,
         measure: context.score.measures[slice.measure].number.clone(),
         key,
         leading_key,
-        beam_slice: lagged_slice(context.slices, at, context.config.offer_lag),
+        beam_slice: heard.last(),
+        given_slice: heard.given_through(),
     }
 }
 

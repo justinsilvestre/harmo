@@ -89,8 +89,10 @@ pub struct RowOutput {
 #[derive(Clone, Debug, Serialize)]
 pub struct MomentOutput {
     pub slice: usize,
-    /// The slice at which its readings are offered, up to which the music was heard.
+    /// The slice from whose states its readings are offered.
     pub until: usize,
+    /// The last slice that must have been heard before they can be given.
+    pub given: usize,
     pub rows: Vec<RowOutput>,
     /// The experts' readings there, by their places in the list of readings. Each has a row.
     #[serde(skip_serializing_if = "Vec::is_empty")]
@@ -198,8 +200,8 @@ impl<'a> Tables<'a> {
         let shown: Vec<RowOutput> = shown.into_iter().map(row).collect();
         let others = rows.len() - shown.len() + heard.decisions(heard.now()).unentered.len();
         let experts = known.experts.iter().map(|label| self.reading(label)).collect();
-        let (slice, until) = (heard.now(), heard.last());
-        self.output.moments.push(MomentOutput { slice, until, rows: shown, experts, others });
+        let (slice, until, given) = (heard.now(), heard.last(), heard.given_through());
+        self.output.moments.push(MomentOutput { slice, until, given, rows: shown, experts, others });
     }
 
     fn judged(&mut self, judged: &Judged) -> usize {

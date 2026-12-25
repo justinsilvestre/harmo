@@ -51,7 +51,7 @@ impl Moment<'_> {
         MomentOutput { slice: self.at, time: from_moment.start, offered, revisions }
     }
 
-    /// The readings offered `lag` quarter notes after the moment, each with its rank.
+    /// The readings offered from the states held `lag` quarter notes after the moment, each with its rank.
     pub fn offered_after(&self, lag: f64) -> Vec<RankedReading> {
         let search = self.search;
         let heard = Heard::at(&search.analysis, &search.slices, self.at, lag);
@@ -59,6 +59,12 @@ impl Moment<'_> {
         let context = OfferContext { config: &config, ..self.offer_context(&heard) };
         let ranked = |offer: JointOfferOutput| RankedReading { reading: offer.reading, rank: offer.rank };
         offers_output(&context).joint.into_iter().map(ranked).collect()
+    }
+
+    /// How many quarter notes after the moment begins the readings read from the states held `lag` after it can be given.
+    pub fn given_after(&self, lag: f64) -> f64 {
+        let slices = &self.search.slices;
+        Heard::at(&self.search.analysis, slices, self.at, lag).given_at() - slices[self.at].start
     }
 
     fn heard(&self) -> Heard<'_> {

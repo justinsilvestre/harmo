@@ -6,7 +6,10 @@ use serde_json::{Value, json};
 #[test]
 fn the_document_times_every_slice() {
     let document = fixture_document("cadence");
-    assert_eq!(list(&document, "slices")[1], json!({"start": 4.0, "end": 8.0, "measure": "2"}));
+    assert_eq!(
+        list(&document, "slices")[1],
+        json!({"start": 4.0, "end": 8.0, "measure": "2", "given_slice": 1})
+    );
 }
 
 #[test]
@@ -32,10 +35,21 @@ fn the_committed_key_is_given_from_the_first_slice() {
 }
 
 #[test]
-fn a_stretch_of_the_committed_key_is_known_once_its_beam_slice_is_heard() {
+fn a_stretch_of_the_committed_key_is_known_once_what_its_beam_rests_on_is_heard() {
     let document = fixture_document("cadence");
-    let stretches = list(&document, "committed_keys");
-    assert!(stretches.iter().all(|s| s["beam_slice"].as_u64() >= s["slice"].as_u64()));
+    let (stretches, slices) = (list(&document, "committed_keys"), list(&document, "slices"));
+    let beam = |stretch: &Value| &slices[stretch["beam_slice"].as_u64().unwrap() as usize];
+    assert!(stretches.iter().all(|s| s["given_slice"] == beam(s)["given_slice"]));
+}
+
+/// The fixture moves in half notes. The states held two quarter notes after its first chord begins, where the second half
+/// note begins, were formed by rules that listened for two more, to the third, which ends six quarter notes in.
+#[test]
+fn the_readings_offered_can_be_given_once_what_formed_their_states_has_been_heard() {
+    let document = fixture_document("modulation");
+    let offered = &list(&document, "segments")[0]["offered"];
+    let given = json!([offered["beam_slice"], offered["given_slice"], offered["given_at"]]);
+    assert_eq!(given, json!([1, 2, 6.0]));
 }
 
 #[test]
