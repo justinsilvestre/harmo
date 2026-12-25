@@ -1,6 +1,6 @@
 # Design: a chord the notes have not yet settled
 
-*A proposal. Nothing here is built. It would change part of [what a listener holds at each moment](listener-state.md), whose sources and abbreviations it uses.*
+*A design, approved and partly built. Rule 4, by which a seventh chord goes back to a triad, is [decision 65](listener-state.md) of what a listener holds at each moment; its results are given there. Rules 1 to 3 are not built. The sources and abbreviations are those of that page.*
 
 ## The idea
 

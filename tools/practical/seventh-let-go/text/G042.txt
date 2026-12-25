@@ -1,0 +1,18 @@
+G042: textbooks-rimsky-korsakov-nicolai-practical-manual-of-harmony-17c, measure 8, time 28 (quarter notes from the start)
+judging point: time 52 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: G: I
+chord to judge: I7 in G (G major), as a Roman numeral
+
+=== textbooks-rimsky-korsakov-nicolai-practical-manual-of-harmony-17c around 28
+--- expert (main)
+m6         20.00   a: VII6 [GM]
+m6         22.00   a: iv/VII [Cm]
+m7         24.00   a: I64/VII [GM]
+m7         26.00   a: V7/VII [DMm7]
+m8         28.00   G: I [GM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m6 20: B2 D3 D4 G4
+  m6 22: C3 Eb3 C4 [G4]
+  m7 24: D3 B3 [G4]
+  m7 26: C4 F#4 [D3]
+  m8 28: G2 D3 B3 G4   <== the moment

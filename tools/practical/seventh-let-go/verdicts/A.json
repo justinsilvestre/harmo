@@ -1,0 +1,478 @@
+[
+ {
+  "name": "G001",
+  "verdict": "same",
+  "difference": "identical label",
+  "confidence": "high",
+  "reason": "The bar alternates C#-E, D-F and B-D over a repeated A; the reading is the expert's own label, B-D-F with A in the bass."
+ },
+ {
+  "name": "G002",
+  "verdict": "wrong",
+  "difference": "another key, seventh added, another numeral",
+  "confidence": "high",
+  "reason": "Bb3 Eb4 G4 G5 has no D (D5 two beats earlier is only a neighbor), and the Ab4 that follows at once keeps the music in Eb, not Bb."
+ },
+ {
+  "name": "G003",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "medium",
+  "reason": "The solo line runs Eb5 D5 C5 Bb4 A4 G4 F#4, outlining a D dominant in G minor; the F# rules out the F of i65. The expert's A major in D minor also fits poorly."
+ },
+ {
+  "name": "G004",
+  "verdict": "wrong",
+  "difference": "another key, seventh added, another inversion",
+  "confidence": "medium",
+  "reason": "Bb3 Eb4 G4 Bb4 Eb5 is a plain Eb triad over the Eb2 bass of the beat before; D6 is a neighbor. Eb as key could be argued, but not a major seventh chord in 43 position."
+ },
+ {
+  "name": "G005",
+  "verdict": "wrong",
+  "difference": "seventh added",
+  "confidence": "high",
+  "reason": "E3 and G3 are passing notes between D3-F3 and F3-A3 under held F4-A4; no C sounds until the harmony has moved to F."
+ },
+ {
+  "name": "G006",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "The left hand figure turns on C2, G2, C3 and Eb3 with D3 passing, and no Bb sounds; it is a C minor tonic throughout."
+ },
+ {
+  "name": "G007",
+  "verdict": "wrong",
+  "difference": "another chord and bass",
+  "confidence": "high",
+  "reason": "C4 F4 A4 has C in the bass and no D, and moves to C E G and then F: a cadential six-four in F, not a D minor chord."
+ },
+ {
+  "name": "G008",
+  "verdict": "less usual",
+  "difference": "tonic of A as IV in E, another inversion",
+  "confidence": "medium",
+  "reason": "A3, C#5, E4 and A5 make an A chord that leads to B7 and E, so IV in E is good, but the bass is A3 on the downbeat and E4 is only its broken-chord continuation."
+ },
+ {
+  "name": "G009",
+  "verdict": "less usual",
+  "difference": "another key, another inversion",
+  "confidence": "medium",
+  "reason": "The chord is Bb D F A, but F7 comes before it and Eb after it, which places it in Bb; the A3 of the offbeat chord is above the real bass Bb1-Bb2."
+ },
+ {
+  "name": "G010",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "high",
+  "reason": "The line around C4 has F#4, F#5, A and D and falls to Bb3 in G minor: D7 over C. F# excludes an F major chord."
+ },
+ {
+  "name": "G011",
+  "verdict": "another hearing",
+  "difference": "same chord, another key",
+  "confidence": "high",
+  "reason": "G Bb D F over Bb3 leads with E natural to C7 and then F, so ii65 in F suits it at least as well as vi65 in Bb."
+ },
+ {
+  "name": "G012",
+  "verdict": "wrong",
+  "difference": "another chord quality and key",
+  "confidence": "high",
+  "reason": "C natural sounds just before and just after, and B2-D#4 follows: F# A C E as ii\u00f87 in E minor. D major with C# has no support."
+ },
+ {
+  "name": "G013",
+  "verdict": "wrong",
+  "difference": "same chord, another key",
+  "confidence": "high",
+  "reason": "G#3 E4 B4 is an E major chord, but D5 follows at once and the phrase stays in A major; nothing points to C# minor."
+ },
+ {
+  "name": "G014",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "high",
+  "reason": "D#5 is a neighbor to E5 in the melody after E4 G#4 E5; neither A nor C is heard in this chord, and G# contradicts E minor."
+ },
+ {
+  "name": "G015",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "Bb3, Db5 and Ab5 give Bb minor seventh, followed by G and Eb7; there is no C, and Bb is the bass."
+ },
+ {
+  "name": "G016",
+  "verdict": "less usual",
+  "difference": "same chord, another key",
+  "confidence": "medium",
+  "reason": "Bb Db F over held F3 is a neighbor to F with A natural and Eb, which acts as dominant of Bb; F can be heard as a center for a while, but its chord is always major, not minor."
+ },
+ {
+  "name": "G017",
+  "verdict": "another hearing",
+  "difference": "same chord, another key",
+  "confidence": "high",
+  "reason": "The G chord lies between F#\u00f87 and D7, with F# in the bass and melody, so I in G is as natural as V in C."
+ },
+ {
+  "name": "G018",
+  "verdict": "wrong",
+  "difference": "root left out, another chord and bass",
+  "confidence": "high",
+  "reason": "F1-F2 is held in the bass under A C E, so the chord is F A C E; A minor in root position ignores the bass."
+ },
+ {
+  "name": "G019",
+  "verdict": "wrong",
+  "difference": "same chord, parallel minor key",
+  "confidence": "medium",
+  "reason": "F minor with C natural and the G4 around it belong to Eb major, and the Eb chord that follows has G natural; E-flat minor would have a diminished ii."
+ },
+ {
+  "name": "G020",
+  "verdict": "wrong",
+  "difference": "another key and inversion",
+  "confidence": "high",
+  "reason": "C3 with C5 E5, between G7 over D and G7 over B, is the tonic of C; F natural and E natural give no G minor."
+ },
+ {
+  "name": "G021",
+  "verdict": "wrong",
+  "difference": "another chord, bass and key",
+  "confidence": "high",
+  "reason": "The bass is F#3, a passing note from G3 to E3 under G4 B4; the bass is not G, and no C# suggests D major."
+ },
+ {
+  "name": "G022",
+  "verdict": "wrong",
+  "difference": "same chord, another key",
+  "confidence": "medium",
+  "reason": "A minor over C with G#5 and F#5 rising to A fits D minor or A minor; the music returns to D minor and nothing suggests G major."
+ },
+ {
+  "name": "G023",
+  "verdict": "wrong",
+  "difference": "seventh added",
+  "confidence": "high",
+  "reason": "A4 is one step of the rising scale F4 to F5 over held D3 Bb3; it passes to Bb4 and is not a chord seventh."
+ },
+ {
+  "name": "G024",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "The line Bb4 D5 C5 Bb4 A4 G4 outlines G minor; no E sounds after the arrival."
+ },
+ {
+  "name": "G025",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "Eb3 Eb4 G4 Eb5 is the tonic arrival after Bb7; there is no C."
+ },
+ {
+  "name": "G026",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "high",
+  "reason": "The octave scale rises Ab Bb C after V7 in Ab; C is the third of Ab, and nothing suggests C minor seventh in Bb."
+ },
+ {
+  "name": "G027",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "B4 and D#5 with E5 as a neighbor before F#5 give the dominant; no G# sounds in the chord."
+ },
+ {
+  "name": "G028",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "Ab4-Ab5 is joined at once by C4 and Eb4, an Ab chord leading to Db; there is no Bb or D and no F in the bass."
+ },
+ {
+  "name": "G029",
+  "verdict": "wrong",
+  "difference": "seventh added",
+  "confidence": "high",
+  "reason": "D5 is a passing note in the falling scale Eb5 D5 C5 over the G3 Bb3 Eb4 chord, not a chord seventh."
+ },
+ {
+  "name": "G030",
+  "verdict": "wrong",
+  "difference": "seventh and another inversion",
+  "confidence": "high",
+  "reason": "Bb2-Bb3 sounds at the moment after the neighbor A2-A3; the bass is Bb and the A has already resolved."
+ },
+ {
+  "name": "G031",
+  "verdict": "wrong",
+  "difference": "same chord, another key",
+  "confidence": "high",
+  "reason": "C4-C5 comes after G and F chords and before F4 A4; the F naturals keep it in C rather than G."
+ },
+ {
+  "name": "G032",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "high",
+  "reason": "Bb3 with D5 and Bb4 sets a Bb chord, and G4 is a neighbor in the running line; an F major chord does not fit the Bb bass."
+ },
+ {
+  "name": "G033",
+  "verdict": "wrong",
+  "difference": "another chord and bass",
+  "confidence": "high",
+  "reason": "The bass has moved from G1-G2 to F1-F2 under A C E; A minor seventh over G belongs to the bar before."
+ },
+ {
+  "name": "G034",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "high",
+  "reason": "C#4 with G3 Bb3 over D2 leads to D F# A; Eb has left the bass, and C# does not fit an Eb major seventh chord."
+ },
+ {
+  "name": "G035",
+  "verdict": "less usual",
+  "difference": "same chord, another key",
+  "confidence": "medium",
+  "reason": "Bb D F A goes to C and then F with E natural, a IV-V-I cadence in F; G minor was left two beats earlier."
+ },
+ {
+  "name": "G036",
+  "verdict": "less usual",
+  "difference": "dominant triad for the leading-tone triad",
+  "confidence": "medium",
+  "reason": "A3 C4 A4 C5 stands between Eb-C pairs with no F in the bar; the dominant function is shared, but the notes spell A C Eb."
+ },
+ {
+  "name": "G037",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "Ab3 C4 F#4 is an augmented sixth going to G; F# and an Ab bass do not allow a C minor tonic."
+ },
+ {
+  "name": "G038",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "high",
+  "reason": "D4 D5 F#5 with F#4 is the D major arrival after A7; G and B come later as passing notes."
+ },
+ {
+  "name": "G039",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "high",
+  "reason": "D F Ab B sounds throughout, with C and Eb as neighbors; an Ab chord over Eb contradicts the B natural and D."
+ },
+ {
+  "name": "G040",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "E5 lies in a solo line over an A7 chord with C#4, and C#5 returns a beat later; C major is not heard."
+ },
+ {
+  "name": "G041",
+  "verdict": "another hearing",
+  "difference": "another chord, sixth degree for fourth",
+  "confidence": "medium",
+  "reason": "G#3 B3 D#5 sounds on the beat and at the moment, so the sixth degree is well founded; E3 can be heard as passing, though the F# seventh is also slight."
+ },
+ {
+  "name": "G042",
+  "verdict": "wrong",
+  "difference": "seventh added",
+  "confidence": "high",
+  "reason": "The final chord is G2 D3 B3 G4; F#4 has just resolved to G and no seventh sounds."
+ },
+ {
+  "name": "G043",
+  "verdict": "same",
+  "difference": "identical to one expert, bass differs from the other",
+  "confidence": "high",
+  "reason": "The harmony is the F tonic with F4 and F5 over the preceding A3; the reading is exactly the first expert's label."
+ },
+ {
+  "name": "G044",
+  "verdict": "less usual",
+  "difference": "another inversion, parallel major key",
+  "confidence": "medium",
+  "reason": "D5 alone continues the G minor cadence and Bb3 follows; one high D does not make a six-four, and G major is an odd key for a minor tonic."
+ },
+ {
+  "name": "G045",
+  "verdict": "less usual",
+  "difference": "another key, fifth-degree root left out",
+  "confidence": "medium",
+  "reason": "G2 Bb3 Db5 leads to Ab, so Ab is a good key, but Eb4-Eb5 is struck at the moment and makes the chord Eb7 over G rather than a diminished triad."
+ },
+ {
+  "name": "G046",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "medium",
+  "reason": "G3 and E4 are neighbors to F#3 and D4 against held D3 A3 A4; there is no B, and E and A do not belong to a G six-four."
+ },
+ {
+  "name": "G047",
+  "verdict": "wrong",
+  "difference": "seventh added",
+  "confidence": "medium",
+  "reason": "E as the key agrees with one expert, but D#4 is an accented neighbor that has already resolved to E4; E G# B is a plain triad."
+ },
+ {
+  "name": "G048",
+  "verdict": "less usual",
+  "difference": "another chord",
+  "confidence": "medium",
+  "reason": "C4-C5 in bare octaves leads into C F# A# and then B; a new harmony on the sixth degree is conceivable, but neither E nor G sounds with it."
+ },
+ {
+  "name": "G049",
+  "verdict": "another hearing",
+  "difference": "same chord, another key",
+  "confidence": "high",
+  "reason": "F4 with Ab5 comes after C minor and goes to G B and then C E G, so iv-V-I in C is as good as i in F minor."
+ },
+ {
+  "name": "G050",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "high",
+  "reason": "D4 F#4 D5 has no B and sits between A and D chords in D major."
+ },
+ {
+  "name": "G051",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "Bb2 D3 F3 carry the bar, and Eb5 has already resolved as an appoggiatura to D5; the chord is Bb, not Eb over D."
+ },
+ {
+  "name": "G052",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "C5 follows the neighbor Db5 within C7 (E3 Bb3 C4); no F sounds and the bar resolves to F minor."
+ },
+ {
+  "name": "G053",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "high",
+  "reason": "G3-G4 supports a chromatic scale to B5, then G and A7 lead to D; E is only one step of the scale and nothing suggests B minor."
+ },
+ {
+  "name": "G054",
+  "verdict": "another hearing",
+  "difference": "same chord, another key",
+  "confidence": "high",
+  "reason": "A4 C#5 leads on to D5 over F4 and then to G and C chords, so the dominant of D minor in C is as good as a raised tonic in A."
+ },
+ {
+  "name": "G055",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "medium",
+  "reason": "B4-B5 is a chromatic passing note from Bb to C, and Cb3 is a neighbor to the constant Bb2; the section stays in Bb, without a C minor dominant."
+ },
+ {
+  "name": "G056",
+  "verdict": "wrong",
+  "difference": "same chord, another key",
+  "confidence": "high",
+  "reason": "C3 G3 E4 comes after a G-C cadence, and B3 D4 follows in the same bar; C is the tonic and the later Bb is passing."
+ },
+ {
+  "name": "G057",
+  "verdict": "wrong",
+  "difference": "another key, seventh added",
+  "confidence": "medium",
+  "reason": "C as key is reasonable here, but B4 is a passing note in the falling scale C B A G F E; the chord is a plain C triad, not a major seventh chord."
+ },
+ {
+  "name": "G058",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "high",
+  "reason": "G#5 is a passing note to A5 over C#4 E4 with A3 on the downbeat; the harmony is A major, with no B and no F# minor."
+ },
+ {
+  "name": "G059",
+  "verdict": "same",
+  "difference": "identical label",
+  "confidence": "high",
+  "reason": "D5 F5 Bb5 A5 gives Bb D F A over D; the reading and the expert's label are the same."
+ },
+ {
+  "name": "G060",
+  "verdict": "less usual",
+  "difference": "same chord with another bass, another key",
+  "confidence": "medium",
+  "reason": "G3 is a passing note in the scale from E down to E, followed by E minor and B7 with D#; G major is only established several bars later."
+ },
+ {
+  "name": "G061",
+  "verdict": "wrong",
+  "difference": "another chord, seventh added",
+  "confidence": "medium",
+  "reason": "C4 E4 over C3 lies between B3-D4 and A3-C4 in parallel thirds; C as root is possible, but B is passing and there is no G, so I7 has no basis."
+ },
+ {
+  "name": "G062",
+  "verdict": "same",
+  "difference": "identical label",
+  "confidence": "high",
+  "reason": "Bb4 Db5 F4 over Ab3 is Bb minor seventh with Ab in the bass; the reading is the expert's own label."
+ },
+ {
+  "name": "G063",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "Bb2 D3 Bb3 F4 is a Bb triad; E and G arrive only with the next chord."
+ },
+ {
+  "name": "G064",
+  "verdict": "less usual",
+  "difference": "same chord, parallel minor key",
+  "confidence": "medium",
+  "reason": "F A Eb follows Gb and Db, which hint at minor, but G4 at the moment, then D5 and the theme with D natural, settle it in Bb major."
+ },
+ {
+  "name": "G065",
+  "verdict": "wrong",
+  "difference": "another chord, bass and key",
+  "confidence": "high",
+  "reason": "The bass is D natural (D3) under Ab4 C5 F4, leading to Eb; a Db major seventh chord contradicts it."
+ },
+ {
+  "name": "G066",
+  "verdict": "wrong",
+  "difference": "another chord, inversion and key",
+  "confidence": "high",
+  "reason": "C5 A5 A4 leads to D7 and G; no E is in the bass and nothing suggests E minor."
+ },
+ {
+  "name": "G067",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "F#2 is the bass with A, D and then C5, a D7 that resolves to G2 in the next bar; the G chord has not arrived."
+ },
+ {
+  "name": "G068",
+  "verdict": "same",
+  "difference": "identical label",
+  "confidence": "high",
+  "reason": "D3-D4 with A4 C#5 F#5 is D F# A C# in root position; the reading and the expert's label are the same."
+ }
+]

@@ -1,0 +1,101 @@
+G053: quartets-haydn-franz-joseph-op20-no3-3, measure 38, time 113.75 (quarter notes from the start)
+judging point: time 137.75 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: IV
+chord to judge: iv65 in b (B minor), as a Roman numeral
+
+=== quartets-haydn-franz-joseph-op20-no3-3 around 113.75
+--- expert (main)
+m36       106.00   D: I [DM]
+m37       108.00   D: IV64 [GM]
+m37       109.00   D: I [DM]
+m38       111.00   D: IV [GM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m36 105.75: B5 [G4 D5]
+  m36 106: F#4 A5 [D5]
+  m36 106.25: F#5 [F#4 D5]
+  m36 106.5: E5 [F#4 D5]
+  m36 106.75: D5 [F#4 D5]
+  m36 107: C#5 [D5]
+  m36 107.25: D5 [D5]
+  m36 107.5: F#4 D6 [D5]
+  m36 107.75: A5 [F#4 D5]
+  m37 108: G4 B5 [D5]
+  m37 108.25: D5 [G4 D5]
+  m37 108.5: D6 [G4 D5]
+  m37 108.75: B5 [G4 D5]
+  m37 109: F#4 A5 [D5]
+  m37 109.25: F#5 [F#4 D5]
+  m37 109.5: E5 [F#4 D5]
+  m37 109.75: D5 [F#4 D5]
+  m37 110: C#5
+  m37 110.25: D5
+  m37 110.5: F#3 F#4 A5
+  m37 110.75: A4 [F#3 F#4]
+  m38 111: G3 G4 A#4
+  m38 111.25: B4 [G3 G4]
+  m38 111.5: C5 [G3 G4]
+  m38 111.75: C#5 [G3 G4]
+  m38 112: D5
+  m38 112.25: E5
+  m38 112.5: F5
+  m38 112.75: F#5
+  m38 113: G5
+  m38 113.25: G#5
+  m38 113.5: A5
+  m38 113.75: A#5   <== the moment
+  m39 114: B5
+  m39 116: G3 B4
+  m39 116.75: G3 B4
+  m40 117: G3 B4
+  m40 119: A2 G3 C#4
+  m40 119.167: C#4 [A2 G3 C#4]
+  m40 119.333: E4 [A2 G3 C#4]
+  m40 119.5: G4 [A2 G3 C#4]
+  m40 119.667: E4 [A2 G3 C#4]
+  m40 119.75: E4 [A2 G3 E4]
+  m40 119.833: C#4 [A2 G3 E4]
+  m41 120: D3 F#3 D4
+  m41 120.25: D4 [D3 F#3 D4]
+  m41 120.5: D4 [D3 F#3 D4]
+  m41 120.75: D4 [D3 F#3 D4]
+  m41 121: F#4
+  m41 121.25: D4
+  m41 121.5: D4
+  m41 121.75: D4
+  m41 122: A2 G3 C#4
+  m41 122.167: C#4 [A2 G3 C#4]
+  m41 122.333: E4 [A2 G3 C#4]
+  m41 122.5: G4 [A2 G3 C#4]
+  m41 122.667: E4 [A2 G3 C#4]
+  m41 122.75: E4 [A2 G3 E4]
+  m41 122.833: C#4 [A2 G3 E4]
+  m42 123: D3 F#3 D4
+  m42 123.25: D4 [D3 F#3 D4]
+  m42 123.5: D4 [D3 F#3 D4]
+  m42 123.75: D4 [D3 F#3 D4]
+  m42 124: F#4
+  m42 124.25: D4
+  m42 124.5: D4
+  m42 124.75: D4
+  m42 125: A2 G3 C#4
+  m42 125.167: C#4 [A2 G3 C#4]
+  m42 125.333: E4 [A2 G3 C#4]
+  m42 125.5: G4 [A2 G3 C#4]
+  m42 125.667: E4 [A2 G3 C#4]
+  m42 125.75: E4 [A2 G3 E4]
+  m42 125.833: C#4 [A2 G3 E4]
+  m43 126: D2 G3 C#4 E4
+  m43 127: F#3 D4 [D2]
+  m44 129: D3 D4
+  m44 130: A3 F#4 [D3]
+  m44 131: D3 F#4 A4
+  m45 132: C#3 A3 E4 A4
+  m45 132.5: G4 [C#3 A3 E4]
+  m45 133: E4 [C#3 A3 E4]
+  m45 133.5: G4 [C#3 A3 E4]
+  m45 134: D3 F#4
+  m46 135: G3 D4 B4
+  m46 136: E4 C#5 [G3]
+  m46 137: F#3 A3 D5
+  m46 137.375: E5 [F#3 A3]
+  m46 137.5: F#5 [F#3 A3]   (last onset heard by the judging point)

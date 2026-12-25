@@ -1,0 +1,85 @@
+G050: variations-and-grounds-mozart-wolfgang-amadeus-k573, measure 219, time 652 (quarter notes from the start)
+judging point: time 676 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: I | D: I
+chord to judge: i6 in b (B minor), as a Roman numeral
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k573 around 652
+--- expert (main)
+m216      645.00   D: I [DM]
+--- expert (B)
+m216      645.00   D: I [DM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m215 644.246: C#5 [A3 E4 G4]
+  m215 644.496: G5
+  m215 644.871: C#5
+  m216 644.996: D2 D3 G4 E5
+  m216 645.996: F#4 D5 [D2 D3]
+  m217 647.996: D4 F#4 A5
+  m217 648.496: F#4 A5
+  m217 648.996: G4 B5
+  m217 649.496: E4 G5
+  m218 649.996: D4 A4 F#5
+  m218 650.496: A4 F#5
+  m218 650.996: B4 G5
+  m218 651.496: G4 E5
+  m219 651.996: D4 F#4 D5   <== the moment, at time 652, while these notes sound
+  m219 652.496: D4 F#4 D5
+  m219 652.996: A3 C#4 E5
+  m219 653.496: A3 C#4 E5
+  m220 653.996: D4 E#5
+  m220 654.496: F#5 [D4]
+  m220 654.996: D5
+  m220 655.496: A4
+  m221 655.996: D3 A5
+  m221 656.246: D4 [A5]
+  m221 656.496: F#3 D6
+  m221 656.746: D4 [D6]
+  m221 656.996: A3 [D6]
+  m221 657.246: D4 [D6]
+  m221 657.496: C#4 F#5
+  m221 657.746: D4 [F#5]
+  m222 657.996: D3 F#5
+  m222 658.246: D4 [F#5]
+  m222 658.496: F#3 A5
+  m222 658.746: D4 [A5]
+  m222 658.996: A3 [A5]
+  m222 659.246: D4 [A5]
+  m222 659.496: C#4 D5
+  m222 659.746: D4 [D5]
+  m223 659.996: B3 F#5
+  m223 660.246: F#4 [F#5]
+  m223 660.496: D4 F#5
+  m223 660.746: F#4 [F#5]
+  m223 660.996: A3 E5
+  m223 661.246: G4 D5
+  m223 661.496: C#4 E5
+  m223 661.746: G4 F#5
+  m224 661.996: D4 F#4 D5
+  m224 662.496: A3 [D5]
+  m224 662.996: D3
+  m225 663.996: G2 G3 A4 C#5 E5
+  m225 664.996: F#2 F#3 A4 D5 F#5
+  m226 665.996: C#2 C#3 A4 E5 G5
+  m226 667.746: E5
+  m227 667.996: D4 F#4 F#5
+  m227 668.246: C#5 [D4 F#4]
+  m227 668.496: D4 F#4 D5
+  m227 668.746: F#5 [D4 F#4]
+  m227 668.996: E4 G4 G5
+  m227 669.246: D#5 [E4 G4]
+  m227 669.496: E4 G4 E5
+  m227 669.746: G5 [E4 G4]
+  m228 669.996: F#4 A4 A5
+  m228 671.496: D6
+  m228 671.746: C#6
+  m229 671.996: C#6
+  m229 672.246: B5
+  m229 672.496: B5
+  m229 672.746: A5
+  m229 672.996: A5
+  m229 673.246: G5
+  m229 673.496: G5
+  m229 673.746: F#5
+  m230 673.996: G4 C#5 B5
+  m230 675.496: F#4 D5 A5
+  m231 675.996: E4 D5 G#5   (last onset heard by the judging point)

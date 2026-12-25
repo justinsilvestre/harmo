@@ -1,0 +1,121 @@
+G059: variations-and-grounds-bach-johann-sebastian-partita-no2-bwv1004-5-chaconne, measure 32, time 96.5 (quarter notes from the start)
+judging point: time 120.5 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: d: VI65
+chord to judge: VI65 in d (D minor), as a Roman numeral
+
+=== variations-and-grounds-bach-johann-sebastian-partita-no2-bwv1004-5-chaconne around 96.5
+--- expert (main)
+m30        89.00   d: i64 [Dm]
+m30        90.00   d: iv6 [Gm]
+m31        92.00   d: viio7/V [G#dd7]
+m31        93.00   d: V7 [AMm7]
+m32        95.00   d: i [Dm]
+m32        96.00   d: VI65 [BbMM7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m29 88.5: E5
+  m29 88.75: G4
+  m30 89: F4
+  m30 89.25: C#4
+  m30 89.5: D4
+  m30 89.75: A3
+  m30 90: Bb3
+  m30 90.25: D4
+  m30 90.5: G4
+  m30 90.75: A4
+  m30 91: Bb4
+  m30 91.25: Eb5
+  m30 91.5: C#5
+  m30 91.75: D5
+  m31 92: G#4
+  m31 92.25: B4
+  m31 92.5: D5
+  m31 92.75: F5
+  m31 93: E5
+  m31 93.25: G5
+  m31 93.5: C#5
+  m31 93.75: D5
+  m31 94: A3
+  m31 94.25: E4
+  m31 94.5: D5
+  m31 94.75: C#5
+  m32 95: D5
+  m32 95.5: F5
+  m32 96: Bb5
+  m32 96.5: A5   <== the moment
+  m32 97: G#5
+  m32 97.5: D4
+  m33 98: C#4
+  m33 98.5: E5
+  m33 99: A5
+  m33 99.5: G5
+  m33 100: F#5
+  m33 100.5: C4
+  m34 101: B3
+  m34 101.5: D5
+  m34 102: G5
+  m34 102.5: F5
+  m34 103: E5
+  m34 103.5: Bb3
+  m35 104: A3
+  m35 104.25: F5
+  m35 104.5: E5
+  m35 104.75: D5
+  m35 105: C#5
+  m35 105.5: A4
+  m35 106: E5
+  m35 106.5: G4
+  m36 107: F4
+  m36 107.25: D4
+  m36 107.5: F4
+  m36 107.75: A4
+  m36 108: D5
+  m36 108.25: F5
+  m36 108.5: Bb5
+  m36 108.75: A5
+  m36 109: G#5
+  m36 109.25: B5
+  m36 109.5: G#5
+  m36 109.75: E5
+  m37 110: C#5
+  m37 110.25: E5
+  m37 110.5: A5
+  m37 110.75: G5
+  m37 111: F#5
+  m37 111.25: A5
+  m37 111.5: F#5
+  m37 111.75: C5
+  m37 112: A4
+  m37 112.25: F#4
+  m37 112.5: D4
+  m37 112.75: C4
+  m38 113: B3
+  m38 113.25: D4
+  m38 113.5: G4
+  m38 113.75: F#4
+  m38 114: G4
+  m38 114.25: Eb5
+  m38 114.5: D5
+  m38 114.75: C#5
+  m38 115: Bb5
+  m38 115.25: A5
+  m38 115.5: G#5
+  m38 115.75: A5
+  m39 116: F5
+  m39 116.25: E5
+  m39 116.5: D5
+  m39 116.75: C5
+  m39 117: Bb4
+  m39 117.25: A4
+  m39 117.5: G#4
+  m39 117.75: A4
+  m39 118: C#4
+  m39 118.25: G4
+  m39 118.5: F4
+  m39 118.75: E4
+  m40 119: F4
+  m40 119.25: D4
+  m40 119.5: E4
+  m40 119.75: F4
+  m40 120: G4
+  m40 120.25: A4
+  m40 120.5: B4   (last onset heard by the judging point)

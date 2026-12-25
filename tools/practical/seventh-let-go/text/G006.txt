@@ -1,0 +1,138 @@
+G006: keyboard-other-chopin-frederic-etudes-op-10-12, measure 10, time 39.75 (quarter notes from the start)
+judging point: time 63.75 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c: i
+chord to judge: III65 in c (C minor), as a Roman numeral
+
+=== keyboard-other-chopin-frederic-etudes-op-10-12 around 39.75
+--- expert (main)
+m9         32.00   c: i [Cm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m8 31.75: Eb2 Eb3
+  m9 32: C2 C3
+  m9 32.25: G2 [C3]
+  m9 32.5: C3
+  m9 32.75: D3
+  m9 33: Eb3
+  m9 33.25: G3
+  m9 33.5: C4
+  m9 33.75: D4
+  m9 34: Eb4
+  m9 34.25: D4
+  m9 34.5: C4
+  m9 34.75: G3
+  m9 35: Eb3
+  m9 35.25: D3
+  m9 35.5: C3
+  m9 35.75: G2
+  m10 36: C2
+  m10 36.25: G2
+  m10 36.5: C3
+  m10 36.75: D3
+  m10 37: Eb3
+  m10 37.25: D3
+  m10 37.5: C3
+  m10 37.75: G2
+  m10 38: C2
+  m10 38.25: G2
+  m10 38.5: C3
+  m10 38.75: D3 C5 C6
+  m10 39: Eb3 D5 D6
+  m10 39.25: D3 [D5 D6]
+  m10 39.5: C3 [D5 D6]
+  m10 39.75: G2 Eb5 Eb6   <== the moment
+  m11 40: C2 Eb5 Eb6
+  m11 40.25: G2 [Eb5 Eb6]
+  m11 40.5: C3 [Eb5 Eb6]
+  m11 40.75: D3 [Eb5 Eb6]
+  m11 41: Eb3 [Eb5 Eb6]
+  m11 41.25: G3 [Eb5 Eb6]
+  m11 41.5: C4 [Eb5 Eb6]
+  m11 41.75: D4 [Eb5 Eb6]
+  m11 42: Eb4
+  m11 42.25: D4
+  m11 42.5: C4
+  m11 42.75: G3 G4 C5 Eb5 G5
+  m11 43: Eb3 G4 C5 Eb5 G5
+  m11 43.25: D3 [G4 C5 Eb5 G5]
+  m11 43.5: C3 [G4 C5 Eb5 G5]
+  m11 43.75: G2 G4 C5 Eb5 G5
+  m12 44: C2 Ab4 C5 Eb5 Ab5
+  m12 44.25: G2 [Ab4 C5 Eb5 Ab5]
+  m12 44.5: C3 [Ab4 C5 Eb5 Ab5]
+  m12 44.75: D3 [Ab4 C5 Eb5 Ab5]
+  m12 45: Eb3 [Ab4 C5 Eb5 Ab5]
+  m12 45.25: D3 [Ab4 C5 Eb5 Ab5]
+  m12 45.5: C3 [Ab4 C5 Eb5 Ab5]
+  m12 45.75: G2 [Ab4 C5 Eb5 Ab5]
+  m12 46: C2 G4 G5 [C5 Eb5]
+  m12 46.25: G2 [G4 C5 Eb5 G5]
+  m12 46.5: C3
+  m12 46.75: D3 C5 C6
+  m12 47: Eb3 D5 D6
+  m12 47.25: D3 [D5 D6]
+  m12 47.5: C3 [D5 D6]
+  m12 47.75: G2 Eb5 Eb6
+  m13 48: C2 Eb5 Eb6
+  m13 48.25: G2 [Eb5 Eb6]
+  m13 48.5: C3 [Eb5 Eb6]
+  m13 48.75: D3 [Eb5 Eb6]
+  m13 49: Eb3 [Eb5 Eb6]
+  m13 49.25: G3 [Eb5 Eb6]
+  m13 49.5: C4 [Eb5 Eb6]
+  m13 49.75: D4 [Eb5 Eb6]
+  m13 50: Eb4
+  m13 50.25: D4
+  m13 50.5: C4
+  m13 50.75: G3 G4 C5 Eb5 G5
+  m13 51: Eb3 G4 C5 Eb5 G5
+  m13 51.25: D3 [G4 C5 Eb5 G5]
+  m13 51.5: C3 [G4 C5 Eb5 G5]
+  m13 51.75: G2 G4 C5 Eb5 G5
+  m14 52: C2 A4 C5 Eb5 A5
+  m14 52.25: F#2 [A4 C5 Eb5 A5]
+  m14 52.5: C3 [A4 C5 Eb5 A5]
+  m14 52.75: D3 [A4 C5 Eb5 A5]
+  m14 53: Eb3 [A4 C5 Eb5 A5]
+  m14 53.25: D3 [A4 C5 Eb5 A5]
+  m14 53.5: C3 [A4 C5 Eb5 A5]
+  m14 53.75: F#2 [A4 C5 Eb5 A5]
+  m14 54: C2 [A4 C5 Eb5 A5]
+  m14 54.25: F#2 [A4 C5 Eb5 A5]
+  m14 54.5: C3 [A4 C5 Eb5 A5]
+  m14 54.75: D3 [A4 C5 Eb5 A5]
+  m14 55: Eb3 [A4 C5 Eb5 A5]
+  m14 55.25: D3 [A4 C5 Eb5 A5]
+  m14 55.5: C3 [A4 C5 Eb5 A5]
+  m14 55.75: F#2 [A4 C5 Eb5 A5]
+  m15 56: B1 D5 A5 D6
+  m15 56.25: B2 [D5 A5 D6]
+  m15 56.5: D3
+  m15 56.75: G3
+  m15 57: D4 G4 D5 G5
+  m15 57.25: G3 [G4 D5 G5]
+  m15 57.5: D3 [G4 D5 G5]
+  m15 57.75: B2 [G4 D5 G5]
+  m15 58: Bb1
+  m15 58.25: Bb2
+  m15 58.5: Db3
+  m15 58.75: G3 G4 Db5 G5
+  m15 59: Db4 Ab4 Db5 Ab5
+  m15 59.25: G3 [Ab4 Db5 Ab5]
+  m15 59.5: Db3 [Ab4 Db5 Ab5]
+  m15 59.75: Bb2 G4 Db5 G5
+  m16 60: A1 G4 C5 G5
+  m16 60.25: A2 [G4 C5 G5]
+  m16 60.5: C3 C5 C6
+  m16 60.75: F3
+  m16 61: C4 F4 C5 F5
+  m16 61.25: F3 [F4 C5 F5]
+  m16 61.5: C3 [F4 C5 F5]
+  m16 61.75: A2 [F4 C5 F5]
+  m16 62: Ab1
+  m16 62.25: Ab2
+  m16 62.5: C3
+  m16 62.75: F3 F4 C5 F5
+  m16 63: C4 G4 C5 G5
+  m16 63.25: F3 [G4 C5 G5]
+  m16 63.5: C3 [G4 C5 G5]
+  m16 63.75: Ab2 F4 C5 F5   (last onset heard by the judging point)

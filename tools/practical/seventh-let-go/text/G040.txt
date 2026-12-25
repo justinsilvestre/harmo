@@ -1,0 +1,52 @@
+G040: quartets-beethoven-ludwig-van-op059-no3-1, measure 36, time 114 (quarter notes from the start)
+judging point: time 138 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: V7/ii
+chord to judge: I6 in C (C major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op059-no3-1 around 114
+--- expert (main)
+m34       106.00   C: ii [Dm]
+m35       107.00   C: V7/ii [AMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m34 106: D3 A3 D4 F4
+  m35 107: A2 A3 C#4 E4 G4
+  m35 110: G5
+  m35 110.75: A5
+  m36 111: C6
+  m36 111.5: Bb5
+  m36 112: G5
+  m36 112.75: A5
+  m36 113: A5
+  m36 113.5: G5
+  m36 114: E5   <== the moment
+  m36 114.75: F5
+  m37 115: F5
+  m37 115.5: E5
+  m37 116: C#5
+  m37 116.75: D5
+  m37 117: F5
+  m37 117.5: E5
+  m37 118: D5
+  m37 118.5: C#5
+  m38 119: Bb4
+  m38 119.5: A4
+  m38 120: G4
+  m38 120.5: F4
+  m38 121: E4
+  m38 121.5: D4
+  m38 122: C#4
+  m38 122.5: Bb3
+  m39 123: A3
+  m39 123.5: C#4
+  m39 124: E4
+  m39 124.5: A4
+  m39 125: C#5
+  m39 125.5: D5
+  m39 126: E5
+  m39 126.5: E4
+  m40 127: G4
+  m40 128: C#4 [G4]
+  m40 129: D4 F4
+  m40 130: D3 F3 F4 A4
+  m41 131: C3 G3 E4 Bb4
+  m42 135: G2 F3 G3 B3 D4 B4   (last onset heard by the judging point)
