@@ -13,7 +13,7 @@ use super::trace;
 use crate::memory::key::key_set::KeySet;
 use crate::memory::key::left_behind::Established;
 use crate::rules::key::given_up::{KeysLeft, stays_in};
-use crate::rules::key::opening::states_tonic;
+use crate::rules::key::opening::{opening_tonic, states_tonic};
 use crate::score::slicing::Slice;
 use crate::theory::key::Key;
 
@@ -35,6 +35,7 @@ impl KeysHeard {
     /// hears a cadence that arrives there.
     pub fn give_up<K>(&mut self, stated: &mut [(Stated, K)], (slices, index): (&[Slice], usize)) {
         let established = keys_established(stated).collect();
+        self.return_to_opening_tonic(stated, (slices, index));
         if let Some(cadence) = self.cadence {
             let others = keys_established(stated).filter(|key| key.tonic != cadence.tonic);
             let others: Vec<Key> = others.collect::<KeySet>().iter().collect();
@@ -55,6 +56,24 @@ impl KeysHeard {
         let arriving = cadence_arriving(stated, &slices[index]);
         self.cadence = arriving.or(self.cadence);
         self.established = Established { keys: established, cadence: arriving };
+    }
+
+    /// Has every history that holds a key which a sign settled the opening on go on in the key whose tonic opened the music,
+    /// where the two were settled together (`opening`) and the music returns to the latter at slice `index`
+    /// (`KeysLeft::for_opening_tonic`). Once no history holds the latter, nothing is left to return to.
+    fn return_to_opening_tonic<K>(&mut self, stated: &mut [(Stated, K)], at: (&[Slice], usize)) {
+        if self.settled.len() < 2 {
+            return;
+        }
+        let opened = opening_tonic(&at.0[..=at.1]).filter(|key| self.settled.contains(key));
+        let Some(opened) = opened else { return };
+        if !keys_established(stated).any(|key| key.tonic == opened.tonic) {
+            self.settled.retain(|&key| key != opened);
+        } else if let Some(left) = KeysLeft::for_opening_tonic(&self.settled, opened, at) {
+            trace::given_up(at.1, &left);
+            stated.iter_mut().for_each(|((_, (state, _)), _)| state.play = state.play.giving_up(&left));
+            self.settled.retain(|&key| !left.keys().iter().any(|given_up| given_up == key));
+        }
     }
 
     /// Records the keys that no history holds established any longer after the slice, whether given up here or dropped as

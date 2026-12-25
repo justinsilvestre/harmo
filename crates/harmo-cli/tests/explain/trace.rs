@@ -197,6 +197,7 @@ fn every_condition_the_trace_names_cites_a_decision_the_design_numbers() {
             conditions::OPENING_READING,
             conditions::CONFIRMED,
             conditions::GIVEN_UP,
+            conditions::GIVEN_UP_AT_OPENING,
             conditions::OPENING_TONIC,
             conditions::UNFITTED,
             conditions::BORNE_OUT,

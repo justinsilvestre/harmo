@@ -17,6 +17,7 @@ use crate::rules::chord::condition::Ruled;
 use crate::rules::chord::condition::unresolved::{NoKind, NoteOutside};
 use crate::rules::chord::nonchord_tone::{Motion, NoteLine};
 use crate::rules::chord::ornament_figure::LOOK_AHEAD;
+use crate::rules::key::given_up::Left;
 use crate::rules::key::in_play::Sign;
 use crate::rules::key::sign::SignTest;
 use crate::score::slicing::{Slice, SliceNote};
@@ -341,6 +342,17 @@ impl Standing {
     }
 }
 
+/// A key that every history gave up.
+#[derive(Clone, Copy, Debug)]
+pub struct GivenUp {
+    /// The slice where it was given up.
+    pub at: usize,
+    pub key: Key,
+    /// The key it was given up for.
+    pub to: Key,
+    pub why: Left,
+}
+
 /// Everything a trace recorded.
 #[derive(Debug)]
 pub struct Record {
@@ -358,8 +370,8 @@ pub struct Record {
     /// The keys that signs settled the opening reading on, each with the slice where it was first settled.
     pub settled: Vec<(usize, Key)>,
     pub confirmed: Vec<(usize, Key)>,
-    /// The keys given up, each with the slice where it was and the key it was given up for.
-    pub given_up: Vec<(usize, Key, Key)>,
+    /// The keys given up.
+    pub given_up: Vec<GivenUp>,
     /// The slices whose notes fit no chord that an interpretation held or could hear begin, where each went on with the
     /// chord it held.
     pub unfitted: Vec<usize>,

@@ -240,7 +240,7 @@ impl KeyPlay {
     /// Returns the keys in play once every history has given up the keys that the music left: the key it went on in is
     /// established where one of them was.
     pub fn giving_up(self, given_up: &KeysLeft) -> KeyPlay {
-        let (keys, to) = (given_up.keys(), given_up.cadence());
+        let (keys, to) = (given_up.keys(), given_up.to());
         if self.opening || !keys.iter().any(|key| key == self.established) {
             return self;
         }
