@@ -1,0 +1,43 @@
+A blind test of the line between preferred and possible readings: the plan, fixed before the sample was drawn
+
+The question. docs/design/preferred-readings.md proposes a rule that sorts the readings offered into preferred and
+possible. Does it sort them as a musician would?
+
+The readings. Those offered at the end of the piece by a run of main at 60d4ceec on the tuning pieces, sorted by
+sorting.py, which gives the same groups as the study's own scripts at every moment. A reading's group is the first reason
+found to prefer it: ranked first, the chord of the strong beat, the chord of just this moment, a close key, the other
+answer to an open question. The rest are possible. Of these, "left key" holds the preferred chords in another close key
+for which nothing more speaks: the condition that question 3 is about. A label is judged by itself also where harmo
+offers it as one option of an unsettled reading.
+
+The music. The 469 pieces on which the line was checked, not chosen, without the 53 looked at early in the study, and
+without any moment less than 8 quarter notes from one judged in an earlier sample: 378 pieces, 39,689 quarter notes.
+
+The size. 300 moments are drawn: 60 through the readings ranked first, 40 the chord of the strong beat, 30 the chord of
+the moment, 50 the close keys, 40 the open questions, 60 the close keys left out, 20 the other possible readings. At
+each place one reading of every group present is judged, and two of the possible ones: about 1,250 readings, by two
+judges each. In trial draws with made-up verdicts, this told the possible from the preferred to within 8 points, and the
+two sorts of close key to within 12.
+
+The judges. Two Opus judges a place, in 15 batches each, with the places and readings in a different order for each
+judge. They see the notes and the readings. They don't see the piece's name, the experts' labels, or anything about
+harmo, ranks, groups or this plan.
+
+The figures. The main one is the share of the judgements that call a reading "wrong", each reading weighted by the music
+it stands for, so that the shares speak for all the readings offered in the music drawn from. Beside it, the share called
+"good". Intervals are 95%, from drawing the places again 2000 times.
+
+What counts as success.
+1. Possible readings are called wrong at least twice as often as preferred ones, and by at least 10 points more at the
+   lower end of the interval. The rule plays down too much if both judges call more than a quarter of the possible
+   readings good.
+2. A reason holds up if its readings are called wrong less often than the possible ones, with an interval clear of zero,
+   and their share is nearer to that of the readings ranked first than to that of the possible ones.
+3. The extra condition on close keys isn't needed if the close keys left out are called wrong at most 10 points more
+   often than those now preferred, with an interval that ends below 20 points, and are themselves clear of the other
+   possible readings.
+4. The readings preferred for another reason are as good as those ranked first if they are called wrong at most 10
+   points more often, with an interval that ends below 20 points, and if, where a place has both, the judges put one of
+   them first or level with the first at least a third of the time.
+Whether the judges can be trusted: how far the two agree, and how often they call wrong a reading that both experts of a
+piece wrote.

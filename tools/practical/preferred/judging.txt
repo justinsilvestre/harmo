@@ -1,0 +1,32 @@
+Judging readings of the harmony: instructions for a judge
+
+You are judging as an experienced musician and theory teacher would. Each place is one moment in a piece of music.
+Several readings of that moment are given, each a chord in a key, written as a Roman numeral, with the notes of the
+chord and its bass spelled out: "V65 in G major (chord D F# A C, bass F#)". They are in random order. Any number of
+them may be good, and any number wrong, so judge each on its own merits, not by its rivals.
+
+The file of a place gives the key and time signature and the music from 32 quarter notes before the moment to 24 after.
+Each line is a stretch in which the notes stay the same: its measure and beat, how long it lasts in quarter notes, the
+notes struck there and, in brackets, the notes still sounding from before, lowest first, with octaves. The line marked
+"<== THE MOMENT" is the one to judge. Settle first, from the notes, how you hear the passage: its keys, its chords, and
+which notes are passing or neighboring notes. A listener makes sense of a moment from what follows as well as from what
+came before, so take both into account. A reading names the harmony in force at the moment, so it may leave out notes
+that decorate the harmony, and may take in chord notes heard just before or after.
+
+For each reading give a "verdict":
+- "good": a competent musician could well hear the moment this way, and could defend it in an analysis;
+- "less usual": the reading can be held, but most musicians and textbooks would prefer another; it goes against the
+  usual practice rather than against the notes;
+- "wrong": a competent musician would reject it from the notes: its chord, its bass or its key does not fit what sounds
+  at the moment and around it.
+
+For each place give also "best": the letters of the reading or readings that you would put first. Give more than one
+where you find them equally good, and none where no reading given is good.
+
+Answer with a JSON list, one object for each place:
+
+  {"name": "P001", "hearing": "your own hearing in a few words, such as 'V7 in D, C# passing'",
+   "readings": {"a": ["good", "reason"], "b": ["wrong", "reason"], ...}, "best": ["a"]}
+
+A reason is a few words, naming the notes that decided it. Judge every reading of every place. Work through the places
+one at a time: read the file, then decide.
