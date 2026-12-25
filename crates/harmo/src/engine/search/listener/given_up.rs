@@ -9,11 +9,15 @@
 //! holds it any longer; it may come back then without a new cadence, as may the key that left last.
 
 use super::opening::Stated;
+use super::state::ListenerState;
 use super::trace;
+use crate::engine::decision::Kept;
 use crate::memory::key::key_set::KeySet;
 use crate::memory::key::left_behind::Established;
+use crate::memory::key::play::{KeyPlay, Locals};
 use crate::rules::key::given_up::{KeysLeft, stays_in};
-use crate::rules::key::opening::{opening_tonic, states_tonic};
+use crate::rules::key::left_behind::ChordsStated;
+use crate::rules::key::opening::{has_as_degree, opening_tonic, states_tonic};
 use crate::score::slicing::Slice;
 use crate::theory::key::Key;
 
@@ -22,6 +26,9 @@ use crate::theory::key::Key;
 pub struct KeysHeard {
     /// The keys that signs settled the opening reading on, the home key first.
     pub settled: Vec<Key>,
+    is_first_sign_borne_out: bool,
+    is_dominant_again: bool,
+    is_home_open: bool,
     /// The key of the last cadence, while the music has not shown whether it stays in a key held.
     cadence: Option<Key>,
     /// The keys that no history holds established any longer, as they left last.
@@ -31,6 +38,56 @@ pub struct KeysHeard {
 }
 
 impl KeysHeard {
+    /// Holds beside the key X that the first sign settled the opening on a second key K, whose own dominant and tonic follow
+    /// before any cadence in X, where X's tonic is a chord of K: the first sign is then as well heard as an applied chord
+    /// and its goal in K. Each history that hears K's tonic goes on both in X and in K.
+    pub fn reopen<K: Copy>(&mut self, stated: &mut Kept<Stated, K>, (slices, index): (&[Slice], usize)) {
+        let [sign] = self.settled[..] else {
+            self.is_first_sign_borne_out |= !self.settled.is_empty();
+            return;
+        };
+        let is_settling = stated.iter().any(|((_, (_, before)), _)| before.opening);
+        if self.is_first_sign_borne_out || is_settling {
+            return;
+        }
+        let arrivals = || {
+            stated.iter().map(|((_, (state, _)), _)| state).filter(|state| {
+                state.play.established == sign
+                    && state.members_heard & 0b11 == 0b11
+                    && state.awaited.is_some_and(|lead| lead.goal == state.chord.root)
+            })
+        };
+        let slice = &slices[index];
+        let chords = ChordsStated::by(&slice.notes);
+        self.is_dominant_again |= chords.lead_to(sign.tonic);
+        let opened = opening_tonic(&slices[..=index]).is_some_and(|key| key.tonic == sign.tonic);
+        self.is_first_sign_borne_out = opened || self.is_dominant_again && chords.have_tonic(sign.tonic);
+        if self.is_first_sign_borne_out {
+            return;
+        }
+        let second = arrivals().find_map(|state| {
+            let key = state.play.locals.keys().find(|key| key.tonic == state.chord.root)?;
+            (has_as_degree(key, sign) && states_tonic(state.chord, slice, false)).then_some(key)
+        });
+        let Some(second) = second else { return };
+        let added: Vec<(Stated, K)> = stated
+            .iter()
+            .filter(|((_, (state, _)), _)| state.play.established == sign && state.chord.root == second.tonic)
+            .map(|&((hypothesis, (state, before)), why)| {
+                let play = KeyPlay {
+                    established: second,
+                    locals: Locals::none(),
+                    cadence_open: false,
+                    ..state.play
+                };
+                ((hypothesis, (ListenerState { play, ..state }, before)), why)
+            })
+            .collect();
+        added.into_iter().for_each(|(item, why)| stated.add(item, why));
+        self.settled.push(second);
+        self.is_home_open = true;
+    }
+
     /// Has every history give up the keys that the music leaves at slice `index` for the key of the last cadence, then
     /// hears a cadence that arrives there.
     pub fn give_up<K>(&mut self, stated: &mut [(Stated, K)], (slices, index): (&[Slice], usize)) {
@@ -40,7 +97,14 @@ impl KeysHeard {
             let others = keys_established(stated).filter(|key| key.tonic != cadence.tonic);
             let others: Vec<Key> = others.collect::<KeySet>().iter().collect();
             let stays = |&key: &Key| stays_in(key, cadence, (slices, index));
-            let is_home = |key: Key| self.settled.first().is_some_and(|home| home.tonic == key.tonic);
+            if self.is_home_open && self.settled.len() == 2 {
+                let held: Vec<Key> = keys_established(stated).collect::<KeySet>().iter().collect();
+                self.settled.retain(|key| held.iter().any(|h| h.tonic == key.tonic));
+            }
+            let is_home = |key: Key| {
+                !(self.is_home_open && self.settled.len() == 2)
+                    && self.settled.first().is_some_and(|home| home.tonic == key.tonic)
+            };
             let away: Vec<Key> = others.iter().copied().filter(|&key| !is_home(key)).collect();
             if let Some(left) = KeysLeft::at(&away, cadence, (slices, index)) {
                 trace::given_up(index, &left);
