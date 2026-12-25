@@ -42,13 +42,12 @@ struct Gathering<'a> {
     members: Vec<Tpc>,
 }
 
-/// Reports whether what sounds in a slice speaks against a chord whose notes sound elsewhere: whether it states another chord
-/// in full, or is one note alone that lies outside the chord. Where several notes sound that state no chord, they leave the
-/// harmony open: "more than one good solution is possible" (Kostka, Payne and Almén 2023, p. 131).
-pub fn speaks_against(slice: &Slice, chord: Chord) -> bool {
-    let is_outside = |note: &SliceNote| chord.member_index_enharmonic(note.tpc).is_none();
-    let is_lone_outside = slice.is_single_line() && slice.notes.iter().any(is_outside);
-    is_lone_outside || sounds_another_chord(slice, chord)
+/// Reports whether a chord whose notes sound only one after another over a span of the music heard can stand at slice `now`
+/// within it: whether the notes sounding there state no other chord in full, or the span gathers its own into one
+/// (`is_gathered`). A line alone, or notes that state no chord, may imply several, and leave each of them open: "more than one
+/// good solution is possible" (Kostka, Payne and Almén 2023, p. 131).
+pub fn can_stand_at(now: usize, slices: &[Slice], span: (usize, usize), chord: Chord) -> bool {
+    !sounds_another_chord(&slices[now], chord) || is_gathered(slices, span, chord)
 }
 
 /// Reports whether the members that identify a chord were gathered into one sonority within a span of the music heard:

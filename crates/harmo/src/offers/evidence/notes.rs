@@ -7,7 +7,7 @@ use crate::offers::beat::{BEAT_LEVEL, end_after, unit};
 use crate::offers::offer::pool::chord_bass::Basses;
 use crate::offers::offer::pool::member_bass;
 use crate::pitch::{Tpc, pitch_class};
-use crate::rules::chord::gathered::{is_gathered, speaks_against};
+use crate::rules::chord::gathered::can_stand_at;
 use crate::score::slicing::Slice;
 use crate::theory::chord::{Chord, Quality};
 use crate::theory::label::Label;
@@ -57,8 +57,8 @@ pub enum Lacking {
     Bass,
     /// The members that identify its chord have not all sounded together with that bass.
     Members,
-    /// They sound only one after another and were not gathered into one chord, and what sounds at the moment speaks against
-    /// it (`rules::chord::gathered`; decision 60).
+    /// They sound only one after another and were not gathered into one chord, and the notes of the moment state another
+    /// (`rules::chord::gathered`; decision 60).
     Gathering,
 }
 
@@ -139,7 +139,7 @@ impl MomentNotes {
     /// chord, the member of it last heard lowest since the chord began (`member_bass`; decision 21); and the members
     /// that identify its chord sound in the moment's slice, in its beat up to the report point, or over the span of
     /// the chord as that history heard it, from where the chord began to where it ended or the report point, if they can be
-    /// heard as one chord there (`stands_over`), since
+    /// heard as one chord there (`can_stand_at`), since
     /// "some (or all) of the chord tones may appear in succession" (Burstein and Straus 2014, p. 125). Where the
     /// moment falls in a rest, from the beat's onset on, the notes of the last slice that sounded before it, with
     /// its lowest note as the bass, are what is heard there. The bass of an accompaniment figure over the chord, the
@@ -191,7 +191,7 @@ impl MomentNotes {
         } else {
             match own.filter(|&span| is_identified(span)) {
                 None => Lacking::Members,
-                Some(span) if stands_over(&slices[..=heard.last()], heard.now(), span, chord) => {
+                Some(span) if can_stand_at(heard.now(), &slices[..=heard.last()], span, chord) => {
                     return Ok(BassHeard::AtMoment);
                 }
                 Some(_) => Lacking::Gathering,
@@ -240,12 +240,6 @@ impl MomentNotes {
     fn is_bass_lowest(&self, label: &Label) -> bool {
         self.lowest.contains(&pitch_class(label.bass()))
     }
-}
-
-/// Reports whether a chord whose notes sound only one after another over a span can stand at slice `now` within it: whether
-/// nothing sounding there speaks against it, or the span gathers its notes into one chord (`rules::chord::gathered`).
-fn stands_over(slices: &[Slice], now: usize, span: (usize, usize), chord: Chord) -> bool {
-    !speaks_against(&slices[now], chord) || is_gathered(slices, span, chord)
 }
 
 /// Returns how the chord of a reading, begun at slice `start`, is still heard over its bass though that does not sound lowest

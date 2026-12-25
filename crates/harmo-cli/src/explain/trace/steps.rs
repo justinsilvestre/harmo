@@ -2055,7 +2055,7 @@ pub fn not_borne_out(label: &Label, lacking: Lacking, (start, end): (usize, usiz
         ),
         [] if lacking == Lacking::Gathering => format!(
             "the notes that identify its chord, {}, sound only one after another, {over}: a line moves on by step from one \
-             before the last comes, and what sounds at the moment speaks against the chord",
+             before the last comes, and the notes of the moment state another chord",
             listed(&identifying_notes(label))
         ),
         [] => format!(

@@ -1,7 +1,7 @@
 //! Tests of `harmo::rules::chord::gathered`.
 
 use super::condition::{Spec, chord, slices};
-use harmo::rules::chord::gathered::{is_gathered, speaks_against};
+use harmo::rules::chord::gathered::{can_stand_at, is_gathered};
 use harmo::score::slicing::Slice;
 use harmo::theory::chord::Quality;
 
@@ -80,22 +80,28 @@ fn a_step_in_another_line_leaves_a_note_heard() {
     assert!(is_gathered(&slices, (0, 1), chord("C", Quality::Major)));
 }
 
-/// Whether the notes sounding together speak against a C major triad.
-fn speak_against_c(notes: &[Spec]) -> bool {
-    speaks_against(&slices(&[(0.0, notes)])[0], chord("C", Quality::Major))
+/// Whether C major can stand between its G and its E where the notes given sound, a line having left the C by step.
+fn c_major_stands_over(between: &[Spec]) -> bool {
+    let specs: [(f64, &[Spec]); 4] = [
+        (0.0, &[("C", 60, 1, true)]),
+        (1.0, &[("D", 62, 1, true), ("G", 67, 2, true)]),
+        (2.0, between),
+        (3.0, &[("E", 64, 1, true)]),
+    ];
+    can_stand_at(2, &slices(&specs), (0, 3), chord("C", Quality::Major))
 }
 
 #[test]
-fn a_whole_triad_speaks_against_another_chord() {
-    assert!(speak_against_c(&[("D", 62, 1, true), ("F", 65, 2, true), ("A", 69, 3, true)]));
+fn a_chord_never_gathered_gives_way_to_another_stated_in_full() {
+    assert!(!c_major_stands_over(&[("D", 62, 1, true), ("F", 65, 2, true), ("A", 69, 3, true)]));
 }
 
 #[test]
-fn a_note_alone_outside_a_chord_speaks_against_it() {
-    assert!(speak_against_c(&[("D", 62, 1, true)]));
+fn a_chord_never_gathered_stays_open_over_notes_that_state_no_chord() {
+    assert!(c_major_stands_over(&[("D", 62, 1, true), ("G", 67, 2, true)]));
 }
 
 #[test]
-fn two_notes_that_state_no_chord_leave_it_open() {
-    assert!(!speak_against_c(&[("D", 62, 1, true), ("G", 67, 2, true)]));
+fn a_chord_never_gathered_stays_open_over_a_line_alone() {
+    assert!(c_major_stands_over(&[("D", 62, 1, true)]));
 }
