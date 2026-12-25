@@ -1,6 +1,6 @@
 # Design: preferred and possible readings
 
-*A study and a proposal. Nothing here is built.*
+*A study, a proposal and a blind test of it. Nothing here is built.*
 
 ## Summary
 
@@ -8,6 +8,7 @@
 - **Where the line goes:** the reading ranked first is preferred, and so is any other that has a good reason of its own. There are four such reasons, all of them things a listener compares.
 - **The price:** harmo offers an acceptable reading for 91% of the music. For 85%, one would be preferred. For the other 6%, it would be shown only as possible.
 - **"Possible" doesn't mean wrong.** Of the possible readings that past judges were asked about, no judge called 45% wrong.
+- **[A blind test](#the-blind-test) supports the line, with two of its reasons narrowed.** Judges called 78% of the possible readings wrong, against 21% of the preferred. The reading ranked first is still better than the others preferred, so the others can't be presented as its equals.
 
 ## Two examples
 
@@ -74,7 +75,88 @@ This is what each reason adds, over all 975 pieces. The judges' readings were pi
 | the other answer to an open question | 0.34 | 35% | 182 | 37% | 55% |
 | *possible only* | 5.67 | 10% | 1,368 | 47% | 45% |
 
-The open questions are the weakest reason. Without them, though, both experts' readings would be preferred at only 10% of the places where they differ, not 18%.
+The open questions are the weakest reason. Without them, though, both experts' readings would be preferred at only 10% of the places where they differ, not 18%. [The blind test](#the-blind-test) judges each reason on readings drawn for the purpose.
+
+## The blind test
+
+*Added after the study. The readings are those of a new run of main at 60d4ceec, in which a seventh chord lets go of a seventh that has moved on.*
+
+I drew 300 new places, and two AI judges heard each of them separately. They saw the notes and up to seven readings of each moment, in random order. They saw no piece name, no expert's label and nothing about how harmo had sorted the readings. They called each reading good, less usual or wrong. The sample and what would count as success were [fixed beforehand](../../tools/practical/preferred/plan.txt). The shares are weighted to speak for every reading offered in the music drawn from: 378 of the pieces on which the line was checked, away from every place judged before.
+
+| Group | Readings judged | Called wrong | Called good |
+|---|---:|---:|---:|
+| ranked first | 300 | 11% (7–16) | 77% |
+| the chord of the strong beat | 81 | 45% (33–56) | 43% |
+| the chord of just this moment | 53 | 22% (12–34) | 43% |
+| the chord in another close key | 120 | 27% (19–35) | 41% |
+| the other answer to an open question | 98 | 47% (36–57) | 23% |
+| **all preferred** | **652** | **21% (18–26)** | **59%** |
+| a close key that reason 3 leaves out | 102 | 52% (43–62) | 17% |
+| the other possible readings | 510 | 79% (74–84) | 6% |
+| **all possible** | **612** | **78% (73–82)** | **7%** |
+
+*Shares are of the judgements, with 95% intervals in brackets.*
+
+The judges can be relied on this far: they agreed on whether a reading is wrong for 94% of the readings, and called the experts' own readings wrong in only 13 of 368 judgements. They are of the same family as the agent that develops harmo, so they may share its blind spots.
+
+### Does the line sort readings as a musician would?
+
+**Yes.** The possible readings were called wrong 3.6 times as often as the preferred ones. We had asked for twice as often.
+
+**It plays down few good hearings.** Both judges called 6% of the possible readings good. That is about 0.3 readings a moment, and a fifth of all the readings that both called good. About half of these are at places where the reading ranked first is wrong, so there the order is at fault, not the line. In Mozart's K. 281, i, m. 95, E♭ is decorated by its neighbors F and G♭ over a C in the bass, and G follows. harmo takes the G♭ into the chord and ranks ii° in B♭ first. ii, which both experts and both judges hear, is only possible.
+
+### Does each reason hold up by itself?
+
+We had asked that a reason's readings be called wrong clearly less often than the possible ones, and that their share be nearer to that of the readings ranked first. The halfway point is 44%.
+
+- **The chord of just this moment holds up.** In Bach's chorale 344, m. 3, beat 2, B–D–F♯ sounds before the F♯ moves on to G. harmo ranks I⁶ in G first and also prefers iii. Both judges called both good.
+- **The chord in another close key holds up.** The closer the key, the better: where the two keys are within a quarter of a change of key, 9% were called wrong, and beyond half a change, 41%.
+- **The chord of the strong beat just misses, for a reason we can mend.** It goes on being preferred after a new chord has plainly arrived. In Bach's chorale 342, m. 6, I⁶ in A stands on beat 1 and IV, D–F♯–A, follows on beat 2. The rule still prefers I⁶ on beat 2, and both judges called it wrong. Where a later beat had stated another chord in full, 79% were called wrong; elsewhere, 32%.
+- **The other answer to an open question fails.** Its parts differ:
+  - *V⁷ where vii° is preferred* does well: 20% wrong, of 13 readings. In Beethoven's Op. 10 No. 2, i, m. 163, D–F–G–B passes between two C chords. harmo ranks vii°⁶ first, and V⁴₃ is the better answer.
+  - *Another bass* does badly: 61% wrong, of 34. In Mozart's K. 570, ii, m. 11, G is the lowest note of an E♭ chord. The rule prefers I⁶₄ beside I⁶, though no B♭ is in the bass.
+  - *A seventh added* does badly too: 46% wrong and 17% good, of 40. Where I read the places, the seventh was often only a passing or neighboring note.
+
+### Does a close key need a further reason?
+
+**Yes. Keep the condition.** The close keys that it leaves out were called wrong 26 points more often than those it keeps (13 to 37), and at every distance between the keys. In K. 570, ii, m. 11, the E♭ chord is also III⁶ in C minor, a close key, but the music comes from the dominant of E♭ and stays there. Both judges called it wrong. The earlier samples had suggested otherwise, but their places were picked for other questions.
+
+The condition does cost some good hearings. In the C♯ minor prelude of Bach's *Well-Tempered Clavier*, book 1, m. 5, A–C♯–E over G♯ is VI in C♯ minor and becomes IV in E, where the sequence leads. Both judges called both good, and the rule leaves E major out.
+
+### Are the others as good as the reading ranked first?
+
+**No.** The other preferred readings were called wrong in 36% of the judgements, against 11%, and good in 35%, against 77%. Where a place had both, the judges put the other one first or level 28% of the time. We had asked for a third.
+
+So "preferred" can't mean "equally good". The reading ranked first should stay first, and the others should be shown as further hearings that have something to be said for them. That is a statement about the average: at a given place any of them may be the better one, and in a fifth of the comparisons the judges put the other one first by itself.
+
+### What we would change
+
+1. **The chord of the strong beat** stays preferred only until a later beat states another chord in full. The first example above keeps both its readings: there G♯–B–D sounds only off the beat, so I in A stays preferred. The same leniency leaves some faults: in Reichardt's "Daphne am Bach", m. 15, a cadential 6/4 resolves to V⁷ off the beat and would still be preferred beside it.
+2. **The open questions** shrink to one: V⁷ where vii° is preferred. The other bass and the added seventh become possible.
+3. **The other two reasons** stay as they are.
+
+| Line, on all 975 pieces | Preferred a moment | Doubtful a moment | An acceptable reading | The experts' shared reading | Both experts' readings | Both experts' keys |
+|---|---:|---:|---:|---:|---:|---:|
+| Everything offered | 5.5 | 3.98 | 91.6% | 85.0% | 36% | 83% |
+| Proposed | 1.8 | 0.68 | 85.4% | 77.4% | 18% | 47% |
+| **Narrowed** | **1.6** | **0.53** | **84.6%** | **74.9%** | **12%** | **47%** |
+| Narrowed, but any close key counts | 1.8 | 0.70 | 85.6% | 75.5% | 14% | 56% |
+
+With the narrowed line, 16% of the preferred readings were called wrong in this sample, and 26% of those not ranked first. The judges put one of the others first or level 36% of the time.
+
+**These two changes were found on the same verdicts that they improve,** so their figures here flatter them. Two other sources agree with them:
+- **The experts' labels on all the pieces.** Once a later beat has stated another chord in full, the chord of the strong beat is acceptable to an expert in 24% of the music where the first proposal prefers it. Elsewhere, it is in 51%.
+- **The earlier samples.** Judges then called V⁷ for vii° wrong in 6% of the judgements (17 readings), another bass in 39% (111) and an added seventh in 58% (58).
+
+**The cost** is that both experts' readings are preferred at fewer of the places where they differ: 12%, not 18%. They are still offered as often as before.
+
+### Should it be built?
+
+**Yes, the narrowed line,** on two conditions:
+- harmo keeps the order within the preferred readings, and doesn't call them equal.
+- The first build is judged on a fresh sample of the two changed reasons, drawn where the narrowed line differs from the first proposal.
+
+The sample, the verdicts and the scripts are in `tools/practical/preferred/`.
 
 ## Keys and chords need separate comparisons
 
@@ -124,8 +206,6 @@ Drawing the line corrects no reading. The fall from 4.2 to 0.7 would show that h
 ## How sure this is
 
 - **Sure:** comparing the readings separates good from doubtful, and keys and chords need different comparisons.
-- **Fairly sure:** these four reasons are the right kind. The sources describe them, and they held on the second group of pieces.
-- **Not sure:**
-  - Whether a close key needs a further reason. Without that condition, both experts' keys are preferred at 51% of the places where they differ instead of 41%, for 0.2 more doubtful readings a moment, and past judges accepted the added keys about as often.
-  - Whether the open questions need stricter conditions.
-  - Whether musicians would agree. A fresh blind sample from both sides of the line should come before anything is built.
+- **Fairly sure:** the first three reasons are the right kind. The sources describe them, and they held on the second group of pieces and, but for the end of the strong beat's chord, in the blind test.
+- **Tested since:** the [blind test](#the-blind-test) found that a close key does need a further reason, that the open questions need stricter conditions, and that the line as a whole sorts readings as the judges would.
+- **Not sure:** whether the two narrowed reasons hold up on new places, and whether musicians would agree with the judges.

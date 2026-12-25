@@ -26,7 +26,8 @@
     "exact": [
      true,
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "c: i43",
@@ -42,7 +43,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "C: V",
@@ -58,7 +60,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "c: i64",
@@ -74,7 +77,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P001"
@@ -104,7 +108,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "D: V65",
@@ -119,7 +124,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "d: V65",
@@ -134,7 +140,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "F: viio7/vi",
@@ -149,7 +156,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "d: viio",
@@ -164,7 +172,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "F: viio/vi",
@@ -179,7 +188,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    }
   ],
   "name": "P002"
@@ -209,7 +219,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "f: i65",
@@ -224,7 +235,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Ab: vi6",
@@ -239,7 +251,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Eb: ii6",
@@ -254,7 +267,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "f: V",
@@ -269,7 +283,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "strong"
    },
    {
     "label": "f: V7",
@@ -284,7 +299,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P003"
@@ -314,7 +330,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "d: V6",
@@ -329,7 +346,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "d: iio64",
@@ -344,7 +362,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "A: I",
@@ -359,7 +378,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P004"
@@ -391,7 +411,8 @@
     "exact": [
      true,
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "A: I6",
@@ -407,7 +428,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "A: ii",
@@ -423,7 +445,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "moment"
    },
    {
     "label": "A: V43",
@@ -439,7 +462,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "A: viio6",
@@ -455,7 +479,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P005"
@@ -485,7 +510,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "F: V7",
@@ -500,7 +526,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "C: I",
@@ -515,7 +542,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "Bb: V/V",
@@ -530,7 +558,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "d: VII",
@@ -545,7 +574,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P006"
@@ -575,7 +605,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "D: V",
@@ -590,7 +621,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    }
   ],
   "name": "P007"
@@ -620,7 +652,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "d: V",
@@ -635,7 +668,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "strong"
    },
    {
     "label": "d: V6",
@@ -650,7 +684,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "d: i43",
@@ -665,7 +700,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "moment"
    },
    {
     "label": "d: VI2",
@@ -680,7 +716,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "d: VI6",
@@ -695,7 +732,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P008"
@@ -727,7 +765,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "d: vio64",
@@ -743,7 +782,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "d: viø7",
@@ -759,7 +799,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "C: ii6",
@@ -775,7 +816,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "a: viio/III",
@@ -791,7 +833,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "d: vio",
@@ -807,7 +850,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "key"
    }
   ],
   "name": "P009"
@@ -839,7 +883,8 @@
     "exact": [
      true,
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "Eb: I7",
@@ -855,7 +900,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "g: VI7",
@@ -871,7 +917,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P010"
@@ -901,7 +948,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "a: iv",
@@ -916,7 +964,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "F: I",
@@ -931,7 +980,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P011"
@@ -961,7 +1011,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "C: vi6",
@@ -976,7 +1027,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "F: I64",
@@ -991,7 +1043,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "C: I",
@@ -1006,7 +1059,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P012"
@@ -1036,7 +1090,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "b: VI7",
@@ -1051,7 +1106,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "key"
    }
   ],
   "name": "P013"
@@ -1081,7 +1137,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "a: i64",
@@ -1096,7 +1153,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "C: vi",
@@ -1111,7 +1169,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "C: I6",
@@ -1126,7 +1185,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "a: III+6",
@@ -1141,7 +1201,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P014"
@@ -1171,7 +1232,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "c: V43/III",
@@ -1186,7 +1248,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "Eb: I",
@@ -1201,7 +1264,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Eb: viio6",
@@ -1216,7 +1280,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P015"
@@ -1246,7 +1311,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "d: i64",
@@ -1261,7 +1327,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "d: III+6",
@@ -1276,7 +1343,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "C: ii64",
@@ -1291,7 +1359,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P016"
@@ -1321,7 +1390,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "Eb: vi6",
@@ -1336,7 +1406,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Eb: ii2",
@@ -1351,7 +1422,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P017"
@@ -1381,7 +1453,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "Eb: ii64",
@@ -1396,7 +1469,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Eb: ii",
@@ -1411,7 +1485,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "Ab: vi",
@@ -1426,7 +1501,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "Ab: vi64",
@@ -1441,7 +1517,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P018"
@@ -1471,7 +1548,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "b: IV7",
@@ -1486,7 +1564,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "a: V",
@@ -1501,7 +1580,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "A: V",
@@ -1516,7 +1596,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P019"
@@ -1546,7 +1627,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "C: IV64",
@@ -1561,7 +1643,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "f: I64",
@@ -1576,7 +1659,8 @@
     "verdict": "T",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P020"
@@ -1606,7 +1690,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "C: V7/IV",
@@ -1621,7 +1706,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "a: V7/VI",
@@ -1636,7 +1722,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "d: V/III",
@@ -1651,7 +1738,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "a: III",
@@ -1666,7 +1754,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P021"
@@ -1696,7 +1785,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "C: V7",
@@ -1711,7 +1801,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "c: iio64",
@@ -1726,7 +1817,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "c: V7",
@@ -1741,7 +1833,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "strong"
    }
   ],
   "name": "P022"
@@ -1771,7 +1864,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "g: ii",
@@ -1786,7 +1880,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "d: v",
@@ -1801,7 +1896,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P023"
@@ -1831,7 +1927,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "c: V6/III",
@@ -1846,7 +1943,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "Eb: V6",
@@ -1861,7 +1959,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "moment"
    },
    {
     "label": "Eb: viio",
@@ -1876,7 +1975,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P024"
@@ -1906,7 +2006,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "C: vi",
@@ -1921,7 +2022,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "C: IV6",
@@ -1936,7 +2038,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "C: IV65",
@@ -1951,7 +2054,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P025"
@@ -1981,7 +2085,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "B: V7/vi",
@@ -1996,7 +2101,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "g#: V",
@@ -2011,7 +2117,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "g#: i43",
@@ -2026,7 +2133,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "g#: III+6",
@@ -2041,7 +2149,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "moment"
    },
    {
     "label": "g#: i64",
@@ -2056,7 +2165,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "strong"
    }
   ],
   "name": "P026"
@@ -2086,7 +2196,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "D: I",
@@ -2101,7 +2212,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "D: ii",
@@ -2116,7 +2228,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "g: VI2",
@@ -2131,7 +2244,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P027"
@@ -2163,7 +2277,8 @@
     "exact": [
      true,
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "c: VII2",
@@ -2179,7 +2294,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P028"
@@ -2209,7 +2325,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "D: V65/vi",
@@ -2224,7 +2341,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "b: V",
@@ -2239,7 +2357,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "b: V7",
@@ -2254,7 +2373,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P029"
@@ -2286,7 +2406,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "C: V64/V",
@@ -2302,7 +2423,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "G: V64",
@@ -2318,7 +2440,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P030"
@@ -2348,7 +2471,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "Db: I64",
@@ -2363,7 +2487,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "moment"
    },
    {
     "label": "f: i6",
@@ -2378,7 +2503,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Db: vi2",
@@ -2393,7 +2519,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "f: VI43",
@@ -2408,7 +2535,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    }
   ],
   "name": "P031"
@@ -2438,7 +2566,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "B: V2/iii",
@@ -2453,7 +2582,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "D#: V2",
@@ -2468,7 +2598,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "d#: viio64",
@@ -2483,7 +2614,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P032"
@@ -2513,7 +2645,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "d: V65",
@@ -2528,7 +2661,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "d: V43",
@@ -2543,7 +2677,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "D: I",
@@ -2558,7 +2693,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "moment"
    },
    {
     "label": "D: V6",
@@ -2573,7 +2709,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "d: V64",
@@ -2588,7 +2725,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P033"
@@ -2618,7 +2756,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "Ab: V",
@@ -2633,7 +2772,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "left key"
    }
   ],
   "name": "P034"
@@ -2665,7 +2805,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "Bb: ii",
@@ -2681,7 +2822,8 @@
     "exact": [
      true,
      true
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "c: i",
@@ -2697,7 +2839,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P035"
@@ -2727,7 +2870,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "d: IV7",
@@ -2742,7 +2886,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "F: vi64",
@@ -2757,7 +2902,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "g: v64",
@@ -2772,7 +2918,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    }
   ],
   "name": "P036"
@@ -2804,7 +2951,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "f#: i64",
@@ -2820,7 +2968,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "D: V6",
@@ -2836,7 +2985,8 @@
     "exact": [
      false,
      true
-    ]
+    ],
+    "narrowed": "strong"
    },
    {
     "label": "A: vi43",
@@ -2852,7 +3002,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "D: iii43",
@@ -2868,7 +3019,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "f#: III65",
@@ -2884,7 +3036,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P037"
@@ -2914,7 +3067,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    }
   ],
   "name": "P038"
@@ -2944,7 +3098,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "F: V7",
@@ -2959,7 +3114,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Bb: V64",
@@ -2974,7 +3130,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "F: V",
@@ -2989,7 +3146,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P039"
@@ -3021,7 +3179,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "f#: i6",
@@ -3037,7 +3196,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "A: IV64",
@@ -3053,7 +3213,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "f#: VI64",
@@ -3069,7 +3230,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "A: viio6",
@@ -3085,7 +3247,8 @@
     "exact": [
      true,
      true
-    ]
+    ],
+    "narrowed": "strong"
    },
    {
     "label": "A: V43",
@@ -3101,7 +3264,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "open"
    }
   ],
   "name": "P040"
@@ -3131,7 +3295,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "d: VI",
@@ -3146,7 +3311,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "strong"
    },
    {
     "label": "F: IV",
@@ -3161,7 +3327,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "a: IV64",
@@ -3176,7 +3343,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "a: V/iv",
@@ -3191,7 +3359,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    }
   ],
   "name": "P041"
@@ -3223,7 +3392,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "C: V2/ii",
@@ -3239,7 +3409,8 @@
     "exact": [
      true,
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "g: V2/V",
@@ -3255,7 +3426,8 @@
     "exact": [
      false,
      true
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "D: viio64",
@@ -3271,7 +3443,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "G: viio64/V",
@@ -3287,7 +3460,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P042"
@@ -3317,7 +3491,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "g: V7",
@@ -3332,7 +3507,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "G: V",
@@ -3347,7 +3523,8 @@
     "verdict": "T",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "G: viio64",
@@ -3362,7 +3539,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Bb: V/vi",
@@ -3377,7 +3555,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P043"
@@ -3409,7 +3588,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "Bb: V",
@@ -3425,7 +3605,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "g: III43",
@@ -3441,7 +3622,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P044"
@@ -3471,7 +3653,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "d: VI64",
@@ -3486,7 +3669,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "F: IV64",
@@ -3501,7 +3685,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "d: iv6",
@@ -3516,7 +3701,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "a: bII",
@@ -3531,7 +3717,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "key"
    }
   ],
   "name": "P045"
@@ -3561,7 +3748,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "bb: viio43",
@@ -3576,7 +3764,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "strong"
    },
    {
     "label": "Db: viio6",
@@ -3591,7 +3780,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "c: viio43/VII",
@@ -3606,7 +3796,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "c: vio64",
@@ -3621,7 +3812,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P046"
@@ -3651,7 +3843,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "Ab: vi",
@@ -3666,7 +3859,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "f: V43/VII",
@@ -3681,7 +3875,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "c: iio6",
@@ -3696,7 +3891,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P047"
@@ -3728,7 +3924,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "D: ii64",
@@ -3744,7 +3941,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "D: vi",
@@ -3760,7 +3958,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P048"
@@ -3790,7 +3989,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "c#: viiø65",
@@ -3805,7 +4005,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "c#: ii",
@@ -3820,7 +4021,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "c#: V64",
@@ -3835,7 +4037,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "c#: viio65",
@@ -3850,7 +4053,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "strong"
    }
   ],
   "name": "P049"
@@ -3880,7 +4084,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "c: V6",
@@ -3895,7 +4100,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "C: V6",
@@ -3910,7 +4116,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "moment"
    },
    {
     "label": "C: viio",
@@ -3925,7 +4132,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "c: viio",
@@ -3940,7 +4148,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P050"
@@ -3970,7 +4179,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "D: I",
@@ -3985,7 +4195,8 @@
     "verdict": "T",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "g: V",
@@ -4000,7 +4211,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "G: V",
@@ -4015,7 +4227,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P051"
@@ -4045,7 +4258,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "g: III6",
@@ -4060,7 +4274,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "g: i64",
@@ -4075,7 +4290,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Bb: vi64",
@@ -4090,7 +4306,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P052"
@@ -4120,7 +4337,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "b: iv6",
@@ -4135,7 +4353,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "e: i65",
@@ -4150,7 +4369,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "e: III7",
@@ -4165,7 +4385,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P053"
@@ -4195,7 +4416,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "A: viio65/ii",
@@ -4210,7 +4432,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "A: viio6/ii",
@@ -4225,7 +4448,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "A: viio/IV",
@@ -4240,7 +4464,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P054"
@@ -4270,7 +4495,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "Eb: I6",
@@ -4285,7 +4511,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Eb: I",
@@ -4300,7 +4527,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "c: i6",
@@ -4315,7 +4543,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "F: bVII6",
@@ -4330,7 +4559,8 @@
     "verdict": "T",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "f: ii",
@@ -4345,7 +4575,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "strong"
    }
   ],
   "name": "P055"
@@ -4377,7 +4608,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "D: V6",
@@ -4393,7 +4625,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "moment"
    },
    {
     "label": "e: ii64",
@@ -4409,7 +4642,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "A: vi64",
@@ -4425,7 +4659,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "e: IV6",
@@ -4441,7 +4676,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "A: IV",
@@ -4457,7 +4693,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "key"
    }
   ],
   "name": "P056"
@@ -4489,7 +4726,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "D: vi",
@@ -4505,7 +4743,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "strong"
    },
    {
     "label": "D: I64",
@@ -4521,7 +4760,8 @@
     "exact": [
      true,
      true
-    ]
+    ],
+    "narrowed": "moment"
    }
   ],
   "name": "P057"
@@ -4551,7 +4791,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "c: V7/III",
@@ -4566,7 +4807,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "open"
    },
    {
     "label": "c: iio",
@@ -4581,7 +4823,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "Eb: V6",
@@ -4596,7 +4839,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "c: VII6",
@@ -4611,7 +4855,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P058"
@@ -4641,7 +4886,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "C: V",
@@ -4656,7 +4902,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "key"
    }
   ],
   "name": "P059"
@@ -4686,7 +4933,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "g: V",
@@ -4701,7 +4949,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "key"
    }
   ],
   "name": "P060"
@@ -4731,7 +4980,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "bb: viiø65/VI",
@@ -4746,7 +4996,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    }
   ],
   "name": "P061"
@@ -4776,7 +5027,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "Ab: vi6",
@@ -4791,7 +5043,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "F: i6",
@@ -4806,7 +5059,8 @@
     "verdict": "T",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P062"
@@ -4836,7 +5090,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "Eb: I64",
@@ -4851,7 +5106,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Eb: I43",
@@ -4866,7 +5122,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Eb: iii6",
@@ -4881,7 +5138,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P063"
@@ -4911,7 +5169,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "Bb: iv64",
@@ -4926,7 +5185,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Bb: ii2",
@@ -4941,7 +5201,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P064"
@@ -4973,7 +5234,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "A: ii2",
@@ -4989,7 +5251,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "A: IV43",
@@ -5005,7 +5268,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "D: V",
@@ -5021,7 +5285,8 @@
     "exact": [
      true,
      false
-    ]
+    ],
+    "narrowed": "key"
    }
   ],
   "name": "P065"
@@ -5051,7 +5316,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "Bb: I2",
@@ -5066,7 +5332,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Bb: V65",
@@ -5081,7 +5348,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P066"
@@ -5111,7 +5379,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "C: iii6",
@@ -5126,7 +5395,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "G: IV43",
@@ -5141,7 +5411,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "C: V",
@@ -5156,7 +5427,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    }
   ],
   "name": "P067"
@@ -5186,7 +5458,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "C: viiø65",
@@ -5201,7 +5474,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "d: viiø65/VII",
@@ -5216,7 +5490,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "a: iio6",
@@ -5231,7 +5506,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "d: vio6",
@@ -5246,7 +5522,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P068"
@@ -5276,7 +5553,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "F: IV",
@@ -5291,7 +5569,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "moment"
    },
    {
     "label": "Bb: I",
@@ -5306,7 +5585,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "F: ii65",
@@ -5321,7 +5601,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P069"
@@ -5351,7 +5632,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "E: V65",
@@ -5366,7 +5648,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "open"
    },
    {
     "label": "A: viiø7/V",
@@ -5381,7 +5664,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "A: viio/V",
@@ -5396,7 +5680,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "E: I",
@@ -5411,7 +5696,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "moment"
    }
   ],
   "name": "P070"
@@ -5441,7 +5727,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "B: V64",
@@ -5456,7 +5743,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "B: V",
@@ -5471,7 +5759,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "F#: iii6",
@@ -5486,7 +5775,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P071"
@@ -5516,7 +5806,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "C: vi",
@@ -5531,7 +5822,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "A: i",
@@ -5546,7 +5838,8 @@
     "verdict": "T",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P072"
@@ -5576,7 +5869,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "g: III",
@@ -5591,7 +5885,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "Eb: V",
@@ -5606,7 +5901,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "d: VI",
@@ -5621,7 +5917,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P073"
@@ -5651,7 +5948,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "A: Ger43",
@@ -5666,7 +5964,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "a: Ger7",
@@ -5681,7 +5980,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "A: I",
@@ -5696,7 +5996,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "strong"
    },
    {
     "label": "a: V/V",
@@ -5711,7 +6012,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "a: viio64/V",
@@ -5726,7 +6028,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P074"
@@ -5756,7 +6059,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "Ab: IV6",
@@ -5771,7 +6075,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "f: i",
@@ -5786,7 +6091,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Ab: vi",
@@ -5801,7 +6107,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P075"
@@ -5831,7 +6138,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "F: ii",
@@ -5846,7 +6154,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "d: iv",
@@ -5861,7 +6170,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P076"
@@ -5891,7 +6201,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "cb: i",
@@ -5906,7 +6217,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "Gb: iv",
@@ -5921,7 +6233,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P077"
@@ -5951,7 +6264,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "C: ii64",
@@ -5966,7 +6280,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "d: i6",
@@ -5981,7 +6296,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "a: iiø43",
@@ -5996,7 +6312,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "d: viiø43/VII",
@@ -6011,7 +6328,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P078"
@@ -6041,7 +6359,8 @@
     "verdict": "T",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "A: V43",
@@ -6056,7 +6375,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P079"
@@ -6088,7 +6408,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "F: V43",
@@ -6104,7 +6425,8 @@
     "exact": [
      true,
      true
-    ]
+    ],
+    "narrowed": "moment"
    },
    {
     "label": "C: I64",
@@ -6120,7 +6442,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "F: IV43",
@@ -6136,7 +6459,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P080"
@@ -6168,7 +6492,8 @@
     "exact": [
      true,
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "A: viio7",
@@ -6184,7 +6509,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "A: V65",
@@ -6200,7 +6526,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "D: viio/V",
@@ -6216,7 +6543,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P081"
@@ -6246,7 +6574,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "A: ii",
@@ -6261,7 +6590,8 @@
     "verdict": "T",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "G: iii",
@@ -6276,7 +6606,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "D: vi7",
@@ -6291,7 +6622,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "a: ii",
@@ -6306,7 +6638,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P082"
@@ -6336,7 +6669,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "Eb: vi64",
@@ -6351,7 +6685,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "Eb: I6",
@@ -6366,7 +6701,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "g: VI6",
@@ -6381,7 +6717,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "g: i",
@@ -6396,7 +6733,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P083"
@@ -6426,7 +6764,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "A#: I",
@@ -6441,7 +6780,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "D#: V",
@@ -6456,7 +6796,8 @@
     "verdict": "R",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "g#: V64",
@@ -6471,7 +6812,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    }
   ],
   "name": "P084"
@@ -6501,7 +6843,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "D: IV",
@@ -6516,7 +6859,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "strong"
    }
   ],
   "name": "P085"
@@ -6546,7 +6890,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "c: III64",
@@ -6561,7 +6906,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "c: III",
@@ -6576,7 +6922,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "f: VII",
@@ -6591,7 +6938,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "f: VII64",
@@ -6606,7 +6954,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "f: V64/III",
@@ -6621,7 +6970,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P086"
@@ -6651,7 +7001,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "d: V64",
@@ -6666,7 +7017,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "d: V43",
@@ -6681,7 +7033,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "C: viio6/ii",
@@ -6696,7 +7049,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "C: V",
@@ -6711,7 +7065,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "C: V2",
@@ -6726,7 +7081,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P087"
@@ -6756,7 +7112,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "a: V/iv",
@@ -6771,7 +7128,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "A: I",
@@ -6786,7 +7144,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "d: III+6",
@@ -6801,7 +7160,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "G: V/V",
@@ -6816,7 +7176,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P088"
@@ -6846,7 +7207,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "Bb: I2",
@@ -6861,7 +7223,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Bb: I",
@@ -6876,7 +7239,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Bb: vi",
@@ -6891,7 +7255,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Bb: vi7",
@@ -6906,7 +7271,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "moment"
    }
   ],
   "name": "P089"
@@ -6936,7 +7302,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "Bb: V",
@@ -6951,7 +7318,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "g: V/III",
@@ -6966,7 +7334,8 @@
     "verdict": "T",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "G: bVII",
@@ -6981,7 +7350,8 @@
     "verdict": "T",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P090"
@@ -7011,7 +7381,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "Ab: IV64",
@@ -7026,7 +7397,8 @@
     "verdict": "R",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Ab: ii6",
@@ -7041,7 +7413,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Ab: ii64",
@@ -7056,7 +7429,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Ab: I64",
@@ -7071,7 +7445,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P091"
@@ -7101,7 +7476,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "f: IV43",
@@ -7116,7 +7492,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "F: V7",
@@ -7131,7 +7508,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "f: IV64",
@@ -7146,7 +7524,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "Bb: I64",
@@ -7161,7 +7540,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    }
   ],
   "name": "P092"
@@ -7191,7 +7571,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "b: III",
@@ -7206,7 +7587,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "b: iv2",
@@ -7221,7 +7603,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "D: ii2",
@@ -7236,7 +7619,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P093"
@@ -7268,7 +7652,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "Eb: iii64",
@@ -7284,7 +7669,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "Eb: I",
@@ -7300,7 +7686,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Eb: V",
@@ -7316,7 +7703,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P094"
@@ -7346,7 +7734,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "D: ii6",
@@ -7361,7 +7750,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "D: vi64",
@@ -7376,7 +7766,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "moment"
    },
    {
     "label": "D: viiø43",
@@ -7391,7 +7782,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "D: viio64",
@@ -7406,7 +7798,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "D: ii65",
@@ -7421,7 +7814,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "strong"
    }
   ],
   "name": "P095"
@@ -7451,7 +7845,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "f: VI",
@@ -7466,7 +7861,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    }
   ],
   "name": "P096"
@@ -7498,7 +7894,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "f#: i",
@@ -7514,7 +7911,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "f#: Ger43",
@@ -7530,7 +7928,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "A: IV65",
@@ -7546,7 +7945,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P097"
@@ -7578,7 +7978,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "F: I6",
@@ -7594,7 +7995,8 @@
     "exact": [
      true,
      true
-    ]
+    ],
+    "narrowed": "strong"
    },
    {
     "label": "F: IV2",
@@ -7610,7 +8012,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "C: ii64",
@@ -7626,7 +8029,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "d: III6",
@@ -7642,7 +8046,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "key"
    }
   ],
   "name": "P098"
@@ -7674,7 +8079,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "C: V43/V",
@@ -7690,7 +8096,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "open"
    },
    {
     "label": "G: viio6",
@@ -7706,7 +8113,8 @@
     "exact": [
      true,
      true
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "G: I6",
@@ -7722,7 +8130,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "G: I64",
@@ -7738,7 +8147,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P099"
@@ -7768,7 +8178,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "C: V43/IV",
@@ -7783,7 +8194,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Bb: I",
@@ -7798,7 +8210,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "C: v",
@@ -7813,7 +8226,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "F: ii",
@@ -7828,7 +8242,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    }
   ],
   "name": "P100"
@@ -7858,7 +8273,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "E: IV",
@@ -7873,7 +8289,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "A: vi65",
@@ -7888,7 +8305,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P101"
@@ -7918,7 +8336,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "c: V43/VII",
@@ -7933,7 +8352,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "g: viio64",
@@ -7948,7 +8368,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "G: iv",
@@ -7963,7 +8384,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    }
   ],
   "name": "P102"
@@ -7993,7 +8415,8 @@
     "verdict": "T",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "Bb: ii",
@@ -8008,7 +8431,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "g: iv",
@@ -8023,7 +8447,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "c: V43/VII",
@@ -8038,7 +8463,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "c: viio6/VII",
@@ -8053,7 +8479,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "c: i7",
@@ -8068,7 +8495,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "moment"
    }
   ],
   "name": "P103"
@@ -8098,7 +8526,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "F: IV",
@@ -8113,7 +8542,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "d: iv",
@@ -8128,7 +8558,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "d: VI7",
@@ -8143,7 +8574,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "d: iiø65",
@@ -8158,7 +8590,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "d: VI6",
@@ -8173,7 +8606,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "strong"
    }
   ],
   "name": "P104"
@@ -8203,7 +8637,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "g: i",
@@ -8218,7 +8653,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "strong"
    },
    {
     "label": "d: iv6",
@@ -8233,7 +8669,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "g: i7",
@@ -8248,7 +8685,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Bb: vi",
@@ -8263,7 +8701,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    }
   ],
   "name": "P105"
@@ -8293,7 +8732,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "Eb: I64",
@@ -8308,7 +8748,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Eb: iii6",
@@ -8323,7 +8764,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Eb: V7",
@@ -8338,7 +8780,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "strong"
    },
    {
     "label": "eb: V7",
@@ -8353,7 +8796,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "g: V7/VI",
@@ -8368,7 +8812,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "Eb: vi2",
@@ -8383,7 +8828,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "moment"
    }
   ],
   "name": "P106"
@@ -8415,7 +8861,8 @@
     "exact": [
      true,
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "D: vi64",
@@ -8431,7 +8878,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "A: ii",
@@ -8447,7 +8895,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "D: I6",
@@ -8463,7 +8912,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P107"
@@ -8493,7 +8943,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "D: I64",
@@ -8508,7 +8959,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "b: i",
@@ -8523,7 +8975,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "strong"
    }
   ],
   "name": "P108"
@@ -8553,7 +9006,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "A: vi64",
@@ -8568,7 +9022,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "A: IV7",
@@ -8583,7 +9038,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "A: I6",
@@ -8598,7 +9054,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P109"
@@ -8628,7 +9085,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "f: v",
@@ -8643,7 +9101,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "Eb: vi",
@@ -8658,7 +9117,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "C: i",
@@ -8673,7 +9133,8 @@
     "verdict": "T",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P110"
@@ -8705,7 +9166,8 @@
     "exact": [
      true,
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "Bb: V64",
@@ -8721,7 +9183,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Bb: V",
@@ -8737,7 +9200,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "key"
    }
   ],
   "name": "P111"
@@ -8769,7 +9233,8 @@
     "exact": [
      true,
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "c: i7",
@@ -8785,7 +9250,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P112"
@@ -8817,7 +9283,8 @@
     "exact": [
      true,
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "F: iii43",
@@ -8833,7 +9300,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "C: vi64",
@@ -8849,7 +9317,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "F: V6",
@@ -8865,7 +9334,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "C: I65",
@@ -8881,7 +9351,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "moment"
    },
    {
     "label": "F: V43/V",
@@ -8897,7 +9368,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P113"
@@ -8927,7 +9399,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "Bb: V7",
@@ -8942,7 +9415,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "c: IV",
@@ -8957,7 +9431,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "F: I",
@@ -8972,7 +9447,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Bb: I64",
@@ -8987,7 +9463,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P114"
@@ -9017,7 +9494,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "B: V",
@@ -9032,7 +9510,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "moment"
    }
   ],
   "name": "P115"
@@ -9062,7 +9541,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "D: I7",
@@ -9077,7 +9557,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "f#: i64",
@@ -9092,7 +9573,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "D: iii64",
@@ -9107,7 +9589,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P116"
@@ -9139,7 +9622,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "C: V7/ii",
@@ -9155,7 +9639,8 @@
     "exact": [
      true,
      true
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "C: V/ii",
@@ -9171,7 +9656,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "D: V",
@@ -9187,7 +9673,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "moment"
    }
   ],
   "name": "P117"
@@ -9217,7 +9704,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "G: vi",
@@ -9232,7 +9720,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "e: VI6",
@@ -9247,7 +9736,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "e: VI65",
@@ -9262,7 +9752,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P118"
@@ -9292,7 +9783,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "C: ii",
@@ -9307,7 +9799,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "F: V43/V",
@@ -9322,7 +9815,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "C: V43",
@@ -9337,7 +9831,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "open"
    },
    {
     "label": "C: I",
@@ -9352,7 +9847,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "strong"
    }
   ],
   "name": "P119"
@@ -9382,7 +9878,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "F: V65",
@@ -9397,7 +9894,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "F: vi65",
@@ -9412,7 +9910,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "f: V7",
@@ -9427,7 +9926,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P120"
@@ -9457,7 +9957,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "G: I+64",
@@ -9472,7 +9973,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "C: V/iii",
@@ -9487,7 +9989,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "C: V+64",
@@ -9502,7 +10005,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P121"
@@ -9532,7 +10036,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "b: V7",
@@ -9547,7 +10052,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "E: V/V",
@@ -9562,7 +10068,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "b: V",
@@ -9577,7 +10084,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P122"
@@ -9607,7 +10115,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "G: V7",
@@ -9622,7 +10131,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "moment"
    },
    {
     "label": "D: IV64",
@@ -9637,7 +10147,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "D: vi6",
@@ -9652,7 +10163,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "g: V7",
@@ -9667,7 +10179,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P123"
@@ -9697,7 +10210,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "f: IV43",
@@ -9712,7 +10226,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "strong"
    },
    {
     "label": "Eb: V43",
@@ -9727,7 +10242,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "f: i",
@@ -9742,7 +10258,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Ab: vi",
@@ -9757,7 +10274,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "f: viiø65/VII",
@@ -9772,7 +10290,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P124"
@@ -9802,7 +10321,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "Ab: V65",
@@ -9817,7 +10337,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "open"
    },
    {
     "label": "Db: viio/V",
@@ -9832,7 +10353,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "Ab: ii2",
@@ -9847,7 +10369,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Eb: I6",
@@ -9862,7 +10385,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P125"
@@ -9892,7 +10416,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "A: V7",
@@ -9907,7 +10432,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "f#: VII7",
@@ -9922,7 +10448,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "D: V",
@@ -9937,7 +10464,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "A: I",
@@ -9952,7 +10480,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "moment"
    }
   ],
   "name": "P126"
@@ -9982,7 +10511,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "D: V7",
@@ -9997,7 +10527,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "D: iio64",
@@ -10012,7 +10543,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P127"
@@ -10042,7 +10574,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "D: I",
@@ -10057,7 +10590,8 @@
     "verdict": "T",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "A: IV",
@@ -10072,7 +10606,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    }
   ],
   "name": "P128"
@@ -10104,7 +10639,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "D: vi",
@@ -10120,7 +10656,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "strong"
    },
    {
     "label": "G: I6",
@@ -10136,7 +10673,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "e: i43",
@@ -10152,7 +10690,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "e: i65",
@@ -10168,7 +10707,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "D: ii43",
@@ -10184,7 +10724,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "moment"
    },
    {
     "label": "D: ii65",
@@ -10200,7 +10741,8 @@
     "exact": [
      true,
      true
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P129"
@@ -10230,7 +10772,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    }
   ],
   "name": "P130"
@@ -10260,7 +10803,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "bb: V43/VII",
@@ -10275,7 +10819,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "Ab: V64",
@@ -10290,7 +10835,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Ab: viio6",
@@ -10305,7 +10851,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P131"
@@ -10335,7 +10882,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "a: viio6",
@@ -10350,7 +10898,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "strong"
    },
    {
     "label": "A: viio6",
@@ -10365,7 +10914,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "d: viio65/V",
@@ -10380,7 +10930,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "d: V43/V",
@@ -10395,7 +10946,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P132"
@@ -10427,7 +10979,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "g: V64/III",
@@ -10443,7 +10996,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Bb: I65",
@@ -10459,7 +11013,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "d: i2",
@@ -10475,7 +11030,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "Bb: iii2",
@@ -10491,7 +11047,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "moment"
    }
   ],
   "name": "P133"
@@ -10521,7 +11078,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "g: VI6",
@@ -10536,7 +11094,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "moment"
    },
    {
     "label": "g: iv43",
@@ -10551,7 +11110,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "g: iv64",
@@ -10566,7 +11126,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "g: VI65",
@@ -10581,7 +11142,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P134"
@@ -10611,7 +11173,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "G: I",
@@ -10626,7 +11189,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "D: vi64",
@@ -10641,7 +11205,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "b: i64",
@@ -10656,7 +11221,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "D: I6",
@@ -10671,7 +11237,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P135"
@@ -10701,7 +11268,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "C: vi65",
@@ -10716,7 +11284,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Eb: V/ii",
@@ -10731,7 +11300,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "C: I",
@@ -10746,7 +11316,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "F: V",
@@ -10761,7 +11332,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "moment"
    }
   ],
   "name": "P136"
@@ -10793,7 +11365,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "d: viio2",
@@ -10809,7 +11382,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "F: ii6",
@@ -10825,7 +11399,8 @@
     "exact": [
      true,
      true
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P137"
@@ -10855,7 +11430,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "a: i64",
@@ -10870,7 +11446,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "strong"
    },
    {
     "label": "a: III+6",
@@ -10885,7 +11462,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "a: V7",
@@ -10900,7 +11478,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P138"
@@ -10930,7 +11509,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "Ab: V2",
@@ -10945,7 +11525,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "open"
    }
   ],
   "name": "P139"
@@ -10975,7 +11556,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "eb: V/iv",
@@ -10990,7 +11572,8 @@
     "verdict": "T",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "ab: V",
@@ -11005,7 +11588,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    }
   ],
   "name": "P140"
@@ -11037,7 +11621,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "C: viio/ii",
@@ -11053,7 +11638,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "F: viio64",
@@ -11069,7 +11655,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "F: viio/vi",
@@ -11085,7 +11672,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "strong"
    },
    {
     "label": "F: V43/vi",
@@ -11101,7 +11689,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "open"
    }
   ],
   "name": "P141"
@@ -11133,7 +11722,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "A: I64",
@@ -11149,7 +11739,8 @@
     "exact": [
      true,
      true
-    ]
+    ],
+    "narrowed": "strong"
    },
    {
     "label": "D: V6",
@@ -11165,7 +11756,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "D: V64",
@@ -11181,7 +11773,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P142"
@@ -11211,7 +11804,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "A: ii6",
@@ -11226,7 +11820,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "D: vi6",
@@ -11241,7 +11836,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    }
   ],
   "name": "P143"
@@ -11271,7 +11867,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "g: V/iv",
@@ -11286,7 +11883,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "c: V7",
@@ -11301,7 +11899,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P144"
@@ -11333,7 +11932,8 @@
     "exact": [
      true,
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "Ab: iii",
@@ -11349,7 +11949,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "Eb: vi",
@@ -11365,7 +11966,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "C: i",
@@ -11381,7 +11983,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P145"
@@ -11413,7 +12016,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "C: iii6",
@@ -11429,7 +12033,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "C: iii65",
@@ -11445,7 +12050,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "C: I43",
@@ -11461,7 +12067,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P146"
@@ -11491,7 +12098,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "A: I",
@@ -11506,7 +12114,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "strong"
    },
    {
     "label": "E: IV",
@@ -11521,7 +12130,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "e: IV6",
@@ -11536,7 +12146,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "e: IV",
@@ -11551,7 +12162,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P147"
@@ -11581,7 +12193,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "G: ii",
@@ -11596,7 +12209,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "G: V65/IV",
@@ -11611,7 +12225,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "G: viio/IV",
@@ -11626,7 +12241,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "F: viio/V",
@@ -11641,7 +12257,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "G: iii7",
@@ -11656,7 +12273,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P148"
@@ -11688,7 +12306,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "D: V7/V",
@@ -11704,7 +12323,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "open"
    },
    {
     "label": "A: vi",
@@ -11720,7 +12340,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "A: V",
@@ -11736,7 +12357,8 @@
     "exact": [
      true,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "D: viio/V",
@@ -11752,7 +12374,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "key"
    }
   ],
   "name": "P149"
@@ -11782,7 +12405,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "F: I6",
@@ -11797,7 +12421,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "F: I65",
@@ -11812,7 +12437,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "F: iii7",
@@ -11827,7 +12453,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P150"
@@ -11857,7 +12484,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "Bb: vi",
@@ -11872,7 +12500,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "F: ii",
@@ -11887,7 +12516,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "G: i",
@@ -11902,7 +12532,8 @@
     "verdict": "T",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P151"
@@ -11932,7 +12563,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "A: V",
@@ -11947,7 +12579,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "c#: III",
@@ -11962,7 +12595,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P152"
@@ -11992,7 +12626,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "Gb: V7/vi",
@@ -12007,7 +12642,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "Eb: V",
@@ -12022,7 +12658,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "eb: V",
@@ -12037,7 +12674,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P153"
@@ -12067,7 +12705,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "c: VII65",
@@ -12082,7 +12721,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Eb: V6",
@@ -12097,7 +12737,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "eb: V65",
@@ -12112,7 +12753,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "eb: V7",
@@ -12127,7 +12769,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "f: IV7",
@@ -12142,7 +12785,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "c: VII6",
@@ -12157,7 +12801,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "moment"
    }
   ],
   "name": "P154"
@@ -12187,7 +12832,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "f: It6",
@@ -12202,7 +12848,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "moment"
    },
    {
     "label": "f: Ger65",
@@ -12217,7 +12864,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "strong"
    },
    {
     "label": "f: VI",
@@ -12232,7 +12880,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "bb: i6",
@@ -12247,7 +12896,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P155"
@@ -12277,7 +12927,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "A: iii64",
@@ -12292,7 +12943,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "A: V6",
@@ -12307,7 +12959,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "moment"
    },
    {
     "label": "A: I7",
@@ -12322,7 +12975,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "E: IV2",
@@ -12337,7 +12991,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P156"
@@ -12369,7 +13024,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "c: V2",
@@ -12385,7 +13041,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "c: V43",
@@ -12401,7 +13058,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "c: iio6",
@@ -12417,7 +13075,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P157"
@@ -12449,7 +13108,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "D: vi",
@@ -12465,7 +13125,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "D: vi7",
@@ -12481,7 +13142,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P158"
@@ -12511,7 +13173,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "Eb: V",
@@ -12526,7 +13189,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "f: IV",
@@ -12541,7 +13205,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "C: bVII",
@@ -12556,7 +13221,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "c: i",
@@ -12571,7 +13237,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P159"
@@ -12601,7 +13268,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "b: VI6",
@@ -12616,7 +13284,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "b: V7/III",
@@ -12631,7 +13300,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "D: vi",
@@ -12646,7 +13316,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "D: V7",
@@ -12661,7 +13332,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "D: V",
@@ -12676,7 +13348,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "strong"
    }
   ],
   "name": "P160"
@@ -12706,7 +13379,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "d: V7",
@@ -12721,7 +13395,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "A: V7/IV",
@@ -12736,7 +13411,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "d: i64",
@@ -12751,7 +13427,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P161"
@@ -12781,7 +13458,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "F: I",
@@ -12796,7 +13474,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "F: iii2",
@@ -12811,7 +13490,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "F: iii",
@@ -12826,7 +13506,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "F: ii",
@@ -12841,7 +13522,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "strong"
    }
   ],
   "name": "P162"
@@ -12871,7 +13553,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "Ab: vi2",
@@ -12886,7 +13569,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "Eb: viio",
@@ -12901,7 +13585,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "f: vio",
@@ -12916,7 +13601,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "f: i2",
@@ -12931,7 +13617,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "strong"
    }
   ],
   "name": "P163"
@@ -12961,7 +13648,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "g: V",
@@ -12976,7 +13664,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "g: iio6",
@@ -12991,7 +13680,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "g: iiø65",
@@ -13006,7 +13696,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P164"
@@ -13036,7 +13727,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "D: V7",
@@ -13051,7 +13743,8 @@
     "verdict": "T",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "D: V65",
@@ -13066,7 +13759,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "A: V7/IV",
@@ -13081,7 +13775,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "D: viiø2",
@@ -13096,7 +13791,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "d: V",
@@ -13111,7 +13807,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "moment"
    }
   ],
   "name": "P165"
@@ -13141,7 +13838,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "f: Fr43",
@@ -13156,7 +13854,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "f: i43",
@@ -13171,7 +13870,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "f: V",
@@ -13186,7 +13886,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "strong"
    },
    {
     "label": "f: V7",
@@ -13201,7 +13902,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P166"
@@ -13231,7 +13933,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "C: V43",
@@ -13246,7 +13949,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "F: V64/V",
@@ -13261,7 +13965,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "d: vio6",
@@ -13276,7 +13981,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "F: I",
@@ -13291,7 +13997,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P167"
@@ -13321,7 +14028,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "g: III+6",
@@ -13336,7 +14044,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "g: i64",
@@ -13351,7 +14060,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P168"
@@ -13383,7 +14093,8 @@
     "exact": [
      true,
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "C: V64",
@@ -13399,7 +14110,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "C: viio6",
@@ -13415,7 +14127,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "C: viiø65",
@@ -13431,7 +14144,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "C: V",
@@ -13447,7 +14161,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "moment"
    }
   ],
   "name": "P169"
@@ -13479,7 +14194,8 @@
     "exact": [
      true,
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "Bb: V6",
@@ -13495,7 +14211,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Bb: V65",
@@ -13511,7 +14228,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P170"
@@ -13541,7 +14259,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "Eb: IV2",
@@ -13556,7 +14275,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "c: i43",
@@ -13571,7 +14291,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "c: VI2",
@@ -13586,7 +14307,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "strong"
    }
   ],
   "name": "P171"
@@ -13616,7 +14338,8 @@
     "verdict": "T",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "b: V65",
@@ -13631,7 +14354,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "B: V6",
@@ -13646,7 +14370,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "g#: VII6",
@@ -13661,7 +14386,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "b: viio",
@@ -13676,7 +14402,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P172"
@@ -13706,7 +14433,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "g: V7",
@@ -13721,7 +14449,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "g: V",
@@ -13736,7 +14465,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P173"
@@ -13768,7 +14498,8 @@
     "exact": [
      true,
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "D: IV64",
@@ -13784,7 +14515,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "strong"
    },
    {
     "label": "D: vi6",
@@ -13800,7 +14532,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "G: iii65",
@@ -13816,7 +14549,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "b: i6",
@@ -13832,7 +14566,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P174"
@@ -13862,7 +14597,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "C: vi6",
@@ -13877,7 +14613,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "d: VII",
@@ -13892,7 +14629,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "C: vi65",
@@ -13907,7 +14645,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P175"
@@ -13937,7 +14676,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "b: III+",
@@ -13952,7 +14692,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "moment"
    },
    {
     "label": "A: IV+",
@@ -13967,7 +14708,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "b: i65",
@@ -13982,7 +14724,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P176"
@@ -14012,7 +14755,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "a: v64",
@@ -14027,7 +14771,8 @@
     "verdict": "T",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "e: i43",
@@ -14042,7 +14787,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P177"
@@ -14072,7 +14818,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "B: V",
@@ -14087,7 +14834,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "d#: i6",
@@ -14102,7 +14850,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "F#: I",
@@ -14117,7 +14866,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "strong"
    }
   ],
   "name": "P178"
@@ -14149,7 +14899,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "c: viio/VII",
@@ -14165,7 +14916,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Bb: V43/vi",
@@ -14181,7 +14933,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "c: viio7/VII",
@@ -14197,7 +14950,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "f: viio6/VI",
@@ -14213,7 +14967,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "strong"
    },
    {
     "label": "f: V43/VI",
@@ -14229,7 +14984,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "open"
    }
   ],
   "name": "P179"
@@ -14259,7 +15015,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "f#: V",
@@ -14274,7 +15031,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "key"
    }
   ],
   "name": "P180"
@@ -14306,7 +15064,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "Bb: ii6",
@@ -14322,7 +15081,8 @@
     "exact": [
      false,
      true
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "Eb: V64/V",
@@ -14338,7 +15098,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Eb: V2/V",
@@ -14354,7 +15115,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P181"
@@ -14384,7 +15146,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "E: V65",
@@ -14399,7 +15162,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "strong"
    },
    {
     "label": "B: I6",
@@ -14414,7 +15178,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "E: iii43",
@@ -14429,7 +15194,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P182"
@@ -14459,7 +15225,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "Eb: V7",
@@ -14474,7 +15241,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Eb: I64",
@@ -14489,7 +15257,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Bb: vi65",
@@ -14504,7 +15273,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Eb: iii65",
@@ -14519,7 +15289,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "moment"
    }
   ],
   "name": "P183"
@@ -14549,7 +15320,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "g: iv43",
@@ -14564,7 +15336,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "g: VI65",
@@ -14579,7 +15352,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P184"
@@ -14609,7 +15383,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "a: v",
@@ -14624,7 +15399,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "a: III65",
@@ -14639,7 +15415,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "F: V6",
@@ -14654,7 +15431,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "d: V6/III",
@@ -14669,7 +15447,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    }
   ],
   "name": "P185"
@@ -14699,7 +15478,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "C: iio6",
@@ -14714,7 +15494,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Eb: V43",
@@ -14729,7 +15510,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "c: iv",
@@ -14744,7 +15526,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "c: iv7",
@@ -14759,7 +15542,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P186"
@@ -14789,7 +15573,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "F: IV",
@@ -14804,7 +15589,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "key"
    }
   ],
   "name": "P187"
@@ -14834,7 +15620,8 @@
     "verdict": "T",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "C: V",
@@ -14849,7 +15636,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "C: V7",
@@ -14864,7 +15652,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "c: V",
@@ -14879,7 +15668,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "strong"
    }
   ],
   "name": "P188"
@@ -14909,7 +15699,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "a: V7",
@@ -14924,7 +15715,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "C: V/vi",
@@ -14939,7 +15731,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "e: V/iv",
@@ -14954,7 +15747,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "A: V7",
@@ -14969,7 +15763,8 @@
     "verdict": "T",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P189"
@@ -14999,7 +15794,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "c: V7/iv",
@@ -15014,7 +15810,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "Eb: IV6",
@@ -15029,7 +15826,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "f: III6",
@@ -15044,7 +15842,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "moment"
    },
    {
     "label": "Eb: IV65",
@@ -15059,7 +15858,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Ab: I65",
@@ -15074,7 +15874,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "f: III65",
@@ -15089,7 +15890,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P190"
@@ -15121,7 +15923,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "C: viiø2/V",
@@ -15137,7 +15940,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "strong"
    },
    {
     "label": "C: V2/V",
@@ -15153,7 +15957,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "C: vi64",
@@ -15169,7 +15974,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "C: I6",
@@ -15185,7 +15991,8 @@
     "exact": [
      true,
      false
-    ]
+    ],
+    "narrowed": "moment"
    }
   ],
   "name": "P191"
@@ -15215,7 +16022,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    }
   ],
   "name": "P192"
@@ -15245,7 +16053,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "d: iv64",
@@ -15260,7 +16069,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "g: viiø2/VII",
@@ -15275,7 +16085,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "g: III65",
@@ -15290,7 +16101,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "moment"
    }
   ],
   "name": "P193"
@@ -15320,7 +16132,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "D: I64",
@@ -15335,7 +16148,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "strong"
    },
    {
     "label": "A: IV64",
@@ -15350,7 +16164,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "G: V64",
@@ -15365,7 +16180,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P194"
@@ -15395,7 +16211,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "c: iiø2",
@@ -15410,7 +16227,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "strong"
    },
    {
     "label": "Eb: viiø2",
@@ -15425,7 +16243,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "f: v",
@@ -15440,7 +16259,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "f: i64",
@@ -15455,7 +16275,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    }
   ],
   "name": "P195"
@@ -15485,7 +16306,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "g#: V/III",
@@ -15500,7 +16322,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "c#: IV",
@@ -15515,7 +16338,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    }
   ],
   "name": "P196"
@@ -15545,7 +16369,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "Bb: iii",
@@ -15560,7 +16385,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "g: v",
@@ -15575,7 +16401,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "c: ii",
@@ -15590,7 +16417,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Bb: I6",
@@ -15605,7 +16433,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P197"
@@ -15637,7 +16466,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "G: I6",
@@ -15653,7 +16483,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "Bb: V6/ii",
@@ -15669,7 +16500,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P198"
@@ -15699,7 +16531,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "Bb: vi",
@@ -15714,7 +16547,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "G: i",
@@ -15729,7 +16563,8 @@
     "verdict": "T",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "g: i7",
@@ -15744,7 +16579,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P199"
@@ -15776,7 +16612,8 @@
     "exact": [
      true,
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "e: IV7",
@@ -15792,7 +16629,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "D: V",
@@ -15808,7 +16646,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P200"
@@ -15838,7 +16677,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "Bb: vi43",
@@ -15853,7 +16693,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "d: iv43",
@@ -15868,7 +16709,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Bb: I6",
@@ -15883,7 +16725,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "strong"
    },
    {
     "label": "F: IV65",
@@ -15898,7 +16741,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P201"
@@ -15928,7 +16772,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "c: VI",
@@ -15943,7 +16788,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Eb: IV",
@@ -15958,7 +16804,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P202"
@@ -15988,7 +16835,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "F: ii2",
@@ -16003,7 +16851,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "F: V43",
@@ -16018,7 +16867,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P203"
@@ -16048,7 +16898,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "Bb: V",
@@ -16063,7 +16914,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "g: VII",
@@ -16078,7 +16930,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "Bb: I43",
@@ -16093,7 +16946,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "F: IV43",
@@ -16108,7 +16962,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P204"
@@ -16138,7 +16993,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "E: viio2/V",
@@ -16153,7 +17009,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "A: viio2/ii",
@@ -16168,7 +17025,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "E: V/V",
@@ -16183,7 +17041,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "A: V2/IV",
@@ -16198,7 +17057,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P205"
@@ -16228,7 +17088,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "B: IV6",
@@ -16243,7 +17104,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P206"
@@ -16273,7 +17135,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "E: vi",
@@ -16288,7 +17151,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "strong"
    },
    {
     "label": "c#: viio64/VII",
@@ -16303,7 +17167,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "E: viio6/V",
@@ -16318,7 +17183,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P207"
@@ -16348,7 +17214,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "D: vi6",
@@ -16363,7 +17230,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "A: IV",
@@ -16378,7 +17246,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P208"
@@ -16408,7 +17277,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "C: iii6",
@@ -16423,7 +17293,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "strong"
    },
    {
     "label": "D: bVII",
@@ -16438,7 +17309,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "C: I7",
@@ -16453,7 +17325,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P209"
@@ -16483,7 +17356,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "A: vi64",
@@ -16498,7 +17372,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "D: V6",
@@ -16513,7 +17388,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "A: IV",
@@ -16528,7 +17404,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "strong"
    }
   ],
   "name": "P210"
@@ -16558,7 +17435,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "C: viio2",
@@ -16573,7 +17451,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "c: viio2",
@@ -16588,7 +17467,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P211"
@@ -16618,7 +17498,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "F: V7/IV",
@@ -16633,7 +17514,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "strong"
    },
    {
     "label": "Bb: V",
@@ -16648,7 +17530,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "F: I",
@@ -16663,7 +17546,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P212"
@@ -16693,7 +17577,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "a: III",
@@ -16708,7 +17593,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "F: V",
@@ -16723,7 +17609,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P213"
@@ -16753,7 +17640,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "f: viio65/V",
@@ -16768,7 +17656,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "G: viio65/IV",
@@ -16783,7 +17672,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "C: iio",
@@ -16798,7 +17688,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "d: i",
@@ -16813,7 +17704,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "C: viio6",
@@ -16828,7 +17720,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "moment"
    }
   ],
   "name": "P214"
@@ -16858,7 +17751,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "eb: V7",
@@ -16873,7 +17767,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "eb: III+6",
@@ -16888,7 +17783,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "eb: V",
@@ -16903,7 +17799,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P215"
@@ -16933,7 +17830,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "D: V65",
@@ -16948,7 +17846,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "D: I7",
@@ -16963,7 +17862,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P216"
@@ -16993,7 +17893,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "g: IV6",
@@ -17008,7 +17909,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "C: I65",
@@ -17023,7 +17925,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "a: i43",
@@ -17038,7 +17941,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "d: v6",
@@ -17053,7 +17957,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    }
   ],
   "name": "P217"
@@ -17083,7 +17988,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "A: I",
@@ -17098,7 +18004,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "F: I+6",
@@ -17113,7 +18020,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "F: vi64",
@@ -17128,7 +18036,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "a: V/iv",
@@ -17143,7 +18052,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "strong"
    },
    {
     "label": "F: V/vi",
@@ -17158,7 +18068,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    }
   ],
   "name": "P218"
@@ -17188,7 +18099,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "A: ii",
@@ -17203,7 +18115,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "left key"
    }
   ],
   "name": "P219"
@@ -17233,7 +18146,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "C: V43/V",
@@ -17248,7 +18162,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "C: vi6",
@@ -17263,7 +18178,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "a: V7",
@@ -17278,7 +18194,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P220"
@@ -17308,7 +18225,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "d: V7",
@@ -17323,7 +18241,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "g: V/V",
@@ -17338,7 +18257,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "g: V64",
@@ -17353,7 +18273,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "g: ii",
@@ -17368,7 +18289,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P221"
@@ -17398,7 +18320,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "Ab: I64",
@@ -17413,7 +18336,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "strong"
    },
    {
     "label": "Ab: V",
@@ -17428,7 +18352,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Ab: viio64",
@@ -17443,7 +18368,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P222"
@@ -17473,7 +18399,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "c: viio6",
@@ -17488,7 +18415,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "c: V64",
@@ -17503,7 +18431,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P223"
@@ -17533,7 +18462,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "Cb: V6",
@@ -17548,7 +18478,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Gb: I",
@@ -17563,7 +18494,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "Gb: I6",
@@ -17578,7 +18510,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P224"
@@ -17608,7 +18541,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "E: V7/IV",
@@ -17623,7 +18557,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "E: viio/IV",
@@ -17638,7 +18573,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "A: V",
@@ -17653,7 +18589,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P225"
@@ -17683,7 +18620,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "Ab: vi",
@@ -17698,7 +18636,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "f: i65",
@@ -17713,7 +18652,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Ab: I",
@@ -17728,7 +18668,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "c: iv6",
@@ -17743,7 +18684,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "Ab: vi6",
@@ -17758,7 +18700,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    }
   ],
   "name": "P226"
@@ -17788,7 +18731,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "Bb: viio64",
@@ -17803,7 +18747,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Bb: V2",
@@ -17818,7 +18763,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P227"
@@ -17848,7 +18794,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "g: V/iv",
@@ -17863,7 +18810,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    }
   ],
   "name": "P228"
@@ -17895,7 +18843,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "A: V",
@@ -17911,7 +18860,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "A: viio",
@@ -17927,7 +18877,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "D: V6/V",
@@ -17943,7 +18894,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "A: V6",
@@ -17959,7 +18911,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "strong"
    }
   ],
   "name": "P229"
@@ -17989,7 +18942,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "Bb: viio6",
@@ -18004,7 +18958,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Bb: V43",
@@ -18019,7 +18974,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Eb: vi",
@@ -18034,7 +18990,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    }
   ],
   "name": "P230"
@@ -18066,7 +19023,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "A: i6",
@@ -18082,7 +19040,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "a: i",
@@ -18098,7 +19057,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "c#: V",
@@ -18114,7 +19074,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "A: I",
@@ -18130,7 +19091,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "strong"
    }
   ],
   "name": "P231"
@@ -18160,7 +19122,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "d: i",
@@ -18175,7 +19138,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "strong"
    },
    {
     "label": "c: ii65",
@@ -18190,7 +19154,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "d: V2/VII",
@@ -18205,7 +19170,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "F: vi6",
@@ -18220,7 +19186,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "c: ii",
@@ -18235,7 +19202,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "F: vi65",
@@ -18250,7 +19218,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P232"
@@ -18282,7 +19251,8 @@
     "exact": [
      true,
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "g: V65",
@@ -18298,7 +19268,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "g: V6",
@@ -18314,7 +19285,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "g: viiø7",
@@ -18330,7 +19302,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "F: viio/ii",
@@ -18346,7 +19319,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P233"
@@ -18376,7 +19350,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "g: III",
@@ -18391,7 +19366,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "c: V/III",
@@ -18406,7 +19382,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "c: VII",
@@ -18421,7 +19398,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P234"
@@ -18451,7 +19429,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "Db: V6",
@@ -18466,7 +19445,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "Ab: ii7",
@@ -18481,7 +19461,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Db: vi7",
@@ -18496,7 +19477,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P235"
@@ -18526,7 +19508,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "F: vi64",
@@ -18541,7 +19524,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "C: ii64",
@@ -18556,7 +19540,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "F: V/vi",
@@ -18571,7 +19556,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    }
   ],
   "name": "P236"
@@ -18601,7 +19587,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "d: ii6",
@@ -18616,7 +19603,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "C: vi2",
@@ -18631,7 +19619,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "a: i2",
@@ -18646,7 +19635,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P237"
@@ -18676,7 +19666,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "C: I6",
@@ -18691,7 +19682,8 @@
     "verdict": "T",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "Eb: V7/ii",
@@ -18706,7 +19698,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "c: V6/iv",
@@ -18721,7 +19714,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "strong"
    },
    {
     "label": "C: V",
@@ -18736,7 +19730,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Bb: V6/V",
@@ -18751,7 +19746,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "F: V6",
@@ -18766,7 +19762,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    }
   ],
   "name": "P238"
@@ -18798,7 +19795,8 @@
     "exact": [
      true,
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "f: VII43",
@@ -18814,7 +19812,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "f: iv7",
@@ -18830,7 +19829,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Ab: iii2",
@@ -18846,7 +19846,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P239"
@@ -18876,7 +19877,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "F: viiø65",
@@ -18891,7 +19893,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "moment"
    },
    {
     "label": "g: viio6/VII",
@@ -18906,7 +19909,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "F: V64",
@@ -18921,7 +19925,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "g: V43/VII",
@@ -18936,7 +19941,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "open"
    },
    {
     "label": "d: iiø65",
@@ -18951,7 +19957,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "g: i",
@@ -18966,7 +19973,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    }
   ],
   "name": "P240"
@@ -18996,7 +20004,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "F: V6",
@@ -19011,7 +20020,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "d: V6/III",
@@ -19026,7 +20036,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "d: i2",
@@ -19041,7 +20052,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "F: V",
@@ -19056,7 +20068,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "key"
    }
   ],
   "name": "P241"
@@ -19086,7 +20099,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "Bb: V",
@@ -19101,7 +20115,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "g: V/III",
@@ -19116,7 +20131,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "strong"
    },
    {
     "label": "g: iio64",
@@ -19131,7 +20147,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Bb: viio64",
@@ -19146,7 +20163,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P242"
@@ -19176,7 +20194,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "a: v64",
@@ -19191,7 +20210,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "C: I2",
@@ -19206,7 +20226,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "A: bIII2",
@@ -19221,7 +20242,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P243"
@@ -19253,7 +20275,8 @@
     "exact": [
      true,
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "A: I6",
@@ -19269,7 +20292,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "D: V65",
@@ -19285,7 +20309,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P244"
@@ -19315,7 +20340,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "c: iv64",
@@ -19330,7 +20356,8 @@
     "verdict": "R",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "f: viiø2/VII",
@@ -19345,7 +20372,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "f: V7",
@@ -19360,7 +20388,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P245"
@@ -19390,7 +20419,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "Eb: vi",
@@ -19405,7 +20435,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "C: i",
@@ -19420,7 +20451,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "c: ii2",
@@ -19435,7 +20467,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "F: v",
@@ -19450,7 +20483,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P246"
@@ -19480,7 +20514,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "f: VII",
@@ -19495,7 +20530,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "Ab: V",
@@ -19510,7 +20546,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "Eb: V65",
@@ -19525,7 +20562,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P247"
@@ -19557,7 +20595,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "d: viio64",
@@ -19573,7 +20612,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "F: V43",
@@ -19589,7 +20629,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "d: VI",
@@ -19605,7 +20646,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P248"
@@ -19635,7 +20677,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "G: V",
@@ -19650,7 +20693,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    }
   ],
   "name": "P249"
@@ -19680,7 +20724,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "a: v",
@@ -19695,7 +20740,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "E: i",
@@ -19710,7 +20756,8 @@
     "verdict": "T",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "G: I2",
@@ -19725,7 +20772,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P250"
@@ -19757,7 +20805,8 @@
     "exact": [
      true,
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "c: viio6",
@@ -19773,7 +20822,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "Eb: viio",
@@ -19789,7 +20839,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Bb: viio/IV",
@@ -19805,7 +20856,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Bb: viio6/ii",
@@ -19821,7 +20873,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "moment"
    }
   ],
   "name": "P251"
@@ -19851,7 +20904,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "C: I6",
@@ -19866,7 +20920,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "Eb: V65/vi",
@@ -19881,7 +20936,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "c: V65",
@@ -19896,7 +20952,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P252"
@@ -19926,7 +20983,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "F: I6",
@@ -19941,7 +20999,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "c: IV6",
@@ -19956,7 +21015,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "F: V/vi",
@@ -19971,7 +21031,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P253"
@@ -20001,7 +21062,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "a: V",
@@ -20016,7 +21078,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "strong"
    },
    {
     "label": "a: i64",
@@ -20031,7 +21094,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "a: III+6",
@@ -20046,7 +21110,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P254"
@@ -20076,7 +21141,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "B: I64",
@@ -20091,7 +21157,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "F#: vi6",
@@ -20106,7 +21173,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "F#: IV64",
@@ -20121,7 +21189,8 @@
     "verdict": "R",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "strong"
    },
    {
     "label": "F#: IV43",
@@ -20136,7 +21205,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "moment"
    }
   ],
   "name": "P255"
@@ -20168,7 +21238,8 @@
     "exact": [
      true,
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "D: iii6",
@@ -20184,7 +21255,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "D: vi2",
@@ -20200,7 +21272,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "D: I43",
@@ -20216,7 +21289,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P256"
@@ -20246,7 +21320,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "d: i",
@@ -20261,7 +21336,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "D: i",
@@ -20276,7 +21352,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P257"
@@ -20306,7 +21383,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "Eb: viio6",
@@ -20321,7 +21399,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "moment"
    },
    {
     "label": "Eb: V43",
@@ -20336,7 +21415,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "open"
    },
    {
     "label": "c: V64/III",
@@ -20351,7 +21431,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "c: iiø65",
@@ -20366,7 +21447,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Eb: ii7",
@@ -20381,7 +21463,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Eb: V64",
@@ -20396,7 +21479,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P258"
@@ -20426,7 +21510,8 @@
     "verdict": "T",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "c: V",
@@ -20441,7 +21526,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    }
   ],
   "name": "P259"
@@ -20471,7 +21557,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "f: V7",
@@ -20486,7 +21573,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "strong"
    },
    {
     "label": "F: V65",
@@ -20501,7 +21589,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "F: V",
@@ -20516,7 +21605,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "f: V6",
@@ -20531,7 +21621,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P260"
@@ -20561,7 +21652,8 @@
     "verdict": "T",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "G: V",
@@ -20576,7 +21668,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "d: V/iv",
@@ -20591,7 +21684,8 @@
     "verdict": "T",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "D: vi6",
@@ -20606,7 +21700,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "G: iii6",
@@ -20621,7 +21716,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P261"
@@ -20651,7 +21747,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "bb: V43",
@@ -20666,7 +21763,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Db: V43/vi",
@@ -20681,7 +21779,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Db: viio",
@@ -20696,7 +21795,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    }
   ],
   "name": "P262"
@@ -20726,7 +21826,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "d: ii6",
@@ -20741,7 +21842,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "moment"
    },
    {
     "label": "d: VI",
@@ -20756,7 +21858,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "d: III65",
@@ -20771,7 +21874,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "d: ii65",
@@ -20786,7 +21890,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P263"
@@ -20816,7 +21921,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "g: V2/III",
@@ -20831,7 +21937,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "Bb: viio64",
@@ -20846,7 +21953,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "g: VII",
@@ -20861,7 +21969,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P264"
@@ -20891,7 +22000,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "c: i6",
@@ -20906,7 +22016,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "c: III+",
@@ -20921,7 +22032,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P265"
@@ -20951,7 +22063,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "D: viio6",
@@ -20966,7 +22079,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "D: V6/ii",
@@ -20981,7 +22095,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "D: ii7",
@@ -20996,7 +22111,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "D: V65/ii",
@@ -21011,7 +22127,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P266"
@@ -21041,7 +22158,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "A: vi6",
@@ -21056,7 +22174,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "A: IV64",
@@ -21071,7 +22190,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "A: viio6",
@@ -21086,7 +22206,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "A: V43",
@@ -21101,7 +22222,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "strong"
    }
   ],
   "name": "P267"
@@ -21133,7 +22255,8 @@
     "exact": [
      true,
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "D: V43",
@@ -21149,7 +22272,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "strong"
    },
    {
     "label": "A: I6",
@@ -21165,7 +22289,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "D: viio6",
@@ -21181,7 +22306,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "D: V6",
@@ -21197,7 +22323,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "moment"
    },
    {
     "label": "D: V64",
@@ -21213,7 +22340,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P268"
@@ -21245,7 +22373,8 @@
     "exact": [
      true,
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "c: III+6",
@@ -21261,7 +22390,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "G: I",
@@ -21277,7 +22407,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P269"
@@ -21309,7 +22440,8 @@
     "exact": [
      true,
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "Eb: I65",
@@ -21325,7 +22457,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Eb: iii6",
@@ -21341,7 +22474,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Eb: I64",
@@ -21357,7 +22491,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "c: III6",
@@ -21373,7 +22508,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "left key"
    }
   ],
   "name": "P270"
@@ -21403,7 +22539,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "G: IV43",
@@ -21418,7 +22555,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "C: iii65",
@@ -21433,7 +22571,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "C: I64",
@@ -21448,7 +22587,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "strong"
    },
    {
     "label": "C: I43",
@@ -21463,7 +22603,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P271"
@@ -21493,7 +22634,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "G: iii",
@@ -21508,7 +22650,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "moment"
    },
    {
     "label": "G: I65",
@@ -21523,7 +22666,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P272"
@@ -21553,7 +22697,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "b: ii6",
@@ -21568,7 +22713,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "b: vio64",
@@ -21583,7 +22729,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "b: IV7",
@@ -21598,7 +22745,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    }
   ],
   "name": "P273"
@@ -21628,7 +22776,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "d: i",
@@ -21643,7 +22792,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "C: IV64",
@@ -21658,7 +22808,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "F: vi",
@@ -21673,7 +22824,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P274"
@@ -21705,7 +22857,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "C: V43",
@@ -21721,7 +22874,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "open"
    },
    {
     "label": "d: IV43",
@@ -21737,7 +22891,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "C: ii",
@@ -21753,7 +22908,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P275"
@@ -21783,7 +22939,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "C: V65/V",
@@ -21798,7 +22955,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "C: V6/V",
@@ -21813,7 +22971,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "G: viio",
@@ -21828,7 +22987,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "C: viio/V",
@@ -21843,7 +23003,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P276"
@@ -21873,7 +23034,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "d: iiø65",
@@ -21888,7 +23050,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "moment"
    },
    {
     "label": "F: viio6",
@@ -21903,7 +23066,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "F: V43",
@@ -21918,7 +23082,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "F: ii",
@@ -21933,7 +23098,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "Bb: vi",
@@ -21948,7 +23114,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "Bb: vi7",
@@ -21963,7 +23130,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P277"
@@ -21995,7 +23163,8 @@
     "exact": [
      true,
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "a: VI",
@@ -22011,7 +23180,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "a: viio64",
@@ -22027,7 +23197,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P278"
@@ -22057,7 +23228,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "eb: III6",
@@ -22072,7 +23244,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Eb: v",
@@ -22087,7 +23260,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "moment"
    },
    {
     "label": "eb: v",
@@ -22102,7 +23276,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "eb: VII6",
@@ -22117,7 +23292,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "eb: V6/III",
@@ -22132,7 +23308,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P279"
@@ -22162,7 +23339,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "g#: V43",
@@ -22177,7 +23355,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "g#: V64",
@@ -22192,7 +23371,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "B: viio6/vi",
@@ -22207,7 +23387,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P280"
@@ -22237,7 +23418,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "Db: iii65",
@@ -22252,7 +23434,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "bb: VII",
@@ -22267,7 +23450,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "c: VI",
@@ -22282,7 +23466,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P281"
@@ -22312,7 +23497,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "F: iii6",
@@ -22327,7 +23513,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "F: V",
@@ -22342,7 +23529,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "C: vi6",
@@ -22357,7 +23545,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "moment"
    }
   ],
   "name": "P282"
@@ -22387,7 +23576,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "g#: V6",
@@ -22402,7 +23592,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "moment"
    },
    {
     "label": "g#: iiø43",
@@ -22417,7 +23608,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "g#: viio",
@@ -22432,7 +23624,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "g#: V65",
@@ -22447,7 +23640,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "strong"
    }
   ],
   "name": "P283"
@@ -22479,7 +23673,8 @@
     "exact": [
      true,
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "Bb: IV",
@@ -22495,7 +23690,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "c: III",
@@ -22511,7 +23707,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "left key"
    }
   ],
   "name": "P284"
@@ -22543,7 +23740,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "D: I",
@@ -22559,7 +23757,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "D: I6",
@@ -22575,7 +23774,8 @@
     "exact": [
      true,
      false
-    ]
+    ],
+    "narrowed": "strong"
    },
    {
     "label": "D: vi43",
@@ -22591,7 +23791,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "D: iii64",
@@ -22607,7 +23808,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P285"
@@ -22637,7 +23839,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "eb: III",
@@ -22652,7 +23855,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "Cb: V",
@@ -22667,7 +23871,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Eb: bIII",
@@ -22682,7 +23887,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P286"
@@ -22712,7 +23918,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "D: I",
@@ -22727,7 +23934,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "g: V",
@@ -22742,7 +23950,8 @@
     "verdict": "T",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "d: I",
@@ -22757,7 +23966,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "d: V/iv",
@@ -22772,7 +23982,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P287"
@@ -22802,7 +24013,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "Bb: IV6",
@@ -22817,7 +24029,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "Bb: IV65",
@@ -22832,7 +24045,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "f: ii6",
@@ -22847,7 +24061,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P288"
@@ -22877,7 +24092,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "Bb: viio/vi",
@@ -22892,7 +24108,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "g: viio",
@@ -22907,7 +24124,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "g: V65",
@@ -22922,7 +24140,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "moment"
    }
   ],
   "name": "P289"
@@ -22952,7 +24171,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "e: I",
@@ -22967,7 +24187,8 @@
     "verdict": "T",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "e: V/iv",
@@ -22982,7 +24203,8 @@
     "verdict": "T",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P290"
@@ -23012,7 +24234,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "E: IV2",
@@ -23027,7 +24250,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "c#: i64",
@@ -23042,7 +24266,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "c#: III+6",
@@ -23057,7 +24282,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P291"
@@ -23087,7 +24313,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "E: ii",
@@ -23102,7 +24329,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "c#: iv",
@@ -23117,7 +24345,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "moment"
    },
    {
     "label": "c#: VII43",
@@ -23132,7 +24361,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "E: viio6",
@@ -23147,7 +24377,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P292"
@@ -23177,7 +24408,8 @@
     "verdict": "T",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "f: IV65",
@@ -23192,7 +24424,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "Eb: V6",
@@ -23207,7 +24440,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "moment"
    },
    {
     "label": "Eb: viio",
@@ -23222,7 +24456,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "f: IV64",
@@ -23237,7 +24472,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Eb: V64",
@@ -23252,7 +24488,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P293"
@@ -23282,7 +24519,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "a: V7",
@@ -23297,7 +24535,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "A: V",
@@ -23312,7 +24551,8 @@
     "verdict": "T",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "moment"
    }
   ],
   "name": "P294"
@@ -23342,7 +24582,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "Eb: V7",
@@ -23357,7 +24598,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "Bb: IV43",
@@ -23372,7 +24614,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Bb: IV64",
@@ -23387,7 +24630,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "c: III6",
@@ -23402,7 +24646,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "moment"
    },
    {
     "label": "Eb: I43",
@@ -23417,7 +24662,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "Bb: IV6",
@@ -23432,7 +24678,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "left key"
    }
   ],
   "name": "P295"
@@ -23462,7 +24709,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    }
   ],
   "name": "P296"
@@ -23492,7 +24740,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "G: IV6",
@@ -23507,7 +24756,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "F: V6",
@@ -23522,7 +24772,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "C: vi43",
@@ -23537,7 +24788,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P297"
@@ -23567,7 +24819,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "g: III",
@@ -23582,7 +24835,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "left key"
    },
    {
     "label": "F: IV",
@@ -23597,7 +24851,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "key"
    },
    {
     "label": "g: v6",
@@ -23612,7 +24867,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "d: VI",
@@ -23627,7 +24883,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P298"
@@ -23657,7 +24914,8 @@
     "verdict": "R",
     "exact": [
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "Eb: I",
@@ -23672,7 +24930,8 @@
     "verdict": "U",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "c: i6",
@@ -23687,7 +24946,8 @@
     "verdict": "D",
     "exact": [
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P299"
@@ -23719,7 +24979,8 @@
     "exact": [
      true,
      true
-    ]
+    ],
+    "narrowed": "first"
    },
    {
     "label": "F: I64",
@@ -23735,7 +24996,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "F: vi2",
@@ -23751,7 +25013,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    },
    {
     "label": "F: I43",
@@ -23767,7 +25030,8 @@
     "exact": [
      false,
      false
-    ]
+    ],
+    "narrowed": "possible"
    }
   ],
   "name": "P300"

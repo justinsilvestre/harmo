@@ -1,0 +1,519 @@
+[
+ {
+  "name": "P085",
+  "hearing": "IV in D over a D pedal, F#-A# lower neighbors to G-B",
+  "readings": {
+   "a": [
+    "good",
+    "G B D holds the whole measure and returns at once; F# and A# are lower neighbors"
+   ],
+   "b": [
+    "wrong",
+    "A# sounds, not B; F#-A# are neighbors to G-B, not a B minor chord"
+   ]
+  },
+  "best": [
+   "a"
+  ]
+ },
+ {
+  "name": "P212",
+  "hearing": "F7 over an F pedal, V7/IV in F, moving to B-flat over F and back",
+  "readings": {
+   "a": [
+    "good",
+    "F A C with a held Eb goes to Bb D F within F major"
+   ],
+   "b": [
+    "less usual",
+    "root and key fit, but the held Eb is a chord note that turns the tonic into a dominant"
+   ],
+   "c": [
+    "less usual",
+    "leaves out the sounding Eb and treats a passing move to Bb as a key"
+   ],
+   "d": [
+    "less usual",
+    "chord is right and resolves to Bb, but F major returns at once with C E G to F"
+   ]
+  },
+  "best": [
+   "a"
+  ]
+ },
+ {
+  "name": "P239",
+  "hearing": "Eb7 over Bb, V43 in A-flat, C passing in the melody",
+  "readings": {
+   "a": [
+    "wrong",
+    "Db and G belong to Eb7; the C is only a passing note in the run"
+   ],
+   "b": [
+    "less usual",
+    "the chord is right, but it leads to Ab major with an Eb7 cadence, not F minor"
+   ],
+   "c": [
+    "good",
+    "Eb G Bb Db over Bb, leading to Ab over C and the cadence in Ab"
+   ],
+   "d": [
+    "wrong",
+    "Eb is held and G follows; no F, and Ab is only passing"
+   ]
+  },
+  "best": [
+   "c"
+  ]
+ },
+ {
+  "name": "P178",
+  "hearing": "F# major tonic pedal with parallel tenths above; D#-F# is a passing vi over it",
+  "readings": {
+   "a": [
+    "good",
+    "D# and F# over the F# pedal give vi6 on this beat"
+   ],
+   "b": [
+    "good",
+    "F# pedal prolongs the tonic; D# is a decorating note between A# and C#"
+   ],
+   "c": [
+    "wrong",
+    "E# all around confirms F# major, not B"
+   ],
+   "d": [
+    "wrong",
+    "no C## and no move to D# minor; F# is tonic"
+   ]
+  },
+  "best": [
+   "a",
+   "b"
+  ]
+ },
+ {
+  "name": "P076",
+  "hearing": "Neapolitan sixth in D minor going to the cadential 6-4",
+  "readings": {
+   "a": [
+    "wrong",
+    "Eb is struck and no D sounds; the chord is Eb over G"
+   ],
+   "b": [
+    "good",
+    "G Bb Eb over G, then A with D F and the dominant"
+   ],
+   "c": [
+    "wrong",
+    "Eb rather than D, and the cadence is in D minor"
+   ]
+  },
+  "best": [
+   "b"
+  ]
+ },
+ {
+  "name": "P050",
+  "hearing": "G major over B, V6 of C minor (iv of G minor), F added later",
+  "readings": {
+   "a": [
+    "wrong",
+    "G is held and struck again as the root"
+   ],
+   "b": [
+    "less usual",
+    "chord fits, but the C chord that follows has a minor third (D#=Eb)"
+   ],
+   "c": [
+    "wrong",
+    "G is the root and sounds throughout; C major is also doubtful"
+   ],
+   "d": [
+    "less usual",
+    "F comes on beat 3 so the seventh can be taken in, but the goal is C minor"
+   ],
+   "e": [
+    "good",
+    "B D G over B leading to C with Eb in a flat-key context"
+   ]
+  },
+  "best": [
+   "e"
+  ]
+ },
+ {
+  "name": "P276",
+  "hearing": "D major over F#, becoming D7, applied to G in C, or V6 in G",
+  "readings": {
+   "a": [
+    "good",
+    "D F# A over F# to G, and the phrase cadences in G"
+   ],
+   "b": [
+    "good",
+    "C joins on beat 2 and the chord resolves to G, still near C major"
+   ],
+   "c": [
+    "wrong",
+    "D is struck twice as the root"
+   ],
+   "d": [
+    "wrong",
+    "D is struck twice as the root"
+   ],
+   "e": [
+    "good",
+    "D F# A over F# exactly as sounded, resolving to G"
+   ]
+  },
+  "best": [
+   "a",
+   "b",
+   "e"
+  ]
+ },
+ {
+  "name": "P198",
+  "hearing": "arpeggiated G major after a half cadence in G minor, turning into V of C minor",
+  "readings": {
+   "a": [
+    "good",
+    "G B D with Ab, F and Eb following, resolving to C"
+   ],
+   "b": [
+    "less usual",
+    "follows D7, so G can be heard as tonic for a moment, but Eb, Ab and F make it a dominant"
+   ],
+   "c": [
+    "less usual",
+    "it does lead to C minor, but nothing here is centered on B-flat"
+   ]
+  },
+  "best": [
+   "a"
+  ]
+ },
+ {
+  "name": "P012",
+  "hearing": "F major over a C pedal, IV64 between tonic chords",
+  "readings": {
+   "a": [
+    "less usual",
+    "F and A are neighbors to E and G over the C pedal, but they hold two full beats as a chord"
+   ],
+   "b": [
+    "wrong",
+    "C major cadence just heard; F is not the tonic"
+   ],
+   "c": [
+    "wrong",
+    "F sounds, not E; the chord is F A C"
+   ],
+   "d": [
+    "good",
+    "F A C over the held low C, between C chords"
+   ]
+  },
+  "best": [
+   "d"
+  ]
+ },
+ {
+  "name": "P286",
+  "hearing": "I in G-flat major after Db7",
+  "readings": {
+   "a": [
+    "wrong",
+    "Db7 resolves to Gb; no Cb chord follows as a tonic"
+   ],
+   "b": [
+    "less usual",
+    "Eb minor was heard earlier, but Db7 has just tonicized Gb"
+   ],
+   "c": [
+    "good",
+    "Db7 with Cb resolves to Gb Bb Db, which stays as the center"
+   ],
+   "d": [
+    "less usual",
+    "fits the overall key by borrowing, but locally Gb is the tonic"
+   ]
+  },
+  "best": [
+   "c"
+  ]
+ },
+ {
+  "name": "P274",
+  "hearing": "D minor chord, ii in C or iv in A minor, moving to A minor",
+  "readings": {
+   "a": [
+    "good",
+    "D F A over D in a white-note setting with C and G chords around"
+   ],
+   "b": [
+    "wrong",
+    "no Bb and nothing centers on F"
+   ],
+   "c": [
+    "less usual",
+    "chord fits, but no C# or cadence makes D the tonic"
+   ],
+   "d": [
+    "wrong",
+    "D3 and D4 are in the chord and the bass; C has gone"
+   ]
+  },
+  "best": [
+   "a"
+  ]
+ },
+ {
+  "name": "P220",
+  "hearing": "E7 prolonged by a descending scale, V7 in A minor",
+  "readings": {
+   "a": [
+    "wrong",
+    "the E7 chord with G# governs the scale; no D major chord"
+   ],
+   "b": [
+    "good",
+    "E G# B D struck before, scale with G#, resolves to A minor"
+   ],
+   "c": [
+    "wrong",
+    "A and C are passing in the E7 scale; G# contradicts C major"
+   ],
+   "d": [
+    "wrong",
+    "the scale fills E7, not D7"
+   ]
+  },
+  "best": [
+   "b"
+  ]
+ },
+ {
+  "name": "P287",
+  "hearing": "D major between A minor and G, VII in E minor, acting as V of G",
+  "readings": {
+   "a": [
+    "wrong",
+    "goes to G with B natural, and D minor is not in play"
+   ],
+   "b": [
+    "wrong",
+    "F# contradicts D minor and D is no tonic here"
+   ],
+   "c": [
+    "wrong",
+    "the G chord that follows has B natural"
+   ],
+   "d": [
+    "less usual",
+    "chord fits, but C natural before and the move to G speak against D as tonic"
+   ],
+   "e": [
+    "good",
+    "A minor, D, G, B, E minor is iv VII III V i"
+   ]
+  },
+  "best": [
+   "e"
+  ]
+ },
+ {
+  "name": "P146",
+  "hearing": "C major tonic, figure in the left hand on G; B and D passing",
+  "readings": {
+   "a": [
+    "wrong",
+    "C is struck as the main note; B and D are passing"
+   ],
+   "b": [
+    "wrong",
+    "C sounds, and B is only its neighbor"
+   ],
+   "c": [
+    "good",
+    "G C E sound here, with G lowest"
+   ],
+   "d": [
+    "wrong",
+    "B is a neighbor between two Cs, not a seventh"
+   ]
+  },
+  "best": [
+   "c"
+  ]
+ },
+ {
+  "name": "P238",
+  "hearing": "C major over E, V6/iv in C minor, with a scale passing over it",
+  "readings": {
+   "a": [
+    "wrong",
+    "leads to F minor; B-flat major is not in play"
+   ],
+   "b": [
+    "good",
+    "E G C over E leading to F minor, then the dominant of C minor"
+   ],
+   "c": [
+    "wrong",
+    "E natural and C in the bass figure; no G7 chord"
+   ],
+   "d": [
+    "wrong",
+    "the left hand repeats E C G C; B is passing"
+   ],
+   "e": [
+    "less usual",
+    "chord and motion to F fit, but the goal is F minor and only passing"
+   ],
+   "f": [
+    "wrong",
+    "it acts as a dominant to F minor in a flat-key context"
+   ],
+   "g": [
+    "wrong",
+    "E3 is the bass, not C; the Bb comes only later in passing"
+   ]
+  },
+  "best": [
+   "b"
+  ]
+ },
+ {
+  "name": "P263",
+  "hearing": "predominant on G in D minor, E passing between F and D, then V",
+  "readings": {
+   "a": [
+    "good",
+    "G in the bass going to A, D follows; E passes from F to D"
+   ],
+   "b": [
+    "less usual",
+    "G and E sound, but the key wants Bb, not B natural"
+   ],
+   "c": [
+    "less usual",
+    "Bb chord was on beat 2; G and E can pass within it, but neither belongs to it"
+   ],
+   "d": [
+    "less usual",
+    "E G D fit, but the fifth should be Bb in this setting"
+   ],
+   "e": [
+    "wrong",
+    "G is in the bass; no A or C sounds and none is implied"
+   ]
+  },
+  "best": [
+   "a"
+  ]
+ },
+ {
+  "name": "P185",
+  "hearing": "C major over E, III6 in A minor, the bass going on to F",
+  "readings": {
+   "a": [
+    "less usual",
+    "D minor was touched before and F follows in the bass, but B natural and A minor take over"
+   ],
+   "b": [
+    "wrong",
+    "C is struck in two octaves; no B sounds"
+   ],
+   "c": [
+    "less usual",
+    "E goes to F with Bb above, but F never settles as a key"
+   ],
+   "d": [
+    "wrong",
+    "no B sounds at the moment; it is C E G"
+   ],
+   "e": [
+    "good",
+    "C E G over E, in a passage framed by A minor"
+   ]
+  },
+  "best": [
+   "e"
+  ]
+ },
+ {
+  "name": "P281",
+  "hearing": "ii65 in E-flat major (F Ab C Eb over Ab)",
+  "readings": {
+   "a": [
+    "wrong",
+    "chord fits, but the music goes to an E-flat cadence, not D-flat"
+   ],
+   "b": [
+    "wrong",
+    "F is a chord note and the melody goal; the key is E-flat"
+   ],
+   "c": [
+    "wrong",
+    "leaves out F, and nothing points to B-flat minor"
+   ],
+   "d": [
+    "wrong",
+    "chord fits, but it leads through A to Eb over Bb and a cadence in E-flat"
+   ]
+  },
+  "best": []
+ },
+ {
+  "name": "P270",
+  "hearing": "I6 in E-flat, return of the theme after V",
+  "readings": {
+   "a": [
+    "wrong",
+    "G is the bass, not Bb"
+   ],
+   "b": [
+    "wrong",
+    "Eb follows in the bass figure; no D, and the bass is G"
+   ],
+   "c": [
+    "wrong",
+    "no D sounds in the tonic chord"
+   ],
+   "d": [
+    "wrong",
+    "comes straight from the dominant of E-flat and stays in E-flat"
+   ],
+   "e": [
+    "good",
+    "G Bb with Eb on the next beat, G lowest, after Bb7"
+   ]
+  },
+  "best": [
+   "e"
+  ]
+ },
+ {
+  "name": "P265",
+  "hearing": "B D Ab held as appoggiaturas over Eb, resolving to i6",
+  "readings": {
+   "a": [
+    "good",
+    "B D Ab are the diminished seventh, with F in the bass just before; Eb arrives early"
+   ],
+   "b": [
+    "good",
+    "Eb is in the bass and B D Ab resolve to C Eb G above it"
+   ],
+   "c": [
+    "wrong",
+    "D and Ab sound and no G; B is an appoggiatura to C"
+   ]
+  },
+  "best": [
+   "b"
+  ]
+ }
+]

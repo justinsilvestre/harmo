@@ -55,7 +55,9 @@ def notes_of(reading):
     if reading["quality"] in SIXTHS:
         notes = [spelled(around + step) for step in SIXTHS[reading["quality"]]]
     else:
-        root = min((f for f in range(-15, 21) if f * 7 % 12 == reading["root"]), key=lambda f: abs(f - around - 0.5))
+        root = min(
+            (f for f in range(-15, 21) if f * 7 % 12 == reading["root"]), key=lambda f: abs(f - around - 0.5)
+        )
         notes = [spelled(root + step) for step in MEMBERS[reading["quality"]]]
     return notes, notes[reading["inversion"]]
 
@@ -81,7 +83,9 @@ def signs(score):
 
 def music(harmo, score, time):
     """Returns the measure of the moment and the lines that give the notes from BEFORE it to AFTER it."""
-    text = subprocess.run([harmo, "notes", score, "start", "end"], check=True, capture_output=True, text=True).stdout
+    text = subprocess.run(
+        [harmo, "notes", score, "start", "end"], check=True, capture_output=True, text=True
+    ).stdout
     lines, at = [], None
     for match in filter(None, map(SLICE.match, text.splitlines())):
         measure, beat, start, length, notes = match.groups()
@@ -104,7 +108,9 @@ def music(harmo, score, time):
 def main():
     harmo, places = sys.argv[1], json.loads(pathlib.Path(sys.argv[2]).read_text())
     out, rng, batches = pathlib.Path(sys.argv[3]), random.Random(int(sys.argv[4])), int(sys.argv[5])
-    scores = {p["id"]: f"data/{p['score']}" for p in json.loads(pathlib.Path("data/manifest.json").read_text())}
+    scores = {
+        p["id"]: f"data/{p['score']}" for p in json.loads(pathlib.Path("data/manifest.json").read_text())
+    }
     shown = {place["name"]: music(harmo, scores[place["piece"]], place["time"]) for place in places}
     for judge in ("1", "2"):
         folder, letters = out / judge, {}

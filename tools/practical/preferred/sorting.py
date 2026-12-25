@@ -11,7 +11,7 @@ import json
 from collections import defaultdict
 
 CHANGE_OF_KEY = 9.3516  # the cost of a change of key, as crates/harmo/src/offers/order/cost.rs has it
-STRONG = 3  # the metric level at which a bar or a half bar starts
+STRONG, BEAT = 3, 2  # the metric levels at which a bar or a half bar starts, and a beat
 GROUPS = ("first", "strong", "moment", "key", "open", "left key", "possible")
 
 
@@ -25,7 +25,7 @@ class Reading:
         self.unexplained = facts[0] + facts[1]
         self.unexplained_in_part, *_ = facts[14]
         self.passage_gap, self.bars_gap, self.key_speaks = facts[15:18]
-        self.sounds_whole, self.outside = facts[20], facts[22]
+        self.sounds_whole, self.another_stated, self.outside = facts[20:23]
         self.root, self.quality, self.inversion, self.applied_to = facts[29:33]
         self.triad = self.quality.replace("Seventh", "").replace("Dominant", "Major").replace("Half", "")
 
@@ -44,7 +44,7 @@ class Stretch:
         sizes = [int(size) for size in entry["t"].split(",")] if entry["t"] else [1] * len(entry["r"])
         ranks = [rank for rank, size in enumerate(sizes) for _ in range(size)]
         self.readings = [Reading(reading, rank) for reading, rank in zip(entry["r"], ranks)]
-        self.strong_firsts = set()
+        self.strong_firsts, self.given_way = set(), set()
 
 
 def half(piece):
@@ -53,13 +53,17 @@ def half(piece):
 
 
 def stretches(path):
-    """Returns the stretches of a piece, each knowing what ranked first at the last strong beat."""
+    """Returns the stretches of a piece, each knowing what ranked first at the last strong beat, and which readings have
+    since given way: at a beat from there on, the notes stated another chord in full."""
     found = [Stretch(line) for line in path.read_text().splitlines()]
-    firsts = set()
+    firsts, given_way = set(), set()
     for stretch in found:
         if stretch.level >= STRONG:
             firsts = {reading.label for reading in stretch.readings if reading.rank == 0}
-        stretch.strong_firsts = firsts
+            given_way = set()
+        if stretch.level >= BEAT:
+            given_way = given_way | {reading.label for reading in stretch.readings if reading.another_stated}
+        stretch.strong_firsts, stretch.given_way = firsts, given_way
     return found
 
 
@@ -94,8 +98,9 @@ def close_keys(readings, preferred):
     return spoken_for, all_close - spoken_for
 
 
-def other_answers(readings, preferred):
-    """Reason 4: the other answer to an open question (seventh, bass, V or vii°), with no more notes unexplained."""
+def other_answers(readings, preferred, narrowed):
+    """Reason 4: the other answer to an open question (seventh, bass, V or vii°), with no more notes unexplained;
+    narrowed, only V⁷ where vii° is preferred."""
     added = set()
     for j in preferred:
         held = readings[j]
@@ -107,25 +112,34 @@ def other_answers(readings, preferred):
             bass = same_root and reading.quality == held.quality
             kinds = {reading.quality[:4], held.quality[:4]}
             dominant = kinds in ({"Domi", "Dimi"}, {"Domi", "Half"})
-            if seventh or bass or dominant and (reading.root - held.root) % 12 in (4, 8):
+            dominant = dominant and (reading.root - held.root) % 12 in (4, 8)
+            if (
+                dominant
+                and reading.quality == "DominantSeventh"
+                or not narrowed
+                and (seventh or bass or dominant)
+            ):
                 added.add(i)
     return added
 
 
-def sort(stretch):
+def sort(stretch, narrowed=False):
     """Returns the group of each reading offered: the first reason found to prefer it, or "left key" (a preferred chord
-    in a close key for which nothing more speaks) or "possible"."""
+    in a close key for which nothing more speaks) or "possible". `narrowed` gives the line as the blind test suggests
+    changing it: the chord of the strong beat only until a later beat states another chord in full, and of the open
+    questions only V⁷ for vii°."""
     readings = stretch.readings
     group = {i: "first" for i, reading in enumerate(readings) if reading.rank == 0}
 
     def add(name, found):
         group.update({i: name for i in found if i not in group})
 
-    add("strong", {i for i, reading in enumerate(readings) if reading.label in stretch.strong_firsts})
+    strong = stretch.strong_firsts - stretch.given_way if narrowed else stretch.strong_firsts
+    add("strong", {i for i, reading in enumerate(readings) if reading.label in strong})
     add("moment", chords_of_the_moment(readings, set(group)))
     spoken_for, left = close_keys(readings, set(group))
     add("key", spoken_for)
-    add("open", other_answers(readings, set(group)))
+    add("open", other_answers(readings, set(group), narrowed))
     add("left key", left)
     return [group.get(i, "possible") for i in range(len(readings))]
 

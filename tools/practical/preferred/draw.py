@@ -39,7 +39,9 @@ def population(dumps, earlier, manifest):
         for stretch in sorting.stretches(path):
             time = stretch.first / 8
             if stretch.readings and all(abs(time - at) >= CLEAR_OF_EARLIER for at in earlier.get(piece, ())):
-                found.append((collection, piece, stretch.first, stretch, sorting.by_group(sorting.sort(stretch))))
+                found.append(
+                    (collection, piece, stretch.first, stretch, sorting.by_group(sorting.sort(stretch)))
+                )
     return sorted(found, key=lambda entry: entry[:3])
 
 
@@ -83,8 +85,12 @@ def draw(stretches, rng):
                     "inversion": stretch.readings[k].inversion,
                     "applied_to": stretch.readings[k].applied_to,
                     "option_of": min(
-                        (sorting.GROUPS.index(g) for g, others in groups.items() for o in others
-                         if stretch.readings[o].option_of == stretch.readings[k].option_of),
+                        (
+                            sorting.GROUPS.index(g)
+                            for g, others in groups.items()
+                            for o in others
+                            if stretch.readings[o].option_of == stretch.readings[k].option_of
+                        ),
                     ),
                     "verdict": stretch.readings[k].verdicts[0],
                     "exact": stretch.readings[k].exact,
@@ -118,7 +124,9 @@ def main():
         place["name"] = f"P{number:03d}"
     pathlib.Path(sys.argv[3]).write_text(json.dumps(places, indent=1, ensure_ascii=False) + "\n")
     music = sum(stretch.length for *_, stretch, _ in stretches) / 8
-    print(f"{len(places)} places, {sum(len(p['readings']) for p in places)} readings, from {music:.0f} quarter notes")
+    print(
+        f"{len(places)} places, {sum(len(p['readings']) for p in places)} readings, from {music:.0f} quarter notes"
+    )
 
 
 if __name__ == "__main__":
