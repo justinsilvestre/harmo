@@ -22,7 +22,9 @@ use crate::heard::Heard;
 use crate::offers::offer::common_chord::Pivot;
 use crate::offers::told::histories_before;
 use crate::pitch::Tpc;
+use crate::rules::chord::nonchord_tone::NoteLine;
 use crate::rules::key::sign::tells_old_key;
+use crate::score::slicing::SliceNote;
 use crate::theory::chord::{Chord, Quality};
 use crate::theory::diatonic::is_diatonic;
 use crate::theory::key::Key;
@@ -76,7 +78,8 @@ impl Kept {
     }
 
     fn after(self, heard: &Heard, (hypothesis, at): (KeyHypothesisId, usize)) -> Kept {
-        let goes_on = |key| goes_on_in(heard, (hypothesis, at), key);
+        let goes_on =
+            |key| goes_on_in(heard, (hypothesis, at), key) || is_applied_in(heard, (hypothesis, at), key);
         let in_play = self.in_play.with(Keys::in_play(heard, hypothesis)).filter(goes_on);
         let chord = heard.segment(hypothesis).heard.chord;
         Kept {
@@ -100,9 +103,19 @@ pub(super) fn goes_on_in(heard: &Heard, (hypothesis, at): (KeyHypothesisId, usiz
 /// Whether the music goes on in a key at a hypothesis on a chord applied to another chord of the key: "V/V in the new key" is
 /// among the signs of a modulation (Kostka, Payne and Almén 2023, p. 299), not of the end of one. A chord applied to the tonic of
 /// the key established is none, since the seventh of that key's own dominant marks a return to it (Caplin 2024, p. 121).
-pub(super) fn is_applied_in(heard: &Heard, hypothesis: KeyHypothesisId, key: Key) -> bool {
+/// A note struck that is foreign to the key must belong to the chord, as "the A♯s belong to an F♯ major triad", or be a chromatic
+/// passing or neighbor tone (Kostka, Payne and Almén 2023, p. 256).
+pub(super) fn is_applied_in(heard: &Heard, (hypothesis, at): (KeyHypothesisId, usize), key: Key) -> bool {
     let play = heard.keys_in_play(hypothesis).map(|keys| keys.play).filter(|play| !play.opening);
-    is_applied_within(heard.segment(hypothesis).heard.chord, (play.map(|play| play.established), key))
+    let chord = heard.segment(hypothesis).heard.chord;
+    let slices = heard.slices();
+    let mut struck = slices[at].notes.iter().filter(|note| note.attacked);
+    let belongs = |note: &SliceNote| {
+        key.is_scale_tone(note.tpc)
+            || chord.member_index(note.tpc).is_some()
+            || NoteLine::until_it_moves(slices, at, note).0.is_chromatic_tone()
+    };
+    is_applied_within(chord, (play.map(|play| play.established), key)) && struck.all(belongs)
 }
 
 fn is_applied_within(chord: Chord, (established, key): (Option<Key>, Key)) -> bool {

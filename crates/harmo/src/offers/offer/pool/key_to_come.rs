@@ -39,15 +39,15 @@ pub fn entered_from(heard: &Heard, hypothesis: KeyHypothesisId, after: Keys) -> 
     let play = heard.keys_in_play(hypothesis).map(|keys| keys.play);
     let established = play.filter(|play| !play.opening).map(|play| play.established);
     let in_play = Tonics::in_play(heard, hypothesis);
-    let at = (heard.slices(), heard.slice_of(hypothesis));
-    let tells = |old: Key, key: Key| tells_old_key((old, key), at);
+    let at = (hypothesis, heard.slice_of(hypothesis));
+    let tells = |old: Key, key: Key| tells_old_key((old, key), (heard.slices(), at.1));
     let has_lapsed_only =
         |key: Key| is_diatonic(chord, key) && established.is_none_or(|old| !tells(old, key));
     let goes_on = |key: Key| {
         key.tonic == named
             || in_play.holds(key.tonic)
             || has_lapsed_only(key)
-            || is_applied_in(heard, hypothesis, key)
+            || is_applied_in(heard, at, key)
     };
     after.filter(goes_on).with(Keys::areas_of(heard, hypothesis))
 }

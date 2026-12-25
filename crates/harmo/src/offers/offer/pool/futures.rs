@@ -157,7 +157,8 @@ impl Futures {
             let chord = heard.segment(point).heard.chord;
             let slice = heard.slice_of(point);
             let arrives = Keys::in_play(heard, point).filter(|key| is_tonic(chord, key));
-            let goes_on = |key| goes_on_in(heard, (point, slice), key) || is_applied_in(heard, point, key);
+            let goes_on =
+                |key| goes_on_in(heard, (point, slice), key) || is_applied_in(heard, (point, slice), key);
             arriving[at] = arriving[at].filter(goes_on).with(arrives);
             let parent = heard.parent_of(point);
             let link = if heard.previous_of(point) == parent { Link::Opens } else { Link::Extends };
