@@ -7,7 +7,21 @@ use crate::headline::table::{Table, interval_cell};
 use crate::judging_point::JudgingPoint;
 use crate::report::checks::{check_decimals, judge_check, unchecked_note};
 use crate::report::headline::Headline;
-use crate::report::summary::short_name;
+use crate::report::summary::{FIRST_DOUBTFUL_COLUMNS, STANDING_COLUMNS, short_name};
+
+/// A figure shown for information: its name, the figure and the names of its columns.
+type Shown = (&'static str, Figure, &'static [&'static str]);
+
+/// The figures that the second check gives for information, each with its decimals.
+const INFORMATION: [(&str, Figure, &[&str], usize); 7] = [
+    ("nothing offered (for information)", Figure::NothingOffered, &["share"], 2),
+    ("doubtful readings by rank (for information)", Figure::DoubtfulStanding, &STANDING_COLUMNS, 2),
+    ("first rank only doubtful (for information)", Figure::FirstDoubtfulOnly, &FIRST_DOUBTFUL_COLUMNS, 2),
+    ("doubtful above some acceptable (for information)", Figure::DoubtfulAboveSome, &["share"], 2),
+    ("acceptable below some doubtful (for information)", Figure::AcceptableBelowSome, &["share"], 2),
+    ("doubtful above an acceptable, mean (for information)", Figure::DoubtfulAboveAcceptable, &["mean"], 3),
+    ("doubtful above the lower expert reading, mean", Figure::DoubtfulAboveLower, &["mean"], 3),
+];
 
 /// The figures judged at the end of the piece and two bars after each moment, which `settled_lag` gives.
 pub struct SecondCheck<'h, 'a> {
@@ -55,17 +69,26 @@ both versions offer something."
         }
     }
 
-    /// Adds the share of the music where nothing is offered, for information.
+    /// Adds the share of the music where nothing is offered, and where doubtful readings rank, for information.
     fn add_nothing_offered(&self, table: &mut Table, set: &str) {
-        let values = |headline: &Headline| headline.values_now(set, Figure::NothingOffered);
-        let (Some(end), Some(two_bars)) = (values(self.at_end), values(self.two_bars)) else { return };
-        let mut cells = gap_cells(end[0], two_bars[0], 2);
-        let compared =
-            self.two_bars.values(set, Figure::NothingOffered).filter(|_| self.two_bars.is_judged());
-        if let Some(changes) = compared.and_then(|values| values.changes) {
-            cells.extend([interval_cell(&changes[0], 2), String::new()]);
+        for (name, figure, columns, decimals) in INFORMATION {
+            self.add_shown(table, set, (name, figure, columns), decimals);
         }
-        table.row("nothing offered (for information)", cells);
+    }
+
+    fn add_shown(&self, table: &mut Table, set: &str, (name, figure, columns): Shown, decimals: usize) {
+        let values = |headline: &Headline| headline.values_now(set, figure);
+        let (Some(end), Some(two_bars)) = (values(self.at_end), values(self.two_bars)) else { return };
+        let compared = self.two_bars.values(set, figure).filter(|_| self.two_bars.is_judged());
+        let changes = compared.and_then(|values| values.changes);
+        for (column, layer) in columns.iter().enumerate() {
+            let mut cells = gap_cells(end[column], two_bars[column], decimals);
+            if let Some(changes) = &changes {
+                cells.extend([interval_cell(&changes[column], decimals), String::new()]);
+            }
+            let label = if columns.len() == 1 { name.to_string() } else { format!("{name}, {layer}") };
+            table.row(&label, cells);
+        }
     }
 
     fn add_rows(&self, table: &mut Table, set: &str, check: &'static Check) {
