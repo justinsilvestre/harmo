@@ -1,15 +1,13 @@
 """Draws a blind sample of the readings that one change to the search adds and drops, from the places
-where its condition fires alone (docs/measures.md, "Samples of a change"). A condition on which chords enter
-(`entry_*`) acts on no key, so its readings are drawn whatever key they are named in.
+where its condition fires alone (docs/measures.md, "Samples of a change").
 
 The places come from a run with `HARMO_LISTENER_FIRES` set (crates/harmo/src/engine/search/listener/fires.rs), one
 piece at a time, each line prefixed with the piece: `PIECE FIRE KIND START AT KEY`. A reading is drawn from a place
 where it is offered at the moment the condition fired, AT (for a chord named anew, any moment from where the chord
 began, START, to AT), and is about the key the condition acted on: named in that key, or applied to it, as "C: V/V"
 is about G. A condition on the chord in whatever key it is named, such as "line_rest", prints no key (`-`), and every
-reading added or dropped at the moment it fired is drawn. A condition that rules a chord out (`CHORDED`) names the
-chord in place of a key, and the readings drawn are tied to it (`ties`). The readings offered elsewhere, or about other keys, are
-knock-on effects of the states held earlier, and are left out.
+reading added or dropped at the moment it fired is drawn. The readings
+offered elsewhere, or about other keys, are knock-on effects of the states held earlier, and are left out.
 
 As tools/practical/listener/draw.py otherwise: the compare file is `harmo compare-runs ALTERNATIVE.json CHANGE.json
 --json`; "added" are the readings offered with the change and not with its alternative, "dropped" the other way
@@ -51,12 +49,6 @@ KEYLESS = {
     "resolve_figure",
     "resolve_run",
 }
-# The kinds that rule a chord out, whose places name the chord as the pitch classes of its root and third,
-# `ROOT:THIRD`, in place of a key. A reading dropped there is drawn where its root is the chord's root and it is a
-# seventh chord, the chord ruled out, in whatever key it is named; a reading added there, where its root is the
-# chord's root or third, the root of a triad the chord contains.
-CHORDED = {"seventh_stated"}
-SEVENTH = re.compile(r"(7|65|43|42|2)$")
 
 
 def key_of(name):
@@ -87,33 +79,9 @@ def keys_named(label):
     return keys
 
 
-def root_of(label):
-    """Returns the pitch class of the root a label such as "C: vi65" or "g: V7/IV" names, or None."""
-    name, numeral = label.split(": ", 1)
-    key = key_of(name)
-    parts = numeral.split("/")
-    for target in reversed(parts[1:]):
-        key = tonicized(key, target)
-        if key is None:
-            return None
-    match = TARGET.match(parts[0])
-    if not match or match.group(2).upper() not in ROMAN:
-        return None
-    degree = ROMAN[match.group(2).upper()]
-    shift = match.group(1).count("#") - match.group(1).count("b")
-    raised = key[1] == "minor" and degree == 7 and match.group(2).islower()
-    return (key[0] + SCALES[key[1]][degree - 1] + shift + raised) % 12
-
-
-def ties(place, label, side):
+def ties(place, label):
     """Reports whether a reading added or dropped at a place is about what the condition acted on there."""
-    if place[3] not in CHORDED:
-        return place[2] is None or place[2] in keys_named(label)
-    root, third = place[2]
-    numeral = label.split(": ", 1)[1].split("/")[0]
-    if side == "dropped":
-        return root_of(label) == root and SEVENTH.search(numeral) is not None
-    return root_of(label) in (root, third)
+    return place[2] is None or place[2] in keys_named(label)
 
 
 def places_of(path, kinds):
@@ -130,12 +98,10 @@ def places_of(path, kinds):
     for piece, _, kind, start, at, key in lines:
         if kind == "lapse" and any(0 < float(at) - t <= SIX_FOUR_SPAN for t in signs[(piece, key)]):
             kind = "six_four_lapse"
-        if kind in kinds and (key != "-" or kind in KEYLESS or kind.startswith("entry_")):
+        if kind in kinds and (key != "-" or kind in KEYLESS):
             first = float(start) if kind == "named_anew" else float(at)
             last = float("inf") if kind in ONWARD else float(at)
-            about = (
-                tuple(map(int, key.split(":"))) if kind in CHORDED else None if key == "-" else key_of(key)
-            )
+            about = None if key == "-" else key_of(key)
             places[piece].add((first, last, about, kind))
     return places
 
@@ -155,11 +121,10 @@ def rows_of(compare, places):
             for label, letters in labels[side]:
                 if label in others:
                     continue
-                side_name = "added" if out is added else "dropped"
                 hits = [
                     p
                     for p in places.get(row["piece"], ())
-                    if p[0] < end and start <= p[1] and ties(p, label, side_name)
+                    if p[0] < end and start <= p[1] and ties(p, label)
                 ]
                 if not hits:
                     continue

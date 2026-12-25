@@ -198,19 +198,19 @@ fn of_ruled(ruled: Ruled) -> Condition {
     let code = "rules::chord::condition";
     match ruled {
         Ruled::Unstated(Missing::Root) => condition(
-            "a seventh chord is not heard until its root has sounded while the chord itself is stated",
+            "a seventh chord is not heard until its root has sounded",
             Decision(30),
             Some("KPA p. 224"),
             code,
         ),
         Ruled::Unstated(Missing::Seventh) => condition(
-            "a seventh chord is not heard until its seventh has sounded while the chord itself is stated",
+            "a seventh chord is not heard until its seventh has sounded",
             Decision(30),
             Some("KPA p. 224"),
             code,
         ),
         Ruled::Unstated(Missing::Fifth) => condition(
-            "an augmented triad is not heard until its raised fifth has sounded while the chord itself is stated",
+            "an augmented triad is not heard until its raised fifth has sounded",
             Decision(30),
             Some("KPA pp. 82, 121"),
             code,

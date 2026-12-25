@@ -4,7 +4,7 @@
 //! play) and from the notes from the slice on, never from where the chord began.
 //!
 //! A chord is ruled out where:
-//! - a seventh chord's root or seventh, or an augmented triad's fifth, has not sounded while the chord itself is stated,
+//! - a seventh chord's root or seventh, or an augmented triad's fifth, has not sounded,
 //!   or a member is missing while its letter sounds altered (`stated`);
 //! - a note outside it is left in a way that fits no kind of nonchord tone (`unresolved`), the ninth above a
 //!   seventh chord's root aside (`is_ninth`);
@@ -84,7 +84,7 @@ impl Reason for RuledBy {
 /// include the slice's.
 pub fn hear(context: &ChordSliceContext, before: ChordListening) -> Result<ChordListening, RuledBy> {
     let change = change_in_play(context, before);
-    states_members(context, &change)?;
+    states_members(context)?;
     let mut notes = Vec::new();
     for pending in before.unresolved() {
         notes.extend(unresolved::carried(context, pending)?);
@@ -104,7 +104,7 @@ pub fn all_ruling(context: &ChordSliceContext, before: ChordListening) -> Vec<Ru
     let change = change_in_play(context, before);
     let carried = before.unresolved().filter_map(|n| unresolved::carried(context, n).err());
     let struck = unresolved::struck_outside(context).filter_map(|n| unresolved::struck(context, n).err());
-    let members = states_members(context, &change).err();
+    let members = states_members(context).err();
     members.into_iter().chain(carried).chain(struck).chain(change.err().map(RuledBy::from)).collect()
 }
 
@@ -120,11 +120,8 @@ fn change_in_play(
 }
 
 /// Tests whether the members that the context's chord needs have sounded (`stated::missing`).
-fn states_members(
-    context: &ChordSliceContext,
-    change: &Result<Option<ChangeInPlay>, Ruled>,
-) -> Result<(), RuledBy> {
-    stops(stated::missing(context, change.unwrap_or(None)).map(|missing| Ruled::Unstated(missing).into()))
+fn states_members(context: &ChordSliceContext) -> Result<(), RuledBy> {
+    stops(stated::missing(context).map(|missing| Ruled::Unstated(missing).into()))
 }
 
 /// Reports whether a pitch lies a ninth above the root of a dominant seventh chord, major or minor, or a major
