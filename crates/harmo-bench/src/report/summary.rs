@@ -9,7 +9,7 @@ use crate::report::checks::{
     Decision, JUDGE_ADDED, Judged, check_decimals, decide, judge_check, judged_collections, order_note,
     print_no_verdict, unchecked_note,
 };
-use crate::report::headline::{Headline, unpaired_order};
+use crate::report::headline::{Headline, print_preferred, unpaired_order};
 use crate::results::set_names::row_name;
 
 /// A figure as the summary shows it: a check, or a figure shown without a verdict, with its decimals.
@@ -110,6 +110,10 @@ pub fn print_summary(headline: &Headline) {
     if headline.has_previous() {
         println!("2 and 2b count only the moments where both versions offer something");
     }
+    println!(
+        "\nThe readings preferred beside all those offered, for information (docs/measures.md, \"The readings preferred\")"
+    );
+    print_preferred(headline);
     let unpaired = unpaired_order(headline);
     if headline.has_previous() && !unpaired.is_empty() {
         println!(

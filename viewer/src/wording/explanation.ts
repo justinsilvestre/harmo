@@ -5,6 +5,7 @@ import { otherFindingsSection, withOtherRules } from "./explanationOtherRules";
 import { keyWords } from "./keyWords";
 import { memorySection } from "./explanationMemory";
 import { orderSection } from "./orderWords";
+import { preferredSection } from "./preferredWords";
 import { bassSection, changeSection, whichChordSection } from "./explanationOtherChord";
 import { type Question, answerWords, offerQuestions } from "./explanationQuestions";
 import type {
@@ -31,9 +32,16 @@ export function explanation(input: ExplanationInput, hindsight?: Hindsight): Exp
   const later = hindsight ? hindsightSections(input, questions, hindsight) : [];
   const other = otherFindingsSection(input);
   const order = orderSection(input);
-  const sections = [memorySection(input), ...asked, summary, other, order, ...later].filter(
-    (section): section is ExplanationSection => section !== null,
-  );
+  const preferred = preferredSection(input);
+  const sections = [
+    memorySection(input),
+    ...asked,
+    summary,
+    other,
+    preferred,
+    order,
+    ...later,
+  ].filter((section): section is ExplanationSection => section !== null);
   return condensed(sections, [...asked, ...later]);
 }
 

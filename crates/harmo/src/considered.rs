@@ -21,6 +21,8 @@ use crate::offers::offered::holders::{Offering, offering};
 use crate::offers::offered::reasons::{LetIn, NotOffered};
 use crate::offers::order::cost::Affordable;
 use crate::offers::order::tied_groups;
+use crate::offers::preferred::preferred;
+use crate::offers::preferred::reasons::Because;
 use crate::rules::chord::proposal::Unproposed;
 use crate::theory::label::Label;
 use follow::{Path, paths, same_chord};
@@ -68,11 +70,13 @@ pub enum Passed {
         of: usize,
     },
     BorneOut(Offered),
-    /// Its rank among the readings offered, from 1, why it is offered, and how much more than the cheapest it costs.
+    /// Its rank among the readings offered, from 1, why it is offered, how much more than the cheapest it costs, and why it is
+    /// preferred, if it is.
     Offered {
         rank: usize,
         why: LetIn,
         more: f64,
+        preferred: Option<Because>,
     },
 }
 
@@ -162,7 +166,7 @@ pub fn considered(heard: &Heard, rules: &RuleSet, config: &OfferConfig, asked: &
     let offering = pool.as_deref().map(|pool| offering(heard, pool, config));
     let paths = paths(heard, rules);
     let mut rows: Vec<Considered> =
-        offering.iter().flat_map(|offering| offered(heard, offering, &paths)).collect();
+        offering.iter().flat_map(|offering| offered((heard, config), offering, &paths)).collect();
     if let Some((pool, offering)) = pool.as_deref().zip(offering.as_ref()) {
         rows.extend(not_listed(heard, offering, &paths));
         add_not_borne_out(heard, (pool, offering), &paths, &mut rows);
@@ -194,13 +198,16 @@ fn row_of(path: &Path, reading: Label, after: Vec<Passed>, stopped: Option<Stop>
 }
 
 /// Returns the readings offered, in their order.
-fn offered(heard: &Heard, offering: &Offering, paths: &[Path]) -> Vec<Considered> {
-    let labels: Vec<Label> = offering.offered.iter().map(|(given, _)| given.label()).collect();
-    let row = |((given, affordable), group): (&(Given, Affordable), usize)| {
-        let offered = Passed::Offered { rank: group + 1, why: given.why(), more: affordable.more };
-        given_row(heard, given, paths, (Some(offered), None))
-    };
-    offering.offered.iter().zip(tied_groups(heard, &labels)).map(row).collect()
+fn offered((heard, config): (&Heard, &OfferConfig), offering: &Offering, paths: &[Path]) -> Vec<Considered> {
+    let given: Vec<Given> = offering.offered.iter().map(|(given, _)| given.clone()).collect();
+    let labels: Vec<Label> = given.iter().map(Given::label).collect();
+    let row =
+        |(((given, affordable), group), preferred): ((&(Given, Affordable), usize), Option<Because>)| {
+            let (rank, why, more) = (group + 1, given.why(), affordable.more);
+            given_row(heard, given, paths, (Some(Passed::Offered { rank, why, more, preferred }), None))
+        };
+    let ranked = offering.offered.iter().zip(tied_groups(heard, &labels));
+    ranked.zip(preferred(heard, &given, config)).map(row).collect()
 }
 
 /// Returns the readings left out beside the others of the list, each with the reason.

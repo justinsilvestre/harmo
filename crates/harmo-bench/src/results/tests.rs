@@ -34,6 +34,7 @@ fn figures() -> Figures {
         ],
         six: Collection { name: "Six".into(), harmo: [47.6, 77.3], augmentednet: Some([46.4, 82.9]) },
         closure: [vec![closure_row()], vec![closure_row()]],
+        preferred: [[5.5, 4.0, 91.6, 85.0, 36.0, 83.0], [1.6, 0.53, 84.6, 74.9, 12.0, 47.0]],
     }
 }
 
@@ -118,6 +119,7 @@ fn has_only_the_sections_of_the_page() {
         [
             "# Results",
             "## How good the readings are",
+            "## The readings it prefers",
             "## Where it is weak",
             "## Cadences, phrase endings and key changes",
             "## Compared with other systems",
@@ -183,4 +185,12 @@ fn gives_the_cadence_tables_by_collection() {
     let text = document(&figures());
     assert!(text.contains("| Mozart piano sonatas | 80% (10) | – | – | – | – | 75% (4) |"));
     assert!(text.contains("| Mozart piano sonatas | 25% (20) | – | – | – | – | 25% (8) |"));
+}
+
+#[test]
+fn compares_the_readings_preferred_with_all_those_offered() {
+    let text = document(&figures());
+    assert!(text.contains("| The readings preferred | 1.6 | 0.53 | 84.6% | 74.9% | 12.0% | 47.0% |"));
+    assert!(text.contains("33% of the preferred readings are doubtful, against 73% of all those offered"));
+    assert!(text.contains("for 7.0% of the music an acceptable reading is offered only as a possible one"));
 }

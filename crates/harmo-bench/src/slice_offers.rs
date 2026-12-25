@@ -15,10 +15,13 @@ use harmo::offers::key_status::{KeyStatus, key_status_with};
 use harmo::offers::layer::LayerOffers;
 use harmo::offers::layer::heard::layer_offers_of_whole;
 use harmo::offers::offer::pool::OfferPool;
+use harmo::offers::offered::by_states::Given;
 use harmo::offers::offered::closure::{OfferedHearing, hear_offered};
 use harmo::offers::offered::holders::offered_given_at;
 use harmo::offers::offered::key_changes::{OfferedKeyChange, offered_key_changes};
 use harmo::offers::order::tied_groups;
+use harmo::offers::preferred::preferred;
+use harmo::offers::preferred::reasons::Because;
 use harmo::theory::label::Label;
 
 /// What is offered at each slice, one entry for each slice, with the verdicts on it at each frame. A moment is judged as
@@ -47,6 +50,8 @@ pub struct PointOffers {
     /// For each reading offered, its group of consecutive readings that tie on every comparison of the order
     /// (`harmo::offers::order::tied_groups`).
     pub ties: Vec<Vec<usize>>,
+    /// For each reading offered, why it is preferred, or `None` where it is only possible (`harmo::offers::preferred`).
+    pub preferred: Vec<Vec<Option<Because>>>,
     /// The keys, chords and numerals offered one layer at a time.
     pub layers: Vec<LayerOffers>,
     /// The verdicts on each key and on each chord offered by layer at each frame.
@@ -107,12 +112,15 @@ impl PointOffers {
         (config, experts, kept): (&EvalConfig, &PieceExperts, &mut Kept),
     ) {
         let slices = &piece.slices;
+        let heard = Heard::at(analysis, slices, at, config.offers.offer_lag);
         let mut readings = offered_given_at(analysis, slices, at, &config.offers);
+        let offered: Vec<Given> = readings.iter().map(|(given, _)| given.clone()).collect();
+        let mut preferred = preferred(&heard, &offered, &config.offers);
         if let Some(seed) = config.offer_order {
             permute(&mut readings, seed ^ at as u64);
+            permute(&mut preferred, seed ^ at as u64);
         }
         let labels: Vec<Label> = readings.iter().map(|(given, _)| given.label()).collect();
-        let heard = Heard::at(analysis, slices, at, config.offers.offer_lag);
         let pool = OfferPool::for_offers(&heard, &config.offers);
         let mut paths = HeldPaths::new(heard, pool.as_deref(), frames, (piece, config, kept));
         let whole: Vec<Offer> =
@@ -157,6 +165,7 @@ impl PointOffers {
         self.layers.push(layers);
         self.places.push(readings.iter().map(|&(_, place)| place).collect());
         self.ties.push(tied_groups(&heard, &labels));
+        self.preferred.push(preferred);
         self.offered.push(labels);
     }
 }

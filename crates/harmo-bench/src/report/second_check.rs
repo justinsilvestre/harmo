@@ -2,7 +2,7 @@
 //! the end of the piece, with the gap between the two and the change from the previous run. It decides nothing.
 
 use crate::checks::{CHECKS, Check, ORDER_CHECKS, Verdict};
-use crate::headline::figures::Figure;
+use crate::headline::figures::{Among, Figure, PREFERRED_COLUMNS};
 use crate::headline::table::{Table, interval_cell};
 use crate::judging_point::JudgingPoint;
 use crate::report::checks::{check_decimals, judge_check, unchecked_note};
@@ -13,8 +13,9 @@ use crate::report::summary::{FIRST_DOUBTFUL_COLUMNS, STANDING_COLUMNS, short_nam
 type Shown = (&'static str, Figure, &'static [&'static str]);
 
 /// The figures that the second check gives for information, each with its decimals.
-const INFORMATION: [(&str, Figure, &[&str], usize); 7] = [
+const INFORMATION: [(&str, Figure, &[&str], usize); 8] = [
     ("nothing offered (for information)", Figure::NothingOffered, &["share"], 2),
+    ("preferred (for information)", Figure::Preferred(Among::Preferred), &PREFERRED_COLUMNS, 2),
     ("doubtful readings by rank (for information)", Figure::DoubtfulStanding, &STANDING_COLUMNS, 2),
     ("first rank only doubtful (for information)", Figure::FirstDoubtfulOnly, &FIRST_DOUBTFUL_COLUMNS, 2),
     ("doubtful above some acceptable (for information)", Figure::DoubtfulAboveSome, &["share"], 2),

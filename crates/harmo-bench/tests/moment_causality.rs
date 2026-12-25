@@ -33,8 +33,11 @@ use harmo::heard::{Heard, lagged_slice};
 use harmo::offers::config::OfferConfig;
 use harmo::offers::layer::heard::layer_offers_heard;
 use harmo::offers::offer::pool::OfferPool;
-use harmo::offers::offered::holders::offered_from;
+use harmo::offers::offered::by_states::Given;
+use harmo::offers::offered::holders::{offered_from, offered_given};
+use harmo::offers::preferred::preferred;
 use harmo::score::slicing::{Slice, slice_score};
+use harmo::theory::label::Label;
 use harmo_bench::manifest::Manifest;
 use rayon::prelude::*;
 use std::panic::{AssertUnwindSafe, catch_unwind};
@@ -141,12 +144,18 @@ fn offers(
     slices: &[Slice],
     at: usize,
     config: &OfferConfig,
-) -> [(&'static str, String); 4] {
+) -> [(&'static str, String); 5] {
     let heard = Heard::at(analysis, slices, at, config.offer_lag);
     let whole = OfferPool::heard(&heard).map(|pool| offered_from(&heard, &pool, config));
     let layers = layer_offers_heard(&heard, config);
+    let given = OfferPool::for_offers(&heard, config).map(|pool| offered_given(&heard, &pool, config));
+    let reasons = given.map(|given| {
+        let labels: Vec<Label> = given.iter().map(Given::label).collect();
+        (labels, preferred(&heard, &given, config))
+    });
     [
         ("readings offered whole", format!("{whole:?}")),
+        ("readings preferred", format!("{reasons:?}")),
         ("keys offered by layer", format!("{:?}", layers.keys)),
         ("chords offered by layer", format!("{:?}", layers.chords)),
         ("numerals offered by layer", format!("{:?}", layers.numerals)),

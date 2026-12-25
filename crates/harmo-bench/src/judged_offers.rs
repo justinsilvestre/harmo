@@ -7,8 +7,9 @@ use super::key_changes::{KeyChangeCounts, count_key_changes};
 use super::layer::coverage::{LayerCoverage, LayerSummary};
 use super::layer::judged::{LayerAlternatives, layer_alternatives};
 use super::offered::counts::{OfferedCounts, offered_counts};
-use super::offered::lists::{OfferedLists, dump_shared_miss};
+use super::offered::lists::{OfferedLists, Standings, dump_shared_miss};
 use super::offered::order::ExpertRanks;
+use super::offered::preferred::PreferredCounts;
 use super::offered::readings::by_reading;
 use super::offered::sources::write_sources;
 use super::practical::tally::{OfferedVerdict, PieceExperts};
@@ -28,6 +29,9 @@ pub struct JudgedOffers {
     pub counts: OfferedCounts,
     /// The readings offered at each labelled frame, with their verdicts.
     pub lists: OfferedLists,
+    /// How the readings preferred compare with all those offered. Older runs lack it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub preferred: Option<PreferredCounts>,
     /// The keys and chords offered by layer, by verdict.
     pub layers: LayerAlternatives,
     /// How often the experts' readings are offered, where the piece has two analyses.
@@ -109,10 +113,12 @@ impl Judge<'_> {
         let labels = slice_values_by_frame(&piece.slices, count, &offers.offered);
         let places = slice_values_by_frame(&piece.slices, count, &offers.places);
         let ties = slice_values_by_frame(&piece.slices, count, &offers.ties);
+        let preferred = slice_values_by_frame(&piece.slices, count, &offers.preferred);
+        let standings = Standings { ties: &ties, preferred: &preferred };
         let verdicts = &offers.verdicts;
         let labelled: Vec<bool> = (0..count).map(|frame| experts.is_labelled(frame)).collect();
         write_sources(self.analysis, piece, (&config.offers, self.rules, point), (verdicts, &labelled));
-        let lists = OfferedLists::with_places(&labels, verdicts, (&places, Some(&ties)), &labelled);
+        let lists = OfferedLists::with_places(&labels, verdicts, (&places, Some(standings)), &labelled);
         JudgedOffers {
             counts: offered_counts(experts, &by_reading(verdicts, &places), &piece.thin),
             layers: layer_alternatives(
@@ -125,6 +131,7 @@ impl Judge<'_> {
                 let layers = slice_values_by_frame(&piece.slices, count, &offers.layers);
                 experts_offered(piece, &layers, verdicts, point, &lists)
             }),
+            preferred: PreferredCounts::of_lists(&lists, &piece.thin, piece.frames_of_two_experts()),
             lists,
             closure: self.config.measure_cadences.then(|| {
                 let (labels, ends) = (piece.cadence_labels.as_ref(), piece.phrase_ends.as_deref());

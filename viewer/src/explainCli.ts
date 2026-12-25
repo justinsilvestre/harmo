@@ -12,6 +12,7 @@ import type {
 } from "./analysisDocument";
 import { catalogOf } from "./catalog";
 import { explanation } from "./wording/explanation";
+import { preferredSection } from "./wording/preferredWords";
 import { isSameReading } from "./wording/readingWords";
 import type { ExplanationSection, Sentence, Source } from "./wording/explanationTypes";
 
@@ -96,7 +97,7 @@ function main(request: Request): string[] {
   const why = unoffered ? unofferedSection(unoffered) : null;
   const explained = offers[inspected]
     ? explanation(input, { document, segment, place: (time) => place(time) })
-    : [offeredSection(offered)];
+    : [offeredSection(offered), preferredSection(input)].filter((section) => section !== null);
   const sections: ExplanationSection[] = why ? [why, ...explained] : explained;
   const heading = unoffered
     ? `${name} (not offered here)`

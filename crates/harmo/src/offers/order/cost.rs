@@ -117,8 +117,13 @@ pub struct Cost {
 }
 
 impl Cost {
+    /// How many notes the chord leaves unexplained, on the beat and over the span that suits it best.
+    pub fn unexplained(&self) -> usize {
+        self.on_beat + self.over_span
+    }
+
     pub fn total(&self) -> f64 {
-        NOTE.ln() * (self.on_beat + self.over_span) as f64 + self.key + STEP.ln() * f64::from(self.steps)
+        NOTE.ln() * self.unexplained() as f64 + self.key + STEP.ln() * f64::from(self.steps)
     }
 }
 
@@ -152,7 +157,7 @@ pub fn costs(heard: &Heard, moment: &Moment, labels: &[Label]) -> Vec<Cost> {
 }
 
 /// Takes away the cost of the key where a reading names the chord of the cheapest reading in a key that stays open beside
-/// the cheapest one's (`is_open`): which key names a chord, the one visited or the one around it, is then for the listener
+/// the cheapest one's (`stays_open`): which key names a chord, the one visited or the one around it, is then for the listener
 /// to decide.
 fn name_in_open_keys(keys: &KeyFits, labels: &[Label], costs: &mut [Cost]) {
     let least = costs.iter().map(Cost::total).fold(f64::INFINITY, f64::min);
@@ -162,21 +167,70 @@ fn name_in_open_keys(keys: &KeyFits, labels: &[Label], costs: &mut [Cost]) {
         .filter(|(_, cost)| cost.total() - least < 1e-9)
         .map(|(label, _)| chords::identity(label.chord()))
         .collect();
-    let passage = labels.iter().map(|label| keys.fits[index(label)]).fold(f64::NEG_INFINITY, f64::max);
+    let passage = best_over_passage(keys, labels);
     for (label, cost) in labels.iter().zip(costs) {
-        if is_open(keys, label, passage) && cheapest.contains(&chords::identity(label.chord())) {
+        let is_open = stays_open(keys, label, passage).is_some();
+        if is_open && cheapest.contains(&chords::identity(label.chord())) {
             cost.key = 0.0;
         }
     }
 }
 
-/// Whether a reading's key stays open whatever key the music visits: the main key and the key last closed in, within which
-/// the keys visited since may be heard as tonicized, and the parallel major where the best key of the passage, which fits it
+/// Why a key stays open whatever key the music visits.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum StaysOpen {
+    MainKey,
+    LastClose,
+    ParallelMajor,
+}
+
+/// Why a reading's key stays open whatever key the music visits, if it does: it is the main key or the key last closed in, within
+/// which the keys visited since may be heard as tonicized, or the parallel major where the best key of the passage, which fits it
 /// as `passage` says, is minor, which may be heard as the major with borrowed chords.
-fn is_open(keys: &KeyFits, label: &Label, passage: f64) -> bool {
+fn stays_open(keys: &KeyFits, label: &Label, passage: f64) -> Option<StaysOpen> {
     let key = index(label);
     let is_borrowing = label.key.mode == Mode::Major && keys.fits[key ^ 1] >= passage;
-    key == keys.main || Some(key) == keys.closed_in || is_borrowing
+    match () {
+        _ if key == keys.main => Some(StaysOpen::MainKey),
+        _ if Some(key) == keys.closed_in => Some(StaysOpen::LastClose),
+        _ if is_borrowing => Some(StaysOpen::ParallelMajor),
+        _ => None,
+    }
+}
+
+fn best_over_passage(keys: &KeyFits, labels: &[Label]) -> f64 {
+    labels.iter().map(|label| keys.fits[index(label)]).fold(f64::NEG_INFINITY, f64::max)
+}
+
+/// How well a reading's key explains the music, beside the keys of the readings compared.
+#[derive(Clone, Copy, Debug)]
+pub struct KeyStanding {
+    /// How much less likely the key makes the passage heard than the likeliest of those keys, as a difference of natural
+    /// logarithms.
+    pub short_of_best: f64,
+    /// How likely it makes the moment's segment and its two neighbours.
+    pub around: f64,
+    pub stays_open: Option<StaysOpen>,
+}
+
+/// How well the key of each reading explains the music.
+pub fn key_standings(moment: &Moment, labels: &[Label]) -> Vec<KeyStanding> {
+    let keys = &moment.keys;
+    let best = best_over_passage(keys, labels);
+    let standing = |label: &Label| KeyStanding {
+        short_of_best: best - keys.fits[index(label)],
+        around: keys.around[index(label)],
+        stays_open: stays_open(keys, label, best),
+    };
+    labels.iter().map(standing).collect()
+}
+
+/// How many notes each reading's chord leaves unexplained over the part of the beat in which the moment falls.
+pub fn unexplained_in_part(heard: &Heard, moment: &Moment, labels: &[Label]) -> Vec<usize> {
+    let (slices, now) = (heard.slices(), heard.now());
+    let (part, beat) = (unit(slices, now, SPANS[0]).window(), chord_window(slices, now).0.window());
+    let judged = |label: &Label| Judged::of(label, &chord_tones(&moment.notes, label));
+    labels.iter().map(|label| judged(label).unexplained(slices, part, beat)).collect()
 }
 
 fn index(label: &Label) -> usize {

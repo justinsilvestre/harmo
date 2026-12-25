@@ -1,5 +1,6 @@
 import { el } from "../dom/element";
 import { noteWords } from "../wording/explanationNotes";
+import { PREFERRED_MEANING } from "../wording/preferredWords";
 import {
   type MomentTables,
   type TableMoment,
@@ -34,6 +35,7 @@ export function momentTableView(
     el("th", "", "Reading"),
     el("th", "", "Chord"),
     ...steps,
+    tables.preferences ? el("th", "", "Preferred", { title: PREFERRED_MEANING }) : null,
   ]);
   const said = el("p", "table-said", SAYS_HOW, { "aria-live": "polite" });
   const body = moment.rows.map((row) => rowView(tables, moment, row, { ...context, said }));
@@ -71,10 +73,14 @@ function rowView(
   for (let step = 0; step < tables.steps.length; step += 1) {
     const reason = reasonAt(tables, row, step);
     // The reason that stops a reading takes the rest of its row, which has nothing more to tell.
-    const rest = reason?.stops ? { colspan: String(tables.steps.length - step) } : undefined;
+    const columns = tables.steps.length + (tables.preferences ? 1 : 0);
+    const rest = reason?.stops ? { colspan: String(columns - step) } : undefined;
     const button = reason && reasonButton(tables, reason, name, context);
     cells.push(el("td", "", [button ?? throughWords(tables, row, step)], rest));
     if (reason?.stops) break;
+  }
+  if (tables.preferences && row.rank) {
+    cells.push(el("td", "", [preferredCell(tables, row, name, context.said)]));
   }
   const look = [row.rank ? "offered" : "stopped", isExpert ? "expert" : ""].filter(Boolean);
   return el("tr", look.join(" "), [
@@ -92,6 +98,22 @@ function rowView(
     el("td", "table-chord", noteWords(reading.notes).replaceAll(" ", "–")),
     ...cells,
   ]);
+}
+
+/** Says why a reading offered is preferred, in full when pressed, or that it is only possible. */
+function preferredCell(
+  tables: MomentTables,
+  row: TableRow,
+  name: string,
+  said: HTMLElement,
+): HTMLElement {
+  if (row.preferred === undefined) return el("span", "table-through", "possible");
+  const { short, says } = tables.preferences![row.preferred]!;
+  const button = el("button", "table-pass", short, { type: "button", title: says });
+  button.addEventListener("click", () =>
+    said.replaceChildren(el("b", "", `${name}, preferred: `), says),
+  );
+  return button;
 }
 
 /** Tags a reading with what past rounds' judges found, and gives their reasons when a tag is pressed. */

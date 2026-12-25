@@ -1,12 +1,11 @@
 //! Over what span the histories behind a reading hear its chord, whether the chord is acceptable elsewhere in that span, and what
 //! the notes say of it.
 
-use super::notes::{HeardIn, heard_in, level_outside, outside, sounds_together};
+use super::notes::{HeardIn, heard_in, level_outside, outside};
 use crate::offered::lists::ListRun;
 use harmo::heard::Heard;
-use harmo::offers::offer::pool::reasons::{ChordSpan, Offered};
+use harmo::offers::evidence::notes::sounds_together;
 use harmo::offers::offered::by_states::Given;
-use harmo::offers::offered::reasons::LetIn;
 use harmo::rules::chord::condition::change::sounds_another_chord;
 use harmo::score::frames::FRAME;
 use harmo::theory::chord::Chord;
@@ -78,7 +77,7 @@ impl ChordOrigin {
     ) -> ChordOrigin {
         let (slices, now) = (heard.slices(), heard.now());
         let chord = given.label().chord();
-        let (start, end) = span(heard, given);
+        let (start, end) = given.span(heard);
         let frame_of = |time: f64| (time / FRAME).round() as usize;
         let (began, ends) = (slices[start].start, slices[end].start + slices[end].duration);
         ChordOrigin {
@@ -95,18 +94,4 @@ impl ChordOrigin {
             another_holds_more: false,
         }
     }
-}
-
-/// The first and last slice at which the histories that a reading is offered from hear its chord.
-fn span(heard: &Heard, given: &Given) -> ChordSpan {
-    let now = heard.now();
-    let of_giver = |(giver, why): &(harmo::engine::model::KeyHypothesisId, LetIn)| {
-        let (LetIn::Held(held) | LetIn::Answer { held, .. }) = why;
-        match held {
-            Offered::BorneOut { over, .. } => *over,
-            _ => ((heard.segment(*giver).heard.start as usize).min(now), now),
-        }
-    };
-    let wider = |a: ChordSpan, b: ChordSpan| (a.0.min(b.0), a.1.max(b.1));
-    given.from().iter().map(of_giver).fold((now, now), wider)
 }

@@ -89,6 +89,9 @@ pub struct Figures {
     /// The cadences, phrase endings and key changes offered at the end of the piece, against the experts' labels, by
     /// collection: of `tune`, and of the test pieces.
     pub closure: [Vec<CollectionClosure>; 2],
+    /// The figures of all the readings offered at the end of the piece and of those preferred, on `tune`
+    /// (`PreferredCounts::shares`).
+    pub preferred: [[f64; 6]; 2],
 }
 
 /// How often one system gives exactly the expert's whole label, and exactly the expert's key, for a group of pieces.
@@ -165,6 +168,8 @@ impl Figures {
         let elsewhere = acceptable(&on_tune.best.whole) - acceptable(&thin.best.whole);
         let coverage = |layer: usize| layers.coverage.get(layer).map(|c| 100.0 * c).unwrap_or(f64::NAN);
         let order = record.order.as_ref().ok_or("RESULTS.md needs the order figures of tune")?;
+        let preferred =
+            record.preferred.as_ref().ok_or("RESULTS.md needs the figures of the readings preferred")?;
         let standing_total = order.standing.iter().sum::<u64>();
         Ok(Figures {
             above_some: per_frame(order.above_some, standing_total),
@@ -196,6 +201,7 @@ impl Figures {
             collections,
             six,
             closure: record.closure.clone(),
+            preferred: [&preferred.offered, &preferred.preferred].map(|hits| preferred.shares(hits)),
         })
     }
 
@@ -216,6 +222,14 @@ impl Figures {
             (
                 self.closure[0].iter().any(|row| row.columns().iter().any(|t| t.labels > 0.0)),
                 "the table of cadences, phrase endings and key changes: no collection has labels",
+            ),
+            (
+                self.preferred.iter().flatten().all(|figure| figure.is_finite()),
+                "the table of the readings preferred: figures are missing",
+            ),
+            (
+                self.preferred[1][1] * 2.0 < self.preferred[1][0],
+                "\"most of them acceptable\": half of the readings preferred or more are doubtful",
             ),
             (
                 self.no_chord > self.no_key,

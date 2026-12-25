@@ -4,6 +4,7 @@
 use crate::judging_point::JudgingPoint;
 use crate::practical::Category;
 use crate::practical::tally::OfferedVerdict;
+use harmo::offers::preferred::reasons::Because;
 use harmo::pitch::{tpc_from_name, tpc_name};
 use harmo::theory::chord::{QUALITIES, Quality};
 use harmo::theory::key::{Key, Mode};
@@ -34,6 +35,19 @@ pub struct OfferedLists {
     /// no two offers tie. Runs saved before it was recorded lack it (`None`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ties: Option<Vec<String>>,
+    /// For each run, why each offer is preferred (`harmo::offers::preferred`), one letter an offer in the order offered:
+    /// `f` ranked first, `s` the chord of the strong beat, `m` the chord of the moment, `k` in a close key, `v` V7 for vii°,
+    /// `-` only possible. Runs saved before it was recorded lack it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub preferred: Option<Vec<String>>,
+}
+
+/// How the readings offered at each frame stand to one another: the group of tied readings each falls in
+/// (`harmo::offers::order::tied_groups`), and why each that is preferred is (`harmo::offers::preferred`).
+#[derive(Clone, Copy)]
+pub struct Standings<'a> {
+    pub ties: &'a [Vec<usize>],
+    pub preferred: &'a [Vec<Option<Because>>],
 }
 
 /// One reading offered at a frame, with its verdicts on the whole label, the key alone and the chord alone.
@@ -59,22 +73,26 @@ impl OfferedLists {
     }
 
     /// Records the readings offered as `new` does, with the place of the reading each label is an option of
-    /// (`offered::readings::by_reading`) and, where given, the group of tied readings each label falls in
-    /// (`harmo::offers::order::tied_groups`).
+    /// (`offered::readings::by_reading`) and, where given, how the readings stand to one another.
     pub fn with_places(
         offered: &[Vec<Label>],
         verdicts: &[Vec<OfferedVerdict>],
-        (places, ties): (&[Vec<usize>], Option<&[Vec<usize>]>),
+        (places, standings): (&[Vec<usize>], Option<Standings>),
         labelled: &[bool],
     ) -> OfferedLists {
         let mut writer = ListWriter {
-            lists: OfferedLists { ties: ties.map(|_| vec![]), ..Default::default() },
+            lists: OfferedLists {
+                ties: standings.map(|_| vec![]),
+                preferred: standings.map(|_| vec![]),
+                ..Default::default()
+            },
             ..Default::default()
         };
         for (frame, ((labels, verdicts), places)) in offered.iter().zip(verdicts).zip(places).enumerate() {
             if labelled[frame] {
-                let ties = ties.map_or(String::new(), |ties| ties_text(&ties[frame]));
-                writer.add(frame, labels, verdicts, (places, ties));
+                let of_frame =
+                    |s: Standings| (ties_text(&s.ties[frame]), preferred_text(&s.preferred[frame]));
+                writer.add(frame, labels, verdicts, (places, standings.map(of_frame).unwrap_or_default()));
             }
         }
         writer.finish()
@@ -101,6 +119,12 @@ impl OfferedLists {
             Ok(sizes.iter().enumerate().flat_map(|(group, &size)| std::iter::repeat_n(group, size)).collect())
         };
         ties.iter().zip(&self.runs).map(groups).collect::<Result<_, _>>().map(Some)
+    }
+
+    /// Returns, for each run, whether each of its offers is preferred, or `None` where the run was saved without it.
+    pub fn preferred_offers(&self) -> Option<Vec<Vec<bool>>> {
+        let is_preferred = |text: &String| text.bytes().map(|letter| letter != b'-').collect();
+        Some(self.preferred.as_ref()?.iter().map(is_preferred).collect())
     }
 
     /// Returns, for each run, the reading that each of its offers belongs to, numbered from 0 in the order of the
@@ -130,12 +154,15 @@ impl OfferedLists {
     }
 }
 
+/// What is written of a run beside its offers: the options, the ties and the readings preferred.
+type Marks = (String, (String, String));
+
 /// Builds the lists frame by frame, lengthening the last run while frames are alike.
 #[derive(Default)]
 struct ListWriter {
     lists: OfferedLists,
     indices: HashMap<Label, usize>,
-    last: Option<(usize, usize, String, (String, String))>,
+    last: Option<(usize, usize, String, Marks)>,
 }
 
 impl ListWriter {
@@ -144,10 +171,10 @@ impl ListWriter {
         frame: usize,
         labels: &[Label],
         verdicts: &[OfferedVerdict],
-        (places, ties): (&[usize], String),
+        (places, standings): (&[usize], (String, String)),
     ) {
         let offers = self.offers_text(labels, verdicts);
-        let options = (options_text(places), ties);
+        let options = (options_text(places), standings);
         if let Some((first, length, text, options_now)) = &mut self.last
             && *first + *length == frame
             && *text == offers
@@ -191,10 +218,13 @@ impl ListWriter {
     fn flush(&mut self) {
         if let Some((first, length, offers, options)) = self.last.take() {
             self.lists.runs.push(format!("{first}+{length} {offers}"));
-            let (options, ties) = options;
+            let (options, (ties, preferred)) = options;
             self.lists.options.push(options);
             if let Some(all) = &mut self.lists.ties {
                 all.push(ties);
+            }
+            if let Some(all) = &mut self.lists.preferred {
+                all.push(preferred);
             }
         }
     }
@@ -233,6 +263,18 @@ fn ties_text(groups: &[usize]) -> String {
         return String::new();
     }
     sizes.iter().map(usize::to_string).collect::<Vec<_>>().join(",")
+}
+
+fn preferred_text(reasons: &[Option<Because>]) -> String {
+    let letter = |why: &Option<Because>| match why {
+        Some(Because::RankedFirst) => 'f',
+        Some(Because::GoesOn { .. }) => 's',
+        Some(Because::FitsMoment { .. }) => 'm',
+        Some(Because::CloseKey { .. }) => 'k',
+        Some(Because::DominantSeventh { .. }) => 'v',
+        None => '-',
+    };
+    reasons.iter().map(letter).collect()
 }
 
 /// The letter of a verdict.

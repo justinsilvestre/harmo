@@ -309,6 +309,11 @@ pub fn classes_of(slices: &[Slice], (first, last): (usize, usize)) -> PcSet {
         .fold(0, |set, note| set | 1 << pitch_class(note.tpc))
 }
 
+/// Reports whether the notes that identify a chord all sound at once in some slice of its span.
+pub fn sounds_together(slices: &[Slice], (first, last): (usize, usize), chord: Chord) -> bool {
+    (first..=last).any(|at| identifying_members_sound(chord, classes_of(slices, (at, at))))
+}
+
 /// Returns the first and last slice of the chord that the history of `hypothesis` holds at the moment
 /// (`segment`), as that history heard it: from where the chord began to the slice before its next chord began.
 /// Where the history still holds that chord at its last slice, the chord goes on as far as `end`, the last slice to

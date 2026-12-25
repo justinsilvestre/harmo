@@ -9,8 +9,8 @@ fn lists(run: &str, ties: &str) -> OfferedLists {
     OfferedLists {
         readings: readings.map(String::from).to_vec(),
         runs: vec![run.into()],
-        options: vec![],
         ties: Some(vec![ties.into()]),
+        ..Default::default()
     }
 }
 

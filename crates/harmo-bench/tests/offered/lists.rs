@@ -70,8 +70,7 @@ fn a_run_with_nothing_offered_reads_back_empty() {
 
 #[test]
 fn a_malformed_run_is_reported() {
-    let lists =
-        OfferedLists { readings: vec![], runs: vec!["0+2 0rrr".to_string()], options: vec![], ties: None };
+    let lists = OfferedLists { runs: vec!["0+2 0rrr".to_string()], ..Default::default() };
     assert!(lists.decode().is_err());
 }
 

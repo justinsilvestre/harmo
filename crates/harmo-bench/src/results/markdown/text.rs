@@ -69,6 +69,17 @@ We judge the readings offered for each moment at the end of the piece, once all 
 
 These are the {} pieces we develop on. On {} pieces held back for testing, the best of the readings offered at the end is {}% right and {}% unexplained.
 
+## The readings it prefers
+
+Some of the readings offered have a good reason of their own, and harmo marks them as preferred. The first fits the music best; the others have something else to be said for them, for example that the chord of the strong beat goes on under a passing chord. The rest are possible, which doesn't mean wrong. [The design](docs/design/preferred-readings.md) gives the rule and its sources.
+
+| | Readings a moment | Doubtful a moment | An acceptable reading | The experts' shared reading | Both experts' readings | Both experts' keys |
+|---|---:|---:|---:|---:|---:|---:|
+{}
+{}
+
+A preferred reading is more often right: {}% of the preferred readings are doubtful, against {}% of all those offered, so most of them are acceptable. The price is that for {}% of the music an acceptable reading is offered only as a possible one. Marking readings changes nothing in what is offered, so the fall in doubtful readings is not a gain in correct ones.
+
 ## Where it is weak
 
 - **Where nothing it offers is acceptable, the chord is usually the problem, not the key.** None of its readings has an acceptable chord for {}% of the music, and none has an acceptable key for {}%.
@@ -127,6 +138,11 @@ All figures on this page are produced by `harmo results`; the numbers change eac
         f.test_pieces,
         whole(f.test_right),
         whole(f.test_unexplained),
+        preferred_row("All the readings offered", &f.preferred[0]),
+        preferred_row("The readings preferred", &f.preferred[1]),
+        whole(100.0 * f.preferred[1][1] / f.preferred[1][0]),
+        whole(100.0 * f.preferred[0][1] / f.preferred[0][0]),
+        one_decimal(f.preferred[0][2] - f.preferred[1][2]),
         f.no_chord_text(),
         f.no_key_text(),
         whole(every[4]),
@@ -169,6 +185,13 @@ All figures on this page are produced by `harmo results`; the numbers change eac
         one_decimal(six_key),
         one_decimal(anet_six_key),
     )
+}
+
+/// A row of the table of the readings preferred: two numbers a moment, then four shares.
+fn preferred_row(name: &str, figures: &[f64; 6]) -> String {
+    let [readings, doubtful, shares @ ..] = figures;
+    let shares: Vec<String> = shares.iter().map(|share| format!(" {}% |", one_decimal(*share))).collect();
+    format!("| {name} | {readings:.1} | {doubtful:.2} |{}", shares.concat())
 }
 
 /// Formats a percentage to one decimal place.

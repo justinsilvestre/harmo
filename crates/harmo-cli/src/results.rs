@@ -9,6 +9,7 @@ use harmo::rules::default_rules;
 use harmo_bench::judging_point::JudgingPoint;
 use harmo_bench::key_changes;
 use harmo_bench::offered::order::{OrderCounts, Untied};
+use harmo_bench::offered::preferred::PreferredCounts;
 use harmo_bench::report;
 use harmo_bench::report::published::Comparison;
 use harmo_bench::results::closure::collections;
@@ -38,10 +39,16 @@ pub fn run(args: &Args) -> Result<(), String> {
         let lists = &result.judged.at(JudgingPoint::End).lists;
         order.merge(&OrderCounts::of_lists(lists, &result.thin, Untied::Unordered).ok_or("malformed lists")?);
     }
+    let mut preferred = PreferredCounts::default();
+    for result in results.iter().filter(|r| r.sets.iter().any(|s| s == "tune")) {
+        let counts = result.judged.at(JudgingPoint::End).preferred.as_ref();
+        preferred.merge(counts.ok_or("a piece has no counts of the readings preferred")?);
+    }
     let judged = judged::load(Path::new(judged::ESTIMATE_PATH));
     // A collection of the test pieces is small, so the test pieces are given pooled, with their counts.
     let closure = [collections(&results, 0, key_changes::report::FEWEST_PIECES), collections(&results, 1, 1)];
-    let record = ResultsRecord { sets, judged, order: Some(order), comparison, closure };
+    let record =
+        ResultsRecord { sets, judged, order: Some(order), preferred: Some(preferred), comparison, closure };
     let path = args.value("out").unwrap_or("RESULTS.md");
     std::fs::write(path, render(&record)?).map_err(|e| format!("{path}: {e}"))?;
     println!("wrote {path} in {:.1}s", started.elapsed().as_secs_f64());

@@ -5,6 +5,7 @@ import { BASS_AT_MOMENT_TAG } from "../wording/beatFigureWords";
 import { chordSymbol } from "../wording/chordSymbol";
 import { offeredNote } from "../wording/countSentences";
 import { countWords, listWords } from "../wording/grammar";
+import { PREFERRED_MEANING, preferenceWords } from "../wording/preferredWords";
 import { isSameReading, readingInKey } from "../wording/readingWords";
 import { section } from "./parts";
 
@@ -37,9 +38,8 @@ export function offeredSection(view: OfferedView): HTMLElement {
     const isTop = isSameReading(offer.reading, top);
     const choice = { offer: isTop ? null : index };
     const isSelected = "offer" in selected && selected.offer === choice.offer;
-    return offerRow(offer, ranks[index]!, isTop ? view.topTag : offerTag(offer), isSelected, () =>
-      view.choose(choice),
-    );
+    const tags = [isTop ? view.topTag : offerTag(offer), offer.preferred?.short ?? ""];
+    return offerRow(offer, ranks[index]!, tags, isSelected, () => view.choose(choice));
   });
   const beats = beatFigures(offered)
     .filter(({ chord }) => !isSameReading(chord.heard_as!, top))
@@ -56,9 +56,30 @@ export function offeredSection(view: OfferedView): HTMLElement {
       );
   return section(
     "Roman-numeral readings offered here",
-    [el("div", "offers", [...rows, ...beats]), tiedNote(ranks), unoffered, droppedNote(view)],
+    [...offerLists(offered.joint, rows, beats), tiedNote(ranks), unoffered, droppedNote(view)],
     offeredNote(view.lag),
   );
+}
+
+/**
+ * Lists the readings preferred, then those only possible, each in its order; or all in one list where the document does not tell
+ * them apart. The figures heard at the beat come last.
+ */
+function offerLists(
+  offers: JointOffer[],
+  rows: HTMLElement[],
+  beats: HTMLElement[],
+): (HTMLElement | null)[] {
+  const preferred = rows.filter((_, index) => offers[index]!.preferred);
+  if (preferred.length === 0) return [el("div", "offers", [...rows, ...beats])];
+  const possible = [...rows.filter((row) => !preferred.includes(row)), ...beats];
+  return [
+    el("h4", "offers-title", "Preferred"),
+    el("div", "offers", preferred),
+    possible.length > 0 ? el("h4", "offers-title", "Also possible") : null,
+    possible.length > 0 ? el("div", "offers", possible) : null,
+    possible.length > 0 ? el("p", "insp-note", PREFERRED_MEANING) : null,
+  ];
 }
 
 /** Says what a rank shared by several readings means, where some are. */
@@ -99,11 +120,12 @@ function droppedNote({ offered, atTheTime, lag }: OfferedView): HTMLElement | nu
 function offerRow(
   offer: JointOffer,
   rank: number,
-  tag: string,
+  tags: string[],
   isSelected: boolean,
   onClick: () => void,
 ): HTMLElement {
-  const row = rowButton(offer.reading, tag, isSelected, onClick);
+  const row = rowButton(offer.reading, tags, isSelected, onClick);
+  if (offer.preferred) row.title = preferenceWords(offer.preferred);
   row.prepend(el("span", "rank", String(rank)));
   return row;
 }
@@ -120,14 +142,14 @@ function beatRow(chord: ChordOffer, isSelected: boolean, onClick: () => void): H
           : chord.bass_at_moment
             ? BASS_AT_MOMENT_TAG
             : "heard at the beat";
-  const row = rowButton(chord.heard_as!, tag, isSelected, onClick);
+  const row = rowButton(chord.heard_as!, [tag], isSelected, onClick);
   row.prepend(el("span", "rank", ""));
   return row;
 }
 
 function rowButton(
   reading: Reading,
-  tag: string,
+  tags: string[],
   isSelected: boolean,
   onClick: () => void,
 ): HTMLElement {
@@ -138,7 +160,7 @@ function rowButton(
       el("span", "name", [
         readingInKey(reading),
         reading.root === undefined ? null : el("span", "offer-chord", chordSymbol(reading)),
-        tag ? el("span", "tag", tag) : null,
+        ...tags.filter(Boolean).map((tag) => el("span", "tag", tag)),
       ]),
     ],
     { type: "button", "aria-pressed": String(isSelected) },

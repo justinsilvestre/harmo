@@ -11,7 +11,7 @@ use harmo::rules::chord::nonchord_tone::{Motion, NonchordKind};
 use harmo::score::model::Score;
 use harmo::score::slicing::{Slice, SliceNote};
 use harmo::theory::chord::{Chord, Quality};
-use harmo::theory::key::{Key, Mode};
+use harmo::theory::key::Key;
 use harmo::theory::label::Label;
 
 /// The score and its slices, to name places and notes.
@@ -190,8 +190,7 @@ pub fn pitch_against(tpc: Tpc, key: Key) -> String {
 
 /// Names a key: "C major", "F♯ minor".
 pub fn key(key: Key) -> String {
-    let mode = if key.mode == Mode::Major { "major" } else { "minor" };
-    format!("{} {mode}", pitch(key.tonic))
+    key.in_words()
 }
 
 /// Says why a reading in a key left behind is withheld.

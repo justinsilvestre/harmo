@@ -3,6 +3,7 @@
 
 use super::analysis::{ReadingOutput, reading_output};
 use super::remembered::{RememberedOutput, remembered_output};
+use crate::engine::decision::Reason;
 use crate::engine::finding::Finding;
 use crate::engine::model::KeyHypothesisId;
 use crate::engine::path::SegmentReading;
@@ -25,6 +26,8 @@ use crate::offers::offer::pool::tonic_pedal;
 use crate::offers::offered::by_states::Given;
 use crate::offers::offered::holders::{offered_given, offered_holders};
 use crate::offers::order::{Moment, Standing, groups, standings};
+use crate::offers::preferred::preferred;
+use crate::offers::preferred::reasons::Because;
 use crate::offers::told::{ToldHistory, alike, chord_start, start_finding};
 use crate::pitch::tpc_name;
 use crate::score::model::Score;
@@ -107,6 +110,41 @@ pub struct JointOfferOutput {
     /// Its rank among the readings offered, from 1. Readings that no comparison tells apart share a rank, and are
     /// listed within it in the order they were found, which expresses no preference.
     pub rank: usize,
+    /// Why it is preferred; none for a reading that is only possible.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub preferred: Option<PreferredOutput>,
+}
+
+/// Why a reading offered is preferred (`offers::preferred`).
+#[derive(Clone, Debug, PartialEq, Serialize)]
+pub struct PreferredOutput {
+    /// The rule that decided it.
+    pub rule: &'static str,
+    /// The reason in a few words, and in a sentence.
+    pub short: &'static str,
+    pub says: String,
+    /// The other reading that the sentence names, if it names one.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub beside: Option<BesideOutput>,
+}
+
+/// A reading named beside another.
+#[derive(Clone, Debug, PartialEq, Serialize)]
+pub struct BesideOutput {
+    pub key: String,
+    pub figure: String,
+}
+
+impl PreferredOutput {
+    pub fn of(why: &Because, reading: &Label) -> PreferredOutput {
+        let named = |label: Label| BesideOutput { key: label.key.name(), figure: label.figure() };
+        PreferredOutput {
+            rule: why.rule(),
+            short: why.short(),
+            says: why.sentence(reading),
+            beside: why.beside().map(named),
+        }
+    }
 }
 
 /// A segment that follows an offered reading's segment in the same hypothesis, as heard by then.
@@ -202,12 +240,16 @@ fn joint_offers(context: &OfferContext) -> Vec<JointOfferOutput> {
         return vec![];
     };
     let moment = Moment::of(context.heard);
-    let offer = |given: Given| labelled_offer(context, &moment, (&given.givers(), &given.label()));
-    let mut offers: Vec<JointOfferOutput> =
-        offered_given(context.heard, &pool, context.config).into_iter().map(offer).collect();
+    let offered = offered_given(context.heard, &pool, context.config);
+    let offer = |given: &Given| labelled_offer(context, &moment, (&given.givers(), &given.label()));
+    let mut offers: Vec<JointOfferOutput> = offered.iter().map(offer).collect();
     let standings: Vec<Vec<Standing>> = offers.iter().map(|offer| offer.order.clone()).collect();
     for (offer, group) in offers.iter_mut().zip(groups(&standings)) {
         offer.rank = group + 1;
+    }
+    let reasons = preferred(context.heard, &offered, context.config);
+    for ((offer, given), why) in offers.iter_mut().zip(&offered).zip(reasons) {
+        offer.preferred = why.map(|why| PreferredOutput::of(&why, &given.label()));
     }
     offers
 }
@@ -243,6 +285,7 @@ fn labelled_offer(
         remembered: remembered_output(heard, &told),
         order: standings(moment, label),
         rank: 1,
+        preferred: None,
     }
 }
 

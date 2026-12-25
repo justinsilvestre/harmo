@@ -177,7 +177,7 @@ pub fn passed(passed: &Passed, reading: &Label, (at, until): (usize, usize), mus
                 sounding(music, over.0..=over.1).iter().filter(is_one).copied().collect();
             Told::new(short, says, condition).naming(named)
         }
-        Passed::Offered { rank, why, more } => {
+        Passed::Offered { rank, why, more, .. } => {
             let condition = match why {
                 LetIn::Held(_) => c::TOO_COSTLY,
                 LetIn::Answer { .. } => c::of_let_in(why),

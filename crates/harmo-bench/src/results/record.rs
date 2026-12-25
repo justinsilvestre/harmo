@@ -3,6 +3,7 @@
 use super::closure::CollectionClosure;
 use super::judged::JudgedEstimate;
 use crate::offered::order::OrderCounts;
+use crate::offered::preferred::PreferredCounts;
 use crate::report::SetRecord;
 use crate::report::published::Comparison;
 
@@ -13,6 +14,8 @@ pub struct ResultsRecord {
     pub judged: Option<JudgedEstimate>,
     /// The order figures of the pieces of `tune`, judged at the end of the piece, from the lists they offer.
     pub order: Option<OrderCounts>,
+    /// How the readings preferred compare with all those offered, over the same pieces.
+    pub preferred: Option<PreferredCounts>,
     /// The comparison with AugmentedNet at the end of the piece, where the test pieces were evaluated.
     pub comparison: Option<Comparison>,
     /// The cadences, phrase endings and key changes offered at the end of the piece, by collection of `tune` and of

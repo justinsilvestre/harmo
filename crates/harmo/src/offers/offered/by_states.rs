@@ -22,7 +22,7 @@ use crate::offers::offer::filter::{
     Candidate, Unheard, lacks_identifying_member, lacks_identifying_member_heard,
 };
 use crate::offers::offer::pool::OfferPool;
-use crate::offers::offer::pool::reasons::Offered;
+use crate::offers::offer::pool::reasons::{ChordSpan, Offered};
 use crate::offers::offered::reasons::LetIn;
 use crate::theory::label::Label;
 use answers::open_answers;
@@ -64,6 +64,20 @@ impl Given {
         let borne_out = |why: &LetIn| matches!(why, LetIn::Held(offered) if offered.is_borne_out());
         let mut reasons = self.from.iter().map(|(_, why)| *why);
         reasons.find(borne_out).unwrap_or(self.from[0].1)
+    }
+
+    /// The first and last slice at which the histories that it is offered from hear its chord.
+    pub fn span(&self, heard: &Heard) -> ChordSpan {
+        let now = heard.now();
+        let of_giver = |(giver, why): &(KeyHypothesisId, LetIn)| {
+            let (LetIn::Held(held) | LetIn::Answer { held, .. }) = why;
+            match held {
+                Offered::BorneOut { over, .. } => *over,
+                _ => ((heard.segment(*giver).heard.start as usize).min(now), now),
+            }
+        };
+        let wider = |a: ChordSpan, b: ChordSpan| (a.0.min(b.0), a.1.max(b.1));
+        self.from.iter().map(of_giver).fold((now, now), wider)
     }
 
     fn is_given_by(&self, hypothesis: KeyHypothesisId) -> bool {

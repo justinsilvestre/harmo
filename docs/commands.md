@@ -91,7 +91,7 @@ Where the readings offered for a span hold more than one key, an indented line s
 | Key | Contents |
 | --- | --- |
 | `offer_settings`, `sources` | The delays `lag` and `settled_lag`; the sources cited. |
-| `rules` | The rule catalog (topics `Chord`, `Key`, `Function`, `Cadence`, `Modulation`, `Tonicization`, `Memory`), each rule with summary, citations, `location`, `hooks` and `principles` where it has them. |
+| `rules` | The rule catalog (topics `Chord`, `Key`, `Function`, `Cadence`, `Modulation`, `Tonicization`, `Memory`, `Order`, `Preference`), each rule with summary, citations, `location`, `hooks` and `principles` where it has them. |
 | `segments` | The spans of the reading ranked first at the end (below). |
 | `cadences`, `phrases`, `key_changes`, `tonicizations` | Events (below). |
 | `slices` | Each slice's `start`, `end` (quarter notes) and `measure`, and `given_slice`, the last slice that must have been heard before what is read from the states held after this slice can be given: the entries of `moments`, the runs of slices in the `held` lists, and the places named `heard` among the events. A slice index anywhere in the document is a position in this list. |
@@ -100,7 +100,7 @@ Where the readings offered for a span hold more than one key, an indented line s
 | `committed_keys` | The key the listener is committed to, as stretches with `slice`, `time`, `measure`, `key`, `leading_key`, `beam_slice`, the slice whose states it is read from, and `given_slice`, the slice that must have been heard before the listener knows of it. It changes only when no state held holds the committed key. |
 
 **`segments`.** Each has `start`, `end`, `measure`, `reading`, `status` (`Interpretive` or `Determined`) and:
-- `offered`, and `settled` (the same at `settled_lag`): `beam_slice`, the slice whose states offer the readings; `given_slice`, the last slice that must have been heard before they can be given, and `given_at`, when it ends in quarter notes; `joint`, the whole readings in offer order, each with its `reading`, its `rank` from 1 (readings that no comparison tells apart share a rank, and their order within it expresses no preference), `order` (what each comparison found in it), the `findings` of the rules that report findings (`rule`, `kind`, `slice`, notes and values) and `remembered` (the key held as the chord arrived, its confirmation, the dominant awaited and the last cadence, all from the reading's likeliest history); and `keys` and `chords`, those offered by layer, each once.
+- `offered`, and `settled` (the same at `settled_lag`): `beam_slice`, the slice whose states offer the readings; `given_slice`, the last slice that must have been heard before they can be given, and `given_at`, when it ends in quarter notes; `joint`, the whole readings in offer order, each with its `reading`, its `rank` from 1 (readings that no comparison tells apart share a rank, and their order within it expresses no preference), `preferred` where it is [preferred](design/preferred-readings.md) (the `rule` that decided it, and the reason in a few words, `short`, and in a sentence, `says`; a reading without it is possible, which doesn't mean wrong), `order` (what each comparison found in it), the `findings` of the rules that report findings (`rule`, `kind`, `slice`, notes and values) and `remembered` (the key held as the chord arrived, its confirmation, the dominant awaited and the last cadence, all from the reading's likeliest history); and `keys` and `chords`, those offered by layer, each once.
 - `key_status`: `open`, `leading_key`, `leading_reading` and `rival` (the first reading offered in another key, with its `rivalry` and where the interpretations part).
 - `revisions`: each place where the listener heard the span otherwise before coming round to the final reading, with `from`, `to` and the `rules` that found something since.
 
@@ -151,7 +151,7 @@ The page holds everything it needs except the music engraver: the analysis docum
   A `?` on a box marks a cadence or phrase ending open to interpretation. Double-outlined boxes show what the readings offered contain that the reading shown does not (`HC in G`, `end`, `G`, `→ V`).
 - **Playhead:** shows what the listener can report as the piece goes on, from `slices`, `moments`, `held_starts`, `committed_keys` and the `held` lists. Click or drag on the score to move it, or use the keys below. The lanes stop a little before the playhead, since a reading is shown only [once the music that settles it has been heard](engine.md#when-the-readings-can-be-given). At the end they show the final reading.
 - **Table** (the button in the top bar, or `r`): the readings considered at the playhead, as [`harmo table`](#table) prints them. Pressing a cell shows its reason in full and marks in the score the notes that it names; where a note that a chord needs is silent, the marked notes are those that sound. The table gives the readings once settled, and its heading says by which place the music that they rest on has been heard. With `--expert`, a tag marks the expert's reading and any that past rounds' judges were asked about; pressing it shows their reasons.
-- **Inspector:** opens on a selected label (a click, or Enter for the reading at the playhead) and follows the playhead. It names the chord, says whether the span is settled, and gives the readings offered, key changes and tonicizations the chord belongs to, what each rule found with its sources, and when the listener first heard the event so. Where the readings carry `findings` it opens with an explanation (`viewer/src/wording/explanation*.ts`), the same text that `harmo explain` prints.
+- **Inspector:** opens on a selected label (a click, or Enter for the reading at the playhead) and follows the playhead. It names the chord, says whether the span is settled, and gives the readings offered, those [preferred](design/preferred-readings.md) before those only possible, key changes and tonicizations the chord belongs to, what each rule found with its sources, and when the listener first heard the event so. Where the readings carry `findings` it opens with an explanation (`viewer/src/wording/explanation*.ts`), the same text that `harmo explain` prints.
 
 With the playhead on a slice, the page shows only what was known then: music after the playhead is dimmed, the Key lane shows the committed key, and no label says that it will be revised. The **Whole piece** switch shows the final reading in every lane; a chord that the listener heard otherwise has a folded corner and a dashed underline.
 
@@ -247,7 +247,7 @@ harmo explain score.mxl 15.2 --reading "V7 in C" --trace  # and the listener's s
 | `--all` | With `--trace`, traces every reading offered. |
 | `--offer-lag N` | Reads the states held N quarter notes after the slice in place of `settled_lag`. |
 
-The readings compared are those offered from the states `settled_lag` after the slice that holds the moment. To see those the bench's main figures judge, at the end of the piece, give a delay longer than the piece, such as `--offer-lag 100000`. The line under the heading lists them by rank, readings that share a rank together, then those offered from the states at `offer_lag`, each with how long after the moment they can be given. *Why the readings come in this order* says what each comparison found, gives each reading's rank, and says that readings sharing a rank are equally likely by the comparisons. The explanation also says how the hearing of that slice changed later.
+The readings compared are those offered from the states `settled_lag` after the slice that holds the moment. To see those the bench's main figures judge, at the end of the piece, give a delay longer than the piece, such as `--offer-lag 100000`. The line under the heading lists them by rank, readings that share a rank together, then those offered from the states at `offer_lag`, each with how long after the moment they can be given. *Which readings are preferred* gives the reason for each that is, and names the others as also possible. *Why the readings come in this order* says what each comparison found, gives each reading's rank, and says that readings sharing a rank are equally likely by the comparisons. The explanation also says how the hearing of that slice changed later.
 
 A reading that is not offered gets *Why this reading is not offered* first: where its path ended and by which rule, in the words of the summary that begins its `--trace`. For a reading left out by its cost, it gives the difference from the cheapest reading and what makes it up.
 
@@ -262,8 +262,8 @@ harmo table SCORE [MEASURE.BEAT] [--reading TEXT]... [--all] [--json]
 ```
 
 ```
-Rank  Reading            Chord      Suggested  Let in  Survives  Borne out  Offered
-1     V7/V in A          B–D#–F#–A  ✓          ✓       ✓         ✓          ✓
+Rank  Reading            Chord      Suggested  Let in  Survives  Borne out  Offered  Preferred
+1     V7/V in A          B–D#–F#–A  ✓          ✓       ✓         ✓          ✓        fits best
 -     ii7 in A (expert)  B–D–F#–A   ✓          ✓       ✓         ✗ D does not sound
 -     iv6 in c#          F#–A–C#    ✓          ✓       ✓         ✓          ✗ much less likely than another
 ```
@@ -275,6 +275,8 @@ Rank  Reading            Chord      Suggested  Let in  Survives  Borne out  Offe
 | Survives | Do the notes that follow leave its chord and key standing? | the chord conditions, the opening key and the keys in play, up to the slice at which the readings are offered |
 | Borne out | Have the notes that identify its chord sounded? | the pool of the moment (`offers/offer/pool/judge.rs`), with whether notes that sound one after another make one chord (`rules/chord/gathered.rs`), and the seventh-chord filter |
 | Offered | Is it likely enough beside the likeliest reading, and is its key still heard? | the cost of each reading (`offers/order/cost.rs`) and the keys left behind (`offers/offered/left_behind.rs`) |
+
+**The last column** says why a reading offered is [preferred](design/preferred-readings.md), by the first reason that holds, or that it is only possible. A possible reading may still be right. With `--reading`, the reason is given in full.
 
 The readings are those offered from the states held `settled_lag` quarter notes after the moment, as `explain` shows them, or `--offer-lag` after it. The heading says by which place the music that they rest on has been heard. Those offered come first, in their order, then the experts' readings where the score is a piece of the corpus, then the others, those that went furthest first. A reading offered as another name of a chord that an interpretation holds, such as V6 beside vii°, shows `·` for the steps that the other reading took. Each reason is the one that the step returned as it decided, so the table and `explain --trace` can't differ.
 
@@ -290,8 +292,9 @@ The readings are those offered from the states held `settled_lag` quarter notes 
 - `steps`: `id`, `name` and `asks` (the question).
 - `readings`: `key`, `figure`, `chord` and `notes`, the notes of the chord.
 - `reasons`: `step`, `stops` (whether it stopped the reading), `rule` (the name of the rule that decided, the same wherever it decides), `short`, `says`, `source`, the `slice` at which it was decided, `notes` (the notes it names) and `silent` (the notes that would have to sound and do not).
+- `preferences`: why readings are preferred, each with `rule`, `short` and `says`.
 - `judged`: what the judges of past rounds were asked about, with `subject` (`reading`, `chord` or `key`), `named` and `judgements` (`verdict`, `reason` and `by`, the judge's file). A row names those about its reading, chord or key in its own `judged`.
-- `moments`: `slice`, `until` (the slice whose states offer its readings), `given` (the last slice that must have been heard before they can be given), `rows` (`reading`, `rank` where it is offered, `reasons` in the order of the steps, and `through`, the reading that took the earlier steps), `experts` (their readings) and `others` (how many readings stopped at the moment itself and are left out).
+- `moments`: `slice`, `until` (the slice whose states offer its readings), `given` (the last slice that must have been heard before they can be given), `rows` (`reading`, `rank` where it is offered, `preferred`, its place in `preferences`, where it is preferred, `reasons` in the order of the steps, and `through`, the reading that took the earlier steps), `experts` (their readings) and `others` (how many readings stopped at the moment itself and are left out).
 
 So a count of readings by the step that let them in, a comparison of two runs with different `--params`, or a map of the reasons over a score needs only this file. In code, `harmo::considered::considered` returns the same rows with the reasons as the steps gave them.
 
@@ -378,6 +381,7 @@ By default `bench` prints a summary: a main table, whose figures judge the readi
   - `FAILS`: the interval lies wholly on the worse side, for any other figure.
 
   Beneath a figure that is better or fails, a row gives its value before and after.
+- **The readings preferred** beside all those offered, by the same six figures, for information ([measures.md](measures.md#preferred)). A run saved before they were recorded has none, so only this run's are given.
 - **The collections** of ten pieces or more: each set says that all collections pass, or in which a check fails or doubtful readings rise.
 - **The verdict** is `KEPT` when some figure that a change should improve (`1` to `4`, and `4` only on `agreement-tune`) is better in a set named and nothing fails in any set or collection; otherwise `REJECTED`. Where it would be `KEPT` but doubtful readings rise somewhere, it is `NEEDS JUDGING`. A line above it says whether the readings offered are the same as a set at every moment. Where the run compared with does not record what a check needs, the check is named as not made, and the verdict is `NO VERDICT` unless another check fails. Where the readings offered are the same, the change [only reorders](measures.md#reordering): `E1` for k = 1 or 2 better on `tune` keeps it, and `E1` or `E2` worse in a set or collection fails it.
 - **The second check** gives, for each set named, each figure of the checks at the end of the piece and while listening (two bars after each moment), the gap between them, and the change while listening, marked `better` or `worse`. It never changes the verdict.

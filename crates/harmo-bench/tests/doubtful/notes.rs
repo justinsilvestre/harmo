@@ -1,7 +1,8 @@
+use harmo::offers::evidence::notes::sounds_together;
 use harmo::pitch::tpc_from_name;
 use harmo::score::slicing::{Slice, SliceNote};
 use harmo::theory::chord::{Chord, Quality};
-use harmo_bench::doubtful::notes::{HeardIn, heard_in, level_outside, outside, sounds_together};
+use harmo_bench::doubtful::notes::{HeardIn, heard_in, level_outside, outside};
 
 /// Slices of a quarter note each, all on beats, with the notes named struck there.
 fn quarters(notes: &[&[&str]]) -> Vec<Slice> {

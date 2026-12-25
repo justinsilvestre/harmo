@@ -7,6 +7,7 @@ use crate::layer::coverage::LayerCoverage;
 use crate::layer::judged::LayerAlternatives;
 use crate::offered::counts::{LayerCounts, OfferedCounts};
 use crate::offered::order::{ExpertRanks, FIRST_K, OrderCounts};
+use crate::offered::preferred::PreferredCounts;
 use crate::offered::shared_moments::{Shared, SharedMoments, Tally};
 use crate::practical::ACCEPTABLE;
 use crate::practical::counts::{CategoryCounts, PracticalCounts, by_category, not_acceptable};
@@ -26,6 +27,8 @@ pub struct PieceCounts<'a> {
     /// The counts behind the order figures, read from the lists offered (`OrderCounts::of_lists`). Neither a
     /// result nor a record holds them; `Headline` adds them.
     pub order: Option<&'a OrderCounts>,
+    /// How the readings preferred compare with all those offered.
+    pub preferred: Option<&'a PreferredCounts>,
     /// Where two experts differ and both their readings are offered, the doubtful readings above the lower of the two.
     pub expert_ranks: Option<&'a ExpertRanks>,
 }
@@ -50,6 +53,7 @@ impl<'a> PieceCounts<'a> {
             shared: experts.map(|experts| &experts.shared),
             layer_alternatives: judged.map(|judged| &judged.layers),
             order: None,
+            preferred: judged.and_then(|judged| judged.preferred.as_ref()),
             expert_ranks: experts.and_then(|experts| experts.ranks.as_ref()),
         }
     }
@@ -61,6 +65,13 @@ pub enum Layer {
     Whole,
     Key,
     Chord,
+}
+
+/// Which of the readings offered a figure counts.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Among {
+    Offered,
+    Preferred,
 }
 
 /// A figure of the default output.
@@ -100,6 +111,8 @@ pub enum Figure {
     Order,
     /// The same share, never paired by moment.
     OrderShare,
+    /// How good the readings preferred are (`PREFERRED_COLUMNS`), or all the readings offered by the same figures.
+    Preferred(Among),
     /// The reading held two quarter notes after each moment, by group.
     AtTime,
     /// The share of the music where a reading within the first k ranks of the readings offered is acceptable, readings
@@ -313,6 +326,21 @@ impl Figure {
                 let ranks = piece.expert_ranks?;
                 vec![Ratio::per(ranks.doubtful_above, ranks.frames)]
             }
+            Figure::Preferred(among) => {
+                let counts = piece.preferred?;
+                let hits = match among {
+                    Among::Offered => &counts.offered,
+                    Among::Preferred => &counts.preferred,
+                };
+                vec![
+                    Ratio::per(hits.readings, counts.with_offers),
+                    Ratio::per(hits.doubtful, counts.with_offers),
+                    Ratio::percent(hits.acceptable, counts.stated),
+                    Ratio::percent(hits.shared, counts.agreed),
+                    Ratio::percent(hits.both_readings, counts.differing),
+                    Ratio::percent(hits.both_keys, counts.differing_keys),
+                ]
+            }
             Figure::AtTime => {
                 let practical = piece.practical?;
                 shares(&by_category(&practical.at_time[STANDARD_DELAY]), practical.frames)
@@ -347,6 +375,16 @@ fn both_runs<const N: usize>(shared: &Shared<N>) -> (Vec<Ratio>, Vec<Ratio>) {
     };
     (of(shared.after), of(shared.before))
 }
+
+/// The columns of `Figure::Preferred`.
+pub const PREFERRED_COLUMNS: [&str; 6] = [
+    "readings a moment",
+    "doubtful a moment",
+    "an acceptable reading",
+    "the experts' shared reading",
+    "both experts' readings",
+    "both experts' keys",
+];
 
 /// The columns of `Figure::RankReadings`.
 pub const RANK_COLUMNS: [&str; FIRST_K] = ["k=1", "k=2", "k=3"];

@@ -15,5 +15,6 @@ pub mod layer;
 pub mod offer;
 pub mod offered;
 pub mod order;
+pub mod preferred;
 pub mod settings;
 pub mod told;

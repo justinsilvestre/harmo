@@ -42,6 +42,14 @@ impl Key {
         Some(Key::new(tpc_from_name(tonic)?, mode))
     }
 
+    /// The key in words, with its accidentals as signs: "C major", "F♯ minor".
+    pub fn in_words(self) -> String {
+        let tonic = tpc_name(self.tonic);
+        let (letter, accidentals) = tonic.split_at(1);
+        let mode = if self.mode == Mode::Major { "major" } else { "minor" };
+        format!("{letter}{} {mode}", accidentals.replace('#', "♯").replace('b', "♭"))
+    }
+
     /// Returns names such as "Eb" for major keys and "c#" for minor keys.
     pub fn name(self) -> String {
         let name = tpc_name(self.tonic);

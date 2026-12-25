@@ -5,8 +5,9 @@
 use super::beside::BesideMoment;
 use super::words::{self, Told};
 use crate::explain::trace::words::{Music, cited_apart};
-use harmo::considered::{Considered, Step};
+use harmo::considered::{Considered, Passed, Step};
 use harmo::heard::Heard;
+use harmo::output::offers::PreferredOutput;
 use harmo::pitch::tpc_name;
 use harmo::score::slicing::SliceNote;
 use harmo::theory::label::Label;
@@ -75,6 +76,9 @@ pub struct RowOutput {
     /// Its rank among the readings offered, from 1, where it is offered.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub rank: Option<usize>,
+    /// Why it is preferred, by its place in the list of preferences; none for a reading that is only possible.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub preferred: Option<usize>,
     /// The reasons, by their places in the list of reasons. Where one stops the reading, it is the last.
     pub reasons: Vec<usize>,
     /// The reading that took the earlier steps, where this one is another name for its chord.
@@ -113,6 +117,8 @@ pub struct TableOutput {
     /// The rules that the reasons rest on, each with its source.
     pub sources: Vec<String>,
     pub reasons: Vec<ReasonOutput>,
+    /// Why readings offered are preferred.
+    pub preferences: Vec<PreferredOutput>,
     /// The readings, chords and keys that blind judges were asked about in past rounds, each with their verdicts.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub judged: Vec<Judged>,
@@ -171,6 +177,7 @@ impl<'a> Tables<'a> {
             notes: vec![],
             sources: vec![],
             reasons: vec![],
+            preferences: vec![],
             judged: vec![],
             moments: vec![],
         };
@@ -216,11 +223,12 @@ impl<'a> Tables<'a> {
     fn row(&mut self, row: &Considered, heard: &Heard) -> RowOutput {
         let (at, until) = (heard.now(), heard.last());
         let mut reasons = Vec::new();
-        let mut rank = None;
+        let (mut rank, mut preferred) = (None, None);
         for passed in &row.passed {
             let told = words::passed(passed, &row.reading, (at, until), self.music);
-            if let harmo::considered::Passed::Offered { rank: its, .. } = passed {
+            if let Passed::Offered { rank: its, preferred: why, .. } = passed {
                 rank = Some(*its);
+                preferred = why.as_ref().map(|why| self.preference(PreferredOutput::of(why, &row.reading)));
             }
             reasons.push(self.reason((passed.step(), false, passed.rule(), at), told));
         }
@@ -229,7 +237,15 @@ impl<'a> Tables<'a> {
             reasons.push(self.reason((stop.step, true, stop.why.rule(), stop.slice), told));
         }
         let through = row.through.map(|reading| self.reading(&reading));
-        RowOutput { reading: self.reading(&row.reading), rank, reasons, through, judged: vec![] }
+        RowOutput { reading: self.reading(&row.reading), rank, preferred, reasons, through, judged: vec![] }
+    }
+
+    fn preference(&mut self, why: PreferredOutput) -> usize {
+        let known = &mut self.output.preferences;
+        known.iter().position(|other| *other == why).unwrap_or_else(|| {
+            known.push(why);
+            known.len() - 1
+        })
     }
 
     fn reading(&mut self, label: &Label) -> usize {

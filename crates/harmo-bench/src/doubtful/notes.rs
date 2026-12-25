@@ -29,11 +29,6 @@ pub fn heard_in(slices: &[Slice], now: usize, chord: Chord) -> HeardIn {
     }
 }
 
-/// Reports whether the notes that identify a chord all sound at once in some slice of its span.
-pub fn sounds_together(slices: &[Slice], (first, last): (usize, usize), chord: Chord) -> bool {
-    (first..=last).any(|at| identifying_members_sound(chord, classes_of(slices, (at, at))))
-}
-
 /// How many of the pitch classes sounding are no members of the chord.
 pub fn outside(slice: &Slice, chord: Chord) -> usize {
     let mut classes: Vec<u8> = notes_outside(slice, chord).map(|note| pitch_class(note.tpc)).collect();

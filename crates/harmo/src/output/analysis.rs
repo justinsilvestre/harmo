@@ -24,6 +24,7 @@ use crate::memory::{KINDS, MemoryKind};
 use crate::offers::config::OfferConfig;
 use crate::offers::interpretive_spans::is_interpretive;
 use crate::offers::order::{COMPARISONS, Comparison};
+use crate::offers::preferred::rules::{PREFERENCE_RULES, PreferenceRule};
 use crate::offers::told::CHORD_START;
 use crate::pitch::tpc_name;
 use crate::readers::{READERS, Reader, ReaderRule};
@@ -278,6 +279,15 @@ fn rule_infos(rules: &RuleSet) -> Vec<RuleInfo> {
         citations: comparison.citations,
         principles: comparison.principles,
     };
+    let preference_info = |rule: &&PreferenceRule| RuleInfo {
+        id: rule.id,
+        location: None,
+        topic: "Preference",
+        hooks: vec![],
+        summary: rule.summary,
+        citations: rule.citations,
+        principles: &[],
+    };
     let start_info = RuleInfo {
         id: CHORD_START.id,
         location: None,
@@ -290,7 +300,9 @@ fn rule_infos(rules: &RuleSet) -> Vec<RuleInfo> {
     let search = rules.rules.iter().map(info).chain([start_info]);
     let readers = READERS.iter().flat_map(reader_infos);
     let comparisons = COMPARISONS.iter().map(comparison_info);
-    search.chain(readers).chain(KINDS.iter().map(memory_info)).chain(comparisons).collect()
+    let preferences = PREFERENCE_RULES.iter().map(preference_info);
+    let memories = KINDS.iter().map(memory_info);
+    search.chain(readers).chain(memories).chain(comparisons).chain(preferences).collect()
 }
 
 fn topic_name(topic: Topic) -> &'static str {

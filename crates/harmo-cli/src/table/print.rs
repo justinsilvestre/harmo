@@ -7,6 +7,9 @@ use harmo::score::slicing::Slice;
 use harmo::theory::label::Label;
 use harmo_bench::judgements::{Judged, Subject};
 
+/// The last column: why a reading offered is preferred, or that it is only possible.
+const PREFERRED: &str = "Preferred";
+
 /// The mark of a step passed.
 const PASSED: &str = "✓";
 
@@ -35,6 +38,9 @@ pub fn print(tables: &TableOutput, (score, slices): (&Score, &[Slice]), asked: &
         };
         println!("\n{}:", name(tables, row.reading));
         told.iter().for_each(|&place| println!("- {}", in_full(tables, &tables.reasons[place])));
+        if let Some(place) = row.preferred {
+            println!("- {PREFERRED} {PASSED} {}", tables.preferences[place].says);
+        }
     }
     print_judged(tables);
 }
@@ -77,8 +83,11 @@ fn in_full(tables: &TableOutput, reason: &ReasonOutput) -> String {
 /// The lines of the table: the steps, then the readings, those that a step stopped after those offered.
 fn lines(tables: &TableOutput, moment: &MomentOutput) -> Vec<String> {
     let steps = tables.steps.iter().map(|step| step.name.to_string());
-    let header: Vec<String> =
-        ["Rank".to_string(), "Reading".to_string(), "Chord".to_string()].into_iter().chain(steps).collect();
+    let header: Vec<String> = ["Rank".to_string(), "Reading".to_string(), "Chord".to_string()]
+        .into_iter()
+        .chain(steps)
+        .chain([PREFERRED.to_string()])
+        .collect();
     let rows: Vec<Vec<String>> =
         moment.rows.iter().map(|row| cells(tables, row, moment.experts.contains(&row.reading))).collect();
     let width = |column: usize| {
@@ -118,6 +127,10 @@ fn cells(tables: &TableOutput, row: &RowOutput, is_expert: bool) -> Vec<String> 
         let last = cells.last_mut().expect("a row has cells");
         last.push_str(&format!(", another name of {}", name(tables, through)));
     }
+    if row.rank.is_some() {
+        let short = row.preferred.map_or("possible", |place| tables.preferences[place].short);
+        cells.push(short.to_string());
+    }
     cells
 }
 
@@ -125,6 +138,9 @@ fn cells(tables: &TableOutput, row: &RowOutput, is_expert: bool) -> Vec<String> 
 fn legend(tables: &TableOutput, moment: &MomentOutput) -> Vec<String> {
     let mut lines: Vec<String> =
         tables.steps.iter().map(|step| format!("{}: {}", step.name, step.asks)).collect();
+    lines.push(format!(
+        "{PREFERRED}: Is there a good reason of its own to prefer it? The others are possible, which doesn't mean wrong"
+    ));
     if moment.rows.iter().any(|row| row.through.is_some()) {
         lines.push("·: the step was taken by the reading whose chord this names another way".to_string());
     }

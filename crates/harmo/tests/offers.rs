@@ -6,5 +6,6 @@ mod given;
 mod key_status;
 mod label_relation;
 mod layer;
+mod preferred;
 mod settings;
 mod told;

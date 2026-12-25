@@ -18,7 +18,7 @@ use harmo::engine::ruleset::RuleSet;
 use harmo::engine::search::analyze;
 use harmo::offers::config::OfferConfig;
 use harmo_bench::checks::{CHECKS, ORDER_CHECKS};
-use harmo_bench::headline::figures::{Figure, PieceCounts, Ratio};
+use harmo_bench::headline::figures::{Among, Figure, PieceCounts, Ratio};
 use harmo_bench::judging_point::JudgingPoint;
 use harmo_bench::offered::contexts::Offer;
 use harmo_bench::offered::lists::OfferedLists;
@@ -184,8 +184,9 @@ fn figures_differing<'a>(a: &'a PieceResult, b: &'a PieceResult) -> impl Iterato
     let ratios = |result: &PieceResult, figure: Figure, point: JudgingPoint| -> Option<Vec<Ratio>> {
         figure.ratios(&PieceCounts::of_result(result, point))
     };
+    let preferred = [("the readings preferred", Figure::Preferred(Among::Preferred))];
     let judged = |(name, figure)| JudgingPoint::ALL.map(|point| (name, figure, point));
-    judged_figures().into_iter().flat_map(judged).filter_map(move |(name, figure, point)| {
+    judged_figures().into_iter().chain(preferred).flat_map(judged).filter_map(move |(name, figure, point)| {
         let (before, after) = (ratios(a, figure, point), ratios(b, figure, point));
         (before != after).then(|| format!("{name}, judged {point:?}: {before:?} against {after:?}"))
     })

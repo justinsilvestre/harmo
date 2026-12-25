@@ -4,7 +4,9 @@
 
 use crate::bootstrap::ratio::{Values, paired_values, values};
 use crate::checks::{CHECKS, Check, ORDER_CHECKS, Role};
-use crate::headline::figures::{FIRST_K_COLUMNS, Figure, Layer, PieceCounts, Ratio};
+use crate::headline::figures::{
+    Among, FIRST_K_COLUMNS, Figure, Layer, PREFERRED_COLUMNS, PieceCounts, Ratio,
+};
 use crate::headline::table::{Table, interval_cell, value_cells};
 use crate::judged_offers::JudgedOffers;
 use crate::judging_point::JudgingPoint;
@@ -61,6 +63,11 @@ const ORDER_UNPAIRED: &str = "The run compared with does not record the order at
 of every moment is compared, including those where only this run offers an acceptable reading.";
 const ORDER_SHARE: &str = "Order, not paired by moment: the share of the music where the engine lists a reading that is \
 not acceptable ahead of one that is right, written differently or defensible.";
+const PREFERRED: &str = "P. The readings preferred beside all those offered: how many there are a moment, and how many of \
+them are doubtful; the share of the music where one of them is acceptable, with the moments whose notes state no chord \
+left out as in 1; where two experts give the same reading, the share where one is right or written differently; and where \
+two experts differ, the share where each expert's exact reading is among them, and where each expert's key is. They decide \
+nothing by themselves: a rule that prefers fewer readings lowers both the doubtful ones and the good ones.";
 const RANKS: &str = "R1. Acceptable within the first k ranks: readings that no comparison of the order tells apart \
 share a rank. The share of the music where a reading within the first k ranks, for k = 1, 2 and 3, is right, written \
 differently or defensible, judging the whole reading, the key alone and the chord alone, with the moments whose notes \
@@ -406,6 +413,9 @@ pub fn print_headline(headline: &Headline) {
     check_section(headline, SHARED, &CHECKS[3]);
     heading("What it should not make worse");
     check_section(headline, THIN, &CHECKS[5]);
+    heading("The readings preferred");
+    println!("\n{PREFERRED}");
+    print_preferred(headline);
     heading("The order of the readings offered");
     println!("\n{ORDER_DECIDES}");
     let ranks: &[(Figure, &[&str])] =
@@ -444,6 +454,20 @@ pub fn print_headline(headline: &Headline) {
     );
     print_layers(headline, &groups);
     section(headline, AT_TIME, &[(Figure::AtTime, &groups)]);
+}
+
+/// Prints the figures of all the readings offered above those of the readings preferred.
+pub fn print_preferred(headline: &Headline) {
+    for (set, _) in &headline.sets {
+        let mut table = Table::new(set, PREFERRED_COLUMNS.iter().map(|c| c.to_string()).collect());
+        for (name, among) in [("all offered", Among::Offered), ("preferred", Among::Preferred)] {
+            let figure = Figure::Preferred(among);
+            let Some(values) = headline.values(set, figure) else { return };
+            table.row(name, vec![]);
+            add_rows(&mut table, &(values, decimals(figure)));
+        }
+        print!("\n{}", table.render());
+    }
 }
 
 /// Prints the order, paired by moment where the previous run allows it, with a note on each set where it does not.
@@ -555,6 +579,9 @@ fn decimals(figure: Figure) -> Vec<usize> {
         Figure::DoubtfulAboveAcceptable | Figure::DoubtfulAboveLower => 3,
         _ => 1,
     };
+    if let Figure::Preferred(_) = figure {
+        return vec![2, 2, 1, 1, 1, 1];
+    }
     vec![decimals; 9]
 }
 

@@ -231,6 +231,17 @@ export interface JointOffer {
    * they are listed in the order they were found, which says nothing about which is likelier.
    */
   rank?: number;
+  /** Why it is preferred; absent for a reading that is only possible. */
+  preferred?: Preference;
+}
+
+/** Why a reading offered is preferred: the rule that decided it, and its reason in a few words and in a sentence. */
+export interface Preference {
+  rule: string;
+  short: string;
+  says: string;
+  /** The other reading that the sentence names, if it names one. */
+  beside?: { key: string; figure: string };
 }
 
 /** What a chord heard is in a reading's key, by its pull to the tonic (`offers::order::chords`). */

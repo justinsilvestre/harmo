@@ -616,8 +616,8 @@ mod tests {
         let lists = |runs: &[&str], ties: &[&str]| OfferedLists {
             readings: vec!["C: I|- C M 0".into(), "C: V|- G M 0".into()],
             runs: runs.iter().map(|r| r.to_string()).collect(),
-            options: vec![],
             ties: Some(ties.iter().map(|t| t.to_string()).collect()),
+            ..Default::default()
         };
         let scored = lists(&["0+2 1uuu,0rrr"], &[""]);
         let ranked = lists(&["0+1 0rrr,1uuu", "1+1 0rrr,1uuu"], &["2", ""]);
@@ -705,8 +705,7 @@ mod tests {
         let mut lists = OfferedLists {
             readings: vec!["C: I|- C M 0".into(), "C: V|- G M 0".into()],
             runs: vec!["0+2 1uuu,0rrr".into()],
-            options: vec![],
-            ties: None,
+            ..Default::default()
         };
         let scored = OrderCounts::of_lists(&lists, &[], Untied::Scored).unwrap();
         assert_eq!((scored.first[0][0], scored.doubtful_before[0]), (0.0, 2.0));
@@ -736,8 +735,7 @@ mod tests {
         let lists = |runs: &[&str]| OfferedLists {
             readings: vec!["C: I|- C M 0".into(), "C: V|- G M 0".into()],
             runs: runs.iter().map(|r| r.to_string()).collect(),
-            options: vec![],
-            ties: None,
+            ..Default::default()
         };
         let a = lists(&["0+2 0rrr,1uuu"]);
         assert_eq!(same_offers(&a, &lists(&["0+1 1uuu,0rrr", "1+1 0rrr,1uuu"])), Some(true));

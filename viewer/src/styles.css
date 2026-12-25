@@ -968,6 +968,13 @@ body:has(> #harmo-viewer) {
 .harmo-viewer .offer.static {
   padding-left: 0;
 }
+.harmo-viewer .offers-title {
+  margin: 8px 0 2px;
+  color: var(--mut);
+  font:
+    600 12px system-ui,
+    sans-serif;
+}
 .harmo-viewer .offer .rank {
   flex: 0 0 1.5em;
   color: var(--mut);

@@ -188,6 +188,16 @@ pub fn print_rules() {
         }
         println!("    {}", removal.provenance);
     }
+    println!(
+        "\npreferences (tell the readings preferred from those only possible, by the first that holds):"
+    );
+    for rule in harmo::offers::preferred::rules::PREFERENCE_RULES {
+        println!("{}", rule.id);
+        println!("    {}", rule.summary);
+        for citation in rule.citations {
+            println!("    - {} {}", citation.source, citation.locator);
+        }
+    }
     println!("\nsources:");
     for source in SOURCES {
         println!("  {}: {}", source.id, source.reference);

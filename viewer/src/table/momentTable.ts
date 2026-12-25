@@ -1,3 +1,5 @@
+import type { Preference } from "../analysisDocument";
+
 /**
  * What became of every reading that harmo considered at each moment: which steps it passed, and the step that stopped it.
  * `harmo table --json` writes it. Readings, notes, sources and reasons are listed once and named by their places in the lists.
@@ -11,6 +13,8 @@ export interface MomentTables {
   /** The rules that the reasons rest on, each with its source and page. */
   sources: string[];
   reasons: TableReason[];
+  /** Why readings offered are preferred. */
+  preferences?: Preference[];
   /** What blind judges were asked about in past rounds, with their verdicts. */
   judged?: Judged[];
   moments: TableMoment[];
@@ -68,6 +72,8 @@ export interface TableRow {
   reading: number;
   /** Its rank among the readings offered, where it is offered. */
   rank?: number;
+  /** Why it is preferred, by its place in the list of preferences; absent for a reading that is only possible. */
+  preferred?: number;
   reasons: number[];
   /** The reading that took the earlier steps, where this one is another name for its chord. */
   through?: number;
