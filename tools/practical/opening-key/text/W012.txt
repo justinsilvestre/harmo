@@ -1,0 +1,81 @@
+W012: quartets-beethoven-ludwig-van-op074-2, measure 3, time 3 (quarter notes from the start)
+judging point: time 27 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Ab: V/V
+chord to judge: V2/VII in f (F minor), as a Roman numeral
+
+--- expert (main)
+m1          0.00   ?
+m2          1.50   Ab: I64 [AbM]
+m3          3.00   Ab: V/V [BbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m1 0.5: Ab2 Eb3 Ab3 C4
+  m1 1: Ab2 Eb3 Ab3 C4
+  m2 1.5: Ab2 Eb3 C4 C6
+  m2 2: Ab4 [Ab2 Eb3 C6]
+  m2 2.25: E3 [Ab2 Ab4 C6]
+  m2 2.5: F3 Ab4 Db6 [Ab2]
+  m2 2.75: Eb3 C6 [Ab2 Ab4]
+  m3 3: D3 F4 C6 [Ab2]   <== the moment
+  m3 3.5: Db3 G3 Fb4 Bb5 [Ab2]
+  m3 4: C3 Ab3 Eb4 C6 [Ab2]
+  m4 4.5: F2 Ab3 Db4 Db6
+  m4 4.75: G2 Eb3 Bb3 [Db6]
+  m4 5: Ab2 Eb3 C4 C6
+  m4 5.5: C3 Ab3 Eb4 [C6]
+  m4 5.75: Eb6 [C3 Ab3 Eb4]
+  m5 6: Eb3 G3 Eb4 Bb5
+  m5 6.5: G3 [Bb5]
+  m5 7: Eb3 Eb4 Bb5 [G3]
+  m6 7.5: Ab2 Ab3 Eb4 C6
+  m6 8: Eb3 C4 Ab5 [Ab2]
+  m6 8.5: Eb4 Ab4 C6 [Ab2]
+  m7 9: G2 E4 Bb4 Db6
+  m7 9.5: E3 Bb5 [G2 Bb4]
+  m7 10: F2 F3 Ab4 Db6
+  m8 10.5: E2 G3 G4 C6
+  m8 11: F2 Ab3 C4 [C6]
+  m8 11.25: Ab2 C4 F4 Ab5
+  m8 11.5: Bb2 Bb3 Eb4 G5
+  m8 11.75: Bb2 Ab3 D4 F5
+  m9 12: Eb2 Ab3 D4 F5
+  m9 12.5: Eb3 G3 Bb3 Eb5
+  m9 13: G4 Bb4
+  m9 13.25: F4 Ab4
+  m10 13.5: Db4 Eb4 G4
+  m10 14: C4 F4 Ab4
+  m10 14.5: Bb3 G4 Bb4
+  m11 15: Ab3 Ab4 C5
+  m11 16: Eb3 C5 Eb5 [Ab3]
+  m11 16.25: F3 Bb4 Db5 [Ab3]
+  m12 16.5: Gb3 Ab4 C5 [Ab3]
+  m12 17: F3 Ab4 Bb4 Db5
+  m12 17.5: Eb3 Ab3 Gb4 C5 Eb5
+  m13 18: Db3 Ab3 F4 Db5 F5
+  m13 19: C3 Ab3 Eb5 Gb5
+  m13 19.25: Db3 F4 Db5 F5
+  m14 19.5: A2 F4 Db5 F5
+  m14 20: C5 Eb5 [A2 F4]
+  m14 20.5: F2 F3 Db5 F5
+  m14 20.75: A2 F4 C5 Eb5
+  m15 21: Bb2 F4 C5 Eb5
+  m15 21.5: Bb4 Db5 [Bb2 F4]
+  m15 21.75: Bb2 Db4 F4 F5
+  m15 22: Bb2 Db4 F4 F5
+  m15 22.25: C3 C4 A4 Eb5
+  m16 22.5: Db3 Bb3 Bb4 Eb5
+  m16 22.75: Db5 [Db3 Bb3 Bb4]
+  m16 23: Db2 Bb3 Db4 F4 C5
+  m16 23.25: Bb4 [Db2 Bb3 Db4 F4]
+  m16 23.5: G5 [Db2 Bb3 Db4 F4]
+  m16 23.75: Db2 Bb3 Eb4 G4 F5
+  m16 23.875: G4 [Db2 Bb3 Eb4 G4]
+  m17 24: C2 Ab3 Eb4 Ab4
+  m17 24.25: F2 Ab3 Db4 Eb5
+  m17 24.375: Db5 [F2 Ab3 Db4]
+  m17 24.5: Eb2 Ab3 Eb4 C5
+  m17 25: Eb2 Eb4 G4 Bb4
+  m18 25.5: Ab2 C4 Eb4 Ab4
+  m18 26: Ab2 Ab3 Db4 F4
+  m18 26.5: Bb3 [Ab2 Db4 F4]
+  m18 26.75: Bb4 [Ab2 Bb3 Db4]
+  m19 27: Ab4 [Ab2 Bb3 Db4]   (last onset heard by the judging point)

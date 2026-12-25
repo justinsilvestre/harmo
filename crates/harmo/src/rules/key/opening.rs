@@ -5,10 +5,13 @@
 //! "eliminates all keys whose scales do not contain that pitch" and, where a step would eliminate every key,
 //! undoes it (Temperley 2001, p. 169). A minor key's scale has both forms of its sixth and seventh degrees.
 //! Temperley objects that a chromatic note does not eliminate a key in perception (p. 169). That holds of a key already
-//! held, and at the opening of the key whose tonic the music opens on (`opens_on_tonic`).
+//! held, and at the opening of the key whose tonic the music opens on (`opening_tonic`).
 
+use crate::engine::model::Category;
+use crate::rules::function::vocabulary::interpret;
 use crate::score::slicing::Slice;
 use crate::theory::chord::{Chord, Quality};
+use crate::theory::diatonic::is_diatonic;
 use crate::theory::key::{Key, Mode};
 
 /// Reports whether the key's scale holds every note sounding in the slice.
@@ -33,21 +36,53 @@ pub fn note_outside(key: Key, slices: &[Slice], index: usize) -> Option<u32> {
     slices[index].notes.iter().position(|note| !key.is_scale_tone(note.tpc)).map(|place| place as u32)
 }
 
-/// Reports whether the music opens on the key's tonic: the first notes heard state its tonic triad over its root, with its
-/// third. "With only a few exceptions, a tonal work starts with tonic of the home key" (Caplin 2024, p. 7), and such an
+/// Returns the key on whose tonic the music opens, given the slices heard: its tonic triad is the first chord, over its
+/// root and with its third, or is heard note by note from its root on, whole before any other note sounds.
+/// "With only a few exceptions, a tonal work starts with tonic of the home key" (Caplin 2024, p. 7), and such an
 /// "opening tonic" establishes "the tonality", "serving as a point of departure" (Aldwell, Schachter and Cadwallader 2019,
-/// p. 119). A listener who has heard one holds a key implied by more than its scale, which a chromatic note does "not
+/// p. 119); a broken C major triad "clearly implies C major" (Temperley 2001, p. 182).
+/// A listener who has heard one holds a key implied by more than its scale, which a chromatic note does "not
 /// prevent" (Temperley 2001, p. 169), so the scale test does not rule it out: it stays an opening reading until a sign
 /// settles the opening.
-pub fn opens_on_tonic(key: Key, slices: &[Slice]) -> bool {
+pub fn opening_tonic(heard: &[Slice]) -> Option<Key> {
+    let from_first = &heard[heard.iter().position(|slice| !slice.notes.is_empty())?..];
+    let root = from_first[0].bass()?.tpc;
+    let keys = [Mode::Major, Mode::Minor].map(|mode| Key::new(root, mode));
+    keys.into_iter().find(|key| {
+        let tonic = tonic_triad(*key);
+        is_first_chord(tonic, &from_first[0]) || is_broken_whole(tonic, from_first)
+    })
+}
+
+/// Reports whether the first notes heard state the triad over its root, with its third.
+fn is_first_chord(tonic: Chord, first: &Slice) -> bool {
+    states_tonic(tonic, first, true) && first.notes.iter().any(|note| tonic.member_index(note.tpc) == Some(1))
+}
+
+/// Reports whether every member of the triad sounds before any note outside it.
+fn is_broken_whole(tonic: Chord, from_first: &[Slice]) -> bool {
+    let is_member = |tpc| tonic.member_index(tpc).is_some();
+    let until_other =
+        || from_first.iter().take_while(|slice| slice.notes.iter().all(|note| is_member(note.tpc)));
+    tonic.members().all(|member| until_other().any(|slice| slice.notes.iter().any(|note| note.tpc == member)))
+}
+
+fn tonic_triad(key: Key) -> Chord {
     let quality = match key.mode {
         Mode::Major => Quality::Major,
         Mode::Minor => Quality::Minor,
     };
-    let tonic = Chord::new(key.tonic, quality);
-    let sounds_third = |slice: &Slice| slice.notes.iter().any(|note| tonic.member_index(note.tpc) == Some(1));
-    let first = slices.iter().find(|slice| !slice.notes.is_empty());
-    first.is_some_and(|slice| states_tonic(tonic, slice, true) && sounds_third(slice))
+    Chord::new(key.tonic, quality)
+}
+
+/// Reports whether the tonic triad of `other` is also a chord of `key` on another degree, of its scale or borrowed, so that
+/// a listener in `key` hears a dominant of that triad and the triad as an applied chord and its goal, and no "real change
+/// of key": "establishing a key requires time and musical content, not just one or two chords" (Aldwell, Schachter and
+/// Cadwallader 2019, p. 246). IV in minor is such a borrowed chord in a major key (p. 431).
+pub fn has_as_degree(key: Key, other: Key) -> bool {
+    let triad = tonic_triad(other);
+    let is_mixture = || interpret(key, triad).iter().any(|function| function.category == Category::Mixture);
+    key.tonic != other.tonic && (is_diatonic(triad, key) || is_mixture())
 }
 
 /// Reports whether the notes sounding in the slice state the tonic triad `chord`, so that a sign heard there is heard
@@ -76,10 +111,45 @@ mod tests {
     use crate::engine::test_layers::slice_of;
     use crate::pitch::tpc_from_name;
 
+    fn key(tonic: &str, mode: Mode) -> Key {
+        Key::new(tpc_from_name(tonic).unwrap(), mode)
+    }
+
     /// Reports whether the notes named, after a rest, open on the tonic of the key.
     fn opens_on(tonic: &str, mode: Mode, notes: &[(&str, i32)]) -> bool {
-        let key = Key::new(tpc_from_name(tonic).unwrap(), mode);
-        opens_on_tonic(key, &[slice_of(0.0, &[]), slice_of(1.0, notes), slice_of(2.0, &[("F", 65)])])
+        let heard = [slice_of(0.0, &[]), slice_of(1.0, notes), slice_of(2.0, &[("F", 65)])];
+        opening_tonic(&heard) == Some(key(tonic, mode))
+    }
+
+    /// The key on whose tonic the notes named open, one after another.
+    fn opened_by_line(notes: &[(&str, i32)]) -> Option<Key> {
+        let heard: Vec<Slice> =
+            notes.iter().enumerate().map(|(i, note)| slice_of(i as f64, &[*note])).collect();
+        opening_tonic(&heard)
+    }
+
+    #[test]
+    fn a_tonic_triad_broken_from_its_root_opens_its_key() {
+        // Mozart, K. 332, first movement, m. 1: the triad of F in the left hand.
+        assert_eq!(
+            opened_by_line(&[("F", 53), ("A", 57), ("C", 60), ("Bb", 58)]),
+            Some(key("F", Mode::Major))
+        );
+    }
+
+    #[test]
+    fn a_line_that_leaves_the_triad_before_it_is_whole_opens_no_key() {
+        assert_eq!(opened_by_line(&[("C", 60), ("E", 64), ("F", 65), ("G", 67)]), None);
+    }
+
+    #[test]
+    fn a_major_key_has_its_minor_subdominant_as_a_degree() {
+        assert!(has_as_degree(key("C", Mode::Major), key("F", Mode::Minor)));
+    }
+
+    #[test]
+    fn a_major_key_does_not_have_its_supertonic_in_major_as_a_degree() {
+        assert!(!has_as_degree(key("C", Mode::Major), key("D", Mode::Major)));
     }
 
     #[test]

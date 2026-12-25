@@ -18,6 +18,7 @@ use harmo::rules::chord::condition::Ruled;
 use harmo::rules::chord::condition::stated::Missing;
 use harmo::rules::chord::condition::stray::{Stray, Why};
 use harmo::rules::chord::proposal::Unproposed;
+use harmo::rules::key::given_up::Left;
 use harmo::rules::key::in_play::Sign;
 use harmo::rules::key::in_play::key_of_augmented_sixth;
 use harmo::rules::key::sign::{SignTest, is_diatonic_chord};
@@ -385,15 +386,15 @@ fn why_key_absent_condition(
         .find(|&i| standing[i].0 <= at && standing[i - 1].1.any() && !standing[i].1.any())?;
     let (slice, before) = (standing[lost].0, standing[lost - 1].1);
     let given_up =
-        record.given_up.iter().filter(|g| g.1.tonic == key.tonic && g.0 <= slice).max_by_key(|g| g.0);
-    if let Some((given_up_at, _, to)) = given_up.filter(|_| before.established) {
+        record.given_up.iter().filter(|g| g.key.tonic == key.tonic && g.at <= slice).max_by_key(|g| g.at);
+    if let Some(given_up) = given_up.filter(|_| before.established) {
         let clause = format!(
             "{} was given up for {} at {}",
             words::key(key),
-            words::key(*to),
-            music.place(*given_up_at)
+            words::key(given_up.to),
+            music.place(given_up.at)
         );
-        return Some((c::GIVEN_UP, clause));
+        return Some((c::of_given_up(given_up.why), clause));
     }
     if before.established {
         let clause = format!("{} stopped being the current key at {}", words::key(key), music.place(slice));
@@ -1029,14 +1030,14 @@ fn keys_held(record: &Record, keys: &KeysHeld, music: Music) -> String {
             c::CONFIRMED.says,
             cited(&c::CONFIRMED)
         )
-    } else if let Some((at, before, _)) =
-        record.given_up.iter().filter(|g| g.2 == key && g.0 <= since + 1).max_by_key(|g| g.0)
+    } else if let Some(given_up) =
+        record.given_up.iter().filter(|g| g.to == key && g.at <= since + 1).max_by_key(|g| g.at)
     {
         format!(
             "{name}, the current key since {}, where {} was given up for it {}",
-            music.place(*at),
-            words::key(*before),
-            cited(&c::GIVEN_UP)
+            music.place(given_up.at),
+            words::key(given_up.key),
+            cited(&c::of_given_up(given_up.why))
         )
     } else {
         format!("{name}, the current key since {}", music.place(since))
@@ -1548,17 +1549,19 @@ fn held_key_clause(record: &Record, music: Music, start: usize) -> (String, Cond
     let is_key = |other: Key| other.tonic == key.tonic;
     let settled = record.settled.iter().filter(|s| s.0 <= start && is_key(s.1)).map(|s| s.0).max();
     let confirmed = record.confirmed.iter().filter(|s| s.0 <= start && is_key(s.1)).map(|s| s.0).max();
-    let taken_over = record.given_up.iter().filter(|g| g.0 <= start && is_key(g.2)).max_by_key(|g| g.0);
+    let taken_over = record.given_up.iter().filter(|g| g.at <= start && is_key(g.to)).max_by_key(|g| g.at);
     let last = settled.max(confirmed);
-    if let Some((at, before, _)) = taken_over.filter(|g| last.is_none_or(|last| last < g.0)) {
+    if let Some(taken_over) = taken_over.filter(|g| last.is_none_or(|last| last < g.at)) {
+        let (at, before) = (music.where_sounding(taken_over.at), words::key(taken_over.key));
+        let heard = match taken_over.why {
+            Left::Cadence => "after a cadence in it, the notes stated a chord that it has",
+            Left::OpeningTonic => "the notes stated a dominant of it, a chord that it has",
+        };
         let clause = format!(
-            "{name} is the current key: at {}, after a cadence in it, the notes stated a chord that it has and {} \
-             lacks, and {} was given up",
-            music.where_sounding(*at),
-            words::key(*before),
-            words::key(*before)
+            "{name} is the current key: at {at}, {heard} and {before} lacks, and \
+             {before} was given up"
         );
-        return (clause, c::GIVEN_UP);
+        return (clause, c::of_given_up(taken_over.why));
     }
     match (settled, confirmed) {
         (_, Some(at)) if settled.is_none_or(|s| s < at) => {

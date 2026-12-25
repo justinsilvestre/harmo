@@ -12,6 +12,7 @@ use crate::offers::offered::reasons::{LetIn, NotOffered, Question};
 use crate::rules::chord::condition::Ruled;
 use crate::rules::chord::condition::stated::Missing;
 use crate::rules::chord::condition::stray::Why;
+use crate::rules::key::given_up::Left;
 use crate::rules::key::in_play::Sign;
 use crate::rules::key::sign::SignTest;
 
@@ -115,6 +116,13 @@ pub const fn rule_name(basis: Basis) -> &'static str {
         }
         Basis::Decision(59) => "the rule that a key left behind is no longer heard",
         Basis::Decision(60) => "the rule that notes left by step belong to no broken chord",
+        Basis::Decision(61) => {
+            "the rule that a dominant and its goal do not displace the key whose tonic opened the music"
+        }
+        Basis::Decision(62) => {
+            "the rule that the key of a first dominant and its goal is given up once the key whose tonic opened the \
+             music returns"
+        }
         Basis::Decision(_) | Basis::Principle(_) => "a rule of the design",
         Basis::None => "no numbered rule",
     }
@@ -442,6 +450,9 @@ pub const KEY_ENTRY: Condition = unnumbered(
 
 /// The condition behind a sign that settles the opening reading.
 pub fn of_settle(way: Option<Settle>) -> Condition {
+    if way == Some(Settle::OpeningTonic) {
+        return OPENING_TONIC;
+    }
     let (name, says) = match way {
         Some(Settle::TonicAfterDominant) => (
             "the rule that the tonic after its dominant confirms a key possible from the start",
@@ -450,10 +461,20 @@ pub fn of_settle(way: Option<Settle>) -> Condition {
         Some(Settle::CadenceInLocal | Settle::Cadence) => {
             ("the rule that a cadence confirms a key possible from the start", "a cadence in the key")
         }
-        None => ("the rule that a sign confirms a key possible from the start", "a sign of the key"),
+        None | Some(Settle::OpeningTonic) => {
+            ("the rule that a sign confirms a key possible from the start", "a sign of the key")
+        }
     };
     Condition { name, ..condition(says, Basis::Decision(4), Some("Caplin p. 62"), "memory::key::play") }
 }
+
+/// The key whose tonic opened the music stays beside the key of the first sign.
+pub const OPENING_TONIC: Condition = condition(
+    "a dominant and its goal, both chords of the key whose tonic opened the music",
+    Basis::Decision(61),
+    Some("ASC pp. 119, 246"),
+    "listener::opening",
+);
 
 /// Before any sign, the key is one of those whose scale holds the notes heard so far.
 pub const OPENING_READING: Condition = condition(
@@ -550,6 +571,22 @@ pub const GIVEN_UP: Condition = condition(
     Some("KPA p. 299"),
     "rules::key::given_up",
 );
+
+/// At the opening, a chord that only the key whose tonic opened the music has gives up the key of the first sign.
+pub const GIVEN_UP_AT_OPENING: Condition = condition(
+    "the notes stated a dominant of the key whose tonic opened the music, a chord that this key lacks",
+    Basis::Decision(62),
+    Some("ASC p. 252"),
+    "rules::key::given_up",
+);
+
+/// The condition by which a key was given up.
+pub fn of_given_up(why: Left) -> Condition {
+    match why {
+        Left::Cadence => GIVEN_UP,
+        Left::OpeningTonic => GIVEN_UP_AT_OPENING,
+    }
+}
 
 /// A chord enters only where notes it holds sound.
 pub const CHORD_PROPOSED: Condition = Condition {

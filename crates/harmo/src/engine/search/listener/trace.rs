@@ -39,8 +39,8 @@ use crate::theory::chord::Chord;
 use crate::theory::key::Key;
 use crate::theory::label::Label;
 pub use record::{
-    Culprit, Fate, FateCount, KeyAtEntry, KeysHeld, LeftAt, LocalLeft, OfferEntry, Onward, Opening, Proposal,
-    Record, Settle, SignHeard, Standing, Target, Tried,
+    Culprit, Fate, FateCount, GivenUp, KeyAtEntry, KeysHeld, LeftAt, LocalLeft, OfferEntry, Onward, Opening,
+    Proposal, Record, Settle, SignHeard, Standing, Target, Tried,
 };
 use std::cell::{Cell, RefCell};
 
@@ -453,9 +453,9 @@ pub fn confirmed(at: usize, key: Key) {
     });
 }
 
-/// Records the keys that every history gives up at slice `at` for the key of a cadence heard before.
+/// Records the keys that every history gives up at slice `at`, for the key in which the music goes on.
 pub fn given_up(at: usize, left: &KeysLeft) {
-    let given_up = || left.keys().iter().map(|key| (at, key, left.cadence()));
+    let given_up = || left.keys().iter().map(|key| GivenUp { at, key, to: left.to(), why: left.why() });
     with_record(|record| record.given_up.extend(given_up()));
 }
 
