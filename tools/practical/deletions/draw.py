@@ -22,7 +22,7 @@ PREFERRED = HERE.parent / "preferred"
 sys.path[:0] = [str(PREFERRED)]
 from draw import CLEAR_OF_EARLIER, steps
 
-LETTERS = "F C G D A E B".split()
+LETTERS = ["F", "C", "G", "D", "A", "E", "B"]
 QUALITIES = {
     "M": "Major", "m": "Minor", "d": "Diminished", "a": "Augmented", "Mm7": "DominantSeventh", "mm7": "MinorSeventh",
     "MM7": "MajorSeventh", "dd7": "DiminishedSeventh", "dm7": "HalfDiminishedSeventh", "mM7": "MinorMajorSeventh",
@@ -42,6 +42,15 @@ def frames(piece):
         held = tuple(zip(named, (letter != "-" for letter in letters), verdicts))
         at |= dict.fromkeys(range(first, first + length), held)
     return at
+
+
+def offered_in(path):
+    """Returns the pieces of a run, each with only its name and what is offered at the end of the piece."""
+    pieces = json.loads(pathlib.Path(path).read_text())["pieces"]
+    return [
+        {"id": piece["id"], "judged": {"at_end": {"lists": piece["judged"]["at_end"]["lists"]}}}
+        for piece in pieces
+    ]
 
 
 def judged_before():
@@ -75,7 +84,7 @@ def grouped(base, others):
 def population(base, runs, manifest):
     """Returns the stretches in which some group has a reading, in the order of collection, piece and time."""
     earlier, found, music = judged_before(), [], 0
-    for piece in base["pieces"]:
+    for piece in base:
         name = piece["id"]
         collection = next((s for s in manifest[name]["sets"] if s.startswith("tune-")), "")
         before = frames(piece)
@@ -119,15 +128,16 @@ def described(name):
 
 def main():
     base, out, seed = sys.argv[1:4]
-    counts, runs = {}, []
+    counts, runs, read = {}, [], {}
     for argument in sys.argv[4:]:
         group, rest = argument.split("=")
         count, path = rest.split(":")
         counts[group] = int(count[:-1])
-        run = json.loads(pathlib.Path(path).read_text())
-        runs.append(((group, count[-1]), {piece["id"]: piece for piece in run["pieces"]}))
+        if path not in read:
+            read[path] = offered_in(path)
+        runs.append(((group, count[-1]), {piece["id"]: piece for piece in read[path]}))
     manifest = {p["id"]: p for p in json.loads(pathlib.Path("data/manifest.json").read_text())}
-    stretches, music = population(json.loads(pathlib.Path(base).read_text()), runs, manifest)
+    stretches, music = population(offered_in(base), runs, manifest)
     rng = random.Random(int(seed))
     drawn, missed = set(), [1.0] * len(stretches)
     for group, count in counts.items():
@@ -135,24 +145,36 @@ def main():
         chosen, chances = steps(sizes, count, rng)
         drawn |= chosen
         missed = [miss * (1 - chance) for miss, chance in zip(missed, chances)]
-        print(f"{group:16}{sum(sizes) / music:8.4f} a moment, {sum(size > 0 for size in sizes)} stretches")
+        print(f"{group:20}{sum(sizes) / music:8.4f} a moment, {sum(size > 0 for size in sizes)} stretches")
     places = []
     for i in sorted(drawn):
         collection, piece, first, length, groups, verdicts = stretches[i]
         readings = [
             described(name)
-            | {"group": group, "weight": round(length / (1 - missed[i]) * len(names), 3), "verdict": verdicts[name]}
+            | {
+                "group": group,
+                "weight": round(length / (1 - missed[i]) * len(names), 3),
+                "verdict": verdicts[name],
+            }
             for group, names in groups.items()
             for name in [rng.choice(names)]
         ]
         places.append(
-            {"piece": piece, "collection": collection, "time": first / 8, "length": length / 8, "readings": readings}
+            {
+                "piece": piece,
+                "collection": collection,
+                "time": first / 8,
+                "length": length / 8,
+                "readings": readings,
+            }
         )
     rng.shuffle(places)
     for number, place in enumerate(places, 1):
         place["name"] = f"D{number:03d}"
     pathlib.Path(out).write_text(json.dumps(places, indent=1, ensure_ascii=False) + "\n")
-    print(f"{len(places)} places, {sum(len(p['readings']) for p in places)} readings, of {music / 8:.0f} quarter notes")
+    print(
+        f"{len(places)} places, {sum(len(p['readings']) for p in places)} readings, of {music / 8:.0f} quarter notes"
+    )
 
 
 if __name__ == "__main__":

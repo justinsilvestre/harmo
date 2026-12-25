@@ -122,9 +122,7 @@ def rows_of(compare, places):
                 if label in others:
                     continue
                 hits = [
-                    p
-                    for p in places.get(row["piece"], ())
-                    if p[0] < end and start <= p[1] and ties(p, label)
+                    p for p in places.get(row["piece"], ()) if p[0] < end and start <= p[1] and ties(p, label)
                 ]
                 if not hits:
                     continue
