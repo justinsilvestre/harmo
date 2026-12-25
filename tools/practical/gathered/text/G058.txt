@@ -1,0 +1,29 @@
+G058: early-choral-monteverdi-claudio-madrigals-book-3-20, measure 82, time 324.25 (quarter notes from the start)
+judging point: time 332.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: g: V
+chord to judge: V7 in g (G minor), as a Roman numeral
+
+=== early-choral-monteverdi-claudio-madrigals-book-3-20 around 324.25
+--- expert (main)
+m81       320.00   g: V [DM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m80 317: F#4 [D3 D4]
+  m80 318: D4 [D3 D4 F#4]
+  m80 318.5: F#4 [D3 D4]
+  m80 319: G4 [D3 D4]
+  m81 320: D3 F#3 A4
+  m81 321: F#3 [D3 A4]
+  m81 322: D5 [D3 F#3 A4]
+  m81 322.5: F#3 [D3 A4 D5]
+  m81 323: G3 [D3 A4 D5]
+  m82 324: D3 A3 F#4 A4   <== the moment, at time 324.25, while these notes sound
+  m82 325: F#4 [D3 A3 A4]
+  m82 326: D4 [D3 A3 F#4 A4]
+  m82 326.5: F#4 [D3 A3 D4 A4]
+  m82 327: G4 [D3 A3 D4 A4]
+  m83 328: D3 F#3 A3 D4 A4
+  m83 329: F#3 [D3 A3 D4 A4]
+  m83 330: D3 D4 [F#3 A3 A4]
+  m83 330.5: F#3 [D3 A3 D4 A4]
+  m83 331: G3 E4 [D3 A3 A4]
+  m84 332: D3 A3 D4 F#4 A4   (last onset heard by the judging point)

@@ -1,0 +1,62 @@
+G037: piano-sonatas-mozart-wolfgang-amadeus-k311-3, measure X1, time 529 (quarter notes from the start)
+judging point: time 537 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: 
+chord to judge: VII43 in f# (F-sharp minor), as a Roman numeral
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k311-3 around 529
+--- expert (main)
+--- expert (DT)
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m173 521: D6
+  m173 521.5: C#6
+  m173 522: B5
+  m173 522.5: A5
+  m173 523: G#5
+  m173 523.5: A5
+  m173 523.667: A#5
+  m173 523.833: B5
+  m173 524: A5
+  m173 524.167: G5
+  m173 524.333: F#5
+  m173 524.5: A5
+  m173 524.667: G5
+  m173 524.833: B5
+  m173 525: A5
+  m173 525.167: G5
+  m173 525.333: F#5
+  m173 525.5: E5
+  m173 525.667: F#5
+  m173 525.833: G5
+  m173 526: F#5
+  m173 526.167: A5
+  m173 526.333: G5
+  m173 526.5: F#5
+  m173 526.667: E5
+  m173 526.833: D5
+  m173 527: C#5
+  m173 527.167: B4
+  m173 527.333: A4
+  mX1 527.5: G4
+  mX1 528.5: G#4
+  mX1 528.75: A4
+  mX1 529: A#4   <== the moment
+  mX1 529.25: B4
+  mX1 529.5: C5
+  mX1 529.75: C#5
+  mX1 530: D5
+  mX1 530.25: D#5
+  mX1 530.5: E5
+  mX1 530.75: F5
+  mX1 531: F#5
+  mX1 531.25: G5
+  mX1 531.5: G#5
+  mX1 531.75: A5
+  mX1 532: A#5
+  mX1 532.25: B5
+  mX1 533.25: G5
+  mX1 534.25: E5
+  mX1 535.25: F#5
+  mX1 535.75: A5
+  mX1 536.125: G5
+  mX1 536.25: G5
+  mX1 536.75: G#5   (last onset heard by the judging point)

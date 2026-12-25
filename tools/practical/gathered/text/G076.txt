@@ -1,0 +1,40 @@
+G076: variations-and-grounds-mozart-wolfgang-amadeus-k613, measure 6, time 17 (quarter notes from the start)
+judging point: time 25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: V | F: V
+chord to judge: VII6 in d (D minor), as a Roman numeral
+
+=== variations-and-grounds-mozart-wolfgang-amadeus-k613 around 17
+--- expert (main)
+m3          9.00   F: I [FM]
+m4         10.00   F: I64 [FM]
+m4         11.00   F: V [CM]
+--- expert (B)
+m3          9.00   F: I [FM]
+m4         10.00   F: V [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m3 9: F3 F4 [C4]
+  m3 9.5: A4 [F3 C4]
+  m4 10: C3 C4 F4 A4
+  m4 11: E4 G4 [C3 C4]
+  m4 12: C5
+  m5 13: B4
+  m5 13.5: C5
+  m5 14: D5
+  m5 14.5: C5
+  m5 15: Bb4
+  m5 15.5: A4
+  m6 16: G4
+  m6 16.5: F4
+  m6 17: E4   <== the moment
+  m6 17.5: D4
+  m6 18: Bb2 C4
+  m6 18.5: E4 [Bb2]
+  m7 19: A2 F4
+  m7 20: C3 F4
+  m7 20.5: A4 [C3]
+  m7 21: C2 Bb3 G4
+  m7 21.5: E4 [C2 Bb3]
+  m8 22: F2 A3 F4
+  m8 23: F3
+  m8 24: C4
+  m9 25: F3 A3 F4   (last onset heard by the judging point)

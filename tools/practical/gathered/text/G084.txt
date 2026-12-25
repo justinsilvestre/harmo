@@ -1,0 +1,69 @@
+G084: quartets-beethoven-ludwig-van-op059-no1-2, measure 325, time 486.125 (quarter notes from the start)
+judging point: time 494.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: E: V7/v
+chord to judge: vi6 in C (C major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op059-no1-2 around 486.125
+--- expert (main)
+m320      478.50   E: I [EM]
+m321      480.00   E: IV [AM]
+m321      481.00   E: V [BM]
+m322      481.50   E: I [EM]
+m323      483.00   E: V7 [BMm7]
+m325      486.00   E: V7/v [F#Mm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m319 478.25: D#4 [E3 E4]
+  m320 478.5: E4
+  m320 479: B3
+  m321 480: C#4
+  m321 480.25: B3
+  m321 480.5: A3
+  m321 480.75: G#3
+  m321 481: F#3
+  m321 481.25: B3
+  m322 481.5: G#3
+  m322 482: E3
+  m323 483: C5
+  m323 483.25: B4
+  m323 483.5: A4
+  m323 483.75: G4
+  m323 484: F#4
+  m323 484.25: A4
+  m324 484.5: D#4
+  m324 484.75: F#4
+  m324 485: C4
+  m324 485.25: B3
+  m324 485.5: F5 F6
+  m324 485.75: E5 E6
+  m325 486: D5 D6   <== the moment, at time 486.125, while these notes sound
+  m325 486.25: C5 C6
+  m325 486.5: B4 B5
+  m325 486.75: A4 A5
+  m325 487: G#3 G#4 G#5
+  m325 487.25: B3 B4 B5
+  m326 487.5: F3 F4 F5
+  m326 487.75: E3 E4 E5
+  m326 488: F2 F3 F4
+  m326 488.25: E2 E3 E4
+  m326 488.5: F2 F3 F4
+  m326 488.75: E2 E3 E4
+  m327 489: A2 A3 C#4 E4 A4
+  m327 489.25: A2 A3 C#4 E4 A4 [A3 A4]
+  m327 489.5: A3 A4 C#5 E5
+  m327 489.75: C#5 E5 [A3 A4]
+  m327 490: A2 A3 C#4 E4 A4
+  m327 490.25: A2 C#4 E4 [A3 A4]
+  m328 490.5: A3 A4 C#5 E5
+  m328 490.75: A3 A4 C#5 E5
+  m328 491: G2 A3 C#4 E4 A4
+  m328 491.25: G2 C#4 E4 C#5 E5 [A3 A4]
+  m328 491.5: A3 A4 C#5 E5
+  m329 492: F2 A3 D4 F4 A4
+  m329 492.25: F2 A3 D4 F4 A4
+  m329 492.5: A3 A4 D5 F5
+  m329 492.75: D5 F5 [A3 A4]
+  m329 493: F2 A3 D4 F4 A4
+  m329 493.25: F2 D4 F4 [A3 A4]
+  m330 493.5: D2 A2 A3 B3 G#4 D5 F5
+  m330 493.75: D2 A2 A3 B3 G#4 D5 F5
+  m330 494: D2 A2 A3 B3 G#4 D5 F5   (last onset heard by the judging point)

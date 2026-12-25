@@ -1,0 +1,38 @@
+G042: quartets-beethoven-ludwig-van-op127-1, measure 198, time 577.875 (quarter notes from the start)
+judging point: time 585.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Ab: I
+chord to judge: I6 in Ab (A-flat major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op127-1 around 577.875
+--- expert (main)
+m196      570.00   Ab: vi [Fm]
+m196      571.00   Ab: V65/V [BbMm7]
+m197      572.50   Ab: I64 [AbM]
+m197      573.00   Ab: V7 [EbMm7]
+m198      575.00   Ab: I [AbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m196 570: F2 C3 C4 Bb4 Ab5
+  m196 570.5: F2 C3 C4 Ab4 [Ab5]
+  m196 571: D2 F3 Bb3 E5 [Ab5]
+  m196 571.5: D2 F3 Bb3 F5 [Ab5]
+  m197 572: D2 D3 Bb3 F5 [Ab5]
+  m197 572.5: Eb2 Eb3 C4 Eb5 [Ab5]
+  m197 573: Eb2 Eb3 G3 Db5 Bb5
+  m197 573.5: Eb2 Eb3 Ab3 C5 C6
+  m197 574: Eb2 Eb3 Bb3 Bb4 Db6
+  m197 574.5: Eb3 G3 Eb4 Eb5
+  m198 575: Ab2 Ab3
+  m198 577: C5 C6
+  m198 577.5: Db5 Db6   <== the moment, at time 577.875, while these notes sound
+  m199 578: Db5 Db6
+  m199 578.5: C5 C6
+  m199 579: Bb4 Bb5
+  m199 579.5: Ab4 Ab5
+  m199 580: G4 G5
+  m199 580.5: C5 C6
+  m200 581: F4 F5
+  m200 582: Bb4 Bb5
+  m200 583: E4 G4 E5
+  m201 584: C3 F4 Ab4 Ab5
+  m201 585: F4 Ab4 D5 [C3]
+  m201 585.5: G4 Bb4 [C3 D5]   (last onset heard by the judging point)

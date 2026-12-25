@@ -1,0 +1,60 @@
+G066: piano-sonatas-beethoven-ludwig-van-op111-1, measure 91, time 362.25 (quarter notes from the start)
+judging point: time 370.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c: V
+chord to judge: V64 in c (C minor), as a Roman numeral
+
+=== piano-sonatas-beethoven-ludwig-van-op111-1 around 362.25
+--- expert (main)
+m90       356.13   c: viio2/V [F#dd7]
+m90       358.13   c: viio65 [Bdd7]
+m91       360.13   c: i64 [Cm]
+m91       362.13   c: V [GM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m89 354.375: G1 [A4 C5 Eb5 F#5]
+  m89 354.625: A2 [A4 C5 Eb5 F#5]
+  m89 354.875: C3 [A4 C5 Eb5 F#5]
+  m89 355.125: Eb3 [A4 C5 Eb5 F#5]
+  m89 355.375: F#3 [A4 C5 Eb5 F#5]
+  m89 355.625: A3 [A4 C5 Eb5 F#5]
+  m89 355.875: C4 [A4 C5 Eb5 F#5]
+  m90 356.125: C6
+  m90 356.375: G1 [C6]
+  m90 356.625: A2 [C6]
+  m90 356.875: C3 [C6]
+  m90 357.125: Eb5 F#5 A5 Eb6
+  m90 357.375: F#3 [Eb5 F#5 A5 Eb6]
+  m90 357.625: A3 [Eb5 F#5 A5 Eb6]
+  m90 357.875: C4 [Eb5 F#5 A5 Eb6]
+  m90 358.125: D5 F5 Ab5 B5
+  m90 358.375: G1 [D5 F5 Ab5 B5]
+  m90 358.625: B2 [D5 F5 Ab5 B5]
+  m90 358.875: D3 [D5 F5 Ab5 B5]
+  m90 359.125: F3 [D5 F5 Ab5 B5]
+  m90 359.375: Ab3 [D5 F5 Ab5 B5]
+  m90 359.625: F3 Ab5 Ab6
+  m90 359.875: Ab3 [Ab5 Ab6]
+  m91 360.125: G3 G6
+  m91 360.375: Ab3 Ab6
+  m91 360.625: G3 G6
+  m91 360.875: F3 F6
+  m91 361.125: Eb3 Eb6
+  m91 361.375: F3 F6
+  m91 361.625: Eb3 Eb6
+  m91 361.875: D3 D6
+  m91 362.125: Eb3 Eb6   <== the moment, at time 362.25, while these notes sound
+  m91 362.375: F3 F6
+  m91 362.625: Eb3 Eb6
+  m91 362.875: D3 D6
+  m91 363.125: C3 C6
+  m91 363.375: G2 G5
+  m91 363.625: A2 A5
+  m91 363.875: B2 B5
+  m92 364.125: C2 C3 C5 C6
+  m92 365.125: Eb2 Eb3 Eb5 Eb6
+  m92 366.125: B1 B2 B4 B5
+  m92 367.625: Ab2 Ab3 Ab5 Ab6
+  m93 368.125: G2 G3 G5 G6
+  m93 368.625: F2 F3 F5 F6
+  m93 369.125: Eb2 Eb3 Eb5 Eb6
+  m93 369.625: D2 D3 D5 D6
+  m93 370.125: Eb2 Eb5 Eb6   (last onset heard by the judging point)

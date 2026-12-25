@@ -44,16 +44,24 @@ def kept_of(path):
 
 def lost_of(path):
     """Returns the places where the run without the decision offers an acceptable reading and the run with it none."""
-    acceptable = lambda reading: VERDICTS[reading.rsplit(" ", 1)[1][0]] in ("right", "written differently", "defensible")
+    acceptable = lambda reading: (
+        VERDICTS[reading.rsplit(" ", 1)[1][0]] in ("right", "written differently", "defensible")
+    )
     lost = []
     for line in pathlib.Path(path).read_text().splitlines():
         row = json.loads(line)
-        if "piece" not in row or any(map(acceptable, row["after"])) or not any(map(acceptable, row["before"])):
+        if (
+            "piece" not in row
+            or any(map(acceptable, row["after"]))
+            or not any(map(acceptable, row["before"]))
+        ):
             continue
         label, letters = next(r for r in row["before"] if acceptable(r)).rsplit(" ", 1)
         place = {k: row[k] for k in ("piece", "place", "first_frame", "frames")}
         judged = {"judged": label, "verdict": VERDICTS[letters[0]], "layer": "chord"}
-        lost.append({**place, "time": row["first_frame"] / 8, "first": row["after"][0].rsplit(" ", 1)[0], **judged})
+        lost.append(
+            {**place, "time": row["first_frame"] / 8, "first": row["after"][0].rsplit(" ", 1)[0], **judged}
+        )
     return lost
 
 
@@ -69,11 +77,16 @@ def main():
     sample = {}
     for side, rows in sides.items():
         summary(side, rows)
-        sample[side] = [{**row, "side": side} for row in draw_more(rows, collection, rng, count_lost if side == "lost" else count)]
+        sample[side] = [
+            {**row, "side": side}
+            for row in draw_more(rows, collection, rng, count_lost if side == "lost" else count)
+        ]
     lost = sample.pop("lost")
     for index, place in enumerate(lost, 1):
         place["name"] = f"M{index:03d}"
-    everything = sample["dropped"] + sample["kept"] + [{**place, "lost_name": place["name"]} for place in lost]
+    everything = (
+        sample["dropped"] + sample["kept"] + [{**place, "lost_name": place["name"]} for place in lost]
+    )
     rng.shuffle(everything)
     for index, place in enumerate(everything, 1):
         place["name"] = f"L{index:03d}"

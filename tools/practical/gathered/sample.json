@@ -1,0 +1,922 @@
+[
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-65",
+  "time": 983.5,
+  "frame": 7868,
+  "layer": "chord",
+  "judged": "D: ii2",
+  "group": "removed doubtful",
+  "verdict": "uru",
+  "name": "G001"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-66",
+  "time": 1048.625,
+  "frame": 8389,
+  "layer": "chord",
+  "judged": "A: V2/V",
+  "group": "removed acceptable",
+  "verdict": "drd",
+  "name": "G002"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op059-no3-1",
+  "time": 101.5,
+  "frame": 812,
+  "layer": "chord",
+  "judged": "C: V",
+  "group": "removed acceptable",
+  "verdict": "drd",
+  "name": "G003"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k284-1",
+  "time": 152.875,
+  "frame": 1223,
+  "layer": "chord",
+  "judged": "D: I65",
+  "group": "removed doubtful",
+  "verdict": "uuu",
+  "name": "G004"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k613",
+  "time": 522.625,
+  "frame": 4181,
+  "layer": "chord",
+  "judged": "F: V6",
+  "group": "removed acceptable",
+  "verdict": "drd",
+  "name": "G005"
+ },
+ {
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-04-erstarrung",
+  "time": 51.625,
+  "frame": 413,
+  "layer": "chord",
+  "judged": "c: viio2",
+  "group": "removed doubtful",
+  "verdict": "uru",
+  "name": "G006"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-1",
+  "time": 361.375,
+  "frame": 2891,
+  "layer": "chord",
+  "judged": "Bb: iii",
+  "group": "kept doubtful",
+  "verdict": "udu",
+  "name": "G007"
+ },
+ {
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-18-der-stuermische-morgen",
+  "time": 3.0,
+  "frame": 24,
+  "layer": "chord",
+  "judged": "b: iv6",
+  "group": "kept doubtful",
+  "verdict": "uuu",
+  "name": "G008"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k282-2",
+  "time": 24.0,
+  "frame": 192,
+  "layer": "chord",
+  "judged": "Bb: viio6/V",
+  "group": "removed doubtful",
+  "verdict": "uru",
+  "name": "G009"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-68",
+  "time": 768.625,
+  "frame": 6149,
+  "layer": "chord",
+  "judged": "C: V",
+  "group": "removed acceptable",
+  "verdict": "rrr",
+  "name": "G010"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k333-1",
+  "time": 436.25,
+  "frame": 3490,
+  "layer": "chord",
+  "judged": "Bb: V65",
+  "group": "removed acceptable",
+  "verdict": "drd",
+  "name": "G011"
+ },
+ {
+  "piece": "openscore-liedercorpus-hensel-fanny-mendelssohn-6-lieder-op-1-5-morgenstandchen",
+  "time": 68.25,
+  "frame": 546,
+  "layer": "chord",
+  "judged": "c#: v43",
+  "group": "kept doubtful",
+  "verdict": "uuu",
+  "name": "G012"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k573",
+  "time": 585.5,
+  "frame": 4684,
+  "layer": "chord",
+  "judged": "D: IV2",
+  "group": "removed doubtful",
+  "verdict": "uru",
+  "name": "G013"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-65",
+  "time": 107.375,
+  "frame": 859,
+  "layer": "chord",
+  "judged": "D: viiø43",
+  "group": "removed acceptable",
+  "verdict": "drd",
+  "name": "G014"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "time": 927.125,
+  "frame": 7417,
+  "layer": "chord",
+  "judged": "g: VII6",
+  "group": "removed doubtful",
+  "verdict": "uuu",
+  "name": "G015"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k455",
+  "time": 1088.25,
+  "frame": 8706,
+  "layer": "chord",
+  "judged": "G: V",
+  "group": "removed acceptable",
+  "verdict": "drd",
+  "name": "G016"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k613",
+  "time": 376.0,
+  "frame": 3008,
+  "layer": "chord",
+  "judged": "F: ii6",
+  "group": "removed doubtful",
+  "verdict": "uru",
+  "name": "G017"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op130-2",
+  "time": 346.875,
+  "frame": 2775,
+  "layer": "chord",
+  "judged": "bb: VI64",
+  "group": "removed doubtful",
+  "verdict": "utd",
+  "name": "G018"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op081a-les-adieux-1",
+  "time": 607.0,
+  "frame": 4856,
+  "layer": "chord",
+  "judged": "Ab: viio",
+  "group": "removed doubtful",
+  "verdict": "udu",
+  "name": "G019"
+ },
+ {
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-14-der-greise-kopf",
+  "time": 73.125,
+  "frame": 585,
+  "layer": "chord",
+  "judged": "c: III64",
+  "group": "removed doubtful",
+  "verdict": "udu",
+  "name": "G020"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k570-3",
+  "time": 225.625,
+  "frame": 1805,
+  "layer": "chord",
+  "judged": "Bb: V/ii",
+  "group": "removed acceptable",
+  "verdict": "rrr",
+  "name": "G021"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op010-no1-1",
+  "time": 778.25,
+  "frame": 6226,
+  "layer": "chord",
+  "judged": "c: viio2",
+  "group": "added",
+  "verdict": "uru",
+  "name": "G022"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no4-1",
+  "time": 550.25,
+  "frame": 4402,
+  "layer": "chord",
+  "judged": "f: v",
+  "group": "added",
+  "verdict": "uuu",
+  "name": "G023"
+ },
+ {
+  "piece": "quartets-haydn-franz-joseph-op20-no5-2",
+  "time": 194.5,
+  "frame": 1556,
+  "layer": "chord",
+  "judged": "F: V6/ii",
+  "group": "removed acceptable",
+  "verdict": "drd",
+  "name": "G024"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-73",
+  "time": 815.25,
+  "frame": 6522,
+  "layer": "chord",
+  "judged": "f: ii43",
+  "group": "added",
+  "verdict": "uuu",
+  "name": "G025"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k179",
+  "time": 829.875,
+  "frame": 6639,
+  "layer": "chord",
+  "judged": "C: V64",
+  "group": "removed acceptable",
+  "verdict": "drd",
+  "name": "G026"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op106-hammerklavier-1",
+  "time": 987.625,
+  "frame": 7901,
+  "layer": "chord",
+  "judged": "Eb: V6",
+  "group": "removed acceptable",
+  "verdict": "ddr",
+  "name": "G027"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op013-pathetique-1",
+  "time": 775.125,
+  "frame": 6201,
+  "layer": "chord",
+  "judged": "c: iio",
+  "group": "removed doubtful",
+  "verdict": "uru",
+  "name": "G028"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op095-1",
+  "time": 327.0,
+  "frame": 2616,
+  "layer": "chord",
+  "judged": "f: V",
+  "group": "removed acceptable",
+  "verdict": "rrr",
+  "name": "G029"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k279-3",
+  "time": 237.875,
+  "frame": 1903,
+  "layer": "chord",
+  "judged": "C: I6",
+  "group": "removed acceptable",
+  "verdict": "drd",
+  "name": "G030"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-4",
+  "time": 395.625,
+  "frame": 3165,
+  "layer": "chord",
+  "judged": "F: vi",
+  "group": "kept doubtful",
+  "verdict": "uuu",
+  "name": "G031"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op022-1",
+  "time": 288.5,
+  "frame": 2308,
+  "layer": "chord",
+  "judged": "Bb: viio6",
+  "group": "kept doubtful",
+  "verdict": "uuu",
+  "name": "G032"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no1-4",
+  "time": 523.875,
+  "frame": 4191,
+  "layer": "chord",
+  "judged": "C: IV+",
+  "group": "kept doubtful",
+  "verdict": "uuu",
+  "name": "G033"
+ },
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-346",
+  "time": 25.125,
+  "frame": 201,
+  "layer": "chord",
+  "judged": "G: IV64",
+  "group": "removed doubtful",
+  "verdict": "uru",
+  "name": "G034"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-76",
+  "time": 242.0,
+  "frame": 1936,
+  "layer": "chord",
+  "judged": "Bb: I",
+  "group": "removed acceptable",
+  "verdict": "rrr",
+  "name": "G035"
+ },
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-270",
+  "time": 28.375,
+  "frame": 227,
+  "layer": "chord",
+  "judged": "C: IV+64",
+  "group": "removed doubtful",
+  "verdict": "udu",
+  "name": "G036"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k311-3",
+  "time": 529.0,
+  "frame": 4232,
+  "layer": "chord",
+  "judged": "f#: VII43",
+  "group": "kept doubtful",
+  "verdict": "uuu",
+  "name": "G037"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no3-2",
+  "time": 244.0,
+  "frame": 1952,
+  "layer": "chord",
+  "judged": "Bb: ii64",
+  "group": "removed doubtful",
+  "verdict": "uru",
+  "name": "G038"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-63",
+  "time": 590.0,
+  "frame": 4720,
+  "layer": "chord",
+  "judged": "C: iii",
+  "group": "kept doubtful",
+  "verdict": "uru",
+  "name": "G039"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k333-2",
+  "time": 96.375,
+  "frame": 771,
+  "layer": "chord",
+  "judged": "f: VI7",
+  "group": "removed doubtful",
+  "verdict": "uru",
+  "name": "G040"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "time": 458.875,
+  "frame": 3671,
+  "layer": "chord",
+  "judged": "E: Ger7",
+  "group": "kept doubtful",
+  "verdict": "uru",
+  "name": "G041"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op127-1",
+  "time": 577.875,
+  "frame": 4623,
+  "layer": "chord",
+  "judged": "Ab: I6",
+  "group": "removed acceptable",
+  "verdict": "wrw",
+  "name": "G042"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k282-1",
+  "time": 123.875,
+  "frame": 991,
+  "layer": "chord",
+  "judged": "Eb: I65",
+  "group": "removed doubtful",
+  "verdict": "uru",
+  "name": "G043"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k455",
+  "time": 1082.25,
+  "frame": 8658,
+  "layer": "chord",
+  "judged": "G: viiø2",
+  "group": "kept doubtful",
+  "verdict": "uru",
+  "name": "G044"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-op76",
+  "time": 70.5,
+  "frame": 564,
+  "layer": "chord",
+  "judged": "b: VII",
+  "group": "removed acceptable",
+  "verdict": "ddr",
+  "name": "G045"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op130-3",
+  "time": 51.625,
+  "frame": 413,
+  "layer": "chord",
+  "judged": "Db: viio6/vi",
+  "group": "added",
+  "verdict": "udu",
+  "name": "G046"
+ },
+ {
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-10",
+  "time": 31.125,
+  "frame": 249,
+  "layer": "chord",
+  "judged": "G: viio",
+  "group": "removed acceptable",
+  "verdict": "drd",
+  "name": "G047"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op130-2",
+  "time": 327.875,
+  "frame": 2623,
+  "layer": "chord",
+  "judged": "Bb: bVI6",
+  "group": "removed acceptable",
+  "verdict": "drd",
+  "name": "G048"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k570-3",
+  "time": 16.0,
+  "frame": 128,
+  "layer": "chord",
+  "judged": "Bb: V65",
+  "group": "removed doubtful",
+  "verdict": "uru",
+  "name": "G049"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k533-1",
+  "time": 755.25,
+  "frame": 6042,
+  "layer": "chord",
+  "judged": "F: ii6",
+  "group": "removed acceptable",
+  "verdict": "drd",
+  "name": "G050"
+ },
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-036",
+  "time": 44.625,
+  "frame": 357,
+  "layer": "chord",
+  "judged": "f#: viio6/III",
+  "group": "removed acceptable",
+  "verdict": "ddr",
+  "name": "G051"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no6-2",
+  "time": 17.75,
+  "frame": 142,
+  "layer": "chord",
+  "judged": "g: VI43",
+  "group": "removed doubtful",
+  "verdict": "uuu",
+  "name": "G052"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k283-3",
+  "time": 147.125,
+  "frame": 1177,
+  "layer": "chord",
+  "judged": "D: IV",
+  "group": "removed acceptable",
+  "verdict": "rrr",
+  "name": "G053"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k333-1",
+  "time": 402.875,
+  "frame": 3223,
+  "layer": "chord",
+  "judged": "Bb: ii65",
+  "group": "removed doubtful",
+  "verdict": "uru",
+  "name": "G054"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k311-1",
+  "time": 156.5,
+  "frame": 1252,
+  "layer": "chord",
+  "judged": "e: V2",
+  "group": "removed acceptable",
+  "verdict": "drd",
+  "name": "G055"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op132-5",
+  "time": 1191.75,
+  "frame": 9534,
+  "layer": "chord",
+  "judged": "A: i64",
+  "group": "added",
+  "verdict": "uru",
+  "name": "G056"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op002-no2-1",
+  "time": 536.5,
+  "frame": 4292,
+  "layer": "chord",
+  "judged": "A: viio64",
+  "group": "kept doubtful",
+  "verdict": "uuu",
+  "name": "G057"
+ },
+ {
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-3-20",
+  "time": 324.25,
+  "frame": 2594,
+  "layer": "chord",
+  "judged": "g: V7",
+  "group": "kept doubtful",
+  "verdict": "uru",
+  "name": "G058"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op054-1",
+  "time": 80.625,
+  "frame": 645,
+  "layer": "chord",
+  "judged": "F: viio6/vi",
+  "group": "kept doubtful",
+  "verdict": "uru",
+  "name": "G059"
+ },
+ {
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-3-13",
+  "time": 119.25,
+  "frame": 954,
+  "layer": "chord",
+  "judged": "C: V7/vi",
+  "group": "kept doubtful",
+  "verdict": "uuu",
+  "name": "G060"
+ },
+ {
+  "piece": "variations-and-grounds-bach-johann-sebastian-partita-no2-bwv1004-5-chaconne",
+  "time": 140.125,
+  "frame": 1121,
+  "layer": "chord",
+  "judged": "d: V",
+  "group": "removed acceptable",
+  "verdict": "drd",
+  "name": "G061"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k309-3",
+  "time": 411.75,
+  "frame": 3294,
+  "layer": "chord",
+  "judged": "C: V7",
+  "group": "removed acceptable",
+  "verdict": "wrw",
+  "name": "G062"
+ },
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-007",
+  "time": 68.875,
+  "frame": 551,
+  "layer": "chord",
+  "judged": "D: iii65",
+  "group": "removed doubtful",
+  "verdict": "udu",
+  "name": "G063"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k283-3",
+  "time": 402.875,
+  "frame": 3223,
+  "layer": "chord",
+  "judged": "D: bVII",
+  "group": "removed doubtful",
+  "verdict": "uur",
+  "name": "G064"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op031-no1-1",
+  "time": 301.75,
+  "frame": 2414,
+  "layer": "chord",
+  "judged": "F: viio64/vi",
+  "group": "kept doubtful",
+  "verdict": "uuu",
+  "name": "G065"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op111-1",
+  "time": 362.25,
+  "frame": 2898,
+  "layer": "chord",
+  "judged": "c: V64",
+  "group": "removed acceptable",
+  "verdict": "drd",
+  "name": "G066"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op131-2",
+  "time": 532.25,
+  "frame": 4258,
+  "layer": "chord",
+  "judged": "D: V",
+  "group": "removed acceptable",
+  "verdict": "drd",
+  "name": "G067"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "time": 184.125,
+  "frame": 1473,
+  "layer": "chord",
+  "judged": "B: IV64",
+  "group": "added",
+  "verdict": "uru",
+  "name": "G068"
+ },
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-061",
+  "time": 35.375,
+  "frame": 283,
+  "layer": "chord",
+  "judged": "Eb: ii",
+  "group": "kept doubtful",
+  "verdict": "uur",
+  "name": "G069"
+ },
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-307",
+  "time": 8.625,
+  "frame": 69,
+  "layer": "chord",
+  "judged": "a: VI7",
+  "group": "kept doubtful",
+  "verdict": "uru",
+  "name": "G070"
+ },
+ {
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-16",
+  "time": 143.875,
+  "frame": 1151,
+  "layer": "chord",
+  "judged": "A: I43",
+  "group": "removed doubtful",
+  "verdict": "uru",
+  "name": "G071"
+ },
+ {
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-17",
+  "time": 64.25,
+  "frame": 514,
+  "layer": "chord",
+  "judged": "Eb: vi2",
+  "group": "kept doubtful",
+  "verdict": "udu",
+  "name": "G072"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "time": 111.0,
+  "frame": 888,
+  "layer": "chord",
+  "judged": "E: V43/vi",
+  "group": "removed doubtful",
+  "verdict": "uuu",
+  "name": "G073"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op059-no2-1",
+  "time": 409.25,
+  "frame": 3274,
+  "layer": "chord",
+  "judged": "e: v64",
+  "group": "added",
+  "verdict": "uru",
+  "name": "G074"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-66",
+  "time": 1075.875,
+  "frame": 8607,
+  "layer": "chord",
+  "judged": "b: i",
+  "group": "removed doubtful",
+  "verdict": "udu",
+  "name": "G075"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k613",
+  "time": 17.0,
+  "frame": 136,
+  "layer": "chord",
+  "judged": "d: VII6",
+  "group": "kept doubtful",
+  "verdict": "uud",
+  "name": "G076"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op078-1",
+  "time": 206.625,
+  "frame": 1653,
+  "layer": "chord",
+  "judged": "F#: I7",
+  "group": "kept doubtful",
+  "verdict": "uru",
+  "name": "G077"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-72",
+  "time": 109.25,
+  "frame": 874,
+  "layer": "chord",
+  "judged": "C: V65",
+  "group": "removed acceptable",
+  "verdict": "drd",
+  "name": "G078"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k281-3",
+  "time": 434.125,
+  "frame": 3473,
+  "layer": "chord",
+  "judged": "Bb: V7",
+  "group": "removed acceptable",
+  "verdict": "wrw",
+  "name": "G079"
+ },
+ {
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-3-06",
+  "time": 222.0,
+  "frame": 1776,
+  "layer": "chord",
+  "judged": "C: I64",
+  "group": "removed doubtful",
+  "verdict": "uuu",
+  "name": "G080"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k310-2",
+  "time": 40.875,
+  "frame": 327,
+  "layer": "chord",
+  "judged": "F: V7",
+  "group": "removed acceptable",
+  "verdict": "wrw",
+  "name": "G081"
+ },
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-092",
+  "time": 34.25,
+  "frame": 274,
+  "layer": "chord",
+  "judged": "b: iiø7",
+  "group": "removed doubtful",
+  "verdict": "udu",
+  "name": "G082"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-72",
+  "time": 362.125,
+  "frame": 2897,
+  "layer": "chord",
+  "judged": "G: IV6",
+  "group": "added",
+  "verdict": "udd",
+  "name": "G083"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op059-no1-2",
+  "time": 486.125,
+  "frame": 3889,
+  "layer": "chord",
+  "judged": "C: vi6",
+  "group": "removed doubtful",
+  "verdict": "uuu",
+  "name": "G084"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-72",
+  "time": 181.25,
+  "frame": 1450,
+  "layer": "chord",
+  "judged": "C: ii",
+  "group": "kept doubtful",
+  "verdict": "uru",
+  "name": "G085"
+ },
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-081",
+  "time": 19.875,
+  "frame": 159,
+  "layer": "chord",
+  "judged": "d: III7",
+  "group": "removed doubtful",
+  "verdict": "udu",
+  "name": "G086"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op111-1",
+  "time": 271.75,
+  "frame": 2174,
+  "layer": "chord",
+  "judged": "Ab: It6",
+  "group": "removed doubtful",
+  "verdict": "uru",
+  "name": "G087"
+ },
+ {
+  "piece": "quartets-haydn-franz-joseph-op20-no2-1",
+  "time": 64.5,
+  "frame": 516,
+  "layer": "chord",
+  "judged": "F: iii6",
+  "group": "added",
+  "verdict": "udu",
+  "name": "G088"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k576-3",
+  "time": 193.25,
+  "frame": 1546,
+  "layer": "chord",
+  "judged": "G: V65",
+  "group": "kept doubtful",
+  "verdict": "uuu",
+  "name": "G089"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op131-5",
+  "time": 1135.125,
+  "frame": 9081,
+  "layer": "chord",
+  "judged": "A: V",
+  "group": "removed acceptable",
+  "verdict": "rrr",
+  "name": "G090"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k533-3",
+  "time": 478.75,
+  "frame": 3830,
+  "layer": "chord",
+  "judged": "C: V65",
+  "group": "removed doubtful",
+  "verdict": "uuu",
+  "name": "G091"
+ },
+ {
+  "piece": "quartets-haydn-franz-joseph-op20-no3-1",
+  "time": 495.625,
+  "frame": 3965,
+  "layer": "chord",
+  "judged": "F: viio7/vi",
+  "group": "added",
+  "verdict": "uur",
+  "name": "G092"
+ }
+]

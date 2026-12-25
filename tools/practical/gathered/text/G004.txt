@@ -1,0 +1,73 @@
+G004: piano-sonatas-mozart-wolfgang-amadeus-k284-1, measure 39, time 152.875 (quarter notes from the start)
+judging point: time 160.875 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: IV | A: IV
+chord to judge: I65 in D (D major), as a Roman numeral
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k284-1 around 152.875
+--- expert (main)
+m37       145.00   A: I [AM]
+m37       146.00   A: V7 [EMm7]
+m38       148.00   A: I [AM]
+m39       152.00   A: IV [DM]
+--- expert (DT)
+m37       146.00   A: V7 [EMm7]
+m38       148.00   A: I [AM]
+m39       152.00   A: IV [DM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m37 145: A4 A5 [E4]
+  m37 145.25: E5 [E4 A4]
+  m37 145.5: F#5 [E4 A4]
+  m37 145.75: C#5 [E4 A4]
+  m37 146: B4 D5 [E4]
+  m37 146.25: E5 [E4 B4]
+  m37 146.5: F#5 [E4 B4]
+  m37 146.75: E5 [E4 B4]
+  m37 147: G#4 F#5 [E4]
+  m37 147.5: E5 [E4 G#4]
+  m37 147.75: D5 [E4 G#4]
+  m38 148: C#5
+  m38 148.25: E5
+  m38 148.5: A5
+  m38 148.75: G#5
+  m38 149: A5
+  m38 149.25: E5
+  m38 149.5: A1 A2 C#5
+  m38 149.75: A4 [A1 A2]
+  m38 150: C#2 C#3 A5
+  m38 150.25: E5 [C#2 C#3]
+  m38 150.5: E2 E3 C#5
+  m38 150.75: A4 [E2 E3]
+  m38 151: A2 A3 A5
+  m38 151.25: E5 [A2 A3]
+  m38 151.5: C#5 [A2 A3]
+  m38 151.75: A4 [A2 A3]
+  m39 152: F#5
+  m39 152.25: G#5
+  m39 152.5: A5
+  m39 152.75: G#5   <== the moment, at time 152.875, while these notes sound
+  m39 153: A5
+  m39 153.25: F#5
+  m39 153.5: D2 D3 D5
+  m39 153.75: A4 [D2 D3]
+  m39 154: F#2 F#3 A5
+  m39 154.25: F#5 [F#2 F#3]
+  m39 154.5: A2 A3 D5
+  m39 154.75: A4 [A2 A3]
+  m39 155: D3 D4 A5
+  m39 155.25: F#5 [D3 D4]
+  m39 155.5: D5 [D3 D4]
+  m39 155.75: A4 [D3 D4]
+  m40 156: E3 E4 C#5 E5
+  m40 156.5: E3 E4 [C#5 E5]
+  m40 156.75: D5 F#5 [E3 E4]
+  m40 156.875: B4 D5 [E3 E4]
+  m40 157: E3 E4 A4 C#5
+  m40 157.5: E3 E4 [A4 C#5]
+  m40 158: E3 E4 [A4 C#5]
+  m40 158.5: E3 E4 C#5 E5
+  m40 159: E3 E4 B4 D5
+  m40 159.5: E3 E4 G#4 B4
+  m41 160: C#5
+  m41 160.25: E5
+  m41 160.5: A5
+  m41 160.75: G#5   (last onset heard by the judging point)

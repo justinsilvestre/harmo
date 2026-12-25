@@ -2,5 +2,6 @@
 
 mod bass;
 mod condition;
+mod gathered;
 mod ornament_figure;
 mod pedal;

@@ -1,0 +1,88 @@
+G046: quartets-beethoven-ludwig-van-op130-3, measure 13, time 51.625 (quarter notes from the start)
+judging point: time 59.625 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Ab: V7/IV
+chord to judge: viio6/vi in Db (D-flat major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op130-3 around 51.625
+--- expert (main)
+m12        44.00   Ab: I6 [AbM]
+m12        45.00   Ab: I [AbM]
+m12        46.00   Ab: V2 [EbMm7]
+m12        47.00   Ab: I6 [AbM]
+m13        48.00   Ab: V7/vi [CMm7]
+m13        49.00   Ab: vi [Fm]
+m13        50.00   Ab: V7/IV [AbMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m11 43.75: C4
+  m12 44: C5 Ab5
+  m12 44.25: Bb4 [Ab5]
+  m12 44.5: C5 [Ab5]
+  m12 44.75: Eb5 [Ab5]
+  m12 45: Ab3 C4 Ab5
+  m12 45.25: Bb3 Db4 G5
+  m12 45.5: Ab3 C4 Ab5
+  m12 45.75: C3 Ab4 C6
+  m12 46: Db3 Eb4 G4 Bb5
+  m12 46.25: D4 [Db3 G4 Bb5]
+  m12 46.5: Db3 Eb4 G4 Bb5
+  m12 46.75: G4 [Db3 G4 Bb5]
+  m12 47: C3 Eb4 Ab4 Ab5
+  m12 47.25: Bb3 G4 [Ab4 Ab5]
+  m12 47.5: C4 Ab4
+  m12 47.75: Eb4 C5
+  m13 48: F2 Eb4 C5 C6
+  m13 48.25: E2 [Eb4 C5 C6]
+  m13 48.5: F2 Eb4 F4 C6
+  m13 48.75: A2 [Eb4 F4 C6]
+  m13 49: Bb2 Db4 F4 Bb5
+  m13 49.25: Db4 E4 [Bb2 Bb5]
+  m13 49.5: Db4 F4
+  m13 49.75: Db4 Bb4
+  m13 50: Ab2 C3 Eb5 Eb6
+  m13 50.5: Ab3 C4 Eb4 Gb5
+  m13 51.25: C2
+  m13 51.375: Db2
+  m13 51.5: Eb2   <== the moment, at time 51.625, while these notes sound
+  m13 51.75: C2
+  m14 52: F2
+  m14 52.75: Bb2
+  m14 53: Eb2
+  m14 53.75: Ab2
+  m14 54: Db3
+  m14 54.5: G2 Eb3
+  m14 55: Ab2 C3
+  m14 55.25: C5 [Ab2 C3]
+  m14 55.375: Db5 [Ab2 C3]
+  m14 55.5: C2 Eb5
+  m14 55.75: C5 [C2]
+  m15 56: F5
+  m15 56.5: Eb4 Bb4 [F5]
+  m15 56.625: Db4 [Bb4 F5]
+  m15 56.75: Db3 Bb5 [Bb4]
+  m15 56.875: F3 [Bb4 Bb5]
+  m15 57: C3 Eb5 [Bb4]
+  m15 57.5: Db4 Ab4 [Eb5]
+  m15 57.625: C4 [Ab4 Eb5]
+  m15 57.75: C3 Ab5 [Ab4]
+  m15 57.875: Eb3 [Ab4 Ab5]
+  m15 58: Db2 F3
+  m15 58.0833: Eb3 [Db2]
+  m15 58.1667: F3 [Db2 Eb3]
+  m15 58.25: Eb3 [Db2]
+  m15 58.3333: F3 [Db2]
+  m15 58.4167: Eb3 [Db2 F3]
+  m15 58.5: Eb2 F3
+  m15 58.5833: Eb3 [Eb2]
+  m15 58.6667: F3 [Eb2]
+  m15 58.75: Eb3 [Eb2 F3]
+  m15 58.8333: D3 [Eb2]
+  m15 58.9167: Eb3 [Eb2]
+  m15 59: C2 Bb3 [Eb3]
+  m15 59.0833: Ab3 [C2]
+  m15 59.1667: Bb3 [C2]
+  m15 59.25: Ab3 Ab4 [C2 Bb3]
+  m15 59.3333: Bb3 [C2 Ab4]
+  m15 59.375: Bb4 [C2 Bb3]
+  m15 59.4167: Ab3 [C2 Bb4]
+  m15 59.5: Eb2 Bb3 C5 [Ab3]
+  m15 59.5833: Ab3 [Eb2 C5]   (last onset heard by the judging point)

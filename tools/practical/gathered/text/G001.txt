@@ -1,0 +1,75 @@
+G001: variations-and-grounds-beethoven-ludwig-van-woo-65, measure 472, time 983.5 (quarter notes from the start)
+judging point: time 991.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: I | D: I
+chord to judge: ii2 in D (D major), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-65 around 983.5
+--- expert (main)
+m469      976.00   D: V65 [AMm7]
+m470      978.00   D: I [DM]
+m471      980.00   D: V7 [AMm7]
+m472      982.00   D: I [DM]
+--- expert (B)
+m469      976.00   D: V65 [AMm7]
+m470      978.00   D: I [DM]
+m471      980.00   D: V7 [AMm7]
+m472      982.00   D: I [DM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m468 975.5: D3
+  m469 976: C#3 G3 A3
+  m469 976.25: B3 [C#3 G3]
+  m469 976.5: C#4 [C#3 G3]
+  m469 976.75: B3 [C#3 G3]
+  m469 977: A3 [C#3 G3]
+  m469 977.25: B3 [C#3 G3]
+  m469 977.5: C#4 [C#3 G3]
+  m469 977.75: A3 [C#3 G3]
+  m470 978: D3 F#3 D4
+  m470 978.25: E4 [D3 F#3]
+  m470 978.5: F#4 [D3 F#3]
+  m470 978.75: G4 [D3 F#3]
+  m470 979: A4
+  m470 979.25: B4
+  m470 979.5: C#5
+  m470 979.75: D5
+  m471 980: A3 C#4 G4 E5
+  m471 980.25: D5 [A3 C#4 G4]
+  m471 980.5: C#5 [A3 C#4 G4]
+  m471 980.75: B4 [A3 C#4 G4]
+  m471 981: A4 [A3 C#4 G4]
+  m471 981.25: B4 [A3 C#4 G4]
+  m471 981.5: C#5 [A3 C#4 G4]
+  m471 981.75: A4 [A3 C#4 G4]
+  m472 982: D4 F#4 D5
+  m472 982.25: E5 [D4 F#4]
+  m472 982.5: F#5 [D4 F#4]
+  m472 982.75: G5 [D4 F#4]
+  m472 983: A5
+  m472 983.25: B5
+  m472 983.5: C#6   <== the moment
+  m472 983.75: D6
+  m473 984: C#3 G3 A3 E6
+  m473 984.25: D6 [C#3 G3 A3]
+  m473 984.5: C#6 [C#3 G3 A3]
+  m473 984.75: B5 [C#3 G3 A3]
+  m473 985: A5 [C#3 G3 A3]
+  m473 985.25: B5 [C#3 G3 A3]
+  m473 985.5: C#6 [C#3 G3 A3]
+  m473 985.75: A5 [C#3 G3 A3]
+  m474 986: D3 F#3 D6
+  m474 986.25: C#6 [D3 F#3]
+  m474 986.5: B5 [D3 F#3]
+  m474 986.75: A5 [D3 F#3]
+  m474 987: G5
+  m474 987.25: F#5
+  m474 987.5: E5
+  m474 987.75: D5
+  m475 988: G2 E3 B4
+  m475 988.25: G5 [G2 E3]
+  m475 988.5: E5
+  m475 988.75: B4
+  m475 989: A2 A3 A4
+  m475 989.25: E5 [A2 A3]
+  m475 989.5: C#5
+  m475 989.75: A4
+  m476 990: D2 D3 D5   (last onset heard by the judging point)

@@ -7,6 +7,7 @@ use crate::offers::beat::{BEAT_LEVEL, end_after, unit};
 use crate::offers::offer::pool::chord_bass::Basses;
 use crate::offers::offer::pool::member_bass;
 use crate::pitch::{Tpc, pitch_class};
+use crate::rules::chord::gathered::can_stand_at;
 use crate::score::slicing::Slice;
 use crate::theory::chord::{Chord, Quality};
 use crate::theory::label::Label;
@@ -56,6 +57,9 @@ pub enum Lacking {
     Bass,
     /// The members that identify its chord have not all sounded together with that bass.
     Members,
+    /// They sound only one after another and were not gathered into one chord, and the notes of the moment state another
+    /// (`rules::chord::gathered`; decision 60).
+    Gathering,
 }
 
 /// The notes of a moment: those of its slice and of its beat up to the report point, with the lowest notes since
@@ -134,7 +138,8 @@ impl MomentNotes {
     /// its bass is the bass heard at the moment (`is_bass_heard`), or, where the lowest note is no member of its
     /// chord, the member of it last heard lowest since the chord began (`member_bass`; decision 21); and the members
     /// that identify its chord sound in the moment's slice, in its beat up to the report point, or over the span of
-    /// the chord as that history heard it, from where the chord began to where it ended or the report point, since
+    /// the chord as that history heard it, from where the chord began to where it ended or the report point, if they can be
+    /// heard as one chord there (`can_stand_at`), since
     /// "some (or all) of the chord tones may appear in succession" (Burstein and Straus 2014, p. 125). Where the
     /// moment falls in a rest, from the beat's onset on, the notes of the last slice that sounded before it, with
     /// its lowest note as the bass, are what is heard there. The bass of an accompaniment figure over the chord, the
@@ -176,15 +181,23 @@ impl MomentNotes {
         member: &dyn Fn() -> Option<Tpc>,
         own: Option<(usize, usize)>,
     ) -> Result<BassHeard, Lacking> {
-        let spans =
-            [Some(self.spans[0]), Some(self.spans[1]), self.before_silence_at.map(|at| (at, at)), own];
-        let is_identified = |span| identifying_members_sound(label.chord(), classes_of(heard.slices(), span));
-        let is_bass_heard = self.is_bass_or_member_heard(heard, label, member);
-        if is_bass_heard && spans.into_iter().flatten().any(is_identified) {
+        let (slices, chord) = (heard.slices(), label.chord());
+        let near = [Some(self.spans[0]), Some(self.spans[1]), self.before_silence_at.map(|at| (at, at))];
+        let is_identified = |span| identifying_members_sound(chord, classes_of(slices, span));
+        let lacking = if !self.is_bass_or_member_heard(heard, label, member) {
+            Lacking::Bass
+        } else if near.into_iter().flatten().any(is_identified) {
             return Ok(BassHeard::AtMoment);
-        }
-        let still_heard = own.and_then(|(start, _)| bass_still_heard(heard, label, start));
-        still_heard.ok_or(if is_bass_heard { Lacking::Members } else { Lacking::Bass })
+        } else {
+            match own.filter(|&span| is_identified(span)) {
+                None => Lacking::Members,
+                Some(span) if can_stand_at(heard.now(), &slices[..=heard.last()], span, chord) => {
+                    return Ok(BassHeard::AtMoment);
+                }
+                Some(_) => Lacking::Gathering,
+            }
+        };
+        own.and_then(|(start, _)| bass_still_heard(heard, label, start)).ok_or(lacking)
     }
 
     /// Reports whether the bass of a reading whose chord began at slice `start` is borne out as `bear_out_past` asks: it is

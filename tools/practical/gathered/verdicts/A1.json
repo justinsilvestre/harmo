@@ -1,0 +1,278 @@
+[
+ {
+  "name": "G001",
+  "verdict": "wrong",
+  "confidence": "high",
+  "reason": "C#6 is a passing note at the top of a D major scale over D4 F#4; no E minor chord and no D bass seventh is heard."
+ },
+ {
+  "name": "G002",
+  "verdict": "wrong",
+  "confidence": "high",
+  "reason": "The bass is B3, struck at 1047.5 and again at 1049; A is only an inner seventh (A4), so an A bass is not there."
+ },
+ {
+  "name": "G003",
+  "verdict": "same",
+  "confidence": "medium",
+  "reason": "The single line prolongs the dominant, with G#4 a chromatic neighbour to A4; this is the expert's V7 without its seventh."
+ },
+ {
+  "name": "G004",
+  "verdict": "wrong",
+  "confidence": "high",
+  "reason": "The line F#5 G#5 A5 G#5 F#5 D5 gives a D major triad with no C#, and the G#s and the A major context speak against D as key."
+ },
+ {
+  "name": "G005",
+  "verdict": "less usual",
+  "confidence": "medium",
+  "reason": "The dominant is right, but the run starts from C3/C4 and turns on C4; E4 only passes from Eb4 to F4 and is weak as a bass."
+ },
+ {
+  "name": "G006",
+  "verdict": "wrong",
+  "confidence": "medium",
+  "reason": "Over Ab2 the notes are F4, C4, D5 and C5; the C contradicts viio7 and B arrives only with the next chord on G2."
+ },
+ {
+  "name": "G007",
+  "verdict": "wrong",
+  "confidence": "high",
+  "reason": "The octave line G F Eb D C Bb A passes through D5; Eb and C around it do not make a D minor chord."
+ },
+ {
+  "name": "G008",
+  "verdict": "wrong",
+  "confidence": "high",
+  "reason": "G and D in octaves within D major/minor suggest G major; there is no E minor chord over G and nothing of B minor."
+ },
+ {
+  "name": "G009",
+  "verdict": "less usual",
+  "confidence": "low",
+  "reason": "Bb4 and G4 around A4 can suggest a chord leading to the C bass in m9, but A4 is sounding, E5 is far back, and the line reads as a descent from Bb."
+ },
+ {
+  "name": "G010",
+  "verdict": "same",
+  "confidence": "high",
+  "reason": "G4 A4 B4 rises through the dominant to C5, exactly as the experts have it."
+ },
+ {
+  "name": "G011",
+  "verdict": "same",
+  "confidence": "medium",
+  "reason": "A3 C4 F4 A4 is V6 and the melody's Eb5 at 436.5 adds the seventh; the same dominant over A."
+ },
+ {
+  "name": "G012",
+  "verdict": "wrong",
+  "confidence": "high",
+  "reason": "The octaves D#3 F#3 B3 A3 outline B7; there is no G# in the bar, and C# minor has been left."
+ },
+ {
+  "name": "G013",
+  "verdict": "wrong",
+  "confidence": "high",
+  "reason": "E4 is a passing note in running thirds over a D major chord; no G major seventh chord is heard."
+ },
+ {
+  "name": "G014",
+  "verdict": "less usual",
+  "confidence": "medium",
+  "reason": "G2 and C#3 with B3 and E4 fit, but A3 on the downbeat makes the chord A7 over G, and B3 is a passing note."
+ },
+ {
+  "name": "G015",
+  "verdict": "wrong",
+  "confidence": "high",
+  "reason": "A chromatic scale over the F2 dominant of B flat; there is no A bass and no G minor at this point."
+ },
+ {
+  "name": "G016",
+  "verdict": "same",
+  "confidence": "high",
+  "reason": "D3 A3 C4 D4 is the dominant, and the C4 at the moment is its seventh; the same chord named without the seventh."
+ },
+ {
+  "name": "G017",
+  "verdict": "wrong",
+  "confidence": "high",
+  "reason": "A4 passes in a scale over the arpeggiated C major dominant (C E G Bb); no G minor chord over Bb is heard."
+ },
+ {
+  "name": "G018",
+  "verdict": "less usual",
+  "confidence": "medium",
+  "reason": "The G flat harmony in B flat minor is plausible, but the bare chromatic descent ends on Gb4 and gives no reason to hear Db as bass."
+ },
+ {
+  "name": "G019",
+  "verdict": "wrong",
+  "confidence": "high",
+  "reason": "G4 Bb4 Eb5 Bb5 is a complete E flat major chord in first inversion; Eb5 is struck and Db is absent."
+ },
+ {
+  "name": "G020",
+  "verdict": "wrong",
+  "confidence": "high",
+  "reason": "Only C in octaves sounds, in a line Ab Bb C Bb Ab; no E flat chord over Bb is supported."
+ },
+ {
+  "name": "G021",
+  "verdict": "same",
+  "confidence": "high",
+  "reason": "G3 G4 then B4 with F4 gives G major leading to C minor, which is one expert's own label."
+ },
+ {
+  "name": "G022",
+  "verdict": "less usual",
+  "confidence": "medium",
+  "reason": "B2 over Ab2 suggests the diminished seventh, but C3/C4 returns on every offbeat and B is heard as its lower neighbour, as in the bar before."
+ },
+ {
+  "name": "G023",
+  "verdict": "wrong",
+  "confidence": "high",
+  "reason": "B4, D4, F4 and G4 sound over the C3 pedal; there is no C minor chord as v of F minor, with B natural and D in the way."
+ },
+ {
+  "name": "G024",
+  "verdict": "another hearing",
+  "confidence": "medium",
+  "reason": "F#5 and A5 followed by D6 outline D major with F# lowest, leading to the G chord; as good as F# diminished."
+ },
+ {
+  "name": "G025",
+  "verdict": "wrong",
+  "confidence": "high",
+  "reason": "D4 is one step of a chromatic scale prolonging F7 in B flat; no G half-diminished chord or F minor key is heard."
+ },
+ {
+  "name": "G026",
+  "verdict": "same",
+  "confidence": "medium",
+  "reason": "D4 G5 then B3 D5 give the dominant over D, as in one expert's V43; F5 over A3 is the seventh or a passing note."
+ },
+ {
+  "name": "G027",
+  "verdict": "less usual",
+  "confidence": "medium",
+  "reason": "D3 F5 Bb5 is the right chord, but it follows an E flat minor chord with Gb and returns to G flat, so E flat major is not the key."
+ },
+ {
+  "name": "G028",
+  "verdict": "wrong",
+  "confidence": "medium",
+  "reason": "Eb2 passes in a scale descending from B2 to C2 through G2 and F2, prolonging the dominant; no D diminished chord stands out."
+ },
+ {
+  "name": "G029",
+  "verdict": "same",
+  "confidence": "high",
+  "reason": "D3 passes between C3 and E3, rising through the dominant to F; the expert's reading exactly."
+ },
+ {
+  "name": "G030",
+  "verdict": "same",
+  "confidence": "medium",
+  "reason": "C3 E3 F3 G3 climbs through the tonic, with E3 on the preceding beat and F3 passing; matches the experts' I and I6."
+ },
+ {
+  "name": "G031",
+  "verdict": "less usual",
+  "confidence": "low",
+  "reason": "The repeated D E F does suggest D minor, but nothing establishes F major; ii in C is the clearer hearing."
+ },
+ {
+  "name": "G032",
+  "verdict": "less usual",
+  "confidence": "low",
+  "reason": "C and Eb with A4 later can imply a dominant of B flat, but D5 sounds, the line turns about Eb and C, and A is not heard near the moment."
+ },
+ {
+  "name": "G033",
+  "verdict": "wrong",
+  "confidence": "high",
+  "reason": "The octave scale D E F G A lies in D minor; no F augmented chord or C major key is heard at G4."
+ },
+ {
+  "name": "G034",
+  "verdict": "wrong",
+  "confidence": "high",
+  "reason": "G3 D4 G4 B4 is a complete G major chord; C5 is a passing note and there is no E."
+ },
+ {
+  "name": "G035",
+  "verdict": "same",
+  "confidence": "high",
+  "reason": "A4 is a lower neighbour to Bb4 over the B flat tonic, as the experts have it."
+ },
+ {
+  "name": "G036",
+  "verdict": "wrong",
+  "confidence": "high",
+  "reason": "D3 F3 A3 F4 is a plain D minor chord in root position; C# belonged to the preceding chord."
+ },
+ {
+  "name": "G037",
+  "verdict": "wrong",
+  "confidence": "high",
+  "reason": "A#4 is one step of an unaccompanied chromatic scale in D major; neither an E7 chord nor F sharp minor is heard."
+ },
+ {
+  "name": "G038",
+  "verdict": "wrong",
+  "confidence": "high",
+  "reason": "E4 is a chromatic step between F4 and Eb4 after F7 over A2; no C minor chord over G is supported."
+ },
+ {
+  "name": "G039",
+  "verdict": "wrong",
+  "confidence": "high",
+  "reason": "G3 begins another G to G scale in a prolonged dominant with F#; no E minor chord is heard."
+ },
+ {
+  "name": "G040",
+  "verdict": "less usual",
+  "confidence": "medium",
+  "reason": "Db3 with G4 Bb4 resolving to F4 Ab4 is a plain D flat chord; C4 enters only at 98 over Ab3, so the seventh is not really part of it."
+ },
+ {
+  "name": "G041",
+  "verdict": "wrong",
+  "confidence": "high",
+  "reason": "A#5 passes in the rising line G# A A# B over the E major tonic; no C natural sounds and the A# moves on through B to C#."
+ },
+ {
+  "name": "G042",
+  "verdict": "less usual",
+  "confidence": "low",
+  "reason": "The tonic is right and C5/C6 is lowest after the rest, but Ab2 Ab3 set the bass, and the C and Db are melody."
+ },
+ {
+  "name": "G043",
+  "verdict": "wrong",
+  "confidence": "medium",
+  "reason": "G4 Eb5 Bb5 is a plain first-inversion triad; the seventh D is not sounded and B5 is a passing note to C6."
+ },
+ {
+  "name": "G044",
+  "verdict": "wrong",
+  "confidence": "high",
+  "reason": "G5 is repeated over G4 B4, a plain tonic; F#5 and E5 are passing notes to D5, so no F# half-diminished chord is heard."
+ },
+ {
+  "name": "G045",
+  "verdict": "wrong",
+  "confidence": "medium",
+  "reason": "The notes give an A chord within a descending D major scale, framed by D major on both sides; nothing supports B minor as key."
+ },
+ {
+  "name": "G046",
+  "verdict": "wrong",
+  "confidence": "medium",
+  "reason": "C2 Db2 Eb2 C2 follows an A flat seventh chord with Ab and Gb; the A natural that viio of B flat minor needs is absent."
+ }
+]

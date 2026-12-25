@@ -1,0 +1,32 @@
+G067: quartets-beethoven-ludwig-van-op131-2, measure 176, time 532.25 (quarter notes from the start)
+judging point: time 540.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: V7
+chord to judge: V in D (D major), as a Roman numeral
+
+=== quartets-beethoven-ludwig-van-op131-2 around 532.25
+--- expert (main)
+m175      526.50   D: I [DM]
+m176      531.00   D: V7 [AMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m174 524.5: D2 D3 D4
+  m174 525: G2 G3 G4
+  m174 526: F#2 F#3 F#4
+  m175 526.5: B2 B3 B4
+  m175 527.5: A2 A3 A4
+  m175 528: E3 E4 E5
+  m175 529: D3 D4 D5
+  m176 529.5: F#3 F#4 F#5
+  m176 530.5: E3 E4 E5
+  m176 531: A3 A4 A5
+  m176 532: G3 G4 G5   <== the moment, at time 532.25, while these notes sound
+  m177 532.5: F#3 F#4 F#5
+  m177 533.5: G3 G4 G5
+  m177 534: E3 E4 E5
+  m177 535: C#3 C#4 C#5
+  m178 535.5: E3 E4 E5
+  m178 536.5: D3 D4 D5
+  m178 537: A2 A3 A4
+  m178 538: A#2 A#3 A#4
+  m179 538.5: C#3 C#4 C#5
+  m179 539.5: B2 B3 B4
+  m179 540: E2 E3 E4   (last onset heard by the judging point)

@@ -1,0 +1,48 @@
+G011: piano-sonatas-mozart-wolfgang-amadeus-k333-1, measure 109, time 436.25 (quarter notes from the start)
+judging point: time 444.25 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: V6 | Bb: V6
+chord to judge: V65 in Bb (B-flat major), as a Roman numeral
+
+=== piano-sonatas-mozart-wolfgang-amadeus-k333-1 around 436.25
+--- expert (main)
+m108      429.00   Bb: viio43/V [Edd7]
+m109      433.00   Bb: V6 [FM]
+--- expert (DT)
+m108      429.00   Bb: viio43/V [Edd7]
+m109      433.00   Bb: V6 [FM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m107 428.5: B2 F5
+  m108 429: F5
+  m108 429.5: Bb3 E5
+  m108 430: Db4 E5
+  m108 430.5: E4 [E5]
+  m108 431: G4 [E5]
+  m108 431.5: Db6 [G4]
+  m108 432: Db6
+  m108 432.5: E5
+  m109 433: G5
+  m109 433.5: A3 F5
+  m109 434: C4 F5
+  m109 434.5: F4 [F5]
+  m109 435: A4 [F5]
+  m109 435.5: F#5 [A4]
+  m109 436: G5   <== the moment, at time 436.25, while these notes sound
+  m109 436.5: Eb5
+  m110 437: C#5
+  m110 437.5: Bb3 D5
+  m110 438: D4 D5
+  m110 438.5: F4 [D5]
+  m110 439: Bb4
+  m110 439.5: F5 [Bb4]
+  m110 440: F5
+  m110 440.5: Eb5
+  m110 440.75: D5
+  m111 441: Eb4 C5
+  m111 441.5: F4 [C5]
+  m111 442: Eb4 [C5]
+  m111 442.5: F4 A4
+  m111 443: D4 Bb4
+  m111 443.25: F5 [D4]
+  m111 443.5: F4 E5
+  m111 443.75: F5 [F4]
+  m111 444: D4 F5   (last onset heard by the judging point)

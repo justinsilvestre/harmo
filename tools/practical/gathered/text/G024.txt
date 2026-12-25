@@ -1,0 +1,33 @@
+G024: quartets-haydn-franz-joseph-op20-no5-2, measure 65, time 194.5 (quarter notes from the start)
+judging point: time 202.5 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: viio/II
+chord to judge: V6/ii in F (F major), as a Roman numeral
+
+=== quartets-haydn-franz-joseph-op20-no5-2 around 194.5
+--- expert (main)
+m64       189.00   F: V [CM]
+m65       192.00   F: viio/II [F#d]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m63 187: D3 F3 B3 F4
+  m63 188: D5
+  m63 188.5: C5
+  m64 189: C3 G3 C4 E4
+  m64 190: C3 G3 C4 E4
+  m64 191: E5
+  m64 191.5: F5
+  m65 192: F#5
+  m65 192.5: G5
+  m65 193: A5
+  m65 193.5: G5
+  m65 194: F#5
+  m65 194.5: G5   <== the moment
+  m66 195: D6
+  m66 196: B3 G4 D5 F5
+  m66 197: C4 G4 C5 E5
+  m67 198: F3 A4 D5
+  m67 200: C#5
+  m67 200.5: D5
+  m68 201: C#5
+  m68 201.5: D5
+  m68 202: E5
+  m68 202.5: D5   (last onset heard by the judging point)

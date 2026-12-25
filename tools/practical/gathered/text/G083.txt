@@ -1,0 +1,72 @@
+G083: variations-and-grounds-beethoven-ludwig-van-woo-72, measure 121, time 362.125 (quarter notes from the start)
+judging point: time 370.125 (8 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: I | C: I
+chord to judge: IV6 in G (G major), as a Roman numeral
+
+=== variations-and-grounds-beethoven-ludwig-van-woo-72 around 362.125
+--- expert (main)
+m119      355.00   C: I [CM]
+m120      358.00   C: V [GM]
+m121      361.00   C: I [CM]
+--- expert (B)
+m119      355.00   C: I [CM]
+m119      357.00   C: viiø7/V [F#dm7]
+m120      358.00   C: V [GM]
+m121      361.00   C: I [CM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m118 354.5: D4
+  m119 355: C3 G3 C4 E4
+  m119 355.25: B2 [G3 C4 E4]
+  m119 355.5: C3 [G3 C4 E4]
+  m119 355.75: B2 [G3 C4 E4]
+  m119 356: C3 G3 C4 E4
+  m119 356.25: B2 [G3 C4 E4]
+  m119 356.5: A2 [G3 C4 E4]
+  m119 356.75: G2 [G3 C4 E4]
+  m119 357: F#2 G3 C4 E4
+  m119 357.25: G2 [G3 C4 E4]
+  m119 357.5: A2 [G3 C4 E4]
+  m119 357.75: F#2 [G3 C4 E4]
+  m120 358: G2 G3 B3 D4
+  m120 358.25: F#2 [G3 B3 D4]
+  m120 358.5: G2 [G3 B3 D4]
+  m120 358.75: F#2 [G3 B3 D4]
+  m120 359: G2
+  m120 359.25: F#2
+  m120 359.5: G2
+  m120 359.75: F#2
+  m120 360: G2 E5 G5 E6
+  m120 360.25: F2 [E5 G5 E6]
+  m120 360.5: E2 [E5 G5 E6]
+  m120 360.75: D2 [E5 G5 E6]
+  m121 361: E5 G5 E6
+  m121 361.25: C2 [E5 G5 E6]
+  m121 361.5: D2 [E5 G5 E6]
+  m121 361.75: E2 [E5 G5 E6]
+  m121 362: F2   <== the moment, at time 362.125, while these notes sound
+  m121 362.25: G2
+  m121 362.5: A2
+  m121 362.75: B2
+  m121 363: C3 C5 E5 C6
+  m121 363.5: C3 [C5 E5 C6]
+  m122 364: F5 A5 F6
+  m122 364.25: C3 [F5 A5 F6]
+  m122 364.5: D3 [F5 A5 F6]
+  m122 364.75: E3 [F5 A5 F6]
+  m122 365: F3
+  m122 365.25: G3
+  m122 365.5: A3
+  m122 365.75: B3
+  m122 366: C4 E5 G5 E6
+  m122 366.5: C4 [E5 G5 E6]
+  m123 367: E5 G5 E6
+  m123 367.25: C4 [E5 G5 E6]
+  m123 367.5: D4 [E5 G5 E6]
+  m123 367.75: E4 [E5 G5 E6]
+  m123 368: F4
+  m123 368.25: G4
+  m123 368.5: A4
+  m123 368.75: B4
+  m123 369: C5 D5 F5 D6
+  m123 369.5: C5 [D5 F5 D6]
+  m124 370: C5 E5 C6   (last onset heard by the judging point)

@@ -1,0 +1,21 @@
+Judging a place: instructions for a judge
+
+You are judging a harmonic analysis as an experienced musician and theory teacher would. Each place is one moment in a piece
+of music, with a Roman-numeral reading of it to judge. Decide, from the notes, how that reading stands at that moment.
+
+For each place NAME, text/NAME.txt gives the experts' labels up to the moment (one or two analysts), the reading to judge, and
+the notes struck at every onset from 8 quarter notes before the moment to 8 after it, with those still sounding in brackets. An
+arrow marks the moment. The experts' label is given for comparison: another reading can be as good.
+
+Give one of four verdicts:
+- "same": the same hearing as an expert's, written another way.
+- "another hearing": it hears the passage differently from the experts, and a competent analyst could give it. The notes support it.
+- "less usual": it can be heard, but the notes or the context favour another reading clearly.
+- "wrong": a competent musician would reject it. It names a chord, a bass or a key that the music does not support there.
+
+Judge the moment itself, in its context, on the chord and the key together. Where the chord's notes do not all sound at the
+moment, ask whether a listener would hear them as one chord there. The line between "wrong" and the rest matters most.
+
+Write a JSON list, one object for each place in the order given:
+  {"name": "G001", "verdict": "same" | "another hearing" | "less usual" | "wrong", "confidence": "high" | "medium" | "low",
+   "reason": "one or two sentences naming the notes that decided it"}
