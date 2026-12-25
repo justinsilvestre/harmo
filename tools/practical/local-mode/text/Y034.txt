@@ -1,0 +1,92 @@
+Y034: quartets-beethoven-ludwig-van-op018-no4-3, measure 40, time 120 (quarter notes from the start)
+judging point: time 144 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c: viio65/V
+chord to judge: viio65/V in C (C major), as a Roman numeral
+
+THE BEGINNING OF THE PIECE, its first 8 bars
+--- expert (main)
+m0          0.00   c: i [Cm]
+m1          3.00   Eb: V [BbM]
+m2          4.00   Eb: I [EbM]
+m2          6.00   Eb: IV6 [AbM]
+m3          7.00   Eb: I6 [EbM]
+m3          9.00   Eb: viio65/V [Add7]
+m4         10.00   Eb: viio7/V [Add7]
+m4         11.00   Eb: V [BbM]
+m4         12.00   c: iv [Fm]
+m5         15.00   c: viio6/iv [Ed]
+m6         16.00   c: iv6 [Fm]
+m6         18.00   c: iiø65 [Ddm7]
+m7         19.00   c: V [GM]
+m7         20.00   c: i64 [Cm]
+m7         21.00   c: V7 [GMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m0 0: G3
+  m0 0.75: C4
+  m1 1: C2 G3 C4 Eb4
+  m1 2: C3 [G3 C4 Eb4]
+  m1 3: Bb2 Bb3 D4 F4
+  m2 4: Eb3 Bb3 Eb4 G4
+  m2 5: Eb2 [Bb3 Eb4 G4]
+  m2 6: C3 Ab3 Eb4 Ab4
+  m3 7: G2 G3 Eb4 Bb4
+  m3 8: G3 G4 [Eb4 Bb4]
+  m3 9: C4 Gb4 A4 Eb5
+  m4 10: A3 C5 [Gb4 Eb5]
+  m4 11: Bb3 F4 Bb4 D5
+  m4 12: F4
+  m4 12.75: Ab4
+  m5 13: F2 Ab3 C4 C5
+  m5 14: F3 [Ab3 C4 C5]
+  m5 15: G3 Bb3 E4 E5
+  m6 16: Ab3 C4 F4 F5
+  m6 17: Ab2 C3 [F4 F5]
+  m6 18: F3 D4 C5 Ab5
+  m7 19: G2 Eb4 [C5 Ab5]
+  m7 20: G3 Eb4 C5 G5
+  m7 21: G3 D4 F4 B4
+
+THE MUSIC AROUND THE MOMENT
+--- expert (main)
+m38       112.00   f: viio7/V [Bdd7]
+m38       113.00   f: V [CM]
+m38       114.00   c: Ger65 [F#Ger+6]
+m39       115.00   c: V65/V [DMm7]
+m39       116.00   c: V [GM]
+m39       117.00   c: viio43 [Bdd7]
+m40       118.00   c: viio65 [Bdd7]
+m40       119.00   c: i6 [Cm]
+m40       120.00   c: viio65/V [F#dd7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m38 112: B2 Ab4 D5 [F5]
+  m38 113: C3 G4 C5 E5
+  m38 114: Ab2 F#3 C5 Eb5
+  m39 115: F#2 A3 D5 [C5]
+  m39 116: G2 G3 B4 [D5]
+  m39 117: F3 D4 B4 Ab5
+  m40 118: D3 B3 F5 [Ab5]
+  m40 119: Eb3 C4 Eb5 G5
+  m40 120: A2 C4 Eb5 F#5   <== the moment
+  m41 121: B2 Ab4 D5 F5
+  m41 122: C3 G4 C5 E5
+  m41 123: Ab2 C4 F#4 Eb5
+  m42 124: F#2 A4 [C4 Eb5]
+  m42 124.5: D4 D5 [F#2 A4]
+  m42 125: G2 Eb4 G4 C5
+  m42 126: G2 D4 F4 B4
+  m43 127: C2 C4 Eb4 C5
+  m43 128: G3
+  m43 129: G3 Eb4 G4
+  m44 130: G3 [Eb4 G4]
+  m44 131: G3 D4 F4
+  m44 132: G3 B3 D4
+  m45 133: C3 C4 Eb4 G4 Eb5
+  m45 134: G2 B3 D4 D5 [G4]
+  m46 136: C3 C4 Eb4 G4 Eb5
+  m46 137: G2 B3 D4 D5 [G4]
+  m47 139: G2
+  m47 140: G3
+  m47 141: G3 F4 Ab4
+  m48 142: G3 [F4 Ab4]
+  m48 143: G3 Eb4 G4
+  m48 144: G3 C4 Eb4   (last onset heard by the judging point)

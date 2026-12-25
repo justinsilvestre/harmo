@@ -53,19 +53,32 @@ fn effective_position(measure: &Measure, offset_in_measure: Offset) -> Offset {
     }
 }
 
+/// Reports whether the measure's beats divide in three, whatever note they are written in: the top number of a compound
+/// time signature is 6, 9 or 12, and "you must divide the top number of a compound time signature by three to find out
+/// how many beats will occur in each measure" (Kostka, Payne and Almén 2023, p. 30).
 fn is_compound(measure: &Measure) -> bool {
-    measure.beat_type >= 8 && measure.beats.is_multiple_of(3) && measure.beats > 3
+    has_compound_beats(measure.beats)
 }
 
-/// Returns the length of the measure's beat in quarter notes: a dotted quarter in 6/8, for example.
+fn has_compound_beats(beats: u32) -> bool {
+    beats.is_multiple_of(3) && beats > 3
+}
+
+/// Returns the length of the measure's beat in quarter notes: a dotted quarter in 6/8, a dotted half in 6/4.
 pub fn beat_length(measure: &Measure) -> Offset {
     beat_unit(measure).0
 }
 
+/// Returns the length of a beat of the time signature `beats`/`beat_type` in quarter notes.
+pub fn beat_length_of(beats: u32, beat_type: u32) -> Offset {
+    let unit = 4.0 / f64::from(beat_type);
+    if has_compound_beats(beats) { unit * 3.0 } else { unit }
+}
+
 /// Returns the beat length in quarter notes and the number of beats per measure.
 fn beat_unit(measure: &Measure) -> (Offset, u32) {
-    let unit = 4.0 / measure.beat_type as f64;
-    if is_compound(measure) { (unit * 3.0, measure.beats / 3) } else { (unit, measure.beats) }
+    let beats = if is_compound(measure) { measure.beats / 3 } else { measure.beats };
+    (beat_length_of(measure.beats, measure.beat_type), beats)
 }
 
 fn is_multiple(position: Offset, unit: Offset) -> bool {

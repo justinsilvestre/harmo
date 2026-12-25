@@ -1,0 +1,324 @@
+[
+ {
+  "name": "Y001",
+  "verdict": "less usual",
+  "difference": "same tonic and chord, major key named instead of minor",
+  "confidence": "medium",
+  "reason": "C4 G4 Eb5 is the C minor tonic either way, but the Eb, Ab and D-F-Ab chords before it are in C minor and nothing suggests C major."
+ },
+ {
+  "name": "Y002",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "high",
+  "reason": "A single rising line D#5-E5-F#5-G#5-A5-B5 fills out the dominant of E and lands on B major; G#5 is a passing note, with no G-sharp minor chord or key."
+ },
+ {
+  "name": "Y003",
+  "verdict": "wrong",
+  "difference": "another key, seventh added",
+  "confidence": "medium",
+  "reason": "G3 is a leading note resolving at once to Ab3 in an Ab-C-Eb chord; it is not a chord seventh, and Gb and Db major follow directly."
+ },
+ {
+  "name": "Y004",
+  "verdict": "wrong",
+  "difference": "another chord, seventh added",
+  "confidence": "high",
+  "reason": "The notes are B2 G3 B4 and then E4, a cadential E minor six-four; no C sounds until the next bar, where it belongs with A."
+ },
+ {
+  "name": "Y005",
+  "verdict": "less usual",
+  "difference": "same chord, minor key instead of major",
+  "confidence": "medium",
+  "reason": "B with a 4-3 suspension is V either way, and C and G natural just before hint at E minor, but the phrase cadences on E-G#-B."
+ },
+ {
+  "name": "Y006",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "high",
+  "reason": "The bass arpeggio A2 C#3 E3 A3 is an A major chord, with C# and not C natural, leading to D."
+ },
+ {
+  "name": "Y007",
+  "verdict": "less usual",
+  "difference": "another key, F minor instead of C minor",
+  "confidence": "medium",
+  "reason": "C7 to F-Ab over C does tonicise F, but the C pedal, the preceding G major dominant and the close on C-E-G make this a neighbour six-four in C."
+ },
+ {
+  "name": "Y008",
+  "verdict": "same",
+  "difference": "same chord, tonicised key named directly",
+  "confidence": "high",
+  "reason": "A4 C5 over E3 after E7 is the A minor six-four; i64/ii in G and i64 in A minor say the same thing."
+ },
+ {
+  "name": "Y009",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "medium",
+  "reason": "The bare Ab octaves finish a bar of Db-Fb-Ab over an Ab pedal that falls back to Ab major; there is no dominant chord here and no D-flat key. The expert's major IV also overlooks the Fb."
+ },
+ {
+  "name": "Y010",
+  "verdict": "wrong",
+  "difference": "another inversion",
+  "confidence": "medium",
+  "reason": "E4 and Bb4 sound at the moment, leading into C major; F is not in the bass, and the bar's bass is Db."
+ },
+ {
+  "name": "Y011",
+  "verdict": "wrong",
+  "difference": "another key and inversion",
+  "confidence": "high",
+  "reason": "Bb2 is the bass of the beat, with F4 Bb4 F5 above, and the bars alternate B-flat minor with F major including A natural; E-flat major is not in play."
+ },
+ {
+  "name": "Y012",
+  "verdict": "wrong",
+  "difference": "same chord, D major instead of ii (D minor)",
+  "confidence": "medium",
+  "reason": "A-C# with Bb5 above resolves to D4 F5; the Bb and the F naturals on both sides fit D minor, not D major."
+ },
+ {
+  "name": "Y013",
+  "verdict": "same",
+  "difference": "no difference",
+  "confidence": "high",
+  "reason": "G# B D F leading to A in the bass; the labels are identical."
+ },
+ {
+  "name": "Y014",
+  "verdict": "wrong",
+  "difference": "minor chord instead of major",
+  "confidence": "high",
+  "reason": "D4 sounds with Bb2 on the preceding beat of the same harmony; Db arrives only in the next bar over Eb."
+ },
+ {
+  "name": "Y015",
+  "verdict": "same",
+  "difference": "no difference",
+  "confidence": "high",
+  "reason": "B3 D5 over D3 moving through E3 and F#3; the labels are identical."
+ },
+ {
+  "name": "Y016",
+  "verdict": "wrong",
+  "difference": "another key, minor chord instead of major",
+  "confidence": "high",
+  "reason": "C2 C3 G4 is filled out at once by E4 and E5, a C major chord, so a minor iv in G does not fit."
+ },
+ {
+  "name": "Y017",
+  "verdict": "wrong",
+  "difference": "another chord, without the E",
+  "confidence": "medium",
+  "reason": "A# C# E G is a full diminished seventh with E struck at the moment; it does not lead to G-sharp minor but on to A and then E major over G#."
+ },
+ {
+  "name": "Y018",
+  "verdict": "less usual",
+  "difference": "same chord, G minor instead of C minor",
+  "confidence": "medium",
+  "reason": "G-B-D leads straight to C-Eb-G and back repeatedly, so it is simply V of C minor; the G key before it was major, and G minor is not heard afterwards."
+ },
+ {
+  "name": "Y019",
+  "verdict": "wrong",
+  "difference": "tonic minor and six-four instead of tonic major",
+  "confidence": "medium",
+  "reason": "Only E octaves sound, a pickup after a bar with A2 and C#4; C natural enters in the next bar over A2, so neither a minor chord nor a six-four sounds here."
+ },
+ {
+  "name": "Y020",
+  "verdict": "same",
+  "difference": "no difference",
+  "confidence": "high",
+  "reason": "B3 D5 decorated by A#3 C#5; the labels are identical."
+ },
+ {
+  "name": "Y021",
+  "verdict": "wrong",
+  "difference": "no expert label; another key",
+  "confidence": "high",
+  "reason": "A lone F#5 in an unaccompanied lead-in, between E5 and A5, returning to D major; no F-sharp minor chord or key is present."
+ },
+ {
+  "name": "Y022",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "E4 C#5 Bb5 is a diminished chord with Bb, and A does not sound in it; A arrives on the next beat with F and D."
+ },
+ {
+  "name": "Y023",
+  "verdict": "less usual",
+  "difference": "another key, E instead of B",
+  "confidence": "medium",
+  "reason": "B major alternates with G major and then moves to E, so a dominant hearing has support, but it goes to E minor (E-G-B) rather than E major, and B has just been reached as a goal."
+ },
+ {
+  "name": "Y024",
+  "verdict": "same",
+  "difference": "no difference",
+  "confidence": "high",
+  "reason": "F1 F2 D4 A4 D5; the labels are identical."
+ },
+ {
+  "name": "Y025",
+  "verdict": "same",
+  "difference": "same chord and tonic, major key named instead of minor",
+  "confidence": "medium",
+  "reason": "C2 with Eb and G is the tonic minor after a long C major passage; calling it i in C states the same turn to minor, though the minor then persists."
+ },
+ {
+  "name": "Y026",
+  "verdict": "wrong",
+  "difference": "seventh added, A major instead of A minor",
+  "confidence": "medium",
+  "reason": "D4 does enter within the beat, so the seventh is fair, but C naturals before and in the A minor chord of resolution rule out A major."
+ },
+ {
+  "name": "Y027",
+  "verdict": "less usual",
+  "difference": "E minor instead of E major (IV of B)",
+  "confidence": "medium",
+  "reason": "B-D#-F#-A is a dominant of E, and earlier E minor chords make the minor thinkable, but G#3 recurs between the chords and it resolves to E-G#-B."
+ },
+ {
+  "name": "Y028",
+  "verdict": "expert questionable",
+  "difference": "another inversion, major key named",
+  "confidence": "low",
+  "reason": "E and G over held A sound here, a passing dominant sonority between D-F chords, so a root-position tonic is doubtful; the reading has the A pedal right but D major does not fit the F naturals."
+ },
+ {
+  "name": "Y029",
+  "verdict": "wrong",
+  "difference": "seventh added",
+  "confidence": "high",
+  "reason": "D2 A3 D4 F#3 is a plain D major triad after a 4-3 suspension; no C or C# sounds."
+ },
+ {
+  "name": "Y030",
+  "verdict": "less usual",
+  "difference": "another key, D-flat instead of A-flat",
+  "confidence": "medium",
+  "reason": "Db-Fb-Ab follows Ab7 and Db major, so Db is briefly tonicised, but the surrounding key is A-flat, to which the music returns, and iv there is the ordinary hearing."
+ },
+ {
+  "name": "Y031",
+  "verdict": "less usual",
+  "difference": "another key, F instead of B-flat",
+  "confidence": "medium",
+  "reason": "C4 Eb4 follows its own dominant B-D-F; F was just tonicised and F-A follows, but a minor v in F is less natural than ii in B-flat."
+ },
+ {
+  "name": "Y032",
+  "verdict": "less usual",
+  "difference": "another key, F instead of C",
+  "confidence": "medium",
+  "reason": "The C major close follows F major and F minor chords and can sound like a dominant, but it is the final chord of a C minor piece, normally heard as a major tonic."
+ },
+ {
+  "name": "Y033",
+  "verdict": "wrong",
+  "difference": "another chord and key",
+  "confidence": "high",
+  "reason": "G2 B3 D4 F4 is a G dominant seventh; it shares only F with an F minor triad."
+ },
+ {
+  "name": "Y034",
+  "verdict": "less usual",
+  "difference": "same chord and tonic, major key named instead of minor",
+  "confidence": "medium",
+  "reason": "A C Eb F# is viio65/V either way, but Eb and Ab all around and the cadence in C minor make C minor the usual key."
+ },
+ {
+  "name": "Y035",
+  "verdict": "less usual",
+  "difference": "another inversion",
+  "confidence": "medium",
+  "reason": "Ab2 on the main beats and Ab3 at the moment make first inversion the usual hearing; F3 on the weaker beats gives root position only slight support."
+ },
+ {
+  "name": "Y036",
+  "verdict": "same",
+  "difference": "no difference",
+  "confidence": "high",
+  "reason": "Bb2 F4 Bb4 Db5; the labels are identical."
+ },
+ {
+  "name": "Y037",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "B2 is a passing note in the run C-B-A-G-F# under F#-A-C-D# harmony; no E minor or E major six-four is present."
+ },
+ {
+  "name": "Y038",
+  "verdict": "wrong",
+  "difference": "another inversion",
+  "confidence": "medium",
+  "reason": "Eb4 is the bass of the arpeggio Eb4 G4 C5; C5 is its top note, not the bass."
+ },
+ {
+  "name": "Y039",
+  "verdict": "wrong",
+  "difference": "another key, E-flat instead of F minor",
+  "confidence": "medium",
+  "reason": "The bare F2 follows a V7-i cadence in F minor, and Db and then B natural follow; E-flat major is not suggested."
+ },
+ {
+  "name": "Y040",
+  "verdict": "wrong",
+  "difference": "another key and inversion",
+  "confidence": "medium",
+  "reason": "D and F natural sound, with D as the bass before and after apart from a brief A3; F natural, and Bb in the approach, contradict D major."
+ },
+ {
+  "name": "Y041",
+  "verdict": "wrong",
+  "difference": "another key, D major as dominant of G",
+  "confidence": "medium",
+  "reason": "D-F#-A is held for several bars as the final sonority in a song in D; no G key is established for it to be a dominant of."
+ },
+ {
+  "name": "Y042",
+  "verdict": "same",
+  "difference": "no difference",
+  "confidence": "high",
+  "reason": "Bb2 G4 D5; the labels are identical."
+ },
+ {
+  "name": "Y043",
+  "verdict": "same",
+  "difference": "no difference",
+  "confidence": "high",
+  "reason": "Bb2 Db3 F3 Bb3 with C4 as an appoggiatura; the labels are identical."
+ },
+ {
+  "name": "Y044",
+  "verdict": "wrong",
+  "difference": "another key and inversion",
+  "confidence": "medium",
+  "reason": "C4 is the bass of the bar, with E4 above it, and the bass line C-B-A runs on to E minor; first inversion in G major does not fit."
+ },
+ {
+  "name": "Y045",
+  "verdict": "wrong",
+  "difference": "another chord",
+  "confidence": "high",
+  "reason": "D3 Bb3 G4 is a G minor six-four with E5 resolving to D5; G is sounding and F is absent, so it is not a B-flat triad."
+ },
+ {
+  "name": "Y046",
+  "verdict": "another hearing",
+  "difference": "another inversion",
+  "confidence": "medium",
+  "reason": "G4 G5 sounds first, but the lower line then enters on Bb3 and passes through A3 to G3 and F3, so the bass of the G minor chord can be taken as Bb or G."
+ }
+]

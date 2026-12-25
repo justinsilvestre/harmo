@@ -1,0 +1,86 @@
+Y024: openscore-liedercorpus-chaminade-cecile-sur-la-plage, measure 30, time 87 (quarter notes from the start)
+judging point: time 111 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: d: i6
+chord to judge: i6 in d (D minor), as a Roman numeral
+
+THE BEGINNING OF THE PIECE, its first 8 bars
+--- expert (main)
+m1          0.00   g: i [Gm]
+m5         12.00   g: viio2/V [C#dd7]
+m6         15.00   g: i [Gm]
+m7         18.00   g: VI [EbM]
+m8         21.00   g: V2/III [FMm7]
+m8         22.00   g: III6 [BbM]
+m8         23.00   g: iv [Cm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m1 0: G1 G2 D3 G3 Bb3 D4
+  m1 1: D3 Bb3 D4 G4 D5 [G1 G2]
+  m2 3: G1 G2 D3 G3 Bb3 D4
+  m2 4: D3 Bb3 D4 G4 D5 [G1 G2]
+  m3 6: G1 G2 D3 G3 Bb3 D4
+  m3 7: D3 Bb3 D4 G4 D5 [G1 G2]
+  m3 8: D4 [G1 G2 D3 Bb3 D4 G4 D5]
+  m4 9: G1 G2 D3 G3 Bb3 D4 G4
+  m4 9.5: A4 [G1 G2 D3 G3 Bb3 D4]
+  m4 10: F3 Bb3 D4 G4 Bb4 D5 [G1 G2]
+  m4 11: D5 [G1 G2 F3 Bb3 D4 G4 D5]
+  m5 12: Bb1 Bb2 Eb3 G3 C#4 C#5
+  m5 13: Eb3 Bb3 Eb4 G4 C#5 [Bb1 Bb2]
+  m6 15: G1 G2 D3 G3 Bb3 D4 G4
+  m6 15.5: A4 [G1 G2 D3 G3 Bb3 D4]
+  m6 16: D3 Bb3 D4 G4 Bb4 D5 [G1 G2]
+  m6 17: F1 F2 D5 [D3 Bb3 D4 G4 D5]
+  m6 17.5: D5 [F1 F2 D3 Bb3 D4 G4 D5]
+  m7 18: Eb1 Eb2 Eb3 G3 Bb3 Eb4 G5
+  m7 19: Bb3 Eb4 G4 Bb4 Eb5 G5 Bb5 Eb6 [Eb1 Eb2 G5]
+  m7 20.5: G4 [Eb1 Eb2 Bb3 Eb4 G4 Bb4 Eb5 G5 Bb5 Eb6]
+  m8 21: Eb3 A3 C4 F4 A4 C5 F5 A5
+  m8 21.5: A4 [Eb3 A3 C4 F4 A4 C5 F5 A5]
+  m8 22: D3 Bb3 F4 Bb4 D5 F5 Bb5
+  m8 22.5: Bb4 [D3 Bb3 F4 Bb4 D5 F5 Bb5]
+  m8 23: C3 G3 Eb4 C5 Eb5 G5 C6
+  m8 23.5: C5 [C3 G3 Eb4 C5 Eb5 G5 C6]
+
+THE MUSIC AROUND THE MOMENT
+--- expert (main)
+m27        80.00   Db: I43 [DbMM7]
+m28        81.00   Db: I [DbM]
+m29        84.00   Db: iii6 [Fm]
+m29        86.00   d: V2 [AMm7]
+m30        87.00   d: i6 [Dm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m27 79: Ab3 D4 F4 Ab4 Db5 F5 Ab5 Db6 [Ab1 Ab2]
+  m27 80: C5 C6 [Ab1 Ab2 Ab3 D4 F4 Ab4]
+  m28 81: Db2 Db3 B3 F4 B4
+  m28 82: Db4 Ab4 B4 F5 B5 [Db2 Db3]
+  m28 82.5: B4 [Db2 Db3 Db4 Ab4 B4 F5 B5]
+  m28 83: B4 [Db2 Db3 Db4 Ab4 B4 F5 B5]
+  m28 83.5: B4 [Db2 Db3 Db4 Ab4 B4 F5 B5]
+  m29 84: Ab1 Ab2 C4 F4 C5
+  m29 85: Ab3 C4 F4 C5 F5 C6 [Ab1 Ab2 C5]
+  m29 86: G1 G2 C#4 E4 A4 C#5
+  m30 87: F1 F2 D4 A4 D5   <== the moment
+  m30 88: F3 A3 D4 D5 A5 D6 [F1 F2 D5]
+  m30 88.5: A4 [F1 F2 F3 A3 D4 D5 A5 D6]
+  m30 89: F4 [F1 F2 F3 A3 D4 D5 A5 D6]
+  m30 89.5: D4 [F1 F2 F3 A3 D4 D5 A5 D6]
+  m31 90: G1 G2 F3 Bb3 D4 F4
+  m31 91: F4 Bb4 D5 [G1 G2 F4]
+  m31 92: A1 A2 C#4 E4 A4 C#5
+  m31 92.5: D4 [A1 A2 C#4 E4 A4 C#5]
+  m32 93: D1 D2 D3 F#3 A3 D4
+  m32 94: A3 D4 F#4 A4 D5 F#5 A5 D6 [D1 D2 D4]
+  m33 96: D1 D2 E3 A3 E4 [D4]
+  m33 97: D4 A4 D5 E5 A5 E6 [D1 D2 D4]
+  m34 99: D1 D2 F3 Bb3 D4 F4 [D4]
+  m34 100: D4 Bb4 D5 F5 Bb5 D6 F6 [D1 D2]
+  m35 102: D1 D2 F#3 C4 D4 F#4
+  m35 103: D4 A4 D5 F#5 C6 D6 F#6 [D1 D2]
+  m35 104: D4 [D1 D2 D4 A4 D5 F#5 C6 D6 F#6]
+  m36 105: G1 G2 D3 G3 Bb3 D4 G4
+  m36 105.5: A4 [G1 G2 D3 G3 Bb3 D4]
+  m36 106: D4 G4 Bb4 D5 G5 Bb5 D6 G6 [G1 G2]
+  m36 107: D5 [G1 G2 D4 G4 Bb4 D5 G5 Bb5 D6 G6]
+  m37 108: Bb1 Bb2 Eb3 G3 Bb3 C#4 C#5
+  m37 109: D4 G4 Bb4 C#5 G5 Bb5 C#6 G6 [Bb1 Bb2]
+  m38 111: G1 G2 D3 G3 Bb3 D4 G4   (last onset heard by the judging point)

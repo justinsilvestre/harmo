@@ -80,7 +80,8 @@ def draw_side(rows, quotas, collection, rng, used):
     return drawn
 
 
-def main():
+def draw_sample(quotas, letter):
+    """Draws the sample that the command line asks for, its places named with the letter."""
     path, out, seed = sys.argv[1], pathlib.Path(sys.argv[2]), int(sys.argv[3])
     manifest = json.loads(pathlib.Path("data/manifest.json").read_text())
     collection = {p["id"]: next((s for s in p["sets"] if s.startswith("tune-")), None) for p in manifest}
@@ -89,13 +90,14 @@ def main():
     rng, used, sample = random.Random(seed), set(), []
     for side, rows in sides.items():
         summary(side, rows)
-        drawn = draw_side(rows, QUOTAS[side], collection, rng, used)
+        drawn = draw_side(rows, quotas[side], collection, rng, used)
         sample += [{**row, "side": side} for row in drawn]
     rng.shuffle(sample)
     for index, place in enumerate(sample, 1):
-        place["name"] = f"W{index:03d}"
+        place["name"] = f"{letter}{index:03d}"
     out.joinpath("sample.json").write_text(json.dumps(sample, indent=1, ensure_ascii=False) + "\n")
     print(len(sample), "places in", len(used), "pieces")
 
 
-main()
+if __name__ == "__main__":
+    draw_sample(QUOTAS, "W")

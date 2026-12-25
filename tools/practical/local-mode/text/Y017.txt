@@ -1,0 +1,147 @@
+Y017: openscore-liedercorpus-coleridge-taylor-samuel-6-sorrow-songs-op-57-5-unmindful-of-the-roses, measure 27, time 79.75 (quarter notes from the start)
+judging point: time 103.75 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: E: viio7/V
+chord to judge: viio6/iii in E (E major), as a Roman numeral
+
+THE BEGINNING OF THE PIECE, its first 8 bars
+--- expert (main)
+m1          0.00   c#: i [C#m]
+m1          1.00   c#: viio6 [B#d]
+m1          1.50   c#: viio2/iv [E#dd7]
+m1          2.00   c#: iiø2 [D#dm7]
+m1          2.50   c#: V65 [G#Mm7]
+m2          3.00   c#: i [C#m]
+m2          4.00   c#: viio6 [B#d]
+m2          4.50   c#: viio2/iv [E#dd7]
+m2          5.00   c#: iiø2 [D#dm7]
+m2          5.50   c#: V65 [G#Mm7]
+m3          6.00   c#: i [C#m]
+m3          7.00   c#: VII6 [BM]
+m3          7.50   c#: VI6 [AM]
+m3          8.00   c#: III64 [EM]
+m3          8.50   c#: viio65/V [F##dd7]
+m4          9.00   c#: iiø7 [D#dm7]
+m4         10.00   c#: V7 [G#Mm7]
+m5         12.00   c#: VI [AM]
+m5         13.00   c#: viio43/iv [E#dd7]
+m5         13.50   c#: iv6 [F#m]
+m5         14.00   E: iv [Am]
+m5         14.50   E: viio43 [D#dd7]
+m6         15.00   E: I [EM]
+m7         18.00   E: V65 [BMm7]
+m7         20.50   f#: Ger65 [B#Ger+6]
+m8         21.00   f#: i64 [F#m]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m1 0: C#2 G#2 C#3
+  m1 0.5: E4 G#4 C#5 [C#2 G#2 C#3]
+  m1 1: D#4 F#4 B#4 [C#2 G#2 C#3]
+  m1 1.5: D4 E#4 B4 [C#2 G#2 C#3]
+  m1 2: C#4 D#4 F#4 A4 [C#2 G#2 C#3]
+  m1 2.5: B#3 D#4 F#4 G#4
+  m2 3: C#2 G#2 C#3
+  m2 3.5: E4 G#4 C#5 [C#2 G#2 C#3]
+  m2 4: D#4 F#4 B#4 [C#2 G#2 C#3]
+  m2 4.5: D4 E#4 B4 [C#2 G#2 C#3]
+  m2 5: C#4 D#4 F#4 A4 [C#2 G#2 C#3]
+  m2 5.5: B#3 D#4 F#4 G#4
+  m3 6: C#2 G#2 C#3
+  m3 6.5: E4 G#4 C#5 E5 [C#2 G#2 C#3]
+  m3 7: D#4 F#4 B4 D#5 [C#2 G#2 C#3]
+  m3 7.5: C#4 E4 A4 C#5 [C#2 G#2 C#3]
+  m3 8: B3 E4 G#4 [C#2 G#2 C#3]
+  m3 8.5: A#3 E4 F##4 [G#4]
+  m3 8.75: A#4 [A#3 E4 F##4]
+  m4 9: G#1 G#2 C#5
+  m4 9.5: C#4 D#4 F#4 A4 [G#1 G#2 C#5]
+  m4 10: B#3 D#4 G#4 B#4 [G#1 G#2]
+  m4 10.5: A3 B#3 F#4 [G#1 G#2 B#4]
+  m4 11: G#3 B#3 E4 [G#1 G#2]
+  m4 11.5: F#3 B#3 D#4
+  m5 12: A1 A2
+  m5 12.5: C#4 E4 A4 C#5 [A1 A2]
+  m5 13: B3 D4 E#4 G#4 B4 [A1 A2]
+  m5 13.5: A3 C#4 F#4 A4 [A1 A2]
+  m5 14: A3 C4 E4 [A1 A2]
+  m5 14.5: A3 C4 D#4 [E4]
+  m5 14.75: F#4 [A3 C4 D#4]
+  m6 15: E1 E2 G#4
+  m6 15.5: G#3 B3 G#4 [E1 E2 G#4]
+  m6 16: G#3 B3 F#4 [E1 E2 G#4]
+  m6 16.5: G#3 B3 E4 [E1 E2 G#4]
+  m6 17: G#3 B3 D#4 [E1 E2]
+  m6 17.5: G#3 B3 E4 G#4
+  m7 18: D#2 D#3 G#4
+  m7 18.5: A3 B3 F#4 A4 [D#2 D#3]
+  m7 19: A3 B3 G#4 B4 [D#2 D#3]
+  m7 19.5: A3 B3 F#4 [D#2 D#3 B4]
+  m7 20: D2 D3 A3 F#4 A4 [B4]
+  m7 20.5: B#4 [D2 D3 A3 F#4 A4]
+  m8 21: C#2 C#3 B#4
+  m8 21.5: A3 F#4 A4 [C#2 C#3 B#4]
+  m8 22: A3 C#4 G#4 C#5 [C#2 C#3]
+  m8 22.5: A3 C#4 F#4 [C#2 C#3 C#5]
+  m8 23: A3 F#4 A4 [C#2 C#3 C#5]
+  m8 23.5: A4 [A3 F#4 A4]
+
+THE MUSIC AROUND THE MOMENT
+--- expert (main)
+m25        72.00   f#: i [F#m]
+m25        73.00   E: ii2 [F#mm7]
+m25        74.00   E: viiø7 [D#dm7]
+m26        75.00   E: viiø2 [D#dm7]
+m26        76.00   E: viio2 [D#dd7]
+m26        77.00   E: V7 [BMm7]
+m27        78.00   E: viio7/V [A#dd7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m25 72: F#2 F#3 A4
+  m25 72.5: A3 C#4 A4 [F#2 F#3 A4]
+  m25 72.75: B4 [F#2 F#3 A3 C#4 A4]
+  m25 73: E2 E3 A3 C#4 G#4 C#5
+  m25 73.5: A3 C#4 F#4 [E2 E3 C#5]
+  m25 74: D#2 D#3 A3 F#4 A4 [C#5]
+  m25 74.5: C##5 [D#2 D#3 A3 F#4 A4]
+  m26 75: C#2 C#3 D#5
+  m26 75.5: A3 D#4 F#4 A4 [C#2 C#3 D#5]
+  m26 76: C2 C3 A3 D#4 G#4 [D#5]
+  m26 76.5: A3 D#4 F#4 [C2 C3 D#5]
+  m26 77: B1 B2 A3 D#4 E#4 [D#5]
+  m26 77.5: A3 D#4 F#4 D#5 [B1 B2]
+  m27 78: A#1 A#2 E5
+  m27 78.5: G3 C#4 G4 [A#1 A#2 E5]
+  m27 79: G3 C#4 F#4 [A#1 A#2 E5]
+  m27 79.5: G3 C#4 E4 [A#1 A#2 E5]
+  m27 79.75: E4 [A#1 A#2 G3 C#4 E4]   <== the moment
+  m27 80: A1 A2 D#4
+  m27 80.5: C4 E4 C5 [A1 A2]
+  m28 81: G#1 G#2 B4
+  m28 81.5: B3 E4 B4 [G#1 G#2 B4]
+  m28 82: C#4 E4 B4 C#5 [G#1 G#2 B4]
+  m28 82.5: D#4 B4 D#5 [G#1 G#2 B4]
+  m28 83: G1 G2 F#4 A#4 C#5 F#5 [B4]
+  m28 83.5: E4 A#4 C#5 E5 [G1 G2]
+  m29 84: F#1 F#2 A4
+  m29 84.5: E4 A4 C5 E5 [F#1 F#2 A4]
+  m29 85: E4 A4 D5 [F#1 F#2 A4]
+  m29 85.5: C4 E4 A4 C5 [F#1 F#2]
+  m29 86: B3 C4 E4 B4 [F#1 F#2]
+  m29 86.5: C4 E4 A4 [F#1 F#2]
+  m30 87: B1 B2 G#4
+  m30 87.5: B3 D#4 G#4 B4 [B1 B2 G#4]
+  m30 88: B#3 G#4 B#4 [B1 B2 G#4]
+  m30 88.5: C#4 G#4 B4 C#5 [B1 B2 G#4]
+  m30 89: D4 G#4 B4 D5 [B1 B2 G#4]
+  m30 89.5: D#4 G#4 B4 D#5 [G#4]
+  m31 90: E2 B2 [G#4]
+  m31 90.5: E4 G#4 B4 E5 [E2 B2]
+  m31 91: D#4 G#4 B4 D#5 [E2 B2]
+  m31 91.5: C#4 E4 G#4 C#5 [E2 B2]
+  m31 92: C4 E4 G#4 C5 [E2 B2]
+  m31 92.5: B3 E4 G#4 B4
+  m32 93: G#3 B3 E4 G#4
+  m32 93.5: E3 G#3 B3 E4
+  m32 94: C#3 E3 G#3 C#4
+  m32 94.5: C3 E3 G#3 C4
+  m32 95: B2 E3 G#3 B3
+  m32 95.5: G#2 B2 E3 G#3
+  m33 96: E1 E2 B2 E3
+  m33 97: E4 G#4 B4 E5 G#5 B5 E6   (last onset heard by the judging point)
