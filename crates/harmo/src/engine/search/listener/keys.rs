@@ -28,8 +28,8 @@ use crate::engine::search::evidence::Fits;
 use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
 use crate::memory::key::play::KeyPlay;
 use crate::rules::key::mode::holds_mode;
-use crate::rules::key::opening::holds_chords_so_far;
-use crate::rules::key::sign::{has_chord_accidental_ahead, is_diatonic_chord};
+use crate::rules::key::opening::holds_notes_so_far;
+use crate::rules::key::sign::{has_accidental_ahead, is_diatonic_chord};
 use crate::score::slicing::Slice;
 use crate::theory::key::Key;
 
@@ -139,7 +139,7 @@ fn named_in_play(
         return found(names(&after).then_some(NamedIn::InPlay), || OutOfPlay::NotInPlay);
     }
     if before.opening && after.opening {
-        let holds = holds_chords_so_far(key, slices, index);
+        let holds = holds_notes_so_far(key, slices, index);
         if !holds && super::fires::is_on() {
             super::fires::print("opening_out_of_scale", slices[start].start, slices[index].start, Some(key));
         }
@@ -157,7 +157,7 @@ fn named_in_play(
     let held = after.established;
     let has_sign_ahead = is_diatonic_chord(state.chord, key)
         && is_diatonic_chord(state.chord, held)
-        && has_chord_accidental_ahead(held, key, slices, index);
+        && has_accidental_ahead(held, key, slices, index);
     if !has_sign_ahead && super::fires::is_on() {
         let kind = match opens {
             _ if before.holds(key) && !names(before) || after.holds(key) => Some("mode_not_in_play"),

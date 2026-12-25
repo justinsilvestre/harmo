@@ -7,6 +7,5 @@ pub mod in_play;
 pub mod left_behind;
 pub mod mode;
 pub mod opening;
-pub mod ornament;
 pub mod proposal;
 pub mod sign;
