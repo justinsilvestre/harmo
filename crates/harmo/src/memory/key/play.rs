@@ -251,7 +251,7 @@ impl KeyPlay {
     /// Returns the keys in play once the events of `segment` are heard: those each possibility leaves (`One::after`), held as
     /// one set. A cadence in one of the local tonics settles it, and only that one is held on: for a listener who held
     /// another, the cadence in a third key ends the other's span (docs/design/listener-state.md, "Another key in
-    /// play").
+    /// play"). A major local tonic whose tonic triad sounds in minor stays possible in major too (`kept_major`).
     fn after_events(self, segment: &KeySegment, slices: &[Slice]) -> KeyPlay {
         let KeyPlay { established, opening, cadence_open, lead, .. } = self;
         let one = |(in_play, tonicized)| {
@@ -267,6 +267,11 @@ impl KeyPlay {
             play.locals = play.locals.union(one.play().locals);
             play.opening &= one.opening;
             play.cadence_open &= one.cadence_open;
+        }
+        if !play.cadence_open {
+            for ((before, _), one) in self.locals.each().zip(&after) {
+                play.locals = one.kept_major(before).map_or(play.locals, |major| play.locals.union(major));
+            }
         }
         play
     }
@@ -301,6 +306,17 @@ impl One {
 }
 
 impl One {
+    /// Returns the local tonic held before the chord, in major, where the chord has turned it to minor. A minor tonic triad
+    /// in a major key may be a chord borrowed from the minor mode or a sign that the minor mode takes over: "the term
+    /// change of mode, or mode mixture, is used", and no modulation takes place (Kostka, Payne and Almén 2023, pp. 300,
+    /// 362). Which it is stays open, as it does in a key established, which names chords in both modes
+    /// (`rules::key::mode`).
+    fn kept_major(&self, before: Option<Key>) -> Option<Locals> {
+        let (before, now) = (before?, self.in_play?);
+        let has_turned = before == Key::new(now.tonic, Mode::Major) && now.mode == Mode::Minor;
+        has_turned.then(|| Locals::one(Some(before), self.tonicized))
+    }
+
     /// Returns the keys in play once `segment` is heard.
     ///
     /// The tonic triad of the key in play, in either mode, keeps that key in play and settles its mode: a change
