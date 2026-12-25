@@ -1,0 +1,35 @@
+A blind test of deleting comparison rules: the plan, fixed before the sample was drawn
+
+The question. Sixteen of the engine's yes/no rules leave out readings that the rule for preferred readings (docs/design/
+preferred-readings.md) could compare instead. Without them more good readings are offered and preferred, but five of them also
+raise the doubtful preferred readings a little. Is what they let in as good as what the engine preferred before?
+
+The readings. Those that the engine prefers at the end of the piece, on all 975 tuning pieces, in a run with every rule and in
+runs without some of them. The groups:
+- bass: becomes preferred without the rule that a lowest note between beats is no bass, unless the chord begins there;
+- figure: without the rule that a note of a broken chord makes no inversion;
+- accent: without the rule that an accented nonchord tone must move to a chord tone;
+- diatonic: without the rule that a dominant which the main key also has brings in no key;
+- behind: without the rule that withholds a key left behind after a cadence;
+- others: becomes preferred without all sixteen, and in none of the five above;
+- stops: stops being preferred without all sixteen.
+A reading that belongs to several goes to the first. At each place one reading of each group present is judged, and beside
+them the reading that the engine with every rule ranks first and one that is only possible in every run.
+
+The music. All of the tuning pieces, without any moment less than 8 quarter notes from one judged before.
+
+The size. 24 moments are drawn through the readings of each of the five rules, 30 through the others and 40 through those that
+stop, by the method of ../preferred/draw.py, so that each reading has a known chance and stands for a known amount of music.
+
+The judges. Two Opus judges a place, in 10 batches each, with the instructions of the first test (../preferred/judging.txt),
+the places and readings in a different order for each judge. They see the notes and the readings. They don't see the piece's
+name, the experts' labels, or anything about the engine, rules, groups or this plan.
+
+The figures. The share of the judgements that call a reading "wrong", each reading weighted by the music it stands for, with
+95% intervals from drawing the places again 2000 times. Beside it, the share called "good".
+
+What counts as support.
+1. A rule can go if what becomes preferred without it is nearer to the readings ranked first than to the possible ones of the
+   first test: below 44% wrong, the point halfway between them (11% and 78%). Otherwise it is put back.
+2. The deletions together hold up if the readings that become preferred are not called wrong more often than those that stop
+   being preferred, by more than chance, and are below 44% wrong.
