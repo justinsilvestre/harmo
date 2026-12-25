@@ -1,0 +1,148 @@
+N026: piano-sonatas-mozart-wolfgang-amadeus-k284-3, measure 259, time 998.125 (quarter notes from the start)
+judging point: time 1022.12 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: D: I | D: I
+chord to judge: i6 in f# (F-sharp minor), as a Roman numeral
+
+THE BEGINNING OF THE PIECE, its first 8 bars
+--- expert (main)
+m0          0.00   D: V [AM]
+m1          2.00   D: I [DM]
+m1          4.00   D: vi [Bm]
+m2          6.00   D: ii6 [Em]
+m2          8.00   D: V7 [AMm7]
+m3         10.00   D: I [DM]
+m3         12.00   D: ii6 [Em]
+m4         14.00   D: I64 [DM]
+m4         15.00   D: V [AM]
+m5         18.00   D: I6 [DM]
+m5         20.00   D: vi6 [Bm]
+m6         22.00   A: V7 [EMm7]
+m6         24.00   A: viio [G#d]
+m7         26.00   A: I [AM]
+m7         27.00   A: ii6 [Bm]
+m7         28.00   A: I64 [AM]
+m7         29.00   A: V7 [EMm7]
+--- expert (DT)
+m0          0.00   D: I [DM]
+m1          4.00   D: vi [Bm]
+m2          6.00   D: ii6 [Em]
+m2          8.00   D: V7 [AMm7]
+m3         10.00   D: I [DM]
+m3         12.00   D: ii6 [Em]
+m4         14.00   D: I64 [DM]
+m4         15.00   D: V [AM]
+m5         18.00   D: I6 [DM]
+m5         20.00   D: vi6 [Bm]
+m6         22.00   A: V7 [EMm7]
+m7         26.00   A: I [AM]
+m7         27.00   A: ii6 [Bm]
+m7         28.00   A: I64 [AM]
+m7         29.00   A: V7 [EMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m0 0: A4
+  m0 1: A4
+  m1 2: D4 D5
+  m1 2.5: A4 [D5]
+  m1 3: F#4 [D5]
+  m1 3.5: A4 [D5]
+  m1 4: B3 C#5
+  m1 4.5: F#4 D5
+  m1 5: D4 E5
+  m1 5.5: F#4 F#5
+  m2 6: G3 G5
+  m2 6.5: E4 E5
+  m2 7: B3 G5
+  m2 7.5: E4 E5
+  m2 8: A3 D5
+  m2 8.5: G4 C#5
+  m2 9: E4 B4
+  m2 9.5: G4 A4
+  m3 10: D4 A5
+  m3 10.5: A4 F#5
+  m3 11: F#4 A5
+  m3 11.5: A4 F#5
+  m3 12: G3 B5
+  m3 12.5: E4 G5
+  m3 13: B3 B5
+  m3 13.5: E4 G5
+  m4 14: A3 D4 F#5
+  m4 15: C#4 E5 [A3]
+  m4 16: A4
+  m4 17: A4
+  m5 18: F#3 D5
+  m5 18.5: D4 [D5]
+  m5 19: A3 [D5]
+  m5 19.5: D4 [D5]
+  m5 20: D3 F#5
+  m5 20.5: B3 E5
+  m5 21: F#3 D5
+  m5 21.5: B3 C#5
+  m6 22: E3 B4
+  m6 22.5: B3 D5
+  m6 23: G#3 B4
+  m6 23.5: B3 D5
+  m6 24: G#3 B5
+  m6 24.5: D4 A5
+  m6 25: B3 G#5
+  m6 25.5: D4 F#5
+  m7 26: A3 C#4 E5
+  m7 26.5: A5 [A3 C#4]
+  m7 27: D3 B3 F#5
+  m7 27.5: D5 [D3 B3]
+  m7 28: E3 A3 C#5
+  m7 28.5: E5 [E3 A3]
+  m7 29: E3 G#3 D5
+  m7 29.5: D4 B4 [E3 G#3]
+
+THE MUSIC AROUND THE MOMENT
+--- expert (main)
+m257      991.00   D: V [AM]
+m257      992.00   D: viiø43 [C#dm7]
+m258      993.00   D: I6 [DM]
+m258      994.00   D: ii6 [Em]
+m258      995.00   D: V [AM]
+m259      996.00   D: I [DM]
+--- expert (DT)
+m257      991.00   D: V [AM]
+m257      992.00   D: viiø43 [C#dm7]
+m258      993.00   D: I6 [DM]
+m258      994.00   D: ii6 [Em]
+m258      995.00   D: V [AM]
+m259      996.00   D: I [DM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m257 990.25: B3 [D5]
+  m257 990.5: A3 G#5
+  m257 990.75: B3 D6
+  m257 991: A2 E5
+  m257 991.25: A3 [E5]
+  m257 991.5: G#3 A5
+  m257 991.75: A3 C#6
+  m257 992: G2 C#5
+  m257 992.25: G3 [C#5]
+  m257 992.5: F#3 E5
+  m257 992.75: G3 B5
+  m258 993: F#2 D5
+  m258 993.25: F#3 [D5]
+  m258 993.5: E3 F#5
+  m258 993.75: F#3 A5
+  m258 994: G2 B4 E5 G5
+  m258 994.25: G3 [B4 E5 G5]
+  m258 994.5: F#3 [B4 E5 G5]
+  m258 994.75: G3 [B4 E5 G5]
+  m258 995: A2 A4 C#5 E5
+  m258 995.25: A3 [A4 C#5 E5]
+  m258 995.5: G#3 [A4 C#5 E5]
+  m258 995.75: A3 [A4 C#5 E5]
+  m259 996: D2 D4
+  m259 996.25: D3 D5
+  m259 996.5: C#3 C#5
+  m259 996.75: D3 D5
+  m259 997: F#2 F#4
+  m259 997.25: F#3 F#5
+  m259 997.5: E#3 E#5
+  m259 997.75: F#3 F#5
+  m259 998: A2 A4   <== the moment, at time 998.125, while these notes sound
+  m259 998.25: A3 A5
+  m259 998.5: G#3 G#5
+  m259 998.75: A3 A5
+  m260 999: D3 F#3 A3 D4 D5 F#5 A5 D6   (last onset heard by the judging point)

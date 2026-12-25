@@ -1,0 +1,137 @@
+N047: quartets-beethoven-ludwig-van-op018-no6-1, measure 93, time 372 (quarter notes from the start)
+judging point: time 396 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: I
+chord to judge: I6 in F (F major), as a Roman numeral
+
+THE BEGINNING OF THE PIECE, its first 8 bars
+--- expert (main)
+m1          0.00   Bb: I [BbM]
+m6         20.00   Bb: V7 [FMm7]
+m7         24.00   Bb: I6 [BbM]
+m7         26.00   Bb: I [BbM]
+m8         28.00   Bb: V65 [FMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m1 0: Bb2 Bb3
+  m1 0.5: F4 [Bb2 Bb3]
+  m1 1: Bb3 D4 [Bb3]
+  m1 1.5: F4 [Bb3]
+  m1 2: Bb3 D4 [Bb3]
+  m1 2.5: F4 [Bb3]
+  m1 3: Bb3 D4 F4
+  m1 3.5: E4 F4 [Bb3]
+  m1 3.75: F4 [Bb3 F4]
+  m2 4: Bb3 D4
+  m2 4.5: F4 [Bb3 D4]
+  m2 5: Bb3 D4 Bb4
+  m2 5.5: F4 [Bb3 Bb4]
+  m2 6: Bb3 D4 F4
+  m2 6.5: F4 [Bb3 F4]
+  m2 7: Bb3 D4 D5
+  m2 7.5: F4 [Bb3 D5]
+  m3 8: Bb3 D4 Bb4
+  m3 8.5: F4 [Bb3 Bb4]
+  m3 9: Bb3 D4 [Bb4]
+  m3 9.5: F4 [Bb3 Bb4]
+  m3 10: Bb3 D4 [Bb4]
+  m3 10.5: F4 [Bb3 Bb4]
+  m3 11: Bb3 D4 F5
+  m3 11.5: F4 E5 [Bb3]
+  m3 11.75: F5 [Bb3 F4]
+  m4 12: Bb3 D4 D5
+  m4 12.5: F4 [Bb3 D5]
+  m4 13: Bb3 D4 Bb5
+  m4 13.5: F4 [Bb3 Bb5]
+  m4 14: Bb3 D4 F5
+  m4 14.5: F4 [Bb3 F5]
+  m4 15: Bb3 D4 D6
+  m4 15.5: F4 [Bb3 D6]
+  m5 16: Bb3 D4 Bb5
+  m5 16.5: F4 [Bb3 Bb5]
+  m5 17: Bb3 D4 [Bb5]
+  m5 17.5: F4 [Bb3 Bb5]
+  m5 18: Bb3 D4 [Bb5]
+  m5 18.5: F4 [Bb3 Bb5]
+  m5 19: Bb2 Bb3 D4
+  m5 19.5: A2 F4 [Bb3]
+  m5 19.75: Bb2 [Bb3 F4]
+  m6 20: C3 A3 Eb4
+  m6 20.5: F4 [C3 A3]
+  m6 21: F2 A3 Eb4
+  m6 21.5: F4 [F2 A3]
+  m6 22: C3 A3 Eb4
+  m6 22.5: F4 [C3 A3]
+  m6 23: F2 A3 Eb4
+  m6 23.5: F4 [F2 A3]
+  m7 24: D3 Bb3 D4
+  m7 24.5: F4 [D3 Bb3]
+  m7 25: Bb3 D4 [D3]
+  m7 25.5: F4 [D3 Bb3]
+  m7 26: Bb2 Bb3 D4
+  m7 26.5: F4 [Bb2 Bb3]
+  m7 27: Bb3 D4 Bb5
+  m7 27.5: F4 A5 [Bb3]
+  m7 27.75: Bb5 [Bb3 F4]
+  m8 28: A3 Eb4 C6
+  m8 28.5: F4 [A3 C6]
+  m8 29: A3 Eb4 F5
+  m8 29.5: F4 [A3 F5]
+  m8 30: A3 Eb4 C6
+  m8 30.5: F4 [A3 C6]
+  m8 31: A3 Eb4 F5
+  m8 31.5: F4 [A3 F5]
+
+THE MUSIC AROUND THE MOMENT
+--- expert (main)
+mX1       364.00   F: I [FM]
+mX1       367.00   F: V [CM]
+m92       368.00   F: I6 [FM]
+m92       370.00   F: I64 [FM]
+m93       372.00   F: I [FM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  mX1 364: F2 F3 A3 C4 F4 A4 C5 F5
+  mX1 367: C3 C4
+  mX1 367.5: B2 B3
+  mX1 367.75: C3 C4
+  m92 368: A2 A3
+  m92 369: F3 F4
+  m92 370: C3 C4
+  m92 371: A3 A4
+  m93 372: F3 F4   <== the moment
+  m93 375: C5
+  m93 375.5: B4
+  m93 375.75: C5
+  m94 376: A4
+  m94 377: F5
+  m94 378: C5
+  m94 379: A5
+  m95 380: F5
+  m95 383: C4
+  m95 383.5: B3
+  m95 383.75: C4
+  m96 384: F2 A3
+  m96 384.5: A2 [A3]
+  m96 385: F2
+  m96 385.5: A2
+  m96 386: F2
+  m96 386.5: A2
+  m96 387: F2 C5
+  m96 387.5: A2 B4
+  m96 387.75: C5 [A2]
+  m97 388: F2 A4
+  m97 389: C6
+  m97 389.5: B5
+  m97 389.75: C6
+  m97 390: A5
+  m97 391: C4
+  m97 391.5: B3
+  m97 391.75: C4
+  m98 392: F2 A3
+  m98 392.5: A2 [A3]
+  m98 393: F2
+  m98 393.5: A2
+  m98 394: F2
+  m98 394.5: A2
+  m98 395: F2 C5
+  m98 395.5: A2 B4
+  m98 395.75: C5 [A2]
+  m99 396: F2 A4   (last onset heard by the judging point)

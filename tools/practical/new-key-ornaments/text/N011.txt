@@ -1,0 +1,167 @@
+N011: variations-and-grounds-beethoven-ludwig-van-woo-69, measure 229, time 470.75 (quarter notes from the start)
+judging point: time 494.75 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: A: I6 | A: I6
+chord to judge: V/V in E (E major), as a Roman numeral
+
+THE BEGINNING OF THE PIECE, its first 8 bars
+--- expert (main)
+m1          0.00   A: I [AM]
+m5          8.00   A: V2 [EMm7]
+m5          9.00   A: I6 [AM]
+m6         10.00   A: V2 [EMm7]
+m6         11.00   A: I6 [AM]
+m7         12.00   A: I64/V [EM]
+m7         13.00   A: V7/V [BMm7]
+m8         14.00   A: V [EM]
+--- expert (B)
+m1          0.00   A: I [AM]
+m5          8.00   A: V2 [EMm7]
+m5          9.00   A: I6 [AM]
+m6         10.00   A: V2 [EMm7]
+m6         11.00   A: I6 [AM]
+m7         12.00   A: I64/V [EM]
+m7         13.00   A: V7/V [BMm7]
+m8         14.00   A: V [EM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m1 0: A2 E4 C#5
+  m1 0.5: A3 [E4 C#5]
+  m1 1: A2 E4 C#5
+  m1 1.5: A3 [E4 C#5]
+  m2 2: A2 E4 C#5
+  m2 2.5: A3 D4 B4
+  m2 3: A2 C#4 A4
+  m2 3.5: A3 [C#4 A4]
+  m3 4: A2 C#5 E5
+  m3 4.5: A3 [C#5 E5]
+  m3 5: A2 C#5 E5
+  m3 5.5: A3 [C#5 E5]
+  m4 6: A2 C#5 E5
+  m4 6.5: A3 B4 D5
+  m4 7: A2 A4 C#5
+  m4 7.5: A3 [A4 C#5]
+  m5 8: D3 G#4 C#5
+  m5 8.5: E3 B4
+  m5 9: C#3 A4
+  m5 9.5: E3 [A4]
+  m6 10: D3 G#4 C#5
+  m6 10.5: E3 B4
+  m6 11: C#3 A4
+  m6 11.5: E3 [A4]
+  m7 12: B2 G#4 E5
+  m7 12.5: B3 [G#4 E5]
+  m7 13: B2 A4 D#5
+  m7 13.25: E5 [B2 A4]
+  m7 13.5: B3 F#5 [A4]
+  m7 13.75: D#5 [B3 A4]
+  m8 14: E3 G#4 E5
+  m8 14.5: E4 [G#4 E5]
+  m8 15: E3
+
+THE MUSIC AROUND THE MOMENT
+--- expert (main)
+m228      465.50   A: V7 [EMm7]
+m228      466.50   A: I [AM]
+m229      468.50   A: V2 [EMm7]
+m229      469.50   A: I6 [AM]
+--- expert (B)
+m228      465.50   A: V7 [EMm7]
+m228      466.50   A: I [AM]
+m229      468.50   A: V2 [EMm7]
+m229      469.50   A: I6 [AM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m227 462.75: E5 [A3 C#4]
+  m227 463: B3 D4
+  m227 463.25: E5 [B3 D4]
+  m227 463.5: C#4 E4
+  m227 463.75: E5 [C#4 E4]
+  m227 464: D4 F#4
+  m227 464.25: E5 [D4 F#4]
+  m227 464.5: E4 G#4
+  m227 464.75: E5 [E4 G#4]
+  m227 465: F#4 A4
+  m227 465.25: E5 [F#4 A4]
+  m228 465.5: G#4 B4 E5
+  m228 465.75: D5 [G#4 B4]
+  m228 466: F#5 [G#4 B4]
+  m228 466.25: D5 [G#4 B4]
+  m228 466.5: A4 C#5
+  m228 466.75: D5 [A4]
+  m228 467: C#5
+  m228 467.25: B4
+  m228 467.5: C#5
+  m228 467.75: D5
+  m228 468: E5
+  m228 468.25: C#5
+  m229 468.5: D4 E4 B4
+  m229 468.75: A#4 [D4 E4]
+  m229 469: C#5 [D4 E4]
+  m229 469.25: B4 [D4 E4]
+  m229 469.5: C#4 E4 A4
+  m229 469.75: E5 [C#4 E4]
+  m229 470: D#5
+  m229 470.25: E5
+  m229 470.5: F#5
+  m229 470.75: E5   <== the moment
+  m229 471: D5
+  m229 471.25: C#5
+  m230 471.5: D4 E4 B4
+  m230 471.75: A#4 [D4 E4]
+  m230 472: C#5 [D4 E4]
+  m230 472.25: B4 [D4 E4]
+  m230 472.5: C#4 E4 A4
+  m230 472.75: E5 [C#4 E4]
+  m230 473: D#5
+  m230 473.25: E5
+  m230 473.5: F#5
+  m230 473.75: E5
+  m230 474: A3 D5
+  m230 474.25: C#5 [A3]
+  m231 474.5: G#3 B4
+  m231 474.75: E5 [G#3]
+  m231 475: A3 C#5
+  m231 475.25: E5 [A3]
+  m231 475.5: B3 G#4
+  m231 475.75: B4 [B3]
+  m231 476: B2 E4
+  m231 476.25: G#4 [B2]
+  m231 476.5: A3 F#4
+  m231 476.75: A4 [A3]
+  m231 477: B2 D#4
+  m231 477.25: F#4 [B2]
+  m232 477.5: E3 E4
+  m232 477.75: B3 [E3]
+  m232 478: G#3 [E3]
+  m232 478.25: B3 [E3]
+  m232 478.5: E3
+  m232 478.75: B2
+  m232 479: G#2
+  m232 479.25: B2
+  m232 479.5: E2
+  m232 480: E4 [E2]
+  m233 480.5: C#3 E3 A3 E4 E5
+  m233 481.5: C#3 E3 A3 E4 E5
+  m233 482.5: C#3 E3 A3 E4 E5
+  m234 483.5: B2 E3 G#3 E4 E5
+  m234 484: D5 [B2 E3 G#3]
+  m234 484.5: D3 E3 B3 E4 B4
+  m234 486: D3 E3 B3 E4
+  m235 486.5: C#3 E3 A3 E4 E5
+  m235 487: C#3 E3 A3 E4 E5
+  m235 487.5: C#3 E3 A3 E4 E5
+  m235 488: C#3 E3 A3 E4 E5
+  m235 488.5: C#3 E3 A3 E4 E5
+  m235 489: C#3 E3 A3 E4 E5
+  m236 489.5: B2 E3 G#3 E4 E5
+  m236 490: D5 [B2 E3 G#3]
+  m236 490.5: D3 E3 B3 E4 B4
+  m236 492: E4
+  m237 492.5: C#3 E3 A3 A4
+  m237 492.75: G#4 [C#3 E3 A3]
+  m237 493: B4 [C#3 E3 A3]
+  m237 493.25: A4 [C#3 E3 A3]
+  m237 493.5: C#5
+  m237 493.75: B4
+  m237 494: D5
+  m237 494.25: C#5
+  m237 494.5: E5
+  m237 494.75: D#5   (last onset heard by the judging point)
