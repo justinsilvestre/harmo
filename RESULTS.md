@@ -26,6 +26,17 @@ We judge the readings offered for each moment at the end of the piece, once all 
 
 These are the 975 pieces we develop on. On 60 pieces held back for testing, the best of the readings offered at the end is 71% right and 11% unexplained.
 
+## The readings it prefers
+
+Some of the readings offered have a good reason of their own, and harmo marks them as preferred. The first fits the music best; the others have something else to be said for them, for example that the chord of the strong beat goes on under a passing chord. The rest are possible, which doesn't mean wrong. [The design](docs/design/preferred-readings.md) gives the rule and its sources.
+
+| | Readings a moment | Doubtful a moment | An acceptable reading | The experts' shared reading | Both experts' readings | Both experts' keys |
+|---|---:|---:|---:|---:|---:|---:|
+| All the readings offered | 5.5 | 3.98 | 91.6% | 85.0% | 36.1% | 82.9% |
+| The readings preferred | 1.6 | 0.53 | 84.6% | 75.0% | 12.3% | 46.5% |
+
+A preferred reading is more often right: 34% of the preferred readings are doubtful, against 72% of all those offered, so most of them are acceptable. The price is that for 7.0% of the music an acceptable reading is offered only as a possible one. Marking readings changes nothing in what is offered, so the fall in doubtful readings is not a gain in correct ones.
+
 ## Where it is weak
 
 - **Where nothing it offers is acceptable, the chord is usually the problem, not the key.** None of its readings has an acceptable chord for 6.7% of the music, and none has an acceptable key for 2.3%.
