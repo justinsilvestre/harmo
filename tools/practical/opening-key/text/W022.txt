@@ -1,0 +1,84 @@
+W022: early-choral-bach-johann-sebastian-chorales-119, measure 3, time 12 (quarter notes from the start)
+judging point: time 36 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: f: IV6
+chord to judge: ii64 in F (F major), as a Roman numeral
+
+--- expert (main)
+m0          0.00   Bb: I [BbM]
+m1          1.00   Eb: ii [Fm]
+m1          1.50   Eb: viio6 [Dd]
+m1          2.00   Eb: I [EbM]
+m1          3.00   Eb: IV [AbM]
+m1          4.00   Eb: I6 [EbM]
+m2          5.00   Eb: vi6 [Cm]
+m2          6.00   c: V [GM]
+m2          7.00   c: i [Cm]
+m2          8.00   c: v [Gm]
+m3          9.00   c: i [Cm]
+m3         10.00   c: v6 [Gm]
+m3         10.50   c: viiø43/iv [Edm7]
+m3         11.00   c: iv6 [Fm]
+m3         12.00   f: IV6 [BbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m0 0: Bb2 Bb3 D4 F4
+  m0 0.5: G4 [Bb2 Bb3 D4]
+  m1 1: F3 Ab3 C4 Ab4
+  m1 1.5: D4 [F3 Ab3 Ab4]
+  m1 2: Eb3 G3 Eb4 Bb4
+  m1 3: Ab3 Eb4 C5
+  m1 3.5: F4 [Ab3 C5]
+  m1 4: G3 Eb4 G4 Bb4
+  m1 4.5: F3 D4 [G4 Bb4]
+  m2 5: Eb3 C4 G4 Eb5
+  m2 5.5: F3 [C4 G4 Eb5]
+  m2 6: G3 B3 G4 D5
+  m2 6.5: C5 [G3 B3 G4]
+  m2 7: C3 Eb4 G4 C5
+  m2 8: G3 D4 G4 Bb4
+  m3 9: C4 G4 Eb5
+  m3 10: Bb3 D4 G4 D5
+  m3 10.5: E4 [Bb3 G4 D5]
+  m3 11: Ab3 F4 Ab4 C5
+  m3 11.5: G4 [Ab3 F4 C5]
+  m3 12: D3 F3 F4 Bb4   <== the moment
+  m3 12.5: E3 G3 [F4 Bb4]
+  m4 13: F3 Ab3 C4 Ab4
+  m4 13.5: Bb3 F4 [F3 Ab4]
+  m4 14: C3 C4 G4 [F4]
+  m4 14.5: E4 [C3 C4 G4]
+  m4 15: F2 Ab3 C4 F4
+  m4 16: F3 Ab3 C4 F4
+  m4 16.5: Eb3 G3 G4 [C4]
+  m5 17: Db3 F3 F4 Ab4
+  m5 17.5: C3 Ab3 [F4 Ab4]
+  m5 18: Bb2 Db4 G4 Bb4
+  m5 19: Ab2 Eb4 Ab4 C5
+  m5 20: Eb3 Eb4 G4 Bb4
+  m5 20.5: D3 F4 [G4 Bb4]
+  m6 21: C3 G4 C5 Eb5
+  m6 22: G3 G4 B4 D5
+  m6 22.5: C5 [G3 G4 B4]
+  m6 23: C4 Eb4 G4 C5
+  m6 24: G3 D4 G4 Bb4
+  m7 25: C3 C4 G4 Eb5
+  m7 25.5: C5 [C3 C4 Eb5]
+  m7 26: D3 F3 C5 D5
+  m7 26.5: E3 G3 Bb4 [D5]
+  m7 27: F3 Ab3 Bb4 C5
+  m7 27.5: Ab4 [F3 Ab3 C5]
+  m7 28: Db3 Bb3 G4 Bb4
+  m7 28.5: E4 [Db3 Bb3 Bb4]
+  m8 29: C3 C4 F4 Ab4
+  m8 29.5: Bb2 [C4 F4 Ab4]
+  m8 30: C3 Bb3 E4 G4
+  m8 30.5: Ab3 [C3 E4 G4]
+  m8 31: F2 Ab3 C4 F4
+  m8 32: F3 Ab3 C4 F4
+  m8 32.5: Eb3 G3 [C4 F4]
+  m9 33: D3 F3 F4 Bb4
+  m9 33.5: C3 [F3 F4 Bb4]
+  m9 34: Bb2 Bb3 Eb4 Bb4
+  m9 34.5: D4 [Bb2 Bb3 Bb4]
+  m9 35: Eb3 Bb3 Eb4 G4
+  m9 35.5: F4 [Eb3 Bb3 G4]
+  m9 36: D3 Eb4 G4 C5   (last onset heard by the judging point)

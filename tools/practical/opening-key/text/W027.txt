@@ -1,0 +1,12 @@
+W027: textbooks-rimsky-korsakov-nicolai-practical-manual-of-harmony-14b, measure 1, time 2 (quarter notes from the start)
+judging point: time 26 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: C: V43/vi
+chord to judge: V64 in a (A minor), as a Roman numeral
+
+--- expert (main)
+m1          0.00   C: I [CM]
+m1          2.00   C: V43/vi [EMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m1 0: C4 E4 G4 C5
+  m1 2: B3 E4 G#4 D5   <== the moment
+  m2 4: A3 E4 A4 C5   (last onset heard by the judging point)

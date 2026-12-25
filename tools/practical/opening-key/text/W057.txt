@@ -1,0 +1,161 @@
+W057: piano-sonatas-beethoven-ludwig-van-op053-1, measure 191, time 763.5 (quarter notes from the start)
+judging point: time 787.5 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: a: V
+chord to judge: V/vi in C (C major), as a Roman numeral
+
+THE BEGINNING OF THE PIECE, its first 8 bars
+--- expert (main)
+m1          0.00   C: I [CM]
+m2          7.00   G: V2 [DMm7]
+m3          8.00   G: I6 [GM]
+m5         16.00   Bb: I [BbM]
+m6         23.00   F: V2 [CMm7]
+m7         24.00   F: I6 [FM]
+m8         28.00   F: i6 [Fm]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m1 0: C2
+  m1 0.5: C2 G2 C3 E3
+  m1 1: C2 G2 C3 E3
+  m1 1.5: C2 G2 C3 E3
+  m1 2: C2 G2 C3 E3
+  m1 2.5: C2 G2 C3 E3
+  m1 3: C2 G2 C3 E3
+  m1 3.5: C2 G2 C3 E3
+  m2 4: C2 G2 C3 E3
+  m2 4.5: C2 G2 C3 E3
+  m2 5: C2 G2 C3 E3
+  m2 5.5: C2 G2 C3 E3
+  m2 6: C2 G2 C3 E3
+  m2 6.5: C2 G2 C3 E3
+  m2 7: C2 A2 D3 F#3
+  m2 7.5: C2 A2 D3 F#3
+  m3 8: B1 G2 D3 G3
+  m3 8.5: B1 G2 [D3 G3]
+  m3 9: B1 G2 [D3 G3]
+  m3 9.5: B1 G2 B3
+  m3 9.75: A3 [B1 G2]
+  m3 10: B1 G2 G3
+  m3 10.5: B1 G2
+  m3 11: B1 G2
+  m3 11.5: B1 G2
+  m4 12: B1 G2 D6
+  m4 12.5: B1 G2 [D6]
+  m4 13: B1 G2 [D6]
+  m4 13.25: C6 [B1 G2]
+  m4 13.5: B1 G2 B5
+  m4 13.75: A5 [B1 G2]
+  m4 14: B1 G2 G5
+  m4 14.5: B1 G2 [G5]
+  m4 15: B1 G2
+  m4 15.5: B1 G2
+  m5 16: Bb1 F2 Bb2 D3
+  m5 16.5: Bb1 F2 Bb2 D3
+  m5 17: Bb1 F2 Bb2 D3
+  m5 17.5: Bb1 F2 Bb2 D3
+  m5 18: Bb1 F2 Bb2 D3
+  m5 18.5: Bb1 F2 Bb2 D3
+  m5 19: Bb1 F2 Bb2 D3
+  m5 19.5: Bb1 F2 Bb2 D3
+  m6 20: Bb1 F2 Bb2 D3
+  m6 20.5: Bb1 F2 Bb2 D3
+  m6 21: Bb1 F2 Bb2 D3
+  m6 21.5: Bb1 F2 Bb2 D3
+  m6 22: Bb1 F2 Bb2 D3
+  m6 22.5: Bb1 F2 Bb2 D3
+  m6 23: Bb1 G2 C3 E3
+  m6 23.5: Bb1 G2 C3 E3
+  m7 24: A1 F2 C3 F3
+  m7 24.5: A1 F2 [C3 F3]
+  m7 25: A1 F2 [C3 F3]
+  m7 25.5: A1 F2 A3
+  m7 25.75: G3 [A1 F2]
+  m7 26: A1 F2 F3
+  m7 26.5: A1 F2
+  m7 27: A1 F2
+  m7 27.5: A1 F2
+  m8 28: Ab1 F2 C6
+  m8 28.5: Ab1 F2 [C6]
+  m8 29: Ab1 F2 [C6]
+  m8 29.25: Bb5 [Ab1 F2]
+  m8 29.5: Ab1 F2 Ab5
+  m8 29.75: G5 [Ab1 F2]
+  m8 30: Ab1 F2 F5
+  m8 30.5: Ab1 F2 [F5]
+  m8 31: Ab1 F2
+  m8 31.5: Ab1 F2
+
+THE MUSIC AROUND THE MOMENT
+--- expert (main)
+m190      756.00   a: V [EM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m189 755.5: C4 A5
+  m189 755.75: E4 E5
+  m190 756: E3 G#3 B3 E4 E6
+  m190 756.25: B5 [E3 G#3 B3 E4]
+  m190 756.5: G#5 [E3 G#3 B3 E4]
+  m190 756.75: E5 [E3 G#3 B3 E4]
+  m190 757: B5
+  m190 757.25: G#5
+  m190 757.5: E5
+  m190 757.75: B4
+  m190 758: G#5
+  m190 758.25: E5
+  m190 758.5: B4
+  m190 758.75: G#4
+  m190 759: E5
+  m190 759.25: B4
+  m190 759.5: G#4
+  m190 759.75: E4
+  m191 760: B4
+  m191 760.25: G#4
+  m191 760.5: E4
+  m191 760.75: B3
+  m191 761: G#4
+  m191 761.25: E4
+  m191 761.5: B3
+  m191 761.75: G#3
+  m191 762: E4
+  m191 762.25: B3
+  m191 762.5: G#3
+  m191 762.75: E3
+  m191 763: E2
+  m191 763.25: G#2
+  m191 763.5: B2   <== the moment
+  m191 763.75: E3
+  m192 764: E2
+  m192 764.5: E3
+  m192 765: F#2
+  m192 765.5: F#3
+  m192 766: G#2 E5
+  m192 766.5: G#3 E4
+  m192 767: F#5
+  m192 767.5: F#4
+  m193 768: G#2 G#5
+  m193 768.5: G#3 G#4
+  m193 769: A2
+  m193 769.5: A3
+  m193 770: B2 G#5
+  m193 770.5: B3 G#4
+  m193 771: A5
+  m193 771.5: A4
+  m194 772: B5
+  m194 772.5: B4
+  m194 773: C#6
+  m194 773.5: C#5
+  m194 774: B2 D6
+  m194 774.5: B3 D5
+  m194 775: C#3 D6
+  m194 775.5: C#4 E5
+  m195 776: D3 D6
+  m195 776.5: D4 F#5
+  m195 777: E3 D6
+  m195 777.5: E4 G#5
+  m195 778: F#3 D6
+  m195 778.5: F#4 A5
+  m195 779: G#3 D6
+  m195 779.5: G#4 B5
+  m196 780: A3 C#4 E4 A4 C#5 E5 A5 C#6
+  m196 782: E3 G#3 B3 E4 B4 E5 G#5 B5
+  m196 783: F#3 A3 C#4 F#4 A4 C#5 F#5 A5
+  m197 784: C#3 E#3 G#3 C#4 G#4 B4 E#5 G#5
+  m197 786: D3 F#3 D4 F#4 A4 D5 F#5   (last onset heard by the judging point)

@@ -1,0 +1,131 @@
+W064: piano-sonatas-beethoven-ludwig-van-op106-hammerklavier-1, measure 20, time 79.5 (quarter notes from the start)
+judging point: time 103.5 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Bb: I64
+chord to judge: V65/IV in Bb (B-flat major), as a Roman numeral
+
+THE BEGINNING OF THE PIECE, its first 8 bars
+--- expert (main)
+m0          0.00   Bb: I [BbM]
+m5         17.50   Bb: viiø7/V [Edm7]
+m5         18.50   Bb: V [FM]
+m5         19.50   Bb: viio7/ii [Bdd7]
+m6         20.50   Bb: ii [Cm]
+m6         21.50   Bb: viio7/vi [F#dd7]
+m6         22.50   Bb: vi [Gm]
+m6         23.50   Bb: IV [EbM]
+m7         24.50   Bb: I6 [BbM]
+m7         25.50   Bb: i6 [Bbm]
+m7         26.50   Bb: ii [Cm]
+m7         27.50   Bb: V [FM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m0 0: Bb1
+  m1 0.5: F3 Bb3 D4
+  m1 2: F3 Bb3 D4 D5 F5 Bb5 D6
+  m1 2.5: F3 Bb3 D4 D5 F5 Bb5 D6
+  m1 3.5: F3 Bb3 D4 D5 F5 Bb5 Eb6
+  m1 4: F3 Bb3 D4 D5 F5 Bb5 D6
+  m2 4.5: F3 Bb3 D4 D5 F5 Bb5 D6
+  m2 5.5: D3 F3 Bb3 Bb4 D5 F5 Bb5
+  m2 8: Bb1
+  m3 8.5: F3 Bb3 D4 F4
+  m3 10: F3 Bb3 D4 F4 F5 Bb5 D6 F6
+  m3 10.5: F3 Bb3 D4 F4 F5 Bb5 D6 F6
+  m3 11.5: F3 Bb3 D4 F4 F5 Bb5 D6 G6
+  m3 12: F3 Bb3 D4 F4 F5 Bb5 D6 F6
+  m4 12.5: F3 Bb3 D4 F4 F5 Bb5 D6 F6
+  m4 13.5: F3 Bb3 D4 D5 F5 Bb5 D6
+  m4 15.5: Bb4
+  m4 16: C5
+  m5 16.5: D5
+  m5 17.5: E4 G4 [D5]
+  m5 18.5: F4 A4 C5
+  m5 19.5: B3 Ab4 C5
+  m5 20: D5 [B3 Ab4]
+  m6 20.5: C4 G4 Eb5
+  m6 21.5: F#3 A4 [Eb5]
+  m6 22.5: G3 Bb4 D5
+  m6 23.5: Eb3 G4 D5
+  m6 24: Eb5 [Eb3 G4]
+  m7 24.5: D3 F4 F5
+  m7 25.5: Db3 Bb4 [F5]
+  m7 26: G5 [Db3 Bb4]
+  m7 26.5: C3 G4 F5
+  m7 27: Eb5 [C3 G4]
+  m7 27.5: F2 A4 [Eb5]
+  m7 28: F5 [F2 A4]
+
+THE MUSIC AROUND THE MOMENT
+--- expert (main)
+m18        71.50   Bb: ii65 [Cmm7]
+m19        72.50   Bb: IV6 [EbM]
+m19        74.50   Bb: ii65 [Cmm7]
+m20        76.50   Bb: IV6 [EbM]
+m20        77.50   Bb: viio65/iii [C#dd7]
+m20        78.50   Bb: iv6 [Ebm]
+m20        79.50   Bb: I64 [BbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m18 71.5: C5 Eb5 C6
+  m18 72: Eb3 Bb3 C4 [C5 Eb5 C6]
+  m19 72.5: Bb1 Bb2 Eb5 G5 Eb6
+  m19 73: G3 Bb3 Eb4 [Eb5 G5 Eb6]
+  m19 73.5: G3 Bb3 Eb4 [Eb5 G5 Eb6]
+  m19 74: G3 Bb3 Eb4 [Eb5 G5 Eb6]
+  m19 74.5: C5 Eb5 C6
+  m19 75: Eb3 Bb3 C4 [C5 Eb5 C6]
+  m19 75.5: Eb3 Bb3 C4 [C5 Eb5 C6]
+  m19 76: Eb3 Bb3 C4 [C5 Eb5 C6]
+  m20 76.5: Eb5 G5 Eb6
+  m20 77: G3 Bb3 Eb4 [Eb5 G5 Eb6]
+  m20 77.5: C#5 E5 C#6
+  m20 78: E3 Bb3 C#4 [C#5 E5 C#6]
+  m20 78.5: Eb5 Gb5 Eb6
+  m20 79: Gb3 Bb3 Eb4 [Eb5 Gb5 Eb6]
+  m20 79.5: D5 F5 D6   <== the moment
+  m20 80: F3 Bb3 D4 [D5 F5 D6]
+  m21 80.5: Bb1 Bb2 F5 Ab5 F6
+  m21 81: Ab3 Bb3 F4 [F5 Ab5 F6]
+  m21 81.5: Ab3 Bb3 F4 [F5 Ab5 F6]
+  m21 82: Ab3 Bb3 F4 [F5 Ab5 F6]
+  m21 82.5: D5 F5 D6
+  m21 83: F3 Bb3 D4 [D5 F5 D6]
+  m21 83.5: F3 Bb3 D4 [D5 F5 D6]
+  m21 84: F3 Bb3 D4 [D5 F5 D6]
+  m22 84.5: F5 Ab5 F6
+  m22 85: Ab3 Bb3 F4 [F5 Ab5 F6]
+  m22 85.5: D5 F#5 D6
+  m22 86: F#3 Bb3 D4 [D5 F#5 D6]
+  m22 86.5: F5 Ab5 F6
+  m22 87: Ab3 Bb3 F4 [F5 Ab5 F6]
+  m22 87.5: Eb5 G5 Eb6
+  m22 88: G3 Bb3 Eb4 [Eb5 G5 Eb6]
+  m23 88.5: Bb1 Bb2 G5 Bb5 G6
+  m23 89: Bb3 Eb4 G4 [G5 Bb5 G6]
+  m23 89.5: Bb3 Eb4 G4 [G5 Bb5 G6]
+  m23 90: Bb3 Eb4 G4 [G5 Bb5 G6]
+  m23 90.5: Eb5 G5 Bb5 Eb6
+  m23 91: G3 Bb3 Eb4 [Eb5 G5 Bb5 Eb6]
+  m23 91.5: G3 Bb3 Eb4 [Eb5 G5 Bb5 Eb6]
+  m23 92: G3 Bb3 Eb4 [Eb5 G5 Bb5 Eb6]
+  m24 92.5: G5 Bb5 G6
+  m24 93: Bb3 Eb4 G4 [G5 Bb5 G6]
+  m24 93.5: E5 Bb5 E6
+  m24 94: Bb3 C#4 E4 [E5 Bb5 E6]
+  m24 94.5: Gb5 Bb5 Gb6
+  m24 95: Bb3 Eb4 Gb4 [Gb5 Bb5 Gb6]
+  m24 95.5: F5 Bb5 F6
+  m24 96: Bb3 D4 F4 [F5 Bb5 F6]
+  m25 96.5: Ab5 Bb5 Ab6
+  m25 97: Bb3 F4 Ab4 [Ab5 Bb5 Ab6]
+  m25 97.5: F#5 Bb5 F#6
+  m25 98: Bb3 D4 F#4 [F#5 Bb5 F#6]
+  m25 98.5: Ab5 Bb5 Ab6
+  m25 99: Bb3 F4 Ab4 [Ab5 Bb5 Ab6]
+  m25 99.5: G5 Bb5 G6
+  m25 100: Bb3 Eb4 G4 [G5 Bb5 G6]
+  m26 100.5: Bb5 Eb6 G6 Bb6
+  m26 101: Bb3 C4 Eb4 G4 [Bb5 Eb6 G6 Bb6]
+  m26 101.5: G#5 G#6
+  m26 102: Bb3 C4 Eb4 G#4 [G#5 G#6]
+  m26 102.5: Bb5 Bb6
+  m26 103: Bb3 C4 Eb4 Bb4 [Bb5 Bb6]
+  m26 103.5: A5 A6   (last onset heard by the judging point)

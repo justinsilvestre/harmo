@@ -1,0 +1,127 @@
+W021: openscore-liedercorpus-coleridge-taylor-samuel-6-sorrow-songs-op-57-3-oh-roses-for-the-flush-of-youth, measure 22, time 42.5 (quarter notes from the start)
+judging point: time 66.5 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Ab: V/V
+chord to judge: V7/V in Ab (A-flat major), as a Roman numeral
+
+THE BEGINNING OF THE PIECE, its first 8 bars
+--- expert (main)
+m1          0.00   f: i [Fm]
+m5          8.00   f: III [AbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m1 0: Ab4 C5
+  m1 1: G4 Bb4
+  m1 1.33333: F4 Ab4
+  m1 1.66667: G4 Bb4
+  m2 2: Ab4 C5
+  m2 3: G4 Bb4
+  m2 3.33333: F4 Ab4 [G4 Bb4]
+  m2 3.66667: G4 Bb4
+  m3 4: Ab4 C5
+  m3 4.5: F2 C3 Ab3 [Ab4 C5]
+  m3 5.5: F2 C3 Ab3 [Ab4 C5]
+  m4 6: F2 C3 Ab3 [Ab4 C5]
+  m4 6.5: F2 C3 Ab3 [Ab4 C5]
+  m4 7.5: F2 C3 Ab3
+  m5 8: Ab4 C5
+  m5 9: G4 Bb4
+  m5 9.33333: F4 Ab4
+  m5 9.66667: G4 Bb4 [F4 Ab4]
+  m6 10: Ab4 C5
+  m6 11: G4 Bb4
+  m6 11.3333: F4 Ab4
+  m6 11.6667: G4 Bb4 [F4 Ab4]
+  m7 12: Ab4 C5
+  m7 12.5: Ab2 Eb3 C4 [Ab4 C5]
+  m7 13.5: Ab2 Eb3 C4 [Ab4 C5]
+  m8 14: Ab2 Eb3 C4 [Ab4 C5]
+  m8 14.5: Ab2 Eb3 C4 [Ab4 C5]
+  m8 15: C5 [Ab2 Eb3 C4]
+  m8 15.5: Ab2 Eb3 C4 [C5]
+
+THE MUSIC AROUND THE MOMENT
+--- expert (main)
+m19        36.00   f: V7 [CMm7]
+m21        40.00   Ab: I6 [AbM]
+m22        42.00   Ab: V/V [BbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m18 34.5: Bb2 F3 [Eb4 G4 Bb4]
+  m18 34.6667: F4 Ab4 [Bb2 F3 Eb4 G4 Bb4]
+  m18 35: G4 Bb4 F5 [Bb2 F3]
+  m18 35.3333: Ab4 C5 [Bb2 F3 F5]
+  m18 35.5: Bb2 F3 [Ab4 C5 F5]
+  m18 35.6667: Bb4 Db5 [Bb2 F3 Ab4 C5 F5]
+  m19 36: C2 C3 Ab4 C5 E5
+  m19 36.5: G3 Bb3 E4 [Ab4 C5 E5]
+  m19 37: G4 Bb4 [G3 Bb3 E4 E5]
+  m19 37.3333: Ab4 [G3 Bb3 E4 E5]
+  m19 37.5: G3 Bb3 E4 [Ab4 E5]
+  m19 37.6667: Bb4 [G3 Bb3 E4 Ab4 E5]
+  m20 38: Ab4 C5 [E5]
+  m20 38.5: G3 Bb3 E4 [Ab4 C5 E5]
+  m20 39: G4 Bb4 [G3 Bb3 E4]
+  m20 39.3333: Ab4 [G3 Bb3 E4]
+  m20 39.5: G3 Bb3 E4 E5 [Ab4]
+  m20 39.6667: Bb4 [G3 Bb3 E4 Ab4 E5]
+  m21 40: C3 Ab3 Eb4 Ab4 C5 Eb5
+  m21 40.5: C3 Ab3 Eb4 [Ab4 C5 Eb5]
+  m21 41: G4 Bb4 [C3 Ab3 Eb4 Eb5]
+  m21 41.3333: Ab4 [C3 Ab3 Eb4 Eb5]
+  m21 41.5: C3 Ab3 Eb4 C5 [Ab4]
+  m21 41.6667: Bb4 [C3 Ab3 Eb4 Ab4 C5]
+  m22 42: Bb2 F3 Ab4 C5 Eb5
+  m22 42.5: Bb2 F3 F4 Ab4 [Eb5]   <== the moment
+  m22 43: Ab4 C5 [Bb2 F3 Eb5]
+  m22 43.5: Bb2 F3 D5 [Ab4 C5]
+  m23 44: Eb2 Bb2 Eb3 G4 Bb4 Db5
+  m23 44.5: Eb3 Bb3 Db4 G4 [G4 Bb4]
+  m23 45: F#4 Bb4 Db5 [Eb3 Bb3 Db4]
+  m23 45.3333: Ab4 C5 [Eb3 Bb3 Db4 F#4]
+  m23 45.5: Eb3 Bb3 Db4 G4 [Ab4 C5]
+  m23 45.6667: Bb4 Db5 [Eb3 Bb3 Db4 G4 Ab4 C5]
+  m24 46: Ab2 Eb3 C4 Gb4 Bb4 C5
+  m24 46.5: Ab2 Eb3 C4 [Gb4 Bb4 C5]
+  m24 47: Ab4 C5 [Ab2 Eb3 C4]
+  m24 47.3333: Bb4 Db5 [Ab2 Eb3 C4]
+  m24 47.5: Ab2 Eb3 C4 C5 [Bb4 Db5]
+  m24 47.6667: C5 Eb5 [Ab2 Eb3 C4 Bb4 C5 Db5]
+  m25 48: Db2 Db3 Bb4 G5
+  m25 48.5: Db3 Ab3 Db4 [Bb4 G5]
+  m25 49: Ab4 F5 [Db3 Ab3 Db4]
+  m25 49.3333: G4 Eb5 [Db3 Ab3 Db4 Ab4]
+  m25 49.5: Db3 Ab3 Db4 G4 [G4 Eb5]
+  m25 49.6667: F4 Db5 [Db3 Ab3 Db4 G4 Eb5]
+  m26 50: Bb2 F3 Bb3 Eb4 F4 C5
+  m26 50.5: Bb2 F3 Bb3 [Eb4 F4 C5]
+  m26 51: Db4 F4 Bb4 [Bb2 F3 Bb3 F4]
+  m26 51.3333: C4 Ab4 [Bb2 F3 Bb3 F4]
+  m26 51.5: Bb2 F3 Bb3 Eb4 [C4 Ab4]
+  m26 51.6667: Bb3 G4 [Bb2 F3 Bb3 C4 Eb4 Ab4]
+  m27 52: F2 C3 Ab3 C4 F4
+  m27 52.5: F2 C3 [Ab3 C4 F4]
+  m27 53: G3 Bb3 [F2 C3 C4 F4]
+  m27 53.3333: F3 Ab3 [F2 C3 C4 F4]
+  m27 53.5: F2 C3 [F3 Ab3 C4 F4]
+  m27 53.6667: G3 Bb3 [F2 C3 F3 Ab3 C4 F4]
+  m28 54: F2 C3 Ab3 C4 [C4 F4]
+  m28 54.5: F2 C3 C4 F4 [C4 F4]
+  m28 55: F4 Ab4 [F2 C3]
+  m28 55.5: F2 C3 Ab4 C5
+  m29 56: Ab4 C5
+  m29 57: G4 Bb4
+  m29 57.3333: F4 Ab4
+  m29 57.6667: G4 Bb4 [F4 Ab4]
+  m30 58: Ab4 C5
+  m30 59: G4 Bb4
+  m30 59.3333: F4 Ab4
+  m30 59.6667: G4 Bb4 [F4 Ab4]
+  m31 60: Ab4 C5
+  m31 60.5: F2 C3 Ab3 [Ab4 C5]
+  m31 61.5: F2 C3 Ab3 [Ab4 C5]
+  m32 62: F2 C3 Ab3 [Ab4 C5]
+  m32 62.5: F2 C3 Ab3 [Ab4 C5]
+  m32 63.5: F2 C3 Ab3
+  m33 64: Ab4 C5
+  m33 65: G4 Bb4
+  m33 65.3333: F4 Ab4
+  m33 65.6667: G4 Bb4
+  m34 66: Ab4 C5   (last onset heard by the judging point)

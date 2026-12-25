@@ -1,0 +1,110 @@
+W061: openscore-liedercorpus-hensel-fanny-mendelssohn-5-lieder-op-10-2-vorwurf, measure 14, time 54 (quarter notes from the start)
+judging point: time 78 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: c#: VI6
+chord to judge: VI6 in g# (G-sharp minor), as a Roman numeral
+
+THE BEGINNING OF THE PIECE, its first 8 bars
+--- expert (main)
+m1          0.00   g#: i [G#m]
+m3          8.00   c#: i [C#m]
+m3         11.00   c#: viio43 [B#dd7]
+m4         12.00   c#: i6 [C#m]
+m4         13.00   c#: viio43/VI [G#dd7]
+m4         14.00   c#: VI6 [AM]
+m4         15.00   c#: viio43/iv [E#dd7]
+m5         16.00   c#: iv6 [F#m]
+m5         19.00   c#: It6 [F##It+6]
+m6         20.00   c#: V [G#M]
+m7         24.00   c#: i [C#m]
+m7         25.00   E: viio65/V [A#dd7]
+m7         26.00   E: V7 [BMm7]
+m8         28.00   E: I [EM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m1 0: G#2 G#3
+  m1 1: D#3 D#4
+  m1 2: B3 B4
+  m1 3: A#3 A#4
+  m2 4: G#3 G#4
+  m2 5: F#3 F#4
+  m2 6: E3 E4
+  m2 7: D#3 D#4 G#4
+  m3 8: C#3 C#4 E5
+  m3 9: G#3 G#4 [E5]
+  m3 10: G#4 E5
+  m3 11: F#4 A4 B#4 D#5
+  m4 12: E4 G#4 C#5
+  m4 13: D4 F4 G#4 B4
+  m4 14: C#4 E4 A4
+  m4 15: B3 D4 E#4 G#4
+  m5 16: A3 C#4 F#4
+  m5 17: E5 [A3 C#4 F#4]
+  m5 18: A2 C#4 F##4 [E5]
+  m5 19: D#5 [A2 C#4 F##4]
+  m5 19.5: C#5 [A2 C#4 F##4]
+  m6 20: G#2 G#3 D#4 G#4 B#4
+  m6 21: G#3 B#3 [G#2 G#3]
+  m6 22: B#3 D#4
+  m6 23: B#2 B#3 D#4 G#4
+  m7 24: C#3 C#4 E4 A4
+  m7 25: G3 A#4 [C#3 E4]
+  m7 26: B2 F#3 D#4 A4 C#5
+  m7 27: B3 F#4 A4 [B2 D#4 C#5]
+  m7 27.5: A4 [B2 B3 D#4 F#4 A4]
+  m8 28: E3 B3 E4 G#4
+  m8 29: G#3 B3 E4 [E3]
+  m8 30: B3 E4 G#4
+  m8 31: G#3 E4 B4
+
+THE MUSIC AROUND THE MOMENT
+--- expert (main)
+m12        46.00   c#: viio7/V [F##dd7]
+m13        48.00   c#: V7 [G#Mm7]
+m14        52.00   c#: VI6 [AM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m12 46: F##2 F##3 C#4 E4 A#4 E5
+  m12 47.5: C#5 [F##2 F##3 C#4 E4 A#4]
+  m13 48: G#2 G#3 G#4 B#4
+  m13 48.5: B#3 D#4 [G#2 G#3 B#4]
+  m13 49: B#3 D#4 [G#2 G#3]
+  m13 49.5: B#3 D#4 [G#2 G#3]
+  m13 50: D#4 F#4 [G#2 G#3]
+  m13 51: C#4 E4 G#4 [G#2 G#3]
+  m14 52: G#2 G#3 A4
+  m14 52.5: C#4 E4 [G#2 G#3 A4]
+  m14 53: C#4 E4 [G#2 G#3 A4]
+  m14 53.5: C#4 E4 [G#2 G#3 A4]
+  m14 54: E4 G#4 [G#2 G#3]   <== the moment
+  m14 55: D#4 F#4 A#4 [G#2 G#3]
+  m15 56: G#2 G#3 B4
+  m15 56.5: D#4 F#4 [G#2 G#3 B4]
+  m15 57: D#4 F#4 [G#2 G#3 B4]
+  m15 57.5: D#4 F#4 [G#2 G#3 B4]
+  m15 58: F#4 A4 [G#2 G#3 B4]
+  m15 59: E4 G#4 B#4 [G#2 G#3]
+  m15 59.5: D#4 F#4 [G#2 G#3 B#4]
+  m16 60: A2 A3 C#4 E4 F##4 C#5
+  m16 61.5: C#5 [A2 A3 C#4 E4 F##4 C#5]
+  m16 62: D#5 [A2 A3 C#4 E4 F##4 C#5]
+  m16 62.5: C#5 [A2 A3 C#4 E4 F##4 C#5]
+  m16 63: B4 [A2 A3 C#4 E4 F##4 C#5]
+  m16 63.5: A4 [A2 A3 C#4 E4 F##4 C#5]
+  m17 64: G#4
+  m17 65: A#2 A#3 C#4 E4 F##4
+  m17 66: A#2 A#3 C#4 E4 F##4 [F##4]
+  m17 67: A#2 A#3 C#4 E4 F##4
+  m18 68: B2 B3 D#4 G#4 D#5
+  m18 69.5: D#5 [B2 B3 D#4 G#4 D#5]
+  m18 70: E5 [B2 B3 D#4 G#4 D#5]
+  m18 70.5: D#5 [B2 B3 D#4 G#4 D#5]
+  m18 71: C#5 [B2 B3 D#4 G#4 D#5]
+  m18 71.5: B4 [B2 B3 D#4 G#4 D#5]
+  m19 72: A#4
+  m19 73: B2 F#3 B3 D#4 A4
+  m19 74: B2 F#3 B3 D#4 A4 [A4]
+  m19 75: B2 F#3 B3 D#4 A4
+  m19 75.5: G#4 [B2 F#3 B3 D#4 A4]
+  m20 76: E2 E3 G#4
+  m20 76.5: B3 E4 [E2 E3 G#4]
+  m20 77: E4 G#4 [E2 E3]
+  m20 77.5: G#4 B4 [E2 E3]
+  m20 78: E3 B3 E4 G#4 D5   (last onset heard by the judging point)

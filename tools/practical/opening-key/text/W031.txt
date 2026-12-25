@@ -1,0 +1,133 @@
+W031: openscore-liedercorpus-lang-josephine-6-lieder-op-12-3-abermals-am-see, measure 106, time 317 (quarter notes from the start)
+judging point: time 341 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: B: iv
+chord to judge: iiø65 in B (B major), as a Roman numeral
+
+THE BEGINNING OF THE PIECE, its first 8 bars
+--- expert (main)
+m1          0.00   B: iv [Em]
+m3          6.00   B: V7 [F#Mm7]
+m4          9.00   B: I [BM]
+m5         12.00   B: iv [Em]
+m7         18.00   B: V7 [F#Mm7]
+m8         21.00   B: I [BM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m1 0: E3 G4 B5
+  m1 0.5: B4 [E3 G4 B5]
+  m1 1: E4 G5 [E3]
+  m1 1.5: B4 [E3 E4 G5]
+  m1 2: B3 E5 [E3]
+  m1 2.5: B4 [E3 B3 E5]
+  m2 3: E3 G4 B5
+  m2 3.5: B4 [E3 G4 B5]
+  m2 4: E4 G5 [E3]
+  m2 4.5: B4 [E3 E4 G5]
+  m2 5: B3 E5 [E3]
+  m2 5.5: B4 [E3 B3 E5]
+  m3 6: F#2 A#3 C#5
+  m3 6.5: F#4 [F#2 A#3 C#5]
+  m3 7: G#3 B4 [F#2]
+  m3 7.5: F#4 [F#2 G#3 B4]
+  m3 8: A#3 C#5 [F#2]
+  m3 8.5: F#4 [F#2 A#3 C#5]
+  m4 9: B2 B3 D#5
+  m4 9.5: F#4 [B2 B3 D#5]
+  m4 10: F#3 B4 [B2]
+  m4 10.5: F#4 [B2 F#3 B4]
+  m4 11: D#4 F#5 [B2]
+  m4 11.5: F#4 [B2 D#4 F#5]
+  m5 12: E3 G4 B5
+  m5 12.5: B4 [E3 G4 B5]
+  m5 13: E4 G5 [E3]
+  m5 13.5: B4 [E3 E4 G5]
+  m5 14: B3 E5 [E3]
+  m5 14.5: B4 [E3 B3 E5]
+  m6 15: E3 G4 B5
+  m6 15.5: B4 [E3 G4 B5]
+  m6 16: E4 G5 [E3]
+  m6 16.5: B4 [E3 E4 G5]
+  m6 17: B3 E5 [E3]
+  m6 17.5: B4 [E3 B3 E5]
+  m7 18: F#2 A#3 C#5
+  m7 18.5: F#4 [F#2 A#3 C#5]
+  m7 19: G#3 B4 [F#2]
+  m7 19.5: F#4 [F#2 G#3 B4]
+  m7 20: A#3 C#5 [F#2]
+  m7 20.5: F#4 [F#2 A#3 C#5]
+  m8 21: B2 B3 D#5
+  m8 21.5: F#4 [B2 B3 D#5]
+  m8 22: F#3 B4 [B2]
+  m8 22.5: F#4 [B2 F#3 B4]
+  m8 23: D#4 F#5 [B2]
+  m8 23.5: F#4 [B2 D#4 F#5]
+
+THE MUSIC AROUND THE MOMENT
+--- expert (main)
+m104      309.00   B: I [BM]
+m105      312.00   B: iv [Em]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m104 309: B1 B4 D#5 B5
+  m104 309.5: B4 [B1 B4]
+  m104 310: F#2 B4 D#5 F#5
+  m104 310.5: F#4 [F#2 D#5]
+  m104 311: B2 F#4 D#5 F#5
+  m104 311.5: D#4 [B2 F#5]
+  m105 312: E2 E5 G5 B5
+  m105 312.5: B4 [E2 G5]
+  m105 313: B2 B4 G5 [G5]
+  m105 313.5: G4 [B2 G5]
+  m105 314: E3 G4 E5 [G5]
+  m105 314.5: E4 [E3 G5]
+  m106 315: E2 B4 G5 [G5]
+  m106 315.5: G4 [E2 G5]
+  m106 316: B2 G4 E5 [G5]
+  m106 316.5: E4 [B2 G5]
+  m106 317: E3 E4 B4   <== the moment
+  m106 317.5: B3 [E3]
+  m107 318: E3 C#5
+  m107 318.5: A#4 [E3 C#5]
+  m107 319: F#3 F#4 [C#5]
+  m107 319.5: C#4 [F#3 C#5]
+  m107 320: A#3 A#4 [C#5]
+  m107 320.5: F#4 [A#3 C#5]
+  m108 321: D#3 D#5
+  m108 321.5: G#4 [D#3 D#5]
+  m108 322: G#3 F#4 [D#5]
+  m108 322.5: D#4 [G#3 D#5]
+  m108 323: B#3 G#4 D#5 [D#5]
+  m108 323.5: F#4 [B#3 D#5]
+  m109 324: C#3 F#5
+  m109 324.5: D#5 [C#3 F#5]
+  m109 325: G#3 G#4 [C#3 F#5]
+  m109 325.5: F#4 [C#3 G#3 F#5]
+  m109 326: B#3 D#5 [C#3 F#5]
+  m109 326.5: G#4 [C#3 B#3 F#5]
+  m110 327: C#4 E5 [C#3]
+  m110 327.5: C#5 [C#3 C#4 E5]
+  m110 328: G#3 G#4 [C#3 E5]
+  m110 328.5: E4 [C#3 G#3 E5]
+  m110 329: D#3 B4 D#5
+  m110 329.5: G#4 [D#3 D#5]
+  m111 330: E3 D#4 D#5
+  m111 330.5: B4 [E3 D#5]
+  m111 331: G#3 G#4 [E3 D#5]
+  m111 331.5: D#4 [E3 G#3 D#5]
+  m111 332: G#3 B4 [E3 D#5]
+  m111 332.5: G#4 [E3 G#3 D#5]
+  m112 333: E3 D#4 [D#5]
+  m112 333.5: B4 [E3 D#5]
+  m112 334: G#3 G#4 [E3 D#5]
+  m112 334.5: D#4 [E3 G#3 D#5]
+  m112 335: G#3 B4 [E3 D#5]
+  m112 335.5: G#4 [E3 G#3 D#5]
+  m113 336: E3 C#4 C#5
+  m113 336.5: G#4 [E3 C#5]
+  m113 337: G#3 E4 [E3 C#5]
+  m113 337.5: C#4 [E3 G#3 C#5]
+  m113 338: G#3 G#4 [E3 C#5]
+  m113 338.5: E4 [E3 G#3 C#5]
+  m114 339: E#3 B3 B4
+  m114 339.5: G#4 [E#3 B4]
+  m114 340: G#3 C#4 [E#3 B4]
+  m114 340.5: B3 [E#3 G#3 B4]
+  m114 341: G#3 G#4 [E#3 B4]   (last onset heard by the judging point)

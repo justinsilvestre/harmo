@@ -1,0 +1,17 @@
+W052: textbooks-reger-max-modulation-15, measure 1, time 3 (quarter notes from the start)
+judging point: time 27 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Eb: V
+chord to judge: VII64 in f (F minor), as a Roman numeral
+
+--- expert (main)
+m1          0.00   C: I [CM]
+m1          1.00   Eb: ii6 [Fm]
+m1          2.00   Eb: I64 [EbM]
+m1          3.00   Eb: V [BbM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m1 0: C3 G3 E4 C5
+  m1 1: Ab2 C4 F4 F5
+  m1 2: Bb2 Bb3 G4 Eb5
+  m1 3: F4 [Bb2 Bb3 Eb5]   <== the moment
+  m1 3.5: D5 [Bb2 Bb3 F4]
+  m2 4: Eb3 G4 Eb5 [Bb3]   (last onset heard by the judging point)

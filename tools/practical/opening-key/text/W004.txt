@@ -1,0 +1,73 @@
+W004: piano-sonatas-beethoven-ludwig-van-op090-1, measure 156, time 466 (quarter notes from the start)
+judging point: time 490 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: e: i
+chord to judge: vi in G (G major), as a Roman numeral
+
+THE BEGINNING OF THE PIECE, its first 8 bars
+--- expert (main)
+m0          0.00   e: i [Em]
+m2          4.00   e: V/III [DM]
+m3          7.00   G: V2 [DMm7]
+m4         10.00   G: I [GM]
+m6         16.00   G: V/iii [F#M]
+m7         19.00   b: V2 [F#Mm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m0 0: E2 E3 G3 B3 E4 G4
+  m1 1: E2 E3 G3 B3 E4 G4
+  m1 2.5: F#4 [E2 E3 G3 B3 E4]
+  m1 3: E2 E3 G3 E4
+  m2 4: D2 D3 A3 F#4 A4
+  m2 6: D4 F#4 A4
+  m3 7: C4 D4 F#4 A4
+  m3 8.5: B3 D4 G4
+  m3 9: A3 C4 F#4 A4
+  m4 10: G3 B3 G4 B4
+  m4 12: G2 G3 B3 D4 G4 B4
+  m5 13: G2 G3 B3 D4 G4 B4
+  m5 14.5: A4 [G2 G3 B3 D4 G4]
+  m5 15: G1 G2 B3 G4
+  m6 16: F#1 F#2 C#4 A#4 C#5
+  m6 18: F#4 A#4 C#5
+  m7 19: E4 F#4 A#4 C#5
+  m7 20.5: D4 F#4 B4
+  m7 21: C#4 E4 A#4 C#5
+
+THE MUSIC AROUND THE MOMENT
+--- expert (main)
+m154      460.00   G: V7 [DMm7]
+m155      463.00   G: I [GM]
+m156      466.00   e: i [Em]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m153 458: C5 [A3 E4 G4]
+  m153 459: Eb4 F#4 C5
+  m154 460: D4 [F#4 C5]
+  m154 461: A5 [D4 F#4]
+  m154 462: F#4 C5
+  m155 463: G4 [C5]
+  m155 464: B4 [G4]
+  m155 465: G3 B4
+  m156 466: E3 [B4]   <== the moment
+  m156 467: G4 [E3]
+  m156 468: E4 G4
+  m157 469: C4 [G4]
+  m157 470: E4 [C4]
+  m157 471: C3 E4
+  m158 472: C2 [C3 E4]
+  m158 473: G3 [C2 C3]
+  m158 474: E3 [C2 C3]
+  m159 475: B1 B2 D#3 B3
+  m159 477: E5 E6
+  m160 478: G2 E3 B3 [E5 E6]
+  m160 479.5: D#5 D#6 [G2 E3 B3]
+  m160 480: E5 E6 [G2 E3 B3]
+  m161 481: A2 C4 E4 F#4 [E3]
+  m161 483: A#2 C#4 E4 F#4 [E3]
+  m162 484: B2 A3 D#4 F#4
+  m162 485.5: G4 [B2 A3 D#4]
+  m162 486: A4 [B2 A3 D#4]
+  m162 486.5: G4 [B2 A3 D#4]
+  m163 487: C3 G3 F#4
+  m163 488: E4 [C3 G3]
+  m163 489: B2 E5 E6
+  m163 489.5: A2 [E5 E6]
+  m164 490: G2 E3 B3 [E5 E6]   (last onset heard by the judging point)

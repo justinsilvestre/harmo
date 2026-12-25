@@ -1,0 +1,89 @@
+W025: openscore-liedercorpus-brahms-johannes-marienlieder-op-22-7-marias-lob, measure 9, time 28 (quarter notes from the start)
+judging point: time 52 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: Ab: V65
+chord to judge: v64 in f (F minor), as a Roman numeral
+
+--- expert (main)
+m0          0.00   Eb: V [BbM]
+m1          1.00   Eb: I [EbM]
+m1          2.00   Eb: V43 [BbMm7]
+m1          3.00   Eb: I6 [EbM]
+m1          4.00   Eb: IV [AbM]
+m2          5.00   Eb: V [BbM]
+m2          6.00   Eb: V7 [BbMm7]
+m2          7.00   Eb: vi [Cm]
+m2          8.00   Eb: IV [AbM]
+m3          9.00   Eb: V [BbM]
+m3         10.00   Eb: V7 [BbMm7]
+m3         11.00   Eb: vi [Cm]
+m3         12.00   Eb: IV [AbM]
+m4         13.00   Eb: I [EbM]
+m5         16.00   Eb: vi [Cm]
+m5         18.00   Eb: IV [AbM]
+m6         19.00   Eb: I6 [EbM]
+m6         20.00   Eb: I [EbM]
+m7         22.00   Eb: vi [Cm]
+m7         22.50   Eb: IV6 [AbM]
+m7         23.00   Eb: V [BbM]
+m7         24.00   Eb: I6 [EbM]
+m8         25.00   Eb: V43 [BbMm7]
+m8         27.00   Eb: I [EbM]
+m9         28.00   Ab: V65 [EbMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m0 0: Bb3 D4 F4 Bb4
+  m1 1: Eb3 Eb4 G4 Eb5
+  m1 2: F3 Bb3 Ab4 D5
+  m1 3: G3 Bb3 Bb4 Eb5
+  m1 4: Ab3 Eb4 Ab4 C5
+  m2 5: Bb3 Eb4 F4 Bb4
+  m2 5.5: F4 [Bb3 Eb4 F4]
+  m2 6: Bb3 D4 F4 Ab4
+  m2 7: C4 Eb4 G4
+  m2 8: Ab3 Eb4 Ab4 C5
+  m3 9: Bb3 Eb4 F4 Bb4
+  m3 9.5: F4 [Bb3 Eb4 F4]
+  m3 10: Bb2 D4 F4 Ab4
+  m3 11: C3 Eb4 G4
+  m3 12: Ab2 Eb4 Ab4 C5
+  m4 13: Eb3 Eb4 G4 Bb4
+  m4 15: Eb3 Eb4
+  m5 16: C4 Eb4
+  m5 17: Bb3 D4 Eb4
+  m5 18: Ab3 C4 Eb4
+  m6 19: G3 Bb3 Eb4
+  m6 19.5: F4 [G3 Bb3]
+  m6 20: Eb4 G4
+  m6 21: D4 F4 G4
+  m7 22: C4 Eb4 G4
+  m7 22.5: Ab4 [C4 Eb4]
+  m7 23: Bb3 D4 Bb4
+  m7 24: G4 Bb4
+  m8 25: F4 Ab4 Bb4
+  m8 25.5: C5 [F4 Ab4]
+  m8 26: Eb4 G4 D5
+  m8 27: Eb4 G4 Bb4 Eb5
+  m9 28: G3 Eb4 Db5 F5   <== the moment
+  m9 29: Ab3 Eb4 C5 Eb5
+  m9 30: Bb3 Eb4 Bb4 Db5
+  m10 31: C4 Eb4 Ab4 C5
+  m10 32: Eb4 F4 Ab4
+  m10 33: Db4 G4 Bb4
+  m11 34: E3 C4 Bb4 Db5
+  m11 35: F3 C4 Ab4 C5
+  m11 36: G3 C4 G4 Bb4
+  m12 37: Ab3 C4 F4 Ab4
+  m12 38: C4 D4 F4
+  m12 39: Bb3 C4 E4 G4
+  m13 40: Ab3 C4 F4 Ab4
+  m13 41: F3 Ab4 C5 F5
+  m13 42: Ab3 G4 Bb4 Eb5
+  m14 43: Bb3 F4 Ab4 D5
+  m14 44: Eb4 G4 Eb5 [Bb3]
+  m14 45: Bb2 D4 Ab4 F5
+  m15 46: Eb3 Bb3 G4 Eb5
+  m15 47: G4 Eb5 [Eb3 Eb5]
+  m15 48: F4 D5 [Eb3 Eb5]
+  m16 49: Eb4 C5 [Eb3 Eb5]
+  m16 50: D4 Bb4 [Eb3 Eb5]
+  m16 51: C4 Ab4 [Eb3 Eb5]
+  m17 52: Bb3 G4 [Eb3 Eb5]   (last onset heard by the judging point)

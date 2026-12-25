@@ -1,0 +1,711 @@
+[
+ {
+  "name": "W001",
+  "piece": "textbooks-rimsky-korsakov-nicolai-practical-manual-of-harmony-5a",
+  "time": 2.0,
+  "measure": "1",
+  "judging_point": 26.0,
+  "experts": [
+   "C: V7/IV"
+  ],
+  "chord": "V7 in f (F minor), as a Roman numeral"
+ },
+ {
+  "name": "W002",
+  "piece": "quartets-beethoven-ludwig-van-op135-1",
+  "time": 2.0,
+  "measure": "2",
+  "judging_point": 26.0,
+  "experts": [
+   "F: V7"
+  ],
+  "chord": "V in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "W003",
+  "piece": "early-choral-bach-johann-sebastian-chorales-090",
+  "time": 36.0,
+  "measure": "13",
+  "judging_point": 60.0,
+  "experts": [
+   "Bb: V",
+   "Bb: V"
+  ],
+  "chord": "I in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "W004",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op090-1",
+  "time": 466.0,
+  "measure": "156",
+  "judging_point": 490.0,
+  "experts": [
+   "e: i"
+  ],
+  "chord": "vi in G (G major), as a Roman numeral"
+ },
+ {
+  "name": "W005",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op031-no1-1",
+  "time": 580.75,
+  "measure": "291",
+  "judging_point": 604.75,
+  "experts": [
+   "G: V"
+  ],
+  "chord": "V7/IV in D (D major), as a Roman numeral"
+ },
+ {
+  "name": "W006",
+  "piece": "textbooks-rimsky-korsakov-nicolai-practical-manual-of-harmony-5h",
+  "time": 2.0,
+  "measure": "1",
+  "judging_point": 26.0,
+  "experts": [
+   "a: V43/VI"
+  ],
+  "chord": "viio6 in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "W007",
+  "piece": "quartets-beethoven-ludwig-van-op074-1",
+  "time": 352.25,
+  "measure": "89",
+  "judging_point": 376.25,
+  "experts": [
+   "F: V7"
+  ],
+  "chord": "V/vi in Ab (A-flat major), as a Roman numeral"
+ },
+ {
+  "name": "W008",
+  "piece": "openscore-liedercorpus-chaminade-cecile-sur-la-plage",
+  "time": 69.0,
+  "measure": "24",
+  "judging_point": 93.0,
+  "experts": [
+   "d: It6"
+  ],
+  "chord": "III7 in g (G minor), as a Roman numeral"
+ },
+ {
+  "name": "W009",
+  "piece": "textbooks-rimsky-korsakov-nicolai-practical-manual-of-harmony-23c",
+  "time": 16.0,
+  "measure": "5",
+  "judging_point": 40.0,
+  "experts": [
+   "c: i"
+  ],
+  "chord": "vi in Eb (E-flat major), as a Roman numeral"
+ },
+ {
+  "name": "W010",
+  "piece": "quartets-beethoven-ludwig-van-op018-no6-4",
+  "time": 92.5,
+  "measure": "4",
+  "judging_point": 116.5,
+  "experts": [
+   "Bb: I"
+  ],
+  "chord": "vi6 in Bb (B-flat major), as a Roman numeral"
+ },
+ {
+  "name": "W011",
+  "piece": "textbooks-aldwell-edward-harmony-and-voice-leading-3",
+  "time": 3.0,
+  "measure": "2",
+  "judging_point": 27.0,
+  "experts": [
+   "F: ii"
+  ],
+  "chord": "vi in Bb (B-flat major), as a Roman numeral"
+ },
+ {
+  "name": "W012",
+  "piece": "quartets-beethoven-ludwig-van-op074-2",
+  "time": 3.0,
+  "measure": "3",
+  "judging_point": 27.0,
+  "experts": [
+   "Ab: V/V"
+  ],
+  "chord": "V2/VII in f (F minor), as a Roman numeral"
+ },
+ {
+  "name": "W013",
+  "piece": "textbooks-rimsky-korsakov-nicolai-practical-manual-of-harmony-23a",
+  "time": 0.0,
+  "measure": "1",
+  "judging_point": 24.0,
+  "experts": [
+   "C: I"
+  ],
+  "chord": "III in a (A minor), as a Roman numeral"
+ },
+ {
+  "name": "W014",
+  "piece": "textbooks-kostka-stefan-tonal-harmony-ex19-3",
+  "time": 17.0,
+  "measure": "5",
+  "judging_point": 41.0,
+  "experts": [
+   "Bb: I"
+  ],
+  "chord": "bVII in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "W015",
+  "piece": "openscore-liedercorpus-hensel-fanny-mendelssohn-6-lieder-op-1-6-gondellied",
+  "time": 41.5,
+  "measure": "14",
+  "judging_point": 65.5,
+  "experts": [
+   "C: V"
+  ],
+  "chord": "V7/III in a (A minor), as a Roman numeral"
+ },
+ {
+  "name": "W016",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k332-1",
+  "time": 85.0,
+  "measure": "29",
+  "judging_point": 109.0,
+  "experts": [
+   "C: viio65",
+   "c: viio65"
+  ],
+  "chord": "viio in Eb (E-flat major), as a Roman numeral"
+ },
+ {
+  "name": "W017",
+  "piece": "keyboard-other-chopin-frederic-etudes-op-10-1",
+  "time": 149.0,
+  "measure": "38",
+  "judging_point": 173.0,
+  "experts": [
+   "C: V7"
+  ],
+  "chord": "v in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "W018",
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-02",
+  "time": 83.25,
+  "measure": "21",
+  "judging_point": 107.25,
+  "experts": [
+   "c: i64"
+  ],
+  "chord": "i6 in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "W019",
+  "piece": "textbooks-rimsky-korsakov-nicolai-practical-manual-of-harmony-5c",
+  "time": 2.0,
+  "measure": "1",
+  "judging_point": 26.0,
+  "experts": [
+   "a: ii6/III"
+  ],
+  "chord": "iio64 in a (A minor), as a Roman numeral"
+ },
+ {
+  "name": "W020",
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-14",
+  "time": 72.0,
+  "measure": "19",
+  "judging_point": 96.0,
+  "experts": [
+   "f#: V"
+  ],
+  "chord": "V/vi in A (A major), as a Roman numeral"
+ },
+ {
+  "name": "W021",
+  "piece": "openscore-liedercorpus-coleridge-taylor-samuel-6-sorrow-songs-op-57-3-oh-roses-for-the-flush-of-youth",
+  "time": 42.5,
+  "measure": "22",
+  "judging_point": 66.5,
+  "experts": [
+   "Ab: V/V"
+  ],
+  "chord": "V7/V in Ab (A-flat major), as a Roman numeral"
+ },
+ {
+  "name": "W022",
+  "piece": "early-choral-bach-johann-sebastian-chorales-119",
+  "time": 12.0,
+  "measure": "3",
+  "judging_point": 36.0,
+  "experts": [
+   "f: IV6"
+  ],
+  "chord": "ii64 in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "W023",
+  "piece": "early-choral-bach-johann-sebastian-chorales-338",
+  "time": 21.0,
+  "measure": "6",
+  "judging_point": 45.0,
+  "experts": [
+   "b: V"
+  ],
+  "chord": "V/ii in A (A major), as a Roman numeral"
+ },
+ {
+  "name": "W024",
+  "piece": "textbooks-tchaikovsky-piotr-ilyich-guide-to-the-practical-study-of-harmony-185a",
+  "time": 5.0,
+  "measure": "2",
+  "judging_point": 29.0,
+  "experts": [
+   "F: V43"
+  ],
+  "chord": "IV65 in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "W025",
+  "piece": "openscore-liedercorpus-brahms-johannes-marienlieder-op-22-7-marias-lob",
+  "time": 28.0,
+  "measure": "9",
+  "judging_point": 52.0,
+  "experts": [
+   "Ab: V65"
+  ],
+  "chord": "v64 in f (F minor), as a Roman numeral"
+ },
+ {
+  "name": "W026",
+  "piece": "openscore-liedercorpus-brahms-johannes-marienlieder-op-22-4-der-jager",
+  "time": 8.5,
+  "measure": "2",
+  "judging_point": 32.5,
+  "experts": [
+   "G: IV"
+  ],
+  "chord": "III in a (A minor), as a Roman numeral"
+ },
+ {
+  "name": "W027",
+  "piece": "textbooks-rimsky-korsakov-nicolai-practical-manual-of-harmony-14b",
+  "time": 2.0,
+  "measure": "1",
+  "judging_point": 26.0,
+  "experts": [
+   "C: V43/vi"
+  ],
+  "chord": "V64 in a (A minor), as a Roman numeral"
+ },
+ {
+  "name": "W028",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k330-1",
+  "time": 122.5,
+  "measure": "62",
+  "judging_point": 146.5,
+  "experts": [
+   "G: V2",
+   "G: viiø43"
+  ],
+  "chord": "v2 in a (A minor), as a Roman numeral"
+ },
+ {
+  "name": "W029",
+  "piece": "textbooks-tchaikovsky-piotr-ilyich-guide-to-the-practical-study-of-harmony-183b",
+  "time": 0.0,
+  "measure": "1",
+  "judging_point": 24.0,
+  "experts": [
+   "C: I"
+  ],
+  "chord": "VII in d (D minor), as a Roman numeral"
+ },
+ {
+  "name": "W030",
+  "piece": "early-choral-bach-johann-sebastian-chorales-124",
+  "time": 24.0,
+  "measure": "6",
+  "judging_point": 48.0,
+  "experts": [
+   "e: V6"
+  ],
+  "chord": "V6/vi in G (G major), as a Roman numeral"
+ },
+ {
+  "name": "W031",
+  "piece": "openscore-liedercorpus-lang-josephine-6-lieder-op-12-3-abermals-am-see",
+  "time": 317.0,
+  "measure": "106",
+  "judging_point": 341.0,
+  "experts": [
+   "B: iv"
+  ],
+  "chord": "iiø65 in B (B major), as a Roman numeral"
+ },
+ {
+  "name": "W032",
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-17-im-dorfe",
+  "time": 128.0,
+  "measure": "22",
+  "judging_point": 152.0,
+  "experts": [
+   "G: I6"
+  ],
+  "chord": "V64 in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "W033",
+  "piece": "textbooks-reger-max-modulation-34",
+  "time": 1.0,
+  "measure": "1",
+  "judging_point": 25.0,
+  "experts": [
+   "c: iv"
+  ],
+  "chord": "viio6/VII in f (F minor), as a Roman numeral"
+ },
+ {
+  "name": "W034",
+  "piece": "textbooks-reger-max-modulation-45a",
+  "time": 1.75,
+  "measure": "1",
+  "judging_point": 25.75,
+  "experts": [
+   "c: V65/V"
+  ],
+  "chord": "bII6 in C# (C-sharp major), as a Roman numeral"
+ },
+ {
+  "name": "W035",
+  "piece": "textbooks-tchaikovsky-piotr-ilyich-guide-to-the-practical-study-of-harmony-195",
+  "time": 7.0,
+  "measure": "2",
+  "judging_point": 31.0,
+  "experts": [
+   "a: i"
+  ],
+  "chord": "iii in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "W036",
+  "piece": "openscore-liedercorpus-schumann-robert-dichterliebe-op-48-08-und-wusstens-die-blumen",
+  "time": 66.5,
+  "measure": "34",
+  "judging_point": 90.5,
+  "experts": [
+   "a: i"
+  ],
+  "chord": "viio/VI in a (A minor), as a Roman numeral"
+ },
+ {
+  "name": "W037",
+  "piece": "openscore-liedercorpus-lang-josephine-6-lieder-op-10-6-abschied",
+  "time": 56.5,
+  "measure": "29",
+  "judging_point": 80.5,
+  "experts": [
+   "Db: vi64"
+  ],
+  "chord": "I6 in Db (D-flat major), as a Roman numeral"
+ },
+ {
+  "name": "W038",
+  "piece": "textbooks-rimsky-korsakov-nicolai-practical-manual-of-harmony-5d",
+  "time": 2.0,
+  "measure": "1",
+  "judging_point": 26.0,
+  "experts": [
+   "a: IV/III"
+  ],
+  "chord": "vi in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "W039",
+  "piece": "early-choral-bach-johann-sebastian-chorales-230",
+  "time": 5.0,
+  "measure": "2",
+  "judging_point": 29.0,
+  "experts": [
+   "Bb: IV"
+  ],
+  "chord": "I64 in Bb (B-flat major), as a Roman numeral"
+ },
+ {
+  "name": "W040",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-3-01",
+  "time": 238.0,
+  "measure": "60",
+  "judging_point": 262.0,
+  "experts": [
+   "d: i"
+  ],
+  "chord": "v in g (G minor), as a Roman numeral"
+ },
+ {
+  "name": "W041",
+  "piece": "openscore-liedercorpus-jaell-marie-4-melodies-2-eternel-amour",
+  "time": 12.5,
+  "measure": "3",
+  "judging_point": 36.5,
+  "experts": [
+   "B: viiø7/V"
+  ],
+  "chord": "viiø7/V in B (B major), as a Roman numeral"
+ },
+ {
+  "name": "W042",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k331-2",
+  "time": 123.75,
+  "measure": "42",
+  "judging_point": 147.75,
+  "experts": [
+   "A: V7",
+   "A: V65"
+  ],
+  "chord": "vi65 in A (A major), as a Roman numeral"
+ },
+ {
+  "name": "W043",
+  "piece": "textbooks-tchaikovsky-piotr-ilyich-guide-to-the-practical-study-of-harmony-183d",
+  "time": 10.0,
+  "measure": "3",
+  "judging_point": 34.0,
+  "experts": [
+   "a: III6"
+  ],
+  "chord": "i in e (E minor), as a Roman numeral"
+ },
+ {
+  "name": "W044",
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k576-3",
+  "time": 81.25,
+  "measure": "41",
+  "judging_point": 105.25,
+  "experts": [
+   "A: V7",
+   "A: V7"
+  ],
+  "chord": "V43 in A (A major), as a Roman numeral"
+ },
+ {
+  "name": "W045",
+  "piece": "textbooks-tchaikovsky-piotr-ilyich-guide-to-the-practical-study-of-harmony-173i",
+  "time": 4.0,
+  "measure": "2",
+  "judging_point": 28.0,
+  "experts": [
+   "A: I"
+  ],
+  "chord": "V/ii in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "W046",
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-06",
+  "time": 38.0,
+  "measure": "10",
+  "judging_point": 62.0,
+  "experts": [
+   "F: I"
+  ],
+  "chord": "V in Bb (B-flat major), as a Roman numeral"
+ },
+ {
+  "name": "W047",
+  "piece": "quartets-beethoven-ludwig-van-op127-3",
+  "time": 14.0,
+  "measure": "5",
+  "judging_point": 38.0,
+  "experts": [
+   "Eb: V6/V"
+  ],
+  "chord": "I7 in Bb (B-flat major), as a Roman numeral"
+ },
+ {
+  "name": "W048",
+  "piece": "textbooks-rimsky-korsakov-nicolai-practical-manual-of-harmony-14f",
+  "time": 8.0,
+  "measure": "3",
+  "judging_point": 32.0,
+  "experts": [
+   "C: I"
+  ],
+  "chord": "I in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "W049",
+  "piece": "quartets-beethoven-ludwig-van-op018-no6-1",
+  "time": 17.5,
+  "measure": "5",
+  "judging_point": 41.5,
+  "experts": [
+   "Bb: I"
+  ],
+  "chord": "I in Bb (B-flat major), as a Roman numeral"
+ },
+ {
+  "name": "W050",
+  "piece": "quartets-beethoven-ludwig-van-op130-2",
+  "time": 247.0,
+  "measure": "47",
+  "judging_point": 271.0,
+  "experts": [
+   "Bb: V"
+  ],
+  "chord": "V/V in Eb (E-flat major), as a Roman numeral"
+ },
+ {
+  "name": "W051",
+  "piece": "openscore-liedercorpus-reichardt-louise-zwolf-gesange-06-unruhiger-schlaf",
+  "time": 46.25,
+  "measure": "23",
+  "judging_point": 70.25,
+  "experts": [
+   "Eb: I64"
+  ],
+  "chord": "V7 in Eb (E-flat major), as a Roman numeral"
+ },
+ {
+  "name": "W052",
+  "piece": "textbooks-reger-max-modulation-15",
+  "time": 3.0,
+  "measure": "1",
+  "judging_point": 27.0,
+  "experts": [
+   "Eb: V"
+  ],
+  "chord": "VII64 in f (F minor), as a Roman numeral"
+ },
+ {
+  "name": "W053",
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-08",
+  "time": 78.0,
+  "measure": "20",
+  "judging_point": 102.0,
+  "experts": [
+   "a: V"
+  ],
+  "chord": "V in a (A minor), as a Roman numeral"
+ },
+ {
+  "name": "W054",
+  "piece": "openscore-liedercorpus-schubert-franz-die-schone-mullerin-d-795-18-trockne-blumen",
+  "time": 86.0,
+  "measure": "44",
+  "judging_point": 110.0,
+  "experts": [
+   "E: viio7/V"
+  ],
+  "chord": "V65 in B (B major), as a Roman numeral"
+ },
+ {
+  "name": "W055",
+  "piece": "textbooks-rimsky-korsakov-nicolai-practical-manual-of-harmony-17d",
+  "time": 10.0,
+  "measure": "2",
+  "judging_point": 34.0,
+  "experts": [
+   "a: iio6"
+  ],
+  "chord": "ii in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "W056",
+  "piece": "textbooks-reger-max-modulation-67",
+  "time": 1.0,
+  "measure": "1",
+  "judging_point": 25.0,
+  "experts": [
+   "G: ii6"
+  ],
+  "chord": "i6 in a (A minor), as a Roman numeral"
+ },
+ {
+  "name": "W057",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op053-1",
+  "time": 763.5,
+  "measure": "191",
+  "judging_point": 787.5,
+  "experts": [
+   "a: V"
+  ],
+  "chord": "V/vi in C (C major), as a Roman numeral"
+ },
+ {
+  "name": "W058",
+  "piece": "textbooks-rimsky-korsakov-nicolai-practical-manual-of-harmony-5e",
+  "time": 4.0,
+  "measure": "2",
+  "judging_point": 28.0,
+  "experts": [
+   "F: I"
+  ],
+  "chord": "I in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "W059",
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-11",
+  "time": 94.75,
+  "measure": "16",
+  "judging_point": 118.75,
+  "experts": [
+   "F: V7/IV"
+  ],
+  "chord": "viiø7/IV in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "W060",
+  "piece": "textbooks-reger-max-modulation-45b",
+  "time": 3.0,
+  "measure": "1",
+  "judging_point": 27.0,
+  "experts": [
+   "Db: iii6"
+  ],
+  "chord": "I in G (G major), as a Roman numeral"
+ },
+ {
+  "name": "W061",
+  "piece": "openscore-liedercorpus-hensel-fanny-mendelssohn-5-lieder-op-10-2-vorwurf",
+  "time": 54.0,
+  "measure": "14",
+  "judging_point": 78.0,
+  "experts": [
+   "c#: VI6"
+  ],
+  "chord": "VI6 in g# (G-sharp minor), as a Roman numeral"
+ },
+ {
+  "name": "W062",
+  "piece": "openscore-liedercorpus-coleridge-taylor-samuel-6-sorrow-songs-op-57-2-when-i-am-dead-my-dearest",
+  "time": 103.0,
+  "measure": "35",
+  "judging_point": 127.0,
+  "experts": [
+   "G: viio"
+  ],
+  "chord": "viio/V in c (C minor), as a Roman numeral"
+ },
+ {
+  "name": "W063",
+  "piece": "quartets-haydn-franz-joseph-op20-no1-4",
+  "time": 166.0,
+  "measure": "83",
+  "judging_point": 190.0,
+  "experts": [
+   "c: viio65/iv"
+  ],
+  "chord": "viio65 in F (F major), as a Roman numeral"
+ },
+ {
+  "name": "W064",
+  "piece": "piano-sonatas-beethoven-ludwig-van-op106-hammerklavier-1",
+  "time": 79.5,
+  "measure": "20",
+  "judging_point": 103.5,
+  "experts": [
+   "Bb: I64"
+  ],
+  "chord": "V65/IV in Bb (B-flat major), as a Roman numeral"
+ }
+]

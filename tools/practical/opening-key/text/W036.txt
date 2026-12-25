@@ -1,0 +1,234 @@
+W036: openscore-liedercorpus-schumann-robert-dichterliebe-op-48-08-und-wusstens-die-blumen, measure 34, time 66.5 (quarter notes from the start)
+judging point: time 90.5 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: a: i
+chord to judge: viio/VI in a (A minor), as a Roman numeral
+
+THE BEGINNING OF THE PIECE, its first 8 bars
+--- expert (main)
+m0          0.00   a: i6 [Am]
+m1          1.00   a: viio6 [G#d]
+m1          1.50   a: i [Am]
+m1          2.00   a: V [EM]
+m2          2.50   a: i6 [Am]
+m2          4.00   a: iv [Dm]
+m3          5.00   a: i6 [Am]
+m3          5.50   a: bII [BbM]
+m3          6.00   a: VI [FM]
+m4          6.50   a: bII6 [BbM]
+m4          8.00   a: bII65 [BbMM7]
+m5          8.50   a: V [EM]
+m5          9.00   a: viio43 [G#dd7]
+m5          9.50   a: i6 [Am]
+m5         10.00   a: viio6 [G#d]
+m6         10.50   a: i [Am]
+m6         11.00   C: I43 [CMM7]
+m6         11.50   C: IV [FM]
+m6         12.00   C: I6 [CM]
+m7         12.50   C: viio6 [Bd]
+m7         13.50   a: V [EM]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m0 0: C4 E5
+  m0 0.125: E4 C5
+  m0 0.25: C4 E5
+  m0 0.375: E4 C5 [E5]
+  m1 0.5: C4 E5
+  m1 0.625: E4 C5 [E5]
+  m1 0.75: C4 E5 [E5]
+  m1 0.875: E4 C5 [E5]
+  m1 1: B3 D5
+  m1 1.125: D4 B4 [D5]
+  m1 1.25: B3 D5
+  m1 1.375: D4 B4 [D5]
+  m1 1.5: A3 C5
+  m1 1.625: C4 A4 [C5]
+  m1 1.75: A3 C5 [C5]
+  m1 1.875: C4 A4 [C5]
+  m1 2: E3 B4
+  m1 2.125: B3 E4 [B4]
+  m1 2.25: E3 B4
+  m1 2.375: B3 E4 [B4]
+  m2 2.5: C3 A4
+  m2 2.625: A3 E4 [A4]
+  m2 2.75: C3 A4 [A4]
+  m2 2.875: A3 E4 [A4]
+  m2 3: C3 A4 [A4]
+  m2 3.125: A3 E4 [A4]
+  m2 3.25: C3 A4 [A4]
+  m2 3.375: A3 E4 [A4]
+  m2 3.5: C3 A4
+  m2 3.625: A3 E4 [A4]
+  m2 3.75: C3 A4 [A4]
+  m2 3.875: A3 E4 [A4]
+  m2 4: D4 F5
+  m2 4.125: F4 D5
+  m2 4.25: D4 F5
+  m2 4.375: F4 D5 [F5]
+  m3 4.5: D4 F5
+  m3 4.625: F4 D5 [F5]
+  m3 4.75: D4 F5 [F5]
+  m3 4.875: F4 D5 [F5]
+  m3 5: C4 E5 [F5]
+  m3 5.125: E4 C5 [F5]
+  m3 5.25: C4 E5
+  m3 5.375: E4 C5 [E5]
+  m3 5.5: Bb3 D5
+  m3 5.625: D4 Bb4 [D5]
+  m3 5.75: Bb3 D5 [D5]
+  m3 5.875: D4 Bb4 [D5]
+  m3 6: F3 C5
+  m3 6.125: C4 F4 [C5]
+  m3 6.25: F3 C5
+  m3 6.375: C4 F4 [C5]
+  m4 6.5: D3 Bb4
+  m4 6.625: Bb3 F4 [Bb4]
+  m4 6.75: D3 Bb4 [Bb4]
+  m4 6.875: Bb3 F4 [Bb4]
+  m4 7: D3 Bb4 [Bb4]
+  m4 7.125: Bb3 F4 [Bb4]
+  m4 7.25: D3 Bb4 [Bb4]
+  m4 7.375: Bb3 F4 [Bb4]
+  m4 7.5: D3 Bb4 [Bb4]
+  m4 7.625: Bb3 F4 [Bb4]
+  m4 7.75: D3 Bb4 [Bb4]
+  m4 7.875: Bb3 F4 [Bb4]
+  m4 8: D3 A4
+  m4 8.125: Bb3 F4
+  m4 8.25: D3 A4
+  m4 8.375: Bb3 F4 [A4]
+  m5 8.5: C3 G#4
+  m5 8.625: B3 F4 [G#4]
+  m5 8.75: C3 G#4 [G#4]
+  m5 8.875: B3 F4 [G#4]
+  m5 9: D4 F5 [G#4]
+  m5 9.125: F4 D5 [G#4]
+  m5 9.25: D4 G#4 F5
+  m5 9.375: F4 D5 [G#4]
+  m5 9.5: C4 A4 E5
+  m5 9.625: E4 C5 [A4]
+  m5 9.75: C4 E5 [A4]
+  m5 9.875: E4 C5 [A4]
+  m5 10: B3 B4 D5
+  m5 10.125: D4 B4 [B4]
+  m5 10.25: B3 D5 [B4]
+  m5 10.375: D4 B4 [B4]
+  m6 10.5: A3 C5
+  m6 10.625: C4 A4 [C5]
+  m6 10.75: A3 C5 [C5]
+  m6 10.875: C4 A4 [C5]
+  m6 11: G3 B3 B4 C5 [C5]
+  m6 11.125: C4 G4 [G3 C5]
+  m6 11.25: B3 B4 [G3 C5]
+  m6 11.375: C4 G4 [G3 C5]
+  m6 11.5: F3 A3 A4 C5
+  m6 11.625: C4 F4 [F3 C5]
+  m6 11.75: A3 A4 [F3 C5]
+  m6 11.875: C4 F4 [F3 C5]
+  m6 12: E3 G3 G4 C5
+  m6 12.125: C4 E4 [E3 C5]
+  m6 12.25: G3 G4 C5 [E3 C5]
+  m6 12.375: C4 E4 [E3 C5]
+  m7 12.5: D3 F4 B4
+  m7 12.625: B3 D4 [D3 B4]
+  m7 12.75: A3 F4 [D3 B4]
+  m7 12.875: B3 D4 [D3 B4]
+  m7 13: A3 F4 [D3 B4]
+  m7 13.125: B3 D4 [D3 B4]
+  m7 13.25: A3 F4 B4 [D3 B4]
+  m7 13.375: B3 D4 [D3 B4]
+  m7 13.5: E3 E4 G#4
+  m7 13.625: B3 D4 [E3 G#4]
+  m7 13.75: G#3 E4 [E3 G#4]
+  m7 13.875: B3 D4 [E3 G#4]
+  m7 14: G#3 E4 [E3 G#4]
+  m7 14.125: B3 D4 [E3 G#4]
+  m7 14.25: G#3 E4 G#4 [E3 G#4]
+  m7 14.375: B3 D4 [E3 G#4]
+
+THE MUSIC AROUND THE MOMENT
+--- expert (main)
+m30        58.50   a: viio2 [G#dd7]
+m30        59.00   a: VI [FM]
+m30        60.00   a: VI2 [FMM7]
+m31        60.50   a: iv7 [Dmm7]
+m31        61.50   a: i64 [Am]
+m31        62.00   a: V [EM]
+m32        62.50   a: i [Am]
+m32        63.00   a: viio43/iv [C#dd7]
+m32        63.50   a: iv6 [Dm]
+m32        64.00   a: V [EM]
+m33        64.50   a: i [Am]
+m33        65.25   a: iv [Dm]
+m33        65.50   a: i64 [Am]
+m33        66.00   a: V [EM]
+m34        66.50   a: i [Am]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m30 58.5: F3 G#3 B3 D4 F4 G#4
+  m30 59: F3 A3 C4 F4 A4
+  m30 60: E3 F3 C4 E4 F4 C5
+  m30 60.25: C5 [E3 F3 C4 E4 F4 C5]
+  m31 60.5: D3 F3 C4 D4 F4 C5
+  m31 61.25: Bb3 Bb4 [D3 F3 D4 F4]
+  m31 61.5: E3 A3 C4 E4 A4
+  m31 62: E3 G#3 D4 E4 G#4
+  m32 62.5: A1 A2 A4
+  m32 62.6667: G3 [A1 A2 A4]
+  m32 62.8333: A3 [A1 A2 A4]
+  m32 63: Bb3 [A1 A2 A4]
+  m32 63.1667: E3 [A1 A2 A4]
+  m32 63.25: G2 [A1 E3 A4]
+  m32 63.3333: C#4 [A1 G2 A4]
+  m32 63.5: F2 D4 [A1]
+  m32 63.6667: D3 [A1 F2]
+  m32 63.8333: F4 [A1 F2]
+  m32 64: E2 G#4 [A1]
+  m32 64.1667: B3 [A1 E2]
+  m32 64.3333: D5 [A1 E2 B3]
+  m33 64.5: A1 A2 C5
+  m33 64.6667: C4 [A1 A2]
+  m33 64.8333: A4 [A1 A2 C4]
+  m33 65: F4 [A1 A2]
+  m33 65.1667: A3 [A1 A2]
+  m33 65.25: D2 D3 [A3]
+  m33 65.3333: D4 [D2 D3 A3]
+  m33 65.5: E2 E3 C4
+  m33 65.6667: A3 [E2 E3]
+  m33 65.8333: E4 [E2 E3 A3]
+  m33 66: E1 E2 B3
+  m33 66.1667: G#3 [E1 E2]
+  m33 66.3333: E4 [E1 E2 G#3]
+  m34 66.5: A1 A2   <== the moment
+  m34 66.6667: G3 [A1 A2]
+  m34 66.8333: A3 [A1 A2 G3]
+  m34 67: Bb3 [A1 A2]
+  m34 67.1667: E3 [A1 A2]
+  m34 67.25: G2 [A1 E3]
+  m34 67.3333: C#4 [A1 G2 E3]
+  m34 67.5: F2 D4 [A1]
+  m34 67.6667: D3 [A1 F2]
+  m34 67.8333: F4 [A1 F2 D3]
+  m34 68: E2 G#4 [A1]
+  m34 68.1667: B3 [A1 E2]
+  m34 68.3333: D5 [A1 E2 B3]
+  m35 68.5: A1 A2 C5
+  m35 68.6667: C4 [A1 A2]
+  m35 68.8333: A4 [A1 A2 C4]
+  m35 69: F4 [A1 A2]
+  m35 69.1667: A3 [A1 A2]
+  m35 69.25: D2 D3 [A3]
+  m35 69.3333: D4 [D2 D3 A3]
+  m35 69.5: E2 E3 C4
+  m35 69.6667: A3 [E2 E3]
+  m35 69.8333: E4 [E2 E3 A3]
+  m35 70: E1 E2 B3
+  m35 70.1667: G#3 [E1 E2]
+  m35 70.3333: E4 [E1 E2 G#3]
+  m36 70.5: A1 A2 A3
+  m36 71.1: C4 [A1 A2 A3]
+  m36 71.3: E4 [A1 A2]
+  m36 71.5: A4 [A1 A2]
+  m36 71.6667: E4 [A1 A2]
+  m36 71.8333: C4 [A1 A2 E4]
+  m36 72: A3 [A1 A2]
+  m36 72.1667: E3 [A1 A2]
+  m36 72.3333: C3 [A1 A2 E3]
+  m37 72.5: A2 [A1]   (last onset heard by the judging point)

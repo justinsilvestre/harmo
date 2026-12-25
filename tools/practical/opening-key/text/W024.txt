@@ -1,0 +1,39 @@
+W024: textbooks-tchaikovsky-piotr-ilyich-guide-to-the-practical-study-of-harmony-185a, measure 2, time 5 (quarter notes from the start)
+judging point: time 29 (24 quarter notes after the moment), where the notes stop
+expert label(s) at this moment: F: V43
+chord to judge: IV65 in C (C major), as a Roman numeral
+
+--- expert (main)
+m1          0.00   C: I [CM]
+m1          0.50   C: I6 [CM]
+m1          1.50   d: III [FM]
+m1          2.00   d: V43 [AMm7]
+m1          2.50   d: i [Dm]
+m2          3.00   e: i65 [Emm7]
+m2          3.50   e: V43 [BMm7]
+m2          4.00   e: i [Em]
+m2          4.50   F: iii [Am]
+m2          5.00   F: V43 [CMm7]
+--- notes at each onset: the notes struck there, then in brackets those still sounding from before
+  m1 0: C3 C4 E4 G4
+  m1 0.5: E3 G4 C5 [C4]
+  m1 1: B4 [E3 C4 G4]
+  m1 1.5: F3 C4 F4 A4
+  m1 2: E3 C#4 G4 [A4]
+  m1 2.5: D3 D4 F4 [A4]
+  m2 3: G3 D4 G4 B4
+  m2 3.5: F#3 D#4 A4 [B4]
+  m2 4: E3 E4 G4 [B4]
+  m2 4.5: A3 E4 A4 C5
+  m2 5: G3 Bb4 [E4 C5]   <== the moment
+  m2 5.5: F3 F4 A4 [C5]
+  m3 6: Eb3 Gb4 A4 C5
+  m3 6.5: Db3 F4 Bb4 Db5
+  m3 7: C3 Eb4 A4 Eb5
+  m3 7.5: Bb2 F4 Bb4 Db5
+  m3 8: Db4 F5 [Bb2 Bb4]
+  m3 8.5: Gb3 C4 Eb5 [Bb4]
+  m4 9: F3 Db4 Bb4 Db5
+  m4 9.5: F4 [F3 Bb4 Db5]
+  m4 10: Eb4 A4 C5 [F3]
+  m4 10.5: Bb2 Db4 Bb4   (last onset heard by the judging point)
