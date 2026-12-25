@@ -8,9 +8,8 @@ use crate::engine::model::{ChordHypothesisId, ChordSegment, HeldBass, KeyHypothe
 use crate::engine::moment::Moment;
 use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
 use crate::engine::search::segment_extension::held_bass_by_pitch_class;
-use crate::rules::chord::condition::change::states_rootless;
 use crate::rules::chord::condition::{RuledBy, all_ruling, hear};
-use crate::rules::chord::contradiction::{points_to_new_chord, states_no_chord};
+use crate::rules::chord::contradiction::states_no_chord;
 use crate::rules::chord::line::{line_heard, may_imply};
 use crate::score::slicing::Slice;
 use crate::theory::chord::Chord;
@@ -23,8 +22,8 @@ pub struct ChordsHeard {
     /// Where the notes state no chord, the pitch classes of the line since its implied harmony came into play
     /// (`line_heard`).
     pub line: Option<u16>,
-    /// The kinds of entry test that have kept a chord out at the slice, one bit each, for `fires`.
-    fired: std::cell::Cell<u8>,
+    /// Whether the test of entry has kept a chord out at the slice, for `fires`.
+    fired: std::cell::Cell<bool>,
 }
 
 type Heard = (Chord, Option<HeldBass>, u8, ChordListening, bool, u32);
@@ -83,10 +82,8 @@ fn context_of<'a>(moment: &Moment<'a>, segment: &ChordSegment) -> ChordSliceCont
 pub enum Enters {
     /// It opens the piece.
     FirstChord,
-    /// The notes point away from the chord before (`points_to_new_chord`).
-    PointsAway,
-    /// The notes state a triad of the seventh chord before, which lacks its root (`states_rootless`).
-    LacksRoot,
+    /// The notes around the slice state a chord, and they suggest this one.
+    Suggested,
     /// The notes state no chord, and one struck lies outside the chord before.
     LineLeaves,
     /// A unit test switched off the test that kept the chord out.
@@ -102,8 +99,6 @@ impl Passed for Enters {
 /// Why a new chord does not enter.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum NoEntry {
-    /// No note sounding points away from the chord before.
-    NothingPointsAway,
     /// The notes state no chord, and none struck lies outside the chord before.
     LineStays,
     /// The notes state no chord, and the new chord does not hold the whole line.
@@ -113,7 +108,6 @@ pub enum NoEntry {
 impl Reason for NoEntry {
     fn rule(&self) -> &'static str {
         match self {
-            NoEntry::NothingPointsAway => "chord.points_away",
             NoEntry::LineStays => "chord.line_leaves",
             NoEntry::LacksLine => "chord.holds_line",
         }
@@ -121,8 +115,8 @@ impl Reason for NoEntry {
 }
 
 impl ChordsHeard {
-    /// Decides whether a new chord, `chord`, may open after the hypothesis's segment before: where the notes
-    /// point away from the chord held (`points_to_new_chord`). Where they state no chord, the harmony a line
+    /// Decides whether a new chord, `chord`, may open after the hypothesis's segment before. Where the notes state a
+    /// chord, it may. Where they state none, the harmony a line
     /// implies is unsettled among the chords that hold its notes (decision 13 of docs/design/listener-state.md):
     /// a new chord enters where a note struck lies outside the chord held, and only as one that holds every note
     /// of the line since its implied harmony came into play (`line_heard`), so that the options narrow as the line
@@ -136,7 +130,7 @@ impl ChordsHeard {
         let entered = leaves(moment, hypothesis.previous)
             .and_then(|why| self.holds_line(hypothesis.previous, chord).map(|()| why));
         if entered.is_err() && super::fires::is_on() {
-            self.report_kept_out(moment, hypothesis.previous);
+            self.report_kept_out(moment);
         }
         entered
     }
@@ -160,28 +154,12 @@ impl ChordsHeard {
         fails(lacks, || NoEntry::LacksLine)
     }
 
-    /// Prints, once a slice for each kind, where a chord is kept from entering that the test of entry let in before
-    /// its two conditions: any chord where the notes state no chord, and a new bass alone elsewhere.
-    fn report_kept_out(&self, moment: &Moment, previous: KeyHypothesisId) {
-        let (slices, index) = (moment.slices, moment.index);
-        let before = moment.layers.segment(previous).heard.chord;
-        let kind = match states_no_chord(slices, index) {
-            true => 0,
-            false if !points_to_new_chord(slices, index, before) && bass_moves(slices, index) => 1,
-            false => return,
-        };
-        if self.fired.get() & 1 << kind == 0 {
-            self.fired.set(self.fired.get() | 1 << kind);
-            super::fires::print_entry(["entry_line", "entry_restated"][kind], slices[index].start);
+    /// Prints, once a slice, where a chord is kept from entering because the notes state no chord.
+    fn report_kept_out(&self, moment: &Moment) {
+        if !self.fired.replace(true) {
+            super::fires::print_entry("entry_line", moment.slice().start);
         }
     }
-}
-
-/// Reports whether the lowest note is struck at the slice on another pitch class than the lowest before it.
-fn bass_moves(slices: &[Slice], index: usize) -> bool {
-    let lowest = |slice: &Slice| slice.notes.first().map(|note| note.midi.rem_euclid(12));
-    let struck = slices[index].notes.first().is_some_and(|note| note.attacked);
-    index > 0 && struck && lowest(&slices[index]) != lowest(&slices[index - 1])
 }
 
 /// What the test of a new chord's entry (`ChordsHeard::enters`) reads of the history the chord opens after.
@@ -189,8 +167,8 @@ fn bass_moves(slices: &[Slice], index: usize) -> bool {
 pub enum EntryRead {
     /// Nothing: the chord opens the piece.
     Free,
-    /// Whether the notes point away from the chord held.
-    PointsAway(bool),
+    /// Whether the notes leave the chord held.
+    Leaves(bool),
 }
 
 /// Returns what the test of a new chord's entry reads of the history whose last segment is `previous`. Which case let
@@ -198,7 +176,7 @@ pub enum EntryRead {
 pub fn entry_read(moment: &Moment, previous: KeyHypothesisId) -> EntryRead {
     match leaves(moment, previous) {
         Ok(Enters::FirstChord) => EntryRead::Free,
-        why => EntryRead::PointsAway(why.is_ok()),
+        why => EntryRead::Leaves(why.is_ok()),
     }
 }
 
@@ -210,18 +188,11 @@ fn leaves(moment: &Moment, previous: KeyHypothesisId) -> Result<Enters, NoEntry>
     }
     let before = moment.layers.segment(previous).heard.chord;
     let (slices, index) = (moment.slices, moment.index);
-    if states_no_chord(slices, index) {
-        let leaves = strikes_outside(&slices[index], before).then_some(Enters::LineLeaves);
-        return found(leaves, || NoEntry::LineStays);
+    if !states_no_chord(slices, index) {
+        return Ok(Enters::Suggested);
     }
-    if points_to_new_chord(slices, index, before) {
-        return Ok(Enters::PointsAway);
-    }
-    let rootless = states_rootless(&slices[index], before);
-    if rootless && super::fires::is_on() {
-        super::fires::print_chord("rootless_entry", slices[index].start, before);
-    }
-    found(rootless.then_some(Enters::LacksRoot), || NoEntry::NothingPointsAway)
+    let leaves = strikes_outside(&slices[index], before).then_some(Enters::LineLeaves);
+    found(leaves, || NoEntry::LineStays)
 }
 
 /// Reports whether a note struck at the slice lies outside the chord: where the notes state no chord, the note of

@@ -133,8 +133,7 @@ pub fn passed(passed: &Passed, reading: &Label, (at, until): (usize, usize), mus
         Passed::LetIn { why, at: began } => {
             let enters = match why.began.enters {
                 Enters::FirstChord => "it opens the piece",
-                Enters::PointsAway => "a note points away from the chord before",
-                Enters::LacksRoot => "the notes state a triad of the chord before, which lacks its root",
+                Enters::Suggested => "the notes suggest it",
                 _ => "a note of the line leaves the chord before",
             };
             opened(&why.began.opens, &key, (music.place(*began), Some(enters)))
@@ -325,7 +324,6 @@ fn dropped(why: DropReason, reading: &Label, at: usize, music: Music) -> Told {
         DropReason::Chord(Contradicted::Ruled(by)) => ruled(by, reading, at, music),
         DropReason::Chord(Contradicted::NoEntry(why)) => plain(
             match why {
-                NoEntry::NothingPointsAway => "nothing leaves the chord before",
                 NoEntry::LineStays => "the line stays in the chord before",
                 NoEntry::LacksLine => "it lacks a note of the line",
             }

@@ -205,14 +205,6 @@ pub fn states_another_chord(slice: &Slice, chord: Chord) -> bool {
     another_chord(slice, chord, true).is_some()
 }
 
-/// Returns whether the notes sounding in the slice, a note of them struck there, hold a whole triad of the members
-/// of the seventh chord `chord` that lacks its root while no note of the root sounds, as the test of a change reads
-/// them (decision 38). Such a triad states another chord, and so lets a new chord enter as a note outside the chord
-/// held does (decision 20).
-pub fn states_rootless(slice: &Slice, chord: Chord) -> bool {
-    rootless_triads(slice, chord, Struck::Here).is_some()
-}
-
 /// Returns whether the notes sounding in the slice, struck or held, hold a whole triad, as spelled, with a note
 /// outside `chord`, as `states_another_chord` reads them.
 pub fn sounds_another_chord(slice: &Slice, chord: Chord) -> bool {

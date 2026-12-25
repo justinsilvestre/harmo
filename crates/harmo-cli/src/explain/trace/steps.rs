@@ -2344,7 +2344,7 @@ fn failed(record: &Record, f: &FateCount, slice: usize) -> String {
             "the new chord they heard there does not hold every note of the line".to_string()
         }
         Fate::NoEntry(_) => {
-            "no note pointed away from the chord before, so the new chord they heard there did not enter"
+            "no note of the line lay outside the chord before, so the new chord they heard there did not enter"
                 .to_string()
         }
         Fate::KeyOutOfPlay => "the chord they heard there was named in a key not in force".to_string(),

@@ -1,5 +1,5 @@
 //! Holding hypotheses by evidence: every hypothesis proposed is kept unless the listener state's chord conditions
-//! rule out its chord, or it opens a new chord where the notes do not point away from the chord held. Where that would
+//! rule out its chord, or it opens a new chord that the test of entry keeps out (`listener::chord`). Where that would
 //! leave none, each chord held goes on (`go_on`).
 
 use crate::engine::chord::listening::ChordListening;
@@ -53,7 +53,7 @@ impl Reason for Contradicted {
 pub type ByEvidence = Decided<PendingKeyHypothesis, Fits, Contradicted>;
 
 /// Keeps every pending hypothesis whose chord the listener state's chord conditions (`heard`) do not rule out
-/// and that opens no new chord where the notes do not point away from the chord held.
+/// and that opens no new chord that the test of entry keeps out.
 pub fn hold_by_evidence(pending: &mut Pending, moment: &Moment, heard: &ChordsHeard) -> ByEvidence {
     let mut why_opened = pending.why_opened();
     let decided = Decided::each(pending.key.hypotheses.iter().copied(), |h| {

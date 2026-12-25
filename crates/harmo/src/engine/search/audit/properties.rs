@@ -11,7 +11,7 @@ use crate::engine::search::Analysis;
 use crate::engine::search::listener::merge::identity;
 use crate::engine::search::listener::state::ListenerState;
 use crate::memory::key::play::{KeyPlay, Locals};
-use crate::rules::chord::contradiction::{points_to_new_chord, states_no_chord};
+use crate::rules::chord::contradiction::states_no_chord;
 use crate::rules::function::vocabulary::interpret;
 use crate::rules::key::in_play::raised_sixth_rises;
 use crate::rules::key::opening::{holds_notes, rules_out_at};
@@ -22,8 +22,7 @@ use crate::theory::key::{Key, all_keys};
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::hash::{Hash, Hasher};
 
-/// Property 1, readings enter only by events: every segment stored that opens a new chord does so where the
-/// notes point away from the chord before it, and every segment in a key other than the one its history held
+/// Property 1, readings enter only by events: every segment in a key other than the one its history held
 /// opens at a sign of that key, at the music going on in the key before a key in play, where the chord brings
 /// that key into play, or, at the first slice, in a key whose scale holds the notes (unless the scale test was set
 /// aside there). A segment named anew in another key as it goes on is named so only where that key comes into
@@ -64,12 +63,6 @@ fn entry_without_event(
     }
     let before = layers.segment(parent);
     let is_new = before.heard.chord != segment.heard.chord;
-    if is_new && !points_to_new_chord(slices, slice, before.heard.chord) {
-        return Some(format!(
-            "slice {slice}: {name} enters after {} with nothing pointing away",
-            describe(&before)
-        ));
-    }
     if let Some(note) = altered_member(segment.heard.chord, slices, slice).filter(|_| is_new) {
         return Some(format!("slice {slice}: {name} enters where its member sounds altered, as {note}"));
     }

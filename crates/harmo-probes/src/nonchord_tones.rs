@@ -6,7 +6,6 @@
 //! sources name (`chord_nonchord_tone`).
 
 use harmo::engine::chord::hooks::ChordSliceContext;
-use harmo::rules::chord::contradiction::points_to_new_chord;
 use harmo::rules::chord::contradiction::{
     SUPPORT_MEMBERS, contradiction as figure_contradiction, is_unstated, is_unsupported,
     leaves_unanswered_anticipation, states_no_chord,
@@ -44,7 +43,7 @@ pub struct Tallies {
     /// The places where the test by kind contradicts the main expert's chord, one per note and label.
     pub places: Vec<Place>,
     /// Frames whose main expert's chord would not enter where its label begins, by why
-    /// (`chord::contradiction::points_to_new_chord`, and the test by figure at the label's first frame).
+    /// (the label begins between onsets, or the test by figure at its first frame).
     pub not_entering: BTreeMap<String, u64>,
     /// The places where the test by figure contradicts the main expert's chord, one per note and label.
     pub figure_places: Vec<Place>,
@@ -341,8 +340,7 @@ fn piece_tallies(piece_index: usize, piece: &BenchPiece) -> Tallies {
 }
 
 /// Returns why the main expert's chord would not enter at the label beginning at frame `start`, if it would not:
-/// the label begins while no note is struck, the notes struck there all belong to the chord of the label
-/// before and the bass stays, or the test by figure rules the chord out at once.
+/// the label begins with a new chord while no note is struck, or the test by figure rules the chord out at once.
 fn entry_failure(
     piece: &BenchPiece,
     analysis: &Analysis,
@@ -354,24 +352,8 @@ fn entry_failure(
     let previous = start.checked_sub(1).and_then(|f| analysis.labels[f]);
     let label = analysis.labels[start]?;
     let begins_between = (piece.slices[slice].start - start as f64 * FRAME).abs() > 1e-3;
-    if let Some(previous) = previous.filter(|p| p.chord() != label.chord()) {
-        if begins_between {
-            return Some("label begins between onsets");
-        }
-        if !points_to_new_chord(&piece.slices, slice, previous.chord()) {
-            if std::env::var_os("HARMO_ENTRY_PLACES").is_some() {
-                let place =
-                    harmo_bench::compare_runs::position::place_at(&piece.measures, start as f64 * FRAME);
-                eprintln!(
-                    "ENTRY\t{}\t{}\t{:?} -> {:?}",
-                    piece.id,
-                    place.unwrap_or_default(),
-                    previous.chord(),
-                    label.chord()
-                );
-            }
-            return Some("nothing struck points away from the chord before");
-        }
+    if begins_between && previous.is_some_and(|previous| previous.chord() != label.chord()) {
+        return Some("label begins between onsets");
     }
     verdict.by_figure.as_ref().map(|found| match found.role {
         "whole slice" => match found.reason.as_str() {
@@ -420,11 +402,6 @@ pub fn print(tallies: &Tallies) {
     let ruled: u64 = tallies.listener.ruled.values().sum();
     println!("listener's chord conditions: main expert's chord ruled out {:.2}%", share(ruled));
     for (why, n) in &tallies.listener.ruled {
-        println!("    {why}: {:.2}%", share(*n));
-    }
-    let refused: u64 = tallies.listener.refused.values().sum();
-    println!("  may not enter where its label begins: {:.2}%", share(refused));
-    for (why, n) in &tallies.listener.refused {
         println!("    {why}: {:.2}%", share(*n));
     }
     println!("notes outside the main expert's chord explained, per frame, by kind:");

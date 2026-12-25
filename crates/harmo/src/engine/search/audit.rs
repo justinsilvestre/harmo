@@ -48,8 +48,8 @@ pub enum Outcome {
     Kept,
     /// The notes contradict the chord of the hypothesis proposed.
     Contradicted,
-    /// The hypothesis proposed opens a new chord where the notes do not point away from the chord held
-    /// (principle 1 of the design).
+    /// The hypothesis proposed opens a new chord where the notes state none, and the test of entry keeps it out
+    /// (`search::listener::chord`).
     NoChordEntry,
     /// Before any key is settled, a note outside the scale of the hypothesis's opening key rules it out, or keeps a
     /// first chord from opening in that key.

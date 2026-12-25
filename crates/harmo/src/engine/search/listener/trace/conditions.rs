@@ -159,12 +159,6 @@ pub fn of_fate(fate: Fate) -> Condition {
             "listener::merge",
         ),
         Fate::Ruled(ruled) => of_ruled(ruled),
-        Fate::NoEntry(NoEntry::NothingPointsAway) => condition(
-            "no note sounding points away from the chord before, so no new chord enters",
-            Decision(20),
-            Some("KPA p. 122"),
-            "listener::chord::enters",
-        ),
         Fate::NoEntry(NoEntry::LineStays) => condition(
             "where the notes state no chord, a new chord enters only where a note struck lies outside the chord before",
             Decision(13),

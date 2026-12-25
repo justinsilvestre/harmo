@@ -1,15 +1,12 @@
 //! The listener state's chord conditions (`chord::condition`) on the main expert's chords: each label is heard
 //! as a hypothesis that follows the expert would hear it, slice by slice from where the label begins, and the
 //! frames from the first slice where the conditions rule its chord out to the label's end are counted, by why.
-//! Also counted are the frames of labels whose chord may not enter where they begin, by the listener's entry
-//! (`search::listener::chord`): nothing points away from the chord before, while the notes state a chord.
 
-use super::{Analysis, Place, count_one};
+use super::{Analysis, Place};
 use harmo::engine::chord::hooks::{ChordSliceContext, members_sounding};
 use harmo::engine::chord::listening::ChordListening;
 use harmo::engine::model::HeldBass;
 use harmo::rules::chord::condition::{Ruled, hear};
-use harmo::rules::chord::contradiction::points_to_new_chord;
 use harmo::score::frames::FRAME;
 use harmo::theory::chord::Chord;
 use harmo_bench::runner::BenchPiece;
@@ -20,18 +17,14 @@ use std::collections::BTreeMap;
 pub struct ListenerTallies {
     /// Frames from where the conditions rule the label's chord out to the label's end, by why.
     pub ruled: BTreeMap<String, u64>,
-    /// Frames of labels whose chord may not enter where they begin, by why.
-    pub refused: BTreeMap<String, u64>,
     /// The first slice where each label's chord is ruled out.
     pub places: Vec<Place>,
 }
 
 impl ListenerTallies {
     pub fn add(&mut self, part: ListenerTallies) {
-        for (sum, part) in [(&mut self.ruled, part.ruled), (&mut self.refused, part.refused)] {
-            for (name, n) in part {
-                *sum.entry(name).or_default() += n;
-            }
+        for (name, n) in part.ruled {
+            *self.ruled.entry(name).or_default() += n;
         }
         self.places.extend(part.places);
     }
@@ -66,7 +59,6 @@ pub(super) fn walk(
     at: &[usize],
 ) -> ListenerTallies {
     let mut tallies = ListenerTallies::default();
-    let mut before: Option<Hearing> = None;
     let mut previous: Option<(Chord, Option<HeldBass>)> = None;
     let mut start = 0;
     while start < analysis.labels.len() {
@@ -74,14 +66,9 @@ pub(super) fn walk(
             .find(|&f| analysis.run_starts[f] != start)
             .unwrap_or(analysis.labels.len());
         let Some(label) = analysis.labels[start] else {
-            (before, previous, start) = (None, None, end);
+            (previous, start) = (None, end);
             continue;
         };
-        let frames = (end - start) as u64;
-        if let Some(why) = refusal(piece, at[start], before.as_mut(), label.chord()) {
-            count_one(&mut tallies.refused, why.to_string());
-            *tallies.refused.get_mut(why).expect("counted") += frames - 1;
-        }
         let until = end as f64 * FRAME - 1e-6;
         let slices =
             (at[start]..piece.slices.len()).take_while(|&s| s == at[start] || piece.slices[s].start < until);
@@ -97,22 +84,18 @@ pub(super) fn walk(
                 break;
             }
         }
-        before = None;
-        match ruled {
-            Some((slice, why)) => {
-                let lost = (start..end).filter(|&f| at[f] >= slice).count() as u64;
-                *tallies.ruled.entry(why.name().to_string()).or_default() += lost;
-                let frame = (start..end).find(|&f| at[f] >= slice).unwrap_or(start);
-                tallies.places.push(Place {
-                    piece: piece_index,
-                    frame,
-                    slice,
-                    note: 0,
-                    label,
-                    whole: Some(why.name()),
-                });
-            }
-            None => before = Some(hearing),
+        if let Some((slice, why)) = ruled {
+            let lost = (start..end).filter(|&f| at[f] >= slice).count() as u64;
+            *tallies.ruled.entry(why.name().to_string()).or_default() += lost;
+            let frame = (start..end).find(|&f| at[f] >= slice).unwrap_or(start);
+            tallies.places.push(Place {
+                piece: piece_index,
+                frame,
+                slice,
+                note: 0,
+                label,
+                whole: Some(why.name()),
+            });
         }
         start = end;
     }
@@ -138,16 +121,4 @@ fn held_bass(
         _ => before.member_index_enharmonic(now.tpc).is_some(),
     };
     Some(HeldBass { midi: now.midi, tpc: now.tpc, began_as_chord_tone })
-}
-
-/// Returns why a chord may not enter at a slice after the chord heard before it, if it may not.
-fn refusal(
-    piece: &BenchPiece,
-    slice: usize,
-    before: Option<&mut Hearing>,
-    chord: Chord,
-) -> Option<&'static str> {
-    let before = before.filter(|before| before.chord != chord)?;
-    let points = points_to_new_chord(&piece.slices, slice, before.chord);
-    (!points).then_some("nothing points away from the chord before")
 }

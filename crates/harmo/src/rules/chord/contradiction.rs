@@ -222,30 +222,3 @@ fn pitch_classes(slice: &Slice, keep: impl Fn(Tpc) -> bool) -> u16 {
         .filter(|note| keep(note.tpc))
         .fold(0, |bits, note| bits | 1 << note.midi.rem_euclid(12))
 }
-
-/// Returns whether the notes at slice `index` point away from the chord `before` held up to it, so that a new
-/// chord may enter there: a note outside that chord is struck there or within a quarter note after it, as the
-/// next notes of an arpeggio or the resolution of an accented embellishment may first show the new chord, or
-/// the lowest note is struck there on another pitch class than the lowest before it while a note outside the
-/// chord sounds or is that lowest note. Where the notes state no chord, any chord may enter. Otherwise, where
-/// every note sounding belongs to the chord held, nothing in them asks for a new chord: arpeggiated or doubled
-/// notes of the chord held are heard as that chord (Burstein and Straus 2016, p. 125), an incomplete sonority is
-/// heard as the chord before it identifies (Kostka, Payne and Almén 2023, p. 122), and embellishing tones are
-/// classed against a chord already heard (p. 185). A new bass among the chord's own notes restates the chord
-/// over another bass, an answer of its bass question (KPA p. 134), not a new chord.
-pub fn points_to_new_chord(slices: &[Slice], index: usize, before: crate::theory::chord::Chord) -> bool {
-    if index == 0 || states_no_chord(slices, index) {
-        return true;
-    }
-    let slice = &slices[index];
-    let lowest = |slice: &Slice| slice.notes.first().map(|note| note.midi.rem_euclid(12));
-    let bass_struck = slice.notes.first().is_some_and(|note| note.attacked);
-    let sounds_outside = slice.notes.iter().any(|note| before.member_index_enharmonic(note.tpc).is_none());
-    if bass_struck && lowest(slice) != lowest(&slices[index - 1]) && sounds_outside {
-        return true;
-    }
-    let until = slice.start + BRIEF;
-    let soon = slices[index..].iter().take_while(|later| later.start < until);
-    let mut struck = soon.flat_map(|later| later.notes.iter().filter(|note| note.attacked));
-    struck.any(|note| before.member_index_enharmonic(note.tpc).is_none())
-}

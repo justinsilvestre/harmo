@@ -40,9 +40,8 @@ pub fn print_chord(kind: &str, at: f64, chord: crate::theory::chord::Chord) {
     eprintln!("FIRE {kind} {at} {at} {root}:{third}");
 }
 
-/// Prints where the test of a new chord's entry keeps a chord from entering that it let in before this round's two
-/// conditions (`listener::chord`): `entry_restated`, where every note sounding belongs to the chord held and only the
-/// bass moved among its members; `entry_line`, where the notes state no chord and the chord would not hold the line.
+/// Prints where the test of a new chord's entry keeps a chord from entering (`listener::chord`): `entry_line`, where the
+/// notes state no chord, and the line stays in the chord held or the new chord would not hold the line.
 pub fn print_entry(kind: &str, at: f64) {
     if is_on() {
         print(kind, at, at, None);
