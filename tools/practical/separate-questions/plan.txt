@@ -1,0 +1,32 @@
+A blind test of keeping the evidence for the key out of the question which chord sounds: the plan, fixed before the sample was drawn
+
+The question. The branch chord-order ranks the readings offered by one sum of what speaks against each. At 1.3% of the music the reading
+with the smallest sum isn't the one whose chord has the least against it: its key makes up for its chord. Is the key right to decide
+there? The design (docs/design/separate-questions.md) answers by what the notes say:
+- clear: the better chord takes in every note of the beat and all its own notes sound, and the other leaves out one of those notes that it
+  can't explain as an ornament. The key may not decide.
+- plain: the other leaves out such a note, but the better chord isn't clear, since it too leaves a note out or lacks one of its own.
+- open: no such note tells the two apart. The key may decide.
+The three kinds were told apart by the experts' labels on these same pieces, so the labels can't test them again. The judges can.
+
+The readings. At each place the reading of the best chord in its best key ("chord") and the reading with the smallest sum ("sum"), and
+beside them up to two others: the next in the order, and one drawn from the rest.
+
+The music. All 975 tuning pieces, one place a piece at most, none less than 8 quarter notes from a place judged before. Within each kind
+a place is drawn with a chance in proportion to how long it lasts, so every place counts alike. 22 clear, 16 plain and 22 open places.
+
+The judges. Two Opus judges a place, with the instructions of the first test (../preferred/judging.txt). They see the notes and the
+readings, and nothing about the piece's name, the experts' labels, the engine, the two orders or this plan.
+
+The figures. For each kind, how often the judges put "chord" ahead of "sum" (good before less usual before wrong) and the reverse, and how
+often each is called wrong, with 95% intervals from drawing the places again 2000 times. The design is supported if "chord" is ahead more
+often at the clear places and "sum" at the open ones. The plain places decide whether the better chord must be clear.
+
+What was found (60 places, 238 readings; the judges agree for 92% of the readings whether one is wrong, and call the experts' own readings
+wrong in 4 of 54 judgements). Shares of the judgements, with 95% intervals:
+           "chord" ahead   "sum" ahead     "chord" wrong   "sum" wrong
+- clear    59% (39-77)     25% (9-43)      25% (9-43)      59% (39-77)
+- plain    22% (6-41)      59% (34-81)     62% (44-81)     34% (12-56)
+- open     14% (0-27)      75% (57-91)     73% (55-89)     23% (9-41)
+So the better chord stands only where the notes state it in full. `python3 tools/practical/separate-questions/score.py` gives the figures,
+and with --places the verdicts.
