@@ -10,7 +10,7 @@ pub const RULES: &[Rule] = &[Rule {
     location: concat!(file!(), ":", line!()),
     topic: Topic::Chord,
     summary: "Take the lowest chord tone sounding where a chord begins as its bass, which names its inversion. Each \
-              member that is later the lowest note on a beat may be the bass too, and is held as another answer.",
+              member that is later the lowest note may be the bass too, and is held as another answer.",
     citations: &[
         Citation {
             source: KOSTKA_PAYNE_ALMEN_2023,
@@ -53,7 +53,7 @@ mod tests {
     fn note(midi: i32, name: &str) -> BassNote {
         let tpc = tpc_from_name(name).unwrap();
         let member = Chord::new(tpc_from_name("C").unwrap(), Quality::Major).member_index(tpc).unwrap();
-        BassNote { midi, tpc, member, is_slice_bass: true, metric_level: 4, opens_segment: true }
+        BassNote { midi, tpc, member, is_slice_bass: true }
     }
 
     #[test]

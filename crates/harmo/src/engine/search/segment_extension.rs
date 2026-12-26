@@ -88,9 +88,8 @@ pub fn extend_segment(
             continue;
         };
         segment.members_heard |= 1 << member;
-        let (midi, tpc, metric_level) = (note.midi, note.tpc, slice.metric_level);
-        let is_slice_bass = lowest == Some(midi);
-        let heard = BassNote { midi, tpc, member, is_slice_bass, metric_level, opens_segment };
+        let (midi, tpc) = (note.midi, note.tpc);
+        let heard = BassNote { midi, tpc, member, is_slice_bass: lowest == Some(midi) };
         if opens_segment {
             segment.bass = rules.chord.hear_bass(segment.bass, &heard);
         }
