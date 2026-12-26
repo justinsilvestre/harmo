@@ -22,7 +22,7 @@ mod resolution;
 mod spans;
 
 use self::chords::{ChordInKey, HeardChord};
-use self::least_cost::{LEAST_COST, WholeCost, least_cost};
+use self::least_cost::{LEAST_COST, WholeCost, by_list, least_cost};
 use self::spans::Spans;
 use crate::engine::fast_hash::FastHashMap;
 use crate::engine::rule::{Citation, Principle};
@@ -1628,10 +1628,14 @@ impl KeyFits {
         (fit, is_likelier, self.resolving[key].is_none())
     }
 
-    /// How much less likely the key makes the music heard than the likeliest key, as a difference of natural logarithms; for
-    /// a key that comes just before another, how much less likely that other one does.
+    /// What speaks against the key: how much less likely it makes the music heard than the likeliest key, as a difference of
+    /// natural logarithms; for a key that comes just before another, how much less likely that other one does. A key that falls
+    /// short by more than one change of key is one that the music goes to and comes back from. Hearing the moment in it asks the
+    /// listener to accept the change into it, and the change back, which comes later, isn't counted.
     fn shortfall(&self, key: usize) -> f64 {
-        self.fits.iter().copied().fold(f64::NEG_INFINITY, f64::max) - self.place(key).0
+        let short = self.fits.iter().copied().fold(f64::NEG_INFINITY, f64::max) - self.place(key).0;
+        let change = -KeyTerms::change();
+        if short > change { (short - change).max(change) } else { short }
     }
 
     /// The key that comes before every other (`compare`).
@@ -2013,11 +2017,17 @@ fn on_the_bass(standing: &Standing) -> bool {
     standing.lowest.is_none() || pc(&standing.lowest) == pc(&standing.bass)
 }
 
-/// How a reading stands on each comparison, in the order they decide.
-pub fn standings(moment: &Moment, label: &Label) -> Vec<Standing> {
-    let mut found = findings(moment, label);
-    found.insert(0, least_cost(moment, label, &found));
-    found
+/// How each of the readings offered at a moment stands on each comparison, in the order they decide. A reading may stand
+/// otherwise beside others (`least_cost::by_list`), so they are given together.
+pub fn standings(moment: &Moment, labels: &[Label]) -> Vec<Vec<Standing>> {
+    let stand = |label: &Label| {
+        let mut found = findings(moment, label);
+        found.insert(0, least_cost(moment, label, &found));
+        found
+    };
+    let mut standings: Vec<Vec<Standing>> = labels.iter().map(stand).collect();
+    by_list(&mut standings);
+    standings
 }
 
 /// How a reading stands on each comparison but the one that adds them up.
@@ -2039,7 +2049,9 @@ fn findings(moment: &Moment, label: &Label) -> Vec<Standing> {
 fn prefers(a: &Standing, b: &Standing) -> std::cmp::Ordering {
     match a.kind {
         "least_cost" => {
-            a.cost.map_or(0.0, |cost| cost.total).total_cmp(&b.cost.map_or(0.0, |cost| cost.total))
+            let place = |standing: &Standing| standing.cost.map_or((0.0, false, 0.0), |cost| cost.place());
+            let (a, b) = (place(a), place(b));
+            a.0.total_cmp(&b.0).then(a.1.cmp(&b.1)).then(a.2.total_cmp(&b.2))
         }
         "key_fit" => a.key_rank.cmp(&b.key_rank),
         "complete" => a.missing_members().cmp(&b.missing_members()),
@@ -2069,15 +2081,26 @@ pub fn deciding<'s>(a: &'s [Standing], b: &[Standing]) -> Option<&'s Standing> {
 }
 
 /// Puts the readings offered at the moment heard in order by the comparisons (`compare`), keeping the order in
-/// which they were found where no comparison tells two apart. Every reading given is returned.
-pub fn ordered<T>(moment: &Moment, offered: Vec<T>, label: impl Fn(&T) -> Label) -> Vec<T> {
-    let mut standing: Vec<(Vec<Standing>, T)> =
-        offered.into_iter().map(|item| (standings(moment, &label(&item)), item)).collect();
-    standing.sort_by(|(a, _), (b, _)| compare(a, b));
-    standing.into_iter().map(|(_, item)| item).collect()
+/// which they were found where no comparison tells two apart.
+pub fn put_in_order<T>(moment: &Moment, offered: &mut [T], label: impl Fn(&T) -> Label) {
+    let labels: Vec<Label> = offered.iter().map(label).collect();
+    let standing = standings(moment, &labels);
+    let mut order: Vec<usize> = (0..offered.len()).collect();
+    order.sort_by(|&a, &b| compare(&standing[a], &standing[b]));
+    let mut place = vec![0; order.len()];
+    for (to, &from) in order.iter().enumerate() {
+        place[from] = to;
+    }
+    for at in 0..place.len() {
+        while place[at] != at {
+            let to = place[at];
+            offered.swap(at, to);
+            place.swap(at, to);
+        }
+    }
 }
 
-/// Groups readings already put in order (`ordered`) where no comparison tells them apart: for each reading, the
+/// Groups readings already put in order (`put_in_order`) where no comparison tells them apart: for each reading, the
 /// number of its group of consecutive readings that tie on every comparison, counted from 0. Within a group the order
 /// is the search's, which expresses no preference.
 pub fn tied_groups(heard: &Heard, ordered: &[Label]) -> Vec<usize> {
@@ -2086,8 +2109,7 @@ pub fn tied_groups(heard: &Heard, ordered: &[Label]) -> Vec<usize> {
     }
     let _ordering = crate::engine::unscored::ordering();
     let moment = Moment::of(heard);
-    let standing: Vec<Vec<Standing>> = ordered.iter().map(|label| standings(&moment, label)).collect();
-    groups(&standing)
+    groups(&standings(&moment, ordered))
 }
 
 /// Numbers the groups of consecutive standings that `compare` finds equal, from 0: the rank of each reading, readings
@@ -2900,7 +2922,7 @@ mod tests {
             keys: fits_of_notes(&[1 << pitch_class(tpc("G"))], 0),
             pedals: vec![],
         };
-        let found: Vec<&str> = super::standings(&moment, &label("G", Quality::Major, "G"))
+        let found: Vec<&str> = super::standings(&moment, &[label("G", Quality::Major, "G")])[0]
             .iter()
             .map(|s| s.comparison)
             .collect();

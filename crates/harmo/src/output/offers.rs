@@ -241,10 +241,14 @@ fn joint_offers(context: &OfferContext) -> Vec<JointOfferOutput> {
     };
     let moment = Moment::of(context.heard);
     let offered = offered_given(context.heard, &pool, context.config);
-    let offer = |given: &Given| labelled_offer(context, &moment, (&given.givers(), &given.label()));
-    let mut offers: Vec<JointOfferOutput> = offered.iter().map(offer).collect();
-    let standings: Vec<Vec<Standing>> = offers.iter().map(|offer| offer.order.clone()).collect();
-    for (offer, group) in offers.iter_mut().zip(groups(&standings)) {
+    let labels: Vec<Label> = offered.iter().map(Given::label).collect();
+    let standings = standings(&moment, &labels);
+    let ranks = groups(&standings);
+    let offer = |(given, standing): (&Given, Vec<Standing>)| {
+        labelled_offer(context, standing, (&given.givers(), &given.label()))
+    };
+    let mut offers: Vec<JointOfferOutput> = offered.iter().zip(standings).map(offer).collect();
+    for (offer, group) in offers.iter_mut().zip(ranks) {
         offer.rank = group + 1;
     }
     let reasons = preferred(context.heard, &offered, context.config);
@@ -258,7 +262,7 @@ fn joint_offers(context: &OfferContext) -> Vec<JointOfferOutput> {
 /// the moment as the first does (`offers::told`).
 fn labelled_offer(
     context: &OfferContext,
-    moment: &Moment,
+    order: Vec<Standing>,
     (givers, label): (&[KeyHypothesisId], &Label),
 ) -> JointOfferOutput {
     let (heard, hypothesis) = (context.heard, givers[0]);
@@ -283,7 +287,7 @@ fn labelled_offer(
         findings: told_findings(context, &segment, start),
         following: following(context, hypothesis, &segment),
         remembered: remembered_output(heard, &told),
-        order: standings(moment, label),
+        order,
         rank: 1,
         preferred: None,
     }

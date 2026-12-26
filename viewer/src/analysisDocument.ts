@@ -258,21 +258,29 @@ export interface ChordInKey {
   member?: "root" | "third" | "fifth" | "seventh";
 }
 
-/** What a reading costs to believe, all told (`order.least_cost`). */
+/** What speaks against a reading (`order.least_cost`), its chord and its key apart, as natural logarithms: a note that nothing
+ * explains counts ln 12. */
 export interface WholeCost {
-  /** How many things the other comparisons find against it, each counted as one unexplained note. */
+  /** How many things the other comparisons find against its chord, each counted as one unexplained note. */
   against: number;
   /** How many of these are notes that move on by step to a member of the chord, each counted as ln 4 instead of ln 12. */
   ornamental: number;
   /** How many notes its chord leaves unexplained, on average over the part of the beat, the beat,
    * and the half bar, or the bar where it has two or three beats. */
   around: number;
-  /** How much less likely its key makes the music heard than the likeliest key, as a difference of natural logarithms. */
-  key: number;
   /** How many steps its chord lies from the tonic of the key that fits the music heard best. */
   steps: number;
-  /** All of it, as a natural logarithm: an unexplained note costs ln 12. */
+  /** All that speaks against its chord: the four above. */
+  chord: number;
+  /** What speaks against its key: how much less likely it makes the music heard than the likeliest key. */
+  key: number;
+  /** Both together. */
   total: number;
+  /** The place in the list, from 0, of the reading this one comes after since the notes state that one's chord in full, though
+   * its key would put it before; and all that speaks against that one. */
+  behind?: { place: number; total: number };
+  /** Which question puts it after the reading ranked first; absent for that one and those level with it. */
+  decided_by?: "chord" | "key" | "both" | "stated_chord";
 }
 
 /**

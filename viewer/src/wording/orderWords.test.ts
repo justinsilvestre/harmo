@@ -181,7 +181,9 @@ function costing(
   found: Standing[],
   rank?: number,
 ): JointOffer {
-  const whole = { against: 0, ornamental: 0, around: 0, key: 0, steps: 0, total: 0, ...cost };
+  const { chord = 0, key: ofKey = 0 } = cost;
+  const nothing = { against: 0, ornamental: 0, around: 0, steps: 0 };
+  const whole = { ...nothing, chord, key: ofKey, total: chord + ofKey, ...cost };
   return offer(key, figure, {
     rank,
     order: [
@@ -194,27 +196,40 @@ function costing(
 
 const NOTE = Math.log(12);
 
-test("says what speaks against the first readings and what it all comes to", () => {
+/** What is said of each reading after the opening and the notes on the beat, before the ranks. */
+const toldOf = (offers: JointOffer[]) => {
+  const texts = textsOf(offers);
+  const from = texts.findIndex((text) => text.startsWith("The notes around the moment count"));
+  return texts.slice(from + 1, -1);
+};
+
+test("says what speaks against the chord of the first readings and against their keys, and which decides", () => {
   const offers = [
-    costing(["G", "V"], { around: 0.5, steps: 1, total: 0.5 * NOTE + Math.log(3) }, []),
-    costing(["G", "viio"], { against: 3, around: 1, steps: 1, total: 4 * NOTE + Math.log(3) }, [
-      { comparison: "order.nonchord_tones", kind: "nonchord_tones", outside: ["D"] },
-      { comparison: "order.complete", kind: "complete", missing: ["C"] },
-      { comparison: "order.bass", kind: "bass", lowest: "D", bass: "F#" },
-    ]),
+    costing(["G", "V"], { around: 0.5, steps: 1, chord: 0.5 * NOTE + Math.log(3) }, []),
+    costing(
+      ["G", "viio"],
+      { against: 3, around: 1, steps: 1, chord: 4 * NOTE + Math.log(3), decided_by: "chord" },
+      [
+        { comparison: "order.nonchord_tones", kind: "nonchord_tones", outside: ["D"] },
+        { comparison: "order.complete", kind: "complete", missing: ["C"] },
+        { comparison: "order.bass", kind: "bass", lowest: "D", bass: "F#" },
+      ],
+    ),
   ];
   expect(textsOf(offers).slice(2)).toEqual([
-    "No single thing decides the order. Whatever speaks against a reading is added up, and the reading with the least against it comes first.",
+    "Two things can speak against a reading: its chord and its key. Both are given here as amounts, and the reading with the least against it in all comes first.",
+    "What speaks against a chord is added up: a note that nothing explains counts 2.5, and so does a note of the chord that doesn't sound. One note can count more than once, on the beat and around it.",
     "The notes around the moment count on average over this part of the beat, the beat, and the half bar, or the bar where it has two or three beats, since its chord may last as long as any of these.",
-    "Against V in G: the chord leaves 0.5 notes around the moment unexplained; the chord lies one step from the tonic of the likeliest key. In all, everything against it counts as much as 0.9 unexplained notes.",
-    "Against vii° in G: D sounds at the start of the beat outside the chord and does not each time move straight on by step; C belongs to the chord but does not sound; its bass is F♯, though D is the lowest note at the start of the beat; the chord leaves 1 note around the moment unexplained; the chord lies one step from the tonic of the likeliest key. In all, everything against it counts as much as 4.4 unexplained notes.",
+    "Against the chord of V in G: the chord leaves 0.5 notes around the moment unexplained; the chord lies one step from the tonic of the likeliest key. That comes to 2.3. Nothing speaks against its key.",
+    "Against the chord of vii° in G: D sounds at the start of the beat outside the chord and does not each time move straight on by step, so it counts once more; C belongs to the chord but does not sound; its bass is F♯, though D is the lowest note at the start of the beat; the chord leaves 1 note around the moment unexplained, those on the beat counted once more; the chord lies one step from the tonic of the likeliest key. That comes to 11. Nothing speaks against its key.",
+    "The chord decides: V in G comes before vii° in G by its chord.",
     "Ranked first, V in G; second, vii° in G.",
   ]);
 });
 
-test("says that a chord is unstable, leaves out an essential note or is in a less likely key", () => {
+test("says that a chord is unstable or leaves out an essential note", () => {
   const texts = textsOf([
-    costing(["G", "I64"], { against: 3, key: 2 }, [
+    costing(["G", "I64"], { against: 2, chord: 2 * NOTE }, [
       { comparison: "order.six_four", kind: "six_four", is_six_four: true },
       {
         comparison: "order.essential_notes",
@@ -226,15 +241,15 @@ test("says that a chord is unstable, leaves out an essential note or is in a les
     costing(["G", "V"], {}, []),
   ]);
   expect(texts).toContain(
-    "Against I⁶₄ in G: the chord is no more stable than a six-four; it leaves out a note of D, F♯ and A, the triad left without the passing and neighbour notes; another key fits the music heard better. In all, everything against it counts as much as 0 unexplained notes.",
+    "Against the chord of I⁶₄ in G: the chord is no more stable than a six-four; it leaves out a note of D, F♯ and A, the triad left without the passing and neighbour notes, which counts once more. That comes to 5. Nothing speaks against its key.",
   );
 });
 
 test("says that a note that steps on to a note of the chord counts for less", () => {
-  const passing = costing(["G", "V"], { against: 1, ornamental: 1, total: Math.log(4) }, []);
+  const passing = costing(["G", "V"], { against: 1, ornamental: 1, chord: Math.log(4) }, []);
   Object.assign(passing.order![1]!, { notes: ["D", "F#", "G"], outside: ["G"], ornamental: ["G"] });
   expect(textsOf([passing, costing(["G", "I"], {}, [])])).toContain(
-    "Against V in G: G is outside the chord but moves on by step to a note of it, so it counts for less than another note would. In all, everything against it counts as much as 0.6 unexplained notes.",
+    "Against the chord of V in G: G is outside it but moves on by step to one of its notes, so it counts for less than another note would. That comes to 1.4. Nothing speaks against its key.",
   );
 });
 
@@ -244,8 +259,30 @@ test("does not count a pedal six-four, or a member that a note stands for, again
     { comparison: "order.six_four", kind: "six_four", is_six_four: true, is_pedal: true },
     { comparison: "order.complete", kind: "complete", missing: ["G"], stands_for },
   ]);
-  expect(textsOf([pedal, costing(["C", "V"], {}, [])])).toContain(
-    "For I in C, everything against it counts as much as 0 unexplained notes.",
+  expect(textsOf([pedal, costing(["C", "V"], {}, [])])).toContain("Nothing speaks against I in C.");
+});
+
+test("says what a key counts for, and when the key decides", () => {
+  const there = Math.log(0.998 / (0.002 / 23));
+  const offers = [
+    costing(["C", "IV6"], { chord: 3 }, []),
+    costing(["G", "V7"], { chord: 2, key: 4, decided_by: "key" }, []),
+    costing(["D", "V7"], { chord: 4, key: there, decided_by: "both" }, []),
+  ];
+  expect(toldOf(offers).slice(-4)).toEqual([
+    "Against the chord of V⁷ in G: what is said of it above. That comes to 2. Against its key: another fits the music heard better, which comes to 4.",
+    "The key decides: IV⁶ in C comes before V⁷ in G by its key, though its chord has more against it.",
+    "Against the chord of V⁷ in D: what is said of it above. That comes to 4. Against its key: another fits the music heard so much better that hearing this one takes a change of key, which comes to 9.3.",
+    "The chord and the key both speak for IV⁶ in C rather than V⁷ in D.",
+  ]);
+});
+
+test("says where the key doesn't decide, since the notes state a chord in full", () => {
+  const stated = costing(["D", "Ger65"], { chord: 5.5, key: 5.6 }, []);
+  const behind = { place: 0, total: 11.1 };
+  const one = costing(["Bb", "I"], { chord: 7.5, behind, decided_by: "stated_chord" }, []);
+  expect(toldOf([stated, one]).at(-1)).toBe(
+    "The key does not decide here: the notes state the chord of Ger⁶₅ in D in full, since it takes in all of them and none of its own is missing. So I in B♭ comes after it, though its key fits better.",
   );
 });
 

@@ -1,111 +1,259 @@
-//! What a reading costs to believe, all told, by which the readings offered are ranked (docs/design/listener-state.md, "The order of
-//! the readings offered").
+//! What speaks against each reading offered, by which they are ranked (docs/design/listener-state.md, "The order of the readings
+//! offered").
 //!
-//! The sources that say what speaks for a chord rank none of it above the rest. In Temperley's model each ornamental note "carries
-//! a small penalty and these are summed" (2001, p. 161), and so are the scores of all the rules (p. 156). So whatever the comparisons
-//! find against a reading is added up. Each finding is something the listener has to accept without support from the notes, and
-//! costs as much as a note left unexplained (`cost::NOTE`). `cost` prices the readings to decide which to offer, and takes for each the
-//! account that suits it best; here every reading is priced by the same account.
+//! A reading such as "I in C" answers two questions, which chord sounds and which key the music is in, and is believed only with
+//! both answers. So what speaks against the chord and what speaks against the key are kept as two amounts, and their sum ranks the
+//! reading. That whatever speaks against a chord adds up is Temperley's model of root-finding: each ornamental note "carries a
+//! small penalty and these are summed" (2001, p. 161), as are the scores of all its rules (p. 156). His key model adds log
+//! probabilities too (2007, pp. 83–90). That the two amounts are added to one another is our step: he solves the two problems
+//! apart (2001, p. 138).
+//!
+//! Each finding against a chord is something the listener has to accept without support from the notes, and costs as much as a
+//! note left unexplained (`cost::NOTE`). `cost` prices the readings to decide which to offer, and takes for each the account that
+//! suits it best; here every reading is priced by the same account.
+//!
+//! The key may choose between chords that the notes leave open. It may not put another chord before one that the notes state in
+//! full (`by_list`).
 
 use super::chords::{STEP, steps_in};
 use super::cost::NOTE;
 use super::spans::Judged;
-use super::{Comparison, Moment, Standing, key_index};
+use super::{CHORD_TONES, COMPLETE, Comparison, Moment, Standing, compare, key_index};
 use crate::engine::rule::{Citation, Principle};
 use crate::pitch::pitch_class;
 use crate::rules::sources::{KRUMHANSL_1990, TEMPERLEY_2001, TEMPERLEY_2007};
 use crate::theory::label::Label;
 use serde::Serialize;
 
-/// The least that has to be believed without support from the notes.
+/// The least that speaks against a reading, its chord and its key together.
 pub const LEAST_COST: Comparison = Comparison {
     id: "order.least_cost",
-    summary: "Lists first the reading that asks the listener to accept least without support from the notes. What it asks \
-              is added up. Each thing that the other comparisons find against it costs ln 12, as much as naming a note \
-              that nothing explains, one of twelve: each note outside its chord on the beat, and one more where its \
-              seventh chord is not borne out (order.chord_tones); a note outside it that each time moves on at once by step to a \
-              member of it costs only ln 4, since the step names it, one of four, up or down by a semitone or a tone; each of those notes that is strong and doesn't move on \
-              by step (order.nonchord_tones); each member that doesn't sound (order.complete); a chord no more stable than \
-              a six-four (order.six_four); an essential note left out (order.essential_notes); and another bass than the \
-              lowest note at the beat's onset (order.bass). An inversion costs nothing by itself (order.position). Each \
-              note left unexplained round the moment costs as much, on average over the part of the beat, the beat, and \
-              the half bar, or the bar where it has two or three beats, since nothing says which of these the chord lasts; \
-              a member that doesn't count as the chord's own on the beat doesn't count there either. The key costs as much \
-              as it makes the music heard less likely than the likeliest key does (order.key_fit), a key put before \
-              another no more than that one. The chord costs ln 3 for each step it lies from the tonic of the key that \
-              fits the music best, whichever key the reading names it in, since how the chords heard sit in each key has \
-              already counted in the fit of the key. The other comparisons decide in turn only between readings that cost \
-              the same.",
+    summary: "Lists first the reading with the least against it. What speaks against its chord and what speaks against its key \
+              are two amounts, and a reading needs both answers, so they are added. Against the chord: each thing that the \
+              other comparisons find against it costs ln 12, as much as naming a note that nothing explains, one of twelve: \
+              each note outside the chord on the beat, and one more where its seventh chord is not borne out \
+              (order.chord_tones); a note outside it that each time moves on at once by step to a member of it costs only \
+              ln 4, since the step names it, one of four, up or down by a semitone or a tone; each of those notes that is \
+              strong and doesn't move on by step (order.nonchord_tones); each member that doesn't sound (order.complete); a \
+              chord no more stable than a six-four (order.six_four); an essential note left out (order.essential_notes); and \
+              another bass than the lowest note at the beat's onset (order.bass). An inversion costs nothing by itself \
+              (order.position). Each note left unexplained round the moment costs as much, on average over the part of the \
+              beat, the beat, and the half bar, or the bar where it has two or three beats, since nothing says which of these \
+              the chord lasts; a member that doesn't count as the chord's own on the beat doesn't count there either. So a \
+              note counts more than once where more than one of these is true of it. The chord also costs ln 3 for each step it \
+              lies from the tonic of the key that fits the music best, whichever key the reading names it in, since how the \
+              chords heard sit in each key has already counted in the fit of the key. Against the key: how much less likely it \
+              makes the music heard than the likeliest key does (order.key_fit), a key put before another no more than that \
+              one. Where that is more than one change of key costs, the music goes to the key and comes back from it, and the \
+              change back isn't counted. The key may choose between chords that the notes leave open, but not put another chord \
+              before one that they state in full: where a chord takes in every note of the beat, sounds whole and has less \
+              against it, a chord that leaves one of those notes outside, one that doesn't move on by step to a member, comes \
+              after it. The other comparisons decide in turn only between readings with as much against them.",
     citations: &[
         Citation {
             source: TEMPERLEY_2001,
-            locator: "pp. 153–154 (HPR 4: \"Prefer ornamental dissonances that are closely followed by an event a step or half-step \
-                      away in pitch height\", though \"there is always a preference for considering events as chord-tones\"); p. 161 (\"since each ornamental dissonance carries a small penalty and these are summed, the penalty for three \
-                      ornamental tones in combination can be quite high\"); p. 156 (an analysis is scored \"by evaluating each segment \
-                      of the analysis, and summing their scores\"); pp. 150–151 (HPR 2 and the length of chord-spans); pp. 327–328 \
-                      (harmonic analysis as \"a search for a parsimonious encoding of musical input\": a chord label chooses the \
-                      \"alphabet\" of notes \"most appropriate for encoding the pitches of the segment\")",
+            locator: "for the chord alone: p. 161 (\"since each ornamental dissonance carries a small penalty and these are \
+                      summed, the penalty for three ornamental tones in combination can be quite high\"); p. 156 (a root analysis \
+                      is scored \"by evaluating each segment of the analysis, and summing their scores\"); pp. 153–154 (HPR 4: \
+                      \"Prefer ornamental dissonances that are closely followed by an event a step or half-step away in pitch \
+                      height\", though \"there is always a preference for considering events as chord-tones\"); pp. 150–151 (HPR \
+                      2 and the length of chord-spans); pp. 327–328 (harmonic analysis as \"a search for a parsimonious encoding \
+                      of musical input\": a chord label chooses the \"alphabet\" of notes \"most appropriate for encoding the \
+                      pitches of the segment\")",
         },
         Citation {
             source: TEMPERLEY_2007,
-            locator: "pp. 83–90 (the key model, whose log probabilities are added)",
+            locator: "for the key alone: pp. 83–90 (the key model, whose log probabilities are added)",
+        },
+        Citation {
+            source: TEMPERLEY_2001,
+            locator: "p. 138 (\"Roman numeral analysis can be broken down into two problems: root-finding and key-finding\")",
+        },
+        Citation {
+            source: TEMPERLEY_2007,
+            locator: "p. 150 (E–G \"can imply either a C major chord or an E minor chord; in a C major key context, the root is \
+                      surely more likely to be C\")",
         },
         Citation {
             source: KRUMHANSL_1990,
             locator: "p. 56 (the dominant's root as the third overtone of the tonic)",
         },
     ],
-    principles: &[Principle {
-        about: "least_cost",
-        text: "No single consideration decides how a moment is heard. Each note that a chord doesn't explain, each of its own notes \
-               that doesn't sound, and a key that fits the music less well speak against a reading a little, and these add up. The \
-               reading with the least against it is listed first.",
-        citation: 0,
-        pages: "pp. 156, 161",
-    }],
-    provenance: "measured by the expected order figures against the comparisons deciding in turn (main b40c7cb3) on tune, \
-                 975 pieces: an acceptable whole reading first at 79.18% of the music against 78.01%, among the first two \
-                 at 86.89% against 85.19%, the chord alone first at 87.22% against 86.04%, the key alone at 91.65% against \
-                 91.40%, and 0.318 doubtful readings before the first acceptable one a moment against 0.429; every \
-                 expected figure better or unchanged in every set and collection but the key alone among the first three \
-                 in the early chorales, 0.17 points lower; the readings offered the same at every moment; in a \
-                 blind sample of 149 places, two judges each, the reading put first was wrong in 21% of the verdicts and \
-                 the one displaced in 35%",
+    principles: &[
+        Principle {
+            about: "least_cost",
+            text: "No single consideration decides which chord is heard. Each note that a chord doesn't explain and each of its own \
+                   notes that doesn't sound speaks against it a little, and these add up.",
+            citation: 0,
+            pages: "pp. 156, 161",
+        },
+        Principle {
+            about: "two_questions",
+            text: "A reading such as I in C answers two questions: which chord sounds, and which key the music is in.",
+            citation: 2,
+            pages: "p. 138",
+        },
+        Principle {
+            about: "key_decides",
+            text: "Where the notes leave the chord open, the key helps to decide: E and G alone may be C major or E minor, and in \
+                   C major they are more likely C major.",
+            citation: 3,
+            pages: "p. 150",
+        },
+    ],
+    provenance: "measured by the expected order figures against the comparisons deciding in turn (main 1982c054) on tune, \
+                 975 pieces: an acceptable whole reading first at 79.21% of the music against 78.01%, among the first two \
+                 at 86.91% against 85.19%, the chord alone first 1.26 points more often, the key alone 0.19 points, and \
+                 0.105 fewer doubtful readings before the first acceptable one a moment; no expected figure worse in any set \
+                 or collection; the readings offered the same at every moment. In a blind sample of 149 places, two judges \
+                 each, taken before the key was kept from overruling a chord stated in full, the reading put first was \
+                 wrong in 21% of the verdicts and the one displaced in 35%. At 22 places where the key had overruled a \
+                 chord stated in full, the judges put that chord ahead in 59% and the other in 25%",
 };
 
 /// What a note outside the chord costs that moves on by step to a member of it: it is named by its step, one of four, up or down
 /// by a semitone or a tone.
 const STEP_ON: f64 = 4.0;
 
-/// What a reading costs to believe, all told.
+/// Amounts closer than this are the same.
+const EVEN: f64 = 1e-6;
+
+/// What speaks against a reading, its chord and its key apart, as natural logarithms.
 #[derive(Clone, Copy, Debug, PartialEq, Serialize)]
 pub struct WholeCost {
-    /// How many things the other comparisons find against it (`Standing::against`).
+    /// How many things the other comparisons find against its chord (`Standing::against`).
     pub against: usize,
     /// How many of these are notes that move on by step to a member of the chord, and so cost less (`Standing::ornamental`).
     pub ornamental: usize,
     /// How many notes its chord leaves unexplained round the moment, on average (`Spans::unexplained_on_average`).
     pub around: f64,
-    /// How much less likely its key makes the music heard than the likeliest key, as a difference of natural logarithms.
-    pub key: f64,
     /// How many steps its chord lies from the tonic of the key that fits the music heard best, whichever key the reading names it
     /// in: how the chords heard sit in each key already counts in `key`.
     pub steps: u32,
-    /// All of it, as a natural logarithm.
+    /// All that speaks against its chord: the four above.
+    pub chord: f64,
+    /// What speaks against its key (`KeyFits::shortfall`).
+    pub key: f64,
+    /// Both together.
+    pub total: f64,
+    /// The reading it comes after since that one's chord is stated in full, where its key would put it before (`by_list`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub behind: Option<Behind>,
+    /// Which question puts it after the reading ranked first; none for that one and those level with it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub decided_by: Option<Question>,
+}
+
+/// A reading whose chord the notes state in full, for another that comes after it.
+#[derive(Clone, Copy, Debug, PartialEq, Serialize)]
+pub struct Behind {
+    /// Its place in the list compared, from 0.
+    pub place: usize,
+    /// All that speaks against it.
     pub total: f64,
 }
 
-/// Adds up what a reading costs, given what the other comparisons found.
+/// Which question tells two readings apart.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Question {
+    /// Which chord sounds: the chord has more against it, and the key no less or not enough less to make up for it.
+    Chord,
+    /// Which key the music is in, likewise.
+    Key,
+    /// The chord and the key both have more against them.
+    Both,
+    /// Which chord sounds: the key would decide otherwise, but the notes state another chord in full (`Behind`).
+    StatedChord,
+}
+
+impl WholeCost {
+    /// Where the reading comes: at its own total, or just after the reading it comes behind.
+    pub fn place(&self) -> (f64, bool, f64) {
+        (self.behind.map_or(self.total, |other| other.total), self.behind.is_some(), self.total)
+    }
+
+    /// Which question puts this reading after `first`, which comes before it.
+    fn decided_after(&self, first: &WholeCost) -> Option<Question> {
+        let (chord, key) = (self.chord - first.chord, self.key - first.key);
+        match (chord > EVEN, key > EVEN) {
+            _ if self.behind.is_some() && self.total <= first.total => Some(Question::StatedChord),
+            (true, true) => Some(Question::Both),
+            (true, false) => Some(Question::Chord),
+            (false, true) => Some(Question::Key),
+            (false, false) => None,
+        }
+    }
+}
+
+/// Adds up what speaks against a reading's chord and against its key, given what the other comparisons found.
 pub fn least_cost(moment: &Moment, label: &Label, found: &[Standing]) -> Standing {
     let against: usize = found.iter().map(Standing::against).sum();
     let ornamental = found[0].ornamental.len();
     let around = moment.spans.unexplained_on_average(&Judged::as_heard(label, &found[0]));
-    let key = moment.keys.shortfall(key_index(pitch_class(label.key.tonic), label.key.mode));
     let steps = steps_in(label.chord(), moment.keys.first());
     let notes = NOTE.ln() * ((against - ornamental) as f64 + around) + STEP_ON.ln() * ornamental as f64;
-    let total = notes + key + STEP.ln() * f64::from(steps);
-    let cost = WholeCost { against, ornamental, around, key, steps, total: rounded(total) };
+    let chord = notes + STEP.ln() * f64::from(steps);
+    let key = moment.keys.shortfall(key_index(pitch_class(label.key.tonic), label.key.mode));
+    let cost = WholeCost {
+        against,
+        ornamental,
+        around,
+        steps,
+        chord: rounded(chord),
+        key: rounded(key),
+        total: rounded(chord + key),
+        behind: None,
+        decided_by: None,
+    };
     Standing { comparison: LEAST_COST.id, kind: "least_cost", cost: Some(cost), ..Standing::default() }
+}
+
+/// Finds what a reading's place owes to the others of the list.
+///
+/// The key may not put another chord before one that the notes state in full. A chord is stated in full where it takes in every
+/// note of the beat and all its members sound. A reading whose chord leaves one of those notes plainly unexplained and has more
+/// against it comes after the first reading with such a chord, however well its key fits. A note is not plainly unexplained that
+/// stands for a member or moves on by step to one. A chord stated in full leaves nothing unexplained, so it never comes after
+/// another for this reason, and the order stays consistent.
+///
+/// Then finds which question puts each reading after the one ranked first.
+pub fn by_list(standings: &mut [Vec<Standing>]) {
+    let costs: Vec<WholeCost> = standings.iter().filter_map(|found| found[0].cost).collect();
+    let stated: Vec<usize> = (0..costs.len()).filter(|&at| is_stated_in_full(&standings[at])).collect();
+    for (found, cost) in standings.iter_mut().zip(&costs) {
+        if !leaves_a_plain_note(found) {
+            continue;
+        }
+        let ahead = stated.iter().filter(|&&other| costs[other].chord < cost.chord - EVEN);
+        let first = ahead.min_by(|&&a, &&b| costs[a].total.total_cmp(&costs[b].total));
+        let behind = first.map(|&place| Behind { place, total: costs[place].total });
+        if let Some(own) = &mut found[0].cost {
+            own.behind = behind.filter(|other| other.total >= own.total);
+        }
+    }
+    let Some(first) = standings.iter().min_by(|a, b| compare(a, b)).and_then(|found| found[0].cost) else {
+        return;
+    };
+    for own in standings.iter_mut().filter_map(|found| found[0].cost.as_mut()) {
+        own.decided_by = own.decided_after(&first);
+    }
+}
+
+fn of<'s>(found: &'s [Standing], comparison: &Comparison) -> Option<&'s Standing> {
+    found.iter().find(|standing| standing.comparison == comparison.id)
+}
+
+/// Whether the notes of the beat state the reading's chord in full: it takes them all in, and all its members sound.
+fn is_stated_in_full(found: &[Standing]) -> bool {
+    of(found, &CHORD_TONES).is_some_and(|tones| tones.outside_chord().0 == 0)
+        && of(found, &COMPLETE).is_some_and(|complete| complete.missing_members() == 0)
+}
+
+/// Whether the reading leaves a note of the beat outside its chord that neither stands for a member nor moves on by step to one.
+fn leaves_a_plain_note(found: &[Standing]) -> bool {
+    of(found, &CHORD_TONES)
+        .is_some_and(|tones| tones.outside.len() > tones.stands_for.len() + tones.ornamental.len())
 }
 
 /// Leaves out the last digits, which depend on the order in which the amounts were added.
@@ -120,6 +268,18 @@ mod tests {
     use crate::offers::order::{BeatNotes, KeyFits, compare, deciding, spans::Spans, standings};
     use crate::theory::chord::Quality;
 
+    const NOTHING: WholeCost = WholeCost {
+        against: 0,
+        ornamental: 0,
+        around: 0.0,
+        steps: 0,
+        chord: 0.0,
+        key: 0.0,
+        total: 0.0,
+        behind: None,
+        decided_by: None,
+    };
+
     /// Quarter notes in C major, given the notes of each, as heard at the beat `now`.
     fn moment(chords: &[&[&str]], now: usize) -> Moment {
         let slices = beats(chords);
@@ -133,7 +293,7 @@ mod tests {
     }
 
     fn cost_of(moment: &Moment, chord: (&str, Quality)) -> WholeCost {
-        standings(moment, &reading(C, None, chord))[0].cost.expect("a cost")
+        standings(moment, &[reading(C, None, chord)])[0][0].cost.expect("a cost")
     }
 
     /// C, E and G last a bar. I in C leaves nothing to accept. V lacks its B and D, leaves C and E outside, both struck again on
@@ -174,7 +334,8 @@ mod tests {
         let moment = moment(&[c, &["F", "A", "C"], g, c], 2);
         let five = reading(C, None, ("G", Quality::Major));
         let one = reading(("G", crate::theory::key::Mode::Major), None, ("G", Quality::Major));
-        let [five, one] = [five, one].map(|label| standings(&moment, &label)[0].cost.expect("a cost"));
+        let found = standings(&moment, &[five, one]);
+        let [five, one] = [0, 1].map(|at| found[at][0].cost.expect("a cost"));
         assert_eq!((five.steps, one.steps, five.key), (1, 1, 0.0));
         assert!(one.key > 0.0);
     }
@@ -185,7 +346,7 @@ mod tests {
     fn a_note_more_on_the_beat_may_be_outweighed() {
         let held = Standing { kind: "least_cost", ..Standing::default() };
         let with = |total: f64, outside: usize| {
-            let cost = WholeCost { against: outside, ornamental: 0, around: 0.0, key: 0.0, steps: 0, total };
+            let cost = WholeCost { against: outside, total, chord: total, ..NOTHING };
             let notes = vec!["A".to_string(); outside];
             let tones = Standing { kind: "chord_tones", outside: notes, ..Standing::default() };
             vec![Standing { comparison: LEAST_COST.id, cost: Some(cost), ..held.clone() }, tones]
@@ -194,5 +355,62 @@ mod tests {
         assert!(compare(&cheaper, &dearer).is_lt());
         assert_eq!(deciding(&cheaper, &dearer).map(|found| found.comparison), Some(LEAST_COST.id));
         assert!(compare(&with(5.0, 1), &with(5.0, 0)).is_gt());
+    }
+
+    /// A reading with the given amounts against its chord and its key, and the notes it leaves outside.
+    fn found(chord: f64, key: f64, outside: &[&str], ornamental: &[&str]) -> Vec<Standing> {
+        let names = |notes: &[&str]| notes.iter().map(|note| note.to_string()).collect();
+        let cost = WholeCost { chord, key, total: chord + key, ..NOTHING };
+        let (outside, ornamental) = (names(outside), names(ornamental));
+        vec![
+            Standing {
+                comparison: LEAST_COST.id,
+                kind: "least_cost",
+                cost: Some(cost),
+                ..Standing::default()
+            },
+            Standing {
+                comparison: CHORD_TONES.id,
+                kind: "chord_tones",
+                outside,
+                ornamental,
+                ..Standing::default()
+            },
+            Standing { comparison: COMPLETE.id, kind: "complete", ..Standing::default() },
+        ]
+    }
+
+    /// Schubert, "Im Dorfe", m. 42: B♭–D–F–G♯ sounds after two bars in B♭ major. The German sixth in D takes in all four notes,
+    /// and I in B♭ leaves out the G♯, so the key of B♭ doesn't put it first.
+    #[test]
+    fn the_key_puts_no_chord_before_one_stated_in_full() {
+        let mut list = [found(7.5, 0.0, &["G#"], &[]), found(5.5, 5.6, &[], &[])];
+        by_list(&mut list);
+        assert!(compare(&list[1], &list[0]).is_lt());
+        let one = list[0][0].cost.expect("a cost");
+        assert_eq!(one.behind, Some(Behind { place: 1, total: 11.1 }));
+        assert_eq!(one.decided_by, Some(Question::StatedChord));
+        assert_eq!(list[1][0].cost.expect("a cost").decided_by, None);
+    }
+
+    /// Where the note left out steps on to a member of the chord, or the stated chord has as much against it as a chord, the notes
+    /// leave the chord open and the key decides.
+    #[test]
+    fn the_key_decides_between_chords_left_open() {
+        for one in [found(5.0, 0.0, &["A"], &["A"]), found(3.0, 0.0, &["A"], &[])] {
+            let mut list = [one, found(3.0, 5.6, &[], &[])];
+            by_list(&mut list);
+            assert!(compare(&list[0], &list[1]).is_lt());
+            assert_eq!(list[0][0].cost.expect("a cost").behind, None);
+            assert_eq!(list[1][0].cost.expect("a cost").decided_by, Some(Question::Key));
+        }
+    }
+
+    #[test]
+    fn the_question_that_decides_is_told() {
+        let mut list = [found(2.0, 1.0, &[], &[]), found(4.0, 0.0, &[], &[]), found(4.0, 2.0, &[], &[])];
+        by_list(&mut list);
+        let decided = list.map(|found| found[0].cost.expect("a cost").decided_by);
+        assert_eq!(decided, [None, Some(Question::Chord), Some(Question::Both)]);
     }
 }
