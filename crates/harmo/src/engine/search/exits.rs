@@ -40,6 +40,8 @@ pub struct Exits {
     pub key_classes: std::sync::OnceLock<crate::engine::parents::opens::KeyClasses>,
     /// The exits grouped by what the merge at an opening reads of them, found once needed.
     pub merge_classes: std::sync::OnceLock<crate::engine::parents::by_state::MergeClasses>,
+    /// The states that the exits leave once a chord opens after them, as found so far.
+    pub states_found: std::sync::Mutex<crate::engine::parents::by_state::StatesFound>,
     /// What the tests of a new reading's key that the history alone settles have found, by class and key.
     pub settled_keys: crate::engine::parents::opens::SettledKeys,
     /// The notes heard from the slice up to the look-ahead, which the searches for a sign read.
@@ -73,6 +75,7 @@ impl Exits {
             keys,
             key_classes: std::sync::OnceLock::new(),
             merge_classes: std::sync::OnceLock::new(),
+            states_found: Default::default(),
             settled_keys: Default::default(),
             notes_ahead: Default::default(),
             pending_lines: Default::default(),

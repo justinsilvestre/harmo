@@ -177,7 +177,8 @@ impl OfferPool {
     fn shared(heard: &Heard, along_futures: bool, order: Option<u64>) -> Option<Arc<OfferPool>> {
         let (slices, now, last) = heard.identity();
         let key = (slices, now, last, along_futures, order);
-        heard.shared_pools().get_or_build(key, || OfferPool::gathered(heard, along_futures, order))
+        let gather = || OfferPool::gathered(heard, along_futures, order).map(Arc::new);
+        heard.shared_pools().pools.get_or_build(key, gather)
     }
 
     fn gathered(heard: &Heard, along_futures: bool, order: Option<u64>) -> Option<OfferPool> {

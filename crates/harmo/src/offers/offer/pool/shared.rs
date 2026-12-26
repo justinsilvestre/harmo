@@ -9,7 +9,7 @@ use super::futures::Links;
 use super::{Futures, OfferPool};
 use crate::heard::Heard;
 use crate::offers::keys_since_opening::KeysSinceOpening;
-use crate::offers::order::SegmentsHeard;
+use crate::offers::order::{Moment, SegmentsHeard};
 use crate::offers::told::LikeliestHistories;
 use std::collections::VecDeque;
 use std::sync::{Arc, Mutex, OnceLock};
@@ -18,7 +18,7 @@ use std::sync::{Arc, Mutex, OnceLock};
 /// kept, and the order its hypotheses are put in (`OfferConfig::pool_order`).
 type PoolKey = (usize, usize, usize, bool, Option<u64>);
 
-/// How many of the pools read last are kept.
+/// How many of those read last are kept.
 const KEPT: usize = 8;
 
 /// What decides the music heard: the slices read (by address) and the last slice heard.
@@ -53,10 +53,51 @@ impl<T> AtTheEnd<T> {
     }
 }
 
-/// The pools read last for an analysis, latest last.
+/// What was read last, each under what decides it, latest last.
+pub struct ReadLast<K, T>(Mutex<VecDeque<(K, T)>>);
+
+impl<K, T> Default for ReadLast<K, T> {
+    fn default() -> ReadLast<K, T> {
+        ReadLast(Mutex::default())
+    }
+}
+
+impl<K: PartialEq, T: Clone> ReadLast<K, T> {
+    /// Returns what is kept under `key`, or builds it with `build` and keeps it in place of what was read longest ago. The lock
+    /// is not held while it is built, so two threads may build the same; they build it alike.
+    pub fn get_or_build(&self, key: K, build: impl FnOnce() -> T) -> T {
+        if let Some(found) = self.take(&key) {
+            // What is read again is kept as if just built: the moments of a bar all read the pool of its strong beat.
+            self.lock().push_back((key, found.clone()));
+            return found;
+        }
+        let built = build();
+        self.take(&key);
+        let mut kept = self.lock();
+        if kept.len() == KEPT {
+            kept.pop_front();
+        }
+        kept.push_back((key, built.clone()));
+        built
+    }
+
+    fn take(&self, key: &K) -> Option<T> {
+        let mut kept = self.lock();
+        let at = kept.iter().position(|(other, _)| other == key)?;
+        kept.remove(at).map(|(_, found)| found)
+    }
+
+    fn lock(&self) -> std::sync::MutexGuard<'_, VecDeque<(K, T)>> {
+        self.0.lock().unwrap_or_else(|poisoned| poisoned.into_inner())
+    }
+}
+
+/// What the readers of an analysis share.
 #[derive(Default)]
 pub struct SharedPools {
-    pools: Mutex<VecDeque<(PoolKey, Option<Arc<OfferPool>>)>>,
+    pub(super) pools: ReadLast<PoolKey, Option<Arc<OfferPool>>>,
+    /// What the readings of a moment are compared on, by `Heard::identity`.
+    pub moments: ReadLast<(usize, usize, usize), Arc<Moment>>,
     /// The futures of the hypotheses (`Futures::of`).
     pub(super) futures: AtTheEnd<Futures>,
     /// The segments of the music, with how likely each key is there (`offers::order::KeyFits`).
@@ -71,35 +112,6 @@ pub struct SharedPools {
 }
 
 impl SharedPools {
-    /// Returns the pool kept under `key`, or builds it with `build` and keeps it in place of the one read longest
-    /// ago. The lock is not held while a pool is built, so two threads may build the same pool; they build it alike.
-    pub(super) fn get_or_build(
-        &self,
-        key: PoolKey,
-        build: impl FnOnce() -> Option<OfferPool>,
-    ) -> Option<Arc<OfferPool>> {
-        {
-            // One read again is kept as if just built: the moments of a bar all read that of its strong beat.
-            let mut pools = self.lock();
-            if let Some(found) =
-                pools.iter().position(|(kept, _)| *kept == key).and_then(|at| pools.remove(at))
-            {
-                let pool = found.1.clone();
-                pools.push_back(found);
-                return pool;
-            }
-        }
-        let pool = build().map(Arc::new);
-        let mut pools = self.lock();
-        if !pools.iter().any(|(kept, _)| *kept == key) {
-            if pools.len() == KEPT {
-                pools.pop_front();
-            }
-            pools.push_back((key, pool.clone()));
-        }
-        pool
-    }
-
     /// The likeliest history of each hypothesis of the analysis that `heard` hears.
     pub fn likeliest_histories(&self, heard: &Heard) -> &LikeliestHistories {
         self.histories.get_or_init(|| LikeliestHistories::of(&heard.to_the_end()))
@@ -113,9 +125,5 @@ impl SharedPools {
     /// The links between the hypotheses of the analysis that `heard` hears.
     pub(super) fn links(&self, heard: &Heard) -> Arc<Links> {
         Arc::clone(self.links.get_or_init(|| Arc::new(Links::of(&heard.to_the_end()))))
-    }
-
-    fn lock(&self) -> std::sync::MutexGuard<'_, VecDeque<(PoolKey, Option<Arc<OfferPool>>)>> {
-        self.pools.lock().unwrap_or_else(|poisoned| poisoned.into_inner())
     }
 }

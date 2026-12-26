@@ -1,6 +1,7 @@
 //! The evidence that the notes heard by the report point give for a chord or a key at a moment, from which
 //! `offers::evidence` chooses the readings offered.
 
+use crate::engine::fast_hash::FastHashMap;
 use crate::engine::model::{KeyHypothesisId, KeySegment};
 use crate::heard::Heard;
 use crate::offers::beat::{BEAT_LEVEL, end_after, unit};
@@ -11,6 +12,8 @@ use crate::score::slicing::Slice;
 use crate::theory::chord::{Chord, Quality};
 use crate::theory::label::Label;
 use crate::theory::pitch_class_fit::{PcSet, PcWeights, fit};
+use std::cell::RefCell;
+use std::rc::Rc;
 
 /// How far below the best-fitting chord a chord with evidence may fit the notes, per unit of sounding duration.
 const FIT_TOLERANCE: f64 = 0.25;
@@ -74,6 +77,8 @@ pub struct MomentNotes {
     before_silence: Option<(u8, Window)>,
     /// The last slice that sounded before the rest, where `before_silence` is.
     before_silence_at: Option<usize>,
+    /// The basses of a chord held since a slice (`Basses::of`), as found so far.
+    basses: RefCell<FastHashMap<(Chord, usize), Rc<Basses>>>,
 }
 
 impl MomentNotes {
@@ -91,7 +96,8 @@ impl MomentNotes {
         let windows = [span_notes(slices, now, now), span_notes(slices, onset, end - 1)];
         let spans = [(now, now), (onset, end - 1)];
         let before_silence_at = last_sounding;
-        MomentNotes { windows, spans, figure, lowest, before_silence, before_silence_at }
+        let basses = RefCell::default();
+        MomentNotes { windows, spans, figure, lowest, before_silence, before_silence_at, basses }
     }
 
     /// Reports whether the notes of the moment's slice state the reading's chord: its root, third and any seventh
@@ -186,7 +192,7 @@ impl MomentNotes {
         } else {
             Lacking::Members
         };
-        own.and_then(|(start, _)| bass_still_heard(heard, label, start)).ok_or(lacking)
+        own.and_then(|(start, _)| self.bass_still_heard(heard, label, start)).ok_or(lacking)
     }
 
     /// Reports whether the bass of a reading whose chord began at slice `start` is borne out as `bear_out_past` asks: it is
@@ -226,21 +232,24 @@ impl MomentNotes {
             && self.windows.iter().any(|window| fits_nearly_best(label.chord(), window))
     }
 
+    /// Returns how the chord of a reading, begun at slice `start`, is still heard over its bass though that does not sound lowest
+    /// at the moment, if it is: under a line that goes on alone, or as the chord that its bass led (`chord_bass`).
+    fn bass_still_heard(&self, heard: &Heard, label: &Label, start: usize) -> Option<BassHeard> {
+        let (slices, now) = (&heard.slices()[..=heard.last()], heard.now());
+        let (chord, bass) = (label.chord(), label.bass());
+        let basses = Rc::clone(
+            (self.basses.borrow_mut().entry((chord, start)))
+                .or_insert_with(|| Rc::new(Basses::of(slices, now, chord, start))),
+        );
+        if basses.is_heard_under_a_line(slices, now, chord, bass) {
+            return Some(BassHeard::UnderLine);
+        }
+        basses.is_still_heard(slices, now, chord, bass).then_some(BassHeard::LedChord)
+    }
+
     fn is_bass_lowest(&self, label: &Label) -> bool {
         self.lowest.contains(&pitch_class(label.bass()))
     }
-}
-
-/// Returns how the chord of a reading, begun at slice `start`, is still heard over its bass though that does not sound lowest
-/// at the moment, if it is: under a line that goes on alone, or as the chord that its bass led (`chord_bass`).
-fn bass_still_heard(heard: &Heard, label: &Label, start: usize) -> Option<BassHeard> {
-    let (slices, now) = (&heard.slices()[..=heard.last()], heard.now());
-    let (chord, bass) = (label.chord(), label.bass());
-    let basses = Basses::of(slices, now, chord, start);
-    if basses.is_heard_under_a_line(slices, now, chord, bass) {
-        return Some(BassHeard::UnderLine);
-    }
-    basses.is_still_heard(slices, now, chord, bass).then_some(BassHeard::LedChord)
 }
 
 /// Returns the last slice of a segment heard by the report point, at most `LOOK_AHEAD` after the moment.

@@ -12,11 +12,13 @@ use crate::engine::search::Config;
 use crate::engine::search::exits::{Exits, KeyExit, Predecessor};
 use crate::engine::search::listener::keys::pivot_pending;
 use crate::engine::search::listener::state::{ListenerState, state_of};
+use crate::engine::search::listener::{fires, trace};
 use crate::engine::search::proposals::Opening;
 use crate::engine::search::segment_extension::{held_bass_by_pitch_class, held_bass_into_another_chord};
 use crate::memory::key::play::{KeyPlay, KeysNow};
 use crate::theory::chord::Chord;
 use crate::theory::key::Key;
+use std::sync::MutexGuard;
 
 /// The exits grouped by all that the merge at an opening reads of them:
 /// the keys in play and the bass that may be held into the new segment (`MergedBy`).
@@ -77,8 +79,14 @@ struct StatesAfter<'a> {
     opening: &'a Opening,
     opened: &'a ChordSegment,
     moment: &'a Moment<'a>,
-    found: FastHashMap<(KeyPlay, Option<HeldBass>), ListenerState>,
+    /// What was found for this opening, or for all those of the slice with the same chord, which differ in nothing but the
+    /// function: the events that bring keys in and out are read from the chord and the notes, not from how it is named.
+    found: MutexGuard<'a, StatesFound>,
 }
+
+/// The states found at a slice, by the place of the opening's chord among those proposed and what differs from one exit to
+/// another.
+pub type StatesFound = FastHashMap<(usize, KeyPlay, Option<HeldBass>), ListenerState>;
 
 impl StatesAfter<'_> {
     /// Returns the listener state that the history of one exit leaves, given the bass it holds into the opened
@@ -87,8 +95,9 @@ impl StatesAfter<'_> {
         let (exits, opening, opened, moment) = (self.exits, self.opening, self.opened, self.moment);
         debug_assert_eq!(held_bass, exits.held_bass_after(position, opened, moment));
         let play = exits.keys[position].memory.as_ref()?.play;
-        let made_of = (play, held_bass);
-        if let Some(&state) = self.found.get(&made_of) {
+        let made_of = (opening.chord_index, play, held_bass);
+        if let Some(&found) = self.found.get(&made_of) {
+            let state = ListenerState { function: opening.reading.function, ..found };
             debug_assert_eq!(Some(state), exits.listener_state_after(position, opening, opened, moment));
             return Some(state);
         }
@@ -113,7 +122,12 @@ impl Exits {
     ) -> Vec<(Predecessor, Vec<KeyHypothesisId>)> {
         let mut groups: Vec<Vec<usize>> = Vec::new();
         let mut by_state: FastHashMap<MergedBy, usize> = FastHashMap::default();
-        let mut states = StatesAfter { exits: self, opening, opened, moment, found: FastHashMap::default() };
+        let mut found = self.states_found.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
+        if trace::is_on() || fires::is_on() {
+            // What brings a key in is told for each opening.
+            found.clear();
+        }
+        let mut states = StatesAfter { exits: self, opening, opened, moment, found };
         let classes = self.merge_classes.get_or_init(|| MergeClasses::of(self, moment));
         let mut group_of_class: Vec<usize> = vec![usize::MAX; classes.basses.len()];
         for &(position, _) in exits.iter() {

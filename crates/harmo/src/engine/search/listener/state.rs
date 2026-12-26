@@ -15,9 +15,11 @@
 //! It leaves out where the chord began, how long an area has lasted and the chord before.
 
 use crate::engine::chord::listening::ChordListening;
+use crate::engine::fast_hash::FastHashMap;
 use crate::engine::layers::Layers;
 use crate::engine::model::{ChordSegment, Function, HeldBass, KeyHypothesisId, KeySegment};
 use crate::engine::search::listener::chord_kind::{ChordKind, kind_of};
+use crate::engine::search::listener::{fires, trace};
 use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
 use crate::memory::key::KeyMemory;
 use crate::memory::key::play::{KeyPlay, KeysNow, Locals};
@@ -69,7 +71,15 @@ pub struct Expectations {
 /// Returns the state of a listener who hears `segment` now, with the keys in play at the slice before, and those
 /// keys.
 pub fn state_of(segment: &KeySegment, before: KeysNow, slices: &[Slice]) -> (ListenerState, KeyPlay) {
-    let now = before.after(segment, slices);
+    state_with(segment, (before, before.after(segment, slices)), slices)
+}
+
+/// Returns what `state_of` returns, given the keys in play now as well.
+fn state_with(
+    segment: &KeySegment,
+    (before, now): (KeysNow, KeysNow),
+    slices: &[Slice],
+) -> (ListenerState, KeyPlay) {
     let heard = segment.heard;
     let lead = lead_of(heard.chord, heard.bass_tpc(), heard.members_heard);
     let expectations = Expectations {
@@ -175,11 +185,14 @@ pub struct Memories<'a> {
     pub layers: &'a Layers,
     pub slices: &'a [Slice],
     closed: HashMap<KeyHypothesisId, KeyMemory>,
+    /// The keys in play once a chord is heard at the slice, by all that they follow from: those before, and where the chord
+    /// began, the chord, its bass and the members heard. How the chord is named has no part in them.
+    after: FastHashMap<(KeysNow, u32, Chord, Tpc, u8), KeysNow>,
 }
 
 impl<'a> Memories<'a> {
     pub fn new(layers: &'a Layers, slices: &'a [Slice]) -> Memories<'a> {
-        Memories { layers, slices, closed: HashMap::new() }
+        Memories { layers, slices, closed: HashMap::new(), after: FastHashMap::default() }
     }
 
     /// Returns the state of a proposed hypothesis, with the keys in play at the slice before.
@@ -190,7 +203,17 @@ impl<'a> Memories<'a> {
     ) -> (ListenerState, KeyPlay) {
         let segment = pending.segment(hypothesis);
         let before = self.keys_before(hypothesis, &segment);
-        state_of(&segment, before, self.slices)
+        let heard = &segment.heard;
+        let made_of = (before, heard.start, heard.chord, heard.bass_tpc(), heard.members_heard);
+        let now = match self.after.get(&made_of) {
+            Some(&found) if !(trace::is_on() || fires::is_on()) => found,
+            _ => {
+                let now = before.after(&segment, self.slices);
+                self.after.insert(made_of, now);
+                now
+            }
+        };
+        state_with(&segment, (before, now), self.slices)
     }
 
     /// Returns the keys in play at the slice before the hypothesis's: those of the hypothesis it extends, or, where

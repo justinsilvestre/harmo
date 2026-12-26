@@ -35,6 +35,7 @@ use crate::theory::chord::{Chord, QUALITIES, Quality};
 use crate::theory::key::{Key, Mode};
 use crate::theory::label::Label;
 use serde::Serialize;
+use std::sync::Arc;
 
 /// A comparison between readings offered at one moment: a preference stated by a source.
 pub struct Comparison {
@@ -1342,12 +1343,15 @@ pub struct Moment {
 }
 
 impl Moment {
-    pub fn of(heard: &Heard) -> Moment {
-        Moment {
+    /// What the readings of the moment heard are compared on, found once for those who ask for it together.
+    pub fn of(heard: &Heard) -> Arc<Moment> {
+        crate::engine::unscored::touched("key fit");
+        let find = || Moment {
             notes: BeatNotes::of(heard),
             keys: KeyFits::of(heard),
             pedals: pedal::pedal_six_fours(&heard.slices()[..=heard.now()]),
-        }
+        };
+        heard.shared_pools().moments.get_or_build(heard.identity(), || Arc::new(find()))
     }
 }
 
