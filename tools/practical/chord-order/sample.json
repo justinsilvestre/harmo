@@ -1,0 +1,8533 @@
+[
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-68",
+  "collection": "tune-tavern",
+  "time": 130.25,
+  "length": 0.25,
+  "readings": [
+   {
+    "label": "C: I",
+    "root": 0,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 231.696,
+    "verdict": "r"
+   },
+   {
+    "label": "C: Fr2",
+    "root": 2,
+    "quality": "FrenchSixth",
+    "inversion": 3,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 231.696,
+    "verdict": "u"
+   },
+   {
+    "label": "C: V2/V",
+    "root": 2,
+    "quality": "DominantSeventh",
+    "inversion": 3,
+    "applied_to": "G",
+    "group": "preferred-stops",
+    "weight": 231.696,
+    "verdict": "u"
+   },
+   {
+    "label": "e: VI7",
+    "root": 0,
+    "quality": "MajorSeventh",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 8572.744,
+    "verdict": "u"
+   }
+  ],
+  "name": "D001"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k398",
+  "collection": "tune-tavern",
+  "time": 241.25,
+  "length": 0.25,
+  "readings": [
+   {
+    "label": "F: V2",
+    "root": 0,
+    "quality": "DominantSeventh",
+    "inversion": 3,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 453.122,
+    "verdict": "u"
+   },
+   {
+    "label": "F: IV",
+    "root": 10,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 453.122,
+    "verdict": "r"
+   },
+   {
+    "label": "F: viio64",
+    "root": 4,
+    "quality": "Diminished",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 6343.711,
+    "verdict": "u"
+   }
+  ],
+  "name": "D002"
+ },
+ {
+  "piece": "quartets-haydn-franz-joseph-op20-no2-4",
+  "collection": "tune-haydnsun",
+  "time": 346.0,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "C: V7",
+    "root": 7,
+    "quality": "DominantSeventh",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 232.199,
+    "verdict": "u"
+   },
+   {
+    "label": "C: I64",
+    "root": 0,
+    "quality": "Major",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 232.199,
+    "verdict": "u"
+   },
+   {
+    "label": "C: vi2",
+    "root": 9,
+    "quality": "MinorSeventh",
+    "inversion": 3,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 232.199,
+    "verdict": "u"
+   },
+   {
+    "label": "C: V",
+    "root": 7,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 464.398,
+    "verdict": "d"
+   }
+  ],
+  "name": "D003"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k025",
+  "collection": "tune-tavern",
+  "time": 220.75,
+  "length": 0.25,
+  "readings": [
+   {
+    "label": "D: I",
+    "root": 2,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 453.122,
+    "verdict": "r"
+   },
+   {
+    "label": "D: V43",
+    "root": 9,
+    "quality": "DominantSeventh",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 453.122,
+    "verdict": "u"
+   },
+   {
+    "label": "D: vi6",
+    "root": 11,
+    "quality": "Minor",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 4531.222,
+    "verdict": "u"
+   }
+  ],
+  "name": "D004"
+ },
+ {
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-12",
+  "collection": "tune-wir",
+  "time": 135.0,
+  "length": 1.0,
+  "readings": [
+   {
+    "label": "g: ii2",
+    "root": 9,
+    "quality": "MinorSeventh",
+    "inversion": 3,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 233.212,
+    "verdict": "d"
+   },
+   {
+    "label": "g: viio",
+    "root": 6,
+    "quality": "Diminished",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 233.212,
+    "verdict": "u"
+   },
+   {
+    "label": "g: V65",
+    "root": 2,
+    "quality": "DominantSeventh",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 233.212,
+    "verdict": "u"
+   },
+   {
+    "label": "g: V6",
+    "root": 2,
+    "quality": "Major",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 932.846,
+    "verdict": "u"
+   }
+  ],
+  "name": "D005"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no5-1",
+  "collection": "tune-abc_dcml",
+  "time": 385.0,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "A: ii6",
+    "root": 11,
+    "quality": "Minor",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 118.34,
+    "verdict": "u"
+   },
+   {
+    "label": "A: V",
+    "root": 4,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 118.34,
+    "verdict": "t"
+   },
+   {
+    "label": "b: i6",
+    "root": 11,
+    "quality": "Minor",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 118.34,
+    "verdict": "u"
+   },
+   {
+    "label": "b: III",
+    "root": 2,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 236.679,
+    "verdict": "u"
+   },
+   {
+    "label": "A: IV+",
+    "root": 2,
+    "quality": "Augmented",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 1301.736,
+    "verdict": "u"
+   }
+  ],
+  "name": "D006"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op131-2",
+  "collection": "tune-abc_dcml",
+  "time": 109.5,
+  "length": 1.0,
+  "readings": [
+   {
+    "label": "f#: iio",
+    "root": 8,
+    "quality": "Diminished",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 44.853,
+    "verdict": "u"
+   },
+   {
+    "label": "f#: iv",
+    "root": 11,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 44.853,
+    "verdict": "u"
+   },
+   {
+    "label": "f#: VII65",
+    "root": 4,
+    "quality": "DominantSeventh",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 358.827,
+    "verdict": "u"
+   },
+   {
+    "label": "D: vi",
+    "root": 11,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 89.707,
+    "verdict": "u"
+   },
+   {
+    "label": "b: IV65",
+    "root": 4,
+    "quality": "DominantSeventh",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 538.241,
+    "verdict": "u"
+   }
+  ],
+  "name": "D007"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op130-6",
+  "collection": "tune-abc_dcml",
+  "time": 968.75,
+  "length": 0.25,
+  "readings": [
+   {
+    "label": "Bb: viio6/IV",
+    "root": 2,
+    "quality": "Diminished",
+    "inversion": 1,
+    "applied_to": "Eb",
+    "group": "first-rank",
+    "weight": 67.965,
+    "verdict": "u"
+   },
+   {
+    "label": "Bb: v",
+    "root": 5,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 67.965,
+    "verdict": "u"
+   },
+   {
+    "label": "Eb: V43",
+    "root": 10,
+    "quality": "DominantSeventh",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 339.824,
+    "verdict": "u"
+   },
+   {
+    "label": "Eb: ii",
+    "root": 5,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 67.965,
+    "verdict": "r"
+   },
+   {
+    "label": "Eb: IV",
+    "root": 8,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 2038.942,
+    "verdict": "u"
+   }
+  ],
+  "name": "D008"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op127-4",
+  "collection": "tune-abc_dcml",
+  "time": 334.0,
+  "length": 1.0,
+  "readings": [
+   {
+    "label": "Bb: I",
+    "root": 10,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 157.011,
+    "verdict": "r"
+   },
+   {
+    "label": "Bb: viiø7",
+    "root": 9,
+    "quality": "HalfDiminishedSeventh",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 157.011,
+    "verdict": "u"
+   },
+   {
+    "label": "Bb: V43",
+    "root": 5,
+    "quality": "DominantSeventh",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 314.021,
+    "verdict": "u"
+   },
+   {
+    "label": "Bb: I7",
+    "root": 10,
+    "quality": "MajorSeventh",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 2355.159,
+    "verdict": "u"
+   }
+  ],
+  "name": "D009"
+ },
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-357",
+  "collection": "tune-early_choral",
+  "time": 30.0,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "C: IV",
+    "root": 5,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 95.292,
+    "verdict": "r"
+   },
+   {
+    "label": "C: vi43",
+    "root": 9,
+    "quality": "MinorSeventh",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 95.292,
+    "verdict": "u"
+   },
+   {
+    "label": "G: bVII",
+    "root": 5,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 190.583,
+    "verdict": "d"
+   },
+   {
+    "label": "d: v43",
+    "root": 9,
+    "quality": "MinorSeventh",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 190.583,
+    "verdict": "u"
+   },
+   {
+    "label": "F: I7",
+    "root": 5,
+    "quality": "MajorSeventh",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 1619.956,
+    "verdict": "u"
+   }
+  ],
+  "name": "D010"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k570-2",
+  "collection": "tune-mps",
+  "time": 111.25,
+  "length": 0.25,
+  "readings": [
+   {
+    "label": "d: ii",
+    "root": 4,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 155.64,
+    "verdict": "u"
+   },
+   {
+    "label": "d: iv",
+    "root": 7,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 155.64,
+    "verdict": "u"
+   },
+   {
+    "label": "Eb: iii",
+    "root": 7,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 311.279,
+    "verdict": "u"
+   },
+   {
+    "label": "f: i6",
+    "root": 5,
+    "quality": "Minor",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 2490.234,
+    "verdict": "u"
+   }
+  ],
+  "name": "D011"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op002-no2-1",
+  "collection": "tune-bps",
+  "time": 284.5,
+  "length": 1.0,
+  "readings": [
+   {
+    "label": "f: viio6",
+    "root": 4,
+    "quality": "Diminished",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 96.479,
+    "verdict": "u"
+   },
+   {
+    "label": "f: ii",
+    "root": 7,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 96.479,
+    "verdict": "u"
+   },
+   {
+    "label": "F: viio6",
+    "root": 4,
+    "quality": "Diminished",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 289.438,
+    "verdict": "u"
+   },
+   {
+    "label": "F: ii",
+    "root": 7,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 96.479,
+    "verdict": "u"
+   },
+   {
+    "label": "f: V64",
+    "root": 0,
+    "quality": "Major",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 868.314,
+    "verdict": "u"
+   }
+  ],
+  "name": "D012"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no3-3",
+  "collection": "tune-abc_dcml",
+  "time": 241.5,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "d: viio6",
+    "root": 1,
+    "quality": "Diminished",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 157.032,
+    "verdict": "r"
+   },
+   {
+    "label": "d: iv",
+    "root": 7,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 157.032,
+    "verdict": "u"
+   },
+   {
+    "label": "d: ii7",
+    "root": 4,
+    "quality": "MinorSeventh",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 157.032,
+    "verdict": "u"
+   },
+   {
+    "label": "d: ii",
+    "root": 4,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 157.032,
+    "verdict": "d"
+   },
+   {
+    "label": "d: iv2",
+    "root": 7,
+    "quality": "MinorSeventh",
+    "inversion": 3,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 785.16,
+    "verdict": "u"
+   }
+  ],
+  "name": "D013"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k284-3",
+  "collection": "tune-mps",
+  "time": 471.5,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "D: IV43",
+    "root": 7,
+    "quality": "MajorSeventh",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 472.044,
+    "verdict": "u"
+   },
+   {
+    "label": "D: IV",
+    "root": 7,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first",
+    "weight": 472.044,
+    "verdict": "r"
+   },
+   {
+    "label": "b: i6",
+    "root": 11,
+    "quality": "Minor",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 5664.533,
+    "verdict": "u"
+   }
+  ],
+  "name": "D014"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k333-1",
+  "collection": "tune-mps",
+  "time": 183.0,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "g: v6",
+    "root": 2,
+    "quality": "Minor",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 191.499,
+    "verdict": "u"
+   },
+   {
+    "label": "g: VII",
+    "root": 5,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 287.249,
+    "verdict": "u"
+   },
+   {
+    "label": "F: V7/IV",
+    "root": 5,
+    "quality": "DominantSeventh",
+    "inversion": 0,
+    "applied_to": "Bb",
+    "group": "first",
+    "weight": 95.75,
+    "verdict": "r"
+   },
+   {
+    "label": "C: IV",
+    "root": 5,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 670.247,
+    "verdict": "u"
+   }
+  ],
+  "name": "D015"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op059-no1-4",
+  "collection": "tune-abc_dcml",
+  "time": 534.0,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "F: viio6",
+    "root": 4,
+    "quality": "Diminished",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 157.032,
+    "verdict": "u"
+   },
+   {
+    "label": "F: ii",
+    "root": 7,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 157.032,
+    "verdict": "r"
+   },
+   {
+    "label": "g: viio6/VII",
+    "root": 4,
+    "quality": "Diminished",
+    "inversion": 1,
+    "applied_to": "F",
+    "group": "preferred",
+    "weight": 157.032,
+    "verdict": "u"
+   },
+   {
+    "label": "g: i",
+    "root": 7,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 157.032,
+    "verdict": "d"
+   },
+   {
+    "label": "g: V",
+    "root": 2,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 1570.32,
+    "verdict": "u"
+   }
+  ],
+  "name": "D016"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k533-1",
+  "collection": "tune-mps",
+  "time": 391.0,
+  "length": 0.375,
+  "readings": [
+   {
+    "label": "C: I43",
+    "root": 0,
+    "quality": "MajorSeventh",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 453.122,
+    "verdict": "u"
+   },
+   {
+    "label": "C: V7",
+    "root": 7,
+    "quality": "DominantSeventh",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 453.122,
+    "verdict": "w"
+   },
+   {
+    "label": "G: IV64",
+    "root": 0,
+    "quality": "Major",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 4984.344,
+    "verdict": "u"
+   }
+  ],
+  "name": "D017"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k570-2",
+  "collection": "tune-mps",
+  "time": 141.0,
+  "length": 0.25,
+  "readings": [
+   {
+    "label": "Ab: V64",
+    "root": 3,
+    "quality": "Major",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 232.815,
+    "verdict": "u"
+   },
+   {
+    "label": "Eb: iii65",
+    "root": 7,
+    "quality": "MinorSeventh",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 232.815,
+    "verdict": "u"
+   },
+   {
+    "label": "Eb: I64",
+    "root": 3,
+    "quality": "Major",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 232.815,
+    "verdict": "r"
+   },
+   {
+    "label": "Bb: IV43",
+    "root": 3,
+    "quality": "MajorSeventh",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 1629.703,
+    "verdict": "u"
+   }
+  ],
+  "name": "D018"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op131-4",
+  "collection": "tune-abc_dcml",
+  "time": 360.5,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "A: viio6/V",
+    "root": 3,
+    "quality": "Diminished",
+    "inversion": 1,
+    "applied_to": "E",
+    "group": "first-rank",
+    "weight": 233.318,
+    "verdict": "u"
+   },
+   {
+    "label": "A: V",
+    "root": 4,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 233.318,
+    "verdict": "u"
+   },
+   {
+    "label": "A: V43/V",
+    "root": 11,
+    "quality": "DominantSeventh",
+    "inversion": 2,
+    "applied_to": "E",
+    "group": "preferred",
+    "weight": 233.318,
+    "verdict": "u"
+   },
+   {
+    "label": "f#: viio6/VII",
+    "root": 3,
+    "quality": "Diminished",
+    "inversion": 1,
+    "applied_to": "E",
+    "group": "possible",
+    "weight": 5832.942,
+    "verdict": "u"
+   }
+  ],
+  "name": "D019"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op132-4",
+  "collection": "tune-abc_dcml",
+  "time": 142.5,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "d: viio6",
+    "root": 1,
+    "quality": "Diminished",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 157.107,
+    "verdict": "r"
+   },
+   {
+    "label": "d: iv",
+    "root": 7,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 157.107,
+    "verdict": "u"
+   },
+   {
+    "label": "d: V2",
+    "root": 9,
+    "quality": "DominantSeventh",
+    "inversion": 3,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 314.214,
+    "verdict": "u"
+   },
+   {
+    "label": "A: viio43/IV",
+    "root": 1,
+    "quality": "DiminishedSeventh",
+    "inversion": 2,
+    "applied_to": "D",
+    "group": "possible",
+    "weight": 3456.351,
+    "verdict": "u"
+   }
+  ],
+  "name": "D020"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-76",
+  "collection": "tune-tavern",
+  "time": 525.75,
+  "length": 0.125,
+  "readings": [
+   {
+    "label": "F: I64",
+    "root": 5,
+    "quality": "Major",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 472.044,
+    "verdict": "u"
+   },
+   {
+    "label": "F: V7",
+    "root": 0,
+    "quality": "DominantSeventh",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first",
+    "weight": 472.044,
+    "verdict": "r"
+   },
+   {
+    "label": "F: iii6",
+    "root": 9,
+    "quality": "Minor",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 9440.889,
+    "verdict": "u"
+   }
+  ],
+  "name": "D021"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op130-1",
+  "collection": "tune-abc_dcml",
+  "time": 544.75,
+  "length": 0.25,
+  "readings": [
+   {
+    "label": "Eb: IV64",
+    "root": 8,
+    "quality": "Major",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 231.696,
+    "verdict": "u"
+   },
+   {
+    "label": "Eb: I",
+    "root": 3,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 231.696,
+    "verdict": "r"
+   },
+   {
+    "label": "Eb: I7",
+    "root": 3,
+    "quality": "MajorSeventh",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 231.696,
+    "verdict": "d"
+   },
+   {
+    "label": "Eb: vi65",
+    "root": 0,
+    "quality": "MinorSeventh",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 4170.524,
+    "verdict": "u"
+   }
+  ],
+  "name": "D022"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k281-3",
+  "collection": "tune-mps",
+  "time": 601.0,
+  "length": 0.375,
+  "readings": [
+   {
+    "label": "Bb: viio",
+    "root": 9,
+    "quality": "Diminished",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 233.066,
+    "verdict": "r"
+   },
+   {
+    "label": "Bb: ii",
+    "root": 0,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 233.066,
+    "verdict": "u"
+   },
+   {
+    "label": "Bb: viiø7",
+    "root": 9,
+    "quality": "HalfDiminishedSeventh",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 233.066,
+    "verdict": "u"
+   },
+   {
+    "label": "g: iv7",
+    "root": 0,
+    "quality": "MinorSeventh",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 1631.462,
+    "verdict": "u"
+   }
+  ],
+  "name": "D023"
+ },
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-210",
+  "collection": "tune-early_choral",
+  "time": 46.0,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "g: I6",
+    "root": 7,
+    "quality": "Major",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 453.122,
+    "verdict": "t"
+   },
+   {
+    "label": "a: V65/III",
+    "root": 7,
+    "quality": "DominantSeventh",
+    "inversion": 1,
+    "applied_to": "C",
+    "group": "first-rank-stops",
+    "weight": 453.122,
+    "verdict": "u"
+   },
+   {
+    "label": "g: i65",
+    "root": 7,
+    "quality": "MinorSeventh",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 4078.1,
+    "verdict": "u"
+   }
+  ],
+  "name": "D024"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op081a-les-adieux-1",
+  "collection": "tune-bps",
+  "time": 318.0,
+  "length": 1.0,
+  "readings": [
+   {
+    "label": "eb: viio65",
+    "root": 2,
+    "quality": "DiminishedSeventh",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 234.33,
+    "verdict": "u"
+   },
+   {
+    "label": "eb: iio",
+    "root": 5,
+    "quality": "Diminished",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 234.33,
+    "verdict": "u"
+   },
+   {
+    "label": "Eb: viio65",
+    "root": 2,
+    "quality": "DiminishedSeventh",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 234.33,
+    "verdict": "u"
+   },
+   {
+    "label": "Eb: viio6",
+    "root": 2,
+    "quality": "Diminished",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 2811.961,
+    "verdict": "u"
+   }
+  ],
+  "name": "D025"
+ },
+ {
+  "piece": "quartets-haydn-franz-joseph-op20-no5-1",
+  "collection": "tune-haydnsun",
+  "time": 426.75,
+  "length": 0.25,
+  "readings": [
+   {
+    "label": "f: iiø65",
+    "root": 7,
+    "quality": "HalfDiminishedSeventh",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 476.733,
+    "verdict": "d"
+   },
+   {
+    "label": "f: i6",
+    "root": 5,
+    "quality": "Minor",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first",
+    "weight": 476.733,
+    "verdict": "d"
+   },
+   {
+    "label": "f: iio6",
+    "root": 7,
+    "quality": "Diminished",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 4290.6,
+    "verdict": "u"
+   }
+  ],
+  "name": "D026"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op053-1",
+  "collection": "tune-bps",
+  "time": 1051.25,
+  "length": 0.25,
+  "readings": [
+   {
+    "label": "C: viio",
+    "root": 11,
+    "quality": "Diminished",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 39.954,
+    "verdict": "u"
+   },
+   {
+    "label": "C: V6",
+    "root": 7,
+    "quality": "Major",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 39.954,
+    "verdict": "u"
+   },
+   {
+    "label": "C: V65",
+    "root": 7,
+    "quality": "DominantSeventh",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 319.634,
+    "verdict": "u"
+   },
+   {
+    "label": "D: IV6",
+    "root": 7,
+    "quality": "Major",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 119.863,
+    "verdict": "u"
+   },
+   {
+    "label": "D: IV64",
+    "root": 7,
+    "quality": "Major",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 2756.842,
+    "verdict": "u"
+   }
+  ],
+  "name": "D027"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op053-1",
+  "collection": "tune-bps",
+  "time": 1035.0,
+  "length": 1.0,
+  "readings": [
+   {
+    "label": "G: i",
+    "root": 7,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 472.044,
+    "verdict": "u"
+   },
+   {
+    "label": "c: V",
+    "root": 7,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first",
+    "weight": 118.011,
+    "verdict": "r"
+   },
+   {
+    "label": "c: V65/VI",
+    "root": 3,
+    "quality": "DominantSeventh",
+    "inversion": 1,
+    "applied_to": "Ab",
+    "group": "possible",
+    "weight": 2478.233,
+    "verdict": "u"
+   }
+  ],
+  "name": "D028"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op053-1",
+  "collection": "tune-bps",
+  "time": 286.5,
+  "length": 0.25,
+  "readings": [
+   {
+    "label": "E: viiø7",
+    "root": 3,
+    "quality": "HalfDiminishedSeventh",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 232.815,
+    "verdict": "r"
+   },
+   {
+    "label": "E: V6",
+    "root": 11,
+    "quality": "Major",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 232.815,
+    "verdict": "d"
+   },
+   {
+    "label": "E: V65",
+    "root": 11,
+    "quality": "DominantSeventh",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 232.815,
+    "verdict": "d"
+   },
+   {
+    "label": "e: V65",
+    "root": 11,
+    "quality": "DominantSeventh",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 1862.518,
+    "verdict": "u"
+   }
+  ],
+  "name": "D029"
+ },
+ {
+  "piece": "variations-and-grounds-purcell-henry-chacony-z730",
+  "collection": "tune-wir",
+  "time": 151.0,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "d: iio6",
+    "root": 4,
+    "quality": "Diminished",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 157.107,
+    "verdict": "u"
+   },
+   {
+    "label": "d: iv",
+    "root": 7,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 157.107,
+    "verdict": "d"
+   },
+   {
+    "label": "g: viio6/VII",
+    "root": 4,
+    "quality": "Diminished",
+    "inversion": 1,
+    "applied_to": "F",
+    "group": "preferred",
+    "weight": 314.214,
+    "verdict": "u"
+   },
+   {
+    "label": "g: i7",
+    "root": 7,
+    "quality": "MinorSeventh",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 1413.962,
+    "verdict": "u"
+   }
+  ],
+  "name": "D030"
+ },
+ {
+  "piece": "quartets-haydn-franz-joseph-op20-no2-1",
+  "collection": "tune-haydnsun",
+  "time": 104.5,
+  "length": 0.25,
+  "readings": [
+   {
+    "label": "G: viiø43",
+    "root": 6,
+    "quality": "HalfDiminishedSeventh",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 156.651,
+    "verdict": "u"
+   },
+   {
+    "label": "G: V2",
+    "root": 2,
+    "quality": "DominantSeventh",
+    "inversion": 3,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 156.651,
+    "verdict": "u"
+   },
+   {
+    "label": "G: V65",
+    "root": 2,
+    "quality": "DominantSeventh",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 313.302,
+    "verdict": "u"
+   },
+   {
+    "label": "C: V7/V",
+    "root": 2,
+    "quality": "DominantSeventh",
+    "inversion": 0,
+    "applied_to": "G",
+    "group": "possible",
+    "weight": 2036.465,
+    "verdict": "r"
+   }
+  ],
+  "name": "D031"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op132-1",
+  "collection": "tune-abc_dcml",
+  "time": 345.0,
+  "length": 1.0,
+  "readings": [
+   {
+    "label": "c: VI7",
+    "root": 8,
+    "quality": "MajorSeventh",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 476.733,
+    "verdict": "u"
+   },
+   {
+    "label": "c: VI",
+    "root": 8,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first",
+    "weight": 476.733,
+    "verdict": "u"
+   },
+   {
+    "label": "F: bIII7",
+    "root": 8,
+    "quality": "MajorSeventh",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 2860.4,
+    "verdict": "u"
+   }
+  ],
+  "name": "D032"
+ },
+ {
+  "piece": "openscore-liedercorpus-schumann-clara-6-lieder-op-13-1-ich-stand-in-dunklen-traumen",
+  "collection": "tune-wir",
+  "time": 59.0,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "Eb: viiø43/V",
+    "root": 9,
+    "quality": "HalfDiminishedSeventh",
+    "inversion": 2,
+    "applied_to": "Bb",
+    "group": "first-rank",
+    "weight": 157.032,
+    "verdict": "u"
+   },
+   {
+    "label": "Eb: viio2/iii",
+    "root": 6,
+    "quality": "DiminishedSeventh",
+    "inversion": 3,
+    "applied_to": "g",
+    "group": "first-rank-stops",
+    "weight": 157.032,
+    "verdict": "u"
+   },
+   {
+    "label": "g: iiø43",
+    "root": 9,
+    "quality": "HalfDiminishedSeventh",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 157.032,
+    "verdict": "u"
+   },
+   {
+    "label": "g: viio2",
+    "root": 6,
+    "quality": "DiminishedSeventh",
+    "inversion": 3,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 157.032,
+    "verdict": "u"
+   },
+   {
+    "label": "g: iio64",
+    "root": 9,
+    "quality": "Diminished",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 942.192,
+    "verdict": "u"
+   }
+  ],
+  "name": "D033"
+ },
+ {
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-10",
+  "collection": "tune-wirwtc",
+  "time": 94.25,
+  "length": 0.25,
+  "readings": [
+   {
+    "label": "a: iv64",
+    "root": 2,
+    "quality": "Minor",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 237.69,
+    "verdict": "u"
+   },
+   {
+    "label": "a: iiø2",
+    "root": 11,
+    "quality": "HalfDiminishedSeventh",
+    "inversion": 3,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 237.69,
+    "verdict": "u"
+   },
+   {
+    "label": "a: iv",
+    "root": 2,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first",
+    "weight": 237.69,
+    "verdict": "u"
+   },
+   {
+    "label": "a: V2",
+    "root": 4,
+    "quality": "DominantSeventh",
+    "inversion": 3,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 5466.863,
+    "verdict": "d"
+   }
+  ],
+  "name": "D034"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op059-no1-2",
+  "collection": "tune-abc_dcml",
+  "time": 412.5,
+  "length": 0.25,
+  "readings": [
+   {
+    "label": "g: viio6",
+    "root": 6,
+    "quality": "Diminished",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 232.815,
+    "verdict": "u"
+   },
+   {
+    "label": "g: ii",
+    "root": 9,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 232.815,
+    "verdict": "u"
+   },
+   {
+    "label": "g: V43",
+    "root": 2,
+    "quality": "DominantSeventh",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 232.815,
+    "verdict": "d"
+   },
+   {
+    "label": "g: i",
+    "root": 7,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 698.444,
+    "verdict": "u"
+   }
+  ],
+  "name": "D035"
+ },
+ {
+  "piece": "openscore-liedercorpus-schubert-franz-schwanengesang-d-957-07-abschied",
+  "collection": "tune-wir",
+  "time": 37.0,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "Eb: I",
+    "root": 3,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 453.122,
+    "verdict": "d"
+   },
+   {
+    "label": "Eb: V7/IV",
+    "root": 3,
+    "quality": "DominantSeventh",
+    "inversion": 0,
+    "applied_to": "Ab",
+    "group": "first-rank-stops",
+    "weight": 453.122,
+    "verdict": "r"
+   },
+   {
+    "label": "Eb: viio6/IV",
+    "root": 7,
+    "quality": "Diminished",
+    "inversion": 1,
+    "applied_to": "Ab",
+    "group": "possible",
+    "weight": 7249.956,
+    "verdict": "u"
+   }
+  ],
+  "name": "D036"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k333-1",
+  "collection": "tune-mps",
+  "time": 9.0,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "Bb: V7",
+    "root": 5,
+    "quality": "DominantSeventh",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 453.122,
+    "verdict": "r"
+   },
+   {
+    "label": "Bb: IV64",
+    "root": 3,
+    "quality": "Major",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 453.122,
+    "verdict": "u"
+   },
+   {
+    "label": "Eb: iii6",
+    "root": 7,
+    "quality": "Minor",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 12234.3,
+    "verdict": "u"
+   }
+  ],
+  "name": "D037"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op111-1",
+  "collection": "tune-bps",
+  "time": 574.125,
+  "length": 0.25,
+  "readings": [
+   {
+    "label": "c: viio/V",
+    "root": 6,
+    "quality": "Diminished",
+    "inversion": 0,
+    "applied_to": "G",
+    "group": "first-rank",
+    "weight": 67.965,
+    "verdict": "u"
+   },
+   {
+    "label": "c: i6",
+    "root": 0,
+    "quality": "Minor",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 67.965,
+    "verdict": "u"
+   },
+   {
+    "label": "C: viio/V",
+    "root": 6,
+    "quality": "Diminished",
+    "inversion": 0,
+    "applied_to": "G",
+    "group": "preferred",
+    "weight": 339.824,
+    "verdict": "u"
+   },
+   {
+    "label": "Bb: ii6",
+    "root": 0,
+    "quality": "Minor",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 67.965,
+    "verdict": "u"
+   },
+   {
+    "label": "c: V64/iv",
+    "root": 0,
+    "quality": "Major",
+    "inversion": 2,
+    "applied_to": "f",
+    "group": "possible",
+    "weight": 12165.686,
+    "verdict": "u"
+   }
+  ],
+  "name": "D038"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op059-no1-4",
+  "collection": "tune-abc_dcml",
+  "time": 534.5,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "F: viio6",
+    "root": 4,
+    "quality": "Diminished",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 157.032,
+    "verdict": "u"
+   },
+   {
+    "label": "F: ii",
+    "root": 7,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 157.032,
+    "verdict": "r"
+   },
+   {
+    "label": "g: viio6/VII",
+    "root": 4,
+    "quality": "Diminished",
+    "inversion": 1,
+    "applied_to": "F",
+    "group": "preferred",
+    "weight": 157.032,
+    "verdict": "u"
+   },
+   {
+    "label": "g: i",
+    "root": 7,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 157.032,
+    "verdict": "d"
+   },
+   {
+    "label": "F: V2",
+    "root": 0,
+    "quality": "DominantSeventh",
+    "inversion": 3,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 2826.576,
+    "verdict": "u"
+   }
+  ],
+  "name": "D039"
+ },
+ {
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-3-19",
+  "collection": "tune-wir",
+  "time": 114.0,
+  "length": 1.0,
+  "readings": [
+   {
+    "label": "d: VI",
+    "root": 10,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 96.614,
+    "verdict": "u"
+   },
+   {
+    "label": "d: iv6",
+    "root": 7,
+    "quality": "Minor",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 96.614,
+    "verdict": "r"
+   },
+   {
+    "label": "g: III",
+    "root": 10,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 193.228,
+    "verdict": "u"
+   },
+   {
+    "label": "g: i6",
+    "root": 7,
+    "quality": "Minor",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 193.228,
+    "verdict": "d"
+   },
+   {
+    "label": "g: i65",
+    "root": 7,
+    "quality": "MinorSeventh",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 1449.211,
+    "verdict": "u"
+   }
+  ],
+  "name": "D040"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op132-5",
+  "collection": "tune-abc_dcml",
+  "time": 807.0,
+  "length": 1.0,
+  "readings": [
+   {
+    "label": "C: viio6",
+    "root": 11,
+    "quality": "Diminished",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 96.479,
+    "verdict": "u"
+   },
+   {
+    "label": "C: ii",
+    "root": 2,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 96.479,
+    "verdict": "u"
+   },
+   {
+    "label": "a: VII43",
+    "root": 7,
+    "quality": "DominantSeventh",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 289.438,
+    "verdict": "d"
+   },
+   {
+    "label": "a: iv",
+    "root": 2,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 96.479,
+    "verdict": "u"
+   },
+   {
+    "label": "a: iv2",
+    "root": 2,
+    "quality": "MinorSeventh",
+    "inversion": 3,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 192.959,
+    "verdict": "u"
+   }
+  ],
+  "name": "D041"
+ },
+ {
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-3-05",
+  "collection": "tune-early_choral",
+  "time": 58.0,
+  "length": 2.0,
+  "readings": [
+   {
+    "label": "G: ii6",
+    "root": 9,
+    "quality": "Minor",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 161.147,
+    "verdict": "r"
+   },
+   {
+    "label": "C: IV64",
+    "root": 5,
+    "quality": "Major",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 161.147,
+    "verdict": "u"
+   },
+   {
+    "label": "C: vi6",
+    "root": 9,
+    "quality": "Minor",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 161.147,
+    "verdict": "d"
+   },
+   {
+    "label": "G: bVII64",
+    "root": 5,
+    "quality": "Major",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 161.147,
+    "verdict": "u"
+   },
+   {
+    "label": "G: V2",
+    "root": 2,
+    "quality": "DominantSeventh",
+    "inversion": 3,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 1933.767,
+    "verdict": "u"
+   }
+  ],
+  "name": "D042"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op095-4",
+  "collection": "tune-abc_dcml",
+  "time": 504.0,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "F: I64",
+    "root": 5,
+    "quality": "Major",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 453.122,
+    "verdict": "r"
+   },
+   {
+    "label": "F: vi",
+    "root": 2,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 453.122,
+    "verdict": "u"
+   },
+   {
+    "label": "F: vi2",
+    "root": 2,
+    "quality": "MinorSeventh",
+    "inversion": 3,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 4078.1,
+    "verdict": "u"
+   }
+  ],
+  "name": "D043"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op111-1",
+  "collection": "tune-bps",
+  "time": 52.125,
+  "length": 1.0,
+  "readings": [
+   {
+    "label": "c: i6",
+    "root": 0,
+    "quality": "Minor",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 453.122,
+    "verdict": "u"
+   },
+   {
+    "label": "c: viio2/V",
+    "root": 6,
+    "quality": "DiminishedSeventh",
+    "inversion": 3,
+    "applied_to": "G",
+    "group": "first-rank-stops",
+    "weight": 453.122,
+    "verdict": "r"
+   },
+   {
+    "label": "c: III+",
+    "root": 3,
+    "quality": "Augmented",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 3171.856,
+    "verdict": "u"
+   }
+  ],
+  "name": "D044"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k455",
+  "collection": "tune-tavern",
+  "time": 289.0,
+  "length": 1.0,
+  "readings": [
+   {
+    "label": "G: ii2",
+    "root": 9,
+    "quality": "MinorSeventh",
+    "inversion": 3,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 472.044,
+    "verdict": "u"
+   },
+   {
+    "label": "g: i",
+    "root": 7,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first",
+    "weight": 236.022,
+    "verdict": "r"
+   },
+   {
+    "label": "g: ii",
+    "root": 9,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 3304.311,
+    "verdict": "u"
+   }
+  ],
+  "name": "D045"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op059-no3-4",
+  "collection": "tune-abc_dcml",
+  "time": 888.0,
+  "length": 2.0,
+  "readings": [
+   {
+    "label": "C: viio6/V",
+    "root": 6,
+    "quality": "Diminished",
+    "inversion": 1,
+    "applied_to": "G",
+    "group": "first-rank",
+    "weight": 71.3,
+    "verdict": "u"
+   },
+   {
+    "label": "C: vi",
+    "root": 9,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 71.3,
+    "verdict": "u"
+   },
+   {
+    "label": "a: V43/VII",
+    "root": 2,
+    "quality": "DominantSeventh",
+    "inversion": 2,
+    "applied_to": "G",
+    "group": "preferred",
+    "weight": 356.498,
+    "verdict": "u"
+   },
+   {
+    "label": "a: i",
+    "root": 9,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 71.3,
+    "verdict": "d"
+   },
+   {
+    "label": "G: ii",
+    "root": 9,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 427.798,
+    "verdict": "r"
+   }
+  ],
+  "name": "D046"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k310-2",
+  "collection": "tune-mps",
+  "time": 243.375,
+  "length": 0.125,
+  "readings": [
+   {
+    "label": "F: ii6",
+    "root": 7,
+    "quality": "Minor",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 156.424,
+    "verdict": "r"
+   },
+   {
+    "label": "F: IV",
+    "root": 10,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 156.424,
+    "verdict": "u"
+   },
+   {
+    "label": "F: viiø43",
+    "root": 4,
+    "quality": "HalfDiminishedSeventh",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 312.849,
+    "verdict": "u"
+   },
+   {
+    "label": "d: iv6",
+    "root": 7,
+    "quality": "Minor",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 3441.334,
+    "verdict": "u"
+   }
+  ],
+  "name": "D047"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op031-no2-1",
+  "collection": "tune-bps",
+  "time": 246.0,
+  "length": 1.0,
+  "readings": [
+   {
+    "label": "a: i64",
+    "root": 9,
+    "quality": "Minor",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 158.388,
+    "verdict": "r"
+   },
+   {
+    "label": "a: V",
+    "root": 4,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 158.388,
+    "verdict": "w"
+   },
+   {
+    "label": "d: v64",
+    "root": 9,
+    "quality": "Minor",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 158.388,
+    "verdict": "u"
+   },
+   {
+    "label": "d: V/V",
+    "root": 4,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": "A",
+    "group": "preferred-stops",
+    "weight": 158.388,
+    "verdict": "u"
+   },
+   {
+    "label": "d: i",
+    "root": 2,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 633.552,
+    "verdict": "u"
+   }
+  ],
+  "name": "D048"
+ },
+ {
+  "piece": "openscore-liedercorpus-mahler-gustav-kindertotenlieder-4-oft-denk-ich-sie-sind-nur-ausgegangen",
+  "collection": "tune-wir",
+  "time": 140.0,
+  "length": 1.0,
+  "readings": [
+   {
+    "label": "Gb: V7",
+    "root": 1,
+    "quality": "DominantSeventh",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 119.209,
+    "verdict": "d"
+   },
+   {
+    "label": "Gb: viio64/ii",
+    "root": 7,
+    "quality": "Diminished",
+    "inversion": 2,
+    "applied_to": "ab",
+    "group": "first-rank-stops",
+    "weight": 119.209,
+    "verdict": "u"
+   },
+   {
+    "label": "ab: IV7",
+    "root": 1,
+    "quality": "DominantSeventh",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 357.627,
+    "verdict": "d"
+   },
+   {
+    "label": "cb: V/V",
+    "root": 1,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": "Gb",
+    "group": "possible",
+    "weight": 1192.089,
+    "verdict": "u"
+   }
+  ],
+  "name": "D049"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k455",
+  "collection": "tune-tavern",
+  "time": 798.375,
+  "length": 0.125,
+  "readings": [
+   {
+    "label": "G: V7/IV",
+    "root": 7,
+    "quality": "DominantSeventh",
+    "inversion": 0,
+    "applied_to": "C",
+    "group": "first-rank",
+    "weight": 155.413,
+    "verdict": "u"
+   },
+   {
+    "label": "G: V2",
+    "root": 2,
+    "quality": "DominantSeventh",
+    "inversion": 3,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 155.413,
+    "verdict": "u"
+   },
+   {
+    "label": "a: IV2",
+    "root": 2,
+    "quality": "DominantSeventh",
+    "inversion": 3,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 310.827,
+    "verdict": "u"
+   },
+   {
+    "label": "C: viio2/ii",
+    "root": 1,
+    "quality": "DiminishedSeventh",
+    "inversion": 3,
+    "applied_to": "d",
+    "group": "possible",
+    "weight": 16163.001,
+    "verdict": "u"
+   }
+  ],
+  "name": "D050"
+ },
+ {
+  "piece": "openscore-liedercorpus-hensel-fanny-mendelssohn-6-lieder-op-1-1-schwanenlied",
+  "collection": "tune-wir",
+  "time": 100.5,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "g: V6/III",
+    "root": 5,
+    "quality": "Major",
+    "inversion": 1,
+    "applied_to": "Bb",
+    "group": "preferred-stops",
+    "weight": 472.044,
+    "verdict": "u"
+   },
+   {
+    "label": "g: V7/V",
+    "root": 9,
+    "quality": "DominantSeventh",
+    "inversion": 0,
+    "applied_to": "D",
+    "group": "first",
+    "weight": 236.022,
+    "verdict": "w"
+   },
+   {
+    "label": "d: V7",
+    "root": 9,
+    "quality": "DominantSeventh",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 1888.178,
+    "verdict": "u"
+   }
+  ],
+  "name": "D051"
+ },
+ {
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-16",
+  "collection": "tune-early_choral",
+  "time": 60.0,
+  "length": 2.0,
+  "readings": [
+   {
+    "label": "F: IV+6",
+    "root": 10,
+    "quality": "Augmented",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 98.468,
+    "verdict": "u"
+   },
+   {
+    "label": "d: I64",
+    "root": 2,
+    "quality": "Major",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 98.468,
+    "verdict": "u"
+   },
+   {
+    "label": "g: III+6",
+    "root": 10,
+    "quality": "Augmented",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 98.468,
+    "verdict": "u"
+   },
+   {
+    "label": "D: I64",
+    "root": 2,
+    "quality": "Major",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 295.403,
+    "verdict": "u"
+   },
+   {
+    "label": "A: IV64",
+    "root": 2,
+    "quality": "Major",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 295.403,
+    "verdict": "u"
+   }
+  ],
+  "name": "D052"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no4-1",
+  "collection": "tune-abc_dcml",
+  "time": 412.5,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "f: viio64",
+    "root": 4,
+    "quality": "Diminished",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 453.122,
+    "verdict": "d"
+   },
+   {
+    "label": "f: III+",
+    "root": 8,
+    "quality": "Augmented",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 453.122,
+    "verdict": "u"
+   },
+   {
+    "label": "g: vio64",
+    "root": 4,
+    "quality": "Diminished",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 4078.1,
+    "verdict": "u"
+   }
+  ],
+  "name": "D053"
+ },
+ {
+  "piece": "openscore-liedercorpus-franz-robert-6-gesange-op-14-5-liebesfruhling",
+  "collection": "tune-wir",
+  "time": 13.5,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "D: iii64",
+    "root": 6,
+    "quality": "Minor",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 232.199,
+    "verdict": "d"
+   },
+   {
+    "label": "D: V/iii",
+    "root": 1,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": "f#",
+    "group": "first-rank-stops",
+    "weight": 232.199,
+    "verdict": "u"
+   },
+   {
+    "label": "f#: V",
+    "root": 1,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 232.199,
+    "verdict": "w"
+   },
+   {
+    "label": "D: V+6",
+    "root": 9,
+    "quality": "Augmented",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 464.398,
+    "verdict": "u"
+   }
+  ],
+  "name": "D054"
+ },
+ {
+  "piece": "quartets-haydn-franz-joseph-op20-no2-4",
+  "collection": "tune-haydnsun",
+  "time": 4.0,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "C: vi6",
+    "root": 9,
+    "quality": "Minor",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 453.122,
+    "verdict": "u"
+   },
+   {
+    "label": "C: I",
+    "root": 0,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 453.122,
+    "verdict": "r"
+   },
+   {
+    "label": "F: I43",
+    "root": 5,
+    "quality": "MajorSeventh",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 9515.567,
+    "verdict": "u"
+   }
+  ],
+  "name": "D055"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op131-2",
+  "collection": "tune-abc_dcml",
+  "time": 453.0,
+  "length": 1.0,
+  "readings": [
+   {
+    "label": "G: V6",
+    "root": 2,
+    "quality": "Major",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 453.122,
+    "verdict": "r"
+   },
+   {
+    "label": "D: I+6",
+    "root": 2,
+    "quality": "Augmented",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 453.122,
+    "verdict": "u"
+   },
+   {
+    "label": "b: i64",
+    "root": 11,
+    "quality": "Minor",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 4531.222,
+    "verdict": "u"
+   }
+  ],
+  "name": "D056"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op135-4",
+  "collection": "tune-abc_dcml",
+  "time": 36.0,
+  "length": 1.5,
+  "readings": [
+   {
+    "label": "f: iio6",
+    "root": 7,
+    "quality": "Diminished",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 453.122,
+    "verdict": "u"
+   },
+   {
+    "label": "f: iv",
+    "root": 10,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 453.122,
+    "verdict": "u"
+   },
+   {
+    "label": "f: viio65",
+    "root": 4,
+    "quality": "DiminishedSeventh",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 2265.611,
+    "verdict": "d"
+   }
+  ],
+  "name": "D057"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-76",
+  "collection": "tune-tavern",
+  "time": 382.5,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "F: viio/V",
+    "root": 11,
+    "quality": "Diminished",
+    "inversion": 0,
+    "applied_to": "C",
+    "group": "first-rank",
+    "weight": 95.319,
+    "verdict": "u"
+   },
+   {
+    "label": "F: v",
+    "root": 0,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 95.319,
+    "verdict": "u"
+   },
+   {
+    "label": "C: IV64",
+    "root": 5,
+    "quality": "Major",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 285.957,
+    "verdict": "u"
+   },
+   {
+    "label": "C: i",
+    "root": 0,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 95.319,
+    "verdict": "u"
+   },
+   {
+    "label": "e: V7",
+    "root": 11,
+    "quality": "DominantSeventh",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 1715.744,
+    "verdict": "u"
+   }
+  ],
+  "name": "D058"
+ },
+ {
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-3-03",
+  "collection": "tune-wir",
+  "time": 215.5,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "d: VII6",
+    "root": 0,
+    "quality": "Major",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 94.287,
+    "verdict": "r"
+   },
+   {
+    "label": "d: i6",
+    "root": 2,
+    "quality": "Minor",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 94.287,
+    "verdict": "u"
+   },
+   {
+    "label": "F: vi6",
+    "root": 2,
+    "quality": "Minor",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 377.149,
+    "verdict": "u"
+   },
+   {
+    "label": "a: III6",
+    "root": 0,
+    "quality": "Major",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 1225.735,
+    "verdict": "u"
+   }
+  ],
+  "name": "D059"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-op76",
+  "collection": "tune-tavern",
+  "time": 258.0,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "D: i",
+    "root": 2,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 68.564,
+    "verdict": "u"
+   },
+   {
+    "label": "F: V64",
+    "root": 0,
+    "quality": "Major",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 68.564,
+    "verdict": "u"
+   },
+   {
+    "label": "d: i",
+    "root": 2,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 205.693,
+    "verdict": "u"
+   },
+   {
+    "label": "d: VII64",
+    "root": 0,
+    "quality": "Major",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 205.693,
+    "verdict": "u"
+   },
+   {
+    "label": "d: III",
+    "root": 5,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 617.078,
+    "verdict": "u"
+   }
+  ],
+  "name": "D060"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k281-2",
+  "collection": "tune-mps",
+  "time": 96.5,
+  "length": 0.25,
+  "readings": [
+   {
+    "label": "Eb: V7",
+    "root": 10,
+    "quality": "DominantSeventh",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 237.69,
+    "verdict": "w"
+   },
+   {
+    "label": "Eb: I64",
+    "root": 3,
+    "quality": "Major",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 237.69,
+    "verdict": "r"
+   },
+   {
+    "label": "Eb: iii6",
+    "root": 7,
+    "quality": "Minor",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first",
+    "weight": 237.69,
+    "verdict": "u"
+   },
+   {
+    "label": "Eb: I43",
+    "root": 3,
+    "quality": "MajorSeventh",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 1188.448,
+    "verdict": "u"
+   }
+  ],
+  "name": "D061"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k311-3",
+  "collection": "tune-mps",
+  "time": 481.5,
+  "length": 1.0,
+  "readings": [
+   {
+    "label": "D: I64",
+    "root": 2,
+    "quality": "Major",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 119.915,
+    "verdict": "u"
+   },
+   {
+    "label": "D: v",
+    "root": 9,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 119.915,
+    "verdict": "u"
+   },
+   {
+    "label": "e: V64/III",
+    "root": 2,
+    "quality": "Major",
+    "inversion": 2,
+    "applied_to": "G",
+    "group": "preferred",
+    "weight": 239.829,
+    "verdict": "u"
+   },
+   {
+    "label": "e: iv",
+    "root": 9,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 119.915,
+    "verdict": "u"
+   },
+   {
+    "label": "A: i",
+    "root": 9,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 3357.612,
+    "verdict": "u"
+   }
+  ],
+  "name": "D062"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k613",
+  "collection": "tune-tavern",
+  "time": 1319.5,
+  "length": 1.0,
+  "readings": [
+   {
+    "label": "F: iii65",
+    "root": 9,
+    "quality": "MinorSeventh",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 476.733,
+    "verdict": "u"
+   },
+   {
+    "label": "F: I64",
+    "root": 5,
+    "quality": "Major",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "first",
+    "weight": 476.733,
+    "verdict": "u"
+   },
+   {
+    "label": "C: vi65",
+    "root": 9,
+    "quality": "MinorSeventh",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 2860.4,
+    "verdict": "u"
+   }
+  ],
+  "name": "D063"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op002-no3-1",
+  "collection": "tune-bps",
+  "time": 325.0,
+  "length": 1.0,
+  "readings": [
+   {
+    "label": "G: viio6",
+    "root": 6,
+    "quality": "Diminished",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 234.33,
+    "verdict": "u"
+   },
+   {
+    "label": "G: ii",
+    "root": 9,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 234.33,
+    "verdict": "r"
+   },
+   {
+    "label": "G: V43",
+    "root": 2,
+    "quality": "DominantSeventh",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 234.33,
+    "verdict": "u"
+   },
+   {
+    "label": "F: iii",
+    "root": 9,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 5155.261,
+    "verdict": "u"
+   }
+  ],
+  "name": "D064"
+ },
+ {
+  "piece": "quartets-haydn-franz-joseph-op20-no6-2",
+  "collection": "tune-haydnsun",
+  "time": 104.0,
+  "length": 2.0,
+  "readings": [
+   {
+    "label": "E: V",
+    "root": 11,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 161.147,
+    "verdict": "d"
+   },
+   {
+    "label": "E: V7/V",
+    "root": 6,
+    "quality": "DominantSeventh",
+    "inversion": 0,
+    "applied_to": "B",
+    "group": "first-rank-stops",
+    "weight": 161.147,
+    "verdict": "u"
+   },
+   {
+    "label": "B: I",
+    "root": 11,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 161.147,
+    "verdict": "u"
+   },
+   {
+    "label": "B: V7",
+    "root": 6,
+    "quality": "DominantSeventh",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 161.147,
+    "verdict": "u"
+   },
+   {
+    "label": "E: viiø43/V",
+    "root": 10,
+    "quality": "HalfDiminishedSeventh",
+    "inversion": 2,
+    "applied_to": "B",
+    "group": "possible",
+    "weight": 2578.356,
+    "verdict": "u"
+   }
+  ],
+  "name": "D065"
+ },
+ {
+  "piece": "quartets-haydn-franz-joseph-op20-no1-1",
+  "collection": "tune-haydnsun",
+  "time": 89.5,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "Bb: vi2",
+    "root": 7,
+    "quality": "MinorSeventh",
+    "inversion": 3,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 453.122,
+    "verdict": "u"
+   },
+   {
+    "label": "F: viio",
+    "root": 4,
+    "quality": "Diminished",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 453.122,
+    "verdict": "u"
+   },
+   {
+    "label": "F: vi6",
+    "root": 2,
+    "quality": "Minor",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 4078.1,
+    "verdict": "u"
+   }
+  ],
+  "name": "D066"
+ },
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-341",
+  "collection": "tune-early_choral",
+  "time": 63.0,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "A: I64",
+    "root": 9,
+    "quality": "Major",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 453.122,
+    "verdict": "r"
+   },
+   {
+    "label": "A: V7",
+    "root": 4,
+    "quality": "DominantSeventh",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 453.122,
+    "verdict": "w"
+   },
+   {
+    "label": "A: I43",
+    "root": 9,
+    "quality": "MajorSeventh",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 453.122,
+    "verdict": "u"
+   }
+  ],
+  "name": "D067"
+ },
+ {
+  "piece": "openscore-liedercorpus-schumann-robert-dichterliebe-op-48-06-im-rhein-im-heiligen-strome",
+  "collection": "tune-wir",
+  "time": 150.5,
+  "length": 1.0,
+  "readings": [
+   {
+    "label": "a: iio",
+    "root": 11,
+    "quality": "Diminished",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 119.621,
+    "verdict": "r"
+   },
+   {
+    "label": "C: viiø7",
+    "root": 11,
+    "quality": "HalfDiminishedSeventh",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 119.621,
+    "verdict": "u"
+   },
+   {
+    "label": "a: viio/III",
+    "root": 11,
+    "quality": "Diminished",
+    "inversion": 0,
+    "applied_to": "C",
+    "group": "preferred",
+    "weight": 119.621,
+    "verdict": "t"
+   },
+   {
+    "label": "e: viiø7/VI",
+    "root": 11,
+    "quality": "HalfDiminishedSeventh",
+    "inversion": 0,
+    "applied_to": "C",
+    "group": "preferred-stops",
+    "weight": 239.242,
+    "verdict": "u"
+   },
+   {
+    "label": "a: V6/III",
+    "root": 7,
+    "quality": "Major",
+    "inversion": 1,
+    "applied_to": "C",
+    "group": "possible",
+    "weight": 956.969,
+    "verdict": "u"
+   }
+  ],
+  "name": "D068"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op127-4",
+  "collection": "tune-abc_dcml",
+  "time": 811.0,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "Eb: I64",
+    "root": 3,
+    "quality": "Major",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 476.733,
+    "verdict": "u"
+   },
+   {
+    "label": "Eb: I",
+    "root": 3,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first",
+    "weight": 476.733,
+    "verdict": "u"
+   },
+   {
+    "label": "Eb: iii43",
+    "root": 7,
+    "quality": "MinorSeventh",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 6674.267,
+    "verdict": "u"
+   }
+  ],
+  "name": "D069"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op135-4",
+  "collection": "tune-abc_dcml",
+  "time": 32.0,
+  "length": 4.0,
+  "readings": [
+   {
+    "label": "f: viio6",
+    "root": 4,
+    "quality": "Diminished",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 245.468,
+    "verdict": "d"
+   },
+   {
+    "label": "f: iio",
+    "root": 7,
+    "quality": "Diminished",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 245.468,
+    "verdict": "u"
+   },
+   {
+    "label": "f: viio65",
+    "root": 4,
+    "quality": "DiminishedSeventh",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first",
+    "weight": 245.468,
+    "verdict": "r"
+   },
+   {
+    "label": "Ab: viio",
+    "root": 7,
+    "quality": "Diminished",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 490.935,
+    "verdict": "u"
+   }
+  ],
+  "name": "D070"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-72",
+  "collection": "tune-tavern",
+  "time": 4.0,
+  "length": 2.0,
+  "readings": [
+   {
+    "label": "C: I",
+    "root": 0,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 453.122,
+    "verdict": "d"
+   },
+   {
+    "label": "C: IV64",
+    "root": 5,
+    "quality": "Major",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 453.122,
+    "verdict": "r"
+   },
+   {
+    "label": "C: vi65",
+    "root": 9,
+    "quality": "MinorSeventh",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 1812.489,
+    "verdict": "u"
+   }
+  ],
+  "name": "D071"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op010-no1-1",
+  "collection": "tune-bps",
+  "time": 345.0,
+  "length": 1.0,
+  "readings": [
+   {
+    "label": "f: viio6",
+    "root": 4,
+    "quality": "Diminished",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 233.212,
+    "verdict": "d"
+   },
+   {
+    "label": "f: iio",
+    "root": 7,
+    "quality": "Diminished",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 233.212,
+    "verdict": "u"
+   },
+   {
+    "label": "f: ii",
+    "root": 7,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 233.212,
+    "verdict": "u"
+   },
+   {
+    "label": "Eb: iii",
+    "root": 7,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 4664.23,
+    "verdict": "u"
+   }
+  ],
+  "name": "D072"
+ },
+ {
+  "piece": "openscore-liedercorpus-schubert-franz-schwanengesang-d-957-11-die-stadt",
+  "collection": "tune-wir",
+  "time": 0.25,
+  "length": 2.75,
+  "readings": [
+   {
+    "label": "g: iio6",
+    "root": 9,
+    "quality": "Diminished",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 160.305,
+    "verdict": "u"
+   },
+   {
+    "label": "g: ii6",
+    "root": 9,
+    "quality": "Minor",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 160.305,
+    "verdict": "u"
+   },
+   {
+    "label": "F: iii6",
+    "root": 9,
+    "quality": "Minor",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 320.611,
+    "verdict": "u"
+   },
+   {
+    "label": "g: V2",
+    "root": 2,
+    "quality": "DominantSeventh",
+    "inversion": 3,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 320.611,
+    "verdict": "u"
+   }
+  ],
+  "name": "D073"
+ },
+ {
+  "piece": "openscore-liedercorpus-wolf-hugo-eichendorff-lieder-04-das-standchen",
+  "collection": "tune-wir",
+  "time": 130.0,
+  "length": 0.75,
+  "readings": [
+   {
+    "label": "d: viio43",
+    "root": 1,
+    "quality": "DiminishedSeventh",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 453.122,
+    "verdict": "u"
+   },
+   {
+    "label": "d: iv",
+    "root": 7,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 453.122,
+    "verdict": "u"
+   },
+   {
+    "label": "d: iio6",
+    "root": 4,
+    "quality": "Diminished",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 4984.344,
+    "verdict": "u"
+   }
+  ],
+  "name": "D074"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k613",
+  "collection": "tune-tavern",
+  "time": 134.5,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "F: I64",
+    "root": 5,
+    "quality": "Major",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 453.122,
+    "verdict": "u"
+   },
+   {
+    "label": "F: V",
+    "root": 0,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 453.122,
+    "verdict": "r"
+   },
+   {
+    "label": "d: VII",
+    "root": 0,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 14499.911,
+    "verdict": "u"
+   }
+  ],
+  "name": "D075"
+ },
+ {
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-07",
+  "collection": "tune-early_choral",
+  "time": 175.0,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "G: viiø43",
+    "root": 6,
+    "quality": "HalfDiminishedSeventh",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 157.032,
+    "verdict": "u"
+   },
+   {
+    "label": "G: ii6",
+    "root": 9,
+    "quality": "Minor",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 157.032,
+    "verdict": "u"
+   },
+   {
+    "label": "g: viiø43",
+    "root": 6,
+    "quality": "HalfDiminishedSeventh",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 157.032,
+    "verdict": "u"
+   },
+   {
+    "label": "g: ii6",
+    "root": 9,
+    "quality": "Minor",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 157.032,
+    "verdict": "u"
+   },
+   {
+    "label": "g: IV7",
+    "root": 0,
+    "quality": "DominantSeventh",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 1099.224,
+    "verdict": "u"
+   }
+  ],
+  "name": "D076"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op127-4",
+  "collection": "tune-abc_dcml",
+  "time": 1098.0,
+  "length": 0.25,
+  "readings": [
+   {
+    "label": "Eb: I6",
+    "root": 3,
+    "quality": "Major",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 453.122,
+    "verdict": "r"
+   },
+   {
+    "label": "Eb: V43",
+    "root": 10,
+    "quality": "DominantSeventh",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 453.122,
+    "verdict": "u"
+   },
+   {
+    "label": "Eb: I65",
+    "root": 3,
+    "quality": "MajorSeventh",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 3624.978,
+    "verdict": "u"
+   }
+  ],
+  "name": "D077"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-65",
+  "collection": "tune-tavern",
+  "time": 55.25,
+  "length": 0.25,
+  "readings": [
+   {
+    "label": "D: I64",
+    "root": 2,
+    "quality": "Major",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 453.122,
+    "verdict": "r"
+   },
+   {
+    "label": "D: V7",
+    "root": 9,
+    "quality": "DominantSeventh",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 453.122,
+    "verdict": "u"
+   },
+   {
+    "label": "D: iii65",
+    "root": 6,
+    "quality": "MinorSeventh",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 1359.367,
+    "verdict": "u"
+   }
+  ],
+  "name": "D078"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k283-3",
+  "collection": "tune-mps",
+  "time": 317.0,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "G: V",
+    "root": 2,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 453.122,
+    "verdict": "r"
+   },
+   {
+    "label": "D: iii64",
+    "root": 6,
+    "quality": "Minor",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 453.122,
+    "verdict": "u"
+   },
+   {
+    "label": "G: I64",
+    "root": 7,
+    "quality": "Major",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 1812.489,
+    "verdict": "u"
+   }
+  ],
+  "name": "D079"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-op34",
+  "collection": "tune-tavern",
+  "time": 373.25,
+  "length": 0.25,
+  "readings": [
+   {
+    "label": "F: I",
+    "root": 5,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 453.122,
+    "verdict": "r"
+   },
+   {
+    "label": "F: vi6",
+    "root": 2,
+    "quality": "Minor",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 453.122,
+    "verdict": "u"
+   },
+   {
+    "label": "C: IV64",
+    "root": 5,
+    "quality": "Major",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 5890.589,
+    "verdict": "u"
+   }
+  ],
+  "name": "D080"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op127-3",
+  "collection": "tune-abc_dcml",
+  "time": 343.75,
+  "length": 0.25,
+  "readings": [
+   {
+    "label": "Eb: ii6",
+    "root": 5,
+    "quality": "Minor",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 453.122,
+    "verdict": "r"
+   },
+   {
+    "label": "Eb: IV",
+    "root": 8,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 453.122,
+    "verdict": "u"
+   },
+   {
+    "label": "Ab: I2",
+    "root": 8,
+    "quality": "MajorSeventh",
+    "inversion": 3,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 10421.811,
+    "verdict": "u"
+   }
+  ],
+  "name": "D081"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op059-no3-4",
+  "collection": "tune-abc_dcml",
+  "time": 909.0,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "C: ii6",
+    "root": 2,
+    "quality": "Minor",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 157.032,
+    "verdict": "r"
+   },
+   {
+    "label": "C: IV",
+    "root": 5,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 157.032,
+    "verdict": "u"
+   },
+   {
+    "label": "d: i6",
+    "root": 2,
+    "quality": "Minor",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 157.032,
+    "verdict": "d"
+   },
+   {
+    "label": "d: III",
+    "root": 5,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 157.032,
+    "verdict": "u"
+   },
+   {
+    "label": "F: I",
+    "root": 5,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 471.096,
+    "verdict": "u"
+   }
+  ],
+  "name": "D082"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op095-1",
+  "collection": "tune-abc_dcml",
+  "time": 529.5,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "Db: viio/IV",
+    "root": 5,
+    "quality": "Diminished",
+    "inversion": 0,
+    "applied_to": "Gb",
+    "group": "first-rank",
+    "weight": 118.34,
+    "verdict": "u"
+   },
+   {
+    "label": "c: viio43",
+    "root": 11,
+    "quality": "DiminishedSeventh",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 118.34,
+    "verdict": "u"
+   },
+   {
+    "label": "Gb: viio",
+    "root": 5,
+    "quality": "Diminished",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 118.34,
+    "verdict": "u"
+   },
+   {
+    "label": "f: viio43/V",
+    "root": 11,
+    "quality": "DiminishedSeventh",
+    "inversion": 2,
+    "applied_to": "C",
+    "group": "preferred-stops",
+    "weight": 236.679,
+    "verdict": "d"
+   },
+   {
+    "label": "c: iio6",
+    "root": 2,
+    "quality": "Diminished",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 1893.434,
+    "verdict": "u"
+   }
+  ],
+  "name": "D083"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k533-1",
+  "collection": "tune-mps",
+  "time": 452.75,
+  "length": 0.25,
+  "readings": [
+   {
+    "label": "g: i64",
+    "root": 7,
+    "quality": "Minor",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 59.38,
+    "verdict": "u"
+   },
+   {
+    "label": "g: vio",
+    "root": 4,
+    "quality": "Diminished",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 59.38,
+    "verdict": "u"
+   },
+   {
+    "label": "d: iv64",
+    "root": 7,
+    "quality": "Minor",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 118.761,
+    "verdict": "u"
+   },
+   {
+    "label": "g: V65/VII",
+    "root": 0,
+    "quality": "DominantSeventh",
+    "inversion": 1,
+    "applied_to": "F",
+    "group": "preferred-stops",
+    "weight": 296.902,
+    "verdict": "u"
+   },
+   {
+    "label": "d: viio65",
+    "root": 1,
+    "quality": "DiminishedSeventh",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 831.324,
+    "verdict": "u"
+   }
+  ],
+  "name": "D084"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op127-4",
+  "collection": "tune-abc_dcml",
+  "time": 651.0,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "Ab: V/V",
+    "root": 10,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": "Eb",
+    "group": "first-rank",
+    "weight": 232.199,
+    "verdict": "u"
+   },
+   {
+    "label": "Ab: V43/V",
+    "root": 10,
+    "quality": "DominantSeventh",
+    "inversion": 2,
+    "applied_to": "Eb",
+    "group": "first-rank-stops",
+    "weight": 232.199,
+    "verdict": "u"
+   },
+   {
+    "label": "Ab: V2/V",
+    "root": 10,
+    "quality": "DominantSeventh",
+    "inversion": 3,
+    "applied_to": "Eb",
+    "group": "preferred-stops",
+    "weight": 232.199,
+    "verdict": "u"
+   },
+   {
+    "label": "Eb: V43",
+    "root": 10,
+    "quality": "DominantSeventh",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 3482.983,
+    "verdict": "u"
+   }
+  ],
+  "name": "D085"
+ },
+ {
+  "piece": "quartets-haydn-franz-joseph-op20-no5-1",
+  "collection": "tune-haydnsun",
+  "time": 278.5,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "c: V",
+    "root": 7,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 453.122,
+    "verdict": "d"
+   },
+   {
+    "label": "c: Fr43",
+    "root": 2,
+    "quality": "FrenchSixth",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 453.122,
+    "verdict": "u"
+   },
+   {
+    "label": "C: Fr43",
+    "root": 2,
+    "quality": "FrenchSixth",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 2718.733,
+    "verdict": "u"
+   }
+  ],
+  "name": "D086"
+ },
+ {
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-3-10",
+  "collection": "tune-wir",
+  "time": 109.0,
+  "length": 1.0,
+  "readings": [
+   {
+    "label": "C: IV6",
+    "root": 5,
+    "quality": "Major",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 472.044,
+    "verdict": "u"
+   },
+   {
+    "label": "C: vi",
+    "root": 9,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first",
+    "weight": 472.044,
+    "verdict": "r"
+   },
+   {
+    "label": "a: i",
+    "root": 9,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 1888.178,
+    "verdict": "u"
+   }
+  ],
+  "name": "D087"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op130-4",
+  "collection": "tune-abc_dcml",
+  "time": 160.0,
+  "length": 0.25,
+  "readings": [
+   {
+    "label": "G: ii6",
+    "root": 9,
+    "quality": "Minor",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 453.122,
+    "verdict": "r"
+   },
+   {
+    "label": "G: IV",
+    "root": 0,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 453.122,
+    "verdict": "d"
+   },
+   {
+    "label": "C: vi65",
+    "root": 9,
+    "quality": "MinorSeventh",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 4531.222,
+    "verdict": "u"
+   }
+  ],
+  "name": "D088"
+ },
+ {
+  "piece": "quartets-haydn-franz-joseph-op20-no4-1",
+  "collection": "tune-haydnsun",
+  "time": 54.0,
+  "length": 2.0,
+  "readings": [
+   {
+    "label": "D: viio6",
+    "root": 1,
+    "quality": "Diminished",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 453.122,
+    "verdict": "u"
+   },
+   {
+    "label": "D: ii",
+    "root": 4,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 453.122,
+    "verdict": "r"
+   },
+   {
+    "label": "d: viio6",
+    "root": 1,
+    "quality": "Diminished",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 2265.611,
+    "verdict": "u"
+   }
+  ],
+  "name": "D089"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k330-3",
+  "collection": "tune-mps",
+  "time": 15.25,
+  "length": 0.25,
+  "readings": [
+   {
+    "label": "C: V",
+    "root": 7,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 453.122,
+    "verdict": "r"
+   },
+   {
+    "label": "C: I",
+    "root": 0,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 453.122,
+    "verdict": "u"
+   },
+   {
+    "label": "C: iii64",
+    "root": 4,
+    "quality": "Minor",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 8156.2,
+    "verdict": "u"
+   }
+  ],
+  "name": "D090"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no5-4",
+  "collection": "tune-abc_dcml",
+  "time": 768.0,
+  "length": 1.0,
+  "readings": [
+   {
+    "label": "A: ii6",
+    "root": 11,
+    "quality": "Minor",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 96.614,
+    "verdict": "u"
+   },
+   {
+    "label": "A: IV",
+    "root": 2,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 96.614,
+    "verdict": "r"
+   },
+   {
+    "label": "D: vi6",
+    "root": 11,
+    "quality": "Minor",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 193.228,
+    "verdict": "u"
+   },
+   {
+    "label": "b: III",
+    "root": 2,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 193.228,
+    "verdict": "u"
+   },
+   {
+    "label": "A: ii7",
+    "root": 11,
+    "quality": "MinorSeventh",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 869.527,
+    "verdict": "u"
+   }
+  ],
+  "name": "D091"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k311-3",
+  "collection": "tune-mps",
+  "time": 6.0,
+  "length": 1.0,
+  "readings": [
+   {
+    "label": "D: viio64",
+    "root": 1,
+    "quality": "Diminished",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 69.366,
+    "verdict": "u"
+   },
+   {
+    "label": "D: ii6",
+    "root": 4,
+    "quality": "Minor",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 69.366,
+    "verdict": "u"
+   },
+   {
+    "label": "A: V2/IV",
+    "root": 9,
+    "quality": "DominantSeventh",
+    "inversion": 3,
+    "applied_to": "D",
+    "group": "preferred",
+    "weight": 346.832,
+    "verdict": "u"
+   },
+   {
+    "label": "A: v6",
+    "root": 4,
+    "quality": "Minor",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 69.366,
+    "verdict": "u"
+   },
+   {
+    "label": "b: iv6",
+    "root": 4,
+    "quality": "Minor",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 208.099,
+    "verdict": "u"
+   }
+  ],
+  "name": "D092"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no2-1",
+  "collection": "tune-abc_dcml",
+  "time": 205.0,
+  "length": 0.875,
+  "readings": [
+   {
+    "label": "Eb: viio6",
+    "root": 2,
+    "quality": "Diminished",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 238.952,
+    "verdict": "d"
+   },
+   {
+    "label": "Eb: ii",
+    "root": 5,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 238.952,
+    "verdict": "u"
+   },
+   {
+    "label": "Eb: V43",
+    "root": 10,
+    "quality": "DominantSeventh",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "first",
+    "weight": 238.952,
+    "verdict": "r"
+   },
+   {
+    "label": "Eb: V64",
+    "root": 10,
+    "quality": "Major",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 238.952,
+    "verdict": "d"
+   }
+  ],
+  "name": "D093"
+ },
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-070",
+  "collection": "tune-early_choral",
+  "time": 57.0,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "C: vi",
+    "root": 9,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 118.34,
+    "verdict": "u"
+   },
+   {
+    "label": "G: viiø65",
+    "root": 6,
+    "quality": "HalfDiminishedSeventh",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 118.34,
+    "verdict": "d"
+   },
+   {
+    "label": "G: ii",
+    "root": 9,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 118.34,
+    "verdict": "u"
+   },
+   {
+    "label": "G: V43",
+    "root": 2,
+    "quality": "DominantSeventh",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 236.679,
+    "verdict": "d"
+   }
+  ],
+  "name": "D094"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op081a-les-adieux-1",
+  "collection": "tune-bps",
+  "time": 534.0,
+  "length": 1.0,
+  "readings": [
+   {
+    "label": "Eb: I",
+    "root": 3,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 453.122,
+    "verdict": "d"
+   },
+   {
+    "label": "Eb: viiø43/V",
+    "root": 9,
+    "quality": "HalfDiminishedSeventh",
+    "inversion": 2,
+    "applied_to": "Bb",
+    "group": "first-rank-stops",
+    "weight": 453.122,
+    "verdict": "u"
+   },
+   {
+    "label": "c: viø43",
+    "root": 9,
+    "quality": "HalfDiminishedSeventh",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 10421.811,
+    "verdict": "u"
+   }
+  ],
+  "name": "D095"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-66",
+  "collection": "tune-tavern",
+  "time": 1239.25,
+  "length": 0.25,
+  "readings": [
+   {
+    "label": "E: ii6",
+    "root": 6,
+    "quality": "Minor",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 476.733,
+    "verdict": "d"
+   },
+   {
+    "label": "E: ii65",
+    "root": 6,
+    "quality": "MinorSeventh",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first",
+    "weight": 476.733,
+    "verdict": "d"
+   },
+   {
+    "label": "A: vi6",
+    "root": 6,
+    "quality": "Minor",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 3337.133,
+    "verdict": "r"
+   }
+  ],
+  "name": "D096"
+ },
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-139",
+  "collection": "tune-early_choral",
+  "time": 6.0,
+  "length": 1.0,
+  "readings": [
+   {
+    "label": "G: I",
+    "root": 7,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 96.614,
+    "verdict": "u"
+   },
+   {
+    "label": "G: IV64",
+    "root": 0,
+    "quality": "Major",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 96.614,
+    "verdict": "u"
+   },
+   {
+    "label": "C: V",
+    "root": 7,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 193.228,
+    "verdict": "w"
+   },
+   {
+    "label": "a: III64",
+    "root": 0,
+    "quality": "Major",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 193.228,
+    "verdict": "d"
+   },
+   {
+    "label": "C: iii65",
+    "root": 4,
+    "quality": "MinorSeventh",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 676.299,
+    "verdict": "u"
+   }
+  ],
+  "name": "D097"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no4-4",
+  "collection": "tune-abc_dcml",
+  "time": 715.0,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "c: I64",
+    "root": 0,
+    "quality": "Major",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 453.122,
+    "verdict": "t"
+   },
+   {
+    "label": "c: iv6",
+    "root": 5,
+    "quality": "Minor",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 453.122,
+    "verdict": "u"
+   },
+   {
+    "label": "C: I64",
+    "root": 0,
+    "quality": "Major",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 453.122,
+    "verdict": "t"
+   }
+  ],
+  "name": "D098"
+ },
+ {
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-20",
+  "collection": "tune-wirwtc",
+  "time": 63.25,
+  "length": 0.75,
+  "readings": [
+   {
+    "label": "C: ii2",
+    "root": 2,
+    "quality": "MinorSeventh",
+    "inversion": 3,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 453.122,
+    "verdict": "u"
+   },
+   {
+    "label": "C: IV64",
+    "root": 5,
+    "quality": "Major",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 453.122,
+    "verdict": "u"
+   },
+   {
+    "label": "C: vi6",
+    "root": 9,
+    "quality": "Minor",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 3171.856,
+    "verdict": "u"
+   }
+  ],
+  "name": "D099"
+ },
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-368",
+  "collection": "tune-early_choral",
+  "time": 8.0,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "F: I",
+    "root": 5,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 232.199,
+    "verdict": "u"
+   },
+   {
+    "label": "Bb: V7",
+    "root": 5,
+    "quality": "DominantSeventh",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 232.199,
+    "verdict": "d"
+   },
+   {
+    "label": "Bb: V",
+    "root": 5,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 232.199,
+    "verdict": "r"
+   },
+   {
+    "label": "F: vi6",
+    "root": 2,
+    "quality": "Minor",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 1857.591,
+    "verdict": "u"
+   }
+  ],
+  "name": "D100"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k613",
+  "collection": "tune-tavern",
+  "time": 1152.75,
+  "length": 0.25,
+  "readings": [
+   {
+    "label": "C: ii6",
+    "root": 2,
+    "quality": "Minor",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 237.69,
+    "verdict": "u"
+   },
+   {
+    "label": "C: IV",
+    "root": 5,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 237.69,
+    "verdict": "u"
+   },
+   {
+    "label": "C: ii",
+    "root": 2,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first",
+    "weight": 237.69,
+    "verdict": "u"
+   },
+   {
+    "label": "d: i",
+    "root": 2,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 8081.45,
+    "verdict": "u"
+   }
+  ],
+  "name": "D101"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k533-3",
+  "collection": "tune-mps",
+  "time": 372.0,
+  "length": 1.0,
+  "readings": [
+   {
+    "label": "F: I",
+    "root": 5,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 453.122,
+    "verdict": "r"
+   },
+   {
+    "label": "F: V7",
+    "root": 0,
+    "quality": "DominantSeventh",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 453.122,
+    "verdict": "u"
+   },
+   {
+    "label": "F: I7",
+    "root": 5,
+    "quality": "MajorSeventh",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 2718.733,
+    "verdict": "u"
+   }
+  ],
+  "name": "D102"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op007-1",
+  "collection": "tune-bps",
+  "time": 165.5,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "Bb: I64",
+    "root": 10,
+    "quality": "Major",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 453.122,
+    "verdict": "u"
+   },
+   {
+    "label": "c: iio6",
+    "root": 2,
+    "quality": "Diminished",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 453.122,
+    "verdict": "u"
+   },
+   {
+    "label": "g: III64",
+    "root": 10,
+    "quality": "Major",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 8156.2,
+    "verdict": "u"
+   }
+  ],
+  "name": "D103"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op131-7",
+  "collection": "tune-abc_dcml",
+  "time": 1208.0,
+  "length": 4.0,
+  "readings": [
+   {
+    "label": "c#: viio6",
+    "root": 0,
+    "quality": "Diminished",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 239.478,
+    "verdict": "u"
+   },
+   {
+    "label": "c#: iio",
+    "root": 3,
+    "quality": "Diminished",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 239.478,
+    "verdict": "u"
+   },
+   {
+    "label": "c#: ii",
+    "root": 3,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 239.478,
+    "verdict": "u"
+   },
+   {
+    "label": "E: viio",
+    "root": 3,
+    "quality": "Diminished",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 718.434,
+    "verdict": "u"
+   }
+  ],
+  "name": "D104"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no6-2",
+  "collection": "tune-abc_dcml",
+  "time": 28.5,
+  "length": 0.25,
+  "readings": [
+   {
+    "label": "Eb: I6",
+    "root": 3,
+    "quality": "Major",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 231.696,
+    "verdict": "r"
+   },
+   {
+    "label": "Eb: V7",
+    "root": 10,
+    "quality": "DominantSeventh",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 231.696,
+    "verdict": "u"
+   },
+   {
+    "label": "Eb: V43",
+    "root": 10,
+    "quality": "DominantSeventh",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 231.696,
+    "verdict": "u"
+   },
+   {
+    "label": "Eb: I43",
+    "root": 3,
+    "quality": "MajorSeventh",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 695.087,
+    "verdict": "u"
+   }
+  ],
+  "name": "D105"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op131-7",
+  "collection": "tune-abc_dcml",
+  "time": 908.0,
+  "length": 1.5,
+  "readings": [
+   {
+    "label": "D: iii7",
+    "root": 6,
+    "quality": "MinorSeventh",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 472.044,
+    "verdict": "u"
+   },
+   {
+    "label": "D: viio6/ii",
+    "root": 3,
+    "quality": "Diminished",
+    "inversion": 1,
+    "applied_to": "e",
+    "group": "first",
+    "weight": 472.044,
+    "verdict": "u"
+   },
+   {
+    "label": "E: iiø7",
+    "root": 6,
+    "quality": "HalfDiminishedSeventh",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 9912.933,
+    "verdict": "u"
+   }
+  ],
+  "name": "D106"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no2-4",
+  "collection": "tune-abc_dcml",
+  "time": 624.5,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "G: viio6",
+    "root": 6,
+    "quality": "Diminished",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 233.318,
+    "verdict": "d"
+   },
+   {
+    "label": "G: ii",
+    "root": 9,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 233.318,
+    "verdict": "d"
+   },
+   {
+    "label": "G: V43",
+    "root": 2,
+    "quality": "DominantSeventh",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 233.318,
+    "verdict": "r"
+   },
+   {
+    "label": "C: vi",
+    "root": 9,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 1166.588,
+    "verdict": "u"
+   }
+  ],
+  "name": "D107"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k310-3",
+  "collection": "tune-mps",
+  "time": 337.5,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "A: ii2",
+    "root": 11,
+    "quality": "MinorSeventh",
+    "inversion": 3,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 238.193,
+    "verdict": "d"
+   },
+   {
+    "label": "A: IV64",
+    "root": 2,
+    "quality": "Major",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 238.193,
+    "verdict": "u"
+   },
+   {
+    "label": "A: I",
+    "root": 9,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first",
+    "weight": 238.193,
+    "verdict": "r"
+   },
+   {
+    "label": "a: V/iv",
+    "root": 9,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": "d",
+    "group": "possible",
+    "weight": 2858.314,
+    "verdict": "t"
+   }
+  ],
+  "name": "D108"
+ },
+ {
+  "piece": "orchestral-haydn-franz-joseph-symphony-104-1",
+  "collection": "tune-wir",
+  "time": 1100.0,
+  "length": 1.0,
+  "readings": [
+   {
+    "label": "D: V6",
+    "root": 9,
+    "quality": "Major",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 472.044,
+    "verdict": "d"
+   },
+   {
+    "label": "D: V65",
+    "root": 9,
+    "quality": "DominantSeventh",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first",
+    "weight": 472.044,
+    "verdict": "d"
+   },
+   {
+    "label": "G: viio/V",
+    "root": 1,
+    "quality": "Diminished",
+    "inversion": 0,
+    "applied_to": "D",
+    "group": "possible",
+    "weight": 6136.578,
+    "verdict": "u"
+   }
+  ],
+  "name": "D109"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k279-2",
+  "collection": "tune-mps",
+  "time": 123.0,
+  "length": 0.25,
+  "readings": [
+   {
+    "label": "F: viio6",
+    "root": 4,
+    "quality": "Diminished",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 156.651,
+    "verdict": "u"
+   },
+   {
+    "label": "F: ii",
+    "root": 7,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 156.651,
+    "verdict": "u"
+   },
+   {
+    "label": "F: V7",
+    "root": 0,
+    "quality": "DominantSeventh",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 313.302,
+    "verdict": "r"
+   },
+   {
+    "label": "F: ii7",
+    "root": 7,
+    "quality": "MinorSeventh",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 3602.977,
+    "verdict": "u"
+   }
+  ],
+  "name": "D110"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no4-2",
+  "collection": "tune-abc_dcml",
+  "time": 240.25,
+  "length": 0.25,
+  "readings": [
+   {
+    "label": "C: I64",
+    "root": 0,
+    "quality": "Major",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 476.733,
+    "verdict": "r"
+   },
+   {
+    "label": "C: V",
+    "root": 7,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first",
+    "weight": 476.733,
+    "verdict": "u"
+   },
+   {
+    "label": "G: IV43",
+    "root": 0,
+    "quality": "MajorSeventh",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 5720.8,
+    "verdict": "u"
+   }
+  ],
+  "name": "D111"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k333-3",
+  "collection": "tune-mps",
+  "time": 623.5,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "Bb: vi64",
+    "root": 7,
+    "quality": "Minor",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 453.122,
+    "verdict": "u"
+   },
+   {
+    "label": "Bb: I+6",
+    "root": 10,
+    "quality": "Augmented",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 453.122,
+    "verdict": "t"
+   },
+   {
+    "label": "Eb: iii64",
+    "root": 7,
+    "quality": "Minor",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 13593.667,
+    "verdict": "u"
+   }
+  ],
+  "name": "D112"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op059-no1-2",
+  "collection": "tune-abc_dcml",
+  "time": 328.25,
+  "length": 0.25,
+  "readings": [
+   {
+    "label": "Bb: viio64/V",
+    "root": 4,
+    "quality": "Diminished",
+    "inversion": 2,
+    "applied_to": "F",
+    "group": "preferred",
+    "weight": 476.733,
+    "verdict": "u"
+   },
+   {
+    "label": "Bb: viio65/iii",
+    "root": 1,
+    "quality": "DiminishedSeventh",
+    "inversion": 1,
+    "applied_to": "d",
+    "group": "first",
+    "weight": 158.911,
+    "verdict": "u"
+   },
+   {
+    "label": "d: viio2",
+    "root": 1,
+    "quality": "DiminishedSeventh",
+    "inversion": 3,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 2224.756,
+    "verdict": "u"
+   }
+  ],
+  "name": "D113"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op130-6",
+  "collection": "tune-abc_dcml",
+  "time": 737.0,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "Bb: vi43",
+    "root": 7,
+    "quality": "MinorSeventh",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 453.122,
+    "verdict": "u"
+   },
+   {
+    "label": "Bb: viiø2/V",
+    "root": 4,
+    "quality": "HalfDiminishedSeventh",
+    "inversion": 3,
+    "applied_to": "F",
+    "group": "first-rank-stops",
+    "weight": 453.122,
+    "verdict": "u"
+   },
+   {
+    "label": "f: viiø2",
+    "root": 4,
+    "quality": "HalfDiminishedSeventh",
+    "inversion": 3,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 5890.589,
+    "verdict": "u"
+   }
+  ],
+  "name": "D114"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op106-hammerklavier-1",
+  "collection": "tune-bps",
+  "time": 95.5,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "Bb: I",
+    "root": 10,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 232.199,
+    "verdict": "r"
+   },
+   {
+    "label": "Bb: iv64",
+    "root": 3,
+    "quality": "Minor",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 232.199,
+    "verdict": "u"
+   },
+   {
+    "label": "Eb: i64",
+    "root": 3,
+    "quality": "Minor",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 232.199,
+    "verdict": "u"
+   },
+   {
+    "label": "eb: V64",
+    "root": 10,
+    "quality": "Major",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 4179.579,
+    "verdict": "u"
+   }
+  ],
+  "name": "D115"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op132-4",
+  "collection": "tune-abc_dcml",
+  "time": 43.0,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "A: iii6",
+    "root": 1,
+    "quality": "Minor",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 158.757,
+    "verdict": "u"
+   },
+   {
+    "label": "E: I",
+    "root": 4,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 317.513,
+    "verdict": "u"
+   },
+   {
+    "label": "A: V7",
+    "root": 4,
+    "quality": "DominantSeventh",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first",
+    "weight": 158.757,
+    "verdict": "u"
+   },
+   {
+    "label": "A: I",
+    "root": 9,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 476.27,
+    "verdict": "r"
+   }
+  ],
+  "name": "D116"
+ },
+ {
+  "piece": "openscore-liedercorpus-coleridge-taylor-samuel-6-sorrow-songs-op-57-3-oh-roses-for-the-flush-of-youth",
+  "collection": "tune-openscore-liedercorpus",
+  "time": 104.5,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "Ab: ii65",
+    "root": 10,
+    "quality": "MinorSeventh",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 191.499,
+    "verdict": "d"
+   },
+   {
+    "label": "f: viio64/III",
+    "root": 7,
+    "quality": "Diminished",
+    "inversion": 2,
+    "applied_to": "Ab",
+    "group": "preferred-stops",
+    "weight": 287.249,
+    "verdict": "u"
+   },
+   {
+    "label": "Ab: IV",
+    "root": 1,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first",
+    "weight": 95.75,
+    "verdict": "r"
+   },
+   {
+    "label": "Ab: viiø43",
+    "root": 7,
+    "quality": "HalfDiminishedSeventh",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 765.997,
+    "verdict": "u"
+   }
+  ],
+  "name": "D117"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op132-1",
+  "collection": "tune-abc_dcml",
+  "time": 849.0,
+  "length": 1.0,
+  "readings": [
+   {
+    "label": "a: ii2",
+    "root": 11,
+    "quality": "MinorSeventh",
+    "inversion": 3,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 234.33,
+    "verdict": "u"
+   },
+   {
+    "label": "a: i",
+    "root": 9,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 234.33,
+    "verdict": "r"
+   },
+   {
+    "label": "a: iiø2",
+    "root": 11,
+    "quality": "HalfDiminishedSeventh",
+    "inversion": 3,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 234.33,
+    "verdict": "u"
+   },
+   {
+    "label": "a: iv43",
+    "root": 2,
+    "quality": "MinorSeventh",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 7732.892,
+    "verdict": "u"
+   }
+  ],
+  "name": "D118"
+ },
+ {
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-08",
+  "collection": "tune-early_choral",
+  "time": 272.0,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "d: III+6",
+    "root": 5,
+    "quality": "Augmented",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 453.122,
+    "verdict": "u"
+   },
+   {
+    "label": "d: V",
+    "root": 9,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 453.122,
+    "verdict": "u"
+   },
+   {
+    "label": "d: i43",
+    "root": 2,
+    "quality": "MinorMajorSeventh",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 2718.733,
+    "verdict": "u"
+   }
+  ],
+  "name": "D119"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k570-2",
+  "collection": "tune-mps",
+  "time": 111.5,
+  "length": 0.25,
+  "readings": [
+   {
+    "label": "d: III",
+    "root": 5,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 94.64,
+    "verdict": "u"
+   },
+   {
+    "label": "d: iv",
+    "root": 7,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 94.64,
+    "verdict": "u"
+   },
+   {
+    "label": "Bb: V",
+    "root": 5,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 189.279,
+    "verdict": "u"
+   },
+   {
+    "label": "Eb: iii",
+    "root": 7,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 189.279,
+    "verdict": "u"
+   },
+   {
+    "label": "d: III6",
+    "root": 5,
+    "quality": "Major",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 1514.233,
+    "verdict": "u"
+   }
+  ],
+  "name": "D120"
+ },
+ {
+  "piece": "variations-and-grounds-purcell-henry-sonata-z807",
+  "collection": "tune-wir",
+  "time": 538.5,
+  "length": 1.0,
+  "readings": [
+   {
+    "label": "g: i64",
+    "root": 7,
+    "quality": "Minor",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 453.122,
+    "verdict": "r"
+   },
+   {
+    "label": "g: V",
+    "root": 2,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 453.122,
+    "verdict": "u"
+   },
+   {
+    "label": "g: III+6",
+    "root": 10,
+    "quality": "Augmented",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 1359.367,
+    "verdict": "u"
+   }
+  ],
+  "name": "D121"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-66",
+  "collection": "tune-tavern",
+  "time": 84.25,
+  "length": 0.25,
+  "readings": [
+   {
+    "label": "A: I",
+    "root": 9,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 453.122,
+    "verdict": "r"
+   },
+   {
+    "label": "A: IV43",
+    "root": 2,
+    "quality": "MajorSeventh",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 453.122,
+    "verdict": "u"
+   },
+   {
+    "label": "f#: VI43",
+    "root": 2,
+    "quality": "MajorSeventh",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 8156.2,
+    "verdict": "u"
+   }
+  ],
+  "name": "D122"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no5-4",
+  "collection": "tune-abc_dcml",
+  "time": 494.5,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "C: V7",
+    "root": 7,
+    "quality": "DominantSeventh",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 157.032,
+    "verdict": "r"
+   },
+   {
+    "label": "C: ii",
+    "root": 2,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 157.032,
+    "verdict": "u"
+   },
+   {
+    "label": "d: IV7",
+    "root": 7,
+    "quality": "DominantSeventh",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 157.032,
+    "verdict": "u"
+   },
+   {
+    "label": "d: i",
+    "root": 2,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 157.032,
+    "verdict": "u"
+   },
+   {
+    "label": "F: vi64",
+    "root": 2,
+    "quality": "Minor",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 2198.448,
+    "verdict": "u"
+   }
+  ],
+  "name": "D123"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no2-1",
+  "collection": "tune-abc_dcml",
+  "time": 4.0,
+  "length": 1.0,
+  "readings": [
+   {
+    "label": "G: viio64",
+    "root": 6,
+    "quality": "Diminished",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 453.122,
+    "verdict": "u"
+   },
+   {
+    "label": "G: ii6",
+    "root": 9,
+    "quality": "Minor",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 453.122,
+    "verdict": "u"
+   },
+   {
+    "label": "a: vio64",
+    "root": 6,
+    "quality": "Diminished",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 2718.733,
+    "verdict": "u"
+   }
+  ],
+  "name": "D124"
+ },
+ {
+  "piece": "openscore-liedercorpus-lang-josephine-6-lieder-op-26-1-wiegenlied",
+  "collection": "tune-openscore-liedercorpus",
+  "time": 150.5,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "Eb: ii2",
+    "root": 5,
+    "quality": "MinorSeventh",
+    "inversion": 3,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 233.318,
+    "verdict": "d"
+   },
+   {
+    "label": "Eb: ii",
+    "root": 5,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 233.318,
+    "verdict": "u"
+   },
+   {
+    "label": "f: i2",
+    "root": 5,
+    "quality": "MinorSeventh",
+    "inversion": 3,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 233.318,
+    "verdict": "r"
+   },
+   {
+    "label": "Eb: IV64",
+    "root": 8,
+    "quality": "Major",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 933.271,
+    "verdict": "u"
+   }
+  ],
+  "name": "D125"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k283-3",
+  "collection": "tune-mps",
+  "time": 100.5,
+  "length": 0.25,
+  "readings": [
+   {
+    "label": "D: viio",
+    "root": 1,
+    "quality": "Diminished",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 156.651,
+    "verdict": "d"
+   },
+   {
+    "label": "D: ii6",
+    "root": 4,
+    "quality": "Minor",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 156.651,
+    "verdict": "u"
+   },
+   {
+    "label": "D: V65",
+    "root": 9,
+    "quality": "DominantSeventh",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 313.302,
+    "verdict": "r"
+   },
+   {
+    "label": "G: viio7/V",
+    "root": 1,
+    "quality": "DiminishedSeventh",
+    "inversion": 0,
+    "applied_to": "D",
+    "group": "possible",
+    "weight": 4699.535,
+    "verdict": "u"
+   }
+  ],
+  "name": "D126"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op074-1",
+  "collection": "tune-abc_dcml",
+  "time": 740.5,
+  "length": 0.25,
+  "readings": [
+   {
+    "label": "f: viio6",
+    "root": 4,
+    "quality": "Diminished",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 94.746,
+    "verdict": "u"
+   },
+   {
+    "label": "f: ii",
+    "root": 7,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 94.746,
+    "verdict": "u"
+   },
+   {
+    "label": "Eb: viio6/ii",
+    "root": 4,
+    "quality": "Diminished",
+    "inversion": 1,
+    "applied_to": "f",
+    "group": "preferred",
+    "weight": 284.239,
+    "verdict": "u"
+   },
+   {
+    "label": "Eb: iii",
+    "root": 7,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 94.746,
+    "verdict": "u"
+   },
+   {
+    "label": "Ab: V43/vi",
+    "root": 0,
+    "quality": "DominantSeventh",
+    "inversion": 2,
+    "applied_to": "f",
+    "group": "possible",
+    "weight": 1894.924,
+    "verdict": "u"
+   }
+  ],
+  "name": "D127"
+ },
+ {
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-4-02",
+  "collection": "tune-early_choral",
+  "time": 55.0,
+  "length": 1.0,
+  "readings": [
+   {
+    "label": "a: viio6/VII",
+    "root": 6,
+    "quality": "Diminished",
+    "inversion": 1,
+    "applied_to": "G",
+    "group": "first-rank",
+    "weight": 45.166,
+    "verdict": "u"
+   },
+   {
+    "label": "g: V64",
+    "root": 2,
+    "quality": "Major",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 45.166,
+    "verdict": "u"
+   },
+   {
+    "label": "G: viio6",
+    "root": 6,
+    "quality": "Diminished",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 316.16,
+    "verdict": "d"
+   },
+   {
+    "label": "D: I64",
+    "root": 2,
+    "quality": "Major",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 135.497,
+    "verdict": "u"
+   },
+   {
+    "label": "C: V64/V",
+    "root": 2,
+    "quality": "Major",
+    "inversion": 2,
+    "applied_to": "G",
+    "group": "possible",
+    "weight": 180.663,
+    "verdict": "u"
+   }
+  ],
+  "name": "D128"
+ },
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-220",
+  "collection": "tune-early_choral",
+  "time": 39.0,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "g: i",
+    "root": 7,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 232.199,
+    "verdict": "r"
+   },
+   {
+    "label": "g: III43",
+    "root": 10,
+    "quality": "MajorSeventh",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 232.199,
+    "verdict": "u"
+   },
+   {
+    "label": "F: IV43",
+    "root": 10,
+    "quality": "MajorSeventh",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 232.199,
+    "verdict": "u"
+   },
+   {
+    "label": "g: V6",
+    "root": 2,
+    "quality": "Major",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 3018.585,
+    "verdict": "u"
+   }
+  ],
+  "name": "D129"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op135-1",
+  "collection": "tune-abc_dcml",
+  "time": 327.0,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "F: V6",
+    "root": 0,
+    "quality": "Major",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 232.199,
+    "verdict": "r"
+   },
+   {
+    "label": "F: I",
+    "root": 5,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 232.199,
+    "verdict": "u"
+   },
+   {
+    "label": "C: IV",
+    "root": 5,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 232.199,
+    "verdict": "u"
+   },
+   {
+    "label": "a: VI6",
+    "root": 5,
+    "quality": "Major",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 4876.176,
+    "verdict": "u"
+   }
+  ],
+  "name": "D130"
+ },
+ {
+  "piece": "openscore-liedercorpus-chaminade-cecile-amoroso",
+  "collection": "tune-wir",
+  "time": 33.0,
+  "length": 2.5,
+  "readings": [
+   {
+    "label": "f: iv7",
+    "root": 10,
+    "quality": "MinorSeventh",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 81.092,
+    "verdict": "u"
+   },
+   {
+    "label": "Bb: i",
+    "root": 10,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 81.092,
+    "verdict": "u"
+   },
+   {
+    "label": "bb: i",
+    "root": 10,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 405.462,
+    "verdict": "u"
+   },
+   {
+    "label": "Ab: ii7",
+    "root": 10,
+    "quality": "MinorSeventh",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 324.37,
+    "verdict": "u"
+   }
+  ],
+  "name": "D131"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op059-no3-2",
+  "collection": "tune-abc_dcml",
+  "time": 545.0,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "a: i",
+    "root": 9,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 453.122,
+    "verdict": "u"
+   },
+   {
+    "label": "a: viio2",
+    "root": 8,
+    "quality": "DiminishedSeventh",
+    "inversion": 3,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 453.122,
+    "verdict": "u"
+   },
+   {
+    "label": "a: iiø2",
+    "root": 11,
+    "quality": "HalfDiminishedSeventh",
+    "inversion": 3,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 4078.1,
+    "verdict": "u"
+   }
+  ],
+  "name": "D132"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k332-1",
+  "collection": "tune-mps",
+  "time": 270.0,
+  "length": 1.0,
+  "readings": [
+   {
+    "label": "C: vi",
+    "root": 9,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 453.122,
+    "verdict": "r"
+   },
+   {
+    "label": "C: IV6",
+    "root": 5,
+    "quality": "Major",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 453.122,
+    "verdict": "u"
+   },
+   {
+    "label": "a: i",
+    "root": 9,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 1812.489,
+    "verdict": "d"
+   }
+  ],
+  "name": "D133"
+ },
+ {
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-5-06",
+  "collection": "tune-early_choral",
+  "time": 163.0,
+  "length": 1.0,
+  "readings": [
+   {
+    "label": "g: VII6",
+    "root": 5,
+    "quality": "Major",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 96.479,
+    "verdict": "u"
+   },
+   {
+    "label": "g: ii",
+    "root": 9,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 96.479,
+    "verdict": "u"
+   },
+   {
+    "label": "F: I6",
+    "root": 5,
+    "quality": "Major",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 289.438,
+    "verdict": "u"
+   },
+   {
+    "label": "F: iii",
+    "root": 9,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 96.479,
+    "verdict": "u"
+   },
+   {
+    "label": "C: IV",
+    "root": 5,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 1640.149,
+    "verdict": "d"
+   }
+  ],
+  "name": "D134"
+ },
+ {
+  "piece": "variations-and-grounds-purcell-henry-sonata-z807",
+  "collection": "tune-wir",
+  "time": 26.0,
+  "length": 1.0,
+  "readings": [
+   {
+    "label": "g: III+",
+    "root": 10,
+    "quality": "Augmented",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 453.122,
+    "verdict": "u"
+   },
+   {
+    "label": "g: III",
+    "root": 10,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 453.122,
+    "verdict": "u"
+   },
+   {
+    "label": "Eb: V",
+    "root": 10,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 2718.733,
+    "verdict": "u"
+   }
+  ],
+  "name": "D135"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no6-1",
+  "collection": "tune-abc_dcml",
+  "time": 1059.0,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "Bb: viio6",
+    "root": 9,
+    "quality": "Diminished",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 453.122,
+    "verdict": "u"
+   },
+   {
+    "label": "Bb: ii",
+    "root": 0,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 453.122,
+    "verdict": "u"
+   },
+   {
+    "label": "F: V2/ii",
+    "root": 2,
+    "quality": "DominantSeventh",
+    "inversion": 3,
+    "applied_to": "g",
+    "group": "possible",
+    "weight": 8609.322,
+    "verdict": "u"
+   }
+  ],
+  "name": "D136"
+ },
+ {
+  "piece": "keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-09",
+  "collection": "tune-wirwtc",
+  "time": 117.5,
+  "length": 1.0,
+  "readings": [
+   {
+    "label": "E: V43",
+    "root": 11,
+    "quality": "DominantSeventh",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 158.388,
+    "verdict": "u"
+   },
+   {
+    "label": "E: V64",
+    "root": 11,
+    "quality": "Major",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 158.388,
+    "verdict": "u"
+   },
+   {
+    "label": "e: V43",
+    "root": 11,
+    "quality": "DominantSeventh",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 158.388,
+    "verdict": "u"
+   },
+   {
+    "label": "e: V64",
+    "root": 11,
+    "quality": "Major",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 158.388,
+    "verdict": "u"
+   },
+   {
+    "label": "e: viio6",
+    "root": 3,
+    "quality": "Diminished",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 475.164,
+    "verdict": "u"
+   }
+  ],
+  "name": "D137"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op059-no3-1",
+  "collection": "tune-abc_dcml",
+  "time": 204.5,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "C: IV43",
+    "root": 5,
+    "quality": "MajorSeventh",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 233.318,
+    "verdict": "u"
+   },
+   {
+    "label": "C: I",
+    "root": 0,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 233.318,
+    "verdict": "r"
+   },
+   {
+    "label": "C: IV2",
+    "root": 5,
+    "quality": "MajorSeventh",
+    "inversion": 3,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 233.318,
+    "verdict": "u"
+   },
+   {
+    "label": "C: iii6",
+    "root": 4,
+    "quality": "Minor",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 4899.671,
+    "verdict": "u"
+   }
+  ],
+  "name": "D138"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no3-3",
+  "collection": "tune-abc_dcml",
+  "time": 391.0,
+  "length": 3.0,
+  "readings": [
+   {
+    "label": "D: IV",
+    "root": 7,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 161.814,
+    "verdict": "u"
+   },
+   {
+    "label": "b: It6",
+    "root": 5,
+    "quality": "ItalianSixth",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 161.814,
+    "verdict": "u"
+   },
+   {
+    "label": "G: I",
+    "root": 7,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 323.629,
+    "verdict": "u"
+   },
+   {
+    "label": "D: IV7",
+    "root": 7,
+    "quality": "MajorSeventh",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 323.629,
+    "verdict": "u"
+   }
+  ],
+  "name": "D139"
+ },
+ {
+  "piece": "quartets-haydn-franz-joseph-op20-no6-1",
+  "collection": "tune-haydnsun",
+  "time": 129.0,
+  "length": 1.0,
+  "readings": [
+   {
+    "label": "E: I64",
+    "root": 4,
+    "quality": "Major",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 233.212,
+    "verdict": "r"
+   },
+   {
+    "label": "E: V7",
+    "root": 11,
+    "quality": "DominantSeventh",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 233.212,
+    "verdict": "w"
+   },
+   {
+    "label": "B: V7/IV",
+    "root": 11,
+    "quality": "DominantSeventh",
+    "inversion": 0,
+    "applied_to": "E",
+    "group": "preferred-stops",
+    "weight": 233.212,
+    "verdict": "u"
+   },
+   {
+    "label": "E: iii6",
+    "root": 8,
+    "quality": "Minor",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 1166.058,
+    "verdict": "u"
+   }
+  ],
+  "name": "D140"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op132-5",
+  "collection": "tune-abc_dcml",
+  "time": 239.5,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "a: VII43",
+    "root": 7,
+    "quality": "DominantSeventh",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 48.429,
+    "verdict": "u"
+   },
+   {
+    "label": "a: viio/iv",
+    "root": 1,
+    "quality": "Diminished",
+    "inversion": 0,
+    "applied_to": "d",
+    "group": "first-rank-stops",
+    "weight": 48.429,
+    "verdict": "u"
+   },
+   {
+    "label": "C: V43",
+    "root": 7,
+    "quality": "DominantSeventh",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 242.143,
+    "verdict": "d"
+   },
+   {
+    "label": "d: viio",
+    "root": 1,
+    "quality": "Diminished",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 193.714,
+    "verdict": "u"
+   },
+   {
+    "label": "a: VII64",
+    "root": 7,
+    "quality": "Major",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 1162.285,
+    "verdict": "u"
+   }
+  ],
+  "name": "D141"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op014-no1-1",
+  "collection": "tune-bps",
+  "time": 66.5,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "F#: iv64",
+    "root": 11,
+    "quality": "Minor",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 232.199,
+    "verdict": "u"
+   },
+   {
+    "label": "F#: viio7",
+    "root": 5,
+    "quality": "DiminishedSeventh",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 232.199,
+    "verdict": "w"
+   },
+   {
+    "label": "E: viio7/ii",
+    "root": 5,
+    "quality": "DiminishedSeventh",
+    "inversion": 0,
+    "applied_to": "f#",
+    "group": "preferred-stops",
+    "weight": 232.199,
+    "verdict": "u"
+   },
+   {
+    "label": "f#: viio7",
+    "root": 5,
+    "quality": "DiminishedSeventh",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 1625.392,
+    "verdict": "u"
+   }
+  ],
+  "name": "D142"
+ },
+ {
+  "piece": "openscore-liedercorpus-coleridge-taylor-samuel-6-sorrow-songs-op-57-6-too-late-for-love",
+  "collection": "tune-openscore-liedercorpus",
+  "time": 169.5,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "g: i64",
+    "root": 7,
+    "quality": "Minor",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 453.122,
+    "verdict": "d"
+   },
+   {
+    "label": "g: V7",
+    "root": 2,
+    "quality": "DominantSeventh",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 453.122,
+    "verdict": "u"
+   },
+   {
+    "label": "g: V",
+    "root": 2,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 2265.611,
+    "verdict": "u"
+   }
+  ],
+  "name": "D143"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op013-pathetique-1",
+  "collection": "tune-bps",
+  "time": 1131.5,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "c: ii65",
+    "root": 2,
+    "quality": "MinorSeventh",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 157.032,
+    "verdict": "u"
+   },
+   {
+    "label": "c: ii6",
+    "root": 2,
+    "quality": "Minor",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 157.032,
+    "verdict": "u"
+   },
+   {
+    "label": "c: iiø65",
+    "root": 2,
+    "quality": "HalfDiminishedSeventh",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 157.032,
+    "verdict": "u"
+   },
+   {
+    "label": "c: viio6/III",
+    "root": 2,
+    "quality": "Diminished",
+    "inversion": 1,
+    "applied_to": "Eb",
+    "group": "preferred-stops",
+    "weight": 157.032,
+    "verdict": "u"
+   },
+   {
+    "label": "c: V43/III",
+    "root": 10,
+    "quality": "DominantSeventh",
+    "inversion": 2,
+    "applied_to": "Eb",
+    "group": "possible",
+    "weight": 471.096,
+    "verdict": "u"
+   }
+  ],
+  "name": "D144"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op127-1",
+  "collection": "tune-abc_dcml",
+  "time": 83.5,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "c: viio65",
+    "root": 11,
+    "quality": "DiminishedSeventh",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 95.319,
+    "verdict": "u"
+   },
+   {
+    "label": "c: V64",
+    "root": 7,
+    "quality": "Major",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 95.319,
+    "verdict": "u"
+   },
+   {
+    "label": "c: V43",
+    "root": 7,
+    "quality": "DominantSeventh",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 285.957,
+    "verdict": "u"
+   },
+   {
+    "label": "Eb: V64/vi",
+    "root": 7,
+    "quality": "Major",
+    "inversion": 2,
+    "applied_to": "c",
+    "group": "preferred-stops",
+    "weight": 95.319,
+    "verdict": "u"
+   },
+   {
+    "label": "c: iio",
+    "root": 2,
+    "quality": "Diminished",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 381.276,
+    "verdict": "u"
+   }
+  ],
+  "name": "D145"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op074-2",
+  "collection": "tune-abc_dcml",
+  "time": 219.0,
+  "length": 0.25,
+  "readings": [
+   {
+    "label": "Ab: vi6",
+    "root": 5,
+    "quality": "Minor",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 453.122,
+    "verdict": "u"
+   },
+   {
+    "label": "Ab: I",
+    "root": 8,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 453.122,
+    "verdict": "r"
+   },
+   {
+    "label": "Db: I43",
+    "root": 1,
+    "quality": "MajorSeventh",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 4984.344,
+    "verdict": "u"
+   }
+  ],
+  "name": "D146"
+ },
+ {
+  "piece": "quartets-haydn-franz-joseph-op20-no1-1",
+  "collection": "tune-haydnsun",
+  "time": 151.0,
+  "length": 0.25,
+  "readings": [
+   {
+    "label": "Bb: I6",
+    "root": 10,
+    "quality": "Major",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 67.937,
+    "verdict": "u"
+   },
+   {
+    "label": "Bb: V43",
+    "root": 5,
+    "quality": "DominantSeventh",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 67.937,
+    "verdict": "u"
+   },
+   {
+    "label": "Bb: I",
+    "root": 10,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 203.81,
+    "verdict": "u"
+   },
+   {
+    "label": "Eb: V43/V",
+    "root": 5,
+    "quality": "DominantSeventh",
+    "inversion": 2,
+    "applied_to": "Bb",
+    "group": "preferred-stops",
+    "weight": 203.81,
+    "verdict": "u"
+   },
+   {
+    "label": "c: v43",
+    "root": 7,
+    "quality": "MinorSeventh",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 3328.892,
+    "verdict": "u"
+   }
+  ],
+  "name": "D147"
+ },
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-197",
+  "collection": "tune-early_choral",
+  "time": 110.0,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "g: i6",
+    "root": 7,
+    "quality": "Minor",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 233.318,
+    "verdict": "u"
+   },
+   {
+    "label": "g: III",
+    "root": 10,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 233.318,
+    "verdict": "d"
+   },
+   {
+    "label": "F: ii6",
+    "root": 7,
+    "quality": "Minor",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 233.318,
+    "verdict": "u"
+   },
+   {
+    "label": "d: i64",
+    "root": 2,
+    "quality": "Minor",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 5132.989,
+    "verdict": "u"
+   }
+  ],
+  "name": "D148"
+ },
+ {
+  "piece": "openscore-liedercorpus-brahms-johannes-marienlieder-op-22-2-marias-kirchgang",
+  "collection": "tune-openscore-liedercorpus",
+  "time": 40.5,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "Eb: IV64",
+    "root": 8,
+    "quality": "Major",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 453.122,
+    "verdict": "r"
+   },
+   {
+    "label": "Eb: I",
+    "root": 3,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 453.122,
+    "verdict": "u"
+   },
+   {
+    "label": "Ab: iii6",
+    "root": 0,
+    "quality": "Minor",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 1812.489,
+    "verdict": "u"
+   }
+  ],
+  "name": "D149"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k279-1",
+  "collection": "tune-mps",
+  "time": 71.625,
+  "length": 0.375,
+  "readings": [
+   {
+    "label": "G: viio6",
+    "root": 6,
+    "quality": "Diminished",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 68.196,
+    "verdict": "u"
+   },
+   {
+    "label": "G: ii",
+    "root": 9,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 68.196,
+    "verdict": "r"
+   },
+   {
+    "label": "C: viio6/V",
+    "root": 6,
+    "quality": "Diminished",
+    "inversion": 1,
+    "applied_to": "G",
+    "group": "preferred",
+    "weight": 340.978,
+    "verdict": "u"
+   },
+   {
+    "label": "C: vi",
+    "root": 9,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 68.196,
+    "verdict": "u"
+   },
+   {
+    "label": "C: vi6",
+    "root": 9,
+    "quality": "Minor",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 954.737,
+    "verdict": "u"
+   }
+  ],
+  "name": "D150"
+ },
+ {
+  "piece": "openscore-liedercorpus-holmes-augusta-mary-anne-les-heures-4-lheure-dazur",
+  "collection": "tune-wir",
+  "time": 43.0,
+  "length": 1.5,
+  "readings": [
+   {
+    "label": "B: I64",
+    "root": 11,
+    "quality": "Major",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 453.122,
+    "verdict": "u"
+   },
+   {
+    "label": "B: vi2",
+    "root": 8,
+    "quality": "MinorSeventh",
+    "inversion": 3,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 453.122,
+    "verdict": "r"
+   }
+  ],
+  "name": "D151"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-68",
+  "collection": "tune-tavern",
+  "time": 132.0,
+  "length": 0.25,
+  "readings": [
+   {
+    "label": "C: viiø43/V",
+    "root": 6,
+    "quality": "HalfDiminishedSeventh",
+    "inversion": 2,
+    "applied_to": "G",
+    "group": "preferred-stops",
+    "weight": 472.044,
+    "verdict": "u"
+   },
+   {
+    "label": "C: I",
+    "root": 0,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first",
+    "weight": 472.044,
+    "verdict": "r"
+   },
+   {
+    "label": "G: ii65",
+    "root": 9,
+    "quality": "MinorSeventh",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 9912.933,
+    "verdict": "u"
+   }
+  ],
+  "name": "D152"
+ },
+ {
+  "piece": "openscore-liedercorpus-schubert-franz-das-rosenband-d-280",
+  "collection": "tune-openscore-liedercorpus",
+  "time": 76.0,
+  "length": 1.0,
+  "readings": [
+   {
+    "label": "Ab: viio/ii",
+    "root": 9,
+    "quality": "Diminished",
+    "inversion": 0,
+    "applied_to": "bb",
+    "group": "first-rank",
+    "weight": 453.122,
+    "verdict": "u"
+   },
+   {
+    "label": "bb: viio7",
+    "root": 9,
+    "quality": "DiminishedSeventh",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 453.122,
+    "verdict": "r"
+   },
+   {
+    "label": "Db: viio/vi",
+    "root": 9,
+    "quality": "Diminished",
+    "inversion": 0,
+    "applied_to": "bb",
+    "group": "possible",
+    "weight": 2718.733,
+    "verdict": "u"
+   }
+  ],
+  "name": "D153"
+ },
+ {
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-09-irrlicht",
+  "collection": "tune-wir",
+  "time": 24.5,
+  "length": 1.0,
+  "readings": [
+   {
+    "label": "b: i64",
+    "root": 11,
+    "quality": "Minor",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 453.122,
+    "verdict": "r"
+   },
+   {
+    "label": "b: v",
+    "root": 6,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 453.122,
+    "verdict": "u"
+   },
+   {
+    "label": "D: vi64",
+    "root": 11,
+    "quality": "Minor",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 2265.611,
+    "verdict": "u"
+   }
+  ],
+  "name": "D154"
+ },
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-278",
+  "collection": "tune-early_choral",
+  "time": 41.5,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "E: viio6",
+    "root": 3,
+    "quality": "Diminished",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 453.122,
+    "verdict": "r"
+   },
+   {
+    "label": "E: ii",
+    "root": 6,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 453.122,
+    "verdict": "u"
+   },
+   {
+    "label": "E: viiø65",
+    "root": 3,
+    "quality": "HalfDiminishedSeventh",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 906.244,
+    "verdict": "u"
+   }
+  ],
+  "name": "D155"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-64",
+  "collection": "tune-tavern",
+  "time": 105.0,
+  "length": 1.0,
+  "readings": [
+   {
+    "label": "F: viio6/V",
+    "root": 11,
+    "quality": "Diminished",
+    "inversion": 1,
+    "applied_to": "C",
+    "group": "first-rank",
+    "weight": 96.479,
+    "verdict": "u"
+   },
+   {
+    "label": "F: vi",
+    "root": 2,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 96.479,
+    "verdict": "r"
+   },
+   {
+    "label": "C: viio6",
+    "root": 11,
+    "quality": "Diminished",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 289.438,
+    "verdict": "u"
+   },
+   {
+    "label": "C: ii",
+    "root": 2,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 96.479,
+    "verdict": "d"
+   },
+   {
+    "label": "C: ii7",
+    "root": 2,
+    "quality": "MinorSeventh",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 192.959,
+    "verdict": "u"
+   }
+  ],
+  "name": "D156"
+ },
+ {
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-17-im-dorfe",
+  "collection": "tune-wir",
+  "time": 250.5,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "Bb: I",
+    "root": 10,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 232.199,
+    "verdict": "u"
+   },
+   {
+    "label": "D: Ger65",
+    "root": 8,
+    "quality": "GermanSixth",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 232.199,
+    "verdict": "u"
+   },
+   {
+    "label": "d: Ger65",
+    "root": 8,
+    "quality": "GermanSixth",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 232.199,
+    "verdict": "u"
+   },
+   {
+    "label": "D: It6",
+    "root": 8,
+    "quality": "ItalianSixth",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 928.795,
+    "verdict": "r"
+   }
+  ],
+  "name": "D157"
+ },
+ {
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-3-18",
+  "collection": "tune-early_choral",
+  "time": 216.0,
+  "length": 1.0,
+  "readings": [
+   {
+    "label": "g: viio64",
+    "root": 6,
+    "quality": "Diminished",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 234.33,
+    "verdict": "u"
+   },
+   {
+    "label": "g: iv",
+    "root": 0,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 234.33,
+    "verdict": "d"
+   },
+   {
+    "label": "g: V2",
+    "root": 2,
+    "quality": "DominantSeventh",
+    "inversion": 3,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 234.33,
+    "verdict": "u"
+   },
+   {
+    "label": "D: V2/IV",
+    "root": 2,
+    "quality": "DominantSeventh",
+    "inversion": 3,
+    "applied_to": "G",
+    "group": "possible",
+    "weight": 1640.31,
+    "verdict": "u"
+   }
+  ],
+  "name": "D158"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op031-no2-1",
+  "collection": "tune-bps",
+  "time": 620.0,
+  "length": 0.125,
+  "readings": [
+   {
+    "label": "f: V",
+    "root": 0,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 78.822,
+    "verdict": "u"
+   },
+   {
+    "label": "d: VII7",
+    "root": 0,
+    "quality": "DominantSeventh",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 78.822,
+    "verdict": "u"
+   },
+   {
+    "label": "d: VII",
+    "root": 0,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 236.467,
+    "verdict": "u"
+   },
+   {
+    "label": "F: V7",
+    "root": 0,
+    "quality": "DominantSeventh",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 157.644,
+    "verdict": "u"
+   },
+   {
+    "label": "g: IV43",
+    "root": 0,
+    "quality": "DominantSeventh",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 2049.377,
+    "verdict": "u"
+   }
+  ],
+  "name": "D159"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op031-no3-1",
+  "collection": "tune-bps",
+  "time": 728.0,
+  "length": 1.0,
+  "readings": [
+   {
+    "label": "Eb: IV",
+    "root": 8,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 453.122,
+    "verdict": "u"
+   },
+   {
+    "label": "c: Ger65",
+    "root": 6,
+    "quality": "GermanSixth",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 453.122,
+    "verdict": "u"
+   },
+   {
+    "label": "c: VI7",
+    "root": 8,
+    "quality": "MajorSeventh",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 3624.978,
+    "verdict": "u"
+   }
+  ],
+  "name": "D160"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no2-1",
+  "collection": "tune-abc_dcml",
+  "time": 418.75,
+  "length": 0.125,
+  "readings": [
+   {
+    "label": "G: vi",
+    "root": 4,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 67.356,
+    "verdict": "d"
+   },
+   {
+    "label": "G: IV6",
+    "root": 0,
+    "quality": "Major",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 67.356,
+    "verdict": "u"
+   },
+   {
+    "label": "e: i",
+    "root": 4,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 67.356,
+    "verdict": "r"
+   },
+   {
+    "label": "e: VI65",
+    "root": 0,
+    "quality": "MajorSeventh",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 336.778,
+    "verdict": "u"
+   },
+   {
+    "label": "e: iv64",
+    "root": 9,
+    "quality": "Minor",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 269.423,
+    "verdict": "u"
+   }
+  ],
+  "name": "D161"
+ },
+ {
+  "piece": "early-choral-bach-johann-sebastian-chorales-044",
+  "collection": "tune-early_choral",
+  "time": 27.5,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "D: I64",
+    "root": 2,
+    "quality": "Major",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 238.193,
+    "verdict": "u"
+   },
+   {
+    "label": "D: V",
+    "root": 9,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 238.193,
+    "verdict": "r"
+   },
+   {
+    "label": "D: iii6",
+    "root": 6,
+    "quality": "Minor",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first",
+    "weight": 238.193,
+    "verdict": "u"
+   },
+   {
+    "label": "D: I43",
+    "root": 2,
+    "quality": "MajorSeventh",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 238.193,
+    "verdict": "u"
+   }
+  ],
+  "name": "D162"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k333-1",
+  "collection": "tune-mps",
+  "time": 360.5,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "Bb: viio2",
+    "root": 9,
+    "quality": "DiminishedSeventh",
+    "inversion": 3,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 95.319,
+    "verdict": "r"
+   },
+   {
+    "label": "Bb: iio64",
+    "root": 0,
+    "quality": "Diminished",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 95.319,
+    "verdict": "r"
+   },
+   {
+    "label": "bb: V2",
+    "root": 5,
+    "quality": "DominantSeventh",
+    "inversion": 3,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 285.957,
+    "verdict": "u"
+   },
+   {
+    "label": "bb: iio64",
+    "root": 0,
+    "quality": "Diminished",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 95.319,
+    "verdict": "t"
+   },
+   {
+    "label": "bb: VI",
+    "root": 6,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 953.191,
+    "verdict": "u"
+   }
+  ],
+  "name": "D163"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op059-no3-1",
+  "collection": "tune-abc_dcml",
+  "time": 208.25,
+  "length": 0.25,
+  "readings": [
+   {
+    "label": "C: viio6",
+    "root": 11,
+    "quality": "Diminished",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 453.122,
+    "verdict": "d"
+   },
+   {
+    "label": "C: ii",
+    "root": 2,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 453.122,
+    "verdict": "u"
+   },
+   {
+    "label": "F: vi2",
+    "root": 2,
+    "quality": "MinorSeventh",
+    "inversion": 3,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 3171.856,
+    "verdict": "u"
+   }
+  ],
+  "name": "D164"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op131-5",
+  "collection": "tune-abc_dcml",
+  "time": 1192.0,
+  "length": 1.0,
+  "readings": [
+   {
+    "label": "E: I",
+    "root": 4,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 158.388,
+    "verdict": "u"
+   },
+   {
+    "label": "E: iv64",
+    "root": 9,
+    "quality": "Minor",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 158.388,
+    "verdict": "u"
+   },
+   {
+    "label": "A: V",
+    "root": 4,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 158.388,
+    "verdict": "w"
+   },
+   {
+    "label": "A: i64",
+    "root": 9,
+    "quality": "Minor",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 158.388,
+    "verdict": "u"
+   },
+   {
+    "label": "A: vi2",
+    "root": 6,
+    "quality": "MinorSeventh",
+    "inversion": 3,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 1425.493,
+    "verdict": "u"
+   }
+  ],
+  "name": "D165"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k331-1",
+  "collection": "tune-mps",
+  "time": 183.5,
+  "length": 0.25,
+  "readings": [
+   {
+    "label": "a: i64",
+    "root": 9,
+    "quality": "Minor",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 476.733,
+    "verdict": "r"
+   },
+   {
+    "label": "a: i",
+    "root": 9,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first",
+    "weight": 476.733,
+    "verdict": "d"
+   },
+   {
+    "label": "a: i43",
+    "root": 9,
+    "quality": "MinorMajorSeventh",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 4767.333,
+    "verdict": "u"
+   }
+  ],
+  "name": "D166"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op013-pathetique-1",
+  "collection": "tune-bps",
+  "time": 710.0,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "c: i64",
+    "root": 0,
+    "quality": "Minor",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 233.318,
+    "verdict": "u"
+   },
+   {
+    "label": "c: VI2",
+    "root": 8,
+    "quality": "MajorSeventh",
+    "inversion": 3,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 233.318,
+    "verdict": "u"
+   },
+   {
+    "label": "C: i64",
+    "root": 0,
+    "quality": "Minor",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 233.318,
+    "verdict": "u"
+   },
+   {
+    "label": "f: III2",
+    "root": 8,
+    "quality": "MajorSeventh",
+    "inversion": 3,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 699.953,
+    "verdict": "u"
+   }
+  ],
+  "name": "D167"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k284-3",
+  "collection": "tune-mps",
+  "time": 222.75,
+  "length": 0.25,
+  "readings": [
+   {
+    "label": "D: I6",
+    "root": 2,
+    "quality": "Major",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 453.122,
+    "verdict": "u"
+   },
+   {
+    "label": "D: V65",
+    "root": 9,
+    "quality": "DominantSeventh",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 453.122,
+    "verdict": "r"
+   },
+   {
+    "label": "A: vi43",
+    "root": 6,
+    "quality": "MinorSeventh",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 13593.667,
+    "verdict": "u"
+   }
+  ],
+  "name": "D168"
+ },
+ {
+  "piece": "piano-sonatas-mozart-wolfgang-amadeus-k533-1",
+  "collection": "tune-mps",
+  "time": 503.0,
+  "length": 0.375,
+  "readings": [
+   {
+    "label": "d: i6",
+    "root": 2,
+    "quality": "Minor",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 231.947,
+    "verdict": "r"
+   },
+   {
+    "label": "d: iio",
+    "root": 4,
+    "quality": "Diminished",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 231.947,
+    "verdict": "u"
+   },
+   {
+    "label": "F: viio",
+    "root": 4,
+    "quality": "Diminished",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 231.947,
+    "verdict": "u"
+   },
+   {
+    "label": "d: V43",
+    "root": 9,
+    "quality": "DominantSeventh",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 6030.623,
+    "verdict": "u"
+   }
+  ],
+  "name": "D169"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k398",
+  "collection": "tune-tavern",
+  "time": 481.0,
+  "length": 0.25,
+  "readings": [
+   {
+    "label": "F: I",
+    "root": 5,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 237.69,
+    "verdict": "u"
+   },
+   {
+    "label": "F: V7/IV",
+    "root": 5,
+    "quality": "DominantSeventh",
+    "inversion": 0,
+    "applied_to": "Bb",
+    "group": "preferred-stops",
+    "weight": 237.69,
+    "verdict": "u"
+   },
+   {
+    "label": "F: IV6",
+    "root": 10,
+    "quality": "Major",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first",
+    "weight": 237.69,
+    "verdict": "d"
+   },
+   {
+    "label": "F: I64",
+    "root": 5,
+    "quality": "Major",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 2139.207,
+    "verdict": "u"
+   }
+  ],
+  "name": "D170"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op106-hammerklavier-1",
+  "collection": "tune-bps",
+  "time": 112.0,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "Bb: I",
+    "root": 10,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 453.122,
+    "verdict": "u"
+   },
+   {
+    "label": "Bb: ii",
+    "root": 0,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 453.122,
+    "verdict": "d"
+   },
+   {
+    "label": "Eb: iii6",
+    "root": 7,
+    "quality": "Minor",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 13140.544,
+    "verdict": "u"
+   }
+  ],
+  "name": "D171"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op018-no3-4",
+  "collection": "tune-abc_dcml",
+  "time": 362.0,
+  "length": 1.0,
+  "readings": [
+   {
+    "label": "D: viio",
+    "root": 1,
+    "quality": "Diminished",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 273.96,
+    "verdict": "d"
+   },
+   {
+    "label": "b: VII6",
+    "root": 9,
+    "quality": "Major",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 219.168,
+    "verdict": "u"
+   },
+   {
+    "label": "e: IV65",
+    "root": 9,
+    "quality": "DominantSeventh",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first",
+    "weight": 54.792,
+    "verdict": "u"
+   },
+   {
+    "label": "A: I6",
+    "root": 9,
+    "quality": "Major",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 657.504,
+    "verdict": "u"
+   }
+  ],
+  "name": "D172"
+ },
+ {
+  "piece": "variations-and-grounds-beethoven-ludwig-van-woo-76",
+  "collection": "tune-tavern",
+  "time": 383.0,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "F: I64",
+    "root": 5,
+    "quality": "Major",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 157.032,
+    "verdict": "u"
+   },
+   {
+    "label": "F: v",
+    "root": 0,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 157.032,
+    "verdict": "u"
+   },
+   {
+    "label": "C: IV64",
+    "root": 5,
+    "quality": "Major",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 157.032,
+    "verdict": "u"
+   },
+   {
+    "label": "C: i",
+    "root": 0,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 157.032,
+    "verdict": "u"
+   },
+   {
+    "label": "F: V65/V",
+    "root": 7,
+    "quality": "DominantSeventh",
+    "inversion": 1,
+    "applied_to": "C",
+    "group": "possible",
+    "weight": 3297.672,
+    "verdict": "u"
+   }
+  ],
+  "name": "D173"
+ },
+ {
+  "piece": "early-choral-monteverdi-claudio-madrigals-book-3-18",
+  "collection": "tune-early_choral",
+  "time": 10.5,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "F: viio6",
+    "root": 4,
+    "quality": "Diminished",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 79.665,
+    "verdict": "u"
+   },
+   {
+    "label": "F: ii",
+    "root": 7,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 79.665,
+    "verdict": "u"
+   },
+   {
+    "label": "g: viio6/VII",
+    "root": 4,
+    "quality": "Diminished",
+    "inversion": 1,
+    "applied_to": "F",
+    "group": "preferred",
+    "weight": 318.66,
+    "verdict": "u"
+   },
+   {
+    "label": "g: i",
+    "root": 7,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 79.665,
+    "verdict": "r"
+   },
+   {
+    "label": "Bb: vi",
+    "root": 7,
+    "quality": "Minor",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 955.981,
+    "verdict": "u"
+   }
+  ],
+  "name": "D174"
+ },
+ {
+  "piece": "quartets-beethoven-ludwig-van-op131-4",
+  "collection": "tune-abc_dcml",
+  "time": 885.0,
+  "length": 0.375,
+  "readings": [
+   {
+    "label": "A: IV+",
+    "root": 2,
+    "quality": "Augmented",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 453.122,
+    "verdict": "u"
+   },
+   {
+    "label": "A: bIII",
+    "root": 0,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 453.122,
+    "verdict": "u"
+   },
+   {
+    "label": "e: Fr7",
+    "root": 6,
+    "quality": "FrenchSixth",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 19937.378,
+    "verdict": "u"
+   }
+  ],
+  "name": "D175"
+ },
+ {
+  "piece": "openscore-liedercorpus-schubert-franz-winterreise-d-911-17-im-dorfe",
+  "collection": "tune-wir",
+  "time": 213.5,
+  "length": 1.0,
+  "readings": [
+   {
+    "label": "D: i64",
+    "root": 2,
+    "quality": "Minor",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 476.733,
+    "verdict": "u"
+   },
+   {
+    "label": "d: V65/VI",
+    "root": 5,
+    "quality": "DominantSeventh",
+    "inversion": 1,
+    "applied_to": "Bb",
+    "group": "first",
+    "weight": 238.367,
+    "verdict": "r"
+   },
+   {
+    "label": "Bb: V65",
+    "root": 5,
+    "quality": "DominantSeventh",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 1906.933,
+    "verdict": "d"
+   }
+  ],
+  "name": "D176"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k613",
+  "collection": "tune-tavern",
+  "time": 1284.5,
+  "length": 0.125,
+  "readings": [
+   {
+    "label": "F: viio6",
+    "root": 4,
+    "quality": "Diminished",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 232.564,
+    "verdict": "u"
+   },
+   {
+    "label": "F: I",
+    "root": 5,
+    "quality": "Major",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 232.564,
+    "verdict": "u"
+   },
+   {
+    "label": "F: V43",
+    "root": 0,
+    "quality": "DominantSeventh",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 232.564,
+    "verdict": "u"
+   },
+   {
+    "label": "F: vi6",
+    "root": 2,
+    "quality": "Minor",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 6046.667,
+    "verdict": "u"
+   }
+  ],
+  "name": "D177"
+ },
+ {
+  "piece": "variations-and-grounds-mozart-wolfgang-amadeus-k179",
+  "collection": "tune-tavern",
+  "time": 866.125,
+  "length": 0.125,
+  "readings": [
+   {
+    "label": "C: viiø7",
+    "root": 11,
+    "quality": "HalfDiminishedSeventh",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 232.564,
+    "verdict": "u"
+   },
+   {
+    "label": "C: IV6",
+    "root": 5,
+    "quality": "Major",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "first-rank-stops",
+    "weight": 232.564,
+    "verdict": "u"
+   },
+   {
+    "label": "C: V65",
+    "root": 7,
+    "quality": "DominantSeventh",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 232.564,
+    "verdict": "r"
+   },
+   {
+    "label": "G: I6",
+    "root": 7,
+    "quality": "Major",
+    "inversion": 1,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 1860.513,
+    "verdict": "d"
+   }
+  ],
+  "name": "D178"
+ },
+ {
+  "piece": "piano-sonatas-beethoven-ludwig-van-op002-no3-1",
+  "collection": "tune-bps",
+  "time": 606.5,
+  "length": 0.5,
+  "readings": [
+   {
+    "label": "C: I64",
+    "root": 0,
+    "quality": "Major",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "first-rank",
+    "weight": 94.945,
+    "verdict": "u"
+   },
+   {
+    "label": "C: viio/V",
+    "root": 6,
+    "quality": "Diminished",
+    "inversion": 0,
+    "applied_to": "G",
+    "group": "first-rank-stops",
+    "weight": 94.945,
+    "verdict": "u"
+   },
+   {
+    "label": "G: IV64",
+    "root": 0,
+    "quality": "Major",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "preferred",
+    "weight": 94.945,
+    "verdict": "u"
+   },
+   {
+    "label": "G: viio",
+    "root": 6,
+    "quality": "Diminished",
+    "inversion": 0,
+    "applied_to": null,
+    "group": "preferred-stops",
+    "weight": 284.836,
+    "verdict": "u"
+   },
+   {
+    "label": "d: VII64",
+    "root": 0,
+    "quality": "Major",
+    "inversion": 2,
+    "applied_to": null,
+    "group": "possible",
+    "weight": 1898.906,
+    "verdict": "u"
+   }
+  ],
+  "name": "D179"
+ }
+]

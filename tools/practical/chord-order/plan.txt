@@ -2,7 +2,7 @@ A blind test of ranking the readings by the sum of what speaks against them: the
 
 The question. The readings offered were ranked by nine comparisons in turn, so that one more note outside a chord on the beat decided
 before anything else was looked at. Now what the comparisons find is added up (docs/design/listener-state.md, "The order of the readings
-offered"). Nothing changes in what is offered. Is the reading that now comes first better than the one it replaces, and is what becomes
+offered"), and a note outside a chord that steps on to a member of it counts for less. Nothing changes in what is offered. Is the reading that now comes first better than the one it replaces, and is what becomes
 preferred better than what stops being so?
 
 The readings. Those offered at the end of the piece on all 975 tuning pieces, by the engine before the change and by the engine with it:
@@ -13,7 +13,7 @@ only possible with both engines.
 
 The music. All of the tuning pieces, without any moment less than 8 quarter notes from one judged in the earlier samples of preferred
 readings (../preferred, ../deletions, ../key-end, ../together). The change was designed on the experts' labels of these pieces, but on no
-verdict of a judge but those of the study of wrong preferred readings, which these places leave out.
+verdict of a judge. The study that led to it began from readings that judges had called wrong, and these places leave those out.
 
 The size. 90 moments drawn through the readings newly listed first, 45 through the others that become preferred and 45 through those that
 stop, by the method of ../deletions/draw.py, so that each reading stands for a known amount of music.
@@ -28,3 +28,11 @@ Where the first reading changed, also how often the judges put the new one, the 
 
 How it is judged. No share is a pass mark. The question is whether what comes in is worse than what it replaces, and the answer is given
 with its interval, beside what the experts' labels say on all of the tuning pieces.
+
+What was found (179 places, 692 readings; the judges agree for 92% of the readings whether one is wrong):
+- The reading listed first: 21.2% [14.5, 28.7] of the new ones are called wrong, and 35.0% [26.7, 44.0] of those they replace, a
+  difference of -13.8 points [-25.4, -1.9]. 49.6% are called good, against 35.2%.
+- Side by side, the new one is judged better in 48.6% [39.8, 57.8] of the judgements, the old one in 31.2% [22.9, 39.3].
+- The others that become preferred: 37.5% [27.1, 47.6] wrong, against 60.7% [49.9, 71.3] of those that stop being so, a difference of
+  -23.2 points [-38.6, -8.0].
+`python3 tools/practical/deletions/score.py tools/practical/chord-order --places` lists them, and score.py here gives the second figure.

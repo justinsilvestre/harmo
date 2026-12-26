@@ -445,6 +445,7 @@ No source says that one of these considerations comes before the others. In Temp
 | what speaks against a reading | price |
 |---|---|
 | each note outside its chord on the beat, and one more where its seventh chord isn't borne out (1) | a note, ln 12 |
+| instead, a note outside its chord on the beat that each time moves on by step to a member of the chord | ln 4 |
 | each of those notes that is strong and doesn't move on by step (3) | a note |
 | each member of the chord that doesn't sound on the beat (4) | a note |
 | a chord no more stable than a six-four (5) | a note |
@@ -457,6 +458,7 @@ No source says that one of these considerations comes before the others. In Temp
 *The numbers in brackets are those of the comparisons below.*
 
 - **A note is the unit.** A note that nothing explains has to be named by itself, one of twelve. The other findings have no measure of their own in the sources, so each counts as much as one such note. That is an inference. It isn't fitted: some other prices would do a little better on `tune`, and we didn't take them, since nothing explains them ([what was tried](#what-was-tried-for-the-sum)).
+- **An ornament costs less.** A note that steps on to a member of the chord is named by its step, one of four: up or down, by a semitone or a tone. Listeners prefer ornamental notes "closely followed by an event a step or half-step away", though "there is always a preference for considering events as chord-tones" (Temperley 2001, p. 153). So it still speaks a little against the chord.
 - **An inversion costs nothing.** Listeners have no rule "preferring the bass note as root" (Temperley 2001, p. 295), so root position (9) only breaks ties.
 - **How long the chord lasts isn't known at the moment,** and chords of each of these lengths occur, so the notes around count on average over them. This is what lets the rest of the half bar speak for a chord that one note on the beat speaks against. The longest is the unit in which keys are heard too (2): the half bar, or the bar where it has two or three beats. A whole bar of four beats holds the notes of other chords, and a chord of four notes takes in more of those by chance than one of three. In Bach's chorale 201, m. 6, beat 2, B♭, D and F sound alone, yet V⁷ in E♭ came before V, since the bar's other chords hold A♭.
 - **A member that doesn't count as the chord's own on the beat** doesn't count around it either: a seventh that only decorates the triad, or a root that only passes (1).
@@ -467,12 +469,31 @@ The price of a reading here differs from the one by which it may be left out. Th
 
 **Where the sources were followed first.** Ten places where a judged reading named the wrong chord were reconstructed from the sources, without sight of the engine's trace. The considerations used there have no fixed order of rank: a resolution by step outweighed a complete triad at three places, and the chord going on outweighed the larger count of notes at three. The helper who wrote them found, as we had, that Temperley adds the scores, so that any consideration can be outweighed.
 
-**Finding:** on `tune`, against the comparisons in turn, an acceptable reading is expected first at 79.01% of the music against 78.01%, and the chord alone at 87.04% against 86.04%.
+The first reading now names the chord of the reconstruction at two more of the ten: in Beethoven's op. 106, i, m. 331, B♭ major goes on under the C♯ that leans on D, and in Mozart's variations K. 265, m. 76, C major is heard where A only delays G.
+
+**Finding** (on `tune`, against the comparisons deciding in turn; the readings offered are the same):
+
+| | in turn | added up |
+|---|---:|---:|
+| an acceptable reading expected first | 78.0% | 79.2% |
+| among the first two | 85.2% | 86.9% |
+| the chord alone first | 86.0% | 87.2% |
+| the key alone first | 91.4% | 91.7% |
+| doubtful readings expected before the first acceptable one, a moment | 0.43 | 0.32 |
+| an acceptable reading among those preferred | 85.8% | 86.2% |
+| the experts' shared reading among those preferred | 75.6% | 76.3% |
+| doubtful readings among those preferred, a moment | 0.55 | 0.54 |
+
+- The gains of the first five lie beyond chance, and so do those of the last three. Where two experts agree, an acceptable reading is expected first at 86.9% against 84.8%. The cheaper ornaments account for 0.16 points of the first figure (0.11–0.22).
+- **One figure is worse,** in one collection: in the early chorales, an acceptable key among the first three readings, at 96.7% of the music against 96.9%. The third place there more often goes to a second chord in the first key than to the first chord in a second key.
+- **In a blind sample** of 149 places where another reading comes first, two judges each ([plan](../../tools/practical/chord-order/plan.txt)), the new one was found wrong in 21% of the verdicts (15–29) and the one it replaces in 35% (27–44). The judges put the new one ahead in 49% and the old one in 31%.
+
+**What remains.** A chord that points away from the key heard so far now loses too easily, since its key and its distance from the tonic both speak against it. In Schubert's "Im Dorfe", m. 42, B♭–D–F–G♯ is a German sixth that leads back to D major. I in B♭ now comes first, though it leaves out the G♯, because the two bars before are in B♭. And a strong note that leans on another is still taken into the chord where a chord can hold it: in Beethoven's variations WoO 76, m. 194, E leans on D over B♭ and G, and vii°⁴₃ still comes before the ii⁶ that both judges hear.
 
 #### What was tried for the sum
 
-Estimated on `tune` from what the comparisons find in every reading offered, by how often an acceptable reading would come first (78.0% with the comparisons in turn, 79.0% with the sum):
-- **Other prices.** With any one kind of finding left out, the figure falls by up to 0.2 points. A note as one of 4, 8 or 22 changes it by up to 0.2. Prices fitted to the labels of half the pieces come no higher on the other half than ours do, so little more can be had by choosing others.
+Estimated on `tune` from what the comparisons find in every reading offered, by how often an acceptable reading would come first (78.0% with the comparisons in turn, 79.0% with the sum, before ornaments cost less):
+- **Other prices.** With any one kind of finding left out, the figure falls by up to 0.2 points. A note as one of 4, 8 or 22 changes it by up to 0.2. Prices fitted to the labels of half the pieces gained 0.95 points on the other half, so little more can be had by choosing others. With two further findings, how long each note sounds and which chords come first around the moment, fitted prices gained 1.5.
 - **The whole bar of four beats** among the lengths a chord may last, and a seventh that doesn't count on the beat counted around it: the first build. It ranked an acceptable reading first 0.7 points more often than before, but 0.4 points less often in the early chorales and 0.6 in the textbooks. In every collection, triads gave way too often to their own seventh chords.
 - **An inversion at the price of a note:** 0.1 points less, and against the source.
 - **The steps counted in the reading's own key:** the key first 0.2 points less often.
