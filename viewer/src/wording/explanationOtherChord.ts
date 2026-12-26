@@ -150,9 +150,13 @@ export function changeSection(input: ExplanationInput, question: Question): Expl
     const note = bass[0]?.finding.found_notes?.[0];
     const bassName = note ? noteWords(pitchName(note.name)) : "";
     const start = span?.[0] ?? moment;
+    const isBassLater = note !== undefined && note.onset > start + 1e-6;
+    const [bassAtStart, bassNow] = isBassLater
+      ? ["", `, now with ${bassName} in the bass`]
+      : [bassName ? `, with ${bassName} in the bass,` : "", ""];
     const text =
       start < moment - 1e-6
-        ? `Heard as ${readingName(reading)}, the chord that began at ${onsetsWords(input, [start], true)}${bassName ? `, with ${bassName} in the bass,` : ""} goes on through ${here}.`
+        ? `Heard as ${readingName(reading)}, the chord that began at ${onsetsWords(input, [start], true)}${bassAtStart} goes on through ${here}${bassNow}.`
         : `Heard as ${readingName(reading)}, a new chord begins at ${here}${bassName ? `, with ${bassName} in the bass` : ""}.`;
     const found = [...bass, ...findingsOf(input, offer, "offer.chord_start")];
     return because(input, sentence(text, found, note ? [note] : []), "chord.bass_note", "bass");

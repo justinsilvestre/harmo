@@ -38,3 +38,28 @@ test("leaves out the last cadence where it confirmed the key held", () => {
   const confirmed: KeyConfirmation = { kind: "authentic_cadence", at: 8 };
   expect(sentencesOf(heard("G", inG, confirmed))).toHaveLength(1);
 });
+
+/** The first sentence on an offer in G held since the opening, with the keys that the opening may have as given. */
+function heldInG(opening_keys: string[]): string | undefined {
+  const offered = heard("G", inG, { kind: "phrase_ending", at: 6 });
+  const remembered = { ...offered.remembered!, opening_keys };
+  return sentencesOf({ ...offered, remembered })[0];
+}
+
+test("says that the opening is open where other interpretations give it another key", () => {
+  expect(heldInG(["G", "a"])).toBe(
+    "Up to this chord, the opening may still be heard in G major or A minor; this reading hears it in G major.",
+  );
+});
+
+test("names the main key where the reading has heard the opening in another", () => {
+  expect(heldInG(["a"])).toBe(
+    "Up to this chord, this reading has heard the music in G major since the opening, beside A minor, the main key on which the opening has settled.",
+  );
+});
+
+test("says that the listener has held the only key the opening may have", () => {
+  expect(heldInG(["G"])).toBe(
+    "Up to this chord, the listener has held G major since the opening, confirmed by the phrase ending at the fermata on m. 2, beat 3.",
+  );
+});

@@ -51,6 +51,20 @@ fn names_no_dominant_after_a_chord_that_points_nowhere() {
     assert_eq!(awaited, None);
 }
 
+#[test]
+fn names_the_keys_the_opening_is_still_open_between() {
+    let remembered = remembered_by_all(&[&C, &F, &C]);
+    let open =
+        |r: &RememberedOutput| r.opening_keys.contains(&"C".into()) && r.opening_keys.contains(&"F".into());
+    assert!(remembered.iter().all(open), "{remembered:?}");
+}
+
+#[test]
+fn names_one_opening_key_once_the_opening_has_settled() {
+    let remembered = remembered_by_all(&[&C, &G7, &C, &F, &C]);
+    assert!(remembered.iter().all(|r| r.opening_keys == ["C"]), "{remembered:?}");
+}
+
 /// The search stores one history for each state, the first proposed, which decides nothing: what is told is the history whose
 /// keys best account for the music.
 #[test]

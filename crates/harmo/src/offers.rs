@@ -10,6 +10,7 @@ pub mod config;
 pub mod evidence;
 pub mod interpretive_spans;
 pub mod key_status;
+pub mod keys_since_opening;
 pub mod label_relation;
 pub mod layer;
 pub mod offer;

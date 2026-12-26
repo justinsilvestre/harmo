@@ -100,7 +100,8 @@ const QUESTION_WORDS: Record<string, string> = {
 /**
  * Tells which key in question a later cadence confirms. The next authentic cadence that the reading ranked first at the
  * end or a reading offered hears closes the chord's passage, so where it is in another key in question it leaves the key
- * open; otherwise the next one in the key of the reading ranked first decides.
+ * open; otherwise the next one in the key of the reading ranked first decides. Where only readings offered hear that one,
+ * it leaves the key open too.
  */
 function nextCadenceSentence(keys: string[], { document, segment, place }: Hindsight): Sentence {
   const key = segment.reading.key;
@@ -120,6 +121,12 @@ function nextCadenceSentence(keys: string[], { document, segment, place }: Hinds
   if (other)
     return said(
       `${confirms(other)} in a reading offered there, but the reading ranked first hears this chord in ${keyWords(key)}, so the key stays open to interpretation.`,
+      [],
+    );
+  const heardByOthers = next && next.key === key && next.time < (own?.time ?? Infinity) - 1e-6;
+  if (heardByOthers)
+    return said(
+      `${confirms(next)} in a reading offered there, but the reading ranked first does not hear that cadence, so the key stays open to interpretation.`,
       [],
     );
   if (!own)

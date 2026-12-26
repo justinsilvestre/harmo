@@ -77,6 +77,12 @@ test("an earlier cadence offered in another key in question leaves the key open"
   );
 });
 
+test("a cadence that only a reading offered hears in the key of the reading ranked first leaves the key open", () => {
+  expect(keyAnswer([], [cadence("G", 8)])).toMatch(
+    /m\. 3 confirms G major in a reading offered there, but .* stays open/,
+  );
+});
+
 test("a cadence offered in a key not in question is not told", () => {
   expect(keyAnswer([], [cadence("F", 8)])).toMatch(/^No later cadence confirms the key/);
 });

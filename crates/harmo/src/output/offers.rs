@@ -28,7 +28,7 @@ use crate::offers::offered::holders::{offered_given, offered_holders};
 use crate::offers::order::{Moment, Standing, groups, standings};
 use crate::offers::preferred::preferred;
 use crate::offers::preferred::reasons::Because;
-use crate::offers::told::{ToldHistory, alike, chord_start, start_finding};
+use crate::offers::told::{ToldHistory, alike, start_finding};
 use crate::pitch::tpc_name;
 use crate::score::model::Score;
 use crate::theory::chord::Chord;
@@ -264,7 +264,7 @@ fn labelled_offer(
     let (heard, hypothesis) = (context.heard, givers[0]);
     let alike = alike(heard, givers);
     let told = ToldHistory::of(heard, &alike);
-    let start = chord_start(heard, &alike);
+    let start = told.told_start();
     let segment = covering(context, hypothesis);
     let differs = *label != segment.label;
     let held = &segment.label;

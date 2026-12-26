@@ -82,7 +82,9 @@ pub const fn rule_name(basis: Basis) -> &'static str {
         Basis::Decision(9) => "the passing-chord rule",
         Basis::Decision(10) => "the nonchord-tone rule",
         Basis::Decision(13) => "the rule of a single line's harmony",
-        Basis::Decision(17) => "the rule that an applied chord's key lasts only through the chord after it",
+        Basis::Decision(17) => {
+            "the rule that an applied chord's key lasts past the chord after it only while the chords are its own"
+        }
         Basis::Decision(18) => "the rule that a sign of a third key takes a local key's place",
         Basis::Decision(20) => "the rule that a chord still sounding does not begin again",
         Basis::Decision(22) => "the rule that a chord is named only in a key in force",

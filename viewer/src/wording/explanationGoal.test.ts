@@ -40,22 +40,22 @@ const SENTENCES: [string, string | undefined, string][] = [
   [
     "an applied chord",
     rememberedText(heard(["C", "vi"], applied)),
-    "At m. 1, beat 4, it heard an applied chord, V⁴₂/IV, which points to the F major chord.",
+    "From m. 1, beat 4, it heard an applied chord, V⁴₂/IV, which points to the F major chord.",
   ],
   [
     "a dominant",
     rememberedText(heard(["C", "vi"], awaited("V7"))),
-    "At m. 1, beat 4, it heard the dominant, V⁷, which points to the C major chord.",
+    "From m. 1, beat 4, it heard the dominant, V⁷, which points to the C major chord.",
   ],
   [
     "a dominant of a key no longer held",
     rememberedText(heard(["G", "IV"], awaited("V7"), "G")),
-    "At m. 1, beat 4, it heard the dominant of C major, V⁷, which points to the C major chord.",
+    "From m. 1, beat 4, it heard the dominant of C major, V⁷, which points to the C major chord.",
   ],
   [
     "a leading-tone chord applied to a degree of a key no longer held",
     rememberedText(heard(["G", "IV"], awaited("viio7/V", { goal: "G", applied: true }), "G")),
-    "At m. 1, beat 4, it heard an applied chord, vii°⁷/V in C, which points to the G major chord.",
+    "From m. 1, beat 4, it heard an applied chord, vii°⁷/V in C, which points to the G major chord.",
   ],
 ];
 
@@ -84,6 +84,6 @@ test("the key so far names the dominant awaited after the key held", () => {
     (s) => s.title === "The key so far",
   );
   expect(section?.sentences.map((s) => s.text)[1]).toBe(
-    "At m. 1, beat 4, it heard an applied chord, V⁴₂/IV, which points to the F major chord.",
+    "From m. 1, beat 4, it heard an applied chord, V⁴₂/IV, which points to the F major chord.",
   );
 });
