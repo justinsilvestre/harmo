@@ -523,6 +523,8 @@ function placeWords(chords: ChordInKey[], key: string): string {
   switch (first!.place) {
     case "tonic":
       return `${figures}, where the pull comes to rest`;
+    case "raised_tonic":
+      return `${figures}, the tonic with its third raised, where the pull comes to rest`;
     case "pulling":
       return `${figures}, whose ${leadingTone}, is unsettled and pulls to ${tonic}`;
     case "neutral":

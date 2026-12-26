@@ -10,7 +10,7 @@ use crate::score::slicing::{Slice, SliceNote};
 
 /// Whether the note, sounding in slice `at`, is a passing or neighbour note: struck off the beat, and reached and left by
 /// step in its line.
-fn is_ornament(slices: &[Slice], at: usize, note: &SliceNote) -> bool {
+pub(super) fn is_ornament(slices: &[Slice], at: usize, note: &SliceNote) -> bool {
     let is_step = |adjacent: Adjacent| match adjacent {
         Adjacent::Note { slice, index } => {
             (1..=2).contains(&(slices[slice].notes[index].midi - note.midi).abs())
@@ -43,7 +43,7 @@ pub fn resolving<const N: usize>(
 ) -> [Option<usize>; N] {
     let begun = chords.partition_point(|heard| heard.slice <= now);
     let heard = &chords[begun.saturating_sub(2)..chords.partition_point(|heard| heard.slice <= end)];
-    let next = |key: usize| heard.windows(2).position(|pair| resolves(pair[0].chord, pair[1].chord, key));
+    let next = |key: usize| heard.windows(2).position(|pair| resolves(&pair[0], &pair[1], key));
     let resolutions: [Option<usize>; N] = std::array::from_fn(next);
     let mut essentials: Vec<Option<u16>> = vec![None; end + 1];
     let mut belongs = |key: usize, other: usize, up_to: usize| {

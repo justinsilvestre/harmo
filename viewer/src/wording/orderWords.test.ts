@@ -329,6 +329,17 @@ test("says what the chords heard are in each key by their pull to the tonic", ()
   );
 });
 
+test("says that a minor key's major tonic triad is its tonic with the third raised", () => {
+  const notes = ["A", "C#", "E"];
+  const major: ChordInKey[] = [{ notes, figure: "I", place: "tonic" }];
+  const minor: ChordInKey[] = [{ notes, figure: "I", place: "raised_tonic" }];
+  expect(
+    textsOf([keyed("a", -10, { chords: minor }), keyed("A", -11, { chords: major })]),
+  ).toContain(
+    "The chord heard here is A–C♯–E. In A minor it is I, the tonic with its third raised, where the pull comes to rest; in A major it is I, where the pull comes to rest.",
+  );
+});
+
 test.each([
   [
     "is resolving into",

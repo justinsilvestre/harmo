@@ -31,8 +31,8 @@ use crate::offers::beat::{BEAT_LEVEL, Unit, unit};
 use crate::pitch::{Tpc, pitch_class};
 use crate::rules::key::group_boundary::{LOOK_AHEAD, begins_group};
 use crate::rules::sources::{
-    ALDWELL_SCHACHTER_CADWALLADER_2019, KOSTKA_PAYNE_ALMEN_2023, KRUMHANSL_1990, TEMPERLEY_2001,
-    TEMPERLEY_2007,
+    ALDWELL_SCHACHTER_CADWALLADER_2019, BURSTEIN_STRAUS_2016, KOSTKA_PAYNE_ALMEN_2023, KRUMHANSL_1990,
+    TEMPERLEY_2001, TEMPERLEY_2007,
 };
 use crate::score::lines::{Adjacent, is_same_line, next_in_line};
 use crate::score::slicing::{Slice, SliceNote};
@@ -260,7 +260,11 @@ pub const KEY_FIT: Comparison = Comparison {
               third, a seventh or part of a tritone (V, V⁷, vii°); two, a chord of the key without the leading tone (ii, IV, \
               vi); three, one where it is settled, the fifth of the chord (iii). The dominant or leading-tone chord of a \
               major or minor triad of the key lies a step beyond that triad, and any other chord a step beyond the \
-              farthest of these. The key stays the same from one \
+              farthest of these. The tonic triad of a minor key with its third raised is the tonic too, and that third counts as \
+              the third degree, where the key's dominant or leading-tone chord goes to the triad in root position and the last \
+              third heard above the tonic before was the minor one. Once the music goes on to a chord on another root, it \
+              stays so only where it ended a phrase: a new phrase has begun since, or it was reached by an authentic cadence \
+              and the minor third or sixth has sounded since. The key stays the same from one \
               segment to the next with probability .998 and moves to each other key with probability .002/23. A key \
               in which the music has closed comes just before the key closely related to it that would come first by \
               that model, where the close is the last heard in either key up to the moment, holds a note foreign to \
@@ -294,7 +298,8 @@ pub const KEY_FIT: Comparison = Comparison {
                       among it \"the consistent use of accidentals that distinguish the second key from the first \
                       key\"); p. 300 (closely related keys); pp. 256–257 (\"only major and minor triads can be \
                       tonicized by secondary dominants\"); p. 273 (\"any chord that can be tonicized by a V(7) can also \
-                      be tonicized by a vii°(7)\")",
+                      be tonicized by a vii°(7)\"); pp. 357, 381 (the raised third in the tonic triad of a minor key, \"the Picardy third\", \
+                      \"the only case in which a chord is 'borrowed' from the major mode for use in minor\")",
         },
         Citation {
             source: KRUMHANSL_1990,
@@ -308,6 +313,11 @@ pub const KEY_FIT: Comparison = Comparison {
                       stability helps to diminish the intense upward drive of 7\"); p. 127 (\"the ear tends to hear the \
                       repeated chord as an extension of the preceding one\"); p. 252 (the return from the key of the \
                       dominant, by restoring the fourth degree); pp. 184, 376 (accented notes that move on by step)",
+        },
+        Citation {
+            source: BURSTEIN_STRAUS_2016,
+            locator: "p. 399 (a minor key's tonic triad with its third raised \"at the end of a phrase\"; in the middle of one, it \
+                      \"usually forms part of an applied chord to IV\")",
         },
     ],
     principles: &[
@@ -361,7 +371,10 @@ pub const KEY_FIT: Comparison = Comparison {
                  is resolving into, against main 679a59c6: an acceptable whole reading first at 77.13% against 77.09%, \
                  the key alone first at 91.58% against 91.46%; three collections lose a little on other figures; in a \
                  blind sample of 30 places, two judges each, the reading put first was more apt than the one displaced \
-                 at 9, less apt at 9 and alike at 9",
+                 at 9, less apt at 9 and alike at 9; the raised third of a minor key's tonic, against main 563d4b7d: an \
+                 acceptable whole reading first at 79.61% against 79.21% and among the first two at 87.14% against \
+                 86.91%, the key alone first at 91.92% against 91.60%, the doubtful readings offered 5.045 a moment \
+                 against 5.051, no figure worse in any set or collection",
 };
 
 /// Notes outside the chord that behave as nonchord tones: weak, or moving on by step.
@@ -1460,7 +1473,10 @@ pub struct Segment {
     /// The pitch classes present, as a bit set.
     present: u16,
     /// The chords that come in, in order (`chords::heard`).
-    chords: Vec<Chord>,
+    chords: Vec<HeardChord>,
+    /// The tonics, by pitch class as a bit set, whose minor tonic triad sounds with the third raised
+    /// (`HeardChord::is_raised_at`).
+    raised: u16,
 }
 
 impl Segment {
@@ -1468,6 +1484,12 @@ impl Segment {
     fn is_within(&self, chord: Chord) -> bool {
         let members = chord.members().fold(0u16, |set, note| set | 1 << pitch_class(note));
         self.present != 0 && self.present & !members == 0
+    }
+
+    /// The pitch classes present, with the raised third in the triad on `tonic`, if it sounds so, taken for the minor third.
+    fn with_minor_third(&self, tonic: usize) -> u16 {
+        let third = |semitones: usize| 1u16 << ((tonic + semitones) % 12);
+        if self.raised & 1 << tonic == 0 { self.present } else { self.present & !third(4) | third(3) }
     }
 }
 
@@ -1484,23 +1506,31 @@ fn segments_of(slices: &[Slice], chords: &[HeardChord]) -> Vec<(usize, Segment)>
             segment.present |= 1 << pitch_class(note.tpc);
         }
         while let Some(heard) = coming.next_if(|heard| heard.slice == index) {
-            segment.chords.push(heard.chord);
+            segment.chords.push(*heard);
+        }
+        // The one that sounds came in last, or before those that came in at this slice.
+        let begun = chords.len() - coming.len();
+        for heard in chords[..begun].iter().rev().take(2).filter(|heard| heard.is_raised_at(index)) {
+            segment.raised |= 1 << pitch_class(heard.chord.root);
         }
     }
     segments
 }
 
-/// For each key, the log probability that it generates what is heard in the segment.
+/// For each key, the log probability that it generates what is heard in the segment. In a minor key the raised third of the
+/// tonic triad stands for the third degree, as another version of it, and its profile counts it so: "the raised 3̂ is the
+/// only scale degree that can be borrowed in a minor key", and I is still the tonic (Kostka, Payne and Almén 2023, p. 357).
 fn generated(segment: &Segment) -> [f64; KEYS] {
     let terms = &*PROFILE_LOGS;
     std::array::from_fn(|key| {
+        let present = if key % 2 == 1 { segment.with_minor_third(key / 2) } else { segment.present };
         let notes: f64 = (0..12)
             .map(|pc| {
                 let (is, is_not) = terms[key][pc];
-                if segment.present & (1 << pc) != 0 { is } else { is_not }
+                if present & (1 << pc) != 0 { is } else { is_not }
             })
             .sum();
-        segment.chords.iter().fold(notes, |sum, &chord| sum + chords::log_weight(chord, key))
+        segment.chords.iter().fold(notes, |sum, chord| sum + chords::log_weight(chord, key))
     })
 }
 
@@ -1564,7 +1594,9 @@ pub struct KeyFits {
     segments: (usize, usize),
     /// The chords that come in in the moment's segment; where none does, the last before it, if every note heard in
     /// the segment belongs to it.
-    chords: Vec<Chord>,
+    chords: Vec<HeardChord>,
+    /// The pitch class of the tonic whose minor tonic triad sounds at the moment with the third raised, if any.
+    raised: Option<u8>,
 }
 
 impl KeyFits {
@@ -1587,8 +1619,10 @@ impl KeyFits {
         let mut keys = KeyFits::at_segment(segments, likelihoods, at);
         if keys.chords.is_empty() {
             let last = segments[..at].iter().rev().find_map(|s| s.chords.last()).copied();
-            keys.chords = last.filter(|&chord| segments[at].is_within(chord)).into_iter().collect();
+            keys.chords = last.filter(|last| segments[at].is_within(last.chord)).into_iter().collect();
         }
+        let raised = chords.iter().find(|heard| heard.is_raised_at(now));
+        keys.raised = raised.map(|heard| pitch_class(heard.chord.root));
         let closes = closes::Closes::of(&slices[..=now]);
         keys.closed_in = closes.last();
         keys.closed = closes::displaced(&closes, &keys.fits);
@@ -1611,6 +1645,7 @@ impl KeyFits {
             resolving: [None; KEYS],
             segments: (at + 1, segments.len()),
             chords: segments[at].chords.clone(),
+            raised: None,
         }
     }
 
@@ -1641,6 +1676,27 @@ impl KeyFits {
     /// The key that comes before every other (`compare`).
     fn first(&self) -> usize {
         (0..KEYS).min_by(|&a, &b| self.compare(a, b)).expect("some keys")
+    }
+
+    /// How many steps the chord of a reading lies from the tonic of the key with index `key` (`chords::steps_in`): none for
+    /// the tonic triad of a minor key that sounds at the moment with the third raised, unless the reading hears it as applied.
+    fn steps_in(&self, label: &Label, key: usize) -> u32 {
+        if self.is_raised_tonic(label, key) { 0 } else { chords::steps_in(label.chord(), key) }
+    }
+
+    /// How many steps the chord of a reading lies from the tonic of its own key (`chords::steps_of`), likewise.
+    fn steps_of(&self, label: &Label) -> u32 {
+        let key = key_index(pitch_class(label.key.tonic), label.key.mode);
+        if self.is_raised_tonic(label, key) { 0 } else { chords::steps_of(label) }
+    }
+
+    /// Whether the reading hears as a tonic the tonic triad of the minor key with index `key`, sounding with the third raised.
+    fn is_raised_tonic(&self, label: &Label, key: usize) -> bool {
+        let root = pitch_class(label.root);
+        label.tonicized.is_none_or(|goal| pitch_class(goal.tonic) == root)
+            && label.quality == Quality::Major
+            && self.raised == Some(root)
+            && key == key_index(root, Mode::Minor)
     }
 
     /// The place of a key in the order (`compare`): the number of keys that come before it.
@@ -1724,7 +1780,7 @@ pub fn key_fit(keys: &KeyFits, label: &Label) -> Standing {
         displaces: keys.closed[key].map(name),
         resolves_before: keys.resolving[key].map(name),
         segments: Some(keys.segments),
-        chords: keys.chords.iter().map(|&chord| chords::in_key(chord, label.key)).collect(),
+        chords: keys.chords.iter().map(|chord| chords::in_key(chord, label.key)).collect(),
         ..Standing::default()
     }
 }
@@ -2140,7 +2196,7 @@ mod tests {
 
     /// The fits where no chord sounds complete, given the pitch classes present in each segment as bit sets.
     fn fits_of_notes(segments: &[u16], at: usize) -> KeyFits {
-        let segment = |&present| Segment { present, chords: vec![] };
+        let segment = |&present| Segment { present, ..Segment::default() };
         let segments: Vec<Segment> = segments.iter().map(segment).collect();
         KeyFits::at_segment(&segments, &Likelihoods::of(&segments), at)
     }
@@ -3076,7 +3132,9 @@ mod tests {
     }
 
     fn chords_heard(slices: &[Slice]) -> Vec<String> {
-        let named = |chord: &Chord| chord.members().map(crate::pitch::tpc_name).collect::<Vec<_>>().join(" ");
+        let named = |heard: &HeardChord| {
+            heard.chord.members().map(crate::pitch::tpc_name).collect::<Vec<_>>().join(" ")
+        };
         KeyFits::of_slices(slices, 0, slices.len() - 1).chords.iter().map(named).collect()
     }
 
@@ -3122,6 +3180,38 @@ mod tests {
         off_beat[1].metric_level = 1;
         let fit = |slices: &[Slice]| KeyFits::of_slices(slices, 0, 1).fits[key_index(0, Mode::Major)];
         assert!((fit(&on_beat) - fit(&off_beat) + 3f64.ln()).abs() < 1e-9);
+    }
+
+    /// D minor and E major, then A major over its root: after E, the tonic of A minor with its third raised, C having sounded
+    /// before. It stays so where D minor follows the cadence. Where the major mode goes on, or where no dominant came before,
+    /// it is no raised tonic, and neither is it where C♯ sounded before.
+    #[test]
+    fn a_minor_key_s_tonic_after_its_dominant_may_have_its_third_raised() {
+        let a_minor = key_index(9, Mode::Minor);
+        let (am, dm, e, a) = ("A C E", "D F A", "E G# B", "A C# E");
+        let is_raised = |chords: &[&str]| {
+            let slices = beats(chords);
+            let label = label("A", Quality::Major, "A");
+            KeyFits::of_slices(&slices, 4, slices.len() - 1).is_raised_tonic(&label, a_minor)
+        };
+        assert!(is_raised(&[am, dm, e, e, a]));
+        assert!(is_raised(&[am, dm, e, e, a, a, dm]));
+        assert!(!is_raised(&[am, dm, e, e, a, a, "B D F#"]), "A major goes on");
+        assert!(!is_raised(&[am, dm, dm, dm, a]), "no dominant came before");
+        assert!(!is_raised(&[a, dm, e, e, a]), "the last third above A was major");
+        assert!(!is_raised(&[am, dm, e, e, "C# E A"]), "it stands over its third");
+    }
+
+    /// The raised third counts for A minor as its third does, and the triad as its tonic: A minor fits E major and A major as
+    /// well as it fits E major and A minor.
+    #[test]
+    fn the_raised_third_counts_as_the_third_degree() {
+        let a_minor = key_index(9, Mode::Minor);
+        let fit = |last: &str| {
+            let slices = beats(&["A C E", "D F A", "E G# B", "E G# B", last]);
+            KeyFits::of_slices(&slices, 4, 4).fits[a_minor]
+        };
+        assert!((fit("A C# E") - fit("A C E")).abs() < 1e-9);
     }
 
     /// Heard up to the first beat, the chord on the second has not begun.

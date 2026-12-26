@@ -2,9 +2,11 @@
 //! it is the tonic triad, where the pull comes to rest, whether it holds the leading tone, and whether that tone is
 //! settled or unsettled in it (`Place`).
 
+use super::resolution::is_ornament;
 use super::{KEYS, goings_on, key_index, key_notes, sounding};
 use crate::offers::beat::BEAT_LEVEL;
 use crate::pitch::{Tpc, pitch_class, tpc_name};
+use crate::rules::key::group_boundary::begins_group;
 use crate::score::slicing::Slice;
 use crate::theory::chord::{Chord, Quality};
 use crate::theory::key::{Key, Mode};
@@ -84,7 +86,7 @@ pub struct ChordInKey {
     /// Its Roman numeral, in root position; none where it is foreign to the key.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub figure: Option<String>,
-    /// `tonic`, `pulling`, `neutral`, `settled`, `applied` or `foreign`.
+    /// `tonic`, `raised_tonic`, `pulling`, `neutral`, `settled`, `applied` or `foreign`.
     pub place: &'static str,
     /// The key's leading tone, where the chord is of the key and holds it.
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -99,6 +101,23 @@ pub struct ChordInKey {
 pub struct HeardChord {
     pub slice: usize,
     pub chord: Chord,
+    /// The slice at which it stops sounding, where it is the tonic triad of the minor key on its root with the third raised
+    /// (`raised_tonic`).
+    pub raised_until: Option<usize>,
+}
+
+impl HeardChord {
+    /// Whether it is the tonic of the key with index `key`: its tonic triad, or in minor that triad with the third raised.
+    fn is_tonic_of(&self, key: usize) -> bool {
+        let root = pitch_class(self.chord.root);
+        place(root, self.chord.quality, key) == Place::Tonic
+            || self.raised_until.is_some() && key == key_index(root, Mode::Minor)
+    }
+
+    /// Whether it sounds at slice `at` as the tonic triad of a minor key with the third raised.
+    pub fn is_raised_at(&self, at: usize) -> bool {
+        self.raised_until.is_some_and(|end| (self.slice..end).contains(&at))
+    }
 }
 
 /// The chords heard in the slices, in order: on each beat, the chord whose members, and no others, sound there once the
@@ -109,7 +128,7 @@ pub fn heard(slices: &[Slice]) -> Vec<HeardChord> {
     let mut chords: Vec<HeardChord> = Vec::new();
     let mut hear = |at: usize, chord: Chord| {
         if chords.last().is_none_or(|last| identity(last.chord) != identity(chord)) {
-            chords.push(HeardChord { slice: at, chord });
+            chords.push(HeardChord { slice: at, chord, raised_until: None });
         }
     };
     for (at, slice) in slices.iter().enumerate() {
@@ -126,7 +145,75 @@ pub fn heard(slices: &[Slice]) -> Vec<HeardChord> {
             hear(at, chord);
         }
     }
+    let raised: Vec<Option<usize>> = (0..chords.len()).map(|at| raised_tonic(slices, &chords, at)).collect();
+    for (heard, until) in chords.iter_mut().zip(raised) {
+        heard.raised_until = until;
+    }
     chords
+}
+
+/// The slice at which the chord heard at `at` stops sounding, where it is the tonic of a minor key with the third raised: a
+/// major triad over its root, to which the dominant or leading-tone chord of the key on that root has gone, its third raised
+/// from the minor third heard last. "The raised 3̂ in the tonic triad is called the Picardy third" (Kostka, Payne and Almén
+/// 2023, p. 357). The third is raised "at the end of a phrase", while in the middle of one the major triad "usually forms
+/// part of an applied chord to IV" (Burstein and Straus 2016, p. 399), or the major mode takes over
+/// (`rules::key::in_play::picardy_over`). So the triad is the tonic until the music goes on to a chord on another root, and
+/// after that only where it ended the phrase: a new phrase has begun since, or the dominant reached it as an authentic
+/// cadence and something of the minor mode has sounded since.
+fn raised_tonic(slices: &[Slice], chords: &[HeardChord], at: usize) -> Option<usize> {
+    let HeardChord { slice, chord, .. } = chords[at];
+    if chord.quality != Quality::Major || !is_over_root(&slices[slice], chord) {
+        return None;
+    }
+    let is_other = |heard: &&HeardChord| pitch_class(heard.chord.root) != pitch_class(chord.root);
+    let key = key_index(pitch_class(chord.root), Mode::Minor);
+    let before = chords[..at].iter().rev().find(is_other).filter(|before| leads_to(before.chord, key))?;
+    let (major, minor) = (&[chord.root + 4], &[chord.root - 3]);
+    let third_before = |at: &usize| sounds_plainly(slices, *at, major) != sounds_plainly(slices, *at, minor);
+    let is_raised = (0..slice).rev().find(third_before).is_some_and(|at| sounds_plainly(slices, at, minor));
+    let ends_phrase = |next: &HeardChord| {
+        let mut since = slice + 1..=next.slice;
+        let is_minor = |at: usize| {
+            sounds_plainly(slices, at, &[chord.root - 3, chord.root - 4])
+                && !sounds_plainly(slices, at, major)
+        };
+        since.clone().any(|at| begins_phrase(slices, at))
+            || is_cadence(slices, before, &chords[at]) && since.any(is_minor)
+    };
+    if !is_raised || !chords[at + 1..].iter().find(is_other).is_none_or(ends_phrase) {
+        return None;
+    }
+    let next = chords.get(at + 1).map_or(slices.len(), |next| next.slice);
+    let is_left = |slice: &Slice| {
+        slice.metric_level >= BEAT_LEVEL
+            && slice.notes.iter().any(|note| chord.member_index(note.tpc).is_none())
+    };
+    Some((slice + 1..next).find(|&at| is_left(&slices[at])).unwrap_or(next))
+}
+
+/// Whether one of the notes sounds in slice `at` other than as a passing or neighbour note.
+fn sounds_plainly(slices: &[Slice], at: usize, notes: &[Tpc]) -> bool {
+    slices[at].notes.iter().any(|note| notes.contains(&note.tpc) && !is_ornament(slices, at, note))
+}
+
+/// Whether a new phrase is heard to begin at slice `at`: a new group, after a fermata or on a beat. One that begins within a
+/// beat without a fermata is a figure's.
+fn begins_phrase(slices: &[Slice], at: usize) -> bool {
+    let is_after_fermata = slices[at].phrase != slices[at - 1].phrase;
+    (is_after_fermata || slices[at].metric_level >= BEAT_LEVEL) && begins_group(slices, at)
+}
+
+fn is_over_root(slice: &Slice, chord: Chord) -> bool {
+    slice.bass().is_some_and(|bass| pitch_class(bass.tpc) == pitch_class(chord.root))
+}
+
+/// Whether the dominant chord reaches its tonic, heard over its root, as an authentic cadence does, "with both the V and I in
+/// root position" (Kostka, Payne and Almén 2023, p. 145), the tonic arriving at the start of a unit above the beat, as in
+/// `closes`.
+fn is_cadence(slices: &[Slice], dominant: &HeardChord, tonic: &HeardChord) -> bool {
+    let is_dominant_over_root = |at: usize| is_over_root(&slices[at], dominant.chord);
+    slices[tonic.slice].metric_level > BEAT_LEVEL
+        && (is_dominant_over_root(dominant.slice) || is_dominant_over_root(tonic.slice - 1))
 }
 
 /// The chord that the notes struck or held at the beat's slice `at` make once those of them that lean on others have moved
@@ -169,7 +256,11 @@ fn resolved_chord(slices: &[Slice], at: usize, struck: Option<Chord>) -> Option<
 }
 
 /// The logarithm of the weight of `chord` in the key with index `key`: a third for each step from the tonic (`STEP`).
-pub fn log_weight(chord: Chord, key: usize) -> f64 {
+pub fn log_weight(heard: &HeardChord, key: usize) -> f64 {
+    let chord = heard.chord;
+    if heard.is_tonic_of(key) {
+        return 0.0;
+    }
     LOG_WEIGHTS[quality_index(chord)][usize::from(pitch_class(chord.root))][key]
 }
 
@@ -197,21 +288,35 @@ pub fn steps_in(chord: Chord, key: usize) -> u32 {
 
 /// Whether `after` is the tonic of the key with index `key` and `before` its dominant or its leading-tone chord, so that the
 /// key's dominant reaches its tonic.
-pub fn resolves(before: Chord, after: Chord, key: usize) -> bool {
-    let degree = |chord: Chord| own_degree(pitch_class(chord.root), chord.quality, key);
-    let is_dominant = match before.quality {
-        Quality::Major | Quality::DominantSeventh => degree(before) == Some(DOMINANT),
-        Quality::Diminished | Quality::HalfDiminishedSeventh | Quality::DiminishedSeventh => {
-            degree(before) == Some(LEADING_TONE)
-        }
-        _ => false,
-    };
-    is_dominant && place(pitch_class(after.root), after.quality, key) == Place::Tonic
+pub fn resolves(before: &HeardChord, after: &HeardChord, key: usize) -> bool {
+    leads_to(before.chord, key) && after.is_tonic_of(key)
 }
 
-/// What `chord` is in `key`.
-pub fn in_key(chord: Chord, key: Key) -> ChordInKey {
+/// Whether `chord` is the dominant or the leading-tone chord of the key with index `key`.
+fn leads_to(chord: Chord, key: usize) -> bool {
+    let degree = own_degree(pitch_class(chord.root), chord.quality, key);
+    match chord.quality {
+        Quality::Major | Quality::DominantSeventh => degree == Some(DOMINANT),
+        Quality::Diminished | Quality::HalfDiminishedSeventh | Quality::DiminishedSeventh => {
+            degree == Some(LEADING_TONE)
+        }
+        _ => false,
+    }
+}
+
+/// What the chord heard is in `key`.
+pub fn in_key(heard: &HeardChord, key: Key) -> ChordInKey {
+    let chord = heard.chord;
     let root = pitch_class(chord.root);
+    if heard.raised_until.is_some() && key.mode == Mode::Minor && root == pitch_class(key.tonic) {
+        return ChordInKey {
+            notes: chord.members().map(tpc_name).collect(),
+            figure: Some(Label::new(key, None, chord, chord.root).figure()),
+            place: "raised_tonic",
+            leading_tone: None,
+            member: None,
+        };
+    }
     let place = place(root, chord.quality, key_index(pitch_class(key.tonic), key.mode));
     let is_own = !matches!(place, Place::Applied { .. } | Place::Foreign);
     let leading = (pitch_class(key.tonic) + 11) % 12;
@@ -352,12 +457,16 @@ mod tests {
         complete_chord(names.split(' ').map(|name| tpc_from_name(name).expect("a note name")))
     }
 
+    fn heard_as(names: &str) -> HeardChord {
+        HeardChord { slice: 0, chord: spelled(names).expect("a chord"), raised_until: None }
+    }
+
     fn found_in(names: &str, tonic: &str, mode: Mode) -> ChordInKey {
-        in_key(spelled(names).expect("a chord"), Key::new(tpc_from_name(tonic).expect("a note name"), mode))
+        in_key(&heard_as(names), Key::new(tpc_from_name(tonic).expect("a note name"), mode))
     }
 
     fn steps_in(names: &str, key: usize) -> f64 {
-        -log_weight(spelled(names).expect("a chord"), key) / STEP.ln()
+        -log_weight(&heard_as(names), key) / STEP.ln()
     }
 
     const C_MAJOR: usize = 0;
@@ -436,13 +545,10 @@ mod tests {
 
     #[test]
     fn a_key_s_dominant_or_leading_tone_chord_resolves_to_its_tonic() {
-        let chord = |names| spelled(names).expect("a chord");
-        assert!(resolves(chord("G B D F"), chord("C E G"), C_MAJOR));
-        assert!(resolves(chord("B D F"), chord("C Eb G"), C_MINOR));
-        assert!(
-            !resolves(chord("G Bb D"), chord("C Eb G"), C_MINOR),
-            "the minor chord on V has no leading tone"
-        );
-        assert!(!resolves(chord("G B D"), chord("A C E"), C_MAJOR));
+        let resolves = |before, after, key| resolves(&heard_as(before), &heard_as(after), key);
+        assert!(resolves("G B D F", "C E G", C_MAJOR));
+        assert!(resolves("B D F", "C Eb G", C_MINOR));
+        assert!(!resolves("G Bb D", "C Eb G", C_MINOR), "the minor chord on V has no leading tone");
+        assert!(!resolves("G B D", "A C E", C_MAJOR));
     }
 }

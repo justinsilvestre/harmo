@@ -15,7 +15,7 @@
 //! The key may choose between chords that the notes leave open. It may not put another chord before one that the notes state in
 //! full (`by_list`).
 
-use super::chords::{STEP, steps_in};
+use super::chords::STEP;
 use super::cost::NOTE;
 use super::spans::Judged;
 use super::{CHORD_TONES, COMPLETE, Comparison, Moment, Standing, compare, key_index};
@@ -191,7 +191,7 @@ pub fn least_cost(moment: &Moment, label: &Label, found: &[Standing]) -> Standin
     let against: usize = found.iter().map(Standing::against).sum();
     let ornamental = found[0].ornamental.len();
     let around = moment.spans.unexplained_on_average(&Judged::as_heard(label, &found[0]));
-    let steps = steps_in(label.chord(), moment.keys.first());
+    let steps = moment.keys.steps_in(label, moment.keys.first());
     let notes = NOTE.ln() * ((against - ornamental) as f64 + around) + STEP_ON.ln() * ornamental as f64;
     let chord = notes + STEP.ln() * f64::from(steps);
     let key = moment.keys.shortfall(key_index(pitch_class(label.key.tonic), label.key.mode));

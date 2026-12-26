@@ -252,7 +252,7 @@ export interface ChordInKey {
   figure?: string;
   /** The tonic triad; a chord whose leading tone is unsettled and pulls to the tonic; one without the leading tone; one
    * where it is settled; the dominant or leading-tone chord of another chord of the key; or none of these. */
-  place: "tonic" | "pulling" | "neutral" | "settled" | "applied" | "foreign";
+  place: "tonic" | "raised_tonic" | "pulling" | "neutral" | "settled" | "applied" | "foreign";
   /** The key's leading tone, where the chord holds it, and which member of the chord it is. */
   leading_tone?: string;
   member?: "root" | "third" | "fifth" | "seventh";

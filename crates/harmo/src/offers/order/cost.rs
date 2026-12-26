@@ -143,7 +143,7 @@ pub fn costs(moment: &Moment, labels: &[Label]) -> Vec<Cost> {
             over_span,
             span,
             key,
-            steps: chords::steps_of(label),
+            steps: moment.keys.steps_of(label),
         }
     };
     let mut costs: Vec<Cost> = labels.iter().zip(&standings).zip(keys).zip(spans).map(cost).collect();
