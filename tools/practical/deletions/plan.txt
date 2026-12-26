@@ -31,10 +31,25 @@ name, the experts' labels, or anything about the engine, rules, groups or this p
 The figures. The share of the judgements that call a reading "wrong", each reading weighted by the music it stands for, with
 95% intervals from drawing the places again 2000 times. Beside it, the share called "good".
 
-What counts as support, for the eleven together and for each of the five.
+What counted as support, as fixed before the sample was drawn, for the eleven together and for each of the five:
 1. What becomes preferred is nearer to the readings ranked first than to the possible ones of the first test: below 44%
    wrong, the point halfway between them (11% and 78%).
 2. It isn't called wrong more often than what stops being preferred, by more than chance. With only 10 moments for each of
    the five, this can only find a large difference.
-A rule of the five goes if both hold and no share of good readings falls beyond chance on the tuning pieces. Otherwise it
-stays. If the eleven fail, the places show which of them is at fault, and that rule is put back.
+A rule of the five was to go if both held and no share of good readings fell beyond chance on the tuning pieces. If the
+eleven failed, the places were to show which of them is at fault, and that rule was to be put back.
+
+Changed after the results were seen. The first condition was dropped, with the agreement of the project's owner, once the
+verdicts were in. The eleven had failed it, with 46.5% wrong. There were two reasons. The point halfway between two groups
+follows from nothing: it doesn't say how good a preferred reading has to be. And the sample can't tell 46.5% from 44%, since
+the interval runs from 33% to 59%. A deletion is now judged by whether what becomes preferred is worse than what stops being
+preferred, together with the experts' labels on all of the tuning pieces. Because this was decided with the verdicts in
+view, the sample no longer tests the eleven by a rule fixed beforehand.
+
+What was decided by it:
+- The eleven go. What becomes preferred is called wrong 2.7 points less often than what stops (from 23 less to 17 more), and
+  by the experts' labels more of the music has an acceptable preferred reading (84.61% to 85.15%).
+- The rule on a dominant that the main key also has goes: 35.9% wrong, which met the first condition too, and 6.9 points more
+  than what stops (from 22 less to 33 more). Acceptable preferred readings rise from 84.61% to 84.75% of the music.
+- The rules on the notes of a broken chord and on a key left behind stay.
+- The rules on the bass between beats and on accented nonchord tones are open.

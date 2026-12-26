@@ -1,4 +1,4 @@
-"""Scores the judges' verdicts on the readings that become or stop being preferred once rules are deleted, as plan.txt fixes it.
+"""Scores the judges' verdicts on the readings that become or stop being preferred once rules are deleted (plan.txt).
 
 usage: python3 tools/practical/deletions/score.py [--places]
 
@@ -16,7 +16,6 @@ HERE = pathlib.Path(__file__).parent
 sys.path[:0] = [str(HERE.parent / "preferred")]
 import score as first_test
 
-HALFWAY = 0.44  # between the readings ranked first and the possible ones of the first test (../preferred)
 FIXED = ("first", "possible")
 STOPS = "-stops"
 
@@ -41,8 +40,7 @@ def main():
     for name in first_test.SETS:
         cells = [told(found[name][i], [d[name][i] for d in drawn]) for i in (0, 1)]
         count = sum(reading["group"] == name for _, reading in readings)
-        holds = "" if name not in runs else "  below" if found[name][0] < HALFWAY else "  NOT below"
-        print(f"{name:16}{count:8}  {cells[0]:>19}  {cells[1]:>19}{holds}{' halfway' if holds else ''}")
+        print(f"{name:16}{count:8}  {cells[0]:>19}  {cells[1]:>19}")
     print("\nBecomes - stops, wrong")
     for run in runs:
         gaps = [d[run][0] - d[run + STOPS][0] for d in drawn]
