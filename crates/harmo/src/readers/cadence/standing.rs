@@ -14,6 +14,9 @@ use crate::theory::key::Key;
 pub(super) fn stands_on_dominant(moment: &Moment, last: usize, key: Key) -> bool {
     let slices = moment.slices;
     let arrives = slices[moment.segments[moment.index].heard.start as usize].start;
+    if !prolongs_dominant(&moment.segments[last], key) {
+        return false;
+    }
     let half_cadences = half_cadences_heard_by(moment.endings, slices, arrives);
     for segment in moment.segments[..=last].iter().rev() {
         if !prolongs_dominant(segment, key) {

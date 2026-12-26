@@ -215,7 +215,7 @@ pub fn is_diatonic_chord(chord: Chord, key: Key) -> bool {
 
 /// Reports whether the chord is a dominant of the key: a major triad or dominant seventh on its fifth degree,
 /// or a diminished triad or seventh chord on its leading tone.
-fn is_dominant_of(chord: Chord, key: Key) -> bool {
+pub fn is_dominant_of(chord: Chord, key: Key) -> bool {
     match chord.quality {
         Quality::Major | Quality::DominantSeventh => chord.root == key.tonic + 1,
         Quality::Diminished | Quality::DiminishedSeventh | Quality::HalfDiminishedSeventh => {
@@ -228,7 +228,12 @@ fn is_dominant_of(chord: Chord, key: Key) -> bool {
 /// Reports whether every member of the chord outside the key held's scale sounds from the slice up to the
 /// look-ahead: the accidental that marks the point of modulation is heard, not only named by a chord.
 pub fn sounds_foreign_members(chord: Chord, held: Key, slices: &[Slice], index: usize) -> bool {
-    sounds_foreign_members_ahead(chord, held, (slices, index), &NotesAhead::default())
+    let Some(end) = slices.get(index).map(|slice| slice.start + LOOK_AHEAD) else { return false };
+    let mut foreign = chord.members().filter(|&member| !held.is_scale_tone(member));
+    foreign.all(|member| {
+        let mut ahead = slices[index..].iter().take_while(|slice| slice.start < end);
+        ahead.any(|slice| slice.notes.iter().any(|note| note.tpc == member))
+    })
 }
 
 /// Returns what `sounds_foreign_members` returns, reading the notes ahead of the slice from `ahead`.

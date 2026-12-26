@@ -14,7 +14,7 @@ use crate::engine::search::proposals::Opening;
 use crate::memory::key::play::KeyPlay;
 use crate::rules::chord::condition::unresolved::{NoteOutside, pedal_left};
 use crate::rules::key::opening::note_outside;
-use crate::rules::key::sign::{Sign, SignTest, sign_found, sign_of_heard};
+use crate::rules::key::sign::{Sign, SignTest, is_dominant_of, sign_found, sign_of_heard};
 use crate::theory::chord::Chord;
 use crate::theory::key::Key;
 use std::collections::HashMap;
@@ -150,6 +150,14 @@ impl KeyClasses {
 /// sign.
 type Settled = Option<Result<KeyLetIn, KeptOut>>;
 
+/// The signs that bring in the key of one opening, as found so far.
+#[derive(Default)]
+struct SignsFound(Vec<(SignAsked, Option<Sign>)>);
+
+/// All that a sign of an opening's key asks of the history: the key read as held, and whether the chord before is a dominant of
+/// the opening's key.
+type SignAsked = (Option<Key>, bool);
+
 /// What `Exits::settled_key` found at this slice for each class of exits, for the key last asked about. The openings of a
 /// slice come in the order of their keys, so most are answered here.
 #[derive(Default)]
@@ -197,7 +205,8 @@ impl Exits {
         let settled = self.settled_key(position, opening.reading.function.key, moment);
         let key = [
             self.admission(position, opening, rules).err(),
-            self.key_let_in(position, opening, moment, (settled, &mut None)).err(),
+            self.key_let_in(position, opening, moment, (settled, &mut None), &mut SignsFound::default())
+                .err(),
             self.begins_anew(position, opening, moment).err(),
         ];
         let next = opening.reading.chord;
@@ -223,12 +232,13 @@ impl Exits {
         let settle = || exits().map(|&exit| self.settled_key(exit, key, moment)).collect();
         let settled = self.settled_keys.get(key, settle);
         let mut keys = Vec::with_capacity(settled.len());
+        let mut signs = SignsFound::default();
         for group in &classes.groups {
             let mut sign = None;
             let settled = &settled[keys.len()..];
             let let_in = |(&exit, &settled): (&usize, &Settled)| {
                 let admitted = admission[group.key_set]?;
-                Ok((admitted, self.key_let_in(exit, opening, moment, (settled, &mut sign))?))
+                Ok((admitted, self.key_let_in(exit, opening, moment, (settled, &mut sign), &mut signs)?))
             };
             keys.extend(group.exits.iter().zip(settled).map(let_in));
         }
@@ -251,10 +261,11 @@ impl Exits {
         opening: &Opening,
         moment: &Moment,
         (settled, sign): (Settled, &mut Settled),
+        signs: &mut SignsFound,
     ) -> Result<KeyLetIn, KeptOut> {
         settled.unwrap_or_else(|| {
             *sign.get_or_insert_with(|| {
-                let sign = self.sign_in_notes(position, opening, moment);
+                let sign = self.sign_in_notes(position, opening, moment, signs);
                 found(sign.map(KeyLetIn::Sign), || KeptOut::NoSign)
             })
         })
@@ -275,13 +286,28 @@ impl Exits {
     }
 
     /// Returns the sign in the notes that brings the opening's key into play after the history of one exit, from the
-    /// key it holds or another key read as held (`Exits::read_keys_in_play`).
-    fn sign_in_notes(&self, position: usize, opening: &Opening, moment: &Moment) -> Option<Sign> {
+    /// key it holds or another key read as held (`Exits::read_keys_in_play`). `signs` holds what was found of the opening.
+    fn sign_in_notes(
+        &self,
+        position: usize,
+        opening: &Opening,
+        moment: &Moment,
+        signs: &mut SignsFound,
+    ) -> Option<Sign> {
         let exit = &self.keys[position];
         let previous = exit.segment.map(|s| s.reading());
         let heard = (moment.slices, moment.index, &self.notes_ahead);
         let next = (&opening.reading, opening.bass);
-        exit.keys_read().find_map(|held| sign_of_heard(held, previous, next, heard))
+        let after_dominant = previous.is_some_and(|p| is_dominant_of(p.chord, opening.reading.function.key));
+        exit.keys_read().find_map(|held| {
+            let asked = (held, after_dominant);
+            if let Some((_, found)) = signs.0.iter().find(|(other, _)| *other == asked) {
+                return *found;
+            }
+            let found = sign_of_heard(held, previous, next, heard);
+            signs.0.push((asked, found));
+            found
+        })
     }
 
     /// Returns, for each key that the history of one exit holds or reads as held, the tests that `sign_in_notes` makes

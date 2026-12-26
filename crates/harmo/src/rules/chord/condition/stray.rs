@@ -12,8 +12,8 @@ use super::is_ninth;
 use super::unresolved::is_upper_pedal;
 use crate::pitch::pitch_class;
 use crate::rules::chord::contradiction::states_no_chord;
-use crate::rules::chord::nonchord_tone::{Motion, NoteLine};
-use crate::score::lines::is_same_line;
+use crate::rules::chord::nonchord_tone::{Motion, motion};
+use crate::score::lines::{Adjacent, is_same_line, next_in_line};
 use crate::score::slicing::{Slice, SliceNote};
 use crate::theory::chord::{Chord, Quality};
 
@@ -83,13 +83,13 @@ fn stays_unresolved(slices: &[Slice], chord: Chord, (onset, note): (usize, &Slic
     {
         return false;
     }
-    let line = NoteLine::heard_by_listener(slices, onset, note, heard_until(slices));
-    match line.next_at {
-        Some((next, at)) => {
-            let resolves = is_step_to_member(slices, chord, &line, (next, at), end);
+    match next_in_line(slices, onset, note, heard_until(slices)) {
+        Adjacent::Note { slice: next, index } => {
+            let resolves = is_step_to_member(slices, chord, note, (next, index), end);
             slices[next].start - slice.start >= STAYS - 1e-6 && !resolves
         }
-        None => line.departure() == Motion::Silence,
+        Adjacent::Silence => true,
+        Adjacent::Beyond => false,
     }
 }
 
@@ -101,22 +101,25 @@ pub fn unresolved_notes(slices: &[Slice], chord: Chord, end: usize, now: usize) 
     let resolves = |note: &SliceNote| {
         let is_struck = |&at: &usize| holds_on(&slices[at], note, true);
         let Some(onset) = (0..=now).rev().find(is_struck) else { return false };
-        let line = NoteLine::heard_by_listener(slices, onset, note, heard_until(slices));
-        line.next_at.is_some_and(|at| is_step_to_member(slices, chord, &line, at, end))
+        match next_in_line(slices, onset, note, heard_until(slices)) {
+            Adjacent::Note { slice, index } => is_step_to_member(slices, chord, note, (slice, index), end),
+            Adjacent::Silence | Adjacent::Beyond => false,
+        }
     };
     let outside = slices[now].notes.iter().filter(|note| !is_member(chord, note));
     outside.filter(|note| !resolves(note)).copied().collect()
 }
 
-/// Reports whether a line goes by step to its next note, at `(slice, place)`, a member of a chord that lasts to slice `end`.
+/// Reports whether a line goes by step from a note to its next, at `(slice, place)`, a member of a chord that lasts to slice `end`.
 fn is_step_to_member(
     slices: &[Slice],
     chord: Chord,
-    line: &NoteLine,
+    note: &SliceNote,
     (next, at): (usize, usize),
     end: usize,
 ) -> bool {
-    matches!(line.departure(), Motion::Step(_)) && next <= end && is_member(chord, &slices[next].notes[at])
+    let next_note = &slices[next].notes[at];
+    matches!(motion(note, next_note), Motion::Step(_)) && next <= end && is_member(chord, next_note)
 }
 
 fn is_member(chord: Chord, note: &SliceNote) -> bool {

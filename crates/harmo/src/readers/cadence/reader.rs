@@ -282,10 +282,14 @@ pub(super) fn kept_goals<T>(
     arrival: impl Fn(&T) -> (usize, CadenceKind),
     slices: &[Slice],
 ) -> Vec<T> {
-    let first_endings = first_endings(slices);
+    // Only a cadence after another asks for them, and most lists are of one.
+    let endings = std::cell::OnceCell::new();
     let mut kept: Vec<T> = Vec::new();
     for cadence in cadences {
-        let replaced = replaced_by(&first_endings, arrival(&cadence).0);
+        let replaced = match kept.is_empty() {
+            true => &[],
+            false => replaced_by(endings.get_or_init(|| first_endings(slices)), arrival(&cadence).0),
+        };
         let last = last_heard(&kept, &arrival, replaced);
         let is_latest = last.is_some() && last == kept.len().checked_sub(1);
         match is_goal(last.map(|index| arrival(&kept[index])), arrival(&cadence), slices, replaced) {

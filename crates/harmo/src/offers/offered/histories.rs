@@ -45,12 +45,46 @@ pub struct Histories<'a> {
     told: FastHashMap<(KeyHypothesisId, usize, KeyHypothesisId), CadencesHeard>,
     /// The readings offered at each slice asked about.
     offered: FastHashMap<usize, Vec<Label>>,
+    names: Names,
+    /// The first endings in the slices heard last, with how many those are.
+    endings: Option<(usize, Rc<[Range<usize>]>)>,
+}
+
+/// The chords that hypotheses hold as their histories name them, by numbers that two hypotheses share where they
+/// name one chord alike.
+#[derive(Default)]
+struct Names {
+    /// The number of each hypothesis's chord, or `UNKNOWN`.
+    of: Vec<u32>,
+    numbers: FastHashMap<(Chord, Function, Tpc), u32>,
+}
+
+const UNKNOWN: u32 = u32::MAX;
+
+impl Names {
+    /// The number of the chord that a hypothesis holds; that of no chord is `UNKNOWN`.
+    fn number(&mut self, heard: &Heard, hypothesis: KeyHypothesisId) -> u32 {
+        if hypothesis == KeyHypothesisId::NONE {
+            return UNKNOWN;
+        }
+        let at = hypothesis.0 as usize;
+        if self.of.len() <= at {
+            self.of.resize(at + 1, UNKNOWN);
+        }
+        if self.of[at] == UNKNOWN {
+            let segment = heard.segment(hypothesis);
+            let count = self.numbers.len() as u32;
+            let named = (segment.heard.chord, segment.function, segment.heard.bass_tpc());
+            self.of[at] = *self.numbers.entry(named).or_insert(count);
+        }
+        self.of[at]
+    }
 }
 
 impl<'a> Histories<'a> {
     pub fn new(config: &'a OfferConfig) -> Histories<'a> {
-        let (openings, stored, told, offered) = Default::default();
-        Histories { config, openings, stored, told, offered }
+        let (openings, stored, told, offered, names, endings) = Default::default();
+        Histories { config, openings, stored, told, offered, names, endings }
     }
 
     /// Goes on to the moment `at`, at which the readings `labels` are offered.
@@ -68,10 +102,14 @@ impl<'a> Histories<'a> {
     /// The authentic cadences that some history of `hypothesis` hears arriving at the moment, whatever the notes say of them:
     /// one for each chord heard before.
     pub fn authentic(&mut self, heard: &Heard, hypothesis: KeyHypothesisId) -> Vec<Judgment> {
-        let endings = first_endings(heard.slices());
+        let count = heard.slices().len();
+        if self.endings.as_ref().is_none_or(|(of, _)| *of != count) {
+            self.endings = Some((count, first_endings(heard.slices()).into()));
+        }
+        let endings = self.endings.as_ref().map(|(_, endings)| endings.clone()).expect("found above");
         let is_authentic = |judgment: &Judgment| matches!(judgment.kind, CadenceKind::Pac | CadenceKind::Iac);
         let mut found = Vec::new();
-        for before in chords_before(heard, hypothesis) {
+        for before in self.chords_before(heard, hypothesis) {
             let opening = Opening { start: heard.now(), before };
             found.extend(self.arrivals(heard, &endings, hypothesis, opening).find(is_authentic));
         }
@@ -136,28 +174,48 @@ impl<'a> Histories<'a> {
             return found.clone();
         }
         let start = heard.slice_of(hypothesis);
-        let (mut found, mut seen) = (Vec::new(), FastHashSet::default());
-        let (mut first, mut read) = (None, FastHashSet::default());
+        // The lists of the histories that held the chord already, each once, and the histories that begin it here, in their
+        // order: where a chord is held, most of its hypotheses share one list.
+        let mut parts: Vec<Result<Rc<[Opening]>, Opening>> = Vec::new();
         for before in histories_before(heard, hypothesis) {
-            let is_held = before != KeyHypothesisId::NONE && goes_on(heard, before, hypothesis);
-            let begun = [Opening { start, before }];
-            let held = is_held.then(|| self.openings(heard, before));
-            // A list read already adds nothing again: where a chord is held, most of its hypotheses share one.
-            if held.as_ref().is_some_and(|held| !read.insert(Rc::as_ptr(held))) {
+            if before == KeyHypothesisId::NONE || !goes_on(heard, before, hypothesis) {
+                parts.push(Err(Opening { start, before }));
                 continue;
             }
-            for opening in held.as_deref().unwrap_or(&begun) {
-                if seen.insert((opening.start, named(heard, opening.before))) {
+            let held = self.openings(heard, before);
+            if !parts.iter().any(|part| part.as_ref().is_ok_and(|other| Rc::ptr_eq(other, &held))) {
+                parts.push(Ok(held));
+            }
+        }
+        if let [Ok(held)] = &parts[..] {
+            let held = held.clone();
+            self.openings.insert(hypothesis, held.clone());
+            return held;
+        }
+        let (mut found, mut seen) = (Vec::new(), FastHashSet::default());
+        for part in &parts {
+            for opening in part.as_deref().unwrap_or_else(std::slice::from_ref) {
+                if seen.insert((opening.start as u32, self.names.number(heard, opening.before))) {
                     found.push(*opening);
                 }
             }
-            first.get_or_insert(held);
         }
         // What was found begins with the first list read, so it is that list where nothing was added to it.
-        let shared = first.flatten().filter(|held| held.len() == found.len());
+        let first = parts.iter().find_map(|part| part.as_ref().ok());
+        let shared = first.filter(|held| held.len() == found.len()).cloned();
         let found: Rc<[Opening]> = shared.unwrap_or_else(|| found.into());
         self.openings.insert(hypothesis, found.clone());
         found
+    }
+
+    /// The last hypotheses of the chords from which some history of `hypothesis` went on to its chord at the slice where the
+    /// hypothesis begins, one for each chord as named.
+    fn chords_before(&mut self, heard: &Heard, hypothesis: KeyHypothesisId) -> Vec<KeyHypothesisId> {
+        let mut seen = FastHashSet::default();
+        histories_before(heard, hypothesis)
+            .filter(|&before| before == KeyHypothesisId::NONE || !goes_on(heard, before, hypothesis))
+            .filter(|&before| seen.insert(self.names.number(heard, before)))
+            .collect()
     }
 
     /// The cadences heard in the history stored of `last`, up to its own chord.
@@ -202,16 +260,6 @@ impl<'a> Histories<'a> {
     }
 }
 
-/// The last hypotheses of the chords from which some history of `hypothesis` went on to its chord at the slice where the
-/// hypothesis begins, one for each chord as named.
-fn chords_before(heard: &Heard, hypothesis: KeyHypothesisId) -> Vec<KeyHypothesisId> {
-    let mut seen = FastHashSet::default();
-    histories_before(heard, hypothesis)
-        .filter(|&before| before == KeyHypothesisId::NONE || !goes_on(heard, before, hypothesis))
-        .filter(|&before| seen.insert(named(heard, before)))
-        .collect()
-}
-
 /// The chord that `last` holds, as heard from slice `from` up to slice `to`.
 fn sounded(heard: &Heard, (from, to): (usize, usize), last: KeyHypothesisId) -> KeySegment {
     let mut chord = heard.segment(last);
@@ -219,12 +267,6 @@ fn sounded(heard: &Heard, (from, to): (usize, usize), last: KeyHypothesisId) -> 
     chord.heard.start = from as u32;
     chord.heard.duration = slices[from..to].iter().map(|slice| slice.duration).sum();
     chord
-}
-
-/// The chord that a hypothesis holds as its histories name it, if it is one.
-fn named(heard: &Heard, hypothesis: KeyHypothesisId) -> Option<(Chord, Function, Tpc)> {
-    let segment = (hypothesis != KeyHypothesisId::NONE).then(|| heard.segment(hypothesis))?;
-    Some((segment.heard.chord, segment.function, segment.heard.bass_tpc()))
 }
 
 /// The chords of the history stored of `last`, then `after`: as many as a judgment of the last of them reads, three

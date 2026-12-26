@@ -39,8 +39,9 @@ impl Places {
         page[at % PAGE] = number;
     }
 
-    fn clear(&mut self) {
+    pub fn cleared(mut self) -> Places {
         self.spare.extend(self.pages.drain(..).flatten());
+        self
     }
 }
 
@@ -61,9 +62,8 @@ impl<T> Default for ListOf<T> {
 
 impl<T> ListOf<T> {
     pub fn cleared(mut self) -> ListOf<T> {
-        self.of.clear();
         self.all.clear();
-        ListOf { reader: 0, ..self }
+        ListOf { of: self.of.cleared(), reader: 0, ..self }
     }
 
     /// Keeps the list of a hypothesis, and returns its place.
@@ -190,7 +190,6 @@ pub struct Sides {
 
 impl Sides {
     pub fn cleared(mut self) -> Sides {
-        self.of.clear();
         self.all.clear();
         self.sides.clear();
         self.answers.clear();
@@ -200,7 +199,7 @@ impl Sides {
         self.past.of.clear();
         self.past.all.clear();
         self.past.places.clear();
-        Sides { reader: 0, ..self }
+        Sides { of: self.of.cleared(), reader: 0, ..self }
     }
 
     /// Returns room to find sides in, which answer so many questions.

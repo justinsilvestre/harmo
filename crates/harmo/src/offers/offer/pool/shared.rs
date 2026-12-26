@@ -1,7 +1,7 @@
 //! The offering pools of an analysis built most recently, shared by every reader that asks for one of them.
 //!
 //! A pool depends only on the analysis and the music heard, and the readers of a moment ask for the same few pools
-//! (the music heard by the report point at the time, and once settled). Keeping the last few pools built lets each
+//! (the music heard by the report point at the time, and once settled). Keeping the last few pools read lets each
 //! of them be built once for a moment whose readers run together. Keeping every pool of a piece would hold
 //! thousands of hypotheses for every slice and every lag at once.
 
@@ -18,7 +18,7 @@ use std::sync::{Arc, Mutex, OnceLock};
 /// kept, and the order its hypotheses are put in (`OfferConfig::pool_order`).
 type PoolKey = (usize, usize, usize, bool, Option<u64>);
 
-/// How many of the pools built last are kept.
+/// How many of the pools read last are kept.
 const KEPT: usize = 8;
 
 /// What decides the music heard: the slices read (by address) and the last slice heard.
@@ -53,7 +53,7 @@ impl<T> AtTheEnd<T> {
     }
 }
 
-/// The pools built last for an analysis, latest last.
+/// The pools read last for an analysis, latest last.
 #[derive(Default)]
 pub struct SharedPools {
     pools: Mutex<VecDeque<(PoolKey, Option<Arc<OfferPool>>)>>,
@@ -71,15 +71,23 @@ pub struct SharedPools {
 }
 
 impl SharedPools {
-    /// Returns the pool kept under `key`, or builds it with `build` and keeps it in place of the one built longest
+    /// Returns the pool kept under `key`, or builds it with `build` and keeps it in place of the one read longest
     /// ago. The lock is not held while a pool is built, so two threads may build the same pool; they build it alike.
     pub(super) fn get_or_build(
         &self,
         key: PoolKey,
         build: impl FnOnce() -> Option<OfferPool>,
     ) -> Option<Arc<OfferPool>> {
-        if let Some((_, pool)) = self.lock().iter().find(|(kept, _)| *kept == key) {
-            return pool.clone();
+        {
+            // One read again is kept as if just built: the moments of a bar all read that of its strong beat.
+            let mut pools = self.lock();
+            if let Some(found) =
+                pools.iter().position(|(kept, _)| *kept == key).and_then(|at| pools.remove(at))
+            {
+                let pool = found.1.clone();
+                pools.push_back(found);
+                return pool;
+            }
         }
         let pool = build().map(Arc::new);
         let mut pools = self.lock();
