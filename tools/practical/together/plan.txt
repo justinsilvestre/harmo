@@ -1,0 +1,45 @@
+A blind test of the new end of a tonicized key, and of it together with the deleted rules: the plan, fixed before the
+sample was drawn
+
+The question. A key that an applied chord brings in now goes on while the chords are its own (docs/design/listener-state.md,
+decision 17). The first sample (../key-end) judged what this makes preferred, but not what it replaces. Is what becomes
+preferred worse than what stops being so? And where the change and the deletion of eleven comparison rules
+(../deletions) act together, do they bring in anything worse than each does alone?
+
+The readings. Those that the engine prefers at the end of the piece, on all 975 tuning pieces, in the engine before the
+changes and in three runs with some of them. For each run there are two groups: the readings that become preferred, and
+those that stop being preferred. The runs:
+- key: the new end of a tonicized key alone;
+- eleven: the eleven deletions alone, judged already in ../deletions. No place is drawn for them here;
+- together: both.
+A reading that several runs change belongs to the first of them, so `together` holds only what neither change does alone. At
+each place one reading of each group present is judged, and beside them the reading that the engine before ranks first and one
+that is only possible in every run.
+
+The music. All of the tuning pieces, without any moment less than 8 quarter notes from one judged before, in the first test,
+in ../deletions or in ../key-end.
+
+The size. For the new end of a key, 60 moments are drawn through the readings that become preferred and 60 through those that
+stop; for the two together, 24 and 24. The method is that of ../deletions/draw.py, so that each reading stands for a known
+amount of music. From the spread in the samples before, the difference between two groups of 60 will be known to about 15 to
+20 points either way.
+
+The judges. Two Opus judges a place, with the instructions of the first test (../preferred/judging.txt), the places and
+readings in a different order for each judge. They see the notes and the readings, and nothing about the piece's name, the
+experts' labels, the engine, the changes, the groups or this plan.
+
+The figures. The share of the judgements that call a reading "wrong", and the share that call it "good", each reading weighted
+by the music it stands for, and the difference between what becomes preferred and what stops, with 95% intervals from drawing
+the places again 2000 times.
+
+How it is judged. No share is a pass mark: none has a basis. The question is whether what comes in is worse than what it
+replaces, and the answer is given with its interval, beside what the experts' labels say on all of the tuning pieces.
+
+What was found (167 places, 539 readings):
+- The new end of a key: 39.9% [29.7, 50.4] of what becomes preferred is called wrong, and 50.7% [40.1, 60.5] of what stops being
+  so. The difference is -10.8 points [-25.7, 3.9], so what comes in isn't shown to be better, but it's hardly worse.
+- The two together: 38.6% [22.7, 53.8] against 44.3% [29.1, 59.2], a difference of -5.7 points [-26.5, 15.5]. The sample is too
+  small to say more than that no clear fault was found.
+- For comparison, the readings ranked first: 15.7%; those only possible: 64.6%. The judges agree for 89% of the readings whether
+  one is wrong.
+`python3 tools/practical/deletions/score.py tools/practical/together --places` lists them.

@@ -53,3 +53,16 @@ What was decided by it:
   than what stops (from 22 less to 33 more). Acceptable preferred readings rise from 84.61% to 84.75% of the music.
 - The rules on the notes of a broken chord and on a key left behind stay.
 - The rules on the bass between beats and on accented nonchord tones are open.
+
+What was decided later, when the deletions were run on all of the tuning pieces together with the new end of a tonicized key
+(../key-end, ../together):
+- The rule on a dominant that the main key also has stays after all. Beside the new end, the key that it brings in stays while the
+  chords are its own: in C major, F major after C and F, though nearly every chord but G belongs to both. Without the rule an
+  acceptable reading is preferred for 0.10 points more of the music [0.03, 0.19], but there are 0.14 more readings a moment, 0.13
+  of them doubtful, and the search takes 25% longer. In C-F-G7-C, F major was still heard at the last chord.
+- The rule on the bass between beats goes. The judges found no difference (49.0% wrong against 46.1%), and by the experts' labels
+  the shared reading is preferred for 0.31 points more of the music [0.22, 0.42], and both experts' readings for 0.41 more
+  [0.13, 0.92].
+- The rule on accented nonchord tones stays for now. Its judges found no difference either (60.0% against 57.7%), but beside the
+  other changes, on the 100 pieces, its deletion gives no more good preferred readings beyond chance (acceptable +0.08 points
+  [-0.04, 0.21], shared +0.13 [-0.03, 0.40]), and takes 25% more time.

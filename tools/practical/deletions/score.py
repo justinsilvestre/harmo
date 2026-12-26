@@ -1,8 +1,8 @@
 """Scores the judges' verdicts on the readings that become or stop being preferred once rules are deleted (plan.txt).
 
-usage: python3 tools/practical/deletions/score.py [--places]
+usage: python3 tools/practical/deletions/score.py [FOLDER] [--places]
 
-It reads sample.json, key-1.json, key-2.json and verdicts/ beside it. `--places` lists the readings judged with their verdicts.
+It reads sample.json, key-1.json, key-2.json and verdicts/ in FOLDER, or beside it (../together has the same form). `--places` lists the readings judged with their verdicts.
 Shares are of the judgements, each reading weighted by the music it stands for; intervals are 95%, from drawing the places again
 2000 times.
 """
@@ -21,7 +21,8 @@ STOPS = "-stops"
 
 
 def main():
-    first_test.HERE = HERE
+    folders = [argument for argument in sys.argv[1:] if not argument.startswith("--")]
+    first_test.HERE = pathlib.Path(folders[0]) if folders else HERE
     first_test.SETS = {}
     places = first_test.load()
     readings = [(place, reading) for place in places for reading in place["readings"]]
