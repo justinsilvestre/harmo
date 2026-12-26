@@ -1,4 +1,4 @@
-import type { ChordInKey, Standing } from "../analysisDocument";
+import type { ChordInKey, Standing, WholeCost } from "../analysisDocument";
 import type { ExplanationInput, ExplanationSection, Sentence } from "./explanationTypes";
 import { capitalized, listWords } from "./grammar";
 import { figureWords, noteWords, readingName } from "./explanationNotes";
@@ -27,18 +27,14 @@ const ESSENTIAL_NOTES = "order.essential_notes";
 /** The comparison of whether each reading's bass is the note sounding lowest at the beat's onset (`order.bass`). */
 const BASS = "order.bass";
 
-/** The comparison of whether each reading's chord is in root position (`order.position`). */
-const POSITION = "order.position";
-
-/** The comparison of how far each reading's chord lies from the tonic of its key (`order.near_tonic`). */
-const NEAR_TONIC = "order.near_tonic";
+/** The comparison of all that speaks against each reading, added up (`order.least_cost`). */
+const LEAST_COST = "order.least_cost";
 
 /**
  * Says why the readings offered come in the order they do: the notes sounding on the beat, and for each reading,
  * in order, which of them it hears outside its chord; readings that hear the same notes outside it share a sentence,
- * at the place of the first of them. Where readings that take in as many notes are in different keys, says which keys fit the music
- * heard best, in order. Where readings that take in as many notes in the same key differ in how many of their chord's
- * notes sound, says which notes of their chord each lacks. Then gives the rank of each reading, readings that the
+ * at the place of the first of them. Then that whatever speaks against a reading is added up, which keys fit the music heard best,
+ * and what else speaks against the first few readings and what it all comes to. Then gives the rank of each reading, readings that the
  * comparisons do not tell apart sharing one, and says that those are equally likely by the comparisons.
  */
 export function orderSection(input: ExplanationInput): ExplanationSection | null {
@@ -148,127 +144,19 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
           : undefined,
     };
   });
-  // A note that stands for a member of the chord does not count as outside it. A seventh chord that lacks a note, or whose
-  // seventh is unresolved, counts one more note outside it. Of readings that hear as many notes outside their
-  // chord, one that lacks a note, or whose seventh only decorates, comes later.
-  const count = (offer: number) => {
-    const standing = standings[offer];
-    const incomplete = standing?.is_incomplete ? 1 : 0;
-    const outside =
-      (standing?.outside?.length ?? 0) -
-      (standing?.stands_for?.length ?? 0) +
-      notCounted(standing).length +
-      incomplete +
-      (standing?.unresolved?.length ?? 0);
-    return `${outside}|${(standing?.decorating?.length ?? 0) + incomplete}`;
-  };
-  // Where each reading's key comes among all keys.
-  const keys = input.offers.map((offer) => {
-    const standing = keyStanding(offer);
-    const place = standing?.key_rank ?? standing?.fit;
-    return place === undefined ? undefined : `${place}${isDisplacing(offer) ? " displacing" : ""}`;
-  });
-  const keyed = keySentences(input, count, keys);
-  // A member that a note stands for does not count as missing, where the comparison says so.
-  const missing = complete.map((standing) => [
-    ...(standing?.missing ?? []).filter(
-      (note) => !standing?.stands_for?.some(({ member }) => member === note),
-    ),
-    ...notCounted(standing),
-  ]);
-  const unconvincing = input.offers.map(
-    (offer) => offer.order?.find((s) => s.comparison === NONCHORD_TONES)?.outside ?? [],
-  );
-  const convinced = nonchordSentence(input, count, keys, unconvincing);
-  // Readings that the key and the nonchord tones do not tell apart.
-  const alikeSoFar = keys.map((key, offer) => `${key}|${unconvincing[offer]!.length}`);
-  const completed = completeSentence(input, count, alikeSoFar, missing, complete.map(notCounted));
-  const sixFours = input.offers.map((offer) => offer.order?.find((s) => s.comparison === SIX_FOUR));
-  const isPedal = sixFours.map((standing) => !!standing?.is_pedal);
-  // A pedal six-four does not come later, so it counts with the chords that are no six-four.
-  const isSixFour = sixFours.map((standing) => !!standing?.is_six_four && !standing.is_pedal);
-  const isSixThree = sixFours.map((standing) => !!standing?.is_apparent_six_three);
-  const isUnstable = isSixFour.map((is, offer) => is || isSixThree[offer]!);
-  const decided = decidedByStability(input, count, alikeSoFar, missing, isUnstable);
-  const inverted = sixFourSentence(input, decided, isSixFour, isPedal);
-  const sixThrees = sixThreeSentence(input, decided, isSixThree);
-  // Readings that neither these nor the position of their chord tells apart.
-  const alikeInPosition = alikeSoFar.map((alike, offer) => `${alike}|${isUnstable[offer]}`);
-  const essential = input.offers.map((offer) =>
-    offer.order?.find((s) => s.comparison === ESSENTIAL_NOTES),
-  );
-  const leavesOut = essential.map(leavesEssentialNotes);
-  const essentials = essentialSentence(
-    input,
-    count,
-    alikeInPosition,
-    missing,
-    essential,
-    leavesOut,
-  );
-  // Readings that the essential notes of the beat do not tell apart either.
-  const alikeInNotes = alikeInPosition.map((alike, offer) => `${alike}|${leavesOut[offer]}`);
-  const roots = input.offers.map((offer) => offer.order?.find((s) => s.comparison === NEAR_TONIC));
-  const near = nearTonicSentence(input, count, alikeInNotes, missing, roots);
-  const basses = input.offers.map((offer) => offer.order?.find((s) => s.comparison === BASS));
-  const onBass = basses.map(isOnTheBass);
-  const bassed = bassSentence(input, count, alikeInNotes, missing, roots, basses, onBass);
-  const isInverted = input.offers.map(
-    (offer) => !!offer.order?.find((s) => s.comparison === POSITION)?.is_inverted,
-  );
-  // Readings that no comparison but the last tells apart.
-  const alikeButLast = input.offers.map((_, offer) =>
-    [
-      count(offer),
-      alikeInNotes[offer],
-      missing[offer]!.length,
-      roots[offer]?.fifths,
-      onBass[offer],
-    ].join("|"),
-  );
-  const rooted = positionSentence(input, alikeButLast, isInverted);
-  const ranks = ranksOf(input, alikeButLast, isInverted);
+  const ranks = ranksOf(input);
   const ranked = rankSentence(input, ranks, cited(every));
-  const tied = ranks.some((rank, offer) => offer > 0 && rank === ranks[offer - 1]);
-  const alike = [
-    "as many of these notes",
-    ...(keyed.length > 0 ? ["in keys that fit equally well"] : []),
-    ...(convinced
-      ? ["with as many strong notes outside the chord that do not move on by step"]
-      : []),
-    ...(completed ? ["with as many of their chord's notes sounding"] : []),
-    ...(inverted ? ["alike in whether their chord is a six-four that comes later"] : []),
-    ...(essentials
-      ? ["alike in whether they come later for a note of that triad left outside their chord"]
-      : []),
-    ...(near ? ["with chords as many fifths from the tonic"] : []),
-    ...(bassed ? ["alike in whether their bass is the lowest note at the start of the beat"] : []),
-    ...(rooted ? ["alike in whether their chord is in root position"] : []),
-  ].join(", ");
-  const ties: Sentence[] = tied
+  const isTied = ranks.some((rank, offer) => offer > 0 && rank === ranks[offer - 1]);
+  const ties: Sentence[] = isTied
     ? [
         {
-          text: `Readings that share a rank take in ${alike}, so by these preferences they are equally likely; within a rank they are listed in the order in which they were found, which says nothing about which is likelier.`,
+          text: "Readings that share a rank have as much against them, of the same kinds, so by these preferences they are equally likely; within a rank they are listed in the order in which they were found, which says nothing about which is likelier.",
           sources: cited(every),
           notes: [],
         },
       ]
     : [];
-  const sentencesInOrder = [
-    opening,
-    ...sentences,
-    ...keyed,
-    ...(convinced ? [convinced] : []),
-    ...(completed ? [completed] : []),
-    ...(inverted ? [inverted] : []),
-    ...(sixThrees ? [sixThrees] : []),
-    ...(essentials ? [essentials] : []),
-    ...(near ? [near] : []),
-    ...(bassed ? [bassed] : []),
-    ...(rooted ? [rooted] : []),
-    ranked,
-    ...ties,
-  ];
+  const sentencesInOrder = [opening, ...sentences, ...costSentences(input), ranked, ...ties];
   // The notes counted are those of the half bar or bar around the beat, or of a part of a beat whose notes one chord could take in,
   // so what is said of the beat's notes would not be true.
   const isNotOfTheBeat = !!first?.is_broken || !!first?.is_struck;
@@ -281,6 +169,102 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
     title: "Why the readings come in this order",
     sentences: first?.is_part ? told.map(ofThePart) : told,
   };
+}
+
+/**
+ * Says that whatever speaks against a reading is added up; how the keys of the readings fit the music heard; and for the first
+ * few readings, what speaks against each besides the notes outside its chord, and what everything against it comes to, in
+ * unexplained notes.
+ */
+function costSentences(input: ExplanationInput): Sentence[] {
+  if (!input.offers.some((offer) => found(offer, LEAST_COST)?.cost !== undefined)) return [];
+  const sources = (offers: number[], comparison: string) =>
+    offers.map((offer) => ({ kind: "order" as const, offer, comparison }));
+  const every = input.offers.map((_, offer) => offer);
+  const principle = input.principle?.(LEAST_COST, "least_cost");
+  const opening: Sentence = {
+    text: "No single thing decides the order. Whatever speaks against a reading is added up, and the reading with the least against it comes first.",
+    sources: sources(every, LEAST_COST),
+    notes: [],
+    why: principle ? { ...principle, rule: LEAST_COST } : undefined,
+  };
+  const told = every.slice(0, TOLD).flatMap((offer): Sentence[] => {
+    const { order, reading } = input.offers[offer]!;
+    const cost = found(input.offers[offer]!, LEAST_COST)?.cost;
+    if (order === undefined || cost === undefined) return [];
+    const against = againstWords(input.offers[offer]!, cost);
+    const notes = decimal(cost.total / Math.log(12));
+    const all = `everything against it counts as much as ${notes} unexplained ${notes === "1" ? "note" : "notes"}`;
+    const text =
+      against.length === 0
+        ? `For ${readingName(reading)}, ${all}.`
+        : `Against ${readingName(reading)}: ${against.join("; ")}. In all, ${all}.`;
+    return [{ text, sources: order.map((s) => sources([offer], s.comparison)[0]!), notes: [] }];
+  });
+  return [opening, ...keySentences(input), ...told];
+}
+
+/** How many of the readings are told what speaks against them. */
+const TOLD = 3;
+
+/** What speaks against a reading besides the notes outside its chord on the beat, each in a few words. */
+function againstWords(offer: Offer, cost: WholeCost): string[] {
+  const unconvincing = (found(offer, NONCHORD_TONES)?.outside ?? []).map(noteWords);
+  const complete = found(offer, COMPLETE);
+  const missing = (complete?.missing ?? [])
+    .filter((note) => !complete?.stands_for?.some(({ member }) => member === note))
+    .map(noteWords);
+  const sixFour = found(offer, SIX_FOUR);
+  const isUnstable = (sixFour?.is_six_four && !sixFour.is_pedal) || sixFour?.is_apparent_six_three;
+  const essential = found(offer, ESSENTIAL_NOTES);
+  const bass = found(offer, BASS);
+  const plural = (notes: string[], one: string, more: string) => (notes.length === 1 ? one : more);
+  return [
+    ...(unconvincing.length
+      ? [
+          `${listWords(unconvincing)} ${plural(unconvincing, "sounds", "sound")} at the start of the beat outside the chord and ${plural(unconvincing, "does", "do")} not each time move straight on by step`,
+        ]
+      : []),
+    ...(missing.length
+      ? [
+          `${listWords(missing)} ${plural(missing, "belongs", "belong")} to the chord but ${plural(missing, "does", "do")} not sound`,
+        ]
+      : []),
+    ...(isUnstable ? ["the chord is no more stable than a six-four"] : []),
+    ...(leavesEssentialNotes(essential)
+      ? [
+          `it leaves out a note of ${listWords((essential?.notes ?? []).map(noteWords))}, the triad left without the passing and neighbour notes`,
+        ]
+      : []),
+    ...(isOnTheBass(bass)
+      ? []
+      : [
+          `its bass is ${noteWords(bass!.bass!)}, though ${noteWords(bass!.lowest!)} is the lowest note at the start of the beat`,
+        ]),
+    ...(cost.around > 0
+      ? [
+          `around the moment, the chord leaves ${decimal(cost.around)} ${cost.around === 1 ? "note" : "notes"} unexplained, on average over this part of the beat, the beat, and the half bar (the bar where it has two or three beats)`,
+        ]
+      : []),
+    ...(cost.key > 0.05 ? ["its key is not the one that fits the music heard best"] : []),
+    ...(cost.steps > 0
+      ? [
+          `the chord lies ${NUMBERS[cost.steps - 1] ?? cost.steps} ${cost.steps === 1 ? "step" : "steps"} from the tonic of the key that fits the music heard best`,
+        ]
+      : []),
+  ];
+}
+
+/** A number with at most one decimal: "2", "3.5". */
+function decimal(amount: number): string {
+  return `${Math.round(amount * 10) / 10}`;
+}
+
+type Offer = ExplanationInput["offers"][number];
+
+/** What a comparison found in a reading. */
+function found(offer: Offer, comparison: string): Standing | undefined {
+  return offer.order?.find((standing) => standing.comparison === comparison);
 }
 
 /** Whether the sentence speaks of the notes of the beat. */
@@ -296,22 +280,9 @@ function ofThePart(sentence: Sentence): Sentence {
   };
 }
 
-/**
- * The rank of each reading offered, from 1, as the document gives it, or else as the comparisons give it: a reading
- * shares the rank of the one before where the comparisons before the last do not tell the two apart (`alikeButLast`)
- * and the chords of both are in root position or both in inversion.
- */
-function ranksOf(input: ExplanationInput, alikeButLast: string[], isInverted: boolean[]): number[] {
-  let rank = 1;
-  return input.offers.map((offer, index) => {
-    if (offer.rank !== undefined) return offer.rank;
-    const isTied =
-      index > 0 &&
-      alikeButLast[index] === alikeButLast[index - 1] &&
-      isInverted[index] === isInverted[index - 1];
-    if (index > 0 && !isTied) rank += 1;
-    return rank;
-  });
+/** The rank of each reading offered, from 1, as the document gives it, or else its place in the list. */
+function ranksOf(input: ExplanationInput): number[] {
+  return input.offers.map((offer, index) => offer.rank ?? index + 1);
 }
 
 /** The members of the reading's chord that sound without counting as chord tones. */
@@ -365,33 +336,17 @@ function namedAndCounted(names: string[]): string[] {
 }
 
 /**
- * Where readings that take in as many notes are in different keys, says that those in the key that fits the music
- * heard best come first, and names the keys of the readings offered from the best fit down: "Among readings that
- * take in as many notes, those in the key that best fits the music heard so far come first. Taking the notes of
+ * Where the readings are in different keys, names the keys from the best fit to the music heard down: "Taking the notes of
  * each half bar heard so far (each bar where the bar has two or three beats) and the chords that come in on its
  * beats, and letting the key change only where these give strong reason, G major fits best, then E minor." Then says
  * what the chords around the moment are in those keys (`chordsSentence`). A key in which the music last closed, or into which
- * it is resolving, is left to `displacingSentences`, since it does not come where its fit would put it.
+ * it is resolving, is left to `displacingSentences`, since it does not count as its fit would have it.
  */
-function keySentences(
-  input: ExplanationInput,
-  count: (offer: number) => string,
-  places: (string | undefined)[],
-): Sentence[] {
-  const decides = input.offers.some((_, offer) =>
-    input.offers.some(
-      (_, other) =>
-        other > offer &&
-        count(other) === count(offer) &&
-        places[offer] !== undefined &&
-        places[other] !== undefined &&
-        places[offer] !== places[other],
-    ),
-  );
-  if (!decides) return [];
+function keySentences(input: ExplanationInput): Sentence[] {
+  if (new Set(input.offers.map((offer) => offer.reading.key)).size < 2) return [];
   const byKey = new Map<string, number>();
   input.offers.forEach((offer) => {
-    const fit = offer.order?.find((s) => s.comparison === KEY_FIT)?.fit;
+    const fit = keyStanding(offer)?.fit;
     if (fit !== undefined && !byKey.has(offer.reading.key) && !isDisplacing(offer))
       byKey.set(offer.reading.key, fit);
   });
@@ -401,11 +356,14 @@ function keySentences(
     keys.length < 3
       ? [`${keys[0]} fits best`, ...keys.slice(1)].join(", then ")
       : `${keys[0]} fits best, then ${listWords(keys.slice(1))}, in that order`;
-  const offers = input.offers.map((_, offer) => offer);
   const principle = input.principle?.(KEY_FIT, "key_fit");
   const fitting: Sentence = {
-    text: `Among readings that take in as many notes, those in the key that best fits the music heard so far come first. Taking the notes of each half bar heard so far (each bar where the bar has two or three beats) and the chords that come in on its beats, and letting the key change only where these give strong reason, ${order}.`,
-    sources: offers.map((offer) => ({ kind: "order" as const, offer, comparison: KEY_FIT })),
+    text: `The less well a key fits the music heard so far, the more this counts against its readings. Taking the notes of each half bar heard so far (each bar where the bar has two or three beats) and the chords that come in on its beats, and letting the key change only where these give strong reason, ${order}.`,
+    sources: input.offers.map((_, offer) => ({
+      kind: "order" as const,
+      offer,
+      comparison: KEY_FIT,
+    })),
     notes: [],
     why: principle ? { ...principle, rule: KEY_FIT } : undefined,
   };
@@ -498,8 +456,8 @@ function isDisplacing(offer: ExplanationInput["offers"][number]): boolean {
 /**
  * Where the key of a reading offered comes just before a closely related key that fits the music as a whole better, says
  * why: "The music is resolving into C major: of C major and G major, C major is the one whose dominant is next heard to go
- * to its tonic, and the last note that belongs to only one of them belongs to it. So C major comes just before G major,
- * though G major fits the music heard so far better."
+ * to its tonic, and the last note that belongs to only one of them belongs to it. So C major counts as fitting no less well
+ * than G major, though G major fits the music heard so far better."
  */
 function displacingSentences(input: ExplanationInput): Sentence[] {
   const said = new Map<string, { text: string; about: string; offers: number[] }>();
@@ -529,384 +487,17 @@ function displacingSentences(input: ExplanationInput): Sentence[] {
 }
 
 function closedWords(key: string, other: string): string {
-  return `The music last closed in ${key}, its dominant moving to its tonic, both in root position, and has kept to the notes of ${key} since, so ${key} comes just before ${other}, though ${other} fits the music heard so far better.`;
+  return `The music last closed in ${key}, its dominant moving to its tonic, both in root position, and has kept to the notes of ${key} since, so ${key} counts as fitting no less well than ${other}, though ${other} fits the music heard so far better.`;
 }
 
 function resolvingWords(key: string, other: string): string {
-  return `The music is resolving into ${key}: of ${key} and ${other}, ${key} is the one whose dominant is next heard to go to its tonic, and the last note that belongs to only one of them belongs to it. So ${key} comes just before ${other}, though ${other} fits the music heard so far better.`;
-}
-
-/**
- * Where readings that take in as many notes, in keys that fit alike, differ in how many notes outside their chord sound
- * at the start of the beat and do not move on by step, says that those with fewer come first, and which such notes the
- * others leave: "Among readings that take in as many notes in the same key, those that leave fewer strong notes outside
- * the chord without a step onward come first: heard as vi⁴₃ in B♭, C sounds at the start of the beat outside the chord
- * and does not move on by step."
- */
-function nonchordSentence(
-  input: ExplanationInput,
-  count: (offer: number) => string,
-  keys: (string | undefined)[],
-  unconvincing: string[][],
-): Sentence | null {
-  const decided = input.offers
-    .map((_, offer) => offer)
-    .filter((offer) =>
-      input.offers.some(
-        (_, other) =>
-          other !== offer &&
-          count(other) === count(offer) &&
-          keys[other] === keys[offer] &&
-          unconvincing[other]!.length !== unconvincing[offer]!.length,
-      ),
-    );
-  const leaving = decided.filter((offer) => unconvincing[offer]!.length > 0);
-  if (leaving.length === 0) return null;
-  const groups: { notes: string[]; offers: number[] }[] = [];
-  for (const offer of leaving) {
-    const key = unconvincing[offer]!.join(" ");
-    const same = groups.find((group) => group.notes.join(" ") === key);
-    if (same) same.offers.push(offer);
-    else groups.push({ notes: unconvincing[offer]!, offers: [offer] });
-  }
-  const others = groups.slice(GROUPS).reduce((sum, group) => sum + group.offers.length, 0);
-  const clauses = groups.slice(0, GROUPS).map((group) => {
-    const names = namesWords(
-      group.offers.map((offer) => readingName(input.offers[offer]!.reading)),
-    );
-    const notes = listWords(group.notes.map(noteWords));
-    // A note that stands for a member does move on to it by step, but not each time it sounds, or not at once.
-    const standing = group.offers.flatMap(
-      (offer) =>
-        input.offers[offer]!.order?.find((s) => s.comparison === CHORD_TONES)?.stands_for ?? [],
-    );
-    const isStandIn = standing.some(({ note }) => note === group.notes[0]);
-    return group.notes.length === 1
-      ? `heard as ${names}, ${notes} sounds at the start of the beat outside the chord and does not ${isStandIn ? "each time move straight on by step" : "move on by step"}`
-      : `heard as ${names}, ${notes} sound at the start of the beat outside the chord and do not all move on by step`;
-  });
-  const rest =
-    others === 0
-      ? []
-      : [`${others} other ${others === 1 ? "reading leaves" : "readings leave"} such notes`];
-  const principle = input.principle?.(NONCHORD_TONES, "nonchord_tones");
-  return {
-    text: `Among readings that take in as many notes in the same key, those that leave fewer strong notes outside the chord without a step onward come first: ${[...clauses, ...rest].join("; ")}.`,
-    sources: decided.map((offer) => ({
-      kind: "order" as const,
-      offer,
-      comparison: NONCHORD_TONES,
-    })),
-    notes: [],
-    why: principle ? { ...principle, rule: NONCHORD_TONES } : undefined,
-  };
-}
-
-/**
- * Where readings that take in as many notes, in keys that fit alike, differ in how many notes of their chord sound,
- * says that those whose chord sounds complete come first, and which notes of their chord the others lack: "Among
- * readings that take in as many notes in the same key, those whose chord has more of its notes sounding come first:
- * heard as vi⁷ in G, the chord's E does not sound."
- * A member that sounds without counting as a chord tone is said to decorate the chord.
- */
-function completeSentence(
-  input: ExplanationInput,
-  count: (offer: number) => string,
-  alikeSoFar: string[],
-  missing: string[][],
-  decorating: string[][],
-): Sentence | null {
-  const rivals = (offer: number, other: number) =>
-    count(other) === count(offer) && alikeSoFar[other] === alikeSoFar[offer];
-  const decided = input.offers
-    .map((_, offer) => offer)
-    .filter((offer) =>
-      input.offers.some(
-        (_, other) =>
-          other !== offer &&
-          rivals(offer, other) &&
-          missing[other]!.length !== missing[offer]!.length,
-      ),
-    );
-  const lacking = decided.filter((offer) => missing[offer]!.length > 0);
-  if (lacking.length === 0) return null;
-  const groups: { missing: string[]; offers: number[] }[] = [];
-  for (const offer of lacking) {
-    const key = missing[offer]!.join(" ");
-    const same = groups.find((group) => group.missing.join(" ") === key);
-    if (same) same.offers.push(offer);
-    else groups.push({ missing: missing[offer]!, offers: [offer] });
-  }
-  const named = groups.slice(0, GROUPS);
-  const others = groups.slice(GROUPS).reduce((sum, group) => sum + group.offers.length, 0);
-  const clauses = named.map((group) => {
-    const names = namesWords(
-      group.offers.map((offer) => readingName(input.offers[offer]!.reading)),
-    );
-    const apart = decorating[group.offers[0]!]!;
-    const silent = group.missing.filter((note) => !apart.includes(note));
-    const parts = [
-      ...(silent.length
-        ? [`${listWords(silent.map(noteWords))} ${silent.length === 1 ? "does" : "do"} not sound`]
-        : []),
-      ...(apart.length ? [`${listWords(apart.map(noteWords))} only decorates it`] : []),
-    ];
-    return `heard as ${names}, the chord's ${parts.join(" and its ")}`;
-  });
-  const rest =
-    others === 0
-      ? []
-      : [
-          `${others} other ${others === 1 ? "reading lacks" : "readings lack"} some of their chord's notes`,
-        ];
-  const listed = [...clauses, ...rest].join("; ");
-  const principle = input.principle?.(COMPLETE, "complete");
-  return {
-    text: `Among readings that take in as many notes in the same key, those whose chord has more of its notes sounding come first: ${listed}.`,
-    sources: decided.map((offer) => ({ kind: "order" as const, offer, comparison: COMPLETE })),
-    notes: [],
-    why: principle ? { ...principle, rule: COMPLETE } : undefined,
-  };
-}
-
-/** The readings that take in as many notes in the same key as another, with as many of their chord's notes sounding, and
- * differ from it in whether their chord is one that comes later for its position (`order.six_four`). */
-function decidedByStability(
-  input: ExplanationInput,
-  count: (offer: number) => string,
-  alikeSoFar: string[],
-  missing: string[][],
-  isUnstable: boolean[],
-): number[] {
-  const isDecided = (offer: number) =>
-    input.offers.some(
-      (_, other) =>
-        isUnstable[other] !== isUnstable[offer] &&
-        count(other) === count(offer) &&
-        alikeSoFar[other] === alikeSoFar[offer] &&
-        missing[other]!.length === missing[offer]!.length,
-    );
-  return input.offers.map((_, offer) => offer).filter(isDecided);
-}
-
-/**
- * Where a six-four comes later among `offers` (`decidedByStability`), says so: "Among readings that take in as many notes in
- * the same key, with as many of their chord's notes sounding, a six-four, a triad over its fifth, comes later: I⁶₄ in G."
- * Of a pedal six-four among them it says why it does not: "IV⁶₄ in G does not, since it is a pedal six-four: its bass
- * stays from a triad in root position on the same note."
- */
-function sixFourSentence(
-  input: ExplanationInput,
-  offers: number[],
-  isSixFour: boolean[],
-  isPedal: boolean[],
-): Sentence | null {
-  const later = offers.filter((offer) => isSixFour[offer]);
-  if (later.length === 0) return null;
-  const namesOf = (listed: number[]) =>
-    listed.map((offer) => readingName(input.offers[offer]!.reading));
-  const names = namesOf(later);
-  const pedals = namesOf(offers.filter((offer) => isPedal[offer]));
-  const kept =
-    pedals.length === 0
-      ? ""
-      : ` ${listWords(pedals)} ${pedals.length === 1 ? "does not, since it is a pedal six-four: its" : "do not, since they are pedal six-fours: their"} bass stays from a triad in root position on the same note.`;
-  const principle = input.principle?.(SIX_FOUR, "six_four");
-  return {
-    text: `Among readings that take in as many notes in the same key, with as many of their chord's notes sounding, a six-four, a triad over its fifth, comes later: ${listWords(names.length > NAMED ? namedAndCounted(names) : names)}.${kept}`,
-    sources: offers.map((offer) => ({ kind: "order" as const, offer, comparison: SIX_FOUR })),
-    notes: [],
-    why: principle ? { ...principle, rule: SIX_FOUR } : undefined,
-  };
-}
-
-/** Where a six-three over the fifth degree or the tonic comes later among `offers` (`decidedByStability`), says that it comes
- * as late as a six-four: "Among readings that take in as many notes in the same key, with as
- * many of their chord's notes sounding, iii⁶ in G comes as late as a six-four." */
-function sixThreeSentence(
-  input: ExplanationInput,
-  offers: number[],
-  isSixThree: boolean[],
-): Sentence | null {
-  const later = offers.filter((offer) => isSixThree[offer]);
-  if (later.length === 0) return null;
-  const names = later.map((offer) => readingName(input.offers[offer]!.reading));
-  const principle = input.principle?.(SIX_FOUR, "apparent_six_three");
-  return {
-    text: `Among readings that take in as many notes in the same key, with as many of their chord's notes sounding, ${listWords(names.length > NAMED ? namedAndCounted(names) : names)} ${later.length === 1 ? "comes" : "come"} as late as a six-four.`,
-    sources: later.map((offer) => ({ kind: "order" as const, offer, comparison: SIX_FOUR })),
-    notes: [],
-    why: principle ? { ...principle, rule: SIX_FOUR } : undefined,
-  };
+  return `The music is resolving into ${key}: of ${key} and ${other}, ${key} is the one whose dominant is next heard to go to its tonic, and the last note that belongs to only one of them belongs to it. So ${key} counts as fitting no less well than ${other}, though ${other} fits the music heard so far better.`;
 }
 
 /** Whether the reading leaves outside its chord a note of the triad that the beat's essential notes make up, other than one
  * that stands for a member of the chord. */
 function leavesEssentialNotes(standing: Standing | undefined): boolean {
   return (standing?.outside?.length ?? 0) > (standing?.stands_for?.length ?? 0);
-}
-
-/**
- * Where the notes of the beat left without its passing and neighbour notes make up a triad, and readings that the
- * comparisons before do not tell apart differ in whether their chord leaves one of these notes outside, says that those
- * that do come later: "C sounds only as a passing or neighbour note, and the notes left, D, F and A, make up a triad. Among
- * readings that take in as many notes in the same key, with as many of their chord's notes sounding, those that leave one of
- * these three notes outside their chord come later: heard as IV in C, D is outside the chord." Of a reading among them whose
- * note outside is an appoggiatura or a suspension it says why it does not come later: "Heard as I in C, A is outside the chord
- * too, but it stands for G, to which it moves by step, so this does not count against the reading."
- */
-function essentialSentence(
-  input: ExplanationInput,
-  count: (offer: number) => string,
-  alikeSoFar: string[],
-  missing: string[][],
-  essential: (Standing | undefined)[],
-  leavesOut: boolean[],
-): Sentence | null {
-  const decided = input.offers
-    .map((_, offer) => offer)
-    .filter((offer) =>
-      input.offers.some(
-        (_, other) =>
-          leavesOut[other] !== leavesOut[offer] &&
-          count(other) === count(offer) &&
-          alikeSoFar[other] === alikeSoFar[offer] &&
-          missing[other]!.length === missing[offer]!.length,
-      ),
-    );
-  const later = decided.filter((offer) => leavesOut[offer]);
-  if (later.length === 0) return null;
-  const { notes = [], ornaments = [] } = essential[later[0]!]!;
-  const outsideOf = (offer: number) => essential[offer]?.outside ?? [];
-  const byOutside = (offers: number[]) => {
-    const groups: { outside: string[]; offers: number[] }[] = [];
-    for (const offer of offers) {
-      const key = outsideOf(offer).join(" ");
-      const same = groups.find((group) => group.outside.join(" ") === key);
-      if (same) same.offers.push(offer);
-      else groups.push({ outside: outsideOf(offer), offers: [offer] });
-    }
-    return groups;
-  };
-  const namesOf = (offers: number[]) =>
-    namesWords(offers.map((offer) => readingName(input.offers[offer]!.reading)));
-  const groups = byOutside(later);
-  const others = groups.slice(GROUPS).reduce((sum, group) => sum + group.offers.length, 0);
-  const clauses = groups
-    .slice(0, GROUPS)
-    .map(
-      ({ outside, offers }) =>
-        `heard as ${namesOf(offers)}, ${listWords(outside.map(noteWords))} ${outside.length === 1 ? "is" : "are"} outside the chord`,
-    );
-  const rest =
-    others === 0
-      ? []
-      : [
-          `${others} other ${others === 1 ? "reading leaves" : "readings leave"} such a note outside`,
-        ];
-  const leaning = decided.filter((offer) => !leavesOut[offer] && outsideOf(offer).length > 0);
-  const byMembers = new Map<string, number[]>();
-  for (const offer of leaning) {
-    const key = (essential[offer]!.stands_for ?? [])
-      .map(({ note, member }) => `${note} for ${member}`)
-      .join("|");
-    byMembers.set(key, [...(byMembers.get(key) ?? []), offer]);
-  }
-  const kept = [...byMembers.values()].slice(0, GROUPS).map((offers) => {
-    const standIns = essential[offers[0]!]!.stands_for ?? [];
-    const stray = listWords(standIns.map(({ note }) => noteWords(note)));
-    const members = listWords([...new Set(standIns.map(({ member }) => noteWords(member)))]);
-    const clause =
-      standIns.length === 1
-        ? `${stray} is outside the chord too, but it stands for ${members}, to which it moves by step`
-        : `${stray} are outside the chord too, but they stand for ${members}, to which they move by step`;
-    return ` Heard as ${namesOf(offers)}, ${clause}, so this does not count against ${offers.length === 1 ? "the reading" : "these readings"}.`;
-  });
-  const aside =
-    ornaments.length === 1
-      ? `${noteWords(ornaments[0]!)} sounds only as a passing or neighbour note`
-      : `${listWords(ornaments.map(noteWords))} sound only as passing or neighbour notes`;
-  const principle = input.principle?.(ESSENTIAL_NOTES, "essential_notes");
-  return {
-    text: `${aside}, and the notes left, ${listWords(notes.map(noteWords))}, make up a triad. Among readings that take in as many notes in the same key, with as many of their chord's notes sounding, those that leave one of these three notes outside their chord come later: ${[...clauses, ...rest].join("; ")}.${kept.join("")}`,
-    sources: decided.map((offer) => ({
-      kind: "order" as const,
-      offer,
-      comparison: ESSENTIAL_NOTES,
-    })),
-    notes: [],
-    why: principle ? { ...principle, rule: ESSENTIAL_NOTES } : undefined,
-  };
-}
-
-/**
- * Where readings that the comparisons before do not tell apart differ in how far their chord lies from the tonic of
- * their key, counted in fifths from its root, or from its farthest note where it holds a note outside the key, says that
- * those that lie closer come first, and how far each lies: "Among readings that take in as many notes in the same key,
- * with as many of their chord's notes sounding, those whose chord lies fewer fifths from the tonic come first, counted
- * from the root, or from the farthest note of a chord that holds a note outside the key: heard as I⁶ in A, the root is A,
- * the tonic itself; heard as V/vi in A, the farthest note is E♯, eight fifths away."
- */
-function nearTonicSentence(
-  input: ExplanationInput,
-  count: (offer: number) => string,
-  alikeSoFar: string[],
-  missing: string[][],
-  roots: (Standing | undefined)[],
-): Sentence | null {
-  const rivals = (offer: number, other: number) =>
-    count(other) === count(offer) &&
-    alikeSoFar[other] === alikeSoFar[offer] &&
-    missing[other]!.length === missing[offer]!.length;
-  const decided = input.offers
-    .map((_, offer) => offer)
-    .filter(
-      (offer) =>
-        roots[offer] !== undefined &&
-        input.offers.some(
-          (_, other) =>
-            other !== offer &&
-            roots[other] !== undefined &&
-            rivals(offer, other) &&
-            roots[other]!.fifths !== roots[offer]!.fifths,
-        ),
-    );
-  if (decided.length === 0) return null;
-  const groups: { note: string; isFarthest: boolean; fifths: number; offers: number[] }[] = [];
-  for (const offer of decided) {
-    const { placed_by: note = "", is_chromatic: isFarthest = false, fifths = 0 } = roots[offer]!;
-    const same = groups.find(
-      (group) => group.note === note && group.isFarthest === isFarthest && group.fifths === fifths,
-    );
-    if (same) same.offers.push(offer);
-    else groups.push({ note, isFarthest, fifths, offers: [offer] });
-  }
-  groups.sort((a, b) => a.fifths - b.fifths);
-  const others = groups.slice(GROUPS).reduce((sum, group) => sum + group.offers.length, 0);
-  const clauses = groups.slice(0, GROUPS).map((group) => {
-    const names = namesWords(
-      group.offers.map((offer) => readingName(input.offers[offer]!.reading)),
-    );
-    const where = group.fifths === 0 ? "the tonic itself" : `${fifthsWords(group.fifths)} away`;
-    return `heard as ${names}, the ${group.isFarthest ? "farthest note" : "root"} is ${noteWords(group.note)}, ${where}`;
-  });
-  const rest =
-    others === 0
-      ? []
-      : [
-          `the ${others === 1 ? "chord of 1 other reading lies" : `chords of ${others} other readings lie`} as far or further away`,
-        ];
-  const listed = [...clauses, ...rest].join("; ");
-  const counted = groups.some((group) => group.isFarthest)
-    ? ", counted from the root, or from the farthest note of a chord that holds a note outside the key"
-    : "";
-  const principle = input.principle?.(NEAR_TONIC, "near_tonic");
-  return {
-    text: `Among readings that take in as many notes in the same key, with as many of their chord's notes sounding, those whose chord lies fewer fifths from the tonic come first${counted}: ${listed}.`,
-    sources: decided.map((offer) => ({ kind: "order" as const, offer, comparison: NEAR_TONIC })),
-    notes: [],
-    why: principle ? { ...principle, rule: NEAR_TONIC } : undefined,
-  };
 }
 
 const PITCH_CLASSES: Record<string, number> = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
@@ -927,105 +518,6 @@ function isOnTheBass(standing: Standing | undefined): boolean {
   return pitchClass(standing.lowest) === pitchClass(standing.bass);
 }
 
-/**
- * Where readings that the comparisons before do not tell apart differ in whether their bass is the note sounding
- * lowest at the start of the beat, says that those whose bass is that note come first, and which bass the others
- * have: "Among readings that take in as many notes in the same key, with as many of their chord's notes sounding and
- * chords as many fifths from the tonic, those whose bass is G, the lowest note at the start of the beat, come
- * first: heard as I⁶ in G, the bass is B."
- */
-function bassSentence(
-  input: ExplanationInput,
-  count: (offer: number) => string,
-  alikeSoFar: string[],
-  missing: string[][],
-  roots: (Standing | undefined)[],
-  basses: (Standing | undefined)[],
-  onBass: boolean[],
-): Sentence | null {
-  const rivals = (offer: number, other: number) =>
-    count(other) === count(offer) &&
-    alikeSoFar[other] === alikeSoFar[offer] &&
-    missing[other]!.length === missing[offer]!.length &&
-    roots[other]?.fifths === roots[offer]?.fifths;
-  const decided = input.offers
-    .map((_, offer) => offer)
-    .filter((offer) =>
-      input.offers.some(
-        (_, other) => other !== offer && rivals(offer, other) && onBass[other] !== onBass[offer],
-      ),
-    );
-  const lowest = decided.map((offer) => basses[offer]?.lowest).find((note) => note !== undefined);
-  const off = decided.filter((offer) => !onBass[offer]);
-  if (lowest === undefined || off.length === 0) return null;
-  const groups: { bass: string; offers: number[] }[] = [];
-  for (const offer of off) {
-    const bass = basses[offer]?.bass ?? "";
-    const same = groups.find((group) => group.bass === bass);
-    if (same) same.offers.push(offer);
-    else groups.push({ bass, offers: [offer] });
-  }
-  const named = groups.slice(0, GROUPS);
-  const others = groups.slice(GROUPS).reduce((sum, group) => sum + group.offers.length, 0);
-  const clauses = named.map((group) => {
-    const names = namesWords(
-      group.offers.map((offer) => readingName(input.offers[offer]!.reading)),
-    );
-    return `heard as ${names}, the bass is ${noteWords(group.bass)}`;
-  });
-  const rest =
-    others === 0
-      ? []
-      : [`${others} other ${others === 1 ? "reading has" : "readings have"} another bass`];
-  const listed = [...clauses, ...rest].join("; ");
-  const principle = input.principle?.(BASS, "bass");
-  return {
-    text: `Among readings that take in as many notes in the same key, with as many of their chord's notes sounding and chords as many fifths from the tonic, those whose bass is ${noteWords(lowest)}, the lowest note at the start of the beat, come first: ${listed}.`,
-    sources: decided.map((offer) => ({ kind: "order" as const, offer, comparison: BASS })),
-    notes: [],
-    why: principle ? { ...principle, rule: BASS } : undefined,
-  };
-}
-
-/**
- * Where readings that no comparison before tells apart differ in whether their chord is in root position, says that
- * those in root position come first: "Among readings that nothing so far tells apart, a chord in root position, its root
- * in the bass, comes before one in inversion: I in G before I⁶ in G."
- */
-function positionSentence(
-  input: ExplanationInput,
-  alikeButLast: string[],
-  isInverted: boolean[],
-): Sentence | null {
-  const groups = new Map<string, number[]>();
-  alikeButLast.forEach((alike, offer) => {
-    groups.set(alike, [...(groups.get(alike) ?? []), offer]);
-  });
-  const decided = [...groups.values()].filter(
-    (offers) => new Set(offers.map((offer) => isInverted[offer])).size > 1,
-  );
-  if (decided.length === 0) return null;
-  const named = (offers: number[]) => {
-    const names = offers.map((offer) => readingName(input.offers[offer]!.reading));
-    return listWords(names.length > NAMED ? namedAndCounted(names) : names);
-  };
-  const clauses = decided.slice(0, GROUPS).map((offers) => {
-    const first = offers.filter((offer) => !isInverted[offer]);
-    const later = offers.filter((offer) => isInverted[offer]);
-    return `${named(first)} before ${named(later)}`;
-  });
-  const others = decided.length > GROUPS ? ["and so with the other readings"] : [];
-  const principle = input.principle?.(POSITION, "position");
-  return {
-    text: `Among readings that nothing so far tells apart, a chord in root position, its root in the bass, comes before one in inversion: ${[...clauses, ...others].join("; ")}.`,
-    sources: decided
-      .flat()
-      .map((offer) => ({ kind: "order" as const, offer, comparison: POSITION })),
-    notes: [],
-    why: principle ? { ...principle, rule: POSITION } : undefined,
-  };
-}
-
 const NUMBERS = [
   "one",
   "two",
@@ -1040,12 +532,6 @@ const NUMBERS = [
   "eleven",
   "twelve",
 ];
-
-/** "one fifth", "five fifths", "14 fifths". */
-function fifthsWords(fifths: number): string {
-  const number = NUMBERS[fifths - 1] ?? `${fifths}`;
-  return `${number} ${fifths === 1 ? "fifth" : "fifths"}`;
-}
 
 /**
  * Says which notes the readings of a group hear outside their chord: "Heard as IV⁶ in G or vi in G, F♯ and D are
@@ -1112,9 +598,6 @@ function standInWords(
   const sounding = completeness?.stands_for?.length ? `, and ${members} counts as sounding` : "";
   return `${notes} stands for ${members}, to which it moves by step over the same bass, so it is not counted outside the chord${sounding}`;
 }
-
-/** The most groups of readings lacking the same notes named in one sentence; the readings of the rest are counted. */
-const GROUPS = 3;
 
 /** The most readings named in one sentence; the rest are counted. */
 const NAMED = 5;

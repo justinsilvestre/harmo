@@ -1,0 +1,30 @@
+A blind test of ranking the readings by the sum of what speaks against them: the plan, fixed before the sample was drawn
+
+The question. The readings offered were ranked by nine comparisons in turn, so that one more note outside a chord on the beat decided
+before anything else was looked at. Now what the comparisons find is added up (docs/design/listener-state.md, "The order of the readings
+offered"). Nothing changes in what is offered. Is the reading that now comes first better than the one it replaces, and is what becomes
+preferred better than what stops being so?
+
+The readings. Those offered at the end of the piece on all 975 tuning pieces, by the engine before the change and by the engine with it:
+- first-rank and first-rank-stops: where another reading is listed first, the new one and the one it replaces, judged side by side;
+- preferred and preferred-stops: the other readings that become preferred, and those that stop being so.
+At each place one reading of each group present is judged, and beside them the reading listed first where it is the same, and one that is
+only possible with both engines.
+
+The music. All of the tuning pieces, without any moment less than 8 quarter notes from one judged in the earlier samples of preferred
+readings (../preferred, ../deletions, ../key-end, ../together). The change was designed on the experts' labels of these pieces, but on no
+verdict of a judge but those of the study of wrong preferred readings, which these places leave out.
+
+The size. 90 moments drawn through the readings newly listed first, 45 through the others that become preferred and 45 through those that
+stop, by the method of ../deletions/draw.py, so that each reading stands for a known amount of music.
+
+The judges. Two Opus judges a place, with the instructions of the first test (../preferred/judging.txt), the places and readings in a
+different order for each. They see the notes and the readings, and nothing about the piece's name, the experts' labels, the engine, the
+change, the groups or this plan.
+
+The figures. The share of the judgements that call a reading "wrong", and the share that call it "good", each reading weighted by the music
+it stands for, and the difference between what comes in and what it replaces, with 95% intervals from drawing the places again 2000 times.
+Where the first reading changed, also how often the judges put the new one, the old one, or neither ahead.
+
+How it is judged. No share is a pass mark. The question is whether what comes in is worse than what it replaces, and the answer is given
+with its interval, beside what the experts' labels say on all of the tuning pieces.

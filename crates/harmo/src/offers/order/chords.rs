@@ -190,6 +190,11 @@ pub fn steps_of(label: &Label) -> u32 {
     }
 }
 
+/// How many steps `chord` lies from the tonic of the key with index `key`, by whichever of its places there (`place`) is nearest.
+pub fn steps_in(chord: Chord, key: usize) -> u32 {
+    place(pitch_class(chord.root), chord.quality, key).steps()
+}
+
 /// Whether `after` is the tonic of the key with index `key` and `before` its dominant or its leading-tone chord, so that the
 /// key's dominant reaches its tonic.
 pub fn resolves(before: Chord, after: Chord, key: usize) -> bool {
