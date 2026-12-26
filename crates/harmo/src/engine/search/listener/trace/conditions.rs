@@ -81,7 +81,9 @@ pub const fn rule_name(basis: Basis) -> &'static str {
         Basis::Decision(9) => "the passing-chord rule",
         Basis::Decision(10) => "the nonchord-tone rule",
         Basis::Decision(13) => "the rule of a single line's harmony",
-        Basis::Decision(17) => "the rule that an applied chord's key lasts only through the chord after it",
+        Basis::Decision(17) => {
+            "the rule that an applied chord's key lasts past the chord after it only while the chords are its own"
+        }
         Basis::Decision(18) => "the rule that a sign of a third key takes a local key's place",
         Basis::Decision(20) => "the rule that a chord still sounding does not begin again",
         Basis::Decision(22) => "the rule that a chord is named only in a key in force",
@@ -473,13 +475,14 @@ pub const KEY_HELD: Condition = condition(
     "memory::key::play",
 );
 
-/// A local key lapses after its applied chord and the chord after it, or gives way to another key's sign.
+/// A local key lapses at a chord that is not its own once the chord after its applied chord has been heard, or gives way to
+/// another key's sign.
 pub const LOCAL_LAPSED: Condition = condition(
-    "a local key an applied chord brings in lasts through that chord and the chord after it, and lapses as the next \
-     chord begins, unless a cadence in it is open or a further sign brings it in again; a sign of a third key \
-     replaces it",
+    "a local key an applied chord brings in lasts through that chord and the chord after it, and then while the chords \
+     are its own, of its scale or applied in it; it lapses as another chord begins, unless a cadence in it is open or a \
+     further sign brings it in again; a sign of a third key replaces it",
     Basis::Decision(17),
-    Some("KPA p. 256; Caplin p. 121"),
+    Some("B&S p. 386; KPA p. 256; Caplin p. 121"),
     "memory::key::play::past_applied",
 );
 

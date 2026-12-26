@@ -362,6 +362,11 @@ export interface Remembered {
   home: string;
   /** The key of the area before, if any. */
   before?: string;
+  /**
+   * The keys that some interpretation had held as its main key ever since the piece began: several while the opening was
+   * open between them, one once it had settled.
+   */
+  opening_keys?: string[];
   /** What had confirmed the key by then, if anything. */
   confirmed_by?: KeyConfirmation;
   /** The dominant chord, in its key or applied, whose goal was awaited then, if any. */

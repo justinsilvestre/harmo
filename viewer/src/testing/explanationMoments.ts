@@ -1,6 +1,7 @@
 import type {
   AnalysisDocument,
   Cadence,
+  CadencePlace,
   JointOffer,
   KeyChange,
   Rule,
@@ -24,6 +25,8 @@ export interface Moment {
   sliceStarts: Record<string, number>;
   segment: Segment;
   cadences: Cadence[];
+  /** The cadences after the moment that readings offered hear. */
+  offeredCadences: CadencePlace[];
   keyChanges: KeyChange[];
 }
 
@@ -73,7 +76,7 @@ export function inputFor(
 export function hindsightFor(moment: Moment): Hindsight {
   return {
     document: {
-      cadences: { top: moment.cadences },
+      cadences: { top: moment.cadences, offered: moment.offeredCadences },
       key_changes: { top: moment.keyChanges },
     } as unknown as AnalysisDocument,
     segment: moment.segment,

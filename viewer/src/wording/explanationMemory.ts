@@ -2,6 +2,7 @@ import type { CadenceHeard, Remembered } from "../analysisDocument";
 import { awaitedSentence } from "./explanationGoal";
 import { onsetsWords } from "./explanationNotes";
 import type { ExplanationInput, ExplanationSection } from "./explanationTypes";
+import { listWords } from "./grammar";
 import { keyWords } from "./keyWords";
 
 /**
@@ -13,7 +14,7 @@ import { keyWords } from "./keyWords";
 export function memorySection(input: ExplanationInput): ExplanationSection | null {
   const remembered = input.offers[input.inspected]?.remembered;
   if (!remembered) return null;
-  const text = `Up to this chord, the listener has held ${heldWords(input, remembered)}, ${confirmationWords(input, remembered)}.`;
+  const text = `Up to this chord, ${keyHeldWords(input, remembered)}.`;
   const source = {
     kind: "memory" as const,
     offer: input.inspected,
@@ -32,7 +33,9 @@ export function memorySection(input: ExplanationInput): ExplanationSection | nul
  */
 function cadenceSentence(input: ExplanationInput, remembered: Remembered) {
   const cadence = remembered.last_cadence;
-  if (!cadence || confirmedBy(remembered, cadence)) return null;
+  if (!cadence) return null;
+  const isTold = !isOneOfSeveral(remembered) && !isBesideMainKey(remembered);
+  if (isTold && confirmedBy(remembered, cadence)) return null;
   const place = onsetsWords(input, [cadence.at], true);
   const kind =
     cadence.kind === "authentic_cadence" ? "an authentic cadence" : "a cadential six-four";
@@ -56,12 +59,54 @@ function confirmedBy(remembered: Remembered, cadence: CadenceHeard): boolean {
   );
 }
 
+/**
+ * Says which key the reading holds, since when and what confirmed it. The listener has held a key since the opening only
+ * where no other interpretation gives the opening another main key.
+ */
+function keyHeldWords(input: ExplanationInput, remembered: Remembered): string {
+  const key = keyWords(remembered.key);
+  if (isOneOfSeveral(remembered)) {
+    const open = `the opening may still be heard in ${openingKeysWords(remembered)}`;
+    return remembered.before
+      ? `the listener has held ${heldWords(input, remembered)}; ${open}`
+      : `${open}; this reading hears it in ${key}`;
+  }
+  if (isBesideMainKey(remembered))
+    return `this reading has heard the music in ${key} since the opening, beside ${openingKeysWords(remembered)}, the main key on which the opening has settled`;
+  return `the listener has held ${heldWords(input, remembered)}, ${confirmationWords(input, remembered)}`;
+}
+
+/** Reports whether the opening may still be heard in several keys. */
+function isOneOfSeveral(remembered: Remembered): boolean {
+  return (remembered.opening_keys?.length ?? 0) > 1;
+}
+
+/** Reports whether the reading's key since the opening is not the main key on which the opening has settled. */
+function isBesideMainKey(remembered: Remembered): boolean {
+  const [main, ...others] = remembered.opening_keys ?? [];
+  if (remembered.before || main === undefined || others.length > 0) return false;
+  return main.toLowerCase() !== remembered.key.toLowerCase();
+}
+
+/** The most keys that a sentence on the opening names. */
+const KEYS_NAMED = 4;
+
+/** Names the keys in which the opening may still be heard: "G major or A minor", or only their number where they are many. */
+function openingKeysWords(remembered: Remembered): string {
+  const keys = remembered.opening_keys ?? [];
+  return keys.length > KEYS_NAMED
+    ? `any of ${keys.length} keys`
+    : listWords(keys.map(keyWords), "or");
+}
+
 /** Names the key held and since when: "C major since the opening", "F major since m. 1, beat 4, after C major". */
 function heldWords(input: ExplanationInput, remembered: Remembered): string {
   const key = keyWords(remembered.key);
   if (!remembered.before) return `${key} since the opening`;
   const since = `${key} since ${onsetsWords(input, [remembered.since], true)}`;
-  const home = remembered.before === remembered.home ? ", the home key" : "";
+  const opening = remembered.opening_keys ?? [];
+  const isHome = opening.length === 0 || (opening.length === 1 && opening[0] === remembered.home);
+  const home = isHome && remembered.before === remembered.home ? ", the home key" : "";
   return `${since}, after ${keyWords(remembered.before)}${home}`;
 }
 

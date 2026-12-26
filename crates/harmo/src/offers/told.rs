@@ -137,13 +137,22 @@ impl Opened {
 /// the first of any that tie. A note that both chords share, on the strong beat, goes with the chord that follows, since "we
 /// prefer to make spans start on strong beats of the meter" (Temperley 2001, pp. 150–151).
 pub fn chord_start(heard: &Heard, givers: &[KeyHypothesisId]) -> usize {
+    chord_start_among(heard, givers, |_| true).expect("a chord held has begun")
+}
+
+/// Returns what `chord_start` returns, of the slices that `is_allowed` allows; none where it allows none.
+fn chord_start_among(
+    heard: &Heard,
+    givers: &[KeyHypothesisId],
+    is_allowed: impl Fn(usize) -> bool,
+) -> Option<usize> {
     let slices = heard.slices();
     let chord = heard.segment(givers[0]).heard.chord;
     let place = |opened: &Opened| {
         let strength = slices[opened.at].metric_level;
         (opened.is_too_early(slices, chord), std::cmp::Reverse(strength), opened.at)
     };
-    openings(heard, givers).iter().map(place).min().expect("a chord held has begun").2
+    openings(heard, givers).iter().filter(|opened| is_allowed(opened.at)).map(place).min().map(|best| best.2)
 }
 
 /// The openings of the chord that `givers` hold, in every history that left their states.
@@ -187,6 +196,10 @@ fn keeps_chord(heard: &Heard, before: KeyHypothesisId, after: KeyHypothesisId) -
 /// The history told of a reading: its chords, from the first to the reading's own.
 pub struct ToldHistory {
     chords: Vec<KeySegment>,
+    /// The last hypothesis of each chord.
+    lasts: Vec<KeyHypothesisId>,
+    /// The slice at which the reading's chord is told to begin (`chord_start`).
+    start: usize,
 }
 
 impl ToldHistory {
@@ -197,8 +210,30 @@ impl ToldHistory {
         let last = givers.iter().copied().reduce(likeliest).expect("a reading offered has a giver");
         let mut path: Vec<KeyHypothesisId> = histories.back(last).collect();
         path.reverse();
-        let runs = path.chunk_by(|&before, &after| goes_on(heard, before, after));
-        ToldHistory { chords: runs.map(|run| chord_of(heard, run)).collect() }
+        let runs: Vec<_> = path.chunk_by(|&before, &after| goes_on(heard, before, after)).collect();
+        ToldHistory {
+            chords: runs.iter().map(|run| chord_of(heard, run)).collect(),
+            lasts: runs.iter().map(|run| run[run.len() - 1]).collect(),
+            start: chord_start(heard, givers),
+        }
+    }
+
+    /// The slice at which the reading's chord is told to begin, by every history that holds the reading (`chord_start`).
+    pub fn told_start(&self) -> usize {
+        self.start
+    }
+
+    /// Returns the slice at which the earlier chord that this history begins on slice `at` is told to begin, placed as the
+    /// reading's own chord is (`chord_start`), after the chord before it and before the reading's chord. This history may
+    /// begin the chord on a weak beat, before its notes sound, where others begin it on the strong beat that states it.
+    pub fn told_start_of(&self, heard: &Heard, at: usize) -> usize {
+        let start_of = |index: usize| self.chords[index].heard.start as usize;
+        let Ok(index) = self.chords.binary_search_by_key(&at, |chord| chord.heard.start as usize) else {
+            return at;
+        };
+        let after = index.checked_sub(1).map(start_of);
+        let is_allowed = |start| after.is_none_or(|after| start > after) && start < self.start;
+        chord_start_among(heard, &[self.lasts[index]], is_allowed).unwrap_or(at)
     }
 
     /// The first slice of the reading's chord in this history.

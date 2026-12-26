@@ -32,7 +32,7 @@ use crate::offers::offer::filter::Unheard;
 use crate::offers::offer::pool::reasons::{LeftOut, Outcome};
 use crate::offers::offered::reasons::{LetIn, NotOffered};
 use crate::rules::key::given_up::KeysLeft;
-use crate::rules::key::in_play::Sign;
+use crate::rules::key::in_play::{Sign, is_own_chord};
 use crate::theory::chord::Chord;
 use crate::theory::key::Key;
 use crate::theory::label::Label;
@@ -240,6 +240,7 @@ fn left_at(
         });
         let begins = pending.segment(&held.hypothesis).heard.start as usize == index;
         let lapses = begins
+            && !is_own_chord(pending.segment(&held.hypothesis).heard.chord, record.target.reading.key)
             && before.locals.each().any(|(key, stage)| {
                 key.is_some_and(|k| k.tonic == tonic) && stage == Tonicized::AtResolution
             });

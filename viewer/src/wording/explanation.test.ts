@@ -71,7 +71,8 @@ function citedRule(input: ExplanationInput, sentence: Sentence): string[] {
 }
 
 /** The sentences that say a question stays open, which cite no finding because none settles it. */
-const LEFT_OPEN = /^(Nothing later|No later cadence)/;
+const LEFT_OPEN =
+  /^(Nothing later|No later cadence)|a reading offered there, but .* stays open to interpretation\.$/;
 
 for (const [name, moment] of Object.entries(MOMENTS)) {
   const input = inputFor(moment);
@@ -179,11 +180,11 @@ test("each moment's questions are headed as a teacher would ask them", () => {
   );
   expect(titles).toEqual({
     k545: ["Tonic or mediant?"],
-    chorale003: ["Tonic or submediant seventh?"],
+    chorale003: ["Tonic or dominant seventh?"],
     chorale007: ["Tonic six-four or dominant?"],
     pivot: ["Mediant or dominant?"],
     suspension: ["Supertonic seventh or subdominant?"],
-    applied: ["Dominant seventh or leading-tone chord?", "Does the chord change at m. 6, beat 1?"],
+    applied: ["Dominant seventh or supertonic?", "Does the chord change at m. 6, beat 1?"],
     change: ["Leading-tone chord or supertonic?", "Does the chord change at m. 13, beat 1?"],
   });
 });
@@ -228,7 +229,7 @@ test("the key so far names the key each moment's inspected reading holds, where 
   expect(texts).toEqual({
     k545: "Up to this chord, the listener has held G major since m. 12, beat 2, after C major, the home key, not yet confirmed by a cadence or a phrase ending.",
     chorale003:
-      "Up to this chord, the listener has held A minor since the opening, confirmed by the phrase ending at the fermata on m. 2, beat 3.",
+      "Up to this chord, the opening may still be heard in A major, A minor or E major; this reading hears it in A minor.",
     chorale007:
       "Up to this chord, the listener has held A major since m. 33, beat 1, after E major, confirmed by the phrase ending at the fermata on m. 34, beat 1.",
     pivot:
@@ -236,9 +237,9 @@ test("the key so far names the key each moment's inspected reading holds, where 
     suspension:
       "Up to this chord, the listener has held A major since the opening, confirmed by the phrase ending at the fermata on m. 4, beat 1.",
     applied:
-      "Up to this chord, the listener has held A minor since the opening, confirmed by the phrase ending at the fermata on m. 4, beat 1.",
+      "Up to this chord, this reading has heard the music in G major since the opening, beside A minor, the main key on which the opening has settled.",
     change:
-      "Up to this chord, the listener has held C major since the opening, confirmed by the cadential six-four that resolved to V on m. 11, beat 2.75.",
+      "Up to this chord, the listener has held C major since the opening, confirmed by the cadential six-four that resolved to V on m. 11, beat 3.",
   });
 });
 

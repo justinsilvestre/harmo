@@ -167,15 +167,27 @@ fn subdominant_tonicized() -> Vec<Step> {
 }
 
 #[test]
-fn a_chord_after_the_applied_chords_goal_ends_its_local_tonic() {
-    let steps = with(subdominant_tonicized(), step("A", Quality::Minor, diatonic(major("C"))));
-    assert_eq!(play_through(major("C"), &steps, 1).in_play(), None);
+fn a_tonicized_key_stays_in_play_while_its_own_chords_go_on() {
+    let c = major("C");
+    let steps = with(
+        with(subdominant_tonicized(), step("A", Quality::Minor, diatonic(c))),
+        step("G", Quality::Minor, diatonic(major("F"))),
+    );
+    assert_eq!(play_through(c, &steps, 1).in_play(), Some(major("F")));
 }
 
 #[test]
-fn the_dominant_key_stays_in_play_while_its_raised_fourth_is_heard_last() {
-    let steps = with(tonicized(), step("C", Quality::Major, diatonic(major("C"))));
-    assert_eq!(play_through(major("C"), &steps, 1).in_play(), Some(major("G")));
+fn a_chord_applied_in_the_tonicized_key_leaves_it_in_play() {
+    let f7 = step("F", Quality::DominantSeventh, applied(major("F"), major("Bb")));
+    let steps = with(with(subdominant_tonicized(), step("A", Quality::Minor, diatonic(major("C")))), f7);
+    assert_eq!(play_through(major("C"), &steps, 1).in_play(), Some(major("F")));
+}
+
+#[test]
+fn a_chord_of_neither_key_after_the_goal_ends_the_tonicized_key() {
+    let c = major("C");
+    let steps = with(subdominant_tonicized(), step("Eb", Quality::Minor, diatonic(c)));
+    assert_eq!(play_through(c, &steps, 1).in_play(), None);
 }
 
 #[test]
@@ -260,9 +272,9 @@ fn the_tonic_of_the_key_held_after_its_dominant_ends_the_relative_minor() {
 }
 
 #[test]
-fn a_chord_shared_by_both_keys_after_the_goal_ends_the_relative_minor() {
+fn a_chord_shared_by_both_keys_after_the_goal_leaves_the_relative_minor_in_play() {
     let steps = with(relative_minor(), step("C", Quality::Major, diatonic(major("G"))));
-    assert_eq!(play_through(major("G"), &steps, 1).in_play(), None);
+    assert_eq!(play_through(major("G"), &steps, 1).in_play(), Some(minor("E")));
 }
 
 #[test]

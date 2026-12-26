@@ -128,6 +128,9 @@ function moment(document, time, previous) {
     sliceStarts: Object.fromEntries(slices.map((slice, index) => [index, slice.start])),
     segment,
     cadences: document.cadences.top,
+    offeredCadences: document.cadences.offered
+      .filter((cadence) => cadence.time > span.start)
+      .map(({ kind, key, slice, time, measure }) => ({ kind, key, slice, time, measure })),
     keyChanges: document.key_changes.top,
   };
 }

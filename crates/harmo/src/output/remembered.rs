@@ -20,6 +20,11 @@ pub struct RememberedOutput {
     /// The key of the area before, if any.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub before: Option<String>,
+    /// The keys that some interpretation had held as its main key ever since the piece began, as the chord arrived: several
+    /// while the opening was open between them, one once it had settled. The key held may be none of them, where the history
+    /// names its chords in a local key.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub opening_keys: Vec<String>,
     /// What had confirmed the key by the time the chord arrived, if anything.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub confirmed_by: Option<ConfirmationOutput>,
@@ -76,45 +81,53 @@ pub fn remembered_output(heard: &Heard, history: &ToldHistory) -> Option<Remembe
     let held = memory.held;
     let slices = heard.slices();
     let confirmation = held.confirmation(slices, &slices[history.chord_start()]);
+    let opening = heard.shared_pools().keys_since_opening(heard).before(history.chord_start());
+    let began = |at: u32| slices[history.told_start_of(heard, at as usize)].start;
     Some(RememberedOutput {
         key: held.key.name(),
         since: slices[held.start as usize].start,
         home: held.home.name(),
         before: held.before.map(|key| key.name()),
-        confirmed_by: confirmation.map(|confirmation| confirmation_output(confirmation, &held, slices)),
-        awaited: memory.open.goal.and_then(|awaited| awaited_output(slices, history, awaited)),
-        last_cadence: memory.cadence.map(|c| cadence_output(c, slices)),
+        opening_keys: opening.map(|key| key.name()).collect(),
+        confirmed_by: confirmation.map(|confirmation| match confirmation {
+            Confirmation::PhraseEnding => {
+                ConfirmationOutput { kind: "phrase_ending", at: phrase_end(&held, slices) }
+            }
+            Confirmation::AuthenticCadence(at) => {
+                ConfirmationOutput { kind: "authentic_cadence", at: began(at) }
+            }
+            Confirmation::CadentialSixFour(at) => {
+                ConfirmationOutput { kind: "cadential_six_four", at: began(at) }
+            }
+        }),
+        awaited: memory.open.goal.and_then(|awaited| awaited_output(history, awaited, began)),
+        last_cadence: memory.cadence.map(|cadence| cadence_output(cadence, began)),
     })
 }
 
-fn cadence_output(cadence: CadenceHeard, slices: &[Slice]) -> CadenceOutput {
+/// Describes a cadence, given when the chord that begins on a slice is told to begin.
+fn cadence_output(cadence: CadenceHeard, began: impl Fn(u32) -> f64) -> CadenceOutput {
     let (kind, at) = match cadence.completion {
         Completion::AuthenticCadence(arrival) => ("authentic_cadence", arrival.at),
         Completion::CadentialSixFour(at) => ("cadential_six_four", at),
     };
-    CadenceOutput { kind, key: cadence.key.name(), at: slices[at as usize].start }
+    CadenceOutput { kind, key: cadence.key.name(), at: began(at) }
 }
 
-fn awaited_output(slices: &[Slice], history: &ToldHistory, awaited: Awaited) -> Option<AwaitedOutput> {
+/// Describes the dominant awaited, given when the chord that begins on a slice is told to begin.
+fn awaited_output(
+    history: &ToldHistory,
+    awaited: Awaited,
+    began: impl Fn(u32) -> f64,
+) -> Option<AwaitedOutput> {
     let label = history.label_at(awaited.at as usize)?;
     Some(AwaitedOutput {
-        at: slices[awaited.at as usize].start,
+        at: began(awaited.at),
         figure: label.figure(),
         key: awaited.heard_in.name(),
         goal: awaited.key.name(),
         applied: awaited.applied,
     })
-}
-
-fn confirmation_output(confirmation: Confirmation, held: &KeyHeld, slices: &[Slice]) -> ConfirmationOutput {
-    let time = |at: u32| slices[at as usize].start;
-    match confirmation {
-        Confirmation::PhraseEnding => {
-            ConfirmationOutput { kind: "phrase_ending", at: phrase_end(held, slices) }
-        }
-        Confirmation::AuthenticCadence(at) => ConfirmationOutput { kind: "authentic_cadence", at: time(at) },
-        Confirmation::CadentialSixFour(at) => ConfirmationOutput { kind: "cadential_six_four", at: time(at) },
-    }
 }
 
 /// Returns where the last slice of the first phrase to end within a key area begins.

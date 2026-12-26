@@ -298,7 +298,7 @@ pub enum Settle {
 pub enum LocalLeft {
     /// A sign of a third key brought that key in in its place, the key held then given with it.
     Replaced(SignHeard, Key),
-    /// It lapsed as the chord after its applied chord's resolution began (decision 17).
+    /// It lapsed as a chord that is not its own began after its applied chord's resolution (decision 17).
     Lapsed,
     /// The music went on in the key held, or a cadence in the key held ended it.
     GoesOn,
