@@ -10,13 +10,13 @@ use serde::Serialize;
 
 /// A fault, with what tells its cases apart.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize)]
-pub struct Cause {
+pub struct Fault {
     pub name: &'static str,
     pub case: &'static str,
 }
 
-const fn cause(name: &'static str, case: &'static str) -> Cause {
-    Cause { name, case }
+const fn fault(name: &'static str, case: &'static str) -> Fault {
+    Fault { name, case }
 }
 
 const KEY_TO_COME: &str = "its chord is named in a key to come";
@@ -30,54 +30,54 @@ const NOTE_EXCUSED: &str = "a note that another reading holds is taken as a nonc
 const BEAT: u8 = 2;
 
 /// Names what is wrong with a reading's key.
-pub fn key_cause(told: &Told) -> Cause {
+pub fn key_fault(told: &Told) -> Fault {
     let key = &told.key;
     match key.role {
         _ if told.rules.offered == COMMON_CHORD_BEFORE_SIGN && key.offered_soon => {
-            cause(KEY_TO_COME, "that key is offered within two bars")
+            fault(KEY_TO_COME, "that key is offered within two bars")
         }
         _ if told.rules.offered == COMMON_CHORD_BEFORE_SIGN => {
-            cause(KEY_TO_COME, "that key is not offered within two bars")
+            fault(KEY_TO_COME, "that key is not offered within two bars")
         }
         _ if told.rules.offered != "held" => {
-            cause("it is another name for its chord", "another open question")
+            fault("it is another name for its chord", "another open question")
         }
         _ if told.reading.key.tonic == told.expert.key.tonic => {
-            cause("it is in the other mode of the expert's key", "")
+            fault("it is in the other mode of the expert's key", "")
         }
         _ if key.was_experts() && key.experts_key == Role::OutOfPlay => {
-            cause(OLD_KEY, "the key the expert has gone to is not in play")
+            fault(OLD_KEY, "the key the expert has gone to is not in play")
         }
-        _ if key.was_experts() => cause(OLD_KEY, "the key the expert has gone to is in play beside it"),
-        Role::Opening => cause("the opening key is not settled", ""),
-        Role::Held => cause(MAIN_KEY, ""),
-        _ if key.entered_on_acceptable_chord => cause(NEW_KEY, "at an acceptable chord"),
-        _ => cause(NEW_KEY, "at a doubtful chord"),
+        _ if key.was_experts() => fault(OLD_KEY, "the key the expert has gone to is in play beside it"),
+        Role::Opening => fault("the opening key is not settled", ""),
+        Role::Held => fault(MAIN_KEY, ""),
+        _ if key.entered_on_acceptable_chord => fault(NEW_KEY, "at an acceptable chord"),
+        _ => fault(NEW_KEY, "at a doubtful chord"),
     }
 }
 
 /// Names what is wrong with a reading's chord.
-pub fn chord_cause(told: &Told) -> Cause {
+pub fn chord_fault(told: &Told) -> Fault {
     let chord = &told.chord;
     match () {
         _ if chord.heard_in == HeardIn::Span && !chord.sounds_whole && chord.another_holds_more => {
-            cause(NEVER_WHOLE, "another reading holds more of the notes")
+            fault(NEVER_WHOLE, "another reading holds more of the notes")
         }
         _ if chord.heard_in == HeardIn::Span && !chord.sounds_whole => {
-            cause(NEVER_WHOLE, "no other reading holds more of the notes")
+            fault(NEVER_WHOLE, "no other reading holds more of the notes")
         }
-        _ if chord.acceptable_before => cause("its chord goes on after it has ended", ""),
-        _ if chord.acceptable_after => cause("its chord begins too early", ""),
-        _ if chord.another_stated => cause("the notes state another chord in full", ""),
+        _ if chord.acceptable_before => fault("its chord goes on after it has ended", ""),
+        _ if chord.acceptable_after => fault("its chord begins too early", ""),
+        _ if chord.another_stated => fault("the notes state another chord in full", ""),
         _ if chord.another_holds_more && chord.outside_level >= BEAT => {
-            cause(NOTE_EXCUSED, "struck on a beat")
+            fault(NOTE_EXCUSED, "struck on a beat")
         }
-        _ if chord.another_holds_more => cause(NOTE_EXCUSED, "struck off the beat"),
-        _ if is_seventh_apart(told) => cause("a seventh is added or left out", ""),
+        _ if chord.another_holds_more => fault(NOTE_EXCUSED, "struck off the beat"),
+        _ if is_seventh_apart(told) => fault("a seventh is added or left out", ""),
         _ if chord.outside_experts > 0 => {
-            cause("it names a brief chord that the expert hears as nonchord tones", "")
+            fault("it names a brief chord that the expert hears as nonchord tones", "")
         }
-        _ => cause("its chord fits the notes as well as the expert's", ""),
+        _ => fault("its chord fits the notes as well as the expert's", ""),
     }
 }
 

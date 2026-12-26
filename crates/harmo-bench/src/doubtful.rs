@@ -1,10 +1,10 @@
 //! How the readings that a saved run offers came to be offered: the rules that let each one in and, for a doubtful one, what is
-//! wrong with its key and with its chord, and where that began (`causes`). The counts of both are in `tally`.
+//! wrong with its key and with its chord, and where that began (`faults`). The counts of both are in `tally`.
 //! Nothing here changes or tests what the engine offers: the reasons are those that its steps gave, and the faults are found by
 //! comparing the histories behind a reading with the expert's labels.
 
-pub mod causes;
 pub mod chord_origin;
+pub mod faults;
 pub mod key_origin;
 pub mod notes;
 pub mod tally;
@@ -18,8 +18,8 @@ use crate::offered::order::{Standing, Untied, list_readings, standings};
 use crate::offered::readings::saved_options;
 use crate::practical::Category;
 use crate::runner::{BenchPiece, EvalConfig};
-use causes::{Cause, chord_cause, key_cause};
 use chord_origin::{AcceptableChords, ChordOrigin};
+use faults::{Fault, chord_fault, key_fault};
 use harmo::considered::{first_with_chord, let_in};
 use harmo::engine::decision::Reason;
 use harmo::engine::ruleset::RuleSet;
@@ -59,8 +59,8 @@ pub struct Told {
     /// What blind judges of past rounds said of it.
     pub judged: Option<Judged>,
     /// What is wrong with its key and with its chord, where the verdict on each is doubtful.
-    pub key_cause: Option<Cause>,
-    pub chord_cause: Option<Cause>,
+    pub key_fault: Option<Fault>,
+    pub chord_fault: Option<Fault>,
 }
 
 /// The rules by which a reading passed each step, by the names that `harmo table --json` gives them.
@@ -120,8 +120,8 @@ pub fn tell(
     }
     tell_keys_offered(&mut told);
     for reading in &mut told {
-        reading.key_cause = (!reading.verdicts[1].is_acceptable()).then(|| key_cause(reading));
-        reading.chord_cause = (!reading.verdicts[2].is_acceptable()).then(|| chord_cause(reading));
+        reading.key_fault = (!reading.verdicts[1].is_acceptable()).then(|| key_fault(reading));
+        reading.chord_fault = (!reading.verdicts[2].is_acceptable()).then(|| chord_fault(reading));
     }
     Ok(told)
 }
@@ -175,8 +175,8 @@ impl Teller<'_> {
                 key: self.keys.of(heard, (self.piece, first, &self.acceptable), (&label, given)),
                 chord: ChordOrigin::of(heard, (first, &expert), given, &self.acceptable),
                 judged: its.next().cloned(),
-                key_cause: None,
-                chord_cause: None,
+                key_fault: None,
+                chord_fault: None,
             });
         }
         let fewest = told.iter().map(|told| told.chord.outside).min().unwrap_or(0);

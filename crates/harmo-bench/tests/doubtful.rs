@@ -1,6 +1,6 @@
 //! The reasons told of the readings offered agree with those of `harmo::considered`, and their counts with the bench's.
 
-mod causes;
+mod faults;
 mod notes;
 mod tally;
 
@@ -44,13 +44,13 @@ fn the_doubtful_readings_add_up_to_the_benchs() {
 }
 
 #[test]
-fn every_doubtful_key_and_chord_has_a_cause() {
+fn every_doubtful_key_and_chord_has_a_fault() {
     let Some((_, _, told)) = told_of_piece() else { return };
-    let has_causes = |told: &Told| {
+    let has_faults = |told: &Told| {
         let is_doubtful = |verdict: usize| !told.verdicts[verdict].is_acceptable();
-        told.key_cause.is_some() == is_doubtful(1) && told.chord_cause.is_some() == is_doubtful(2)
+        told.key_fault.is_some() == is_doubtful(1) && told.chord_fault.is_some() == is_doubtful(2)
     };
-    assert!(!told.is_empty() && told.iter().all(has_causes));
+    assert!(!told.is_empty() && told.iter().all(has_faults));
 }
 
 #[test]
@@ -123,7 +123,7 @@ fn doubtful_reading() -> Told {
         key,
         chord,
         judged: None,
-        key_cause: None,
-        chord_cause: None,
+        key_fault: None,
+        chord_fault: None,
     }
 }

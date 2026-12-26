@@ -1,15 +1,15 @@
 use super::doubtful_reading;
 use harmo_bench::doubtful::Told;
-use harmo_bench::doubtful::causes::Cause;
+use harmo_bench::doubtful::faults::Fault;
 use harmo_bench::doubtful::tally::Tally;
 use harmo_bench::judgements::{Judged, Judgement, Subject};
 use harmo_bench::practical::Category;
 
-const KEY: Cause = Cause { name: "key", case: "one" };
-const CHORD: Cause = Cause { name: "chord", case: "" };
+const KEY: Fault = Fault { name: "key", case: "one" };
+const CHORD: Fault = Fault { name: "chord", case: "" };
 
-fn told(key_cause: Option<Cause>, chord_cause: Option<Cause>) -> Told {
-    Told { key_cause, chord_cause, ..doubtful_reading() }
+fn told(key_fault: Option<Fault>, chord_fault: Option<Fault>) -> Told {
+    Told { key_fault, chord_fault, ..doubtful_reading() }
 }
 
 fn acceptable() -> Told {

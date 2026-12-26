@@ -2,15 +2,15 @@
 //! them.
 
 use super::Told;
-use super::causes::Cause;
+use super::faults::Fault;
 use std::collections::BTreeMap;
 
-/// How much of what is offered a rule or a cause accounts for, in frames times readings.
+/// How much of what is offered a rule or a fault accounts for, in frames times readings.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Count {
     pub doubtful: usize,
     pub acceptable: usize,
-    /// Of the doubtful, those whose key and chord are not both doubtful, so that this cause alone makes them so.
+    /// Of the doubtful, those whose key and chord are not both doubtful, so that this fault alone makes them so.
     pub alone: usize,
     /// Of the acceptable, those beside which nothing else acceptable is offered.
     pub only_acceptable: usize,
@@ -33,7 +33,7 @@ impl Count {
         if let Some(standing) = told.standing {
             self.standing[standing.index()] += told.stated;
         }
-        let is_both = told.key_cause.is_some() && told.chord_cause.is_some();
+        let is_both = told.key_fault.is_some() && told.chord_fault.is_some();
         self.alone += if is_both { 0 } else { told.frames };
         if let Some(judged) = &told.judged {
             self.judged += 1;
@@ -52,7 +52,7 @@ impl Count {
     }
 }
 
-/// A place where a cause acts.
+/// A place where a fault acts.
 #[derive(Clone, Debug)]
 pub struct Example {
     pub piece: String,
@@ -74,7 +74,7 @@ pub enum Under {
     Rule(usize, String),
     /// Everything wrong with their key, or with their chord, under one name.
     Fault(&'static str),
-    Case(Cause),
+    Case(Fault),
 }
 
 /// The steps that `Under::Rule` counts, in order.
@@ -103,9 +103,9 @@ impl Tally {
             for under in under(reading) {
                 tally.counts.entry(under).or_default().add(reading);
             }
-            for cause in [reading.key_cause, reading.chord_cause].into_iter().flatten() {
+            for fault in [reading.key_fault, reading.chord_fault].into_iter().flatten() {
                 let example = || Example { piece: piece.to_string(), told: reading.clone() };
-                let best = tally.examples.entry(cause.name).or_insert_with(|| vec![example()]);
+                let best = tally.examples.entry(fault.name).or_insert_with(|| vec![example()]);
                 let example = example();
                 if example.weight() > best[0].weight() {
                     best[0] = example;
@@ -149,7 +149,7 @@ impl Tally {
     /// The cases of a fault that has several, the most frequent first.
     pub fn cases_of(&self, fault: &str) -> Vec<(&'static str, &Count)> {
         self.most_first(|under| match under {
-            Under::Case(cause) => (cause.name == fault && !cause.case.is_empty()).then_some(cause.case),
+            Under::Case(found) => (found.name == fault && !found.case.is_empty()).then_some(found.case),
             _ => None,
         })
     }
@@ -166,7 +166,7 @@ fn under(told: &Told) -> impl Iterator<Item = Under> {
     let rules = &told.rules;
     let rules = [rules.suggested.as_str(), rules.let_in, rules.borne_out, rules.offered];
     let rules = rules.map(str::to_string).into_iter().enumerate();
-    let causes = [told.key_cause, told.chord_cause].into_iter().flatten();
-    let causes = causes.flat_map(|cause| [Under::Fault(cause.name), Under::Case(cause)]);
-    rules.map(|(step, rule)| Under::Rule(step, rule)).chain(causes)
+    let faults = [told.key_fault, told.chord_fault].into_iter().flatten();
+    let faults = faults.flat_map(|fault| [Under::Fault(fault.name), Under::Case(fault)]);
+    rules.map(|(step, rule)| Under::Rule(step, rule)).chain(faults)
 }
