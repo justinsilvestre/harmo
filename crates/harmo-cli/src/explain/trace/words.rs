@@ -379,28 +379,6 @@ impl Music<'_> {
         );
         match culprit.why {
             NoKind::Leaving => format!("{note}, {moves}: no kind of nonchord tone moves so"),
-            NoKind::Resolution(kind, (slice, index)) => {
-                let (slice, index) = (slice as usize, index as usize);
-                let next = &self.slices[slice].notes[index];
-                let kind = match nonchord_kind(kind) {
-                    kind if kind.starts_with(['a', 'e', 'i', 'o', 'u']) => format!("an {kind}"),
-                    kind => format!("a {kind}"),
-                };
-                let (next, at) = (pitch(next.tpc), self.place(slice));
-                match culprit.departure {
-                    Motion::Leap(_) => format!(
-                        "{note}, {moves}, fits no kind of nonchord tone: it would be {kind}, but a nonchord tone left \
-                         by leap must leap to a note of the chord, or else the line's following note must come back \
-                         a step from it, as a melody leaping between two voices does; the {next} it leaps to, at \
-                         {at}, is not in the chord, and the line's note after the {next} is not a step from the {}",
-                        pitch(culprit.note.tpc)
-                    ),
-                    _ => format!(
-                        "{note}, {moves}, fits no kind of nonchord tone: it would be {kind}, but the note it moves \
-                         to, the {next} at {at}, is neither in the chord nor itself a nonchord tone of any kind"
-                    ),
-                }
-            }
             NoKind::StopsAtRest => {
                 format!("{note}, stops where every voice rests, with no chord tone to move to")
             }
@@ -411,21 +389,6 @@ impl Music<'_> {
                 "{note}, was held from a chord it belonged to, as a pedal point is, but its line leaves it before any \
                  chord agrees with it again, and a pedal point ends as a chord tone (KPA p. 210)"
             ),
-            NoKind::Figure(kind, (slice, index)) => {
-                let (slice, index) = (slice as usize, index as usize);
-                let next = &self.slices[slice].notes[index];
-                let kind = match nonchord_kind(kind) {
-                    kind if kind.starts_with(['a', 'e', 'i', 'o', 'u']) => format!("an {kind}"),
-                    kind => format!("a {kind}"),
-                };
-                format!(
-                    "{note}, {moves}, fits no kind of nonchord tone: it would be {kind}, but it moves to the {} at {}, \
-                     itself outside the chord, and an accented nonchord tone other than a passing tone resolves to a \
-                     chord tone (B&S p. 285; KPA p. 187)",
-                    pitch(next.tpc),
-                    self.place(slice)
-                )
-            }
             NoKind::AnticipationMovedOn => {
                 format!(
                     "{note}, {moves}, was taken as an anticipation, but moves on before the chord changes"

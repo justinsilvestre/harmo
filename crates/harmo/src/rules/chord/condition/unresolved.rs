@@ -17,13 +17,11 @@
 //! held until the chord changes, and rules the chord out if its line moves on first. One that resolves by step in a voice
 //! its line implies is none (`resolves_in_implied_voice`).
 //!
-//! A nonchord tone's resolution is judged too: while the chord goes on, the note a nonchord tone moves to must be
-//! a member of it, or a nonchord tone itself of a kind its own line shows, judged in its turn (`resolution`).
-//! Whether the tone before a nonchord tone may be outside the chord is left open (Kostka, Payne and Almén 2023,
-//! pp. 187, 195, against Burstein and Straus 2016, p. 129), so a note that follows another note outside the chord
-//! is judged as any other.
+//! Whether the tones before and after a nonchord tone may be outside the chord is left open (Kostka, Payne and Almén 2023,
+//! pp. 187, 195, 207, against Burstein and Straus 2016, p. 129), so a note that follows or leads to another note outside
+//! the chord is judged as any other.
 
-use super::record::{self, Resolved, Why};
+use super::record::{self, Why};
 use super::{Ruled, RuledBy, is_ninth};
 use crate::engine::chord::hooks::ChordSliceContext;
 use crate::engine::chord::listening::{ChordListening, Unresolved};
@@ -68,9 +66,6 @@ impl Verdict {
 pub enum NoKind {
     /// Its line approaches and leaves it in a way no kind has.
     Leaving,
-    /// It makes a nonchord tone of a kind, but the note it moves to, at the slice and note given, is neither a
-    /// member of the chord nor a nonchord tone of a kind its own line shows.
-    Resolution(NonchordKind, (u32, u32)),
     /// It stops where every voice rests, in notes that state no chord.
     StopsAtRest,
     /// It enters after a rest of every voice, in notes that state no chord.
@@ -79,9 +74,6 @@ pub enum NoKind {
     AnticipationMovedOn,
     /// It was held as a pedal point above the bass, and its line left it before a chord agreed with it again.
     PedalLeft,
-    /// It makes a nonchord tone of a kind other than a passing tone, accented, and moves to the note at the slice
-    /// and note given, a nonchord tone itself, where it should resolve to a chord tone (`names_figure`).
-    Figure(NonchordKind, (u32, u32)),
 }
 
 /// A note outside a chord, struck at slice `onset` as the note at `note` there, and why it fits no kind of nonchord tone.
@@ -316,9 +308,9 @@ fn judged(
             fires::print("pedal_rest", context.slice.start, context.slice.start, None);
         }
         let upper = kind == NonchordKind::PedalPoint && !is_pedal_bass;
-        let (verdict, resolved) = resolution(context, (onset, line), kind);
-        let why = if upper { Why::UpperPedal } else { Why::Kind(kind, resolved) };
-        return (verdict, why);
+        let is_pending = is_pending(context, line, kind);
+        let why = if upper { Why::UpperPedal } else { Why::Kind { kind, is_pending } };
+        return (of_kind(is_pending), why);
     }
     if sounds_to_end(context.slices, onset, &line.note()) {
         return (Verdict::NotYetShown, Why::NotShown);
@@ -331,8 +323,8 @@ fn judged(
         }
         (Motion::Leap(_), Motion::Leap(_)) => (Verdict::AwaitsNextChord, Why::FreeAnticipation),
         (Motion::Silence, Motion::Step(_)) => {
-            let (verdict, resolved) = resolution(context, (onset, line), NonchordKind::Appoggiatura);
-            (verdict, Why::AfterRest(resolved))
+            let is_pending = is_pending(context, line, NonchordKind::Appoggiatura);
+            (of_kind(is_pending), Why::AfterRest { is_pending })
         }
         (_, Motion::Silence) if stops_at_general_rest(context.slices, onset, &line.note()) => {
             fired_at_rest(context);
@@ -392,116 +384,18 @@ fn ninth_left(context: &ChordSliceContext, line: &NoteLine) -> Option<Verdict> {
     }
 }
 
-/// Judges a note outside the context's chord whose line makes a nonchord tone of `kind` by the note it moves to.
-/// While the chord goes on, that note must be a member of it, or a nonchord tone itself: an embellishing tone
-/// "resolves to the chord tone" (Burstein and Straus 2016, p. 285), and "the antecedent and consequent note of
-/// each nonchord tone must be consonant (chord tones)" (Condit-Schultz et al. 2018, p. 68, rule 1), but Kostka,
-/// Payne and Almén say the tones a passing tone connects "might be NCTs themselves" (2023, p. 187), and name
-/// figures of nonchord tones in succession, two passing tones filling a fourth (p. 187) and the neighbor group,
-/// "a combination of two NCTs in succession" (p. 207). So the note a nonchord tone moves to may be a nonchord tone of
-/// any kind its own line shows, which is judged in its turn; a note of no kind rules the chord out. Where the
-/// tone is left by leap, the note it leaps to must be a member: a leap within a chord is an arpeggiation, "a
-/// movement from one tone to another, with both tones belonging to the same chord" (KPA p. 189), or a chord skip,
-/// a leap "from one chord tone to another" (B&S pp. 99, 125), and the neighbor group (KPA p. 207) is the only
-/// figure that leaps from one nonchord tone to another. So a leap to a note outside the chord leaves the chord
-/// going on only where the line comes back by step on the note after, as the neighbor group does, and as a
-/// compound melody "leaping back and forth from one implied voice to the next" does (Caplin 2024, p. 26, note 86).
-/// A note that
-/// moves on after the chord has changed is not judged by it, nor are the kinds whose resolution is no next note
-/// of the chord: the pedal point, the neighbor group, the anticipation and the embellished suspension.
-fn resolution(
-    context: &ChordSliceContext,
-    (onset, line): (usize, &NoteLine),
-    kind: NonchordKind,
-) -> (Verdict, Resolved) {
+/// Reports whether a note outside the context's chord whose line makes a nonchord tone of `kind` moves on only after the
+/// context's slice, so that it is judged again there. The kinds whose resolution is no next note of the chord are not: the
+/// pedal point, the neighbor group, the anticipation and the embellished suspension.
+fn is_pending(context: &ChordSliceContext, line: &NoteLine, kind: NonchordKind) -> bool {
     use NonchordKind::{Anticipation, EmbellishedSuspension, NeighborGroup, PedalPoint};
-    if matches!(kind, PedalPoint | NeighborGroup | Anticipation | EmbellishedSuspension) {
-        return (Verdict::Explained, Resolved::Unjudged);
-    }
-    let Some((slice, index)) = line.next_at else { return (Verdict::Explained, Resolved::Unjudged) };
-    if slice > context.index {
-        return (Verdict::NotYetShown, Resolved::Pending);
-    }
-    let next = context.slices[slice].notes[index];
-    let is_ninth = is_ninth(context.chord, next.tpc);
-    let verdict = match moved_to(context, line, (slice, &next), is_ninth) {
-        (Verdict::NoKind(_), _) => {
-            (Verdict::NoKind(NoKind::Resolution(kind, (slice as u32, index as u32))), Resolved::NoKind)
-        }
-        (Verdict::Explained, Resolved::ToNonchord) if !names_figure(context, (onset, line), kind, &next) => {
-            if fires::is_on() {
-                fires::print("resolve_figure", context.slice.start, context.slice.start, None);
-            }
-            (Verdict::NoKind(NoKind::Figure(kind, (slice as u32, index as u32))), Resolved::NoKind)
-        }
-        verdict => verdict,
-    };
-    if is_ninth
-        && fires::is_on()
-        && !matches!(moved_to(context, line, (slice, &next), false).0, Verdict::Explained)
-    {
-        fires::print("ninth", context.slice.start, context.slice.start, None);
-    }
-    verdict
+    !matches!(kind, PedalPoint | NeighborGroup | Anticipation | EmbellishedSuspension)
+        && line.next_at.is_some_and(|(slice, _)| slice > context.index)
 }
 
-/// Judges a nonchord tone by the note it moves to, struck at slice `slice`, which is a member of the chord or
-/// its ninth where `is_ninth`, or else a member or outside it.
-fn moved_to(
-    context: &ChordSliceContext,
-    line: &NoteLine,
-    (slice, next): (usize, &SliceNote),
-    is_ninth: bool,
-) -> (Verdict, Resolved) {
-    let is_member = is_ninth || context.chord.member_index_enharmonic(next.tpc).is_some();
-    if !matches!(motion(&line.note(), next), Motion::Leap(_)) {
-        return match (is_member, is_member || is_embellishing(context.slices, slice, next)) {
-            (true, _) => (Verdict::Explained, Resolved::Member),
-            (false, true) => (Verdict::Explained, Resolved::ToNonchord),
-            (false, false) => (Verdict::NoKind(NoKind::Leaving), Resolved::NoKind),
-        };
-    }
-    match (is_member, line.after_next_at) {
-        (true, _) => (Verdict::Explained, Resolved::Member),
-        (false, Some((later, _))) if later > context.index => (Verdict::NotYetShown, Resolved::Pending),
-        (false, Some(_)) if line.comes_back_by_step() => (Verdict::Explained, Resolved::LeapBack),
-        (false, None) if line.goes_on_beyond() => (Verdict::NotYetShown, Resolved::Pending),
-        _ => (Verdict::NoKind(NoKind::Leaving), Resolved::NoKind),
-    }
-}
-
-/// Reports whether a nonchord tone of `kind` that moves by step, while the chord goes on, to a note outside the
-/// chord, a nonchord tone of a kind its own line shows, may do so. An accented tone, struck
-/// on a beat stronger than the note it moves to, or held into the chord on one, may not: the complete harmony
-/// "might appear only when the embellishment resolves to the chord tone" (Burstein and Straus 2016, p. 285). A passing tone may, whatever
-/// beat it falls on: "the two tones it connects ... might be NCTs themselves" (Kostka, Payne and Almén 2023,
-/// p. 187), as two passing tones fill a fourth. An unaccented one may, the note it moves to judged in its turn, as
-/// the decision on the note a nonchord tone moves to has it (docs/design/listener-state.md, "Contradicts the chord
-/// by where it goes"); Condit-Schultz et al.'s rule that "a decorative tone cannot decorate another decorative
-/// tone" (2018, p. 69) is a convention of the chorales, as their rules 2–3 are. Any tone may where the notes struck
-/// with it state no chord (`states_no_chord`): there the harmony is implied and never stated, so no complete harmony
-/// waits on the tone's resolution, and "NCT analyses based on melodies alone are arbitrary" (KPA p. 213).
-fn names_figure(
-    context: &ChordSliceContext,
-    (onset, line): (usize, &NoteLine),
-    kind: NonchordKind,
-    next: &SliceNote,
-) -> bool {
-    if states_no_chord(context.slices, onset) {
-        return true;
-    }
-    let level = match line.held {
-        true => context.slices[context.start].metric_level,
-        false => line.note().onset_level,
-    };
-    let accented = level >= 2 && level > next.onset_level;
-    kind == NonchordKind::PassingTone || !accented
-}
-
-/// Reports whether the note a nonchord tone moves to, struck at slice `at`, is a nonchord tone itself, of a kind
-/// its own line shows, which is judged in its turn.
-fn is_embellishing(slices: &[Slice], at: usize, next: &SliceNote) -> bool {
-    NoteLine::of(slices, at, next).kind(false, false).is_some()
+/// Returns the verdict on a note whose line makes a nonchord tone of a kind, given whether it is pending (`is_pending`).
+fn of_kind(is_pending: bool) -> Verdict {
+    if is_pending { Verdict::NotYetShown } else { Verdict::Explained }
 }
 
 /// Reports whether a note struck at slice `onset` goes on a pitch class that its line has sounded since an earlier

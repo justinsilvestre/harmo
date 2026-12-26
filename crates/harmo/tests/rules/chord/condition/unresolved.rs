@@ -170,8 +170,8 @@ fn a_nonchord_tone_that_moves_to_a_note_of_no_kind_rules_the_chord_out() {
 }
 
 #[test]
-fn an_escape_tone_that_leaps_to_another_note_outside_the_chord_rules_it_out() {
-    assert_eq!(heard_over_line(&[("A", 69), ("F", 65), ("E", 64)]), Err(Ruled::NoKind));
+fn an_escape_tone_that_leaps_to_another_nonchord_tone_leaves_the_chord_going_on() {
+    assert!(heard_over_line(&[("A", 69), ("F", 65), ("E", 64)]).is_ok());
 }
 
 #[test]

@@ -10,7 +10,7 @@ use crate::engine::ruleset::RuleSet;
 use crate::heard::Heard;
 use crate::pitch::{Tpc, pitch_class};
 use crate::rules::chord::condition::hear;
-use crate::rules::chord::condition::record::{self, Event, Resolved, Why};
+use crate::rules::chord::condition::record::{self, Event, Why};
 use crate::score::slicing::Slice;
 use crate::theory::chord::{Chord, Quality};
 use std::collections::BTreeMap;
@@ -133,20 +133,14 @@ fn notes(slices: &[Slice], start: usize, events: &[Event]) -> Vec<String> {
 }
 
 fn why_name(why: Why) -> String {
-    let resolved = |r: Resolved| match r {
-        Resolved::ToNonchord => "+to-nct",
-        Resolved::LeapBack => "+leap-back",
-        Resolved::Pending => "?",
-        Resolved::NoKind => "+nokind",
-        Resolved::Unjudged | Resolved::Member => "",
-    };
+    let pending = |is_pending: bool| if is_pending { "?" } else { "" };
     match why {
         Why::PedalBass => "pedal".to_string(),
         Why::UpperPedal => "upper-pedal".to_string(),
-        Why::Kind(kind, r) => format!("{}{}", kind.name(), resolved(r)),
+        Why::Kind { kind, is_pending } => format!("{}{}", kind.name(), pending(is_pending)),
         Why::FreeAnticipation => "free-anticipation".to_string(),
         Why::ImpliedVoice => "implied-voice".to_string(),
-        Why::AfterRest(r) => format!("appoggiatura-after-rest{}", resolved(r)),
+        Why::AfterRest { is_pending } => format!("appoggiatura-after-rest{}", pending(is_pending)),
         Why::LineStops => "line-stops".to_string(),
         Why::NotShown => "not-shown".to_string(),
         Why::Ninth => "ninth".to_string(),

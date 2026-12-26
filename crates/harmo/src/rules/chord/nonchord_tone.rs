@@ -106,8 +106,6 @@ pub struct NoteLine {
     following: Vec<SliceNote>,
     /// Where the first of `following` is struck: its slice and its place among the slice's notes.
     pub next_at: Option<(usize, usize)>,
-    /// Where the second of `following` is struck.
-    pub after_next_at: Option<(usize, usize)>,
     /// What ends `following`: silence, or the look-ahead.
     end: Motion,
 }
@@ -134,7 +132,6 @@ impl NoteLine {
             before_previous: before_previous.map(|(_, p)| p),
             following,
             next_at: positions.first().copied(),
-            after_next_at: positions.get(1).copied(),
             end,
         }
     }

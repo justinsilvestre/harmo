@@ -21,14 +21,14 @@ pub enum Why {
     /// A bass, or a note above it, heard as a pedal because its pitch class sounded in a whole triad earlier in
     /// its line (`is_upper_pedal`).
     UpperPedal,
-    /// The kind its line shows, with how the note it moves to was judged.
-    Kind(crate::rules::chord::nonchord_tone::NonchordKind, Resolved),
+    /// The kind its line shows, and whether its line had yet to move on.
+    Kind { kind: crate::rules::chord::nonchord_tone::NonchordKind, is_pending: bool },
     /// Approached and left by leap: a free anticipation, awaiting the next chord.
     FreeAnticipation,
     /// Approached and left by leap, and resolved by step in the voice its line implies.
     ImpliedVoice,
-    /// Entered after silence and left by step: an appoggiatura after a rest, with how the note it moves to was judged.
-    AfterRest(Resolved),
+    /// Entered after silence and left by step: an appoggiatura after a rest, and whether its line had yet to move on.
+    AfterRest { is_pending: bool },
     /// Its line stops on it while other voices sound on, so it is not left at all.
     LineStops,
     /// Its line is not heard leaving it by the look-ahead, or it sounds to the last slice heard.
@@ -36,23 +36,6 @@ pub enum Why {
     /// The ninth above a seventh chord's root (`is_ninth`).
     Ninth,
     /// It fits no kind.
-    NoKind,
-}
-
-/// How the note a nonchord tone moves to was judged (`unresolved::resolution`).
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Resolved {
-    /// No next note is judged: the kind needs none, or the line moves on after the chord.
-    Unjudged,
-    /// A member of the chord, or its ninth.
-    Member,
-    /// A note outside the chord that is a nonchord tone of a kind its own line shows.
-    ToNonchord,
-    /// A note outside the chord reached by leap, the line coming back by step on the note after.
-    LeapBack,
-    /// Not yet heard.
-    Pending,
-    /// Of no kind: the chord is ruled out.
     NoKind,
 }
 
