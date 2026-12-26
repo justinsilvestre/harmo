@@ -108,7 +108,7 @@ These figures cannot say how good the cadences are. The experts leave out real c
 
 AugmentedNet, a neural network trained for the same task, gives one label for each moment and reports how often it is exactly the expert's. harmo is meant to offer several readings of a moment, so for this comparison alone we take the one it lists first at the end of the piece. We do not claim that reading is the one to prefer.
 
-Counted the way AugmentedNet counts, on the six collections it reports, harmo's first reading is exactly the expert's label for {}% of the music, against AugmentedNet's {}%. On all {} test pieces it is {}%. Some of the experts' labels are corrected here; on the labels as published, harmo's figure is {}% (from a fixed run on {}). On the key alone AugmentedNet is ahead, {}% to {}%. Overall the two are about level.
+Counted the way AugmentedNet counts, on the six collections it reports, harmo's first reading is exactly the expert's label for {}% of the music, against AugmentedNet's {}%. On all {} test pieces it is {}%. Some of the experts' labels are corrected here. On the labels as published, on which AugmentedNet was scored, harmo's figure is {}% (from a fixed run on {}), and the two are about level. On the key alone AugmentedNet is ahead, {}% to {}%.
 
 | Collection | harmo, whole label | AugmentedNet, whole label | harmo, key alone | AugmentedNet, key alone |
 |---|---:|---:|---:|---:|

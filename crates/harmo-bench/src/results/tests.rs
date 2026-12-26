@@ -106,7 +106,9 @@ fn states_the_six_collections_figures_and_the_published_labels_figure() {
     assert!(text.contains(
         "for 47.6% of the music, against AugmentedNet's 46.4%. On all 60 test pieces it is 48.6%."
     ));
-    assert!(text.contains("harmo's figure is 45.6% (from a fixed run on 24 December 2026)"));
+    assert!(text.contains(
+        "harmo's figure is 47.1% (from a fixed run on 26 December 2026), and the two are about level."
+    ));
     assert!(text.contains("AugmentedNet is ahead, 82.9% to 77.3%"));
 }
 
@@ -165,7 +167,12 @@ fn refuses_to_say_labels_are_corrected_when_the_figure_does_not_rise() {
 
 #[test]
 fn refuses_to_call_the_systems_level_when_they_differ_by_more_than_the_corrections() {
-    assert!(fails(|f| f.six.harmo[0] = 49.0));
+    assert!(fails(|f| f.six.augmentednet = Some([44.0, 82.9])));
+}
+
+#[test]
+fn refuses_the_run_on_the_published_labels_when_the_engine_has_moved_on() {
+    assert!(fails(|f| f.six.harmo[0] = 52.0));
 }
 
 #[test]

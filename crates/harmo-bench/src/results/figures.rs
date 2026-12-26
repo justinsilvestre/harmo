@@ -19,12 +19,14 @@ const WHOLE_LABEL: usize = 5;
 
 /// How often the first reading listed is exactly the whole expert label on the six collections AugmentedNet reports,
 /// counted as it counts them, in percent, on the labels as published rather than as corrected here. It comes from a
-/// separate run made on this date, because the bench no longer holds the published labels.
-pub const PUBLISHED_LABELS_FIGURE: f64 = 45.6;
+/// separate run made on this date, because the bench no longer holds the published labels
+/// (`tools/prepare_corpus.py --data DIR --no-corrections` writes them).
+pub const PUBLISHED_LABELS_FIGURE: f64 = 47.1;
 /// The same figure on the corrected labels in that run. Its difference from the one above is how far the label
-/// corrections alone move the figure, which "about level" may not be stricter than.
-const CORRECTED_LABELS_FIGURE: f64 = 47.6;
-pub const PUBLISHED_LABELS_DATE: &str = "24 December 2026";
+/// corrections alone move the figure, which "about level" may not be stricter than. Once the figure on the corrected labels
+/// has moved from it by as much, the run no longer speaks for the engine and is made again.
+const CORRECTED_LABELS_FIGURE: f64 = 49.1;
+pub const PUBLISHED_LABELS_DATE: &str = "26 December 2026";
 
 /// The smallest unexplained share of the readings offered that "some are doubtful" may describe.
 const SOME_DOUBTFUL: f64 = 10.0;
@@ -269,9 +271,15 @@ impl Figures {
             ),
             (
                 self.six.augmentednet.is_some_and(|a| {
-                    (self.six.harmo[0] - a[0]).abs() <= CORRECTED_LABELS_FIGURE - PUBLISHED_LABELS_FIGURE
+                    (PUBLISHED_LABELS_FIGURE - a[0]).abs()
+                        <= CORRECTED_LABELS_FIGURE - PUBLISHED_LABELS_FIGURE
                 }),
-                "\"the two are about level overall\": they differ by more than the label corrections do",
+                "\"the two are about level\": on the published labels they differ by more than the label corrections do",
+            ),
+            (
+                (self.six.harmo[0] - CORRECTED_LABELS_FIGURE).abs()
+                    <= CORRECTED_LABELS_FIGURE - PUBLISHED_LABELS_FIGURE,
+                "\"on the labels as published\": the fixed run is out of date, so make it again",
             ),
         ];
         let failed: Vec<&str> = claims.iter().filter(|(holds, _)| !holds).map(|(_, why)| *why).collect();
