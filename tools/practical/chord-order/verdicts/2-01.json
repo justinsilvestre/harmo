@@ -1,0 +1,745 @@
+[
+ {
+  "name": "D011",
+  "hearing": "V7 in E-flat prolonged; G is a neighbor to A-flat in a chromatic lead-in",
+  "readings": {
+   "a": [
+    "wrong",
+    "E natural is only chromatic; nothing of D minor"
+   ],
+   "b": [
+    "wrong",
+    "G is a neighbor between two A-flats inside B-flat 7"
+   ],
+   "c": [
+    "wrong",
+    "no F minor harmony; the run belongs to B-flat 7 going to E-flat"
+   ],
+   "d": [
+    "wrong",
+    "no D minor; G is a neighbor in B-flat 7"
+   ]
+  },
+  "best": []
+ },
+ {
+  "name": "D008",
+  "hearing": "sequence by fifths in two voices: ii to V in E-flat, A-flat and E-flat passing",
+  "readings": {
+   "a": [
+    "less usual",
+    "F minor is right, but A-flat and the move to B-flat and E-flat point to E-flat major"
+   ],
+   "b": [
+    "less usual",
+    "F, A-flat, then B-flat and D fit one V7, but the sequence changes chord each quarter"
+   ],
+   "c": [
+    "good",
+    "F and A-flat on the beat, going to B-flat with D"
+   ],
+   "d": [
+    "less usual",
+    "A-flat and E-flat sound, but as passing sixteenths"
+   ],
+   "e": [
+    "less usual",
+    "F and A-flat fit and lead to E-flat, but D comes only with the next chord"
+   ]
+  },
+  "best": [
+   "c"
+  ]
+ },
+ {
+  "name": "D076",
+  "hearing": "cadence on G: suspended G resolves to F# over C and A, E ornamental, turning to G major",
+  "readings": {
+   "a": [
+    "less usual",
+    "A, C and E fit, but F# is the resolution and the leading tone"
+   ],
+   "b": [
+    "good",
+    "F# A C and E over C, resolving to G with B natural"
+   ],
+   "c": [
+    "wrong",
+    "no B-flat; G has just resolved to F#"
+   ],
+   "d": [
+    "good",
+    "F# A C and raised E over C in a G minor passage"
+   ],
+   "e": [
+    "less usual",
+    "A, C and E fit, but it passes over F#, the leading tone"
+   ]
+  },
+  "best": [
+   "b",
+   "d"
+  ]
+ },
+ {
+  "name": "D118",
+  "hearing": "octave scale descending from F to E in A minor, under a trill on A and B; A is a passing tonic",
+  "readings": {
+   "a": [
+    "wrong",
+    "no D or F in force; A is the step of the scale"
+   ],
+   "b": [
+    "good",
+    "A in octaves with A above, B a trill note, in A minor"
+   ],
+   "c": [
+    "less usual",
+    "A and B sound and F is near, but B is only the trill note"
+   ],
+   "d": [
+    "wrong",
+    "F is natural all around"
+   ]
+  },
+  "best": [
+   "b"
+  ]
+ },
+ {
+  "name": "D107",
+  "hearing": "dominant over A in G major, going to I6",
+  "readings": {
+   "a": [
+    "less usual",
+    "A and C sound, but F# in the measure before makes it a dominant"
+   ],
+   "b": [
+    "wrong",
+    "G major is plain, with F# just heard"
+   ],
+   "c": [
+    "good",
+    "A, C and F# with D above, going to I6"
+   ],
+   "d": [
+    "good",
+    "F# A C over A, going to G over B"
+   ]
+  },
+  "best": [
+   "c",
+   "d"
+  ]
+ },
+ {
+  "name": "D048",
+  "hearing": "cadential 64 in A minor, F suspended, then E major and A",
+  "readings": {
+   "a": [
+    "good",
+    "E in the bass, the 64 decorating the E major chord that follows"
+   ],
+   "b": [
+    "less usual",
+    "the notes A C E over E fit, but the cadence is to A"
+   ],
+   "c": [
+    "good",
+    "64 over E resolves to E G# B, going to A as V of D minor"
+   ],
+   "d": [
+    "good",
+    "A C E over E, then E G# B and A"
+   ],
+   "e": [
+    "wrong",
+    "bass is E, with A and C; F is a held suspension"
+   ]
+  },
+  "best": [
+   "d"
+  ]
+ },
+ {
+  "name": "D167",
+  "hearing": "C minor 64 over a G pedal between dominant chords, A-flat a neighbor to G",
+  "readings": {
+   "a": [
+    "good",
+    "C and E-flat over the G pedal, as mixture in C major"
+   ],
+   "b": [
+    "good",
+    "C and E-flat over the G pedal, going to G B D"
+   ],
+   "c": [
+    "wrong",
+    "no F minor; the G pedal is the dominant of C"
+   ],
+   "d": [
+    "less usual",
+    "A-flat C E-flat sound, but G is a pedal and A-flat returns throughout as a neighbor"
+   ]
+  },
+  "best": [
+   "b"
+  ]
+ },
+ {
+  "name": "D077",
+  "hearing": "I6 in E-flat",
+  "readings": {
+   "a": [
+    "wrong",
+    "no D in the chord; it only passes in the scales"
+   ],
+   "b": [
+    "wrong",
+    "G, E-flat and B-flat sound over G"
+   ],
+   "c": [
+    "good",
+    "G E-flat B-flat over G"
+   ]
+  },
+  "best": [
+   "c"
+  ]
+ },
+ {
+  "name": "D172",
+  "hearing": "A7 over C#, V65 of D, held through the rest",
+  "readings": {
+   "a": [
+    "wrong",
+    "G natural, in two octaves, denies A major as tonic"
+   ],
+   "b": [
+    "less usual",
+    "all four notes fit and E minor follows, but it is the V65 of D"
+   ],
+   "c": [
+    "less usual",
+    "C# E G fit in D major, but the root A sounds"
+   ],
+   "d": [
+    "less usual",
+    "A C# E over C# fit, but it leaves out the prominent G"
+   ]
+  },
+  "best": []
+ },
+ {
+  "name": "D102",
+  "hearing": "I in F with B-flat and E suspended over the F bass",
+  "readings": {
+   "a": [
+    "less usual",
+    "B-flat, E and C belong to the dominant, but the bass has reached F"
+   ],
+   "b": [
+    "good",
+    "bass F, with B-flat and E resolving to A and F"
+   ],
+   "c": [
+    "wrong",
+    "E is a suspension going to F, not a chord seventh, and B-flat stands for A"
+   ]
+  },
+  "best": [
+   "b"
+  ]
+ },
+ {
+  "name": "D099",
+  "hearing": "dominant (B D F) in C over a suspended C that falls to B; C5 passing",
+  "readings": {
+   "a": [
+    "wrong",
+    "D, F and B sound, no A or E"
+   ],
+   "b": [
+    "less usual",
+    "C bass with D and F falling to B fits a ii2, but B is on the beat and A is absent"
+   ],
+   "c": [
+    "wrong",
+    "that is the chord of the measure before; now B and D"
+   ]
+  },
+  "best": []
+ },
+ {
+  "name": "D068",
+  "hearing": "B D F, then G, over B, as dominant of C",
+  "readings": {
+   "a": [
+    "less usual",
+    "G comes only in the next measure and F belongs to the chord"
+   ],
+   "b": [
+    "good",
+    "B D F over B, going to C"
+   ],
+   "c": [
+    "less usual",
+    "the notes fit after A minor, but the chord goes to C"
+   ],
+   "d": [
+    "less usual",
+    "goes to C, VI of E minor, but A is only a passing note"
+   ],
+   "e": [
+    "less usual",
+    "resolves to C, but A is only a passing note"
+   ]
+  },
+  "best": [
+   "b"
+  ]
+ },
+ {
+  "name": "D142",
+  "hearing": "viio7 of F# major over an F# pedal",
+  "readings": {
+   "a": [
+    "wrong",
+    "E# and G# do not fit B D F#"
+   ],
+   "b": [
+    "less usual",
+    "right chord, but the tonic chords around it have A#"
+   ],
+   "c": [
+    "less usual",
+    "right chord, but F# is a major chord and the local tonic here"
+   ],
+   "d": [
+    "good",
+    "E# G# B D over the pedal, going to F# major"
+   ]
+  },
+  "best": [
+   "d"
+  ]
+ },
+ {
+  "name": "D028",
+  "hearing": "V in C minor, G in octaves after G and B",
+  "readings": {
+   "a": [
+    "wrong",
+    "B natural has just sounded; B-flat comes only in the next measure"
+   ],
+   "b": [
+    "good",
+    "G with B after the augmented sixth on A-flat"
+   ],
+   "c": [
+    "wrong",
+    "B natural, no E-flat or D-flat"
+   ]
+  },
+  "best": [
+   "b"
+  ]
+ },
+ {
+  "name": "D178",
+  "hearing": "V65 in C, A a trill note",
+  "readings": {
+   "a": [
+    "wrong",
+    "F natural and the return to C exclude G major"
+   ],
+   "b": [
+    "good",
+    "B in the bass with G and F, going to C"
+   ],
+   "c": [
+    "less usual",
+    "B, F and A sound, but A is the upper note of the trill on G"
+   ],
+   "d": [
+    "wrong",
+    "bass is B, not A"
+   ]
+  },
+  "best": [
+   "b"
+  ]
+ },
+ {
+  "name": "D179",
+  "hearing": "D7 over F#, dominant of G in a sequence by fifths",
+  "readings": {
+   "a": [
+    "good",
+    "F# and C with A following, going to G"
+   ],
+   "b": [
+    "wrong",
+    "the bass has moved from G to F#"
+   ],
+   "c": [
+    "wrong",
+    "the bass has moved from G to F#"
+   ],
+   "d": [
+    "less usual",
+    "right chord, but G takes F natural at once and is not a key"
+   ],
+   "e": [
+    "wrong",
+    "the bass has moved from G to F#"
+   ]
+  },
+  "best": [
+   "a"
+  ]
+ },
+ {
+  "name": "D061",
+  "hearing": "cadential 64 in E-flat, C and D ornamental",
+  "readings": {
+   "a": [
+    "wrong",
+    "D only passes between C and C"
+   ],
+   "b": [
+    "good",
+    "the 64 over B-flat decorates the V7 on the next beat"
+   ],
+   "c": [
+    "good",
+    "G and B-flat over B-flat, before V7"
+   ],
+   "d": [
+    "wrong",
+    "D is an ornamental note; the chord is the tonic 64"
+   ]
+  },
+  "best": [
+   "c"
+  ]
+ },
+ {
+  "name": "D128",
+  "hearing": "D major chord over A (perhaps with C) as dominant of G minor",
+  "readings": {
+   "a": [
+    "wrong",
+    "F natural before and G minor after exclude D major as key"
+   ],
+   "b": [
+    "good",
+    "A and F# going to G minor"
+   ],
+   "c": [
+    "wrong",
+    "it goes to G minor, which is not VII of A minor"
+   ],
+   "d": [
+    "less usual",
+    "a dominant of G, but the goal is G minor, not V of C"
+   ],
+   "e": [
+    "less usual",
+    "F# A with the C before fit, but B-flat follows, so the key is minor"
+   ]
+  },
+  "best": [
+   "b"
+  ]
+ },
+ {
+  "name": "D035",
+  "hearing": "dominant in G minor over A, B-flat an appoggiatura",
+  "readings": {
+   "a": [
+    "less usual",
+    "A and C sound, but F# on the last beat makes it a dominant"
+   ],
+   "b": [
+    "good",
+    "A C with F# following, going to G minor"
+   ],
+   "c": [
+    "good",
+    "A C F# and D, going to G minor"
+   ],
+   "d": [
+    "wrong",
+    "B-flat resolves to A over A and C"
+   ]
+  },
+  "best": [
+   "b",
+   "c"
+  ]
+ },
+ {
+  "name": "D024",
+  "hearing": "G major over B, V6 of C minor, in G minor",
+  "readings": {
+   "a": [
+    "less usual",
+    "right chord and bass, but it acts as the dominant of C minor"
+   ],
+   "b": [
+    "less usual",
+    "G B D and the next F fit, but the key is G minor and C is minor"
+   ],
+   "c": [
+    "wrong",
+    "the bass is B natural"
+   ]
+  },
+  "best": []
+ },
+ {
+  "name": "D071",
+  "hearing": "IV64 over the C pedal in C",
+  "readings": {
+   "a": [
+    "less usual",
+    "A and F as neighbors over a held tonic, but they last two beats"
+   ],
+   "b": [
+    "wrong",
+    "F, not E or G"
+   ],
+   "c": [
+    "good",
+    "F and A over held C"
+   ]
+  },
+  "best": [
+   "c"
+  ]
+ },
+ {
+  "name": "D104",
+  "hearing": "octaves in C# minor reaching D#, part of a dominant diminished chord",
+  "readings": {
+   "a": [
+    "good",
+    "D# answers C#; D# F# A B# follows"
+   ],
+   "b": [
+    "less usual",
+    "D# with F# and A following, but B# completes a dominant"
+   ],
+   "c": [
+    "wrong",
+    "A is natural"
+   ],
+   "d": [
+    "wrong",
+    "B# and C# minor all around, not E major"
+   ]
+  },
+  "best": [
+   "a"
+  ]
+ },
+ {
+  "name": "D162",
+  "hearing": "V in D after a 4-3 suspension, F# passing between E and G",
+  "readings": {
+   "a": [
+    "wrong",
+    "D has resolved to C#"
+   ],
+   "b": [
+    "less usual",
+    "A C# F# sound, but F# passes from E to G"
+   ],
+   "c": [
+    "good",
+    "A and C# with E just before"
+   ],
+   "d": [
+    "wrong",
+    "D was a suspension and is gone"
+   ]
+  },
+  "best": [
+   "c"
+  ]
+ },
+ {
+  "name": "D160",
+  "hearing": "A-flat chord with F# leading up to G, going to the tonic 64 in E-flat",
+  "readings": {
+   "a": [
+    "good",
+    "A-flat C E-flat over A-flat, F# a chromatic leading note to G"
+   ],
+   "b": [
+    "less usual",
+    "the notes fit exactly, but the key is E-flat and it goes to the E-flat 64"
+   ],
+   "c": [
+    "wrong",
+    "F#, not G, in the chord"
+   ]
+  },
+  "best": [
+   "a"
+  ]
+ },
+ {
+  "name": "D145",
+  "hearing": "D F A-flat with C over D, between C minor and the return to E-flat",
+  "readings": {
+   "a": [
+    "good",
+    "D and A-flat with F following, C on top, after C minor"
+   ],
+   "b": [
+    "wrong",
+    "G and B have moved to A-flat and C"
+   ],
+   "c": [
+    "wrong",
+    "G and B have moved to A-flat and C"
+   ],
+   "d": [
+    "less usual",
+    "D F A-flat fit, but B has moved to C, which is held on"
+   ],
+   "e": [
+    "wrong",
+    "A-flat and C sound, no G or B"
+   ]
+  },
+  "best": [
+   "a"
+  ]
+ },
+ {
+  "name": "D027",
+  "hearing": "i in D minor, C# a passing note in the scale",
+  "readings": {
+   "a": [
+    "wrong",
+    "C# in a D minor run over D and F"
+   ],
+   "b": [
+    "wrong",
+    "F natural; the chord is D minor"
+   ],
+   "c": [
+    "wrong",
+    "F natural; B is a passing note"
+   ],
+   "d": [
+    "wrong",
+    "C# in a D minor run over D and F"
+   ],
+   "e": [
+    "wrong",
+    "C# denies C major; B is a passing note"
+   ]
+  },
+  "best": []
+ },
+ {
+  "name": "D173",
+  "hearing": "C alone, with B as neighbor, left over from the F major chord as its fifth",
+  "readings": {
+   "a": [
+    "wrong",
+    "no E-flat or G; C is heard within F major"
+   ],
+   "b": [
+    "wrong",
+    "E-flat comes only later, and there with A-flat"
+   ],
+   "c": [
+    "good",
+    "C remains as the fifth of the F major tune"
+   ],
+   "d": [
+    "less usual",
+    "C held from F A C, but the tune is in F by now"
+   ],
+   "e": [
+    "wrong",
+    "B is only the neighbor of C"
+   ]
+  },
+  "best": [
+   "c"
+  ]
+ },
+ {
+  "name": "D146",
+  "hearing": "I in A-flat",
+  "readings": {
+   "a": [
+    "wrong",
+    "no F in the chord; F comes with the next one"
+   ],
+   "b": [
+    "good",
+    "A-flat and C over A-flat after the dominant"
+   ],
+   "c": [
+    "wrong",
+    "no D-flat or F at the moment"
+   ]
+  },
+  "best": [
+   "b"
+  ]
+ },
+ {
+  "name": "D170",
+  "hearing": "IV6 in F",
+  "readings": {
+   "a": [
+    "wrong",
+    "B-flat and D over D"
+   ],
+   "b": [
+    "good",
+    "D in the bass with B-flat and F"
+   ],
+   "c": [
+    "wrong",
+    "E-flat has moved to D and A to B-flat"
+   ],
+   "d": [
+    "wrong",
+    "B-flat and D, no A or C"
+   ]
+  },
+  "best": [
+   "b"
+  ]
+ },
+ {
+  "name": "D166",
+  "hearing": "cadential 64 in A minor, D# a neighbor",
+  "readings": {
+   "a": [
+    "wrong",
+    "no G# until the dominant that follows"
+   ],
+   "b": [
+    "good",
+    "E bass with C, A and E, before the dominant"
+   ],
+   "c": [
+    "less usual",
+    "A C E is right, but E on the beat is the bass of the figure"
+   ]
+  },
+  "best": [
+   "b"
+  ]
+ }
+]

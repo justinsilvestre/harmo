@@ -201,13 +201,18 @@ function costSentences(input: ExplanationInput): Sentence[] {
         : `Against ${readingName(reading)}: ${against.join("; ")}. In all, ${all}.`;
     return [{ text, sources: order.map((s) => sources([offer], s.comparison)[0]!), notes: [] }];
   });
-  return [opening, ...keySentences(input), ...told];
+  const around: Sentence = {
+    text: "The notes around the moment count on average over this part of the beat, the beat, and the half bar, or the bar where it has two or three beats, since its chord may last as long as any of these.",
+    sources: sources(every, LEAST_COST),
+    notes: [],
+  };
+  return [opening, around, ...keySentences(input), ...told];
 }
 
 /** How many of the readings are told what speaks against them. */
 const TOLD = 3;
 
-/** What speaks against a reading besides the notes outside its chord on the beat, each in a few words. */
+/** What speaks against a reading besides the other notes outside its chord on the beat, each in a few words. */
 function againstWords(offer: Offer, cost: WholeCost): string[] {
   const unconvincing = (found(offer, NONCHORD_TONES)?.outside ?? []).map(noteWords);
   const complete = found(offer, COMPLETE);
@@ -218,8 +223,14 @@ function againstWords(offer: Offer, cost: WholeCost): string[] {
   const isUnstable = (sixFour?.is_six_four && !sixFour.is_pedal) || sixFour?.is_apparent_six_three;
   const essential = found(offer, ESSENTIAL_NOTES);
   const bass = found(offer, BASS);
+  const ornamental = (found(offer, CHORD_TONES)?.ornamental ?? []).map(noteWords);
   const plural = (notes: string[], one: string, more: string) => (notes.length === 1 ? one : more);
   return [
+    ...(ornamental.length
+      ? [
+          `${listWords(ornamental)} ${plural(ornamental, "is", "are")} outside the chord but ${plural(ornamental, "moves", "move")} on by step to a note of it, so ${plural(ornamental, "it counts", "they count")} for less than another note would`,
+        ]
+      : []),
     ...(unconvincing.length
       ? [
           `${listWords(unconvincing)} ${plural(unconvincing, "sounds", "sound")} at the start of the beat outside the chord and ${plural(unconvincing, "does", "do")} not each time move straight on by step`,
@@ -243,13 +254,13 @@ function againstWords(offer: Offer, cost: WholeCost): string[] {
         ]),
     ...(cost.around > 0
       ? [
-          `around the moment, the chord leaves ${decimal(cost.around)} ${cost.around === 1 ? "note" : "notes"} unexplained, on average over this part of the beat, the beat, and the half bar (the bar where it has two or three beats)`,
+          `the chord leaves ${decimal(cost.around)} ${cost.around === 1 ? "note" : "notes"} around the moment unexplained`,
         ]
       : []),
-    ...(cost.key > 0.05 ? ["its key is not the one that fits the music heard best"] : []),
+    ...(cost.key > 0.05 ? ["another key fits the music heard better"] : []),
     ...(cost.steps > 0
       ? [
-          `the chord lies ${NUMBERS[cost.steps - 1] ?? cost.steps} ${cost.steps === 1 ? "step" : "steps"} from the tonic of the key that fits the music heard best`,
+          `the chord lies ${NUMBERS[cost.steps - 1] ?? cost.steps} ${cost.steps === 1 ? "step" : "steps"} from the tonic of the likeliest key`,
         ]
       : []),
   ];
