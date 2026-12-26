@@ -440,11 +440,18 @@ The readings offered at a moment are ranked, the likeliest first. The search dec
 
 ### What speaks against a reading is added up
 
-No source says that one of these considerations comes before the others. In Temperley's model "each ornamental dissonance carries a small penalty and these are summed" (2001, p. 161), and so are the scores of all the rules (p. 156). So the sum counts whatever the listener has to accept without support from the notes, at the prices by which readings are [left out as too costly](#the-readings-too-costly-to-offer):
+A reading such as "I in B♭" answers two questions: which chord sounds, and which key the music is in. Each reading therefore keeps **two amounts**, what speaks against its chord and what speaks against its key, and `harmo explain` gives both and says which of them decided. To believe the reading we must accept both answers, so their sum ranks it.
+
+**What the sources say of adding up.** Temperley splits Roman numeral analysis "into two problems: root-finding and key-finding" (2001, p. 138), and adds up within each.
+- **For the chord:** "each ornamental dissonance carries a small penalty and these are summed" (p. 161), and an analysis is scored "by evaluating each segment of the analysis, and summing their scores" (p. 156). Both pages are about finding roots, and say nothing of keys.
+- **For the key:** his key model adds log probabilities (2007, pp. 83–90).
+- **Adding the two amounts to each other is our own step.** He solves the two problems one after the other.
+
+These are the prices, those by which readings are [left out as too costly](#the-readings-too-costly-to-offer):
 
 | what speaks against a reading | price |
 |---|---|
-| each note outside its chord on the beat, and one more where its seventh chord isn't borne out (1) | a note, ln 12 |
+| **against the chord:** each note outside it on the beat, and one more where its seventh chord isn't borne out (1) | a note, ln 12 |
 | instead, a note outside its chord on the beat that each time moves on by step to a member of the chord | ln 4 |
 | each of those notes that is strong and doesn't move on by step (3) | a note |
 | each member of the chord that doesn't sound on the beat (4) | a note |
@@ -452,18 +459,24 @@ No source says that one of these considerations comes before the others. In Temp
 | an essential note of the beat left out (6) | a note |
 | another bass than the lowest note at the start of the beat (8) | a note |
 | the notes its chord leaves unexplained around the moment | a note each, on average over the part of the beat, the beat, and the half bar or bar above it |
-| how much less likely its key makes the music than the likeliest key (2) | the difference |
 | each step of its chord from the tonic of the likeliest key | ln 3 |
+| **against the key:** how much less likely it makes the music than the likeliest key (2), without the change back from a key visited | the difference |
 
 *The numbers in brackets are those of the comparisons below.*
 
 - **A note is the unit.** A note that nothing explains has to be named by itself, one of twelve. The other findings have no measure of their own in the sources, so each counts as much as one such note. That is an inference. It isn't fitted: some other prices would do a little better on `tune`, and we didn't take them, since nothing explains them ([what was tried](#what-was-tried-for-the-sum)).
+- **Some notes count more than once.** A strong note outside the chord counts as a note outside it (1), as an unconvincing nonchord tone (3), often as an essential note left out (6), and again among the notes around the moment, which take in those of the beat. A member that doesn't sound counts on the beat (4) and around it. No source says that a note should count so often: the repetition works as a weight on the notes of the beat. Counting each note once over each stretch ranks an acceptable reading first at 76.4% of the music, on the pieces of `tune-order100`, and once more on the beat at 77.8%, against 78.4% with the sum, so we kept it.
 - **An ornament costs less.** A note that steps on to a member of the chord is named by its step, one of four: up or down, by a semitone or a tone. Listeners prefer ornamental notes "closely followed by an event a step or half-step away", though "there is always a preference for considering events as chord-tones" (Temperley 2001, p. 153). So it still speaks a little against the chord.
 - **An inversion costs nothing.** Listeners have no rule "preferring the bass note as root" (Temperley 2001, p. 295), so root position (9) only breaks ties.
 - **How long the chord lasts isn't known at the moment,** and chords of each of these lengths occur, so the notes around count on average over them. This is what lets the rest of the half bar speak for a chord that one note on the beat speaks against. The longest is the unit in which keys are heard too (2): the half bar, or the bar where it has two or three beats. A whole bar of four beats holds the notes of other chords, and a chord of four notes takes in more of those by chance than one of three. In Bach's chorale 201, m. 6, beat 2, B♭, D and F sound alone, yet V⁷ in E♭ came before V, since the bar's other chords hold A♭.
 - **A member that doesn't count as the chord's own on the beat** doesn't count around it either: a seventh that only decorates the triad, or a root that only passes (1).
 - **The steps are counted in the likeliest key,** whichever key the reading names the chord in. How near the chords heard lie to the tonic of each key already counts in the fit of the key (2). Counted again in the reading's own key, it turned V in F into I in C.
+- **The change back from a key visited isn't counted.** The key model charges for every change of key, so a key that the music goes to and comes back from falls short by the cost of two changes, less what speaks for it there. Hearing the moment in that key asks the listener to accept the change into it. The change back comes later, and is no evidence about the chord before it: the cadence in the key visited and its new meaning at home are both "entirely operative" (Caplin, *Cadence*, pp. 121–122). So where a key falls short by more than one change, one change is taken off, down to the cost of one change. In Bach's chorale 309, m. 9, F minor sounds on beat 1, on the way to a close in E♭, and the expert hears ii in E♭. The likeliest key is A♭. After vi in A♭, ii in E♭ now comes before IV⁶₅ in A♭, which has more against its chord. Six places from the early chorales were worked out from the sources without sight of harmo's readings. At five of them the analyst put the same chord in the other key before another chord in the first key, and concluded that the return makes the visit slighter but "isn't evidence about an earlier chord".
 - **A key that comes before another,** because the music has closed in it or is resolving into it (2), counts as fitting no less well than that one.
+
+**The key may choose between chords that the notes leave open. It may not put another chord before one that the notes state in full.** The notes state a chord in full where it takes in every note of the beat and all its own notes sound. A reading that has more against its chord, and leaves one of those notes outside without its standing for a member or stepping on to one, then comes after it, however well its key fits. In Schubert's "Im Dorfe", m. 42, two bars in B♭ major lead to B♭–D–F–G♯. The German sixth in D takes in all four notes, with 5.5 against its chord and 5.6 against its key. I in B♭ leaves out the G♯, with 7.5 against its chord and nothing against its key. The sum alone would put I in B♭ first; the rule puts the German sixth first. Where E and G sound alone, the chord may be C major or E minor, and "in a C major key context, the root is surely more likely to be C" (Temperley 2007, p. 150): there the key decides. A chord stated in full leaves nothing outside, so it never has to wait for another by this rule, and the order stays consistent.
+
+The rule changes the first reading at about 0.2% of the music. At 22 such places, [judged blind](../../tools/practical/separate-questions/plan.txt) by two judges each, the chord stated in full was put ahead in 59% of the verdicts and the reading with the smaller sum in 25%. Where the better chord wasn't stated in full, the sum was put ahead instead, in 59% to 75%. A second trial of eight places, worked out from the sources without sight of harmo's readings, came to nearly the same rule.
 
 The price of a reading here differs from the one by which it may be left out. That one takes the account that suits each reading best, since a reading should go only if no account of it holds up. This one takes the same account of every reading, since they are compared with each other.
 
@@ -478,17 +491,17 @@ The first reading now names the chord of the reconstruction at two more of the t
 | an acceptable reading expected first | 78.0% | 79.2% |
 | among the first two | 85.2% | 86.9% |
 | the chord alone first | 86.0% | 87.2% |
-| the key alone first | 91.4% | 91.7% |
+| the key alone first | 91.4% | 91.6% |
 | doubtful readings expected before the first acceptable one, a moment | 0.43 | 0.32 |
 | an acceptable reading among those preferred | 85.8% | 86.2% |
 | the experts' shared reading among those preferred | 75.6% | 76.3% |
 | doubtful readings among those preferred, a moment | 0.55 | 0.54 |
 
 - The gains of the first five lie beyond chance, and so do those of the last three. Where two experts agree, an acceptable reading is expected first at 86.9% against 84.8%. The cheaper ornaments account for 0.16 points of the first figure (0.11–0.22).
-- **One figure is worse,** in one collection: in the early chorales, an acceptable key among the first three readings, at 96.7% of the music against 96.9%. The third place there more often goes to a second chord in the first key than to the first chord in a second key.
-- **In a blind sample** of 149 places where another reading comes first, two judges each ([plan](../../tools/practical/chord-order/plan.txt)), the new one was found wrong in 21% of the verdicts (15–29) and the one it replaces in 35% (27–44). The judges put the new one ahead in 49% and the old one in 31%.
+- **No figure is worse** in any collection. The first build lost 0.17 points in one: in the early chorales, an acceptable key among the first three readings, at 96.7% of the music against 96.9%. Half of that loss came where the right key falls short by between one and two changes of key, which is a visit there and back. With the change back not counted, the figure is no longer worse beyond chance. A second chord in the first key still sometimes takes the third place from the first chord in a second key.
+- **In a blind sample** of 149 places where another reading comes first, two judges each, taken from the first build ([plan](../../tools/practical/chord-order/plan.txt)), the new one was found wrong in 21% of the verdicts (15–29) and the one it replaces in 35% (27–44). The judges put the new one ahead in 49% and the old one in 31%.
 
-**What remains.** A chord that points away from the key heard so far now loses too easily, since its key and its distance from the tonic both speak against it. In Schubert's "Im Dorfe", m. 42, B♭–D–F–G♯ is a German sixth that leads back to D major. I in B♭ now comes first, though it leaves out the G♯, because the two bars before are in B♭. And a strong note that leans on another is still taken into the chord where a chord can hold it: in Beethoven's variations WoO 76, m. 194, E leans on D over B♭ and G, and vii°⁴₃ still comes before the ii⁶ that both judges hear.
+**What remains.** The chord that the notes state in full isn't always the one heard: in Wolf's "Waldmädchen", m. 131, C–E–G moves to and from G major with an A♯ that only decorates B, and the four notes spell a German sixth in E minor, which now comes first. The key model takes successive half bars as independent, so it sounds surer than it is; at half its price an acceptable key would be among the first three readings more often, but nothing we know gives that number. And a strong note that leans on another is still taken into the chord where a chord can hold it: in Beethoven's variations WoO 76, m. 194, E leans on D over B♭ and G, and vii°⁴₃ still comes before the ii⁶ that both judges hear.
 
 #### What was tried for the sum
 

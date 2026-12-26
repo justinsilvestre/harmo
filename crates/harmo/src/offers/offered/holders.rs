@@ -16,7 +16,7 @@ use crate::offers::offered::by_states::{ByStates, Given, given_by_states};
 use crate::offers::offered::left_behind::withhold;
 use crate::offers::offered::reasons::NotOffered;
 use crate::offers::order::cost::{Affordable, ByCost, Cost, TooCostly, by_cost, costs, margin, reasons};
-use crate::offers::order::{Moment, ordered};
+use crate::offers::order::{Moment, put_in_order};
 use crate::score::slicing::Slice;
 use crate::theory::label::Label;
 
@@ -139,8 +139,8 @@ impl Weighed {
     }
 }
 
-/// Puts the readings chosen in order (`offers::order`) and leaves out those that cost too much to believe beside the cheapest
-/// (`offers::order::cost`), then those in a key left behind (`left_behind`). All is done once the readings are chosen, so that
+/// Leaves out the readings chosen that cost too much to believe beside the cheapest (`offers::order::cost`), then those in a key
+/// left behind (`left_behind`), and puts the others in order (`offers::order`). All is done once the readings are chosen, so that
 /// no score has a part in what is held. Where `tells` is set, returns those left out too, each with the reason.
 fn listed(
     (heard, pool): (&Heard, &OfferPool),
@@ -154,7 +154,7 @@ fn listed(
     let _ordering = crate::engine::unscored::ordering();
     let moment = Moment::of(heard);
     let yardsticks = yardsticks(pool, &chosen);
-    let readings = ordered(&moment, chosen, Given::label).into_iter().map(Weighed::Chosen);
+    let readings = chosen.into_iter().map(Weighed::Chosen);
     let decided = decided_by_cost(&moment, readings.collect(), yardsticks);
     let told = if tells { reasons(&decided, Weighed::label) } else { Vec::new() };
     let of_chosen = |(weighed, reason): (&Weighed, String)| match weighed {
@@ -168,7 +168,9 @@ fn listed(
     for (given, why) in &not_listed {
         trace::offer_not_listed(heard.now(), (given.first(), given.label()), why);
     }
-    (decided.kept.with_reasons(|_, (affordable, ())| affordable), not_listed)
+    let mut kept = decided.kept.with_reasons(|_, (affordable, ())| affordable);
+    put_in_order(&moment, kept.as_mut_slice(), |(given, _)| given.label());
+    (kept, not_listed)
 }
 
 /// The readings that the pool leaves out only since their chord has let go of its root or seventh, each once, besides those

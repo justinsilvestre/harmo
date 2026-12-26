@@ -171,48 +171,122 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
   };
 }
 
+/** What a change of key counts against a reading in the key model: ln(.998 ÷ (.002 ÷ 23)) (`order::cost::margin`). */
+const CHANGE_OF_KEY = Math.log(0.998 / (0.002 / 23));
+
 /**
- * Says that whatever speaks against a reading is added up; how the keys of the readings fit the music heard; and for the first
- * few readings, what speaks against each besides the notes outside its chord, and what everything against it comes to, in
- * unexplained notes.
+ * Says that what speaks against a reading's chord and against its key is added up; how the keys of the readings fit the music
+ * heard; and for the first few readings, what speaks against each, its chord and its key apart, and which of the two puts it
+ * after the reading ranked first.
  */
 function costSentences(input: ExplanationInput): Sentence[] {
   if (!input.offers.some((offer) => found(offer, LEAST_COST)?.cost !== undefined)) return [];
-  const sources = (offers: number[], comparison: string) =>
-    offers.map((offer) => ({ kind: "order" as const, offer, comparison }));
   const every = input.offers.map((_, offer) => offer);
-  const principle = input.principle?.(LEAST_COST, "least_cost");
-  const opening: Sentence = {
-    text: "No single thing decides the order. Whatever speaks against a reading is added up, and the reading with the least against it comes first.",
-    sources: sources(every, LEAST_COST),
-    notes: [],
-    why: principle ? { ...principle, rule: LEAST_COST } : undefined,
+  const cited = (offers: number[], comparison: string) =>
+    offers.map((offer) => ({ kind: "order" as const, offer, comparison }));
+  const because = (about: string): Sentence["why"] => {
+    const principle = input.principle?.(LEAST_COST, about);
+    return principle ? { ...principle, rule: LEAST_COST } : undefined;
   };
+  const opening: Sentence[] = [
+    {
+      text: "Two things can speak against a reading: its chord and its key. Both are given here as amounts, and the reading with the least against it in all comes first.",
+      sources: cited(every, LEAST_COST),
+      notes: [],
+      why: because("two_questions"),
+    },
+    {
+      text: `What speaks against a chord is added up: a note that nothing explains counts ${decimal(Math.log(12))}, and so does a note of the chord that doesn't sound. One note can count more than once, on the beat and around it.`,
+      sources: cited(every, LEAST_COST),
+      notes: [],
+      why: because("least_cost"),
+    },
+    {
+      text: "The notes around the moment count on average over this part of the beat, the beat, and the half bar, or the bar where it has two or three beats, since its chord may last as long as any of these.",
+      sources: cited(every, LEAST_COST),
+      notes: [],
+    },
+  ];
+  const first = found(input.offers[0]!, LEAST_COST)?.cost;
+  let isKeyExplained = false;
   const told = every.slice(0, TOLD).flatMap((offer): Sentence[] => {
-    const { order, reading } = input.offers[offer]!;
+    const { order } = input.offers[offer]!;
     const cost = found(input.offers[offer]!, LEAST_COST)?.cost;
     if (order === undefined || cost === undefined) return [];
-    const against = againstWords(input.offers[offer]!, cost);
-    const notes = decimal(cost.total / Math.log(12));
-    const all = `everything against it counts as much as ${notes} unexplained ${notes === "1" ? "note" : "notes"}`;
-    const text =
-      against.length === 0
-        ? `For ${readingName(reading)}, ${all}.`
-        : `Against ${readingName(reading)}: ${against.join("; ")}. In all, ${all}.`;
-    return [{ text, sources: order.map((s) => sources([offer], s.comparison)[0]!), notes: [] }];
+    const amounts: Sentence = {
+      text: amountWords(input.offers[offer]!, cost),
+      sources: order.map((s) => cited([offer], s.comparison)[0]!),
+      notes: [],
+    };
+    const decision = first && offer > 0 ? decisionWords(input, offer, cost, first) : undefined;
+    if (decision === undefined) return [amounts];
+    // The key's part between two chords is explained once; between two keys for one chord there is nothing to explain.
+    const isBetweenChords =
+      cost.behind !== undefined ||
+      (cost.decided_by === "key" && Math.abs(cost.chord - first!.chord) > EVEN);
+    const why = isBetweenChords && !isKeyExplained ? because("key_decides") : undefined;
+    isKeyExplained ||= isBetweenChords;
+    return [amounts, { text: decision, sources: cited([0, offer], LEAST_COST), notes: [], why }];
   });
-  const around: Sentence = {
-    text: "The notes around the moment count on average over this part of the beat, the beat, and the half bar, or the bar where it has two or three beats, since its chord may last as long as any of these.",
-    sources: sources(every, LEAST_COST),
-    notes: [],
-  };
-  return [opening, around, ...keySentences(input), ...told];
+  return [...opening, ...keySentences(input), ...told];
+}
+
+/** Amounts closer than this are the same. */
+const EVEN = 1e-6;
+
+/** What speaks against a reading's chord and against its key: "Against the chord of I in B♭: G♯ …. That comes to 7.5. Against
+ * its key: nothing." */
+function amountWords(offer: Offer, cost: WholeCost): string {
+  const name = readingName(offer.reading);
+  if (cost.total < 0.05) return `Nothing speaks against ${name}.`;
+  const chord = againstWords(offer, cost);
+  const things = chord.length > 0 ? chord : ["what is said of it above"];
+  const ofChord =
+    cost.chord <= EVEN
+      ? `Nothing speaks against the chord of ${name}.`
+      : `Against the chord of ${name}: ${things.join("; ")}. That comes to ${decimal(cost.chord)}.`;
+  const ofKey =
+    cost.key < 0.05
+      ? "Nothing speaks against its key."
+      : cost.key > CHANGE_OF_KEY - EVEN
+        ? `Against its key: another fits the music heard so much better that hearing this one takes a change of key, which comes to ${decimal(cost.key)}.`
+        : `Against its key: another fits the music heard better, which comes to ${decimal(cost.key)}.`;
+  return `${ofChord} ${ofKey}`;
+}
+
+/** Which of the two, the chord or the key, puts a reading after the one ranked first, or after one whose chord the notes state in
+ * full. */
+function decisionWords(
+  input: ExplanationInput,
+  offer: number,
+  cost: WholeCost,
+  first: WholeCost,
+): string | undefined {
+  const name = readingName(input.offers[offer]!.reading);
+  const stated = cost.behind && input.offers[cost.behind.place];
+  if (stated)
+    return `The key does not decide here: the notes state the chord of ${readingName(stated.reading)} in full, since it takes in all of them and none of its own is missing. So ${name} comes after it, though its key fits better.`;
+  const leading = readingName(input.offers[0]!.reading);
+  switch (cost.decided_by) {
+    case "chord":
+      return cost.key < first.key - EVEN
+        ? `The chord decides: ${leading} comes before ${name} by its chord, though its key fits less well.`
+        : `The chord decides: ${leading} comes before ${name} by its chord.`;
+    case "key":
+      return cost.chord < first.chord - EVEN
+        ? `The key decides: ${leading} comes before ${name} by its key, though its chord has more against it.`
+        : `The key decides: ${leading} comes before ${name} by its key.`;
+    case "both":
+      return `The chord and the key both speak for ${leading} rather than ${name}.`;
+    default:
+      return undefined;
+  }
 }
 
 /** How many of the readings are told what speaks against them. */
 const TOLD = 3;
 
-/** What speaks against a reading besides the other notes outside its chord on the beat, each in a few words. */
+/** What speaks against a reading's chord, each in a few words; what else is wrong with its seventh is said before. */
 function againstWords(offer: Offer, cost: WholeCost): string[] {
   const unconvincing = (found(offer, NONCHORD_TONES)?.outside ?? []).map(noteWords);
   const complete = found(offer, COMPLETE);
@@ -223,17 +297,26 @@ function againstWords(offer: Offer, cost: WholeCost): string[] {
   const isUnstable = (sixFour?.is_six_four && !sixFour.is_pedal) || sixFour?.is_apparent_six_three;
   const essential = found(offer, ESSENTIAL_NOTES);
   const bass = found(offer, BASS);
-  const ornamental = (found(offer, CHORD_TONES)?.ornamental ?? []).map(noteWords);
+  const tones = found(offer, CHORD_TONES);
+  const ornamental = (tones?.ornamental ?? []).map(noteWords);
+  const excused = [
+    ...(tones?.ornamental ?? []),
+    ...(tones?.stands_for ?? []).map(({ note }) => note),
+  ];
+  const plain = (tones?.outside ?? []).filter((note) => !excused.includes(note)).map(noteWords);
+  const isCountedAgain = plain.length + ornamental.length + missing.length > 0;
+  const again = isCountedAgain ? ", those on the beat counted once more" : "";
   const plural = (notes: string[], one: string, more: string) => (notes.length === 1 ? one : more);
   return [
+    ...(plain.length ? [`${listWords(plain)} ${plural(plain, "is", "are")} outside it`] : []),
     ...(ornamental.length
       ? [
-          `${listWords(ornamental)} ${plural(ornamental, "is", "are")} outside the chord but ${plural(ornamental, "moves", "move")} on by step to a note of it, so ${plural(ornamental, "it counts", "they count")} for less than another note would`,
+          `${listWords(ornamental)} ${plural(ornamental, "is", "are")} outside it but ${plural(ornamental, "moves", "move")} on by step to one of its notes, so ${plural(ornamental, "it counts", "they count")} for less than another note would`,
         ]
       : []),
     ...(unconvincing.length
       ? [
-          `${listWords(unconvincing)} ${plural(unconvincing, "sounds", "sound")} at the start of the beat outside the chord and ${plural(unconvincing, "does", "do")} not each time move straight on by step`,
+          `${listWords(unconvincing)} ${plural(unconvincing, "sounds", "sound")} at the start of the beat outside the chord and ${plural(unconvincing, "does", "do")} not each time move straight on by step, so ${plural(unconvincing, "it counts", "they count")} once more`,
         ]
       : []),
     ...(missing.length
@@ -244,7 +327,7 @@ function againstWords(offer: Offer, cost: WholeCost): string[] {
     ...(isUnstable ? ["the chord is no more stable than a six-four"] : []),
     ...(leavesEssentialNotes(essential)
       ? [
-          `it leaves out a note of ${listWords((essential?.notes ?? []).map(noteWords))}, the triad left without the passing and neighbour notes`,
+          `it leaves out a note of ${listWords((essential?.notes ?? []).map(noteWords))}, the triad left without the passing and neighbour notes, which counts once more`,
         ]
       : []),
     ...(isOnTheBass(bass)
@@ -254,10 +337,9 @@ function againstWords(offer: Offer, cost: WholeCost): string[] {
         ]),
     ...(cost.around > 0
       ? [
-          `the chord leaves ${decimal(cost.around)} ${cost.around === 1 ? "note" : "notes"} around the moment unexplained`,
+          `the chord leaves ${decimal(cost.around)} ${cost.around === 1 ? "note" : "notes"} around the moment unexplained${again}`,
         ]
       : []),
-    ...(cost.key > 0.05 ? ["another key fits the music heard better"] : []),
     ...(cost.steps > 0
       ? [
           `the chord lies ${NUMBERS[cost.steps - 1] ?? cost.steps} ${cost.steps === 1 ? "step" : "steps"} from the tonic of the likeliest key`,
