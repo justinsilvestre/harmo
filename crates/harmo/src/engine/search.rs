@@ -175,6 +175,7 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
             record.stored = beam.clone();
         }
         layers.merged.record_pasts(&beam, held.pasts);
+        listener::too_costly::record(&layers, &beam, (slices[index].start, index));
         layers.remember(slices);
         layers.listened.take_examined();
         search.stopwatch.lap(SearchPart::Shared);
@@ -185,6 +186,19 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
             "listener record slices={} hypotheses={} entries={entries} pasts={hearings} bytes={bytes}",
             slices.len(),
             layers.key.len()
+        );
+    }
+    if std::env::var_os("HARMO_PRUNE_STATS").is_some() {
+        use listener::too_costly::{KEPT, PROPOSED};
+        listener::too_costly::report();
+        let sum = |count: &std::sync::atomic::AtomicU64| count.load(std::sync::atomic::Ordering::Relaxed);
+        let (_, pasts, bytes) = layers.merged.size();
+        eprintln!(
+            "pruned slices={} hypotheses={} pasts={pasts} bytes={bytes} so-far-proposed={} so-far-kept={}",
+            slices.len(),
+            layers.key.len(),
+            sum(&PROPOSED),
+            sum(&KEPT)
         );
     }
     let settled = beam;

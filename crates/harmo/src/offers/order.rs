@@ -872,7 +872,10 @@ struct Lean {
 
 impl BeatNotes {
     pub fn of(heard: &Heard) -> BeatNotes {
-        let (slices, now) = (heard.slices(), heard.now());
+        BeatNotes::at(heard.slices(), heard.now())
+    }
+
+    fn at(slices: &[Slice], now: usize) -> BeatNotes {
         let (window, extent) = chord_window(slices, now);
         let is_struck = extent == Extent::Struck;
         let (is_part, is_broken) = (is_struck || extent == Extent::Part, extent == Extent::Broken);
@@ -1353,6 +1356,16 @@ impl Moment {
         };
         heard.shared_pools().moments.get_or_build(heard.identity(), || Arc::new(find()))
     }
+
+    /// Trial: the same from the slices heard alone, for the search (`listener::too_costly`).
+    pub fn of_slices(slices: &[Slice], now: usize, (end_of_last, is_over): (f64, bool)) -> Moment {
+        let end = phrase_end_in(slices, now, (end_of_last, is_over));
+        Moment {
+            notes: BeatNotes::at(slices, now),
+            keys: KeyFits::at(slices, &SegmentsHeard::of(slices), (now, end)),
+            pedals: Vec::new(),
+        }
+    }
 }
 
 /// The Kostka-Payne key-profiles: for each scale degree above the tonic, in semitones, the probability that it is
@@ -1627,11 +1640,14 @@ impl Likelihoods {
 /// (`begins_group`), once the music heard reaches as far past it as that is judged. A chord that ends a phrase is judged by
 /// what leads to it, not by what the next phrase does with it.
 fn phrase_end(heard: &Heard) -> usize {
-    let slices = heard.slices();
-    let is_judged = |at: usize| heard.is_over() || slices[at].start + LOOK_AHEAD <= heard.end() + 1e-6;
-    (heard.now() + 1..slices.len())
+    phrase_end_in(heard.slices(), heard.now(), (heard.end(), heard.is_over()))
+}
+
+fn phrase_end_in(slices: &[Slice], now: usize, (end, is_over): (f64, bool)) -> usize {
+    let is_judged = |at: usize| is_over || slices[at].start + LOOK_AHEAD <= end + 1e-6;
+    (now + 1..slices.len())
         .find(|&at| is_judged(at) && begins_group(slices, at))
-        .map_or(heard.last(), |at| at - 1)
+        .map_or(slices.len() - 1, |at| at - 1)
 }
 
 /// Finds how likely the analysis of the music heard that puts the reading's key at the moment's segment is, and where the

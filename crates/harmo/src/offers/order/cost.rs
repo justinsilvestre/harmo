@@ -134,11 +134,15 @@ pub fn margin() -> f64 {
 
 /// What each reading costs to believe at the moment heard, compared with the others given.
 pub fn costs(heard: &Heard, moment: &Moment, labels: &[Label]) -> Vec<Cost> {
+    costs_in((heard.slices(), heard.now()), moment, labels)
+}
+
+pub fn costs_in((slices, now): (&[Slice], usize), moment: &Moment, labels: &[Label]) -> Vec<Cost> {
     crate::engine::unscored::touched("cost of a reading");
     let standings: Vec<Standing> = labels.iter().map(|label| chord_tones(&moment.notes, label)).collect();
     let chords: Vec<Judged> =
         labels.iter().zip(&standings).map(|(label, standing)| Judged::of(label, standing)).collect();
-    let spans = span_costs(heard.slices(), heard.now(), &chords);
+    let spans = span_costs(slices, now, &chords);
     let keys = key_costs(&moment.keys, labels);
     let cost = |(((label, standing), key), (over_span, span)): (((&Label, &Standing), f64), _)| {
         let (on_beat, _) = standing.outside_chord();
@@ -250,6 +254,20 @@ fn key_costs(keys: &KeyFits, labels: &[Label]) -> Vec<f64> {
     let (passage, around) = (best(&keys.fits), best(&keys.around));
     let cost = |key: usize| (passage - keys.fits[key]).min(around - keys.around[key]);
     labels.iter().map(|label| cost(index(label))).collect()
+}
+
+/// Trial: how much less likely each key makes the music than the best of those given (`key_costs`).
+pub fn costs_of_keys(moment: &Moment, keys: &[crate::theory::key::Key]) -> Vec<f64> {
+    let index = |key: &crate::theory::key::Key| key_index(pitch_class(key.tonic), key.mode);
+    let fits = &moment.keys;
+    let best = |by: &[f64; KEYS]| keys.iter().map(|k| by[index(k)]).fold(f64::NEG_INFINITY, f64::max);
+    let (passage, around) = (best(&fits.fits), best(&fits.around));
+    let open = |key: usize| key == fits.main || Some(key) == fits.closed_in;
+    let cost = |key: usize| match open(key) {
+        true => 0.0,
+        false => (passage - fits.fits[key]).min(around - fits.around[key]),
+    };
+    keys.iter().map(|key| cost(index(key))).collect()
 }
 
 /// A reading's chord as it is judged over a span.

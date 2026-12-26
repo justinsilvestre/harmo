@@ -24,6 +24,7 @@ pub mod order;
 pub mod reading;
 pub mod rehear;
 pub mod state;
+pub mod too_costly;
 pub mod trace;
 pub mod watch;
 
@@ -75,6 +76,7 @@ pub fn hold(
     ruled.named_anew = stated.len() - named;
     fires::report_named_anew(pending, moment, &stated);
     fires::report_key_set(pending, moment, &stated);
+    let stated = too_costly::prune(pending, moment, stated);
     let mut record = record;
     if let Some(record) = record.as_mut() {
         record.record_stated(pending, &stated, (proposed, ruled));
