@@ -262,6 +262,8 @@ export interface ChordInKey {
 export interface WholeCost {
   /** How many things the other comparisons find against it, each counted as one unexplained note. */
   against: number;
+  /** How many of these are notes that move on by step to a member of the chord, each counted as ln 4 instead of ln 12. */
+  ornamental: number;
   /** How many notes its chord leaves unexplained, on average over the part of the beat, the beat,
    * and the half bar, or the bar where it has two or three beats. */
   around: number;
@@ -332,6 +334,9 @@ export interface Standing {
    * notes of `outside`, where each is an appoggiatura or a suspension to the chord, so that the reading does not come
    * later. */
   stands_for?: { note: string; member: string }[];
+  /** `order.chord_tones`: the notes of `outside` that each time move on at once by step to a member of the chord. They count
+   * for less than other notes outside it. */
+  ornamental?: string[];
   missing?: string[];
   /** `order.six_four`: whether the reading's chord is a triad over its fifth; if so, it comes later, unless it is a
    * pedal one. */

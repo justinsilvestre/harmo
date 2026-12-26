@@ -741,6 +741,10 @@ pub struct Standing {
     /// chord, so that the reading does not come later (`ESSENTIAL_NOTES`).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub stands_for: Vec<StandIn>,
+    /// Those of `outside` that each time move on at once by step to a member of the reading's chord, and stand for none
+    /// (`CHORD_TONES`). They count as outside it, but cost less than other notes (`LEAST_COST`).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub ornamental: Vec<String>,
     /// The members of the reading's chord that no note of the beat sounds (`COMPLETE`), in the chord's order: root,
     /// third, fifth, seventh; one that sounds without counting as a member is in `apparent` or `decorating`. Empty
     /// where every member sounds.
@@ -882,6 +886,9 @@ pub struct BeatNotes {
     steps: Vec<StepOn>,
     /// Those of `notes` that would be unconvincing as nonchord tones (`is_unconvincing`).
     unconvincing: Vec<Tpc>,
+    /// For each of `notes` that each time it sounds in the beat moves on at once by step, the pitch classes it moves to, as a bit
+    /// set (`onward`).
+    onward: Vec<(Tpc, u16)>,
     /// The pairs of pitch classes that sound in the beat only one after the other, a line stepping from the first to
     /// the second (`successions`).
     successions: Vec<(u8, u8)>,
@@ -929,6 +936,8 @@ impl BeatNotes {
             notes.iter().copied().filter(|&note| moves_up_by_step(slices, (onset, end), note)).collect();
         let unconvincing =
             notes.iter().copied().filter(|&note| is_unconvincing(slices, (onset, end), note)).collect();
+        let onward =
+            notes.iter().filter_map(|&note| Some((note, onward(slices, (onset, end), note)?))).collect();
         let unresolved =
             notes.iter().copied().filter(|&note| goes_on_but_not_down(slices, (onset, end), note)).collect();
         let steps = notes.iter().flat_map(|&note| steps_on(slices, beat, note)).collect();
@@ -949,6 +958,7 @@ impl BeatNotes {
             unresolved,
             steps,
             unconvincing,
+            onward,
             successions,
             before,
         }
@@ -977,6 +987,7 @@ impl BeatNotes {
             unresolved: vec![],
             steps: vec![],
             unconvincing: vec![],
+            onward: vec![],
             successions: vec![],
             before: vec![],
         }
@@ -1329,6 +1340,16 @@ fn is_unconvincing(slices: &[Slice], beat: (usize, usize), note: Tpc) -> bool {
     let is_strong = slices[beat.0].notes.iter().any(|n| pitch_class(n.tpc) == pitch_class(note));
     let steps = |departure: &Option<i32>| departure.is_some_and(|by| (1..=2).contains(&by.abs()));
     is_strong && !departures(slices, beat, note).iter().all(steps)
+}
+
+/// The pitch classes to which the pitch class of `note` moves on, as a bit set, where each note of it that sounds in the beat
+/// `slices[beat.0..beat.1]` is followed at once in its line by a note a step away, among the slices heard.
+fn onward(slices: &[Slice], beat: (usize, usize), note: Tpc) -> Option<u16> {
+    let step = |departure: Option<i32>| {
+        let by = departure.filter(|by| (1..=2).contains(&by.abs()))?;
+        Some(1 << (i32::from(pitch_class(note)) + by).rem_euclid(12))
+    };
+    departures(slices, beat, note).into_iter().map(step).try_fold(0, |set, to| Some(set | to?))
 }
 
 /// The pairs of pitch classes, among the notes from slice `onset` to the end of `slices`, of which no slice sounds both
@@ -1797,6 +1818,7 @@ fn stand_ins(notes: &BeatNotes, label: &Label) -> Vec<StandIn> {
 pub fn chord_tones(notes: &BeatNotes, label: &Label) -> Standing {
     let members: Vec<u8> = label.chord().members().map(pitch_class).collect();
     let outside = notes.notes.iter().filter(|&&note| !members.contains(&pitch_class(note)));
+    let stands_for = stand_ins(notes, label);
     let apparent = apparent_member(notes, label);
     let has_apparent_member = apparent.root.is_some() || apparent.seventh.is_some();
     let is_incomplete = !has_apparent_member && is_incomplete(notes, label);
@@ -1815,9 +1837,20 @@ pub fn chord_tones(notes: &BeatNotes, label: &Label) -> Standing {
         is_apart: apparent.is_apart,
         is_incomplete,
         unresolved: unresolved.map(crate::pitch::tpc_name).into_iter().collect(),
-        stands_for: stand_ins(notes, label),
+        ornamental: ornamental(notes, &members, &stands_for),
+        stands_for,
         ..Standing::default()
     }
+}
+
+/// The notes outside the chord with the given members that each time move on at once by step to one of them (`BeatNotes::onward`),
+/// but for those that stand for a member. Listeners "prefer ornamental dissonances that are closely followed by an event a step or
+/// half-step away" (Temperley 2001, p. 153).
+fn ornamental(notes: &BeatNotes, members: &[u8], stands_for: &[StandIn]) -> Vec<String> {
+    let chord = members.iter().fold(0u16, |set, &member| set | 1 << member);
+    let is_ornamental = |&&(note, to): &&(Tpc, u16)| chord & 1 << pitch_class(note) == 0 && to & !chord == 0;
+    let names = notes.onward.iter().filter(is_ornamental).map(|&(note, _)| crate::pitch::tpc_name(note));
+    names.filter(|name| !stands_for.iter().any(|stand_in| stand_in.note == *name)).collect()
 }
 
 /// Finds which of the notes the reading hears outside its chord are unconvincing as nonchord tones: the finding and the
@@ -2314,6 +2347,7 @@ mod tests {
             unresolved: vec![],
             steps: vec![],
             unconvincing: vec![],
+            onward: vec![],
             successions: vec![],
             before: vec![],
         };
@@ -2390,6 +2424,10 @@ mod tests {
             assert_eq!(is_unconvincing(&slices, (1, 3), tpc(name)), is_not, "{name}");
         }
         assert!(is_unconvincing(&slices[..3], (1, 3), tpc("G")), "where how it moves on is not yet heard");
+        // Outside G–B–D, C moves on by step to its D, while E moves on to F♯, which is no member of it either.
+        let beat = unit(&slices, 1, BEAT_LEVEL);
+        let found = chord_tones(&BeatNotes::in_window(&slices, beat), &label("G", Quality::Major, "G"));
+        assert_eq!((found.outside, found.ornamental), (vec!["C".into(), "E".into()], vec!["C".to_string()]));
     }
 
     /// Bach's chorale 46, m. 5, beat 3: A, C♯ and E are struck on the beat, and B, D, G♯ and B on its second half,

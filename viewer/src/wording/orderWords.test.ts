@@ -181,7 +181,7 @@ function costing(
   found: Standing[],
   rank?: number,
 ): JointOffer {
-  const whole = { against: 0, around: 0, key: 0, steps: 0, total: 0, ...cost };
+  const whole = { against: 0, ornamental: 0, around: 0, key: 0, steps: 0, total: 0, ...cost };
   return offer(key, figure, {
     rank,
     order: [
@@ -205,8 +205,9 @@ test("says what speaks against the first readings and what it all comes to", () 
   ];
   expect(textsOf(offers).slice(2)).toEqual([
     "No single thing decides the order. Whatever speaks against a reading is added up, and the reading with the least against it comes first.",
-    "Against V in G: around the moment, the chord leaves 0.5 notes unexplained, on average over this part of the beat, the beat, and the half bar (the bar where it has two or three beats); the chord lies one step from the tonic of the key that fits the music heard best. In all, everything against it counts as much as 0.9 unexplained notes.",
-    "Against vii° in G: D sounds at the start of the beat outside the chord and does not each time move straight on by step; C belongs to the chord but does not sound; its bass is F♯, though D is the lowest note at the start of the beat; around the moment, the chord leaves 1 note unexplained, on average over this part of the beat, the beat, and the half bar (the bar where it has two or three beats); the chord lies one step from the tonic of the key that fits the music heard best. In all, everything against it counts as much as 4.4 unexplained notes.",
+    "The notes around the moment count on average over this part of the beat, the beat, and the half bar, or the bar where it has two or three beats, since its chord may last as long as any of these.",
+    "Against V in G: the chord leaves 0.5 notes around the moment unexplained; the chord lies one step from the tonic of the likeliest key. In all, everything against it counts as much as 0.9 unexplained notes.",
+    "Against vii° in G: D sounds at the start of the beat outside the chord and does not each time move straight on by step; C belongs to the chord but does not sound; its bass is F♯, though D is the lowest note at the start of the beat; the chord leaves 1 note around the moment unexplained; the chord lies one step from the tonic of the likeliest key. In all, everything against it counts as much as 4.4 unexplained notes.",
     "Ranked first, V in G; second, vii° in G.",
   ]);
 });
@@ -225,7 +226,15 @@ test("says that a chord is unstable, leaves out an essential note or is in a les
     costing(["G", "V"], {}, []),
   ]);
   expect(texts).toContain(
-    "Against I⁶₄ in G: the chord is no more stable than a six-four; it leaves out a note of D, F♯ and A, the triad left without the passing and neighbour notes; its key is not the one that fits the music heard best. In all, everything against it counts as much as 0 unexplained notes.",
+    "Against I⁶₄ in G: the chord is no more stable than a six-four; it leaves out a note of D, F♯ and A, the triad left without the passing and neighbour notes; another key fits the music heard better. In all, everything against it counts as much as 0 unexplained notes.",
+  );
+});
+
+test("says that a note that steps on to a note of the chord counts for less", () => {
+  const passing = costing(["G", "V"], { against: 1, ornamental: 1, total: Math.log(4) }, []);
+  Object.assign(passing.order![1]!, { notes: ["D", "F#", "G"], outside: ["G"], ornamental: ["G"] });
+  expect(textsOf([passing, costing(["G", "I"], {}, [])])).toContain(
+    "Against V in G: G is outside the chord but moves on by step to a note of it, so it counts for less than another note would. In all, everything against it counts as much as 0.6 unexplained notes.",
   );
 });
 
