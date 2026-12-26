@@ -1137,6 +1137,7 @@ impl<'a> Ways<'a> {
         for other in futures.goes_on(hypothesis) {
             self.sides_place(other, there, After);
         }
+        let opened = futures.opens(hypothesis).map(|(list, opens)| (self.opened(list, (near, there)), opens));
         let questions = self.kept.found[After as usize].questions.clone();
         let mut sides = self.kept.found[After as usize].sides.building(questions.len());
         let mut met = std::mem::take(&mut self.kept.met);
@@ -1144,8 +1145,7 @@ impl<'a> Ways<'a> {
         let mut by = std::mem::take(&mut self.kept.by);
         met.clear();
         by.clear();
-        if let Some((list, opens)) = futures.opens(hypothesis) {
-            let opened = self.opened(list, (near, there));
+        if let Some((opened, opens)) = opened {
             let next = |run: &Run| Exit { far: near, next: Some(*run) };
             let of = (After, &self.asked);
             let answers = questions.iter().zip(&opened.answers).map(|(question, answer)| match question {
@@ -1495,7 +1495,8 @@ impl<'a> Ways<'a> {
         let mut ahead = vec![(first, at, false)];
         while let Some((hypothesis, at, has_ended)) = ahead.pop() {
             let (near, there) = self.edge(at, direction);
-            if if direction == After { near > end.far } else { near < end.far } {
+            let is_past = if direction == After { near > end.far } else { near < end.far };
+            if is_past {
                 continue;
             }
             let is_end =
