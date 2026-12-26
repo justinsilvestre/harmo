@@ -652,10 +652,11 @@ pub const LED_BY_BASS: Condition = condition(
 
 /// A reading is offered above a tonic pedal, none of its chord's notes being the bass.
 pub const TONIC_PEDAL: Condition = condition(
-    "a dominant seventh or leading-tone chord that the notes above a bass staying on the tonic state whole is heard above that \
-     pedal point, beside the tonic chord that the pedal stands for, and written without inversion",
+    "a dominant seventh or leading-tone chord that the notes above a bass staying on the tonic state whole, together or one \
+     after another, is heard above that pedal point, beside the tonic chord that the pedal stands for, and written without \
+     inversion",
     Basis::Decision(54),
-    Some("KPA p. 210; ASC pp. 407, 419"),
+    Some("KPA p. 210; ASC pp. 407, 419; B&S p. 125"),
     "offer::pool::tonic_pedal",
 );
 

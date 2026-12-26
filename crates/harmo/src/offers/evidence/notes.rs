@@ -171,7 +171,7 @@ impl MomentNotes {
         label: &Label,
         own: (usize, usize),
     ) -> Result<BassHeard, Lacking> {
-        let member = || member_bass::since(heard, *label, own.0);
+        let member = || member_bass::since(heard, *label, own);
         self.bear_out_within(heard, label, &member, Some(own))
     }
 
@@ -198,7 +198,9 @@ impl MomentNotes {
     /// Reports whether the bass of a reading whose chord began at slice `start` is borne out as `bear_out_past` asks: it is
     /// the bass heard at the moment, or a member of the chord that stands for it.
     pub fn is_bass_borne_out(&self, heard: &Heard, label: &Label, start: usize) -> bool {
-        self.is_bass_or_member_heard(heard, label, &|| member_bass::since(heard, *label, start))
+        self.is_bass_or_member_heard(heard, label, &|| {
+            member_bass::since(heard, *label, (start, heard.now()))
+        })
     }
 
     fn is_bass_or_member_heard(

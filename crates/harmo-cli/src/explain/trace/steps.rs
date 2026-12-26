@@ -1640,7 +1640,8 @@ fn held_clause(
              of that chord"
         ),
         Offered::BorneOut { bass: BassHeard::TonicPedal, .. } => format!(
-            "the notes above the bass at {at} state its chord, {notes}, while the bass stays on the tonic, {}, as a pedal point",
+            "the notes above the bass state its chord, {notes}, together or one after another, while the bass stays on the tonic, {}, \
+             as a pedal point",
             words::pitch(label.key.tonic)
         ),
         Offered::BorneOut { bass: BassHeard::LedChord, .. } => format!(

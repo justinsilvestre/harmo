@@ -5,6 +5,7 @@
 
 use crate::engine::model::KeyHypothesisId;
 use crate::heard::Heard;
+use crate::offers::evidence::notes::chord_span;
 use crate::offers::offer::pool::tonic_pedal;
 use crate::pitch::{Tpc, pitch_class};
 use crate::theory::label::Label;
@@ -12,13 +13,13 @@ use crate::theory::label::Label;
 /// Returns the member of the chord of a history's reading (`hypothesis`, reading `label`) last heard lowest since
 /// that chord began, where the lowest note at the moment is no member of it; otherwise `None`.
 pub fn of(heard: &Heard, hypothesis: KeyHypothesisId, label: Label) -> Option<Tpc> {
-    let start = heard.segment_at(hypothesis, heard.now())?.heard.start as usize;
-    since(heard, label, start)
+    let segment = heard.segment_at(hypothesis, heard.now())?;
+    since(heard, label, chord_span(heard, (hypothesis, None), &segment))
 }
 
-/// Returns what `of` returns for a reading whose chord began at slice `start`; for a chord above a tonic pedal, no member of
-/// which has sounded lowest, its root, since no inversion is written there (`tonic_pedal`; decision 54).
-pub fn since(heard: &Heard, label: Label, start: usize) -> Option<Tpc> {
+/// Returns what `of` returns for a reading whose chord lasts from slice `start` to slice `end`; for a chord above a tonic
+/// pedal, no member of which has sounded lowest, its root, since no inversion is written there (`tonic_pedal`; decision 54).
+pub fn since(heard: &Heard, label: Label, (start, end): (usize, usize)) -> Option<Tpc> {
     let (slices, now) = (heard.slices(), heard.now());
     let chord = label.chord();
     let member_of = |tpc: Tpc| chord.members().find(|&m| pitch_class(m) == pitch_class(tpc));
@@ -26,7 +27,7 @@ pub fn since(heard: &Heard, label: Label, start: usize) -> Option<Tpc> {
         return None;
     }
     let mut basses = (start..=now).rev().filter_map(|i| slices[i].bass());
-    let is_over_pedal = || tonic_pedal::is_under(slices, (start, now), &label);
+    let is_over_pedal = || tonic_pedal::is_under(slices, (start, now, end), &label);
     basses.find_map(|note| member_of(note.tpc)).or_else(|| is_over_pedal().then_some(chord.root))
 }
 

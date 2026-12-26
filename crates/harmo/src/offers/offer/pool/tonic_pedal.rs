@@ -6,6 +6,7 @@
 
 use crate::engine::model::KeyHypothesisId;
 use crate::heard::Heard;
+use crate::offers::evidence::notes::{chord_span, identifying_members_sound};
 use crate::pitch::{Tpc, pitch_class};
 use crate::rules::chord::sounding;
 use crate::score::slicing::{Slice, SliceNote};
@@ -16,11 +17,11 @@ use crate::theory::label::Label;
 const DOMINANT: u8 = 7;
 const LEADING_TONE: u8 = 11;
 
-/// Reports whether the chord of a reading, begun at slice `start`, is heard at slice `now` above a tonic pedal. It is the
-/// dominant seventh or a leading-tone chord of the reading's key, the notes above the bass have stated it whole, and the bass
-/// has stayed on the tonic, held or struck again, since before the chord began. It is not so heard where the notes at `now`
-/// state a chord together with the bass.
-pub fn is_under(slices: &[Slice], (start, now): (usize, usize), label: &Label) -> bool {
+/// Reports whether the chord of a reading, which lasts from slice `start` to slice `end`, is heard at slice `now` above a tonic
+/// pedal. It is the dominant seventh or a leading-tone chord of the reading's key, the notes above the bass state it whole, at
+/// once by `now` or in succession by `end`, and the bass has stayed on the tonic, held or struck again, since before the chord
+/// began. It is not so heard where the notes at `now` state a chord together with the bass.
+pub fn is_under(slices: &[Slice], (start, now, end): (usize, usize, usize), label: &Label) -> bool {
     let Some(bass) = slices[now].bass().filter(|bass| above_tonic(label, bass.tpc) == 0) else {
         return false;
     };
@@ -34,14 +35,23 @@ pub fn is_under(slices: &[Slice], (start, now): (usize, usize), label: &Label) -
         && start > 0
         && (start - 1..=now).all(stays)
         && !sounding::state_a_whole_chord(&slices[now].notes)
-        && (start..=now).any(is_stated)
+        && ((start..=now).any(is_stated) || is_stated_in_succession(&slices[start..=end], label, bass.tpc))
 }
 
 /// Reports whether the chord of a reading that a history gives the moment, begun where that history's chord began, is heard
 /// there above a tonic pedal.
 pub fn is_under_reading(heard: &Heard, hypothesis: KeyHypothesisId, label: &Label) -> bool {
-    let start = heard.segment_at(hypothesis, heard.now()).map(|segment| segment.heard.start as usize);
-    start.is_some_and(|start| is_under(heard.slices(), (start, heard.now()), label))
+    let span = heard.segment_at(hypothesis, heard.now()).map(|s| chord_span(heard, (hypothesis, None), &s));
+    span.is_some_and(|(start, end)| is_under(heard.slices(), (start, heard.now(), end), label))
+}
+
+/// Reports whether the notes above a bass on the pitch class of `pedal` state the chord of a reading over the slices of its
+/// chord, though they may never sound together: "some (or all) of the chord tones may appear in succession", and to find the
+/// harmony one is to "imagine the notes as if they were played at the same time" (Burstein and Straus 2016, p. 125).
+fn is_stated_in_succession(chord_slices: &[Slice], label: &Label, pedal: Tpc) -> bool {
+    let notes = chord_slices.iter().flat_map(|slice| slice.notes.iter()).map(|note| pitch_class(note.tpc));
+    let above = notes.filter(|&class| class != pitch_class(pedal)).fold(0, |set, class| set | 1 << class);
+    identifying_members_sound(label.chord(), above)
 }
 
 /// Reports whether a reading names the dominant seventh or a leading-tone chord of its key.
@@ -93,12 +103,12 @@ mod tests {
         specs.iter().enumerate().map(slice).collect()
     }
 
-    /// Whether a chord begun at the second slice is heard above a tonic pedal there, in A major.
+    /// Whether a chord that lasts from the second slice to the last is heard above a tonic pedal at the second, in A major.
     fn is_above_a(specs: &[&[(&str, i32)]], root: &str, quality: Quality) -> bool {
         let key = Key { tonic: tpc_from_name("A").unwrap(), mode: Mode::Major };
         let chord = Chord::new(tpc_from_name(root).unwrap(), quality);
         let label = Label::new(key, None, chord, chord.root);
-        is_under(&slices(specs), (1, 1), &label)
+        is_under(&slices(specs), (1, 1, specs.len() - 1), &label)
     }
 
     const TONIC: &[(&str, i32)] = &[("A", 57), ("C#", 61), ("E", 64)];
@@ -119,6 +129,15 @@ mod tests {
     fn a_chord_the_notes_do_not_state_whole_is_not_heard() {
         let thin: &[(&str, i32)] = &[("A", 57), ("D", 62), ("B", 71)];
         assert!(!is_above_a(&[TONIC, thin], "G#", Quality::Diminished));
+    }
+
+    #[test]
+    fn a_dominant_seventh_whose_notes_come_in_succession_is_heard() {
+        let third: &[(&str, i32)] = &[("A", 57), ("G#", 68), ("B", 71)];
+        let root: &[(&str, i32)] = &[("A", 57), ("E", 64), ("G#", 68)];
+        let seventh: &[(&str, i32)] = &[("A", 57), ("D", 62), ("G#", 68)];
+        assert!(is_above_a(&[TONIC, third, root, seventh], "E", Quality::DominantSeventh));
+        assert!(!is_above_a(&[TONIC, third, root], "E", Quality::DominantSeventh));
     }
 
     #[test]

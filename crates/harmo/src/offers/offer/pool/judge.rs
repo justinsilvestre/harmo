@@ -294,8 +294,9 @@ fn named_at_moment(heard: &Heard, (hypothesis, label): (KeyHypothesisId, Label),
 /// Payne and Almén 2023, p. 210), since the search can only name such a chord over its lowest note above the pedal.
 fn write_without_inversion_over_pedals(heard: &Heard, entries: &mut [Reading]) {
     let is_over_pedal = |entry: &Reading| {
-        let is_under =
-            |span: &Span| tonic_pedal::is_under(heard.slices(), (span.start, heard.now()), &entry.label);
+        let is_under = |span: &Span| {
+            tonic_pedal::is_under(heard.slices(), (span.start, heard.now(), span.end), &entry.label)
+        };
         entry.spans.iter().any(is_under)
     };
     for entry in entries {
