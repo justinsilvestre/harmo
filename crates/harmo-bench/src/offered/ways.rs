@@ -404,12 +404,71 @@ fn goes_to_dominant(chord: &Label, (next, frame): (&Label, usize), asked: &Asked
 }
 
 /// A place where the chord of a hypothesis may end on one side, with the label it has there and the runs that may stand next,
-/// those too short to fill a frame passed over: the first with each label that a verdict may ask for (`Ways::is_asked`).
+/// those too short to fill a frame passed over: the first with each label that a verdict may ask for (`is_asked_next`).
 #[derive(Clone, PartialEq, Debug)]
 struct End {
     far: usize,
     label: KeptLabel,
+    next: Rc<[Run]>,
+}
+
+/// Lists of runs, each kept once: in a passage where many hypotheses are held, most of them end their chords at the same places
+/// before the same runs.
+#[derive(Default)]
+struct Lists(FastHashSet<Rc<[Run]>>);
+
+impl Lists {
+    fn once(&mut self, runs: &[Run]) -> Rc<[Run]> {
+        if let Some(kept) = self.0.get(runs) {
+            return kept.clone();
+        }
+        let kept: Rc<[Run]> = runs.into();
+        self.0.insert(kept.clone());
+        kept
+    }
+}
+
+/// An `End` as the ways to it are found: the runs that may stand next, and the lists they were read from.
+struct Ending {
+    far: usize,
+    label: KeptLabel,
     next: Vec<Run>,
+    read: Vec<Rc<[Run]>>,
+}
+
+/// Whether a verdict may ask for a run next to a chord that ends at a frame, beside those there already.
+trait IsAsked: Fn(usize, &[Run], &Run) -> bool {}
+impl<F: Fn(usize, &[Run], &Run) -> bool> IsAsked for F {}
+
+impl Ending {
+    /// Returns the one of `ends` at the frame with the label, which is added where there is none.
+    fn at(ends: &mut Vec<Ending>, far: usize, label: KeptLabel) -> &mut Ending {
+        let found = ends.iter().position(|end| (end.far, end.label) == (far, label));
+        let index = found.unwrap_or_else(|| {
+            ends.push(Ending { far, label, next: Vec::new(), read: Vec::new() });
+            ends.len() - 1
+        });
+        &mut ends[index]
+    }
+
+    /// Adds the runs of a list that a verdict may ask for. A list read already adds nothing again, since a run that wasn't
+    /// asked for beside fewer runs isn't beside more.
+    fn read(&mut self, runs: &Rc<[Run]>, is_asked: impl IsAsked) {
+        if !self.read.iter().any(|other| Rc::ptr_eq(other, runs)) {
+            self.read.push(runs.clone());
+            self.add(runs, is_asked);
+        }
+    }
+
+    /// Adds the runs that a verdict may ask for, the first with each label.
+    fn add(&mut self, runs: &[Run], is_asked: impl IsAsked) {
+        for run in runs {
+            let is_new = !self.next.iter().any(|other| other.label == run.label);
+            if is_new && is_asked(self.far, &self.next, run) {
+                self.next.push(*run);
+            }
+        }
+    }
 }
 
 /// A relation of a label to those around it that makes a verdict better, with the index of what it is a relation to: the
@@ -454,6 +513,8 @@ struct Found {
     neighbours: FastHashMap<KeyHypothesisId, Neighbours>,
     sides: FastHashMap<KeyHypothesisId, Rc<[Side]>>,
     ends: FastHashMap<KeyHypothesisId, Rc<[End]>>,
+    /// The runs that may stand next to the places in `ends`.
+    next: Lists,
     /// The one of `Asked::cuts` that `ends` holds for.
     cut: usize,
 }
@@ -506,6 +567,7 @@ impl Kept {
             if kept.cut != asked.cuts[direction as usize] {
                 kept.cut = asked.cuts[direction as usize];
                 kept.ends.clear();
+                kept.next = Lists::default();
             }
         }
     }
@@ -602,13 +664,14 @@ impl<'a> Ways<'a> {
         if chord != label.chord() && !is_asked {
             for end in &mut ends {
                 let mut met: Vec<KeptLabel> = Vec::new();
-                end.next = self.runs_next((giver, direction), end, &|_| true);
-                end.next.retain(|run| {
+                let mut next = self.runs_next((giver, direction), end, &|_| true);
+                next.retain(|run| {
                     !met.contains(&run.label) && {
                         met.push(run.label);
                         true
                     }
                 });
+                end.next = next.into();
             }
         }
         ends
@@ -899,25 +962,11 @@ impl<'a> Ways<'a> {
             return ends;
         }
         let mut read: Vec<Rc<[End]>> = Vec::new();
-        let mut ends: Vec<End> = Vec::new();
-        let mut add = |(far, label): (usize, KeptLabel), next: &[Run]| {
-            let index =
-                ends.iter().position(|end| (end.far, end.label) == (far, label)).unwrap_or_else(|| {
-                    ends.push(End { far, label, next: Vec::new() });
-                    ends.len() - 1
-                });
-            let all = &mut ends[index].next;
-            for run in next {
-                let is_new = !all.iter().any(|other| other.label == run.label);
-                let is_asked = || {
-                    all.len() < 2
-                        || far.abs_diff(inner) <= brief
-                        || is_asked_next((chord, label), all, run, direction)
-                };
-                if is_new && is_asked() {
-                    all.push(*run);
-                }
-            }
+        let mut ends: Vec<Ending> = Vec::new();
+        let is_asked = |far: usize, all: &[Run], run: &Run| {
+            all.len() < 2
+                || far.abs_diff(inner) <= brief
+                || is_asked_next((chord, label), all, run, direction)
         };
         for &(other, goes_on) in self.neighbours(hypothesis, direction).iter() {
             if goes_on {
@@ -927,26 +976,29 @@ impl<'a> Ways<'a> {
                 }
                 read.push(theirs.clone());
                 for end in theirs.iter() {
-                    add((end.far, if direction == After { end.label } else { label }), &end.next);
+                    let label = if direction == After { end.label } else { label };
+                    Ending::at(&mut ends, end.far, label).read(&end.next, is_asked);
                 }
                 continue;
             }
             for run in self.runs_of(other, there, near, direction) {
                 if !run.is_empty {
-                    add((near, label), &[run]);
+                    Ending::at(&mut ends, near, label).add(&[run], is_asked);
                     continue;
                 }
                 for end in self.ends(other, there, direction).iter() {
                     if (end.far, end.label) == (near, run.label) {
-                        add((near, label), &end.next);
+                        Ending::at(&mut ends, near, label).read(&end.next, is_asked);
                     }
                 }
             }
         }
         if ends.is_empty() {
-            ends.push(End { far: self.outer_end(hypothesis, near, direction), label, next: Vec::new() });
+            Ending::at(&mut ends, self.outer_end(hypothesis, near, direction), label);
         }
-        ends.iter_mut().for_each(|end| end.next.shrink_to_fit());
+        let lists = &mut self.kept.found[direction as usize].next;
+        let kept = |end: Ending| End { far: end.far, label: end.label, next: lists.once(&end.next) };
+        let ends: Vec<End> = ends.into_iter().map(kept).collect();
         let same = read.into_iter().find(|theirs| theirs[..] == ends[..]);
         let ends: Rc<[End]> = same.unwrap_or_else(|| ends.into());
         self.kept.found[direction as usize].ends.insert(hypothesis, ends.clone());

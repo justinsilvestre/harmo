@@ -137,17 +137,25 @@ impl<'a> Histories<'a> {
         }
         let start = heard.slice_of(hypothesis);
         let (mut found, mut seen) = (Vec::new(), FastHashSet::default());
+        let (mut first, mut read) = (None, FastHashSet::default());
         for before in histories_before(heard, hypothesis) {
             let is_held = before != KeyHypothesisId::NONE && goes_on(heard, before, hypothesis);
             let begun = [Opening { start, before }];
             let held = is_held.then(|| self.openings(heard, before));
+            // A list read already adds nothing again: where a chord is held, most of its hypotheses share one.
+            if held.as_ref().is_some_and(|held| !read.insert(Rc::as_ptr(held))) {
+                continue;
+            }
             for opening in held.as_deref().unwrap_or(&begun) {
                 if seen.insert((opening.start, named(heard, opening.before))) {
                     found.push(*opening);
                 }
             }
+            first.get_or_insert(held);
         }
-        let found: Rc<[Opening]> = found.into();
+        // What was found begins with the first list read, so it is that list where nothing was added to it.
+        let shared = first.flatten().filter(|held| held.len() == found.len());
+        let found: Rc<[Opening]> = shared.unwrap_or_else(|| found.into());
         self.openings.insert(hypothesis, found.clone());
         found
     }

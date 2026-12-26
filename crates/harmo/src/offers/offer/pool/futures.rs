@@ -140,7 +140,6 @@ impl Futures {
         }
         let mut tonics = vec![Tonics::default(); count];
         let mut areas = vec![Keys::default(); count];
-        let mut edges: Vec<(u32, u32)> = Vec::new();
         let mut offsets = vec![0u32; count + 1];
         for at in (0..count).rev() {
             if !on_path[at] {
@@ -149,28 +148,27 @@ impl Futures {
             let point = KeyHypothesisId::new(first + at as u32);
             tonics[at] = tonics[at].with(Tonics::in_play(heard, point));
             areas[at] = areas[at].with(Keys::areas_of(heard, point));
-            let parent = heard.parent_of(point);
-            let link = if heard.previous_of(point) == parent { Link::Opens } else { Link::Extends };
-            let before = (parent != KeyHypothesisId::NONE).then_some((parent, link));
-            let pasts = heard.merged().pasts_of(point).map(|past| (past, Link::Merged));
-            for (from, link) in before.into_iter().chain(pasts) {
-                if let Some(from) = index(from) {
-                    on_path[from] = true;
-                    tonics[from] = tonics[from].with(tonics[at]);
-                    areas[from] = areas[from].with(areas[at]);
-                    offsets[from + 1] += 1;
-                    edges.push((from as u32, Link::pack(at, link)));
-                }
+            for from in before(heard, point).filter_map(|(from, _)| index(from)) {
+                on_path[from] = true;
+                tonics[from] = tonics[from].with(tonics[at]);
+                areas[from] = areas[from].with(areas[at]);
+                offsets[from + 1] += 1;
             }
         }
         for at in 0..count {
             offsets[at + 1] += offsets[at];
         }
-        let mut next = vec![0u32; edges.len()];
+        // The links are read a second time to write them in place: there are far more of them than hypotheses, and a list of
+        // them beside `next` would take up more memory than all the rest.
+        let mut next = vec![0u32; offsets[count] as usize];
         let mut filled = offsets.clone();
-        for (from, packed) in edges {
-            next[filled[from as usize] as usize] = packed;
-            filled[from as usize] += 1;
+        for at in (0..count).rev().filter(|&at| on_path[at]) {
+            for (from, link) in before(heard, KeyHypothesisId::new(first + at as u32)) {
+                if let Some(from) = index(from) {
+                    next[filled[from] as usize] = Link::pack(at, link);
+                    filled[from] += 1;
+                }
+            }
         }
         let mut slices = Vec::with_capacity(count);
         let mut slice = from;
@@ -452,6 +450,14 @@ impl Futures {
     fn areas_through(&self, hypothesis: KeyHypothesisId) -> Keys {
         self.areas[self.index_on_path(hypothesis)]
     }
+}
+
+/// The hypotheses at the slice before that a hypothesis follows, each with how it follows: its parent, then its pasts.
+fn before(heard: &Heard, hypothesis: KeyHypothesisId) -> impl Iterator<Item = (KeyHypothesisId, Link)> {
+    let parent = heard.parent_of(hypothesis);
+    let link = if heard.previous_of(hypothesis) == parent { Link::Opens } else { Link::Extends };
+    let own = (parent != KeyHypothesisId::NONE).then_some((parent, link));
+    own.into_iter().chain(heard.merged().pasts_of(hypothesis).map(|past| (past, Link::Merged)))
 }
 
 /// The first hypothesis stored at a slice.
