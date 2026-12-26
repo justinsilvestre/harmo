@@ -155,7 +155,7 @@ fn listed(
     let moment = Moment::of(heard);
     let yardsticks = yardsticks(pool, &chosen);
     let readings = ordered(&moment, chosen, Given::label).into_iter().map(Weighed::Chosen);
-    let decided = decided_by_cost(heard, &moment, readings.collect(), yardsticks);
+    let decided = decided_by_cost(&moment, readings.collect(), yardsticks);
     let told = if tells { reasons(&decided, Weighed::label) } else { Vec::new() };
     let of_chosen = |(weighed, reason): (&Weighed, String)| match weighed {
         Weighed::Chosen(given) => Some((given.clone(), NotOffered::TooCostly(reason))),
@@ -188,16 +188,11 @@ fn yardsticks(pool: &OfferPool, chosen: &[Given]) -> Vec<Label> {
 
 /// Decides which readings can compete with the cheapest, the yardsticks among them, or where no reading chosen can, with the
 /// cheapest of those chosen.
-fn decided_by_cost(
-    heard: &Heard,
-    moment: &Moment,
-    mut readings: Vec<Weighed>,
-    yardsticks: Vec<Label>,
-) -> ByCost<Weighed> {
+fn decided_by_cost(moment: &Moment, mut readings: Vec<Weighed>, yardsticks: Vec<Label>) -> ByCost<Weighed> {
     let count = readings.len();
     readings.extend(yardsticks.into_iter().map(Weighed::Yardstick));
     let labels: Vec<Label> = readings.iter().map(Weighed::label).collect();
-    let mut costs = costs(heard, moment, &labels);
+    let mut costs = costs(moment, &labels);
     let total = |costs: &[Cost]| costs.iter().map(Cost::total).fold(f64::INFINITY, f64::min);
     if total(&costs[..count]) - total(&costs) >= margin() {
         readings.truncate(count);

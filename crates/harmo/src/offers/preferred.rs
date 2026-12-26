@@ -75,8 +75,8 @@ impl Compared {
                 && sounds_together(heard.slices(), given.span(heard), chord)
         };
         Compared {
-            costs: costs(heard, &moment, &labels),
-            in_part: unexplained_in_part(heard, &moment, &labels),
+            costs: costs(&moment, &labels),
+            in_part: unexplained_in_part(&moment, &labels),
             is_stated: offered.iter().map(is_stated).collect(),
             keys: key_standings(&moment, &labels),
             labels,
