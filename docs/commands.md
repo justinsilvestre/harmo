@@ -452,7 +452,7 @@ Tells how the doubtful readings that a saved run offers came to be offered: how 
 harmo doubtful [RUN.json] [--set NAME]... [--piece TEXT] [--two-bars] [--limit N] [--json] [--judgements DIR]
 ```
 
-`RUN` is `runs/latest.json` unless given. The verdicts are the run's, so the total is the bench's own figure `2`. The reasons are those that the engine's steps give as it searches each piece again, by the names that [`harmo table --json`](#table) gives their rules, so the engine must offer what the run holds, and the command says so where it does not. All of `tune` takes about two minutes on 12 threads and 4 GB of memory.
+`RUN` is `runs/latest.json` unless given. The verdicts are the run's, so the total is the bench's own figure `2`. The reasons are those that the engine's steps give as it searches each piece again, by the names that [`harmo table --json`](#table) gives their rules, so the engine must offer what the run holds, and the command says so where it does not. All of `tune` takes about five minutes on 12 threads and 6 GB of memory.
 
 **By step and rule.** For each rule by which readings passed a step: the doubtful readings a moment and their share of all of them; the acceptable readings a moment that passed by the same rule; `the only`, those of them beside which nothing else acceptable is offered, which a stricter rule would lose; how many of the doubtful ones past judges were asked about, and the share that every judge called wrong. The step Survives is left out, since a reading survives by nothing having stopped it.
 
