@@ -265,7 +265,8 @@ pub const KEY_FIT: Comparison = Comparison {
               the third degree, where the key's dominant or leading-tone chord goes to the triad in root position and the last \
               third heard above the tonic before was the minor one. Once the music goes on to a chord on another root, it \
               stays so only where it ended a phrase: a new phrase has begun since, or it was reached by an authentic cadence \
-              and the minor third or sixth has sounded since. The key stays the same from one \
+              and the minor third or sixth has sounded since, before the major third sounds again. The seventh of a \
+              diminished seventh chord applied to another triad doesn't count. The key stays the same from one \
               segment to the next with probability .998 and moves to each other key with probability .002/23. A key \
               in which the music has closed comes just before the key closely related to it that would come first by \
               that model, where the close is the last heard in either key up to the moment, holds a note foreign to \
@@ -299,7 +300,7 @@ pub const KEY_FIT: Comparison = Comparison {
                       among it \"the consistent use of accidentals that distinguish the second key from the first \
                       key\"); p. 300 (closely related keys); pp. 256–257 (\"only major and minor triads can be \
                       tonicized by secondary dominants\"); p. 273 (\"any chord that can be tonicized by a V(7) can also \
-                      be tonicized by a vii°(7)\"); pp. 357, 381 (the raised third in the tonic triad of a minor key, \"the Picardy third\", \
+                      be tonicized by a vii°(7)\"); p. 359 (\"either viiø7/ or vii°7/ may be used to tonicize a major triad\"); pp. 357, 381 (the raised third in the tonic triad of a minor key, \"the Picardy third\", \
                       \"the only case in which a chord is 'borrowed' from the major mode for use in minor\")",
         },
         Citation {
@@ -375,7 +376,9 @@ pub const KEY_FIT: Comparison = Comparison {
                  at 9, less apt at 9 and alike at 9; the raised third of a minor key's tonic, against main 563d4b7d: an \
                  acceptable whole reading first at 79.61% against 79.21% and among the first two at 87.14% against \
                  86.91%, the key alone first at 91.92% against 91.60%, the doubtful readings offered 5.045 a moment \
-                 against 5.051, no figure worse in any set or collection",
+                 against 5.051, no figure worse in any set or collection; the major mode heard to go on where the major third \
+                 comes back first, and applied diminished sevenths left out of the signs of minor: of the frames of `tune` where \
+                 the raised third put the parallel minor before the experts' major, 281 left of 481",
 };
 
 /// Notes outside the chord that behave as nonchord tones: weak, or moving on by step.
@@ -3239,6 +3242,9 @@ mod tests {
         assert!(!is_raised(&[am, dm, dm, dm, a]), "no dominant came before");
         assert!(!is_raised(&[a, dm, e, e, a]), "the last third above A was major");
         assert!(!is_raised(&[am, dm, e, e, "C# E A"]), "it stands over its third");
+        assert!(!is_raised(&[am, dm, e, e, a, "D# F# A C", e]), "vii°7/V holds C in A major as well");
+        assert!(!is_raised(&[am, dm, e, e, a, "E B", a, dm]), "C# sounds again before F");
+        assert!(is_raised(&[am, dm, e, e, a, "A C# E G", dm]), "the seventh doesn't leave the triad");
     }
 
     /// The raised third counts for A minor as its third does, and the triad as its tonic: A minor fits E major and A major as

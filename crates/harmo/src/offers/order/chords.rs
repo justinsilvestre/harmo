@@ -159,7 +159,7 @@ pub fn heard(slices: &[Slice]) -> Vec<HeardChord> {
 /// part of an applied chord to IV" (Burstein and Straus 2016, p. 399), or the major mode takes over
 /// (`rules::key::in_play::picardy_over`). So the triad is the tonic until the music goes on to a chord on another root, and
 /// after that only where it ended the phrase: a new phrase has begun since, or the dominant reached it as an authentic
-/// cadence and something of the minor mode has sounded since.
+/// cadence and the minor mode has come back since (`turns_minor`).
 fn raised_tonic(slices: &[Slice], chords: &[HeardChord], at: usize) -> Option<usize> {
     let HeardChord { slice, chord, .. } = chords[at];
     if chord.quality != Quality::Major || !is_over_root(&slices[slice], chord) {
@@ -172,23 +172,36 @@ fn raised_tonic(slices: &[Slice], chords: &[HeardChord], at: usize) -> Option<us
     let third_before = |at: &usize| sounds_plainly(slices, *at, major) != sounds_plainly(slices, *at, minor);
     let is_raised = (0..slice).rev().find(third_before).is_some_and(|at| sounds_plainly(slices, at, minor));
     let ends_phrase = |next: &HeardChord| {
-        let mut since = slice + 1..=next.slice;
-        let is_minor = |at: usize| {
-            sounds_plainly(slices, at, &[chord.root - 3, chord.root - 4])
-                && !sounds_plainly(slices, at, major)
-        };
-        since.clone().any(|at| begins_phrase(slices, at))
-            || is_cadence(slices, before, &chords[at]) && since.any(is_minor)
+        (slice + 1..=next.slice).any(|at| begins_phrase(slices, at))
+            || is_cadence(slices, before, &chords[at]) && turns_minor(slices, (&chords[at], next), key)
     };
     if !is_raised || !chords[at + 1..].iter().find(is_other).is_none_or(ends_phrase) {
         return None;
     }
     let next = chords.get(at + 1).map_or(slices.len(), |next| next.slice);
-    let is_left = |slice: &Slice| {
-        slice.metric_level >= BEAT_LEVEL
-            && slice.notes.iter().any(|note| chord.member_index(note.tpc).is_none())
-    };
-    Some((slice + 1..next).find(|&at| is_left(&slices[at])).unwrap_or(next))
+    Some((slice + 1..next).find(|&at| is_left(&slices[at], chord)).unwrap_or(next))
+}
+
+/// Whether the minor mode is heard after the major triad `tonic`, up to the chord `next`: the minor third or sixth above its
+/// root sounds before the music, once it has left the triad and its major third, comes back to that third. A seventh added to
+/// the triad doesn't leave it. The seventh of a leading-tone chord applied to another triad tells nothing of the mode, though
+/// it may be one of these notes: "either viiø7/ or vii°7/ may be used to tonicize a major triad" (Kostka, Payne and Almén 2023,
+/// p. 359), so vii°7/V holds the minor third in either mode.
+fn turns_minor(slices: &[Slice], (tonic, next): (&HeardChord, &HeardChord), key: usize) -> bool {
+    let root = tonic.chord.root;
+    let is_applied = next.chord.quality == Quality::DiminishedSeventh && !leads_to(next.chord, key);
+    let tells = |note: &Tpc| !is_applied || next.chord.member_index(*note).is_none();
+    let minor: Vec<Tpc> = [root - 3, root - 4].into_iter().filter(tells).collect();
+    let is_major = |at: usize| sounds_plainly(slices, at, &[root + 4]);
+    let mut since = tonic.slice + 1..=next.slice;
+    let left = since.clone().find(|&at| is_left(&slices[at], tonic.chord) && !is_major(at));
+    let turn = since.find(|&at| !is_major(at) && sounds_plainly(slices, at, &minor));
+    turn.is_some_and(|turn| !(left.unwrap_or(turn)..turn).any(is_major))
+}
+
+/// Whether a note outside the chord sounds in the slice, on a beat.
+fn is_left(slice: &Slice, chord: Chord) -> bool {
+    slice.metric_level >= BEAT_LEVEL && slice.notes.iter().any(|note| chord.member_index(note.tpc).is_none())
 }
 
 /// Whether one of the notes sounds in slice `at` other than as a passing or neighbour note.
