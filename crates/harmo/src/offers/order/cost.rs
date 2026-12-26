@@ -10,17 +10,15 @@
 //! what the search holds: a reading removed at one moment can still be the past of a reading offered later.
 
 use super::chords::{self, STEP};
-use super::{KEYS, KeyFits, KeyTerms, Moment, Standing, chord_tones, chord_window, key_index};
+use super::spans::{Judged, Spans};
+use super::{KEYS, KeyFits, KeyTerms, Moment, Standing, chord_tones, key_index};
 use crate::engine::decision::{Decided, Reason, fails};
 use crate::engine::rule::Citation;
-use crate::heard::Heard;
-use crate::offers::beat::unit;
-use crate::pitch::{pitch_class, tpc_from_name};
+use crate::pitch::pitch_class;
 use crate::rules::sources::{
     ALDWELL_SCHACHTER_CADWALLADER_2019, BURSTEIN_STRAUS_2016, CAPLIN_2024, KOSTKA_PAYNE_ALMEN_2023,
     KRUMHANSL_1990, TEMPERLEY_2001, TEMPERLEY_2007,
 };
-use crate::score::slicing::Slice;
 use crate::theory::key::Mode;
 use crate::theory::label::Label;
 
@@ -94,10 +92,7 @@ pub const TOO_COSTLY: Removal = Removal {
 };
 
 /// What an unexplained note costs: it has to be named by itself, as one of the twelve pitch classes.
-const NOTE: f64 = 12.0;
-
-/// The metrical units over which a chord is judged, by level: the part of the beat, the beat, the half bar and the bar.
-const SPANS: [u8; 4] = [1, 2, 3, 4];
+pub(super) const NOTE: f64 = 12.0;
 
 /// What a reading costs to believe. Differences are taken from the best of the readings compared.
 #[derive(Clone, Debug, PartialEq)]
@@ -133,12 +128,12 @@ pub fn margin() -> f64 {
 }
 
 /// What each reading costs to believe at the moment heard, compared with the others given.
-pub fn costs(heard: &Heard, moment: &Moment, labels: &[Label]) -> Vec<Cost> {
+pub fn costs(moment: &Moment, labels: &[Label]) -> Vec<Cost> {
     crate::engine::unscored::touched("cost of a reading");
     let standings: Vec<Standing> = labels.iter().map(|label| chord_tones(&moment.notes, label)).collect();
     let chords: Vec<Judged> =
         labels.iter().zip(&standings).map(|(label, standing)| Judged::of(label, standing)).collect();
-    let spans = span_costs(heard.slices(), heard.now(), &chords);
+    let spans = span_costs(&moment.spans, &chords);
     let keys = key_costs(&moment.keys, labels);
     let cost = |(((label, standing), key), (over_span, span)): (((&Label, &Standing), f64), _)| {
         let (on_beat, _) = standing.outside_chord();
@@ -226,11 +221,9 @@ pub fn key_standings(moment: &Moment, labels: &[Label]) -> Vec<KeyStanding> {
 }
 
 /// How many notes each reading's chord leaves unexplained over the part of the beat in which the moment falls.
-pub fn unexplained_in_part(heard: &Heard, moment: &Moment, labels: &[Label]) -> Vec<usize> {
-    let (slices, now) = (heard.slices(), heard.now());
-    let (part, beat) = (unit(slices, now, SPANS[0]).window(), chord_window(slices, now).0.window());
+pub fn unexplained_in_part(moment: &Moment, labels: &[Label]) -> Vec<usize> {
     let judged = |label: &Label| Judged::of(label, &chord_tones(&moment.notes, label));
-    labels.iter().map(|label| judged(label).unexplained(slices, part, beat)).collect()
+    labels.iter().map(|label| judged(label).unexplained(moment.spans.part())).collect()
 }
 
 fn index(label: &Label) -> usize {
@@ -252,68 +245,17 @@ fn key_costs(keys: &KeyFits, labels: &[Label]) -> Vec<f64> {
     labels.iter().map(|label| cost(index(label))).collect()
 }
 
-/// A reading's chord as it is judged over a span.
-struct Judged {
-    /// The pitch classes of its members, as a bit set.
-    chord: u16,
-    /// The notes of the beat that stand for a member of it (`stand_ins`), and those members.
-    stand_ins: u16,
-    stood_for: u16,
-}
-
-impl Judged {
-    fn of(label: &Label, standing: &Standing) -> Judged {
-        let set = |names: &mut dyn Iterator<Item = &String>| {
-            names.filter_map(|name| tpc_from_name(name)).fold(0, |set, note| set | 1 << pitch_class(note))
-        };
-        Judged {
-            chord: label.chord().members().fold(0, |set, note| set | 1 << pitch_class(note)),
-            stand_ins: set(&mut standing.stands_for.iter().map(|stand_in| &stand_in.note)),
-            stood_for: set(&mut standing.stands_for.iter().map(|stand_in| &stand_in.member)),
-        }
-    }
-
-    /// How many notes the chord leaves unexplained over the slices of `window`: each pitch class outside it sounding as the
-    /// window begins or struck later, once for each slice where it is struck, and each of its members that never sounds. In
-    /// the slices of `beat`, a note that stands for a member counts as that member.
-    fn unexplained(&self, slices: &[Slice], window: (usize, usize), beat: (usize, usize)) -> usize {
-        let mut heard = 0u16;
-        let mut outside = 0;
-        for (at, slice) in slices.iter().enumerate().take(window.1).skip(window.0) {
-            let set = |only_struck: bool| {
-                let notes = slice.notes.iter().filter(|note| !only_struck || note.attacked);
-                notes.fold(0u16, |set, note| set | 1 << pitch_class(note.tpc))
-            };
-            let (stand_ins, stood_for) =
-                if (beat.0..beat.1).contains(&at) { (self.stand_ins, self.stood_for) } else { (0, 0) };
-            heard |= set(false) | stood_for;
-            outside += (set(at > window.0) & !(self.chord | stand_ins)).count_ones();
-        }
-        (outside + (self.chord & !heard).count_ones()) as usize
-    }
-}
-
 /// For each reading, how many more notes its chord leaves unexplained than the best chord among the readings, over the unit
-/// of `SPANS` round slice `now` where it does best, and the name of that unit: a passing chord may be labelled or left
+/// round the moment where it does best, and the name of that unit: a passing chord may be labelled or left
 /// inside the chord around it, so no one span decides.
-fn span_costs(slices: &[Slice], now: usize, chords: &[Judged]) -> Vec<(usize, &'static str)> {
-    let beat = chord_window(slices, now).0.window();
+fn span_costs(spans: &Spans, chords: &[Judged]) -> Vec<(usize, &'static str)> {
     let mut least = vec![(usize::MAX, ""); chords.len()];
-    for level in SPANS {
-        let window = unit(slices, now, level).window();
-        let is_whole_bar = level == 3 && window == unit(slices, now, 4).window();
-        let name = match level {
-            1 => "part of the beat",
-            2 => "beat",
-            3 if !is_whole_bar => "half bar",
-            _ => "bar",
-        };
-        let unexplained: Vec<usize> =
-            chords.iter().map(|chord| chord.unexplained(slices, window, beat)).collect();
+    for span in spans.iter() {
+        let unexplained: Vec<usize> = chords.iter().map(|chord| chord.unexplained(span)).collect();
         let best = unexplained.iter().copied().min().unwrap_or(0);
         for (least, count) in least.iter_mut().zip(unexplained) {
             if count - best < least.0 {
-                *least = (count - best, name);
+                *least = (count - best, span.name);
             }
         }
     }
@@ -407,22 +349,21 @@ fn reason((label, cost): (&Label, &Cost), (best, least): (&Label, &Cost)) -> Str
     )
 }
 
+/// Slices and readings for the tests of this module and of the ones beside it.
 #[cfg(test)]
-mod tests {
-    use super::*;
-    use crate::engine::decision::switch;
-    use crate::offers::order::StandIn;
-    use crate::pitch::Tpc;
-    use crate::score::slicing::SliceNote;
+pub(super) mod testing {
+    use crate::pitch::{Tpc, tpc_from_name};
+    use crate::score::slicing::{Slice, SliceNote};
     use crate::theory::chord::{Chord, Quality};
     use crate::theory::key::{Key, Mode};
+    use crate::theory::label::Label;
 
     fn tpc(name: &str) -> Tpc {
         tpc_from_name(name).expect("a note name")
     }
 
     /// Slices of a quarter note in 4/4, each sounding the notes given, all struck, the first in the bass.
-    fn beats(chords: &[&[&str]]) -> Vec<Slice> {
+    pub fn beats(chords: &[&[&str]]) -> Vec<Slice> {
         let slice = |(index, names): (usize, &&[&str])| {
             let note = |(voice, name): (usize, &&str)| SliceNote {
                 tpc: tpc(name),
@@ -448,12 +389,22 @@ mod tests {
         chords.iter().enumerate().map(slice).collect()
     }
 
-    fn reading(key: (&str, Mode), goal: Option<(&str, Mode)>, chord: (&str, Quality)) -> Label {
+    pub fn reading(key: (&str, Mode), goal: Option<(&str, Mode)>, chord: (&str, Quality)) -> Label {
         let key_of = |(tonic, mode): (&str, Mode)| Key::new(tpc(tonic), mode);
         Label::new(key_of(key), goal.map(key_of), Chord::new(tpc(chord.0), chord.1), tpc(chord.0))
     }
 
-    const C: (&str, Mode) = ("C", Mode::Major);
+    pub const C: (&str, Mode) = ("C", Mode::Major);
+}
+
+#[cfg(test)]
+mod tests {
+    use super::testing::{C, beats, reading};
+    use super::*;
+    use crate::engine::decision::switch;
+    use crate::theory::chord::Quality;
+    use crate::theory::key::Mode;
+
     const G: (&str, Mode) = ("G", Mode::Major);
     const D: (&str, Mode) = ("D", Mode::Major);
 
@@ -493,21 +444,10 @@ mod tests {
         };
         let chords =
             [judged("C", Quality::Major), judged("D", Quality::Minor), judged("B", Quality::Diminished)];
-        let costs: Vec<usize> = span_costs(&slices, 1, &chords).into_iter().map(|(count, _)| count).collect();
+        let costs: Vec<usize> =
+            span_costs(&Spans::of(&slices, 1), &chords).into_iter().map(|(count, _)| count).collect();
         assert_eq!(costs[..2], [0, 0]);
         assert!(costs[2] > 0);
-    }
-
-    /// Over G, the C and E of a six-four move on to B and D: they stand for these in V, which leaves nothing unexplained.
-    #[test]
-    fn a_note_that_stands_for_a_member_counts_as_that_member() {
-        let slices = beats(&[&["G", "C", "E"], &["G", "B", "D"]]);
-        let stand_in = |note: &str, member: &str| StandIn { note: note.into(), member: member.into() };
-        let standing =
-            Standing { stands_for: vec![stand_in("C", "B"), stand_in("E", "D")], ..Standing::default() };
-        let five = reading(C, None, ("G", Quality::Major));
-        let count = |standing: &Standing| Judged::of(&five, standing).unexplained(&slices, (0, 1), (0, 1));
-        assert_eq!((count(&Standing::default()), count(&standing)), (4, 0));
     }
 
     /// The costs of readings that differ only in key, their chords all alike.

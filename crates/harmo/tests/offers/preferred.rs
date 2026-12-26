@@ -58,18 +58,25 @@ fn the_reading_ranked_first_is_preferred() {
     assert_eq!(why(&offered, "C: I"), Some(Because::RankedFirst));
 }
 
-/// D–F–B over the C held decorates C–E–G, where V⁷ and vii° take in more of the notes.
+/// D–F–B over C off the beat decorates C–E–G, which lasts the bar.
+#[test]
+fn a_chord_off_the_beat_that_decorates_the_bar_s_chord_is_not_ranked_first() {
+    let bar = [TONIC, NEIGHBOR, TONIC, TONIC, TONIC, TONIC, TONIC, TONIC];
+    assert_eq!(why(&offered(&piece(bar), 17), "C: I"), Some(Because::RankedFirst));
+}
+
+/// D–F–B comes in off the beat and V⁷ lasts the bar, so V⁷ fits best, but C–E–G may still go on until the next beat.
 #[test]
 fn the_chord_of_the_strong_beat_goes_on_under_a_chord_off_the_beat() {
-    let bar = [TONIC, NEIGHBOR, TONIC, TONIC, TONIC, TONIC, TONIC, TONIC];
+    let bar = [TONIC, NEIGHBOR, DOMINANT, DOMINANT, DOMINANT, DOMINANT, DOMINANT, DOMINANT];
     let offered = offered(&piece(bar), 17);
     assert_eq!(why(&offered, "C: I"), Some(Because::GoesOn { from: 16 }));
 }
 
-/// The same chord on the next beat states B–D–F there, so C–E–G no longer goes on.
+/// D–F–B over C on the next beat states B–D–F there, so C–E–G no longer goes on.
 #[test]
 fn the_chord_of_the_strong_beat_ends_where_a_later_beat_states_another() {
-    let bar = [TONIC, TONIC, NEIGHBOR, TONIC, TONIC, TONIC, TONIC, TONIC];
+    let bar = [TONIC, TONIC, NEIGHBOR, NEIGHBOR, DOMINANT, DOMINANT, DOMINANT, DOMINANT];
     let offered = offered(&piece(bar), 18);
     assert_eq!(why(&offered, "C: I"), None);
 }
@@ -84,7 +91,7 @@ fn the_dominant_seventh_is_preferred_beside_the_leading_tone_chord() {
 
 #[test]
 fn the_leading_tone_chord_is_only_possible_beside_the_dominant_seventh() {
-    let bar = [TONIC, NEIGHBOR, TONIC, TONIC, TONIC, TONIC, TONIC, TONIC];
+    let bar = [TONIC, NEIGHBOR, DOMINANT, DOMINANT, DOMINANT, DOMINANT, DOMINANT, DOMINANT];
     let offered = offered(&piece(bar), 17);
     assert_eq!(why(&offered, "C: V7"), Some(Because::RankedFirst));
     assert_eq!(why(&offered, "C: viio"), None);

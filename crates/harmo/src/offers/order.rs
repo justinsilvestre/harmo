@@ -4,8 +4,9 @@
 //! The search decides which readings are offered and computes no score; the order is decided after, by
 //! comparisons between the readings offered, each a preference that a source states between two hearings of the
 //! same notes. A comparison looks at one thing in each reading, such as the notes it hears as chord tones, and
-//! prefers the reading that stands better on it. The readings are put in order by the comparisons in turn: the
-//! first comparison that tells two readings apart decides which comes first, and readings that no comparison tells
+//! prefers the reading that stands better on it. What they find against each reading is added up, and the reading with the
+//! least against it comes first (`least_cost`). Where two readings come out equal, the first of the other comparisons that
+//! tells them apart decides, and readings that none tells
 //! apart keep the order in which they were found, which expresses no preference. Ordering removes nothing; `cost` then
 //! leaves out the readings that cost too much to believe beside the cheapest, whatever their order.
 //!
@@ -15,10 +16,14 @@
 mod chords;
 mod closes;
 pub mod cost;
+pub mod least_cost;
 mod pedal;
 mod resolution;
+mod spans;
 
 use self::chords::{ChordInKey, HeardChord};
+use self::least_cost::{LEAST_COST, WholeCost, least_cost};
+use self::spans::Spans;
 use crate::engine::fast_hash::FastHashMap;
 use crate::engine::rule::{Citation, Principle};
 use crate::heard::Heard;
@@ -650,9 +655,20 @@ pub const POSITION: Comparison = Comparison {
                  every moment",
 };
 
-/// Every comparison, in the order in which they decide: the first that tells two readings apart decides.
-pub const COMPARISONS: &[Comparison] =
-    &[CHORD_TONES, KEY_FIT, NONCHORD_TONES, COMPLETE, SIX_FOUR, ESSENTIAL_NOTES, NEAR_TONIC, BASS, POSITION];
+/// Every comparison, in the order in which they decide: the first that tells two readings apart decides. The first adds up
+/// what the others find.
+pub const COMPARISONS: &[Comparison] = &[
+    LEAST_COST,
+    CHORD_TONES,
+    KEY_FIT,
+    NONCHORD_TONES,
+    COMPLETE,
+    SIX_FOUR,
+    ESSENTIAL_NOTES,
+    NEAR_TONIC,
+    BASS,
+    POSITION,
+];
 
 /// A note outside a reading's chord that sounds in place of a member of it and moves on to that member (`stand_ins`).
 #[derive(Clone, Debug, PartialEq, Eq, Serialize)]
@@ -669,6 +685,9 @@ pub struct Standing {
     pub comparison: &'static str,
     /// What it found, the `about` of its principle.
     pub kind: &'static str,
+    /// What the reading costs to believe, all told (`LEAST_COST`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cost: Option<WholeCost>,
     /// The notes it looked at, one spelling for each pitch class, in the order first heard: those of the beat
     /// (`CHORD_TONES`), or those left without `ornaments` where they make up a triad, and else none (`ESSENTIAL_NOTES`).
     #[serde(skip_serializing_if = "Vec::is_empty")]
@@ -813,6 +832,24 @@ impl Standing {
     /// (`ESSENTIAL_NOTES`).
     fn leaves_essential_notes(&self) -> bool {
         self.outside.len() > self.stands_for.len()
+    }
+
+    /// How many things the comparison finds against the reading, each of which costs as much as an unexplained note
+    /// (`LEAST_COST`). The key and the distance from the tonic have costs of their own, and an inversion costs nothing, since
+    /// listeners have no rule "preferring the bass note as root" (Temperley 2001, p. 295).
+    fn against(&self) -> usize {
+        match self.kind {
+            "chord_tones" => {
+                let (count, comes_later) = self.outside_chord();
+                count + usize::from(comes_later)
+            }
+            "nonchord_tones" => self.outside.len(),
+            "complete" => self.missing_members(),
+            "six_four" => usize::from(self.is_unstable()),
+            "essential_notes" => usize::from(self.leaves_essential_notes()),
+            "bass" => usize::from(!on_the_bass(self)),
+            _ => 0,
+        }
     }
 }
 
@@ -1337,6 +1374,8 @@ fn departures(slices: &[Slice], (onset, end): (usize, usize), note: Tpc) -> Vec<
 /// triads that are pedal six-fours at the moment, by the pitch class of their root (`pedal::pedal_six_fours`).
 pub struct Moment {
     pub notes: BeatNotes,
+    /// The notes round the moment, over the stretches its chord may last.
+    pub spans: Spans,
     pub keys: KeyFits,
     pub pedals: Vec<(u8, Quality)>,
 }
@@ -1345,6 +1384,7 @@ impl Moment {
     pub fn of(heard: &Heard) -> Moment {
         Moment {
             notes: BeatNotes::of(heard),
+            spans: Spans::of(heard.slices(), heard.now()),
             keys: KeyFits::of(heard),
             pedals: pedal::pedal_six_fours(&heard.slices()[..=heard.now()]),
         }
@@ -1552,14 +1592,26 @@ impl KeyFits {
     /// Which of two keys comes first: the likelier, but a key into which the music is resolving, or else in which it last
     /// closed, just before the key it displaces.
     fn compare(&self, a: usize, b: usize) -> std::cmp::Ordering {
-        // Where a key comes: at the place of the key it displaces, and there before it.
-        let closing = |key: usize| (self.fits[self.closed[key].unwrap_or(key)], self.closed[key].is_none());
-        let place = |key: usize| {
-            let (fit, is_likelier) = closing(self.resolving[key].unwrap_or(key));
-            (fit, is_likelier, self.resolving[key].is_none())
-        };
-        let (a, b) = (place(a), place(b));
+        let (a, b) = (self.place(a), self.place(b));
         b.0.total_cmp(&a.0).then((a.1, a.2).cmp(&(b.1, b.2)))
+    }
+
+    /// Where a key comes: at the place of the key it displaces, whose fit this gives, and there before it.
+    fn place(&self, key: usize) -> (f64, bool, bool) {
+        let closing = |key: usize| (self.fits[self.closed[key].unwrap_or(key)], self.closed[key].is_none());
+        let (fit, is_likelier) = closing(self.resolving[key].unwrap_or(key));
+        (fit, is_likelier, self.resolving[key].is_none())
+    }
+
+    /// How much less likely the key makes the music heard than the likeliest key, as a difference of natural logarithms; for
+    /// a key that comes just before another, how much less likely that other one does.
+    fn shortfall(&self, key: usize) -> f64 {
+        self.fits.iter().copied().fold(f64::NEG_INFINITY, f64::max) - self.place(key).0
+    }
+
+    /// The key that comes before every other (`compare`).
+    fn first(&self) -> usize {
+        (0..KEYS).min_by(|&a, &b| self.compare(a, b)).expect("some keys")
     }
 
     /// The place of a key in the order (`compare`): the number of keys that come before it.
@@ -1926,6 +1978,13 @@ fn on_the_bass(standing: &Standing) -> bool {
 
 /// How a reading stands on each comparison, in the order they decide.
 pub fn standings(moment: &Moment, label: &Label) -> Vec<Standing> {
+    let mut found = findings(moment, label);
+    found.insert(0, least_cost(moment, label, &found));
+    found
+}
+
+/// How a reading stands on each comparison but the one that adds them up.
+fn findings(moment: &Moment, label: &Label) -> Vec<Standing> {
     vec![
         chord_tones(&moment.notes, label),
         key_fit(&moment.keys, label),
@@ -1942,6 +2001,9 @@ pub fn standings(moment: &Moment, label: &Label) -> Vec<Standing> {
 /// Which of two standings on one comparison it prefers: `Less` where the first comes first.
 fn prefers(a: &Standing, b: &Standing) -> std::cmp::Ordering {
     match a.kind {
+        "least_cost" => {
+            a.cost.map_or(0.0, |cost| cost.total).total_cmp(&b.cost.map_or(0.0, |cost| cost.total))
+        }
         "key_fit" => a.key_rank.cmp(&b.key_rank),
         "complete" => a.missing_members().cmp(&b.missing_members()),
         "six_four" => a.is_unstable().cmp(&b.is_unstable()),
@@ -2073,13 +2135,13 @@ mod tests {
     fn the_chord_tones_decide_before_the_key() {
         let notes = BeatNotes::of_notes(&[tpc("F#"), tpc("A"), tpc("D")]);
         let fits = fits_of_notes(&[1 << pitch_class(tpc("G")) | 1 << pitch_class(tpc("D"))], 0);
-        let moment = Moment { notes, keys: fits, pedals: vec![] };
+        let moment = Moment { notes, spans: Spans::default(), keys: fits, pedals: vec![] };
         let five = label("D", Quality::Major, "F#");
         let four = label("C", Quality::Major, "E");
         let in_d =
             Label::new(Key::new(tpc("D"), Mode::Major), None, Chord::new(tpc("D"), Quality::Major), tpc("D"));
-        assert_eq!(compare(&standings(&moment, &five), &standings(&moment, &four)), std::cmp::Ordering::Less);
-        let (a, b) = (standings(&moment, &five), standings(&moment, &in_d));
+        assert_eq!(compare(&findings(&moment, &five), &findings(&moment, &four)), std::cmp::Ordering::Less);
+        let (a, b) = (findings(&moment, &five), findings(&moment, &in_d));
         assert_eq!(deciding(&a, &b).map(|s| s.comparison), Some(KEY_FIT.id));
     }
 
@@ -2089,18 +2151,18 @@ mod tests {
     fn readings_whose_chord_sounds_complete_come_first() {
         let notes = BeatNotes::of_notes(&[tpc("G"), tpc("B"), tpc("D")]);
         let fits = fits_of_notes(&[notes.notes.iter().fold(0u16, |set, &n| set | 1 << pitch_class(n))], 0);
-        let moment = Moment { notes, keys: fits, pedals: vec![] };
+        let moment = Moment { notes, spans: Spans::default(), keys: fits, pedals: vec![] };
         let one = label("G", Quality::Major, "G");
         let c_major = Some(Key::new(tpc("C"), Mode::Major));
         let dominant = Chord::new(tpc("G"), Quality::DominantSeventh);
         let applied = Label::new(Key::new(tpc("G"), Mode::Major), c_major, dominant, tpc("G"));
-        let (a, b) = (standings(&moment, &one), standings(&moment, &applied));
+        let (a, b) = (findings(&moment, &one), findings(&moment, &applied));
         assert!(a[3].missing.is_empty());
         assert_eq!(b[3].missing, ["F"]);
         assert_eq!(compare(&a, &b), std::cmp::Ordering::Less);
         assert_eq!(deciding(&a, &b).map(|s| s.comparison), Some(COMPLETE.id));
         let four = label("C", Quality::Major, "C");
-        assert_eq!(compare(&b, &standings(&moment, &four)), std::cmp::Ordering::Less);
+        assert_eq!(compare(&b, &findings(&moment, &four)), std::cmp::Ordering::Less);
     }
 
     /// Bach's chorale 293, m. 11, beat 1: D, G, D and A sound, and G moves to F♯ on the next beat. V in G hears G outside
@@ -2109,13 +2171,13 @@ mod tests {
     fn a_six_four_comes_after_a_chord_in_a_stable_position() {
         let notes = BeatNotes::of_notes(&[tpc("D"), tpc("G"), tpc("A")]);
         let fits = fits_of_notes(&[1 << pitch_class(tpc("D"))], 0);
-        let moment = Moment { notes, keys: fits, pedals: vec![] };
-        let five = standings(&moment, &label("D", Quality::Major, "D"));
-        let six_four = standings(&moment, &label("G", Quality::Major, "D"));
+        let moment = Moment { notes, spans: Spans::default(), keys: fits, pedals: vec![] };
+        let five = findings(&moment, &label("D", Quality::Major, "D"));
+        let six_four = findings(&moment, &label("G", Quality::Major, "D"));
         assert!(six_four[4].is_six_four && !five[4].is_six_four);
         assert_eq!(compare(&five, &six_four), std::cmp::Ordering::Less);
         assert_eq!(deciding(&five, &six_four).map(|s| s.comparison), Some(SIX_FOUR.id));
-        let six = standings(&moment, &label("B", Quality::Minor, "D"));
+        let six = findings(&moment, &label("B", Quality::Minor, "D"));
         assert!(!six[4].is_six_four);
     }
 
@@ -2124,9 +2186,14 @@ mod tests {
     #[test]
     fn a_six_three_over_the_fifth_degree_comes_as_late_as_a_six_four() {
         let notes = BeatNotes::of_notes(&["D", "G", "B", "C", "F#", "A"].map(tpc));
-        let moment = Moment { notes, keys: fits_of_notes(&[1 << pitch_class(tpc("D"))], 0), pedals: vec![] };
+        let moment = Moment {
+            notes,
+            spans: Spans::default(),
+            keys: fits_of_notes(&[1 << pitch_class(tpc("D"))], 0),
+            pedals: vec![],
+        };
         let [five, six_four, three] = [("D", Quality::Major), ("G", Quality::Major), ("B", Quality::Minor)]
-            .map(|(root, quality)| standings(&moment, &label(root, quality, "D")));
+            .map(|(root, quality)| findings(&moment, &label(root, quality, "D")));
         assert!(three[4].is_apparent_six_three && !six_four[4].is_apparent_six_three);
         assert_eq!(compare(&five, &six_four), std::cmp::Ordering::Less);
         assert_eq!(compare(&six_four, &three), std::cmp::Ordering::Less);
@@ -2180,12 +2247,13 @@ mod tests {
             Label::new(a_major, None, Chord::new(tpc(root), quality), tpc(bass))
         };
         let moment = Moment {
+            spans: Spans::default(),
             notes: BeatNotes::of_notes(&[tpc("C#"), tpc("E")]),
             keys: fits_of_notes(&[1 << pitch_class(tpc("A"))], 0),
             pedals: vec![],
         };
-        let six = standings(&moment, &of("A", Quality::Major, "C#"));
-        let three = standings(&moment, &of("C#", Quality::Minor, "C#"));
+        let six = findings(&moment, &of("A", Quality::Major, "C#"));
+        let three = findings(&moment, &of("C#", Quality::Minor, "C#"));
         assert_eq!((six[6].placed_by.as_deref(), six[6].fifths), (Some("A"), Some(0)));
         assert_eq!((three[6].placed_by.as_deref(), three[6].fifths), (Some("C#"), Some(4)));
         assert_eq!(compare(&six, &three), std::cmp::Ordering::Less);
@@ -2225,10 +2293,10 @@ mod tests {
     fn readings_whose_bass_sounds_lowest_at_the_beats_onset_come_first() {
         let notes = BeatNotes::of_notes(&[tpc("G"), tpc("B"), tpc("D")]);
         let fits = fits_of_notes(&[notes.notes.iter().fold(0u16, |set, &n| set | 1 << pitch_class(n))], 0);
-        let moment = Moment { notes, keys: fits, pedals: vec![] };
+        let moment = Moment { notes, spans: Spans::default(), keys: fits, pedals: vec![] };
         let one = label("G", Quality::Major, "G");
         let six = label("G", Quality::Major, "B");
-        let (a, b) = (standings(&moment, &one), standings(&moment, &six));
+        let (a, b) = (findings(&moment, &one), findings(&moment, &six));
         assert_eq!((a[7].lowest.as_deref(), a[7].bass.as_deref()), (Some("G"), Some("G")));
         assert_eq!(b[7].bass.as_deref(), Some("B"));
         assert_eq!(compare(&a, &b), std::cmp::Ordering::Less);
@@ -2261,17 +2329,18 @@ mod tests {
         let one = label("G", Quality::Major, "G");
         let six = label("G", Quality::Major, "B");
         let moment = |names: &[&str]| Moment {
+            spans: Spans::default(),
             notes: BeatNotes::of_notes(&names.iter().map(|name| tpc(name)).collect::<Vec<_>>()),
             keys: fits_of_notes(&[1 << pitch_class(tpc("G"))], 0),
             pedals: vec![],
         };
         let line = moment(&["B"]);
-        let (a, b) = (standings(&line, &one), standings(&line, &six));
+        let (a, b) = (findings(&line, &one), findings(&line, &six));
         assert!(!a[8].is_inverted && b[8].is_inverted);
         assert_eq!(compare(&a, &b), std::cmp::Ordering::Less);
         assert_eq!(deciding(&a, &b).map(|s| s.comparison), Some(POSITION.id));
         let chord = moment(&["B", "D", "G"]);
-        let (a, b) = (standings(&chord, &one), standings(&chord, &six));
+        let (a, b) = (findings(&chord, &one), findings(&chord, &six));
         assert_eq!(compare(&a, &b), std::cmp::Ordering::Greater);
         assert_eq!(deciding(&a, &b).map(|s| s.comparison), Some(BASS.id));
     }
@@ -2461,7 +2530,7 @@ mod tests {
     fn a_nondominant_seventh_that_only_decorates_its_triad_is_apparent() {
         let sounding = [tpc("A"), tpc("C#"), tpc("E"), tpc("G#")];
         let fits = || fits_of_notes(&[sounding.iter().fold(0u16, |set, &n| set | 1 << pitch_class(n))], 0);
-        let moment = |notes| Moment { notes, keys: fits(), pedals: vec![] };
+        let moment = |notes| Moment { notes, spans: Spans::default(), keys: fits(), pedals: vec![] };
         let one = label("A", Quality::Major, "A");
         let one_seven = label("A", Quality::MajorSeventh, "A");
         for notes in [
@@ -2469,7 +2538,7 @@ mod tests {
             BeatNotes::with_rising(&sounding, &[tpc("G#")]),
         ] {
             let moment = moment(notes);
-            let (triad, seventh) = (standings(&moment, &one), standings(&moment, &one_seven));
+            let (triad, seventh) = (findings(&moment, &one), findings(&moment, &one_seven));
             assert_eq!(triad[0].outside, ["G#"]);
             assert_eq!(seventh[0].decorating, ["G#"]);
             assert_eq!(compare(&triad, &seventh), std::cmp::Ordering::Less);
@@ -2477,14 +2546,11 @@ mod tests {
         }
         // Dichterliebe, no. 3, m. 3: over G and B, the line steps from B to A, or here from A to G♯.
         let apart = moment(BeatNotes::with_successions(&sounding, &[(tpc("A"), tpc("G#"))]));
-        let seventh = &standings(&apart, &one_seven)[0];
+        let seventh = &findings(&apart, &one_seven)[0];
         assert!(seventh.is_apart && seventh.decorating == ["G#"]);
-        assert_eq!(
-            compare(&standings(&apart, &one), &standings(&apart, &one_seven)),
-            std::cmp::Ordering::Less
-        );
+        assert_eq!(compare(&findings(&apart, &one), &findings(&apart, &one_seven)), std::cmp::Ordering::Less);
         let held = moment(BeatNotes::of_notes(&sounding));
-        assert_eq!(compare(&standings(&held, &one_seven), &standings(&held, &one)), std::cmp::Ordering::Less);
+        assert_eq!(compare(&findings(&held, &one_seven), &findings(&held, &one)), std::cmp::Ordering::Less);
         let passing = BeatNotes::with_ornaments(&[tpc("A"), tpc("C#"), tpc("E"), tpc("G")], &[tpc("G")]);
         assert!(chord_tones(&passing, &label("A", Quality::DominantSeventh, "A")).decorating.is_empty());
     }
@@ -2787,12 +2853,15 @@ mod tests {
     #[test]
     fn a_reading_stands_on_every_comparison_in_turn() {
         let moment = Moment {
+            spans: Spans::default(),
             notes: BeatNotes::of_notes(&[tpc("G")]),
             keys: fits_of_notes(&[1 << pitch_class(tpc("G"))], 0),
             pedals: vec![],
         };
-        let found: Vec<&str> =
-            standings(&moment, &label("G", Quality::Major, "G")).iter().map(|s| s.comparison).collect();
+        let found: Vec<&str> = super::standings(&moment, &label("G", Quality::Major, "G"))
+            .iter()
+            .map(|s| s.comparison)
+            .collect();
         assert_eq!(found, COMPARISONS.iter().map(|c| c.id).collect::<Vec<_>>());
     }
 
@@ -2816,13 +2885,13 @@ mod tests {
         let sounding = [tpc("C"), tpc("G"), tpc("Bb"), tpc("F"), tpc("E"), tpc("D")];
         let notes = BeatNotes::with_unconvincing(&sounding, &[tpc("C"), tpc("G"), tpc("Bb")]);
         let fits = fits_of_notes(&[sounding.iter().fold(0u16, |set, &n| set | 1 << pitch_class(n))], 0);
-        let moment = Moment { notes, keys: fits, pedals: vec![] };
+        let moment = Moment { notes, spans: Spans::default(), keys: fits, pedals: vec![] };
         let b_flat = Key::new(tpc("Bb"), Mode::Major);
         let of = |root: &str, quality, bass: &str| {
             Label::new(b_flat, None, Chord::new(tpc(root), quality), tpc(bass))
         };
-        let dominant = standings(&moment, &of("C", Quality::DominantSeventh, "C"));
-        let six = standings(&moment, &of("G", Quality::MinorSeventh, "Bb"));
+        let dominant = findings(&moment, &of("C", Quality::DominantSeventh, "C"));
+        let six = findings(&moment, &of("G", Quality::MinorSeventh, "Bb"));
         assert_eq!((dominant[0].outside.len(), six[0].outside.len()), (2, 2));
         assert!(dominant[2].outside.is_empty());
         assert_eq!(six[2].outside, ["C"]);

@@ -258,6 +258,21 @@ export interface ChordInKey {
   member?: "root" | "third" | "fifth" | "seventh";
 }
 
+/** What a reading costs to believe, all told (`order.least_cost`). */
+export interface WholeCost {
+  /** How many things the other comparisons find against it, each counted as one unexplained note. */
+  against: number;
+  /** How many notes its chord leaves unexplained, on average over the part of the beat, the beat,
+   * and the half bar, or the bar where it has two or three beats. */
+  around: number;
+  /** How much less likely its key makes the music heard than the likeliest key, as a difference of natural logarithms. */
+  key: number;
+  /** How many steps its chord lies from the tonic of the key that fits the music heard best. */
+  steps: number;
+  /** All of it, as a natural logarithm: an unexplained note costs ln 12. */
+  total: number;
+}
+
 /**
  * What a comparison that orders the readings offered found in one reading (`offers::order`). For
  * `order.chord_tones`, the notes it looked at, sounding on the moment's beat, and those the reading hears outside its
@@ -286,6 +301,8 @@ export interface Standing {
   comparison: string;
   /** What it found, the `about` of the comparison's principle. */
   kind: string;
+  /** `order.least_cost`: this decides before every other comparison. */
+  cost?: WholeCost;
   notes?: string[];
   is_part?: boolean;
   is_struck?: boolean;
