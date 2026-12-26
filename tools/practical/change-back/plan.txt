@@ -1,0 +1,37 @@
+A blind test of not counting the change back from a key visited: the plan, fixed before the sample was drawn
+
+The question. The order of the readings offered adds up what speaks against each one, and part of that is how much less likely its key
+is than the likeliest one. A key that the music goes to and comes back from used to pay for two changes of key; now it pays for the one
+into it. Are the readings that this brings to the front at least as good as those they replace?
+
+The runs. Two runs on `tune`, which differ only in whether the change back is counted. What is offered is the same in both.
+
+The places. The two runs rank other readings first at 0.06% of the music and prefer others at a further 0.01%, but have other readings
+among the first three at 12.5%: a key visited rarely comes first, and its price mostly decides what follows. So there are three kinds of
+place: those where the readings ranked first differ ("first", 24 places), those where only the readings preferred differ ("preferred",
+8), and those where only the first three of the list differ ("three", 24). One place a piece at most, none less than 8 quarter notes from
+a place judged before, each drawn with a chance in proportion to how long it lasts.
+
+The readings. At each place one reading that comes in, one that goes out, one that stays, and one that is neither preferred nor among the
+first three in either run, as far as there are any.
+
+The judges. Two Opus judges a place, with the instructions of the earlier tests (../preferred/judging.txt). They see the notes and the
+readings, and nothing about the piece's name, the experts' labels, the engine, the two runs or this plan.
+
+The figures. How often a reading that comes in is called wrong and good, and the same for those that go out; and at the places with both,
+how often the judges put the one ahead of the other. Intervals are 95%, from drawing the places again 2000 times.
+
+What decides. The change is kept if the readings that come in aren't worse than those that go out, at the first and preferred places
+together and at the places of the first three: they aren't called wrong more often, and aren't behind more often than ahead. A figure
+against the change stops the merge unless the difference is no more than one place's judgements.
+
+What was found (56 places, 189 readings; the judges agree for 92% of the readings whether one is wrong, and never call the experts' own
+readings wrong, in 34 judgements). Shares of the judgements, with 95% intervals:
+                        those that come in               those that go out
+                        wrong         ahead              wrong         ahead
+- first or preferred    48% (31-66)   43% (25-61)        60% (43-78)   22% (10-36)
+- first three           69% (52-83)   27% (12-44)        85% (71-98)   12% (2-25)
+The readings that come in aren't worse, so the change is kept. The sample is too small to show that they are better: every difference has
+an interval that takes in zero. Among the first three both sides are mostly wrong, since the good readings of these places stay: what
+comes in is the chord that sounds, in a key near by, and what goes out is another chord in the right key.
+`python3 tools/practical/change-back/score.py` gives the figures, and with --places the verdicts.

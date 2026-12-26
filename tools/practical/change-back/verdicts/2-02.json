@@ -1,0 +1,621 @@
+[
+ {
+  "name": "B002",
+  "hearing": "V7 in D minor over A, bass A3 with offbeat chord E G C#",
+  "readings": {
+   "a": [
+    "wrong",
+    "Bass is A, not E, and the F, Bb and D minor chords around keep it in D minor"
+   ],
+   "b": [
+    "good",
+    "A C# E over A leading in D minor; only the seventh G is left out"
+   ],
+   "c": [
+    "wrong",
+    "G is the seventh above A, not F##; nothing of C-sharp minor"
+   ]
+  },
+  "best": [
+   "b"
+  ]
+ },
+ {
+  "name": "B033",
+  "hearing": "V in G minor without its root (F# A between G Bb and G)",
+  "readings": {
+   "a": [
+    "wrong",
+    "F# A sound, G Bb has been left"
+   ],
+   "b": [
+    "wrong",
+    "F# A do not belong to G Bb D, and the key is not F"
+   ],
+   "c": [
+    "wrong",
+    "No C#; F# is the leading note to G, after Bb and C natural"
+   ]
+  },
+  "best": []
+ },
+ {
+  "name": "B013",
+  "hearing": "I in B-flat, arpeggio Bb D F",
+  "readings": {
+   "a": [
+    "wrong",
+    "D and F sound, no Eb; G is a neighbor of F"
+   ],
+   "b": [
+    "good",
+    "Bb3 D4 F4 Bb4 after a cadence in B-flat"
+   ],
+   "c": [
+    "wrong",
+    "Cadences V-I in B-flat, no F# or G minor"
+   ],
+   "d": [
+    "wrong",
+    "No A in the arpeggio; A comes with the next F chord"
+   ]
+  },
+  "best": [
+   "b"
+  ]
+ },
+ {
+  "name": "B031",
+  "hearing": "I in D, C# a neighbor note of D",
+  "readings": {
+   "a": [
+    "wrong",
+    "D is the tonic of D major; no G minor follows"
+   ],
+   "b": [
+    "wrong",
+    "No B at the moment; D F# A just before on the same bass"
+   ],
+   "c": [
+    "wrong",
+    "C#s and the cadence at m31-32 make D the tonic; G chords are neighbors over the D pedal"
+   ],
+   "d": [
+    "wrong",
+    "C# is only a quick neighbor of D"
+   ]
+  },
+  "best": []
+ },
+ {
+  "name": "B029",
+  "hearing": "V in C prolonged, F-A passing between E-G and G-B under held B",
+  "readings": {
+   "a": [
+    "less usual",
+    "F A B with D just before fit, but F A are passing thirds within the G chord"
+   ],
+   "b": [
+    "wrong",
+    "A sounds and is no chord note; G major surroundings, no pull to A minor"
+   ],
+   "c": [
+    "wrong",
+    "No G in this beat's chord over F as IV in D minor; B is natural and there is no D minor"
+   ]
+  },
+  "best": []
+ },
+ {
+  "name": "B043",
+  "hearing": "Bb7, V7 of E-flat (V7/IV in B-flat) moving to C minor",
+  "readings": {
+   "a": [
+    "less usual",
+    "Root and key of the passage fit, but Ab is a chord note, the seventh"
+   ],
+   "b": [
+    "wrong",
+    "Ab and the Eb that follows exclude F major"
+   ],
+   "c": [
+    "good",
+    "Bb D F Ab over Bb, resolving deceptively to C minor"
+   ]
+  },
+  "best": [
+   "c"
+  ]
+ },
+ {
+  "name": "B028",
+  "hearing": "V/V in D (E G# B) over a dominant pedal A",
+  "readings": {
+   "a": [
+    "less usual",
+    "E G# B is right above the pedal A, but the key stays D, so V6/V is preferred"
+   ],
+   "b": [
+    "wrong",
+    "E and G# sound, no F or D yet"
+   ],
+   "c": [
+    "wrong",
+    "G# and E sound, no F# or D"
+   ]
+  },
+  "best": []
+ },
+ {
+  "name": "B035",
+  "hearing": "V in G minor",
+  "readings": {
+   "a": [
+    "wrong",
+    "Bb just before and after makes it minor"
+   ],
+   "b": [
+    "good",
+    "D F# A over D, between G minor chords"
+   ],
+   "c": [
+    "wrong",
+    "Bb has moved to A"
+   ],
+   "d": [
+    "wrong",
+    "G and Bb have moved to F# and A"
+   ]
+  },
+  "best": [
+   "b"
+  ]
+ },
+ {
+  "name": "B050",
+  "hearing": "I64 in E-flat, going to V at m90",
+  "readings": {
+   "a": [
+    "wrong",
+    "Eb and G have replaced D, F and Ab"
+   ],
+   "b": [
+    "wrong",
+    "Two bars of Bb7 have already established E-flat"
+   ],
+   "c": [
+    "good",
+    "Eb G over Bb after Bb7, before the V of m90"
+   ]
+  },
+  "best": [
+   "c"
+  ]
+ },
+ {
+  "name": "B014",
+  "hearing": "i in C-sharp minor, F# D# passing between G# E and E C# over C#",
+  "readings": {
+   "a": [
+    "wrong",
+    "V7 of C-sharp minor has just resolved; no A sounds"
+   ],
+   "b": [
+    "wrong",
+    "No A; F# D# are passing, the chord is C# minor"
+   ],
+   "c": [
+    "wrong",
+    "The key is C-sharp minor, and D# and E sound without A"
+   ],
+   "d": [
+    "wrong",
+    "F# and A of the downbeat are suspensions already resolved to E and G#; here D# passes, no A"
+   ]
+  },
+  "best": []
+ },
+ {
+  "name": "B022",
+  "hearing": "I6 in F, arpeggio F A C over A",
+  "readings": {
+   "a": [
+    "wrong",
+    "No D in the arpeggio, and the key is F"
+   ],
+   "b": [
+    "good",
+    "F A C over A2 after C7 in F"
+   ],
+   "c": [
+    "wrong",
+    "No D, only F A C"
+   ],
+   "d": [
+    "wrong",
+    "The E naturals and C7 chords before and after keep F as tonic; Bb is IV"
+   ]
+  },
+  "best": [
+   "b"
+  ]
+ },
+ {
+  "name": "B009",
+  "hearing": "i6 of G-sharp minor (iii in E), A# passing in both hands in a voice exchange",
+  "readings": {
+   "a": [
+    "less usual",
+    "A# in the bass could imply a passing dominant, but only A# sounds"
+   ],
+   "b": [
+    "less usual",
+    "The chord is right, but F## leads to G# as its tonic and B major is not set up"
+   ],
+   "c": [
+    "good",
+    "G# B before and after, A# passing between B and G#"
+   ],
+   "d": [
+    "less usual",
+    "A passing chord between iii6 and iii can be imagined, but only A# sounds"
+   ]
+  },
+  "best": [
+   "c"
+  ]
+ },
+ {
+  "name": "B012",
+  "hearing": "A C Eb Gb becoming F7 over A, dominant of B-flat minor; Bb a neighbor in the bass",
+  "readings": {
+   "a": [
+    "wrong",
+    "The chord fits but nothing is in D minor; it goes to Bb Db F"
+   ],
+   "b": [
+    "good",
+    "A C Eb with Gb resolving to F, then Bb minor"
+   ],
+   "c": [
+    "wrong",
+    "D minor is not in force; Gb and Db point to B-flat minor"
+   ]
+  },
+  "best": [
+   "b"
+  ]
+ },
+ {
+  "name": "B027",
+  "hearing": "V(7) in E minor over D#",
+  "readings": {
+   "a": [
+    "good",
+    "D# F# with B, resolving to E G"
+   ],
+   "b": [
+    "wrong",
+    "G, C and D naturals make it minor"
+   ],
+   "c": [
+    "good",
+    "D# F# with B and A just before, resolving to E minor"
+   ]
+  },
+  "best": [
+   "a",
+   "c"
+  ]
+ },
+ {
+  "name": "B056",
+  "hearing": "Unaccompanied Bb in F, heard as part of V7 (or ii) leading to F",
+  "readings": {
+   "a": [
+    "less usual",
+    "Bb D C Bb alone can suggest a B-flat chord, but the key is F and the Bb falls to A"
+   ],
+   "b": [
+    "wrong",
+    "Nothing of G minor as a key: no F# or D chord"
+   ],
+   "c": [
+    "wrong",
+    "No A belongs to the chord; A comes as the resolution over F"
+   ],
+   "d": [
+    "wrong",
+    "No G minor key and no A in the chord"
+   ]
+  },
+  "best": []
+ },
+ {
+  "name": "B021",
+  "hearing": "F7 over C, V43 of B-flat (V43/V in E-flat)",
+  "readings": {
+   "a": [
+    "less usual",
+    "A C Eb over C leads to B-flat, but the held F is the root of the chord"
+   ],
+   "b": [
+    "wrong",
+    "The notes fit, but it resolves to B-flat as a dominant; C minor is not the key"
+   ],
+   "c": [
+    "wrong",
+    "C minor is not the key, and the Eb seventh is ignored"
+   ]
+  },
+  "best": []
+ },
+ {
+  "name": "B039",
+  "hearing": "D7 over a G pedal, between G chords",
+  "readings": {
+   "a": [
+    "good",
+    "D F# C resolving to G B D, above the pedal G"
+   ],
+   "b": [
+    "less usual",
+    "The G pedal prolongs V of C, but D F# C sound for half a bar as a chord of their own"
+   ]
+  },
+  "best": [
+   "a"
+  ]
+ },
+ {
+  "name": "B006",
+  "hearing": "V6 (V65) in F-sharp minor, B the seventh or passing",
+  "readings": {
+   "a": [
+    "wrong",
+    "A natural follows: F-sharp minor"
+   ],
+   "b": [
+    "wrong",
+    "It resolves to F-sharp minor with A natural; B major is not yet the key"
+   ],
+   "c": [
+    "good",
+    "C# E# G# over E# resolving to F-sharp minor; B passes from C# to A"
+   ],
+   "d": [
+    "wrong",
+    "The chord fits but A natural makes the key minor"
+   ]
+  },
+  "best": [
+   "c"
+  ]
+ },
+ {
+  "name": "B044",
+  "hearing": "V in E-flat, moving to vi",
+  "readings": {
+   "a": [
+    "wrong",
+    "No G in the chord"
+   ],
+   "b": [
+    "good",
+    "Bb D F over Bb in E-flat"
+   ],
+   "c": [
+    "wrong",
+    "No G, and the key is E-flat"
+   ],
+   "d": [
+    "wrong",
+    "The phrase begins and ends in E-flat; no B natural"
+   ]
+  },
+  "best": [
+   "b"
+  ]
+ },
+ {
+  "name": "B017",
+  "hearing": "viio7 in F-sharp minor (viio7/vi in A)",
+  "readings": {
+   "a": [
+    "wrong",
+    "E# and G# sound, not F#"
+   ],
+   "b": [
+    "wrong",
+    "E# and G# sound; F# is the next note in the bass"
+   ],
+   "c": [
+    "good",
+    "E# G# B D over E#, resolving to F# A"
+   ]
+  },
+  "best": [
+   "c"
+  ]
+ },
+ {
+  "name": "B048",
+  "hearing": "I in E-flat, accompaniment figure over Eb2",
+  "readings": {
+   "a": [
+    "wrong",
+    "Ab in the Bb7 chords makes E-flat the tonic"
+   ],
+   "b": [
+    "good",
+    "Eb2 with G Bb Eb, between Bb7 chords"
+   ],
+   "c": [
+    "wrong",
+    "No D; Eb is the bass of the bar, the key is E-flat"
+   ],
+   "d": [
+    "wrong",
+    "No D; the Eb of the bar is the root"
+   ]
+  },
+  "best": [
+   "b"
+  ]
+ },
+ {
+  "name": "B049",
+  "hearing": "V7 in A-flat over a tonic pedal Ab, B natural leading to C",
+  "readings": {
+   "a": [
+    "wrong",
+    "No C; Eb G Db is a dominant seventh above the pedal"
+   ],
+   "b": [
+    "wrong",
+    "B natural rises to C in A-flat major, and G Db Eb form the dominant"
+   ]
+  },
+  "best": []
+ },
+ {
+  "name": "B054",
+  "hearing": "i in G minor after V",
+  "readings": {
+   "a": [
+    "good",
+    "G D Bb over G, just after D F# A"
+   ],
+   "b": [
+    "wrong",
+    "F# and A have resolved to G and Bb"
+   ],
+   "c": [
+    "wrong",
+    "No E yet; it comes in the next bar"
+   ],
+   "d": [
+    "less usual",
+    "The chord fits and B-flat was touched, but the F# chord before makes G the tonic"
+   ]
+  },
+  "best": [
+   "a"
+  ]
+ },
+ {
+  "name": "B019",
+  "hearing": "V7 in D minor over A, after the Neapolitan sixth G Bb Eb",
+  "readings": {
+   "a": [
+    "wrong",
+    "A natural is in the bass and C# follows; nothing of A-flat"
+   ],
+   "b": [
+    "wrong",
+    "The bass is A, not G, and the key is D minor"
+   ],
+   "c": [
+    "wrong",
+    "Bb has gone and A enters in the bass, with C# next"
+   ],
+   "d": [
+    "wrong",
+    "The chord and key fit, but the bass is A2 with G above it: root position"
+   ]
+  },
+  "best": []
+ },
+ {
+  "name": "B052",
+  "hearing": "C major chord, V in F, F a neighbor of E",
+  "readings": {
+   "a": [
+    "wrong",
+    "No A; C E G sounds"
+   ],
+   "b": [
+    "less usual",
+    "The chord fits and D was prominent earlier, but it moves to F and then C, not D minor"
+   ],
+   "c": [
+    "good",
+    "C E G over C, bass descending to the F chord of m16"
+   ],
+   "d": [
+    "wrong",
+    "No Bb in the chord; it comes later as the bass of another chord"
+   ]
+  },
+  "best": [
+   "c"
+  ]
+ },
+ {
+  "name": "B011",
+  "hearing": "E alone, held over from V in A minor, before i",
+  "readings": {
+   "a": [
+    "wrong",
+    "A C E and G# never sound together here"
+   ],
+   "b": [
+    "good",
+    "E continues the E G# B half cadence just heard"
+   ],
+   "c": [
+    "wrong",
+    "G# before makes A the tonic; no D minor"
+   ],
+   "d": [
+    "wrong",
+    "The half cadence on E G# is in A minor, not C"
+   ]
+  },
+  "best": [
+   "b"
+  ]
+ },
+ {
+  "name": "B038",
+  "hearing": "V6 in F, E G with C just before",
+  "readings": {
+   "a": [
+    "wrong",
+    "F and A have moved to E and G; E is not a seventh here"
+   ],
+   "b": [
+    "wrong",
+    "G sounds, not A or F, and Bb keeps the key in F"
+   ],
+   "c": [
+    "wrong",
+    "No B natural; C was just heard and the key is F"
+   ]
+  },
+  "best": []
+ },
+ {
+  "name": "B018",
+  "hearing": "I in D, broken chord over D4",
+  "readings": {
+   "a": [
+    "wrong",
+    "C# before and after makes D the tonic"
+   ],
+   "b": [
+    "wrong",
+    "D4 is the bass of the figure and there is no C#"
+   ],
+   "c": [
+    "less usual",
+    "D F# A in D is right, and A is the lowest note just now, but D4 is the bass of the broken chord"
+   ],
+   "d": [
+    "wrong",
+    "No B in this chord; it comes with the next one"
+   ]
+  },
+  "best": []
+ }
+]
