@@ -185,7 +185,11 @@ test("each moment's questions are headed as a teacher would ask them", () => {
     pivot: ["Mediant or dominant?"],
     suspension: ["Supertonic seventh or subdominant?"],
     applied: ["Dominant seventh or supertonic?", "Does the chord change at m. 6, beat 1?"],
-    change: ["Leading-tone chord or supertonic?", "Does the chord change at m. 13, beat 1?"],
+    change: [
+      "Leading-tone chord or supertonic?",
+      "Does the chord change at m. 13, beat 1?",
+      "Root position or second inversion?",
+    ],
   });
 });
 
@@ -235,11 +239,11 @@ test("the key so far names the key each moment's inspected reading holds, where 
     pivot:
       "Up to this chord, the listener has held A minor since the opening, confirmed by the phrase ending at the fermata on m. 3, beat 1.",
     suspension:
-      "Up to this chord, the listener has held A major since the opening, confirmed by the phrase ending at the fermata on m. 4, beat 1.",
+      "Up to this chord, the listener has held A♭ major since m. 5, beat 2, after F minor, the home key, not yet confirmed by a cadence or a phrase ending.",
     applied:
       "Up to this chord, this reading has heard the music in G major since the opening, beside A minor, the main key on which the opening has settled.",
     change:
-      "Up to this chord, the listener has held C major since the opening, confirmed by the cadential six-four that resolved to V on m. 11, beat 3.",
+      "Up to this chord, the listener has held C major since the opening, confirmed by the cadential six-four that resolved to V on m. 11, beat 1.",
   });
 });
 

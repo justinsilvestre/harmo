@@ -22,7 +22,7 @@ const MOMENTS = {
   chorale003: { piece: chorale(3), time: 10 },
   chorale007: { piece: chorale(7), time: 106 },
   pivot: { piece: chorale(10), time: 35 },
-  suspension: { piece: chorale(7), time: 20 },
+  suspension: { piece: chorale(25), time: 21 },
   applied: { piece: chorale(12), time: 17 },
   change: { piece: K545, time: 52 },
 };
