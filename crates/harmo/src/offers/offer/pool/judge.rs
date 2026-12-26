@@ -42,7 +42,7 @@ pub struct Judged {
 #[derive(Clone, Copy)]
 pub struct Span {
     pub start: usize,
-    /// The latest slice at which a history that came to the state began the chord (`Futures::latest_start`).
+    /// The latest slice at which a history that came to the state began the chord (`Futures::starts`).
     pub latest_start: usize,
     pub end: usize,
     pub members: u8,

@@ -25,17 +25,19 @@ use crate::surface::fit::PcWeights;
 use harmo::engine::fast_hash::{FastHashMap, FastHashSet};
 use harmo::engine::model::KeyHypothesisId;
 use harmo::heard::Heard;
-use harmo::offers::offer::pool::futures::{Futures, Link};
+use harmo::offers::offer::pool::futures::Futures;
 use harmo::pitch::pitch_class;
 use harmo::readers::tonicization::tonicized_keys::tonicized_keys;
 use harmo::score::frames::LabelRuns;
-use harmo::theory::chord::Chord;
 use harmo::theory::key::Key;
 use harmo::theory::label::Label;
 use harmo::theory::label::equivalence::{is_same_but_inversion, is_tonic_six_four};
 use harmo::theory::pivot::can_pivot;
+use places::{Building, ListOf, Sides};
 use std::cell::RefCell;
 use std::rc::Rc;
+
+mod places;
 
 /// A change of key that an expert makes: where the area of the old key begins, where the new key begins, and where its area
 /// ends, in frames.
@@ -212,19 +214,23 @@ fn applies_to(label: &Label, key: Key) -> bool {
 /// A label kept at an address of its own, the same each time, so that two are told apart by their addresses: labels are compared
 /// and held by the million in some pieces, and there are only some thousands. Each is kept for good.
 #[derive(Clone, Copy, Debug)]
-struct KeptLabel(&'static Label);
+struct KeptLabel(&'static Named);
+
+#[derive(Debug)]
+struct Named {
+    label: Label,
+    /// How many labels were kept before this one.
+    number: u32,
+}
 
 impl KeptLabel {
     fn new(label: Label) -> KeptLabel {
         thread_local! {
-            static KEPT: RefCell<FastHashSet<&'static Label>> = RefCell::default();
+            static KEPT: RefCell<FastHashMap<Label, KeptLabel>> = RefCell::default();
         }
         KEPT.with_borrow_mut(|kept| {
-            KeptLabel(kept.get(&label).copied().unwrap_or_else(|| {
-                let label: &'static Label = Box::leak(Box::new(label));
-                kept.insert(label);
-                label
-            }))
+            let number = kept.len() as u32;
+            *kept.entry(label).or_insert_with(|| KeptLabel(Box::leak(Box::new(Named { label, number }))))
         })
     }
 }
@@ -233,7 +239,7 @@ impl std::ops::Deref for KeptLabel {
     type Target = Label;
 
     fn deref(&self) -> &Label {
-        self.0
+        &self.0.label
     }
 }
 
@@ -247,7 +253,7 @@ impl Eq for KeptLabel {}
 
 impl std::hash::Hash for KeptLabel {
     fn hash<H: std::hash::Hasher>(&self, state: &mut H) {
-        std::ptr::hash(self.0, state);
+        self.0.number.hash(state);
     }
 }
 
@@ -315,24 +321,30 @@ type Answer = Option<(usize, Exit)>;
 
 /// What the ways from a run on, seen from the hypothesis at its near end, answer to each question. A chord is named as it is
 /// where it ends, so on the side after it the ways that name it otherwise are told apart.
-#[derive(Clone, PartialEq, Debug)]
+#[derive(Clone, Copy, Debug)]
 struct Side {
     label: KeptLabel,
     is_empty: bool,
     /// Where the first way leaves the run.
     first: Exit,
-    /// The answers to the questions of `Asked::questions`, in their order.
-    answers: Vec<Answer>,
+    /// Where the answers to the questions of `Asked::questions` are kept (`SidesOf::answers`).
+    answers: usize,
 }
 
-impl Side {
+/// A side as it is found, with its answers to the questions, in their order.
+struct SideFound<'s> {
+    label: KeptLabel,
+    answers: &'s mut [Answer],
+}
+
+impl SideFound<'_> {
     /// Takes the answers of other ways where they are better: `answer(index)` is their answer to a question.
     fn improve(
         &mut self,
         (questions, direction): (&[Question], Direction),
         answer: impl Fn(usize, &Question) -> Answer,
     ) {
-        for (index, (question, mine)) in questions.iter().zip(&mut self.answers).enumerate() {
+        for (index, (question, mine)) in questions.iter().zip(self.answers.iter_mut()).enumerate() {
             let is_later = is_later_better(question, direction);
             let theirs = answer(index, question);
             let is_better = |old: usize, new: usize| if is_later { new > old } else { new < old };
@@ -342,54 +354,74 @@ impl Side {
         }
     }
 
-    /// Adds the ways on which the chord ends at the frame `near` and `run` stands next, which go on from there as `beyond`
-    /// says, or further than anything is asked where it is `None`.
-    fn meet(
-        &mut self,
-        (near, run): (usize, Run),
-        beyond: Option<&Side>,
-        (asked, of): ((&[Question], Direction), &Asked),
-    ) {
-        let (label, direction, chord) = (run.label, asked.1, self.label);
-        let is_over_bass = of.sounds.lowest.get(near) == Some(&Some(pitch_class(chord.bass())));
-        let is_six_four = chord.inversion == 2
-            && match direction {
-                Before => pitch_class(label.root) != pitch_class(chord.bass()),
-                After => is_over_bass && goes_to_dominant(&chord, (&label, near), of),
-            };
+    /// Adds what the ways on which the chord ends at the frame `near` and `run` stands next answer to the questions of where
+    /// the chord ends.
+    fn end(&mut self, (near, run): (usize, Run), (asked, of): ((&[Question], Direction), &Asked)) {
         let exit = Exit { far: near, next: Some(run) };
-        let further = |index: usize| beyond.and_then(|side| side.answers[index]).map(|(at, _)| at);
-        self.improve(asked, |index, question| {
-            let at = match question {
-                Question::Farthest => Some(near),
-                Question::OverBass => is_over_bass.then_some(near),
-                Question::SixFour => is_six_four.then_some(near),
-                Question::Entered(key) => {
-                    let in_key = || Label::new(label.key, None, chord.chord(), chord.bass());
-                    (label.tonicized == Some(*key) && is_entered(&label, &in_key(), *key)).then_some(near)
-                }
-                _ if run.is_empty => further(index),
-                Question::Applied(key) if applies_to(&label, *key) => {
-                    Some(if direction == After { near } else { near - 1 })
-                }
-                Question::Applied(_) => further(index),
-                Question::Changes(change) => {
-                    let (now, goal) = change.keys(direction);
-                    let goes_on = label.key == now && change.is_common(&label);
-                    if label.key == goal { Some(near) } else { further(index).filter(|_| goes_on) }
-                }
-                Question::Stays(change) => {
-                    let (_, key) = change.keys(direction);
-                    let in_key = if direction == After { 2 * near + 1 } else { 2 * near - 1 };
-                    Some(match label.key == key {
-                        true if change.is_common(&label) => further(index).unwrap_or(in_key),
-                        true => in_key,
-                        false => 2 * near,
-                    })
-                }
-            };
-            at.map(|at| (at, exit))
+        let chord = self.label;
+        self.improve(asked, |_, question| {
+            answers_end(question, chord, (near, run.label), (asked.1, of)).then_some((near, exit))
         });
+    }
+}
+
+/// Reports whether a chord that ends at the frame `near`, where a run of `label` stands next, answers a question of where it
+/// ends.
+fn answers_end(
+    question: &Question,
+    chord: KeptLabel,
+    (near, label): (usize, KeptLabel),
+    (direction, of): (Direction, &Asked),
+) -> bool {
+    let is_over_bass = || of.sounds.lowest.get(near) == Some(&Some(pitch_class(chord.bass())));
+    match question {
+        Question::Farthest => true,
+        Question::OverBass => is_over_bass(),
+        Question::SixFour => {
+            chord.inversion == 2
+                && match direction {
+                    Before => pitch_class(label.root) != pitch_class(chord.bass()),
+                    After => is_over_bass() && goes_to_dominant(&chord, (&label, near), of),
+                }
+        }
+        Question::Entered(key) => {
+            let in_key = || Label::new(label.key, None, chord.chord(), chord.bass());
+            label.tonicized == Some(*key) && is_entered(&label, &in_key(), *key)
+        }
+        Question::Applied(_) | Question::Changes(_) | Question::Stays(_) => false,
+    }
+}
+
+/// Returns what the ways on which a run of the label stands next to a chord that ends at the frame `near` answer to a question
+/// that isn't of where the chord ends, whatever that chord is. `further` is what they answer from the run on, or `None`
+/// where that is further than anything is asked.
+fn answer_past(
+    question: &Question,
+    (near, label, is_empty): (usize, &Label, bool),
+    direction: Direction,
+    further: Option<usize>,
+) -> Option<usize> {
+    match question {
+        _ if question.is_of_end() => None,
+        _ if is_empty => further,
+        Question::Applied(key) if applies_to(label, *key) => {
+            Some(if direction == After { near } else { near - 1 })
+        }
+        Question::Changes(change) => {
+            let (now, goal) = change.keys(direction);
+            let goes_on = || label.key == now && change.is_common(label);
+            if label.key == goal { Some(near) } else { further.filter(|_| goes_on()) }
+        }
+        Question::Stays(change) => {
+            let (_, key) = change.keys(direction);
+            let in_key = if direction == After { 2 * near + 1 } else { 2 * near - 1 };
+            Some(match label.key == key {
+                true if change.is_common(label) => further.unwrap_or(in_key),
+                true => in_key,
+                false => 2 * near,
+            })
+        }
+        _ => further,
     }
 }
 
@@ -410,30 +442,57 @@ struct End {
     far: usize,
     label: KeptLabel,
     next: Rc<[Run]>,
+    /// The place of those runs in `Lists`.
+    list: u32,
 }
 
 /// Lists of runs, each kept once: in a passage where many hypotheses are held, most of them end their chords at the same places
 /// before the same runs.
 #[derive(Default)]
-struct Lists(FastHashSet<Rc<[Run]>>);
+struct Lists {
+    /// The lists, each with the number of its labels.
+    all: Vec<(Rc<[Run]>, u32)>,
+    places: FastHashMap<Rc<[Run]>, u32>,
+    /// The number of the labels of each list, in their order.
+    names: FastHashMap<Box<[u32]>, u32>,
+    /// The place of the runs of a list that may be asked for next to a chord with a label, by whether the chord is brief, by the
+    /// place of the list and the number of the label.
+    asked: FastHashMap<(u32, u32, bool), u32>,
+    /// The place of the runs that may be asked for of those that open after a chord with a label, by the place of the list of
+    /// hypotheses that open them (`Futures::opens`) and the number of the label.
+    opened: FastHashMap<(u32, u32), u32>,
+}
 
 impl Lists {
-    fn once(&mut self, runs: &[Run]) -> Rc<[Run]> {
-        if let Some(kept) = self.0.get(runs) {
-            return kept.clone();
+    /// Keeps a list, once, and returns its place.
+    fn place(&mut self, runs: &[Run]) -> u32 {
+        if let Some(&place) = self.places.get(runs) {
+            return place;
         }
+        let labels: Box<[u32]> = runs.iter().map(|run| run.label.0.number).collect();
+        let count = self.names.len() as u32;
+        let names = *self.names.entry(labels).or_insert(count);
         let kept: Rc<[Run]> = runs.into();
-        self.0.insert(kept.clone());
-        kept
+        let place = self.all.len() as u32;
+        self.all.push((kept.clone(), names));
+        self.places.insert(kept, place);
+        place
+    }
+
+    /// Returns the end of a chord next to the runs at a place.
+    fn end(&self, (far, label): (usize, KeptLabel), list: u32) -> End {
+        End { far, label, next: self.all[list as usize].0.clone(), list }
     }
 }
 
-/// An `End` as the ways to it are found: the runs that may stand next, and the lists they were read from.
+/// An `End` as the ways to it are found: the runs that may stand next, the labels tried so far, and the numbers of the labels
+/// of the lists read.
 struct Ending {
     far: usize,
     label: KeptLabel,
     next: Vec<Run>,
-    read: Vec<Rc<[Run]>>,
+    tried: Vec<KeptLabel>,
+    read: Vec<u32>,
 }
 
 /// Whether a verdict may ask for a run next to a chord that ends at a frame, beside those there already.
@@ -441,31 +500,38 @@ trait IsAsked: Fn(usize, &[Run], &Run) -> bool {}
 impl<F: Fn(usize, &[Run], &Run) -> bool> IsAsked for F {}
 
 impl Ending {
+    fn new(far: usize, label: KeptLabel) -> Ending {
+        Ending { far, label, next: Vec::new(), tried: Vec::new(), read: Vec::new() }
+    }
+
     /// Returns the one of `ends` at the frame with the label, which is added where there is none.
     fn at(ends: &mut Vec<Ending>, far: usize, label: KeptLabel) -> &mut Ending {
         let found = ends.iter().position(|end| (end.far, end.label) == (far, label));
         let index = found.unwrap_or_else(|| {
-            ends.push(Ending { far, label, next: Vec::new(), read: Vec::new() });
+            ends.push(Ending::new(far, label));
             ends.len() - 1
         });
         &mut ends[index]
     }
 
-    /// Adds the runs of a list that a verdict may ask for. A list read already adds nothing again, since a run that wasn't
-    /// asked for beside fewer runs isn't beside more.
-    fn read(&mut self, runs: &Rc<[Run]>, is_asked: impl IsAsked) {
-        if !self.read.iter().any(|other| Rc::ptr_eq(other, runs)) {
-            self.read.push(runs.clone());
+    /// Adds the runs next to another end that a verdict may ask for. Runs with the same labels as those of an end read already
+    /// add nothing.
+    fn read(&mut self, (runs, names): (&[Run], u32), is_asked: impl IsAsked) {
+        if !self.read.contains(&names) {
+            self.read.push(names);
             self.add(runs, is_asked);
         }
     }
 
-    /// Adds the runs that a verdict may ask for, the first with each label.
+    /// Adds the runs that a verdict may ask for, the first with each label. A run that wasn't asked for beside fewer runs isn't
+    /// beside more.
     fn add(&mut self, runs: &[Run], is_asked: impl IsAsked) {
         for run in runs {
-            let is_new = !self.next.iter().any(|other| other.label == run.label);
-            if is_new && is_asked(self.far, &self.next, run) {
-                self.next.push(*run);
+            if !self.tried.contains(&run.label) {
+                self.tried.push(run.label);
+                if is_asked(self.far, &self.next, run) {
+                    self.next.push(*run);
+                }
             }
         }
     }
@@ -497,8 +563,38 @@ enum Toward {
 /// A way on one side of the moment: where it leaves the chord of the moment, and which way to follow from there.
 type Way = (Exit, Toward);
 
-/// The hypotheses next to one on ways to it or from it, each with whether the chord goes on there.
-type Neighbours = Rc<[(KeyHypothesisId, bool)]>;
+/// What the hypotheses that open a new chord after others tell of the ways on, for all the hypotheses that they open after.
+struct Opened {
+    /// The first run that opens.
+    first: Exit,
+    /// The first run with each label.
+    runs: Vec<Run>,
+    /// The best answers to the questions that aren't of where the chord before ends, each with the hypothesis that opens on
+    /// the way that gives it.
+    answers: Vec<Option<(usize, Exit, KeyHypothesisId)>>,
+}
+
+/// A `Side` as the ways on are found, read from the hypotheses that follow in the order in which they are listed: with the
+/// hypothesis that gives its first way and the place of that way there, and the hypothesis that gives each answer. Of equal
+/// answers the one read first is kept: that of the hypothesis stored last.
+struct Met {
+    side: Side,
+    first: (std::cmp::Reverse<u32>, usize),
+}
+
+/// Takes the answer of another hypothesis to a question after the moment where it is better.
+fn improve_by(
+    question: &Question,
+    (mine, by): (&mut Answer, &mut u32),
+    (at, exit): (usize, Exit),
+    other: u32,
+) {
+    let is_later = is_later_better(question, After);
+    let is_better = mine.is_none_or(|(old, _)| if old == at { other > *by } else { (at > old) == is_later });
+    if is_better {
+        (*mine, *by) = (Some((at, exit)), other);
+    }
+}
 
 /// What was found on one side of the hypotheses met.
 #[derive(Default)]
@@ -510,9 +606,10 @@ struct Found {
     since: usize,
     /// Whether the music heard was the whole piece.
     is_over: bool,
-    neighbours: FastHashMap<KeyHypothesisId, Neighbours>,
-    sides: FastHashMap<KeyHypothesisId, Rc<[Side]>>,
-    ends: FastHashMap<KeyHypothesisId, Rc<[End]>>,
+    sides: Sides,
+    /// What was found of each list of hypotheses that open after others, by its place (`Futures::opens`).
+    opened: FastHashMap<u32, Rc<Opened>>,
+    ends: ListOf<End>,
     /// The runs that may stand next to the places in `ends`.
     next: Lists,
     /// The one of `Asked::cuts` that `ends` holds for.
@@ -525,8 +622,11 @@ struct Found {
 pub struct Kept {
     /// Before and after the moment.
     found: [Found; 2],
-    /// The chord and the label of the segment that each hypothesis met ends in.
-    segments: FastHashMap<KeyHypothesisId, (Chord, KeptLabel)>,
+    /// Room to find sides in (`Ways::sides_after`).
+    met: Vec<Met>,
+    by: Vec<u32>,
+    /// The labels of the piece's hypotheses, by their places in `Links`.
+    labels: Vec<KeptLabel>,
     /// In how many frames before each frame of the piece each pitch class sounds.
     sounded: Vec<[u32; 12]>,
 }
@@ -559,14 +659,15 @@ impl Kept {
                 let further = if is_over { (1 + KEPT_REACHES) * asked.reach } else { asked.reach };
                 let limit =
                     if direction == After { end + further } else { start.saturating_sub(asked.reach) };
+                let found = std::mem::take(kept);
                 let questions = questions.clone();
-                *kept = Found { questions, limit, since: start, is_over, ..Found::default() };
-                self.segments.clear();
+                let (sides, ends) = (found.sides.cleared(), found.ends.cleared());
+                *kept = Found { questions, limit, since: start, is_over, sides, ends, ..Found::default() };
             }
             let kept = &mut self.found[direction as usize];
             if kept.cut != asked.cuts[direction as usize] {
                 kept.cut = asked.cuts[direction as usize];
-                kept.ends.clear();
+                kept.ends = std::mem::take(&mut kept.ends).cleared();
                 kept.next = Lists::default();
             }
         }
@@ -594,6 +695,9 @@ impl<'a> Ways<'a> {
         (asked, kept): (Asked<'a>, &'a mut Kept),
     ) -> Self {
         kept.serve(&asked, heard.is_over());
+        let links = futures.links();
+        let labels = (kept.labels.len()..links.count_named()).map(|place| *links.named(place as u32));
+        kept.labels.extend(labels.map(KeptLabel::new));
         Ways { heard, futures, first_frames, asked, kept, stretches: Default::default() }
     }
 
@@ -658,10 +762,10 @@ impl<'a> Ways<'a> {
         }
         // Which runs are asked for was judged by the giver's own chord (`is_asked_next`). The label is mostly the same chord,
         // or the other chord of a dominant whose root is silent.
-        let (chord, named) = self.segment(giver);
+        let named = self.label(giver);
         let is_tonic = self.asked.keys.iter().any(|key| key.tonic == label.root);
         let is_asked = is_dominant_pair(&named, &label) && !is_tonic_six_four(&label) && !is_tonic;
-        if chord != label.chord() && !is_asked {
+        if named.chord() != label.chord() && !is_asked {
             for end in &mut ends {
                 let mut met: Vec<KeptLabel> = Vec::new();
                 let mut next = self.runs_next((giver, direction), end, &|_| true);
@@ -718,7 +822,8 @@ impl<'a> Ways<'a> {
         add: &mut dyn FnMut(Relation, usize, [Way; 2]),
     ) {
         let now = self.heard.now();
-        let sides = [Before, After].map(|direction| self.sides(giver, now, direction));
+        let places = [Before, After].map(|direction| self.sides_place(giver, now, direction));
+        let sides = [Before, After].map(|d| self.kept.found[d as usize].sides.list(places[d as usize]));
         let asked = &self.asked;
         let (start, end) = asked.moment;
         let to = |end: &End, next: Option<&Run>| (Exit { far: end.far, next: next.copied() }, Toward::Any);
@@ -756,11 +861,12 @@ impl<'a> Ways<'a> {
             }
         }
         // The way of the best answer to one of the questions of a side.
-        let is_named = sides[1].iter().any(|side| side.label == label);
+        let is_named = sides[1].sides.iter().any(|side| side.label == label);
         let best = |direction: Direction, index: usize| {
             let is_counted = |side: &&Side| direction == Before || !is_named || side.label == label;
-            let answers = sides[direction as usize].iter().filter(is_counted);
-            let answers = answers.filter_map(|side| side.answers[index]);
+            let list = sides[direction as usize];
+            let answers = list.sides.iter().filter(is_counted);
+            let answers = answers.filter_map(|side| list.answers(side)[index]);
             let answers = answers.map(|(at, exit)| (at, (exit, Toward::Answer(index))));
             match is_later_better(&asked.questions[direction as usize][index], direction) {
                 true => answers.max_by_key(|(at, _)| *at),
@@ -855,61 +961,38 @@ impl<'a> Ways<'a> {
             let end = ends.iter().find(|end| (end.far, end.label) == (far, run.label));
             return Exit { far, next: end.and_then(|end| end.next.first().copied()) };
         }
-        let sides = self.sides(run.hypothesis, at, direction);
-        let side = sides.iter().find(|side| (side.label, side.is_empty) == (run.label, run.is_empty));
+        let place = self.sides_place(run.hypothesis, at, direction);
+        let list = self.kept.found[direction as usize].sides.list(place);
+        let side = list.sides.iter().find(|side| (side.label, side.is_empty) == (run.label, run.is_empty));
         let side = side.expect("a run found on a way");
         let best = match toward {
-            Toward::Answer(index) => side.answers[index].map(|(_, exit)| exit),
+            Toward::Answer(index) => list.answers(side)[index].map(|(_, exit)| exit),
             _ => None,
         };
         best.unwrap_or(side.first)
     }
 
-    fn segment(&mut self, hypothesis: KeyHypothesisId) -> (Chord, KeptLabel) {
-        *self.kept.segments.entry(hypothesis).or_insert_with(|| {
-            let segment = self.heard.segment(hypothesis);
-            (segment.heard.chord, KeptLabel::new(segment.label()))
-        })
+    /// The label of the segment that a hypothesis ends in.
+    fn label(&self, hypothesis: KeyHypothesisId) -> KeptLabel {
+        self.kept.labels[self.futures.links().label_of(hypothesis) as usize]
     }
 
-    /// Returns what the ways on one side of the chord that a hypothesis holds at its own slice, `at`, answer to the
-    /// questions, for each label that the chord may have on them.
-    fn sides(&mut self, hypothesis: KeyHypothesisId, at: usize, direction: Direction) -> Rc<[Side]> {
-        if let Some(found) = self.kept.found[direction as usize].sides.get(&hypothesis) {
-            return found.clone();
+    /// Finds what the ways on one side of the chord that a hypothesis holds at its own slice, `at`, answer to the questions,
+    /// for each label that the chord may have on them (`Side`), and returns the place of the list (`Sides::list`).
+    fn sides_place(&mut self, hypothesis: KeyHypothesisId, at: usize, direction: Direction) -> u32 {
+        if let Some(found) = self.kept.found[direction as usize].sides.of.get(hypothesis) {
+            return found;
         }
-        let label = self.segment(hypothesis).1;
+        let label = self.label(hypothesis);
         let (near, there) = self.edge(at, direction);
         let is_short = self.first_frames[at] == self.first_frames[at + 1];
         let questions = self.kept.found[direction as usize].questions.clone();
         let asked = (&*questions, direction);
-        let mut sides: Vec<Side> = Vec::new();
-        let mut read: Vec<Rc<[Side]>> = Vec::new();
-        for &(other, goes_on) in self.neighbours(hypothesis, direction).iter() {
-            if goes_on {
-                let theirs = self.sides(other, there, direction);
-                // Hypotheses on one run of a chord mostly go on alike.
-                if read.iter().any(|read| Rc::ptr_eq(read, &theirs)) {
-                    continue;
-                }
-                read.push(theirs.clone());
-                for side in theirs.iter() {
-                    let label = if direction == After { side.label } else { label };
-                    let mine =
-                        side_at(&mut sides, (label, side.is_empty && is_short), side.first, &questions);
-                    mine.improve(asked, |index, _| side.answers[index]);
-                }
-                continue;
-            }
-            let is_beyond = self.is_beyond_kept(near, direction);
-            let beyond = if is_beyond { Rc::default() } else { self.sides(other, there, direction) };
-            for (index, run) in self.runs_of(other, there, near, direction).into_iter().enumerate() {
-                let exit = Exit { far: near, next: Some(run) };
-                let mine = side_at(&mut sides, (label, is_short), exit, &questions);
-                mine.meet((near, run), beyond.get(index), (asked, &self.asked));
-            }
-        }
-        if sides.is_empty() {
+        let (mut sides, read) = match direction {
+            Before => self.sides_before(hypothesis, (near, there), is_short),
+            After => self.sides_after(hypothesis, (near, there), is_short),
+        };
+        if sides.sides.is_empty() {
             let far = self.outer_end(hypothesis, near, direction);
             // The last key goes on to the end of the piece.
             let stays = if direction == After { usize::MAX } else { 2 * far };
@@ -920,22 +1003,245 @@ impl<'a> Ways<'a> {
             };
             let exit = Exit { far, next: None };
             let is_empty = is_short && far == near;
-            let side = side_at(&mut sides, (label, is_empty), exit, &questions);
+            let mut side = sides.at((label, is_empty), exit);
             side.improve(asked, |_, question| answer(question).map(|at| (at, exit)));
         }
-        let same = read.into_iter().find(|theirs| theirs[..] == sides[..]);
-        let sides: Rc<[Side]> = same.unwrap_or_else(|| sides.into());
-        self.kept.found[direction as usize].sides.insert(hypothesis, sides.clone());
-        sides
+        let kept = &mut self.kept.found[direction as usize].sides;
+        let same = read.into_iter().find(|&theirs| kept.list(theirs).is_alike(&sides));
+        let place = same.unwrap_or_else(|| kept.keep(&sides));
+        kept.building = sides;
+        kept.of.set(hypothesis, place);
+        place
+    }
+
+    /// Returns what the ways to the chord that a hypothesis holds answer, for each label it may have, and the places of the
+    /// lists of sides read where the chord goes on.
+    fn sides_before(
+        &mut self,
+        hypothesis: KeyHypothesisId,
+        (near, there): (usize, usize),
+        is_short: bool,
+    ) -> (Building, Vec<u32>) {
+        let (label, direction) = (self.label(hypothesis), Before);
+        let is_beyond = self.is_beyond_kept(near, direction);
+        let (heard, futures) = (self.heard, self.futures);
+        let neighbours = || futures.links().before(&heard, hypothesis);
+        for (other, goes_on) in neighbours() {
+            if goes_on || !is_beyond {
+                self.sides_place(other, there, direction);
+            }
+        }
+        let questions = self.kept.found[direction as usize].questions.clone();
+        let asked = (&*questions, direction);
+        let mut sides = self.kept.found[direction as usize].sides.building(questions.len());
+        let mut read: Vec<u32> = Vec::new();
+        self.kept.found[direction as usize].sides.reader += 1;
+        for (other, goes_on) in neighbours() {
+            if !goes_on && is_beyond {
+                for beyond in self.labels_beyond(other, direction) {
+                    // Only the label is asked for, so a run of a label met already tells nothing new.
+                    if self.kept.found[direction as usize].sides.is_new_label(beyond) {
+                        let run = Run { hypothesis: other, label: beyond, is_empty: false };
+                        let exit = Exit { far: near, next: Some(run) };
+                        let mut mine = sides.at((label, is_short), exit);
+                        mine.end((near, run), (asked, &self.asked));
+                        let past = |question: &Question| {
+                            answer_past(question, (near, &beyond, false), direction, None)
+                        };
+                        mine.improve(asked, |_, question| past(question).map(|at| (at, exit)));
+                    }
+                }
+                continue;
+            }
+            // Sides that answer alike have nothing better to add than the first of them read.
+            let kept = &mut self.kept.found[direction as usize].sides;
+            let Some(place) = kept.read(other, goes_on) else { continue };
+            if goes_on {
+                read.push(place);
+                let theirs = kept.list(place);
+                for side in theirs.sides {
+                    let mut mine = sides.at((label, side.is_empty && is_short), side.first);
+                    mine.improve(asked, |index, _| theirs.answers(side)[index]);
+                }
+                continue;
+            }
+            let past = kept.past(place, near, asked);
+            for (index, &past) in past.iter().enumerate() {
+                let Side { label: theirs, is_empty, .. } = kept.list(place).sides[index];
+                let run = Run { hypothesis: other, label: theirs, is_empty };
+                let exit = Exit { far: near, next: Some(run) };
+                let mut mine = sides.at((label, is_short), exit);
+                if kept.is_new_label(theirs) {
+                    mine.end((near, run), (asked, &self.asked));
+                }
+                if let Some(answers) = kept.read_past(past) {
+                    mine.improve(asked, |index, _| answers[index].map(|at| (at, exit)));
+                }
+            }
+        }
+        (sides, read)
+    }
+
+    /// Returns what the ways on from the chord that a hypothesis holds answer, for each label it may have where it ends, and
+    /// the places of the lists of sides read where the chord goes on.
+    fn sides_after(
+        &mut self,
+        hypothesis: KeyHypothesisId,
+        (near, there): (usize, usize),
+        is_short: bool,
+    ) -> (Building, Vec<u32>) {
+        let (label, futures) = (self.label(hypothesis), self.futures);
+        for other in futures.goes_on(hypothesis) {
+            self.sides_place(other, there, After);
+        }
+        let questions = self.kept.found[After as usize].questions.clone();
+        let mut sides = self.kept.found[After as usize].sides.building(questions.len());
+        let mut met = std::mem::take(&mut self.kept.met);
+        // The hypothesis that gives each of the answers.
+        let mut by = std::mem::take(&mut self.kept.by);
+        met.clear();
+        by.clear();
+        if let Some((list, opens)) = futures.opens(hypothesis) {
+            let opened = self.opened(list, (near, there));
+            let next = |run: &Run| Exit { far: near, next: Some(*run) };
+            let of = (After, &self.asked);
+            let answers = questions.iter().zip(&opened.answers).map(|(question, answer)| match question {
+                // The other questions of where the chord ends ask nothing of the chord that opens.
+                Question::SixFour if label.inversion == 2 => {
+                    let mut runs = opened.runs.iter();
+                    let run = runs.find(|run| answers_end(question, label, (near, run.label), of));
+                    run.map(|run| (near, next(run), run.hypothesis))
+                }
+                _ if question.is_of_end() => {
+                    let run = opened.first.next.expect("a run that opens");
+                    let is_answer = answers_end(question, label, (near, run.label), of);
+                    is_answer.then_some((near, opened.first, opens))
+                }
+                _ => *answer,
+            });
+            for answer in answers {
+                sides.answers.push(answer.map(|(at, exit, _)| (at, exit)));
+                by.push(answer.map_or(0, |(_, _, by)| by.0));
+            }
+            let side = Side { label, is_empty: is_short, first: opened.first, answers: 0 };
+            met.push(Met { side, first: (std::cmp::Reverse(opens.0), 0) });
+        }
+        let mut read: Vec<u32> = Vec::new();
+        for other in futures.goes_on(hypothesis) {
+            let kept = &self.kept.found[After as usize].sides;
+            let place = kept.of.get(other).expect("found above");
+            read.push(place);
+            let theirs = kept.list(place);
+            for (index, side) in theirs.sides.iter().enumerate() {
+                let first = (std::cmp::Reverse(other.0), index);
+                let alike = (side.label, side.is_empty && is_short);
+                let mine = met.iter().position(|met| (met.side.label, met.side.is_empty) == alike);
+                let mine = mine.unwrap_or_else(|| {
+                    let answers = sides.answers.len();
+                    sides.answers.resize(answers + questions.len(), None);
+                    by.resize(answers + questions.len(), 0);
+                    let side = Side { label: alike.0, is_empty: alike.1, first: side.first, answers };
+                    met.push(Met { side, first });
+                    met.len() - 1
+                });
+                let mine = &mut met[mine];
+                if first < mine.first {
+                    (mine.first, mine.side.first) = (first, side.first);
+                }
+                let (answers, by) = (&mut sides.answers[mine.side.answers..], &mut by[mine.side.answers..]);
+                let mine = answers.iter_mut().zip(by);
+                for ((question, mine), answer) in questions.iter().zip(mine).zip(theirs.answers(side)) {
+                    if let Some(answer) = answer {
+                        improve_by(question, mine, *answer, other.0);
+                    }
+                }
+            }
+        }
+        met.sort_by_key(|met| met.first);
+        sides.sides.extend(met.iter().map(|met| met.side));
+        (self.kept.met, self.kept.by) = (met, by);
+        (sides, read)
+    }
+
+    /// Returns what the hypotheses in the list at a place tell of the ways on from the hypotheses that they open after, where
+    /// the chord ends at the frame `near` and they are stored at the slice `there`.
+    fn opened(&mut self, list: u32, (near, there): (usize, usize)) -> Rc<Opened> {
+        if let Some(found) = self.kept.found[After as usize].opened.get(&list) {
+            return found.clone();
+        }
+        let is_beyond = self.is_beyond_kept(near, After);
+        let futures = self.futures;
+        for other in futures.opened(list).filter(|_| !is_beyond) {
+            self.sides_place(other, there, After);
+        }
+        let questions = self.kept.found[After as usize].questions.clone();
+        let mut runs: Vec<Run> = Vec::new();
+        let mut first: Option<Exit> = None;
+        let mut answers: Vec<Option<(usize, Exit, KeyHypothesisId)>> = vec![None; questions.len()];
+        let mut improve = |(at, exit): (usize, Exit), index: usize, by: KeyHypothesisId| {
+            let mine = &mut answers[index];
+            let is_later = is_later_better(&questions[index], After);
+            if mine.is_none_or(|(old, ..)| if is_later { at > old } else { at < old }) {
+                *mine = Some((at, exit, by));
+            }
+        };
+        self.kept.found[After as usize].sides.reader += 1;
+        for other in futures.opened(list) {
+            let run = |label: KeptLabel, is_empty: bool| Run { hypothesis: other, label, is_empty };
+            let exit = |run: Run| Exit { far: near, next: Some(run) };
+            if is_beyond {
+                for label in self.labels_beyond(other, After) {
+                    first.get_or_insert(exit(run(label, false)));
+                    // Only the label is asked for, so a run of a label met already tells nothing new.
+                    if self.kept.found[After as usize].sides.is_new_label(label) {
+                        runs.push(run(label, false));
+                        for (index, question) in questions.iter().enumerate() {
+                            if let Some(at) = answer_past(question, (near, &label, false), After, None) {
+                                improve((at, exit(run(label, false))), index, other);
+                            }
+                        }
+                    }
+                }
+                continue;
+            }
+            // Sides that answer alike have nothing better to add than the first of them read.
+            let kept = &mut self.kept.found[After as usize].sides;
+            let Some(place) = kept.read(other, false) else { continue };
+            let past = kept.past(place, near, (&questions, After));
+            for (index, &past) in past.iter().enumerate() {
+                let Side { label, is_empty, .. } = kept.list(place).sides[index];
+                let run = run(label, is_empty);
+                first.get_or_insert(exit(run));
+                if kept.is_new_label(label) {
+                    runs.push(run);
+                }
+                for (index, at) in
+                    kept.read_past(past).into_iter().flat_map(|answers| answers.iter().enumerate())
+                {
+                    if let Some(at) = at {
+                        improve((*at, exit(run)), index, other);
+                    }
+                }
+            }
+        }
+        let opened = Rc::new(Opened { first: first.expect("a hypothesis in the list"), runs, answers });
+        self.kept.found[After as usize].opened.insert(list, opened.clone());
+        opened
     }
 
     /// Returns the places where the chord that a hypothesis holds at its own slice, `at`, may end on one side: every one up to
     /// the cut (`Asked::cuts`), and beyond it those that answer a question of where it ends.
     fn ends(&mut self, hypothesis: KeyHypothesisId, at: usize, direction: Direction) -> Rc<[End]> {
-        if let Some(found) = self.kept.found[direction as usize].ends.get(&hypothesis) {
-            return found.clone();
+        let place = self.ends_place(hypothesis, at, direction);
+        self.kept.found[direction as usize].ends.all[place as usize].0.clone()
+    }
+
+    /// Finds the `ends` of a hypothesis, and returns their place in `ListOf::all`.
+    fn ends_place(&mut self, hypothesis: KeyHypothesisId, at: usize, direction: Direction) -> u32 {
+        if let Some(found) = self.kept.found[direction as usize].ends.of.get(hypothesis) {
+            return found;
         }
-        let (chord, label) = self.segment(hypothesis);
+        let label = self.label(hypothesis);
         let (near, there) = self.edge(at, direction);
         // Seen from here, whether a run of the chord is brief.
         let inner = if direction == After { self.first_frames[at] } else { self.first_frames[at + 1] };
@@ -943,52 +1249,81 @@ impl<'a> Ways<'a> {
         let cut = self.asked.cuts[direction as usize];
         let is_cut = if direction == After { inner >= cut } else { inner <= cut };
         if is_cut {
-            let sides = self.sides(hypothesis, at, direction);
-            let questions = self.kept.found[direction as usize].questions.clone();
+            let place = self.sides_place(hypothesis, at, direction);
+            let kept = &mut self.kept.found[direction as usize];
+            let (list, questions) = (kept.sides.list(place), kept.questions.clone());
             let last = |side: &Side| {
                 let answers =
-                    questions.iter().zip(&side.answers).filter(|(question, _)| question.is_of_end());
+                    questions.iter().zip(list.answers(side)).filter(|(question, _)| question.is_of_end());
                 let mut exits: Vec<Exit> = Vec::new();
                 answers.for_each(|(_, answer)| add_new(&mut exits, answer.map(|(_, exit)| exit)));
                 let label = side.label;
-                exits.into_iter().map(move |exit| End {
-                    far: exit.far,
-                    label,
-                    next: exit.next.into_iter().collect(),
-                })
+                exits.into_iter().map(move |exit| (exit, label))
             };
-            let ends: Rc<[End]> = sides.iter().flat_map(last).collect();
-            self.kept.found[direction as usize].ends.insert(hypothesis, ends.clone());
+            let lists = &mut kept.next;
+            let end = |(exit, label): (Exit, KeptLabel)| {
+                let list = lists.place(exit.next.as_slice());
+                lists.end((exit.far, label), list)
+            };
+            let ends: Rc<[End]> = list.sides.iter().flat_map(last).map(end).collect();
+            return kept.ends.keep(hypothesis, ends);
+        }
+        let is_asked = |far: usize, all: &[Run], run: &Run| {
+            all.len() < 2 || far.abs_diff(inner) <= brief || is_asked_next(label, all, run, direction)
+        };
+        if let Some(ends) = self.ends_of_one(hypothesis, (near, there), (direction, inner), is_asked) {
             return ends;
         }
-        let mut read: Vec<Rc<[End]>> = Vec::new();
+        let is_beyond = self.is_beyond_kept(near, direction);
+        let (heard, futures) = (self.heard, self.futures);
+        let neighbours = || neighbours((&heard, futures), hypothesis, direction);
+        for (other, goes_on) in neighbours() {
+            if goes_on || !is_beyond && self.has_empty_run(other, there, direction) {
+                self.ends_place(other, there, direction);
+            }
+        }
+        let mut read: Vec<u32> = Vec::new();
         let mut ends: Vec<Ending> = Vec::new();
-        let is_asked = |far: usize, all: &[Run], run: &Run| {
-            all.len() < 2
-                || far.abs_diff(inner) <= brief
-                || is_asked_next((chord, label), all, run, direction)
-        };
-        for &(other, goes_on) in self.neighbours(hypothesis, direction).iter() {
+        let found = &mut self.kept.found[direction as usize];
+        (found.sides.reader, found.ends.reader) = (found.sides.reader + 1, found.ends.reader + 1);
+        for (other, goes_on) in neighbours() {
             if goes_on {
-                let theirs = self.ends(other, there, direction);
-                if read.iter().any(|read| Rc::ptr_eq(read, &theirs)) {
-                    continue;
-                }
-                read.push(theirs.clone());
+                let kept = &mut self.kept.found[direction as usize];
+                let Some((place, theirs)) = kept.ends.read(other) else { continue };
+                read.push(place);
                 for end in theirs.iter() {
                     let label = if direction == After { end.label } else { label };
-                    Ending::at(&mut ends, end.far, label).read(&end.next, is_asked);
+                    let (runs, names) = &kept.next.all[end.list as usize];
+                    Ending::at(&mut ends, end.far, label).read((runs, *names), is_asked);
                 }
                 continue;
             }
-            for run in self.runs_of(other, there, near, direction) {
-                if !run.is_empty {
-                    Ending::at(&mut ends, near, label).add(&[run], is_asked);
+            if is_beyond {
+                for beyond in self.labels_beyond(other, direction) {
+                    // A label tried is there already, or isn't asked for beside more.
+                    if self.kept.found[direction as usize].sides.is_new_label(beyond) {
+                        let run = Run { hypothesis: other, label: beyond, is_empty: false };
+                        Ending::at(&mut ends, near, label).add(&[run], is_asked);
+                    }
+                }
+                continue;
+            }
+            let kept = &mut self.kept.found[direction as usize];
+            // The ends that stand behind a run too short to fill a frame are not told by what its sides answer.
+            let Some(place) = kept.sides.read_or_empty(other) else { continue };
+            for index in 0..kept.sides.list(place).sides.len() {
+                let side = kept.sides.list(place).sides[index];
+                if !side.is_empty {
+                    if kept.sides.is_new_label(side.label) {
+                        let run = Run { hypothesis: other, label: side.label, is_empty: false };
+                        Ending::at(&mut ends, near, label).add(&[run], is_asked);
+                    }
                     continue;
                 }
-                for end in self.ends(other, there, direction).iter() {
-                    if (end.far, end.label) == (near, run.label) {
-                        Ending::at(&mut ends, near, label).read(&end.next, is_asked);
+                for end in kept.ends.known(other).iter() {
+                    if (end.far, end.label) == (near, side.label) {
+                        let (runs, names) = &kept.next.all[end.list as usize];
+                        Ending::at(&mut ends, near, label).read((runs, *names), is_asked);
                     }
                 }
             }
@@ -997,12 +1332,102 @@ impl<'a> Ways<'a> {
             Ending::at(&mut ends, self.outer_end(hypothesis, near, direction), label);
         }
         let lists = &mut self.kept.found[direction as usize].next;
-        let kept = |end: Ending| End { far: end.far, label: end.label, next: lists.once(&end.next) };
+        let kept = |Ending { far, label, next, .. }: Ending| {
+            let list = lists.place(&next);
+            lists.end((far, label), list)
+        };
         let ends: Vec<End> = ends.into_iter().map(kept).collect();
-        let same = read.into_iter().find(|theirs| theirs[..] == ends[..]);
-        let ends: Rc<[End]> = same.unwrap_or_else(|| ends.into());
-        self.kept.found[direction as usize].ends.insert(hypothesis, ends.clone());
-        ends
+        let kept = &mut self.kept.found[direction as usize].ends;
+        match read.into_iter().find(|&theirs| kept.all[theirs as usize].0[..] == ends[..]) {
+            Some(place) => {
+                kept.of.set(hypothesis, place);
+                place
+            }
+            None => kept.keep(hypothesis, ends.into()),
+        }
+    }
+
+    /// Finds the `ends` of a hypothesis whose chord goes on at one hypothesis at most on that side, as nearly every one does,
+    /// and where after the moment no hypothesis next to it is too short to fill a frame: then no two of the places are the
+    /// same, and each is found once for all the hypotheses with the same label. Returns their place, or `None` where it isn't
+    /// such a hypothesis.
+    fn ends_of_one(
+        &mut self,
+        hypothesis: KeyHypothesisId,
+        (near, there): (usize, usize),
+        (direction, inner): (Direction, usize),
+        is_asked: impl IsAsked,
+    ) -> Option<u32> {
+        let futures = self.futures;
+        let (other, opens) = match direction {
+            Before => {
+                let mut before = futures.links().before(&self.heard, hypothesis);
+                let (other, _) = before.next().filter(|(_, goes_on)| *goes_on)?;
+                before.next().is_none().then_some((Some(other), None))?
+            }
+            After => {
+                let mut goes_on = futures.goes_on(hypothesis);
+                let other = goes_on.next();
+                let is_one = goes_on.next().is_none();
+                let is_short = self.first_frames.get(there) == self.first_frames.get(there + 1);
+                (is_one && !is_short).then(|| (other, futures.opens(hypothesis)))?
+            }
+        };
+        if other.is_none() && opens.is_none() {
+            return None;
+        }
+        let label = self.label(hypothesis);
+        let theirs = other.map(|other| self.ends_place(other, there, direction));
+        let opened = opens.map(|(list, first)| (list, first, self.opened(list, (near, there))));
+        let kept = &mut self.kept.found[direction as usize];
+        let next = &mut kept.next;
+        let mut asked = |list: u32, far: usize| {
+            let is_brief = far.abs_diff(inner) <= self.asked.brief;
+            if let Some(&found) = next.asked.get(&(list, label.0.number, is_brief)) {
+                return next.end((far, label), found);
+            }
+            let mut ending = Ending::new(far, label);
+            ending.add(&next.all[list as usize].0.clone(), &is_asked);
+            let found = next.place(&ending.next);
+            next.asked.insert((list, label.0.number, is_brief), found);
+            next.end((far, label), found)
+        };
+        let theirs_all = theirs.map(|place| kept.ends.all[place as usize].0.clone());
+        let mut ends: Vec<End> = Vec::new();
+        for end in theirs_all.iter().flat_map(|ends| ends.iter()) {
+            let label = if direction == After { end.label } else { label };
+            ends.push(End { label, ..asked(end.list, end.far) });
+        }
+        if let Some((list, first, opened)) = opened {
+            let place = match next.opened.get(&(list, label.0.number)) {
+                Some(&found) => found,
+                None => {
+                    let mut ending = Ending::new(near, label);
+                    ending.add(&opened.runs, &is_asked);
+                    let found = next.place(&ending.next);
+                    next.opened.insert((list, label.0.number), found);
+                    found
+                }
+            };
+            // The hypotheses that follow are read the last stored first.
+            let at = if other.is_some_and(|other| first.0 < other.0) { ends.len() } else { 0 };
+            ends.insert(at, next.end((near, label), place));
+        }
+        let place =
+            theirs.zip(theirs_all).filter(|(_, theirs)| theirs[..] == ends[..]).map(|(place, _)| place);
+        Some(match place {
+            Some(place) => {
+                kept.ends.of.set(hypothesis, place);
+                place
+            }
+            None => kept.ends.keep(hypothesis, ends.into()),
+        })
+    }
+
+    /// Reports whether a run of the chord of a hypothesis is too short to fill a frame.
+    fn has_empty_run(&mut self, hypothesis: KeyHypothesisId, at: usize, direction: Direction) -> bool {
+        let place = self.sides_place(hypothesis, at, direction);
+        self.kept.found[direction as usize].sides.all[place as usize].has_empty
     }
 
     /// Returns every run that `is_wanted` picks which may stand next to the chord that `giver` holds at the moment, where the
@@ -1019,9 +1444,10 @@ impl<'a> Ways<'a> {
         let mut ahead = vec![(giver, self.heard.now(), false)];
         while let Some((hypothesis, at, has_ended)) = ahead.pop() {
             let (near, there) = self.edge(at, direction);
-            let is_end = near == end.far
-                && (has_ended || direction == Before || self.segment(hypothesis).1 == end.label);
-            for &(other, goes_on) in self.neighbours(hypothesis, direction).iter() {
+            let is_end =
+                near == end.far && (has_ended || direction == Before || self.label(hypothesis) == end.label);
+            let (heard, futures) = (self.heard, self.futures);
+            for (other, goes_on) in neighbours((&heard, futures), hypothesis, direction) {
                 if goes_on {
                     ahead.extend(met.insert((other, has_ended)).then_some((other, there, has_ended)));
                 } else if is_end {
@@ -1049,17 +1475,20 @@ impl<'a> Ways<'a> {
     ) -> Vec<Run> {
         let run = |label: KeptLabel, is_empty: bool| Run { hypothesis, label, is_empty };
         if !self.is_beyond_kept(near, direction) {
-            let sides = self.sides(hypothesis, at, direction);
+            let place = self.sides_place(hypothesis, at, direction);
+            let sides = self.kept.found[direction as usize].sides.list(place).sides;
             return sides.iter().map(|side| run(side.label, side.is_empty)).collect();
         }
+        self.labels_beyond(hypothesis, direction).into_iter().map(|label| run(label, false)).collect()
+    }
+
+    /// Returns the labels that the chord of a hypothesis may have, where nothing more is asked of it.
+    fn labels_beyond(&self, hypothesis: KeyHypothesisId, direction: Direction) -> Vec<KeptLabel> {
         if direction == Before {
-            return vec![run(self.segment(hypothesis).1, false)];
+            return vec![self.label(hypothesis)];
         }
-        let mut runs: Vec<Run> = Vec::new();
-        for end in self.futures.chord_ends(&self.heard, hypothesis) {
-            add_new(&mut runs, Some(run(KeptLabel::new(end.label), false)));
-        }
-        runs
+        let names = self.futures.names_at_ends(&self.heard, hypothesis);
+        names.into_iter().map(|place| self.kept.labels[place as usize]).collect()
     }
 
     /// The frame at which the slice `at` ends on one side, and the slice next to it there.
@@ -1084,32 +1513,35 @@ impl<'a> Ways<'a> {
         let limit = self.kept.found[direction as usize].limit;
         if direction == Before { frame < limit } else { frame >= limit }
     }
+}
 
-    /// Returns the hypotheses at the slice next to a hypothesis's on ways to it or from it, each with whether the chord goes
-    /// on there.
-    fn neighbours(&mut self, hypothesis: KeyHypothesisId, direction: Direction) -> Neighbours {
-        if let Some(found) = self.kept.found[direction as usize].neighbours.get(&hypothesis) {
-            return found.clone();
+/// Returns the hypotheses at the slice next to a hypothesis's on ways to it or from it, each with whether the chord goes
+/// on there.
+fn neighbours<'n>(
+    (heard, futures): (&'n Heard, &'n Futures),
+    hypothesis: KeyHypothesisId,
+    direction: Direction,
+) -> impl Iterator<Item = (KeyHypothesisId, bool)> + 'n {
+    match direction {
+        After => Neighbours::After(futures.next_of(hypothesis)),
+        Before => Neighbours::Before(futures.links().before(heard, hypothesis)),
+    }
+}
+
+/// The hypotheses next to one, read forward or back.
+enum Neighbours<A, B> {
+    After(A),
+    Before(B),
+}
+
+impl<T, A: Iterator<Item = T>, B: Iterator<Item = T>> Iterator for Neighbours<A, B> {
+    type Item = T;
+
+    fn next(&mut self) -> Option<T> {
+        match self {
+            Neighbours::After(after) => after.next(),
+            Neighbours::Before(before) => before.next(),
         }
-        let links: Vec<(KeyHypothesisId, Link)> = match direction {
-            After => self.futures.next_of(hypothesis).collect(),
-            Before => {
-                let parent = self.heard.parent_of(hypothesis);
-                let is_opened = self.heard.previous_of(hypothesis) == parent;
-                let link = if is_opened { Link::Opens } else { Link::Extends };
-                let pasts = self.heard.merged().pasts_of(hypothesis).map(|past| (past, Link::Merged));
-                (parent != KeyHypothesisId::NONE).then_some((parent, link)).into_iter().chain(pasts).collect()
-            }
-        };
-        let chord = self.segment(hypothesis).0;
-        let goes_on = |(other, link)| match link {
-            Link::Extends => (other, true),
-            Link::Opens => (other, false),
-            Link::Merged => (other, self.segment(other).0 == chord),
-        };
-        let neighbours: Neighbours = links.into_iter().map(goes_on).collect();
-        self.kept.found[direction as usize].neighbours.insert(hypothesis, neighbours.clone());
-        neighbours
     }
 }
 
@@ -1123,30 +1555,15 @@ fn is_named_alike(a: &Label, b: &Label) -> bool {
 /// Reports whether a verdict may ask for `run` next to a chord whatever its length, besides that some label stands there:
 /// a run that may be named alike; before the moment one that tonicizes the chord's root; and next to a
 /// six-four a dominant that it may resolve to, or a chord before it that is no dominant, where `next` has none.
-fn is_asked_next((chord, label): (Chord, KeptLabel), next: &[Run], run: &Run, direction: Direction) -> bool {
+fn is_asked_next(label: KeptLabel, next: &[Run], run: &Run, direction: Direction) -> bool {
     let root = pitch_class(run.label.root);
     let is_off_dominant = |run: &Run| pitch_class(run.label.root) != pitch_class(label.bass());
     is_named_alike(&run.label, &label)
         || match direction {
             Before => {
-                run.label.tonicized.is_some_and(|key| pitch_class(key.tonic) == pitch_class(chord.root))
+                run.label.tonicized.is_some_and(|key| pitch_class(key.tonic) == pitch_class(label.root))
                     || label.inversion == 2 && is_off_dominant(run) && !next.iter().any(is_off_dominant)
             }
             After => label.inversion == 2 && run.label.inversion == 0 && root == pitch_class(label.bass()),
         }
-}
-
-/// Returns the one of `sides` with the label, empty or not, which is added, with no answers, where there is none.
-fn side_at<'s>(
-    sides: &'s mut Vec<Side>,
-    (label, is_empty): (KeptLabel, bool),
-    first: Exit,
-    questions: &[Question],
-) -> &'s mut Side {
-    let found = sides.iter().position(|side| (side.label, side.is_empty) == (label, is_empty));
-    let index = found.unwrap_or_else(|| {
-        sides.push(Side { label, is_empty, first, answers: vec![None; questions.len()] });
-        sides.len() - 1
-    });
-    &mut sides[index]
 }

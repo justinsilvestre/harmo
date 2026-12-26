@@ -6,7 +6,6 @@ use harmo::engine::model::KeyHypothesisId;
 use harmo::engine::ruleset::RuleSet;
 use harmo::engine::search::analyze;
 use harmo::heard::Heard;
-use harmo::offers::offer::pool::futures::Link;
 use harmo::offers::offer::pool::{Futures, OfferPool};
 use harmo::offers::offered::holders::offered_given_at;
 use harmo::theory::label::Label;
@@ -68,24 +67,23 @@ impl Lister<'_> {
         let slice = heard.slice_of(hypothesis);
         let near = self.first_frames[if is_after { slice + 1 } else { slice }];
         let own = self.label(hypothesis);
-        let next: Vec<(KeyHypothesisId, Link)> = if is_after {
-            self.futures.next_of(hypothesis).collect()
+        let next: Vec<KeyHypothesisId> = if is_after {
+            self.futures.next_of(hypothesis).map(|(next, _)| next).collect()
         } else {
             let parent = heard.parent_of(hypothesis);
-            let link = if heard.previous_of(hypothesis) == parent { Link::Opens } else { Link::Extends };
-            let own = (parent != KeyHypothesisId::NONE).then_some((parent, link));
-            own.into_iter()
-                .chain(heard.merged().pasts_of(hypothesis).map(|past| (past, Link::Merged)))
-                .collect()
+            let own = (parent != KeyHypothesisId::NONE).then_some(parent);
+            own.into_iter().chain(heard.merged().pasts_of(hypothesis)).collect()
+        };
+        // Whether the chord goes on: the segment is extended, or the one before is a past with the same chord.
+        let goes_on = |before: KeyHypothesisId, after: KeyHypothesisId| match heard.parent_of(after) == before
+        {
+            true => heard.previous_of(after) != before,
+            false => heard.segment(before).heard.chord == heard.segment(after).heard.chord,
         };
         let mut ways = BTreeSet::new();
         let mut is_listed = true;
-        for (other, link) in next.iter().copied() {
-            let goes_on = match link {
-                Link::Extends => true,
-                Link::Opens => false,
-                Link::Merged => heard.segment(other).heard.chord == heard.segment(hypothesis).heard.chord,
-            };
+        for other in next.iter().copied() {
+            let goes_on = if is_after { goes_on(hypothesis, other) } else { goes_on(other, hypothesis) };
             let Some(others) = self.ways(other, is_after) else {
                 is_listed = false;
                 break;

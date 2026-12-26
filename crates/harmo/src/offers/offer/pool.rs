@@ -92,8 +92,7 @@ fn readings_along(heard: &Heard, states: &[KeyHypothesisId], futures: &Futures) 
                 vec![ChordEnd { end, members, label: own, key_in_play }]
             }
         };
-        let start = futures.earliest_start(heard, hypothesis);
-        let latest_start = futures.latest_start(heard, hypothesis);
+        let (start, latest_start) = futures.starts(hypothesis);
         let mut labels: Vec<Label> = Vec::new();
         for end in &ends {
             if !labels.contains(&end.label) {
