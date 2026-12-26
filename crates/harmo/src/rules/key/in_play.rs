@@ -8,8 +8,8 @@
 //! - **X comes into play** at a sign of it: an applied chord, which brings in "the chord being tonicized" as a
 //!   local tonic (p. 256), as F♯° "serves as a vii°6 in G but only as a secondary leading-tone chord in C" at the
 //!   point of modulation (p. 304); a tonic six-four in X resolving to X's dominant (pp. 299, 304); X's tonic after
-//!   its dominant, also where the key held has that dominant, as the subtonic of a minor key is the dominant of
-//!   its relative major, which has no accidental to mark it (Burstein and Straus 2016, p. 380); and a direct
+//!   its dominant where the key held has that dominant, as the subtonic of a minor key is the dominant of its
+//!   relative major, which has no accidental to mark it (Burstein and Straus 2016, p. 380); and a direct
 //!   modulation at the start of a phrase (Kostka, Payne and Almén 2023, pp. 322–323).
 //! - **A cadence in X confirms it**: a modulation's new tonic is "confirmed as such by cadential function"
 //!   (Caplin 2024, p. 588).
@@ -45,15 +45,14 @@ pub struct Lead {
     pub triad: bool,
     /// The dominant's quality, while it is the chord heard last; the dominant awaited keeps only `diatonic`.
     pub quality: Option<Quality>,
-    /// Whether the dominant awaited is diatonic in the key established as its goal may begin. No event reads it, but it
-    /// keeps the histories that differ in it apart, whose local tonics would otherwise be held as one set.
+    /// Whether the dominant awaited is diatonic in the key established as its goal may begin.
     pub diatonic: bool,
 }
 
 impl Lead {
     /// Returns the dominant as a chord begins that may be its goal, with the keys in play `play`, keeping what the
-    /// events of the new chord read: the goal, the root, whether it is cadential, and whether it is a major triad while
-    /// the opening reading is unsettled; and whether it is diatonic in the key established. Its quality and
+    /// events of the new chord read: the goal, the root, whether it is cadential, whether it is diatonic in the key
+    /// established, and whether it is a major triad while the opening reading is unsettled. Its quality and
     /// inversion are read by no event once the chord is heard (principle 5, decision 2).
     pub fn awaited(self, established: Key, opening: bool) -> Lead {
         let diatonic =
@@ -123,9 +122,9 @@ pub fn sign_of_new_key(
     let signs = [
         (applied_goal(held, local, heard), Sign::Applied),
         (tonic_six_four(held, heard), Sign::TonicSixFour),
-        (tonic_after_dominant(lead, heard), Sign::TonicAfterDominant),
+        (tonic_after_dominant(held, lead, heard), Sign::TonicAfterDominant),
         (direct(held, heard), Sign::Direct),
-        (subtonic(held, local, heard), Sign::Subtonic),
+        (subtonic(held, local, lead, heard), Sign::Subtonic),
         (augmented_sixth(held, heard), Sign::AugmentedSixth),
     ];
     signs.into_iter().find_map(|(key, sign)| key.filter(|&key| is_new(key)).map(|key| (key, sign)))
@@ -197,10 +196,14 @@ fn tonic_six_four(held: Key, heard: &Heard) -> Option<Key> {
     is_sign.then_some(key)
 }
 
-/// Returns the key whose tonic triad the chord is, after a dominant of it.
-fn tonic_after_dominant(lead: Option<Lead>, heard: &Heard) -> Option<Key> {
+/// Returns the key whose tonic triad the chord is, after a dominant of it. A dominant diatonic in the key
+/// held is a sign only of the relative major of a minor key held, whose subtonic is its dominant (decision 8):
+/// otherwise a chord of the key held that is identical to an applied chord "would usually be analyzed" as that
+/// chord, as V/VI in minor is III (Kostka, Payne and Almén 2023, p. 257).
+fn tonic_after_dominant(held: Key, lead: Option<Lead>, heard: &Heard) -> Option<Key> {
     let (key, lead) = (tonic_triad_key(heard)?, lead?);
-    (lead.goal == key.tonic).then_some(key)
+    let relative = held.mode == Mode::Minor && key == Key::new(held.tonic - 3, Mode::Major);
+    (lead.goal == key.tonic && (relative || !lead.diatonic)).then_some(key)
 }
 
 /// Returns the key of a direct modulation: at the first slice of a phrase, the tonic triad of a key, its notes
@@ -216,14 +219,18 @@ fn direct(held: Key, heard: &Heard) -> Option<Key> {
 
 /// Returns the major key on the lowered seventh of the minor key held or in play, where the notes use the minor
 /// key's raised sixth, that key's leading tone, otherwise than the minor key does (docs/design/listener-state.md,
-/// "A minor key's scale, as the signs read it"): a raised sixth that moves up by step to the lowered seventh. In the major
-/// chord on the fourth degree followed by the major triad on the lowered seventh, it is heard by `tonic_after_dominant`.
-/// "In minor, use the natural minor scale in determining the closely related keys" (Kostka, Payne and Almén 2023,
-/// p. 300), and "the most graceful thing for ↑6̂ and ↑7̂ to do is to ascend by step" (p. 55).
-fn subtonic(held: Key, local: Option<Key>, heard: &Heard) -> Option<Key> {
-    let mut minors = [Some(held), local].into_iter().flatten().filter(|key| key.mode == Mode::Minor);
-    let minor = minors.find(|&minor| raised_sixth_rises(minor, heard.slices, heard.index))?;
-    Some(Key::new(minor.tonic - 2, Mode::Major))
+/// "A minor key's scale, as the signs read it"): a raised sixth that moves up by step to the lowered seventh, or the
+/// major chord on the fourth degree followed by the major triad on the lowered seventh. "In minor, use the natural
+/// minor scale in determining the closely related keys" (Kostka, Payne and Almén 2023, p. 300), and "the most
+/// graceful thing for ↑6̂ and ↑7̂ to do is to ascend by step" (p. 55).
+fn subtonic(held: Key, local: Option<Key>, lead: Option<Lead>, heard: &Heard) -> Option<Key> {
+    let minors = [Some(held), local].into_iter().flatten().filter(|key| key.mode == Mode::Minor);
+    minors.map(|minor| (minor, Key::new(minor.tonic - 2, Mode::Major))).find_map(|(minor, key)| {
+        let from_subdominant = lead
+            .is_some_and(|lead| lead.root == minor.tonic - 1 && lead.goal == key.tonic)
+            && tonic_triad_key(heard) == Some(key);
+        (from_subdominant || raised_sixth_rises(minor, heard.slices, heard.index)).then_some(key)
+    })
 }
 
 /// Reports whether, at slice `index`, the minor key's raised sixth moves up by step to its lowered seventh in one
