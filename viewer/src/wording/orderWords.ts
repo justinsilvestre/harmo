@@ -16,7 +16,7 @@ const NONCHORD_TONES = "order.nonchord_tones";
 /** The comparison of the members of each reading's chord that do not sound (`order.complete`). */
 const COMPLETE = "order.complete";
 
-/** The comparison of whether each reading's chord is a six-four, a triad over its fifth, and no pedal one
+/** The comparison of whether each reading's chord is a six-four, a triad over its fifth, in none of its recognised uses
  * (`order.six_four`). */
 const SIX_FOUR = "order.six_four";
 
@@ -294,7 +294,8 @@ function againstWords(offer: Offer, cost: WholeCost): string[] {
     .filter((note) => !complete?.stands_for?.some(({ member }) => member === note))
     .map(noteWords);
   const sixFour = found(offer, SIX_FOUR);
-  const isUnstable = (sixFour?.is_six_four && !sixFour.is_pedal) || sixFour?.is_apparent_six_three;
+  const isInUse = sixFour?.is_pedal || sixFour?.is_cadential;
+  const isUnstable = (sixFour?.is_six_four && !isInUse) || sixFour?.is_apparent_six_three;
   const essential = found(offer, ESSENTIAL_NOTES);
   const bass = found(offer, BASS);
   const tones = found(offer, CHORD_TONES);

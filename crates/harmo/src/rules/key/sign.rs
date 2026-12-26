@@ -279,7 +279,7 @@ pub fn resolves_to_dominant(key: Key, slices: &[Slice], index: usize) -> bool {
 
 /// Returns the slices from `index` on over the bass `bass`, held or struck again, across rests: up to the first whose
 /// lowest note is another within a leap of it. A lowest note farther above belongs to an inner voice (`memory::bass`).
-fn slices_over_bass(bass: Tpc, slices: &[Slice], index: usize) -> impl Iterator<Item = usize> + '_ {
+pub fn slices_over_bass(bass: Tpc, slices: &[Slice], index: usize) -> impl Iterator<Item = usize> + '_ {
     let last = index.min(slices.len().saturating_sub(1));
     let on_bass = |at: usize| slices.get(at).and_then(Slice::bass).filter(|low| low.tpc == bass);
     let held = (0..=last).rev().find_map(on_bass).map(|low| low.midi);

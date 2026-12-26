@@ -253,13 +253,22 @@ test("says that a note that steps on to a note of the chord counts for less", ()
   );
 });
 
-test("does not count a pedal six-four, or a member that a note stands for, against a reading", () => {
+test("does not count a six-four in a recognised use against a reading", () => {
+  for (const use of ["is_pedal", "is_cadential"]) {
+    const sixFour = costing(["C", "I64"], {}, [
+      { comparison: "order.six_four", kind: "six_four", is_six_four: true, [use]: true },
+    ]);
+    const texts = textsOf([sixFour, costing(["C", "V"], {}, [])]);
+    expect(texts).toContain("Nothing speaks against I⁶₄ in C.");
+  }
+});
+
+test("does not count a member that a note stands for against a reading", () => {
   const stands_for = [{ note: "A", member: "G" }];
-  const pedal = costing(["C", "I"], {}, [
-    { comparison: "order.six_four", kind: "six_four", is_six_four: true, is_pedal: true },
+  const one = costing(["C", "I"], {}, [
     { comparison: "order.complete", kind: "complete", missing: ["G"], stands_for },
   ]);
-  expect(textsOf([pedal, costing(["C", "V"], {}, [])])).toContain("Nothing speaks against I in C.");
+  expect(textsOf([one, costing(["C", "V"], {}, [])])).toContain("Nothing speaks against I in C.");
 });
 
 test("says what a key counts for, and when the key decides", () => {

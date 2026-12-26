@@ -265,7 +265,7 @@ fn rounded(amount: f64) -> f64 {
 mod tests {
     use super::*;
     use crate::offers::order::cost::testing::{C, beats, reading};
-    use crate::offers::order::{BeatNotes, KeyFits, compare, deciding, spans::Spans, standings};
+    use crate::offers::order::{BeatNotes, KeyFits, SixFours, compare, deciding, spans::Spans, standings};
     use crate::theory::chord::Quality;
 
     const NOTHING: WholeCost = WholeCost {
@@ -288,7 +288,7 @@ mod tests {
             notes: BeatNotes::in_window(&slices, beat),
             spans: Spans::of(&slices, now),
             keys: KeyFits::of_slices(&slices, now, slices.len() - 1),
-            pedals: vec![],
+            six_fours: SixFours::default(),
         }
     }
 

@@ -346,11 +346,13 @@ export interface Standing {
    * for less than other notes outside it. */
   ornamental?: string[];
   missing?: string[];
-  /** `order.six_four`: whether the reading's chord is a triad over its fifth; if so, it comes later, unless it is a
-   * pedal one. */
+  /** `order.six_four`: whether the reading's chord is a triad over its fifth; if so, it comes later, unless it stands
+   * in one of the two uses below. */
   is_six_four?: boolean;
   /** `order.six_four`: whether that six-four is a pedal one, over a bass that stays from a triad in root position. */
   is_pedal?: boolean;
+  /** `order.six_four`: whether that six-four is on the tonic and delays the dominant that follows over the same bass. */
+  is_cadential?: boolean;
   /** `order.six_four`: whether the reading's chord is a triad in first inversion over the fifth degree or the tonic that the
    * notes do not set apart from the six-four over the same bass; if so, it comes as late as a six-four. */
   is_apparent_six_three?: boolean;
