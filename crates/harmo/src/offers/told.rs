@@ -261,6 +261,15 @@ impl ToldHistory {
         Some(others.iter().zip(nexts).fold(past, |past, (chord, next)| past.after(chord, next, slices)))
     }
 
+    /// The first and the last slice of the chord that the history hears at slice `at`.
+    pub fn span_at(&self, at: usize) -> Option<(usize, usize)> {
+        let start_of = |chord: &KeySegment| chord.heard.start as usize;
+        let after = self.chords.partition_point(|chord| start_of(chord) <= at);
+        let first = start_of(self.chords.get(after.checked_sub(1)?)?);
+        let next = self.chords.get(after).map(start_of)?;
+        Some((first, next - 1))
+    }
+
     /// The label the history gives slice `at`.
     pub fn label_at(&self, at: usize) -> Option<Label> {
         let begun = self.chords.partition_point(|chord| chord.heard.start as usize <= at);

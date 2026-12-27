@@ -150,7 +150,9 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
   const told = isNotOfTheBeat
     ? sentencesInOrder.filter((sentence) => ![opening, ...sentences].includes(sentence))
     : sentencesInOrder;
-  const stretch = first?.is_broken ? "the half bar or bar around it" : "this part of the beat";
+  const stretch = first?.is_broken
+    ? "the half bar or bar around this beat"
+    : "this part of the beat";
   const isBeat = !first?.is_broken && !first?.is_part;
   return {
     title: "Why the readings come in this order",

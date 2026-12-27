@@ -439,9 +439,9 @@ export interface CadenceHeard {
 
 /** A dominant chord heard and the goal it points to, the tonic chord of the key it is the dominant of. */
 export interface AwaitedDominant {
-  /** When the dominant began: the first of a run of dominants on its root. */
+  /** When the notes that identify it had all sounded, for the first of a run of dominants on its root. */
   at: number;
-  /** Its Roman numeral as heard there, such as "V2/IV". */
+  /** Its Roman numeral as heard there, in root position, such as "V7/IV". */
   figure: string;
   /** The key it was heard in. */
   key: string;

@@ -42,6 +42,8 @@ interface Sounding {
   notes: string[];
   outside: string[];
   missing: string[];
+  /** The stretch of music that these notes are heard in, in words. */
+  where: string;
 }
 
 /** Reads what sounds on the beat against an offer's chord from the comparisons that order the readings, if given. */
@@ -54,6 +56,11 @@ function soundingOf(input: ExplanationInput, offer: number): Sounding | undefine
     notes: tones.notes ?? [],
     outside: tones.outside ?? [],
     missing: complete.missing ?? [],
+    where: tones.is_broken
+      ? "in the half bar or bar around this beat"
+      : tones.is_part
+        ? "in this part of the beat"
+        : "on this beat",
   };
 }
 
@@ -74,7 +81,7 @@ function shortfallWords(sounding: Sounding, struckBass: string | undefined): str
   const lackingClause = isBassLeft
     ? `its ${lacking}, heard earlier, no longer sounds`
     : `its ${lacking} ${sounding.missing.length === 1 ? "does" : "do"} not sound and ${sounding.missing.length === 1 ? "is" : "are"} only implied`;
-  const strayClause = `the ${strays} that ${sounding.outside.length === 1 ? "sounds is" : "sound are"} not part of it`;
+  const strayClause = `the ${strays} that ${sounding.outside.length === 1 ? "sounds" : "sound"} ${sounding.where} ${sounding.outside.length === 1 ? "is" : "are"} not part of it`;
   if (sounding.missing.length > 0 && sounding.outside.length > 0) {
     return `${lackingClause}, and ${strayClause}`;
   }

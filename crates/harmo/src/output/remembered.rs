@@ -3,7 +3,9 @@
 
 use crate::heard::Heard;
 use crate::memory::key::{Awaited, CadenceHeard, Completion, Confirmation};
+use crate::offers::evidence::notes::{classes_of, identifying_members_sound};
 use crate::offers::told::ToldHistory;
+use crate::theory::label::Label;
 use serde::Serialize;
 
 /// The key held in memory as a segment's chord arrived (the memory kind `memory.key_held`),
@@ -49,9 +51,9 @@ pub struct CadenceOutput {
 /// A dominant chord heard and the goal it points to, as the hypothesis heard it.
 #[derive(Serialize, Clone, PartialEq, Debug)]
 pub struct AwaitedOutput {
-    /// When the dominant began, in quarter notes: the first of a run of dominants on its root.
+    /// When the notes that identify the dominant had all sounded, in quarter notes: the first of a run of dominants on its root.
     pub at: f64,
-    /// The dominant's Roman numeral as heard there, such as `V2/IV`.
+    /// The dominant's Roman numeral as heard there, in root position, such as `V7/IV`.
     pub figure: String,
     /// The key the dominant was heard in.
     pub key: String,
@@ -99,7 +101,7 @@ pub fn remembered_output(heard: &Heard, history: &ToldHistory) -> Option<Remembe
                 ConfirmationOutput { kind: "cadential_six_four", at: began(at) }
             }
         }),
-        awaited: memory.open.goal.and_then(|awaited| awaited_output(history, awaited, began)),
+        awaited: memory.open.goal.and_then(|awaited| awaited_output(heard, history, awaited)),
         last_cadence: past.cadence.map(|cadence| cadence_output(cadence, began)),
     })
 }
@@ -113,16 +115,18 @@ fn cadence_output(cadence: CadenceHeard, began: impl Fn(u32) -> f64) -> CadenceO
     CadenceOutput { kind, key: cadence.key.name(), at: began(at) }
 }
 
-/// Describes the dominant awaited, given when the chord that begins on a slice is told to begin.
-fn awaited_output(
-    history: &ToldHistory,
-    awaited: Awaited,
-    began: impl Fn(u32) -> f64,
-) -> Option<AwaitedOutput> {
+/// Describes the dominant awaited, from when the notes that identify it have all sounded; none where they do not all sound while
+/// the history holds it. The bass it is first heard over may change, so its numeral is given in root position.
+fn awaited_output(heard: &Heard, history: &ToldHistory, awaited: Awaited) -> Option<AwaitedOutput> {
     let label = history.label_at(awaited.at as usize)?;
+    let (first, last) = history.span_at(awaited.at as usize)?;
+    let slices = heard.slices();
+    let chord = label.chord();
+    let stated =
+        (first..=last).find(|&at| identifying_members_sound(chord, classes_of(slices, (first, at))))?;
     Some(AwaitedOutput {
-        at: began(awaited.at),
-        figure: label.figure(),
+        at: slices[stated].start,
+        figure: Label::new(label.key, label.tonicized, chord, chord.root).figure(),
         key: awaited.heard_in.name(),
         goal: awaited.key.name(),
         applied: awaited.applied,

@@ -5,7 +5,7 @@ import { keyWords } from "./keyWords";
 
 /**
  * Says which dominant chord the listener holding a reading remembers as awaiting its goal when the chord
- * arrives, and where it was heard: "From m. 1, beat 4, it heard an applied chord, V⁴₂/IV, which points to the
+ * arrives, and by when it was heard: "By m. 1, beat 4, it had heard an applied chord, V⁷/IV, which points to the
  * F major chord."
  */
 export function awaitedSentence(input: ExplanationInput, offer: number): Sentence | null {
@@ -13,7 +13,7 @@ export function awaitedSentence(input: ExplanationInput, offer: number): Sentenc
   const awaited = remembered?.awaited;
   if (!awaited) return null;
   const place = onsetsWords(input, [awaited.at], true);
-  const heard = `From ${place}, it heard ${dominantWords(awaited, remembered.key)}`;
+  const heard = `By ${place}, it had heard ${dominantWords(awaited, remembered.key)}`;
   const memory = { kind: "memory" as const, offer, memory: "memory.open_items" as const };
   return {
     text: `${heard}, which points to the ${goalWords(awaited)}.`,
