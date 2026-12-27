@@ -1,0 +1,54 @@
+A blind test of four rules that compare one reading with another: the plan, fixed before the sample was drawn
+
+The question. Each rule leaves readings out. Is what it leaves out as good as what the engine offers and prefers with it?
+
+The rules, each switched off alone, all of the others in force:
+- under: a chord ends once the notes state another one, unless the bass is held or moves by step and the chord returns;
+- accent: an accented nonchord tone must move to a chord tone, and any nonchord tone to a member or to another nonchord tone;
+- diatonic: a dominant that the main key also has brings in no key;
+- mode: the parallel mode names a chord only once its own third has been heard last.
+
+The readings. Those offered at the end of the piece, on all 975 tuning pieces. For each rule there are three groups:
+- those that become preferred without it (named as the rule);
+- those that stop being preferred (-stops);
+- those newly offered but only possible (-added).
+At each place one reading of each group present is judged, and beside them the reading that the engine with every rule ranks
+first and one that it offers as only possible, which show what the engine offers already.
+
+The music. All of the tuning pieces, without any moment less than 8 quarter notes from one judged in an earlier sample of the
+preferred readings, of the deletions, of the keys or of the order, or from one drawn for another of the four rules.
+
+The size. For `under` and `mode`, which change most, 20 moments are drawn through what becomes preferred, 14 through what stops
+and 20 through what is added; for `accent` and `diatonic`, which were judged before, 14, 8 and 14.
+
+The judges. Two Opus judges a place, with the instructions of ../preferred/judging.txt, the places and readings in a different
+order for each judge. They see the notes and the readings, and nothing about the piece's name, the experts' labels, the engine,
+the rules, the groups or this plan.
+
+The figures. The share of the judgements that call a reading wrong, and the share that call it good, each reading weighted by
+the music it stands for, with 95% intervals from drawing the places again 2000 times.
+
+How it is judged. No share is a pass mark: none has a basis. Two questions are asked of each rule, and answered with their
+intervals, beside the experts' labels on all of the tuning pieces:
+1. Is what becomes preferred without the rule worse than what stops being so?
+2. Is what is added to the list worse than what the engine offers already as only possible?
+
+What was found (179 places, 629 readings, 1258 judgements; `python3 tools/practical/four-rules/score.py --places` lists them).
+Shares of the judgements that call a reading wrong:
+
+  rule        becomes preferred   stops being so     difference          added to the list   offered already
+  under       50.9 [34, 68]       32.4 [16, 51]      +18.4 [-5, 41]      88.8 [74, 100]      68.4 [41, 88]
+  accent      56.8 [36, 76]       40.1 [14, 63]      +16.7 [-16, 49]     96.0 [87, 100]      99.0 [96, 100]
+  diatonic    56.6 [32, 81]       43.7 [19, 69]      +13.0 [-23, 50]     96.5 [88, 100]      81.3 [51, 99]
+  mode        62.6 [44, 80]       44.6 [26, 65]      +18.0 [-9, 43]      98.8 [97, 100]      56.0 [30, 90]
+
+- No difference between what becomes preferred and what stops being so lies beyond chance. All four point the same way, towards
+  the rules.
+- What is added to the list is nearly always called wrong. Only for `mode` is it worse, beyond chance, than what the engine
+  offers already: by 42.8 points [9, 69].
+- What the engine ranks first is called wrong at 0 to 6%. The judges agree on 94% of the readings whether one is wrong.
+
+What was decided. `accent` goes: the sources speak against it, no figure gets worse, and the judges find no difference beyond
+chance. The other three stay for now, until the project's owner decides: `diatonic` and `mode` have the sources behind them, and
+without `under` the engine gains good readings for a list that is a sixth longer and mostly wrong, and a search that takes 63%
+more time.
