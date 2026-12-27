@@ -5,6 +5,7 @@ pub mod cadences;
 pub mod drops;
 pub mod key_play;
 pub mod key_signs;
+pub mod main_line;
 pub mod layer_offers;
 pub mod nonchord_tones;
 pub mod texture;

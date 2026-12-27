@@ -25,6 +25,7 @@ fn main() {
         Some("probe-cadences") => probe::cadences::run(&args),
         Some("probe-drops") => probe::drops::run(&args),
         Some("probe-added-keys") => probe::added_keys::run(&args),
+        Some("probe-main-line") => probe::main_line::run(&args),
         Some("probe-layer-offers") => probe::layer_offers::run(&args),
         Some("probe-key-play") => probe::key_play::run(&args),
         Some("probe-texture") => probe::texture::run(&args),

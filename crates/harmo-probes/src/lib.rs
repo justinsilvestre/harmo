@@ -7,5 +7,6 @@ pub mod key_play;
 pub mod key_signs;
 pub mod layer_offers;
 pub mod lone;
+pub mod main_line;
 pub mod nonchord_tones;
 pub mod texture_analysis;
