@@ -160,12 +160,18 @@ pub fn kept_out(why: KeptOut, reading: &Label, music: Music) -> Told {
     }
 }
 
-/// Why an interpretation whose last chord is `reading` is dropped at slice `at`.
-pub fn dropped(why: DropReason, reading: &Label, at: usize, music: Music) -> Told {
+/// Why an interpretation whose last chord is `reading` is dropped at slice `at`. `change` is the other chord that rules it out
+/// by a change begun before, where that is known.
+pub fn dropped(
+    why: DropReason,
+    (reading, change): (&Label, Option<ChordStated>),
+    at: usize,
+    music: Music,
+) -> Told {
     let key = words::key(reading.key);
     let condition = c::of_dropped(why);
     match why {
-        DropReason::Chord(by) => ruled(by, at, condition, music),
+        DropReason::Chord(by) => ruled((by, change), at, condition, music),
         DropReason::Opening(OutOfOpening::OutsideScale(note)) => {
             let name = pitch_against(note.tpc(), reading.key);
             let says =
@@ -185,7 +191,12 @@ pub fn dropped(why: DropReason, reading: &Label, at: usize, music: Music) -> Tol
 }
 
 /// Why the notes rule a chord out at slice `at`.
-fn ruled(by: RuledBy, at: usize, condition: Condition, music: Music) -> Told {
+fn ruled(
+    (by, before): (RuledBy, Option<ChordStated>),
+    at: usize,
+    condition: Condition,
+    music: Music,
+) -> Told {
     let told = |short: String, says: String| Told::new(short, says, condition).naming(by.notes(), music);
     let states_another = |says: String| told("the notes state another chord".to_string(), says);
     match by {
@@ -210,7 +221,7 @@ fn ruled(by: RuledBy, at: usize, condition: Condition, music: Music) -> Told {
             told(
                 format!("{altered} sounds, not {its}"),
                 format!(
-                    "its {its} does not sound, and {altered} sounds in its place at {}",
+                    "{altered} sounds at {} in place of its {its}",
                     music.place(line.note.slice())
                 ),
             )
@@ -241,8 +252,12 @@ fn ruled(by: RuledBy, at: usize, condition: Condition, music: Music) -> Told {
                 }
                 Away::NothingReturns => "; there no note sounds that only this chord has".to_string(),
             };
+            let other = before
+                .map_or("the notes stated another chord while it went on".to_string(), |other| {
+                    stated(&other, music)
+                });
             states_another(format!(
-                "the notes stated another chord while it went on, and the bass moves on to {} at {} before it returns{away}",
+                "{other}, and the bass moves on to {} at {} before it returns{away}",
                 pitch(change.bass.tpc()),
                 music.place(change.bass.slice())
             ))

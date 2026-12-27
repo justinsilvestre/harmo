@@ -94,7 +94,7 @@ pub fn stopped(stop: &Stop, reading: &Label, at: usize, music: Music) -> Told {
         Stopped::Unnamed => Told::new(format!("no such chord in {key}"), c::VOCABULARY.says, c::VOCABULARY),
         Stopped::KeptOut(why) => kept_out(*why, reading, music),
         Stopped::Dropped(why, last) => {
-            let told = dropped(*why, last, stop.slice, music);
+            let told = dropped(*why, (last, None), stop.slice, music);
             match last.chord() == reading.chord() {
                 true => told,
                 // The words are about the chord that followed.

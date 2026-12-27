@@ -5,6 +5,7 @@
 //! doesn't give what the search stored, there is no account but an error (`Differs`).
 
 use crate::considered::follow::{Followed, at_moment, same_chord};
+use crate::engine::chord::change;
 use crate::engine::key::account::KeyAccounts;
 use crate::engine::layers::Layers;
 use crate::engine::model::KeyHypothesisId;
@@ -22,6 +23,8 @@ use crate::offers::offered::by_states::Given;
 use crate::offers::offered::holders::{Offering, offering};
 use crate::offers::offered::reasons::NotOffered;
 use crate::offers::order::cost::Affordable;
+use crate::rules::chord::condition::RuledBy;
+use crate::rules::chord::condition::change::ChordStated;
 use crate::rules::chord::proposal::{SuggestedBy, Unproposed};
 use crate::rules::key::sign::SignTest;
 use crate::theory::key::Key;
@@ -85,6 +88,8 @@ pub struct Lost {
     /// The reading of the last chord of the interpretations dropped, which may have followed the one asked about.
     pub reading: Label,
     pub start: usize,
+    /// Where another chord that the notes stated while the chord went on rules it out: that chord, where it was first stated.
+    pub change: Option<ChordStated>,
     pub count: usize,
 }
 
@@ -186,7 +191,7 @@ impl<'a> ChordAccounts<'a> {
         if let Some(at) = self.followed.lost(chord) {
             let dropped = self.again(at)?.heard.dropped();
             let end =
-                End::Lost(loss(at, dropped.iter().filter(|dropped| self.followed.ends(dropped, chord))));
+                End::Lost(self.loss(at, dropped.iter().filter(|dropped| self.followed.ends(dropped, chord))));
             return self.held(reading, self.followed.giving(self.last_giving(chord), chord).collect(), end);
         }
         let mut others: Vec<Label> = Vec::new();
@@ -310,7 +315,7 @@ impl<'a> ChordAccounts<'a> {
                 .filter(|dropped| dropped.start < now)
                 .flat_map(|dropped| std::iter::once(dropped.parent).chain(dropped.merged.iter().copied()))
                 .collect();
-            let end = End::Lost(loss(now, its()));
+            let end = End::Lost(self.loss(now, its()));
             drop(again);
             return self.held(reading, given, end);
         }
@@ -359,7 +364,7 @@ impl<'a> ChordAccounts<'a> {
                     && same_chord(&dropped.reading, reading)
                     && (held.contains(&dropped.parent) || dropped.merged.iter().any(|id| held.contains(id)))
             };
-            return Ok(Some(loss(slice + 1, dropped.iter().filter(goes_on))));
+            return Ok(Some(self.loss(slice + 1, dropped.iter().filter(goes_on))));
         }
         Ok(None)
     }
@@ -425,7 +430,7 @@ impl<'a> ChordAccounts<'a> {
         kept_out.sort_by_key(|after| std::cmp::Reverse(after.count));
         let dropped = again.heard.dropped();
         let its = dropped.iter().filter(|d| d.start == at && same_chord(&d.reading, reading));
-        Refused { at, by: RefusedBy::Tried { by, kept_out, opens, dropped: loss(at, its).dropped } }
+        Refused { at, by: RefusedBy::Tried { by, kept_out, opens, dropped: self.loss(at, its).dropped } }
     }
 
     fn stored(&self, slice: usize) -> impl Iterator<Item = KeyHypothesisId> + 'a {
@@ -437,22 +442,32 @@ impl<'a> ChordAccounts<'a> {
         // The slice heard again reads the notes ahead that the search read, which may go past those heard by the moment.
         HeardAgain::at((self.layers, self.keys.slices()), at, self.search)
     }
+
+    /// Groups the interpretations dropped at a slice by reason and by their last chord.
+    fn loss<'d>(&self, at: usize, dropped: impl Iterator<Item = &'d Dropped>) -> Loss {
+        let mut lost: Vec<Lost> = Vec::new();
+        for dropped in dropped {
+            let &Dropped { why, reading, start, .. } = dropped;
+            let is_alike =
+                |other: &&mut Lost| (other.why, other.reading, other.start) == (why, reading, start);
+            match lost.iter_mut().find(is_alike) {
+                Some(other) => other.count += 1,
+                None => lost.push(Lost { why, reading, start, change: self.change(dropped), count: 1 }),
+            }
+        }
+        lost.sort_by_key(|lost| std::cmp::Reverse(lost.count));
+        Loss { at, dropped: lost }
+    }
+
+    /// The chord that the notes first stated in the change that rules out an interpretation's chord as it ends, if one does.
+    fn change(&self, dropped: &Dropped) -> Option<ChordStated> {
+        let DropReason::Chord(RuledBy::ChangeNotReturned(_)) = dropped.why else { return None };
+        let held = self.layers.key.get(dropped.parent).reads;
+        change::stated((self.layers, self.keys.slices()), held).pop()
+    }
 }
 
 fn label_of(opening: &crate::engine::search::proposals::Opening) -> Label {
     let function = opening.reading.function;
     Label::new(function.key, function.tonicized, opening.reading.chord, opening.bass)
-}
-
-/// Groups the interpretations dropped at a slice by reason and by their last chord.
-fn loss<'d>(at: usize, dropped: impl Iterator<Item = &'d Dropped>) -> Loss {
-    let mut lost: Vec<Lost> = Vec::new();
-    for &Dropped { why, reading, start, .. } in dropped {
-        match lost.iter_mut().find(|other| (other.why, other.reading, other.start) == (why, reading, start)) {
-            Some(other) => other.count += 1,
-            None => lost.push(Lost { why, reading, start, count: 1 }),
-        }
-    }
-    lost.sort_by_key(|lost| std::cmp::Reverse(lost.count));
-    Loss { at, dropped: lost }
 }

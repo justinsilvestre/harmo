@@ -45,12 +45,13 @@ pub fn ending(account: &ChordAccount, at: usize, music: Music) -> Ending {
                     each.push(why);
                 }
             }
-            each.truncate(REASONS_TOLD);
+            let untold = shorten(&mut each);
             let summary = format!(
                 "Interpretations that go on give the moment this reading, but it is not offered: {}.",
                 each.remove(0)
             );
-            Ending { summary, more: each.iter().map(|why| format!("From others of them: {why}.")).collect() }
+            let more = each.iter().map(|why| format!("From others of them: {why}.")).chain(untold).collect();
+            Ending { summary, more }
         }
         End::GivenAs(others) => {
             let others: Vec<String> = others.iter().map(words::reading_over_bass).collect();
@@ -65,7 +66,9 @@ pub fn ending(account: &ChordAccount, at: usize, music: Music) -> Ending {
             Ending { summary, more: vec![] }
         }
         End::Lost(loss) => {
-            let mut each = lost(loss, at, music).into_iter();
+            let mut each = lost(loss, at, music);
+            let untold = shorten(&mut each);
+            let mut each = each.into_iter();
             let place = music.place(loss.at);
             let first = each.next().unwrap_or_default();
             let summary = match loss.at == at {
@@ -76,7 +79,8 @@ pub fn ending(account: &ChordAccount, at: usize, music: Music) -> Ending {
                     )
                 }
             };
-            Ending { summary, more: each.map(|why| format!("Others end there too: {why}.")).collect() }
+            let more = each.map(|why| format!("Others end there too: {why}.")).chain(untold).collect();
+            Ending { summary, more }
         }
         End::NeverBegun(never) => never_begun(never, reading, at, music),
     }
@@ -86,7 +90,7 @@ pub fn ending(account: &ChordAccount, at: usize, music: Music) -> Ending {
 fn lost(loss: &Loss, moment: usize, music: Music) -> Vec<String> {
     let mut rules: Vec<(&str, usize, Chord, Option<Label>)> = Vec::new();
     let mut told: Vec<String> = Vec::new();
-    for Lost { why, reading, start, .. } in &loss.dropped {
+    for Lost { why, reading, start, change, .. } in &loss.dropped {
         let of_key = match why {
             DropReason::Chord(_) => None,
             DropReason::Opening(_) | DropReason::Key(_) => Some(*reading),
@@ -98,22 +102,38 @@ fn lost(loss: &Loss, moment: usize, music: Music) -> Vec<String> {
         rules.push(rule);
         let held = chord_from(ChordHeld { chord: reading.chord(), start: *start }, loss.at, music);
         let named = of_key.map_or(String::new(), |reading| format!(", as {},", words::reading(&reading)));
-        let why = dropped(*why, reading, loss.at, music).cited();
+        let why = dropped(*why, (reading, *change), loss.at, music).cited();
         told.push(match *start > moment {
             true => format!("they had gone on to {held}, which{named} is ruled out, as {why}"),
             false => format!("{held}{named} is ruled out, as {why}"),
         });
     }
-    told.truncate(REASONS_TOLD);
     told
+}
+
+/// Leaves the first few of the reasons given at one step, and says how many more there were.
+fn shorten(each: &mut Vec<String>) -> Option<String> {
+    let untold = each.len().saturating_sub(REASONS_TOLD);
+    each.truncate(REASONS_TOLD);
+    match untold {
+        0 => None,
+        1 => Some("One more reason at this step is not told here.".to_string()),
+        _ => Some(format!("{untold} more reasons at this step are not told here.")),
+    }
+}
+
+/// Tells the reason that dropped the most of the interpretations lost at a slice, and whether there were others.
+fn mostly_lost(loss: &Loss, music: Music) -> String {
+    let each = lost(loss, loss.at, music);
+    let among = if each.len() > 1 { "; others end there for other reasons" } else { "" };
+    each.first().map_or(String::new(), |why| format!(": {why}{among}"))
 }
 
 fn never_begun(never: &NeverBegun, reading: &Label, at: usize, music: Music) -> Ending {
     let mut each: Vec<String> =
         never.refused.iter().flat_map(|refused| refusal(refused, never, reading, at, music)).collect();
     if let Some(loss) = &never.lost_before {
-        let why = lost(loss, loss.at, music);
-        let why = why.first().map_or(String::new(), |why| format!(": {why}"));
+        let why = mostly_lost(loss, music);
         each.insert(
             0,
             format!(
@@ -181,14 +201,13 @@ fn refusal(
                 after.iter().filter(goes_on).flat_map(|after| not_begun(after, reading, music)).collect();
             if *opens > 0 {
                 let loss = Loss { at: *at, dropped: dropped.clone() };
-                let why = lost(&loss, *at, music);
-                let why = why.first().map_or(String::new(), |why| format!(": {why}"));
-                lines.insert(0, format!("it ends as it begins{why}"));
+                lines.insert(0, format!("it ends as it begins{}", mostly_lost(&loss, music)));
             }
-            lines.truncate(REASONS_TOLD);
+            let untold = shorten(&mut lines);
             let Some((first, others)) = lines.split_first() else { return vec![] };
             let mut said = vec![format!("{}; but in {key} {first}.", suggests(by))];
             said.extend(others.iter().map(|other| format!("At {}, in {key}, {other}.", music.place(*at))));
+            said.extend(untold);
             said
         }
     }
