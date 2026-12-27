@@ -2,7 +2,7 @@
 
 use super::Told;
 use crate::explain::trace::keys::outside;
-use crate::explain::trace::words::{self, Music, listed_or, none_of, pitch, pitch_against};
+use crate::explain::trace::words::{self, Music, listed, listed_or, none_of, pitch, pitch_against};
 use harmo::account::SignHeard;
 use harmo::conditions::{self as c};
 use harmo::engine::parents::opens::KeyLetIn;
@@ -81,8 +81,8 @@ fn by_sign(sign: Sign, key: Key, (heard, music): (Option<&SignHeard>, Music)) ->
 
 /// Why no sign brings a key in from the keys held, or from none.
 pub fn no_sign(key: Key, held: &[Key], why: NoSign) -> Told {
-    let held = listed_or(&held.iter().map(|&key| words::key(key)).collect::<Vec<_>>());
-    let from = if held.is_empty() { String::new() } else { format!(" from {held}") };
+    let names: Vec<String> = held.iter().map(|&key| words::key(key)).collect();
+    let from = if names.is_empty() { String::new() } else { format!(" from {}", listed_or(&names)) };
     let key = words::key(key);
     let (says, silent) = match why {
         NoSign::NotOpening => {
@@ -91,8 +91,9 @@ pub fn no_sign(key: Key, held: &[Key], why: NoSign) -> Told {
         NoSign::ForeignSilent(member) => {
             let note = pitch(member);
             let says = format!(
-                "no sign points to {key}{from}: the chord's {note} is foreign to {held}, and it does not sound here or within a half \
-                 note"
+                "no sign points to {key}{from}: the chord's {note} is foreign to {}, and it does not sound here or within a half \
+                 note",
+                listed(&names)
             );
             (says, Some(member))
         }

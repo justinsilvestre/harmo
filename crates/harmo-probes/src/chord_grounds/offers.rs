@@ -5,6 +5,7 @@ use super::only::{Only, add};
 use harmo::engine::model::KeyHypothesisId;
 use harmo::engine::search::Analysis;
 use harmo::heard::Heard;
+use harmo::memory::key::key_set::KeySet;
 use harmo::memory::key::left_behind::{Established, KeysBehind};
 use harmo::offers::beat::{BEAT_LEVEL, unit};
 use harmo::offers::config::OfferConfig;
@@ -86,9 +87,10 @@ fn goes_on_in_cadence(only: &mut Only, left: &LeftBehind, how: &HowLeft) -> bool
     let key = how.cadence.key;
     let arriving = Established { keys: [left.key, key].into_iter().collect(), cadence: Some(key) };
     let mut behind = KeysBehind::default().after(&only.all[how.cadence.tonic.at], &arriving);
-    for chord in [how.dominant, how.tonic] {
+    let again = Established { keys: KeySet::default(), cadence: how.is_cadence.then_some(key) };
+    for (chord, arriving) in [(how.dominant, Established::default()), (how.tonic, again)] {
         let slice = &only.hears(chord.notes.iter()).slices()[chord.at];
-        behind = behind.after(slice, &Established::default());
+        behind = behind.after(slice, &arriving);
     }
     behind.is_gone(left.key)
 }

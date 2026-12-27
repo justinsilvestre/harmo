@@ -121,3 +121,17 @@ fn a_reading_that_ended_before_the_moment_is_told_with_where() {
         ],
     );
 }
+
+#[test]
+fn a_sign_of_a_key_is_told_with_its_notes() {
+    let (score, search) = searched("modulation.musicxml");
+    let default = search.analysis.layers.segment(search.analysis.settled[0]).label();
+    let names = ["viio in G", "I64 in G", "ii in G"].map(String::from);
+    let told = Trace::of((&score, &search), 5, (&names, default)).lines.join("\n");
+    let parts = [
+        "belongs to G major rather than to C major; F♯ at m. 3, beat 3 lies outside C major",
+        "tonic six-four, going to its dominant: over its bass, D, comes F♯ at m. 3, beat 3",
+        "common to G major and C major, and F♯, which only G major has, sounds at m. 3, beat 3",
+    ];
+    assert_told(&told, &parts);
+}

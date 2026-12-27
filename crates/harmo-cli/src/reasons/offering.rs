@@ -239,21 +239,25 @@ pub fn not_offered(why: &NotOffered, reading: &Label, at: usize, music: Music) -
 /// Says by which chords the music left a key behind: a cadence in another key, and that key's dominant and tonic after it.
 fn left_behind(LeftBehind { key, .. }: &LeftBehind, how: &HowLeft, music: Music) -> String {
     let (key, other) = (words::key(*key), words::key(how.cadence.key));
-    let HowLeft { cadence, dominant, tonic, later } = how;
+    let HowLeft { cadence, dominant, tonic, is_cadence, later } = how;
+
     let sounding = |chord: &ChordSounding| placed(chord.notes.iter(), music);
     let before = cadence.dominant.map_or(String::new(), |before| {
         format!(", after {}", chord_from(before, cadence.tonic.at.saturating_sub(1).max(before.start), music))
     });
+    let tonic = match is_cadence {
+        true => format!("another cadence arrives with {}", sounding(tonic)),
+        false => format!("{} its tonic", sounding(tonic)),
+    };
     let later = later.map_or(String::new(), |(key, at)| {
         format!("; a cadence in {} follows at {}", words::key(key), music.place(at))
     });
     format!(
-        "a cadence in {other} arrives with {}{before}, and then the music goes on in {other}: {} state its dominant, {}, and {} its \
-         tonic{later}; neither {key}'s own dominant nor its tonic shows {key} again",
+        "a cadence in {other} arrives with {}{before}, and then the music goes on in {other}: {} state its dominant, {}, and \
+         {tonic}{later}; since then neither {key}'s own dominant nor its tonic shows {key} again",
         sounding(&cadence.tonic),
         sounding(dominant),
         words::chord(dominant.chord),
-        sounding(tonic),
     )
 }
 

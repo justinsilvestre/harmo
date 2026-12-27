@@ -26,7 +26,9 @@ use harmo::rules::chord::condition::{Ruled, RuledBy};
 use harmo::rules::grounds::HeardNote;
 use harmo::rules::key::mode::begin_search;
 use harmo::rules::key::opening::{note_outside, note_outside_so_far};
-use harmo::rules::key::sign::{NoSign, NotesAhead, has_accidental_ahead, is_diatonic_chord, sign_of_heard};
+use harmo::rules::key::sign::{
+    NoSign, NotesAhead, Sign, has_accidental_ahead, is_diatonic_chord, sign_of_heard,
+};
 use harmo::score::lines::is_same_line;
 use harmo::score::slicing::{Slice, SliceNote};
 use harmo::theory::chord::Chord;
@@ -154,7 +156,12 @@ impl At<'_> {
                 };
                 let (kind, stands) = match found {
                     Ok(by) => {
-                        let alone = sign(only.hears(by.notes()).slices());
+                        // A six-four's bass is told from every lowest note up to the leading tone over it.
+                        let last = by.also.iter().map(HeardNote::slice).max().unwrap_or(index);
+                        let lowest = (index..=last).filter_map(|at| HeardNote::lowest(only.all, at));
+                        let lowest: Vec<HeardNote> =
+                            lowest.filter(|_| by.sign == Sign::TonicSixFour).collect();
+                        let alone = sign(only.hears(by.notes().chain(lowest)).slices());
                         ("Sign", alone.map(|other| other.sign) == Ok(by.sign))
                     }
                     Err(why @ NoSign::ForeignSilent(member)) => {

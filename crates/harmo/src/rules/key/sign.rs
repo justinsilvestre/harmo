@@ -76,7 +76,7 @@ pub struct SignFound {
     pub sign: Sign,
     /// A note for each member of the chord foreign to the key held.
     pub foreign: HeardNotes,
-    /// What else the test read: for a tonic six-four, its bass and the leading tone that comes over it; for a common chord, the
+    /// What else the test read: for a tonic six-four, its bass, as first and last heard, and the leading tone that comes over it; for a common chord, the
     /// note of the new key foreign to the old that follows.
     pub also: HeardNotes,
 }
