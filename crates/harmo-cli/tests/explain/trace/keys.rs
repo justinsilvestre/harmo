@@ -3,6 +3,7 @@
 use super::{FIXTURES, cases, searched};
 use harmo::account::ChordAccounts;
 use harmo::engine::key::account::{By, KeyAccounts, KeyEvent, Stands};
+use harmo::engine::search::taken::SlicesAgain;
 use harmo::heard::Heard;
 use harmo::pitch::Tpc;
 use harmo::rules::grounds::{ChordHeld, HeardNotes};
@@ -102,9 +103,11 @@ fn a_key_in_play_is_told_by_an_event_of_its_kind_heard_by_then() {
         let (_, search) = searched(fixture);
         let offers = &search.config.offers;
         let keys = KeyAccounts::new(&search.analysis.layers, &search.slices);
+        let again =
+            SlicesAgain::new(&search.analysis.layers, &search.slices, (&search.rules, &offers.engine));
         for (at, reading) in cases(&search) {
             let heard = Heard::at(&search.analysis, &search.slices, at, offers.offer_lag);
-            let account = ChordAccounts::new(&heard, (&search.rules, offers), &keys).of(reading).unwrap();
+            let account = ChordAccounts::new(&heard, offers, (&keys, &again)).of(reading).unwrap();
             let last = account.given.iter().map(|&id| keys.slice_of(id)).max();
             for standing in keys.of(&account.given, reading.key.tonic).unwrap() {
                 let Some((_, stands)) = standing.stands else { continue };

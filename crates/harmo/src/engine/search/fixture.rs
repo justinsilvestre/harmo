@@ -34,8 +34,7 @@ pub fn at_each_slice(mut f: impl FnMut(&Moment, &[KeyHypothesisId], &RuleSet)) {
 
 /// The exits of the interpretations held, as the search reads them at the slice.
 pub fn exits(moment: &Moment, held: &[KeyHypothesisId], rules: &RuleSet) -> Exits {
-    let mut exits = Exits::of(moment, held);
-    exits.read_keys_in_play();
+    let mut exits = Exits::held(moment, held);
     exits.set_rehearing(&ruled_out(&extended(moment, held, rules), moment));
     exits
 }

@@ -98,7 +98,8 @@ pub struct KeyStanding {
 /// The latest events by which a key came to stand as it does, over all the ways that lead to some interpretations.
 #[derive(Clone, Debug, Default)]
 pub struct Latest {
-    /// The events, all heard at one slice, in the chords in which interpretations heard them.
+    /// The events, in the chords in which interpretations heard them. For interpretations stored at one slice they were all
+    /// heard at one slice; for others, see `KeyAccounts::latest`.
     pub events: Arc<Vec<KeyEvent>>,
     /// Whether on some other way the key stood so before them.
     pub stood_before: bool,

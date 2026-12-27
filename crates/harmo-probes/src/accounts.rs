@@ -6,6 +6,7 @@ use harmo::considered::considered;
 use harmo::engine::key::account::KeyAccounts;
 use harmo::engine::ruleset::RuleSet;
 use harmo::engine::search::analyze;
+use harmo::engine::search::taken::SlicesAgain;
 use harmo::heard::Heard;
 use harmo::offers::config::OfferConfig;
 use harmo::score::slicing::Slice;
@@ -64,6 +65,7 @@ pub fn probe(
     };
     let mut told = DefaultHasher::new();
     let keys = KeyAccounts::new(&analysis.layers, slices);
+    let again = SlicesAgain::new(&analysis.layers, slices, (rules, &offers.engine));
     for at in 0..slices.len() {
         if gigabytes("VmRSS") > most_gb {
             break;
@@ -78,7 +80,7 @@ pub fn probe(
             false => Vec::new(),
         };
         let start = Instant::now();
-        let accounts = ChordAccounts::new(&heard, (rules, &offers), &keys);
+        let accounts = ChordAccounts::new(&heard, &offers, (&keys, &again));
         cost.offer_seconds += start.elapsed().as_secs_f64();
         let start = Instant::now();
         let readings = match refused {

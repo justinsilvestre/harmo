@@ -13,6 +13,7 @@ use crate::pitch::Tpc;
 use crate::score::slicing::Slice;
 use crate::theory::chord::Chord;
 use crate::theory::key::Key;
+use crate::theory::label::Label;
 
 /// A chord proposed for a segment opening on a slice.
 pub struct ProposedChord {
@@ -30,6 +31,14 @@ pub struct Opening {
     pub chord_index: usize,
     /// The bass of the reading's chord on the opening slice.
     pub bass: Tpc,
+}
+
+impl Opening {
+    /// The reading, with its chord over its bass at the slice.
+    pub fn label(&self) -> Label {
+        let function = self.reading.function;
+        Label::new(function.key, function.tonicized, self.reading.chord, self.bass)
+    }
 }
 
 pub struct Proposals {

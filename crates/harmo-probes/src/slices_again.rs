@@ -1,14 +1,49 @@
 //! A check of the slices heard again (`engine::search::again`) on whole pieces: whether each gives what the search stored,
 //! and decided the same of everything that the search let go; and how long it takes.
 
+use harmo::engine::model::KeyHypothesisId;
 use harmo::engine::parents::opens::OpensAfter;
 use harmo::engine::ruleset::RuleSet;
 use harmo::engine::search::again::HeardAgain;
 use harmo::engine::search::decisions::SliceDecisions;
+use harmo::engine::search::taken::SlicesAgain;
 use harmo::engine::search::{Config, analyze};
 use harmo::score::slicing::Slice;
 use serde::Serialize;
 use std::time::Instant;
+
+/// Whether what an explanation keeps of a slice gives the same of every reading proposed there and of every interpretation
+/// dropped, also where it is asked only about some of the interpretations held before.
+fn keeps(kept: &SlicesAgain, index: usize, again: &HeardAgain) -> bool {
+    let Ok(taken) = kept.at(index) else { return false };
+    let dropped = again.heard.dropped();
+    let same_dropped = dropped.len() == taken.dropped().count()
+        && dropped.iter().zip(taken.dropped()).all(|(dropped, gone)| {
+            dropped.before().eq(gone.before.iter().copied())
+                && (dropped.reading, dropped.start, dropped.why) == (gone.reading, gone.start, gone.why)
+        });
+    let of_some = |id: KeyHypothesisId| id == KeyHypothesisId::NONE || id.0.is_multiple_of(3);
+    let same = |after: &dyn Fn(KeyHypothesisId) -> bool| {
+        let Ok(openings) = kept.openings(index, after, |_| true) else { return false };
+        let asked = |position: usize| after(again.exits.keys[position].hypothesis);
+        let hypothesis = |position: usize| openings.exits.keys[position].hypothesis;
+        let all = again.proposals.openings.iter().zip(&again.opens);
+        all.len() == openings.decided.len()
+            && all.zip(&openings.decided).all(|((opening, all), (other, some))| {
+                let kept = all.kept.iter().filter(|(p, _)| asked(*p));
+                let left_out = all.left_out.iter().filter(|(p, _)| asked(*p));
+                opening.label() == other.label()
+                    && kept
+                        .map(|(p, why)| (again.exits.keys[*p].hypothesis, *why))
+                        .eq(some.kept.iter().map(|(p, why)| (hypothesis(*p), *why)))
+                    && left_out
+                        .map(|(p, why)| (again.exits.keys[*p].hypothesis, *why))
+                        .eq(some.left_out.iter().map(|(p, why)| (hypothesis(*p), *why)))
+            })
+    };
+    let has_some = again.exits.keys.iter().any(|exit| of_some(exit.hypothesis));
+    same_dropped && same(&|_| true) && (!has_some || same(&of_some))
+}
 
 /// What the check found in one piece.
 #[derive(Debug, Default, Serialize)]
@@ -29,6 +64,8 @@ pub struct Checked {
     pub differ: Vec<String>,
     /// The slices that decided otherwise of what the search let go.
     pub dropped_differ: Vec<usize>,
+    /// The slices for which what an explanation keeps (`SlicesAgain`) gives other decisions than the slice heard again.
+    pub kept_differ: Vec<usize>,
     /// The bytes stored for what every history heard of the keys.
     pub bytes_keys_heard: usize,
     pub search_seconds: f64,
@@ -54,6 +91,7 @@ pub fn probe((id, slices): (&str, &[Slice]), (rules, config): (&RuleSet, &Config
         search_seconds: start.elapsed().as_secs_f64(),
         ..Checked::default()
     };
+    let kept = SlicesAgain::new(layers, slices, (rules, &config));
     for index in (0..slices.len()).rev() {
         let start = Instant::now();
         let again = HeardAgain::at((layers, slices), index, (rules, &config));
@@ -80,6 +118,9 @@ pub fn probe((id, slices): (&str, &[Slice]), (rules, config): (&RuleSet, &Config
         checked.most_bytes = checked.most_bytes.max(again.opens.iter().map(bytes).sum());
         if decided != analysis.decisions[index] {
             checked.dropped_differ.push(index);
+        }
+        if !keeps(&kept, index, &again) {
+            checked.kept_differ.push(index);
         }
     }
     checked

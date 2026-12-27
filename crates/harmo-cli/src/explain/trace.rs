@@ -12,6 +12,7 @@ use crate::analyze::ScoreSearch;
 use ends::{Ending, ending};
 use harmo::account::{ChordAccount, ChordAccounts, End};
 use harmo::engine::key::account::KeyAccounts;
+use harmo::engine::search::taken::SlicesAgain;
 use harmo::heard::Heard;
 use harmo::offers::offer::pool::OfferPool;
 use harmo::offers::offered::holders::{Offering, offering};
@@ -73,7 +74,8 @@ fn traced(
     let offers = &search.config.offers;
     let heard = Heard::at(&search.analysis, &search.slices, at, offers.offer_lag);
     let keys = KeyAccounts::new(&search.analysis.layers, &search.slices);
-    let accounts = ChordAccounts::new(&heard, (&search.rules, offers), &keys);
+    let again = SlicesAgain::new(&search.analysis.layers, &search.slices, (&search.rules, &offers.engine));
+    let accounts = ChordAccounts::new(&heard, offers, (&keys, &again));
     let mut lines = vec![format!(
         "Readings offered for {}, once the music has been heard to {}, in their order. The engine follows several \
          interpretations of the music at once, and offers the readings of those that go on:",

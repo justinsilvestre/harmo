@@ -58,8 +58,7 @@ impl Search<'_> {
     }
 
     fn exits(&mut self, moment: &Moment, held: &[KeyHypothesisId]) -> Exits {
-        let mut exits = Exits::of(moment, held);
-        exits.read_keys_in_play();
+        let exits = Exits::held(moment, held);
         self.stopwatch.lap(SearchPart::Key);
         exits
     }

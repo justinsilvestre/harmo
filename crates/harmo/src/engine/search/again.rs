@@ -91,24 +91,35 @@ impl HeardAgain {
     pub fn at(
         (layers, slices): (&Layers, &[Slice]),
         index: usize,
-        (rules, config): (&RuleSet, &Config),
+        search: (&RuleSet, &Config),
     ) -> Result<HeardAgain, Differs> {
-        let _unscored = forbid(true);
-        unrecorded(|| {
-            let differs = |(what, hypothesis)| Differs { slice: index, what, hypothesis };
-            if bass_at(layers, (slices, index), rules) != layers.bass[index] {
-                return Err(differs((Part::Bass, None)));
-            }
-            let mut search = Search { rules, config, stopwatch: Stopwatch::start(), audit: None };
-            let mut kept = Kept::default();
-            let heard = search.hear(&Moment { slices, index, layers }, &mut kept);
-            if let Some(found) = heard.differs_from(layers, index) {
-                return Err(differs(found));
-            }
-            let (proposals, exits) = kept.proposed.expect("the step gives what it proposes");
-            Ok(HeardAgain { proposals, exits, opens: kept.opens, heard })
-        })
+        let mut kept = Kept::default();
+        let heard = hear_again((layers, slices), index, search, &mut kept)?;
+        let (proposals, exits) = kept.proposed.expect("the step gives what it proposes");
+        Ok(HeardAgain { proposals, exits, opens: kept.opens, heard })
     }
+}
+
+/// Hears a slice of a search again, telling the observer what it decides, and checks that it leads to what the search stored.
+pub(super) fn hear_again(
+    (layers, slices): (&Layers, &[Slice]),
+    index: usize,
+    (rules, config): (&RuleSet, &Config),
+    observer: &mut impl Observer,
+) -> Result<SliceHeard, Differs> {
+    let _unscored = forbid(true);
+    unrecorded(|| {
+        let differs = |(what, hypothesis)| Differs { slice: index, what, hypothesis };
+        if bass_at(layers, (slices, index), rules) != layers.bass[index] {
+            return Err(differs((Part::Bass, None)));
+        }
+        let mut search = Search { rules, config, stopwatch: Stopwatch::start(), audit: None };
+        let heard = search.hear(&Moment { slices, index, layers }, observer);
+        match heard.differs_from(layers, index) {
+            Some(found) => Err(differs(found)),
+            None => Ok(heard),
+        }
+    })
 }
 
 impl SliceHeard {
