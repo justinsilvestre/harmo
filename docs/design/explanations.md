@@ -167,10 +167,19 @@ Each rule that rules a chord out, keeps a reading from opening, suggests a chord
 
 **The search keeps no notes for what suggested a chord or for a change of chord in play.** `ChordRules::suggested_by` and `engine::chord::change::stated` ask the same rules again.
 
+## What telling the chords showed
+
+`ChordAccounts` (`crates/harmo/src/account.rs`) follows a chord in a key along every way to it: each slice where it began and why, and how it ended. It is offered, left out by the offering, lost at a slice of the search, given only as another reading, or never begun. The trace puts the account into words (`crates/harmo-cli/src/reasons/`), and `harmo table` uses the same words.
+
+- **The way a reading ended is said of all ways,** so another reading's refusal can't be told. Where more than three reasons ended it at one step, the trace says how many more there are.
+- **The trace now costs next to nothing.** A second search and its record took between a seventh and a quarter of the time of `harmo explain --trace`. What remains is nearly all the learner's text.
+- **The notes named are those in the score.** At 183 random places, a program that shares no code with harmo checked about 7,500 statements in the traces against the MusicXML. It found one untrue form, which said that a member doesn't sound where the rule asks only about one place. No statement was untrue once that was mended. The check can't tell whether a chord is well named, or whether a reason is the one a musician would want.
+- **Some reasons still name less than the rule read.** A key that isn't in play at the end is refused without the keys it was compared with. The sentence on what a reading costs is written in the engine as finished text. The signs of a key that were tried and not found are listed by a function that asks the rule again.
+
 ## What it costs
 
 - **Time in the search:** to be measured at each step. Finding notes instead of answering "yes" is little work, and keeping all key events took 1–2% more time in the trial.
-- **Time to explain:** replaying the keys of a whole piece took 0.2–1.7 s, where the search took 0.5–2.5 s. Chords and refusals come on top and weren't tried; the search's own time is a fair guess for all of it. `harmo explain` now runs the search twice, and would run it once and replay only the measures it needs. `harmo view` would take longer, since it explains every moment.
+- **Time to explain:** replaying the keys of a whole piece took 0.2–1.7 s, where the search took 0.5–2.5 s. Chords and refusals add about 0.1 s for one moment. `harmo explain` runs the search once and hears again only the slices it needs. `harmo view` would take longer, since it explains every moment.
 - **Memory:** a few bytes for each slice.
 - **The analysis document:** readings offered are 82–86% of it now (22 MB for 306 bars), half of that the data on the order. The forms should make it no larger; this has to be measured before the wording moves.
 - **Code:** every rule that decides something has to return its grounds. That is the bulk of the work, and it touches most of `rules/` and `memory/key/play.rs`.
