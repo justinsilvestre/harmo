@@ -156,9 +156,10 @@ impl At<'_> {
                 };
                 let (kind, stands) = match found {
                     Ok(by) => {
-                        // A six-four's bass is told from every lowest note up to the leading tone over it.
+                        // A six-four's bass is told from every lowest note since it was last heard, up to the leading tone over it.
                         let last = by.also.iter().map(HeardNote::slice).max().unwrap_or(index);
-                        let lowest = (index..=last).filter_map(|at| HeardNote::lowest(only.all, at));
+                        let first = by.also.iter().map(HeardNote::slice).fold(index, usize::min);
+                        let lowest = (first..=last).filter_map(|at| HeardNote::lowest(only.all, at));
                         let lowest: Vec<HeardNote> =
                             lowest.filter(|_| by.sign == Sign::TonicSixFour).collect();
                         let alone = sign(only.hears(by.notes().chain(lowest)).slices());
