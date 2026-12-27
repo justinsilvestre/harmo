@@ -253,3 +253,25 @@ test("the key so far is left out for the piece's first chord, which no memory pr
   const titles = explanation(inputFor(moment, offers)).map((section) => section.title);
   expect(titles).not.toContain("The key so far");
 });
+
+test("a new chord is not said to have a bass that is struck only after it begins", () => {
+  const moment = structuredClone(MOMENTS.applied!);
+  const start = Math.max(...moment.offers.map((offer) => offer.span?.[0] ?? 0));
+  for (const offer of moment.offers.filter((o) => o.span?.[0] === start)) {
+    for (const found of offer.findings ?? []) {
+      for (const note of found.found_notes ?? []) note.onset = start + 1;
+    }
+  }
+  const change = explanation(inputFor(moment)).find((section) =>
+    section.title.startsWith("Does the chord change"),
+  );
+  const texts = change!.sentences
+    .map((s) => s.text)
+    .filter((t) => t.includes("a new chord begins"));
+  expect(texts.length).toBeGreaterThan(0);
+  for (const text of texts) {
+    expect(text).toContain(", and its bass, ");
+    expect(text).toContain(" comes in at ");
+    expect(text).not.toContain("in the bass");
+  }
+});

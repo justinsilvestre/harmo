@@ -154,10 +154,16 @@ export function changeSection(input: ExplanationInput, question: Question): Expl
     const [bassAtStart, bassNow] = isBassLater
       ? ["", `, now with ${bassName} in the bass`]
       : [bassName ? `, with ${bassName} in the bass,` : "", ""];
+    // A bass note that is struck after the chord begins is not named as its bass at the start.
+    const bassOfNew = !bassName
+      ? ""
+      : isBassLater
+        ? `, and its bass, ${bassName}, comes in at ${onsetsWords(input, [note.onset], true)}`
+        : `, with ${bassName} in the bass`;
     const text =
       start < moment - 1e-6
         ? `Heard as ${readingName(reading)}, the chord that began at ${onsetsWords(input, [start], true)}${bassAtStart} goes on through ${here}${bassNow}.`
-        : `Heard as ${readingName(reading)}, a new chord begins at ${here}${bassName ? `, with ${bassName} in the bass` : ""}.`;
+        : `Heard as ${readingName(reading)}, a new chord begins at ${here}${bassOfNew}.`;
     const found = [...bass, ...findingsOf(input, offer, "offer.chord_start")];
     return because(input, sentence(text, found, note ? [note] : []), "chord.bass_note", "bass");
   });
