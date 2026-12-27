@@ -92,7 +92,7 @@ pub const TOO_COSTLY: Removal = Removal {
 };
 
 /// What an unexplained note costs: it has to be named by itself, as one of the twelve pitch classes.
-pub(super) const NOTE: f64 = 12.0;
+pub const NOTE: f64 = 12.0;
 
 /// What a reading costs to believe. Differences are taken from the best of the readings compared.
 #[derive(Clone, Debug, PartialEq)]

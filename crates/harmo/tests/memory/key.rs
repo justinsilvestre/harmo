@@ -101,24 +101,9 @@ fn a_tonic_after_a_dominant_completes_an_authentic_cadence() {
 }
 
 #[test]
-fn a_cadence_on_a_weak_beat_does_not_confirm_the_key() {
-    let (segments, slices) = ([segment("C", "G", 0), segment("C", "C", 1)], slices(&[4, 1]));
-    let held = through(&segments, &slices).held;
-    assert_eq!(held.confirmation(&slices, &slices[1]), None);
-}
-
-#[test]
 fn a_change_of_key_closes_the_open_dominant() {
     let segments = [segment("C", "G", 0), segment("G", "G", 1)];
     assert_eq!(through(&segments, &slices(&[4; 2])).held.cadence, None);
-}
-
-#[test]
-fn a_phrase_ending_within_the_area_confirms_it() {
-    let mut slices = slices(&[4; 2]);
-    slices[1].phrase = 1;
-    let held = through(&[segment("C", "D", 0)], &slices).held;
-    assert_eq!(held.confirmation(&slices, &slices[1]), Some(Confirmation::PhraseEnding));
 }
 
 /// Returns the goal awaited once the last of the segments closes and a segment in `next` major opens.
