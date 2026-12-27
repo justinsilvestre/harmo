@@ -167,6 +167,11 @@ impl<'a> KeyAccounts<'a> {
         self.layers
     }
 
+    /// All the slices of the music, past those heard at any moment asked about.
+    pub fn slices(&self) -> &'a [Slice] {
+        self.slices
+    }
+
     /// Returns how the key on `tonic` stands in the hypotheses given, with the events by which it came to.
     pub fn of(&self, hypotheses: &[KeyHypothesisId], tonic: Tpc) -> Result<Vec<KeyStanding>, Differs> {
         let mut found: Vec<(KeyStanding, Vec<Held>)> = Vec::new();

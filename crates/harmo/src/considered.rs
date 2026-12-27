@@ -3,7 +3,7 @@
 //! as it runs (`search::decisions`) and kept with each interpretation (`Layers::let_in`), and the offering returns its own
 //! (`holders::offering`). Nothing here tests the notes, but for a reading asked about that no step considered.
 
-mod follow;
+pub(crate) mod follow;
 mod rule;
 
 use crate::engine::decision::Reason;
