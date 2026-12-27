@@ -1,6 +1,6 @@
 # Design: explanations that come from the decisions themselves
 
-The keys in the trace are built so (step 2 below). For chords and readings left out (step 3), the engine can hear a slice again, but nothing is told from it yet. The rest is a proposal. It covers the explanation for learners (`harmo explain` and the viewer) and the trace for developers (`harmo explain --trace`).
+The keys in the trace are built so (step 2 below). For chords and readings left out (step 3), the engine can hear a slice again, and its rules return the notes they went by, but nothing is told from them yet. The rest is a proposal. It covers the explanation for learners (`harmo explain` and the viewer) and the trace for developers (`harmo explain --trace`).
 
 ## Summary
 
@@ -150,6 +150,20 @@ The search now hears each slice by one function, `Search::hear` (`engine/search/
 - **One more thing had to be stored:** what every interpretation has heard of the keys as it stands after each slice (`Layers::keys_heard`), about 270 bytes a slice with what was stored before.
 - **A slice takes about as long to hear again as in the search,** 3 ms on average and at most 0.2 s, so an account of one reading, which needs a few slices, is cheap. Hearing every slice of a piece again costs one more search.
 - **A slice decides more than can be kept:** up to 3 million times whether a new reading opens after an interpretation, which takes up to 70 MB. Whoever explains many moments should take what it needs from a slice and let the rest go.
+
+## What the chords' reasons name
+
+Each rule that rules a chord out, keeps a reading from opening, suggests a chord or bears out a reading offered returns what it found: `RuledBy`, `KeptOut`, `OutOfOpening`, `OutOfPlay`, `SuggestedBy`, `Offered`, `LeftOut` and `NotOffered`. `harmo probe-chord-grounds` gives each rule only the notes it reported and checks that it decides the same. It found these reasons incomplete, and they have since been completed:
+
+- **A pedal point** was reported without the note of its line where it began. The triad that made it a chord tone may sound later than that note.
+- **A note that would be a pedal point if it were the bass** was reported without the bass below it.
+- **A bass heard before the moment** was reported without the lowest note at the moment, which is outside the chord and so gives way to it.
+- **A chord still heard over the bass that led it** was reported without the place where that bass lay lowest.
+- **A chord suggested by a resolution** was reported without the other pitch that makes the slice more than a single line.
+
+**Some rules compare a note with all others,** such as "the lowest bass the chord has had" or "every note since goes on to one of the chord". Their reasons name the note chosen, not all the notes it was compared with. The comments at each type say which, and the test lets the rule hear them.
+
+**The search keeps no notes for what suggested a chord or for a change of chord in play.** `ChordRules::suggested_by` and `engine::chord::change::stated` ask the same rules again.
 
 ## What it costs
 

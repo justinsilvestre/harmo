@@ -26,6 +26,7 @@ fn main() {
         Some("probe-drops") => probe::drops::run(&args),
         Some("probe-added-keys") => probe::added_keys::run(&args),
         Some("probe-layer-offers") => probe::layer_offers::run(&args),
+        Some("probe-chord-grounds") => probe::chord_grounds::run(&args),
         Some("probe-key-accounts") => probe::key_accounts::run(&args),
         Some("probe-key-play") => probe::key_play::run(&args),
         Some("probe-slices-again") => probe::slices_again::run(&args),
