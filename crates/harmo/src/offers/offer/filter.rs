@@ -1,6 +1,6 @@
 //! The rule that leaves out of the readings offered a seventh chord not yet in play: one whose segment has not heard
 //! its seventh, or, for one other than the dominant and diminished sevenths, its root. Only what is offered changes: the
-//! search and the reading ranked first at the end stay the same.
+//! search and the main line stay the same.
 
 use crate::engine::model::{ChordSegment, KeyHypothesisId};
 use crate::heard::Heard;

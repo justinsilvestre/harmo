@@ -1,4 +1,4 @@
-"""Splits the music of `tune` that the reading ranked first at the end has in another key than the main analysis.
+"""Splits the music of `tune` that the main line has in another key than the main analysis.
 
 usage: uv run tools/inspection/key_split.py WORK_DIR
 
@@ -8,9 +8,9 @@ It prints three things, each as a share of the labelled music:
   quarter notes, or whether one side writes the chord as an applied chord;
   each kind is split by whether the expert's key is among the keys offered by layer
   on the span of `harmo analyze --json` that covers it;
-- how often the key is right in the key areas of the reading ranked first at the end, by their length and by whether
-  the reading ranked first at the end labels any chord in them as the tonic;
-- the pieces whose last chord the expert reads as a tonic in a key the reading ranked first at the end does not end in.
+- how often the key is right in the key areas of the main line, by their length and by whether
+  the main line labels any chord in them as the tonic;
+- the pieces whose last chord the expert reads as a tonic in a key the main line does not end in.
 """
 
 import collections
@@ -87,14 +87,14 @@ def main():
     print(f"  of which the expert's key is offered by layer: {share(offered)}")
     for (kind, found), length in kinds.most_common():
         print(f"  {share(length)} {kind}; the expert's key {'offered' if found else 'not offered'}")
-    print("key areas of the reading ranked first at the end:")
+    print("key areas of the main line:")
     for (length, tonic), (total, right, count) in sorted(areas.items()):
         sounds = "its tonic sounds" if tonic else "no tonic chord"
         print(
             f"  {length:22s} {sounds:16s} {count:5d} areas, {share(total)} of the music, key right in {100 * right / total:4.1f}%"
         )
     print(
-        f"pieces whose last chord the expert reads as the tonic of a key the reading ranked first at the end does not end in: {len(endings)}"
+        f"pieces whose last chord the expert reads as the tonic of a key the main line does not end in: {len(endings)}"
     )
     for line in endings:
         print(f"  {line}")

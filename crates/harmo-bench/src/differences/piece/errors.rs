@@ -56,7 +56,7 @@ pub fn tally_errors(context: &PieceContext) -> ErrorTally {
     tally
 }
 
-/// Returns the error kind of every frame the reading ranked first at the end gets wrong against the main analyst.
+/// Returns the error kind of every frame the main line gets wrong against the main analyst.
 pub fn frame_kinds(context: &PieceContext) -> Vec<Option<ErrorKind>> {
     let kind = |(frame, expert): (usize, &Option<Label>)| {
         let (expert, engine) = (expert.as_ref()?, context.top[frame]);

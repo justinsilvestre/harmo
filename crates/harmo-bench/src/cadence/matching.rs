@@ -29,7 +29,7 @@ pub struct CadenceCounts {
     pub key_agreements: u64,
 }
 
-/// The cadence figures of one piece: for the readings ranked first at each moment and for the reading ranked first at the end.
+/// The cadence figures of one piece: for the readings ranked first at each moment and for the main line.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct PieceCadences {
     pub bars: u64,

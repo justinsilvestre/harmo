@@ -1,4 +1,5 @@
-//! Applies the cadence detector to the key layer's readings: those held at each moment, and the reading ranked first at the end.
+//! Applies the cadence detector to readings of the piece, given as their segments: to the main line (`offers::main_line`) as it
+//! stood at each moment and as it stands at the end, and to the readings of the states held.
 
 use super::detector::{Moment, detect};
 use super::judgment::Judgment;
@@ -6,8 +7,6 @@ use super::repeats::{FirstEndings, bars_between, first_endings, heard_segments, 
 use super::standing::prolongs_dominant;
 use super::{Cadence, CadenceKind};
 use crate::engine::model::{KeyHypothesisId, KeySegment};
-use crate::engine::path::settled_segments;
-use crate::engine::search::Analysis;
 use crate::heard::Heard;
 use crate::heard::lagged_slice;
 use crate::score::slicing::Slice;
@@ -18,17 +17,9 @@ use std::ops::Range;
 /// (`cadence.goal_of_passage`).
 pub(crate) const GOAL_BARS: usize = 2;
 
-/// Returns the cadences in the readings held at each moment: at each slice, the reading of the best
-/// hypothesis of the beam `lag` quarter notes later, as the benchmark reads the reading ranked first at the time.
-/// A cadence is kept as it is heard; one that a later cadence replaces under `cadence.goal_of_passage`
-/// was still heard until then.
-pub fn cadences_now(analysis: &Analysis, slices: &[Slice], lag: f64) -> Vec<Cadence> {
-    let mut listener = CadenceListener::default();
-    Heard::moments(analysis, slices, lag).filter_map(|heard| listener.hear(&heard, lag)).collect()
-}
-
-/// The cadence detector as the listener applies it, moment by moment, to the reading held then: it
-/// carries forward the cadences first heard so far and those it has kept as goals of passages.
+/// The cadence detector as the listener applies it, moment by moment, to a line of chords as it stands then: it
+/// carries forward the cadences first heard so far and those it has kept as goals of passages. A cadence is kept as it is
+/// heard; one that a later cadence replaces under `cadence.goal_of_passage` was still heard until then.
 #[derive(Default)]
 pub struct CadenceListener {
     /// The cadences as first heard, before `cadence.restated_beginning` and `cadence.goal_of_passage` apply.
@@ -41,48 +32,40 @@ pub struct CadenceListener {
 }
 
 impl CadenceListener {
-    /// Hears the moment and returns the cadence heard arriving at its slice, if the reading held `lag`
-    /// quarter notes later has one there that `cadence.goal_of_passage` keeps as it is heard.
-    pub fn hear(&mut self, heard: &Heard, lag: f64) -> Option<Cadence> {
+    /// Hears the moment and returns the cadence heard arriving at its slice, if `line`, the chords as they stand `lag`
+    /// quarter notes later, has one there that `cadence.goal_of_passage` keeps as it is heard.
+    pub fn hear(&mut self, heard: &Heard, line: &[KeySegment], lag: f64) -> Option<Cadence> {
         let (slices, at) = (heard.slices(), heard.now());
         let new = slices.iter().enumerate().skip(self.slices_heard);
         self.first_endings.extend(new.filter_map(|(later, slice)| Some(slice.replaces_ending?..later)));
         self.slices_heard = slices.len();
         let first_endings = &self.first_endings;
-        if let Some(first) = judged_now(heard, first_endings, (NOTHING_HEARD, &[])) {
+        if let Some(first) = judged_now((heard, line), first_endings, (NOTHING_HEARD, &[])) {
             let slice = first.cadence().slice;
             self.arrivals.push(Arrival { slice, kind: first.kind, heard_at: slices[slice].start + lag });
         }
-        let judgment = judged_now(heard, first_endings, (slices[at].start + lag, &self.arrivals))?;
+        let judgment = judged_now((heard, line), first_endings, (slices[at].start + lag, &self.arrivals))?;
         let arrival = |judgment: &Judgment| (judgment.cadence().slice, judgment.kind);
         self.goals.hear(judgment, arrival, (slices, first_endings)).map(|judgment| judgment.cadence())
     }
 }
 
-/// Judges the moment heard on the reading of the best hypothesis of the latest beam, with the music heard
-/// until `heard_until` and the cadences heard before.
+/// Judges the moment heard on the chords of `line`, with the music heard until `heard_until` and the cadences heard before.
 fn judged_now(
-    heard: &Heard,
+    (heard, line): (&Heard, &[KeySegment]),
     first_endings: &[Range<usize>],
     (heard_until, endings): (f64, &[Arrival]),
 ) -> Option<Judgment> {
     let (slices, at) = (heard.slices(), heard.now());
-    let best = heard.latest_beam()?.first()?;
     let replaced = replaced_by(first_endings, at);
-    let segments = recent_segments(heard, best, replaced);
-    let segments = if replaced.is_empty() { segments } else { heard_segments(&segments, slices, replaced) };
+    let recent = &line[first_recent(line, at, replaced)..];
+    let segments =
+        if replaced.is_empty() { recent.to_vec() } else { heard_segments(recent, slices, replaced) };
     let index = segments.iter().position(|s| s.heard.start as usize == at)?;
     detect(&Moment { segments: &segments, index, slices, heard_until, endings })
 }
 
-/// Returns the cadences in the reading ranked first at the end, each judged on the segments that begin by `lag` quarter notes
-/// after it opens.
-pub fn cadences_top(analysis: &Analysis, slices: &[Slice], lag: f64) -> Vec<Cadence> {
-    judgments_top(analysis, slices, lag).iter().map(Judgment::cadence).collect()
-}
-
-/// Returns the cadences in the reading of a hypothesis heard, judged as `cadences_top` judges the reading
-/// ranked first at the end, on the music heard.
+/// Returns the cadences in the reading of a hypothesis heard, judged as `judgments_in` judges them on the music heard.
 pub fn cadences_heard(heard: &Heard, hypothesis: KeyHypothesisId, lag: f64) -> Vec<Cadence> {
     judgments_heard(heard, hypothesis, lag).iter().map(Judgment::cadence).collect()
 }
@@ -95,14 +78,9 @@ pub fn judgments_heard(heard: &Heard, hypothesis: KeyHypothesisId, lag: f64) -> 
     judgments_in(&segments, heard.slices(), lag)
 }
 
-/// Returns the judgments behind `cadences_top`, in time order.
-pub fn judgments_top(analysis: &Analysis, slices: &[Slice], lag: f64) -> Vec<Judgment> {
-    let segments: Vec<KeySegment> =
-        settled_segments(analysis, slices).iter().map(|s| analysis.layers.segment(s.hypothesis)).collect();
-    judgments_in(&segments, slices, lag)
-}
-
-pub(super) fn judgments_in(segments: &[KeySegment], slices: &[Slice], lag: f64) -> Vec<Judgment> {
+/// Returns the judgments behind the cadences that `segments` make, in time order, each judged on the segments that begin by
+/// `lag` quarter notes after it opens.
+pub fn judgments_in(segments: &[KeySegment], slices: &[Slice], lag: f64) -> Vec<Judgment> {
     let endings = arrivals_in(segments, slices, lag);
     let judged = judged_as_heard(segments, slices, lag, (f64::INFINITY, &endings));
     goals_of_passages(judged.into_iter(), slices)
@@ -201,25 +179,18 @@ pub(super) fn half_cadences_heard_by(arrivals: &[Arrival], slices: &[Slice], tim
     halves.map(|arrival| slices[arrival.slice].start).collect()
 }
 
-/// Returns the segments of the hypothesis ending at `last` in time order, from the third segment before
-/// the slice heard now to the latest, and further back while the earlier segments prolong a dominant, so that a
+/// Returns the index of the first of the segments of `line` that judging a cadence at slice `at` reads: the third before
+/// `at`, or one further back while the earlier segments prolong a dominant, so that a
 /// standing on the dominant can be followed back to its half cadence.
 /// The segments of the first endings that the listener has heard replaced do not count.
-fn recent_segments(heard: &Heard, last: KeyHypothesisId, replaced: &[Range<usize>]) -> Vec<KeySegment> {
-    let at = heard.now();
-    let mut segments = Vec::new();
+fn first_recent(line: &[KeySegment], at: usize, replaced: &[Range<usize>]) -> usize {
     let mut earlier = 0;
-    for hypothesis in heard.path_back(last) {
-        let segment = heard.segment(hypothesis);
+    let is_enough = |segment: &KeySegment| {
         let start = segment.heard.start as usize;
         earlier += usize::from(start < at && !is_replaced(replaced, start));
-        segments.push(segment);
-        if earlier >= 3 && !prolongs_own_dominant(&segment) {
-            break;
-        }
-    }
-    segments.reverse();
-    segments
+        earlier >= 3 && !prolongs_own_dominant(segment)
+    };
+    line.iter().rposition(is_enough).unwrap_or(0)
 }
 
 /// Returns whether the segment prolongs the dominant of its own key (see `prolongs_dominant`).

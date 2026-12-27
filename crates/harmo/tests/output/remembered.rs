@@ -17,13 +17,13 @@ fn told(heard: &Heard, hypothesis: KeyHypothesisId) -> Option<RememberedOutput> 
     remembered_output(heard, &ToldHistory::of(heard, &[hypothesis]))
 }
 
-/// What the reading held at the end remembers as its last chord arrives.
+/// What the first reading held at the end remembers as its last chord arrives.
 fn remembered_at_last(chords: &[&[(&str, i32)]]) -> Option<RememberedOutput> {
     let slices: Vec<_> = chords.iter().enumerate().map(|(i, chord)| slice_of(i as f64, chord)).collect();
     let rules = RuleSet::new(default_rules(), &Overrides::new()).unwrap();
     let analysis = analyze(&slices, &rules, &OfferConfig::default().engine);
     let heard = Heard::at(&analysis, &slices, slices.len() - 1, 0.0);
-    told(&heard, heard.held_reading().last()?.hypothesis)
+    told(&heard, heard.latest_beam()?.first()?)
 }
 
 /// What each reading held at the end remembers as its last chord arrives.

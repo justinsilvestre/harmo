@@ -1,4 +1,4 @@
-//! Why the listener came to hear a span as the reading ranked first at the end, when it heard it otherwise
+//! Why the listener came to hear a span as the main line, when it heard it otherwise
 //! at the time: the rules that found something in the new hearing or the old one since the two parted,
 //! with what each found.
 
@@ -15,7 +15,7 @@ use crate::score::slicing::Slice;
 use crate::score::slicing::measure_at;
 use serde::Serialize;
 
-/// How the hearing of a span's first slice changed to the reading ranked first at the end.
+/// How the hearing of a span's first slice changed to the main line.
 #[derive(Serialize)]
 pub struct RevisionOutput {
     /// What changed: `chord`, `key` or both.

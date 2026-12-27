@@ -62,7 +62,7 @@ pub fn merge_kinds(into: &mut BTreeMap<String, KindTally>, from: &BTreeMap<Strin
     }
 }
 
-/// The reading ranked first at the end against the main analysis, on every frame the analysis labels.
+/// The main line against the main analysis, on every frame the analysis labels.
 #[derive(Clone, Debug, Default, Serialize)]
 pub struct ErrorTally {
     pub frames: u64,

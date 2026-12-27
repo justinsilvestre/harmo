@@ -21,7 +21,7 @@ pub struct SurfaceTally {
     pub counts: SurfaceCounts,
     /// Frames of each error kind in the clear class and in the hard class.
     pub kinds: BTreeMap<String, [u64; 2]>,
-    /// The longest runs of hard frames where both analysts agree on the root and the reading ranked first at the end
+    /// The longest runs of hard frames where both analysts agree on the root and the main line
     /// has another, longest first.
     pub runs: Vec<HardRun>,
 }
@@ -73,7 +73,7 @@ pub fn tally_surface(context: &PieceContext, kinds: &[Option<ErrorKind>]) -> Sur
     tally
 }
 
-/// Finds the runs of hard frames where the analysts agree on the root and the reading ranked first at the end does not.
+/// Finds the runs of hard frames where the analysts agree on the root and the main line does not.
 fn hard_runs(context: &PieceContext) -> Vec<HardRun> {
     let (main, Some(second)) = context.piece.analysis_frames() else {
         return Vec::new();
@@ -124,7 +124,7 @@ fn describe_run(
     }
 }
 
-/// Names the distinct labels of the reading ranked first at the end over a run, most frames first.
+/// Names the distinct labels of the main line over a run, most frames first.
 fn engine_labels(top: &[Option<Label>]) -> String {
     let mut frames: Vec<(String, usize)> = Vec::new();
     for label in top {

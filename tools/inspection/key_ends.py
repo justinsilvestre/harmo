@@ -1,10 +1,10 @@
-"""Counts the music of `tune` where the reading ranked first at the end has the wrong key at the start or the end of a piece.
+"""Counts the music of `tune` where the main line has the wrong key at the start or the end of a piece.
 
 usage: uv run tools/inspection/key_ends.py WORK_DIR
 
 It prints, as shares of the labelled music:
-- the pieces whose first or last label the reading ranked first at the end gives in another key, by key relation;
-- the music from the start of each piece until the reading ranked first at the end first has the expert's key,
+- the pieces whose first or last label the main line gives in another key, by key relation;
+- the music from the start of each piece until the main line first has the expert's key,
   and from the last place it has the expert's key to the end;
 - the same by collection, and the longest of these stretches;
 - whether the expert's key is among the keys offered by layer on the first or last span there.
@@ -56,7 +56,7 @@ def collection(pieces, pid):
 
 
 def offered_keys(work, pieces, pid):
-    """Returns the keys offered by layer on the first and on the last span of the reading ranked first at the end."""
+    """Returns the keys offered by layer on the first and on the last span of the main line."""
     spans = corpus.segments(work, pid, pieces)
     return [{k["key"] for k in span["offered"]["keys"]} for span in (spans[0], spans[-1])]
 

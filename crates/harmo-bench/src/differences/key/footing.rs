@@ -1,4 +1,4 @@
-//! The key areas of the reading ranked first at the end, and whether each has footing: a chord labelled as its tonic.
+//! The key areas of the main line, and whether each has footing: a chord labelled as its tonic.
 
 use crate::differences::key::split::is_tonic_label;
 use harmo::theory::label::Label;
@@ -28,7 +28,7 @@ impl FootingTally {
     }
 }
 
-/// Marks each frame that lies in a key area of the reading ranked first at the end with no chord labelled as its tonic.
+/// Marks each frame that lies in a key area of the main line with no chord labelled as its tonic.
 pub fn areas_without_tonic(top: &[Option<Label>]) -> Vec<bool> {
     let mut marks = vec![false; top.len()];
     for area in key_areas(top) {
@@ -62,7 +62,7 @@ fn has_tonic(labels: &[Option<Label>]) -> bool {
     labels.iter().flatten().any(is_tonic_label)
 }
 
-/// Returns the runs of consecutive frames that the reading ranked first at the end labels in one key.
+/// Returns the runs of consecutive frames that the main line labels in one key.
 pub fn key_areas(top: &[Option<Label>]) -> Vec<Range<usize>> {
     let key = |frame: usize| top[frame].map(|label| label.key);
     let mut areas = Vec::new();

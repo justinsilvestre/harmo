@@ -2,7 +2,7 @@
 
 usage: uv run tools/inspection/sample.py WORK_DIR [SEED]
 
-Every stretch of `tune` where the reading ranked first at the end is unexplained against the main analysis,
+Every stretch of `tune` where the main line is unexplained against the main analysis,
 and no reading offered there is right, written differently or defensible, is a run, as the differences
 of `harmo view --expert` mark them. Runs are
 drawn with a chance proportional to their length, a fixed number from each group of collections,

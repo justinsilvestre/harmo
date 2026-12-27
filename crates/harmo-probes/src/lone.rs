@@ -1,18 +1,15 @@
 //! A probe of cadences and phrase endings placed where the music states no harmony: for each cadence
-//! detected and each phrase ending placed, in the reading ranked first at the end and the readings held at each moment, how
+//! detected and each phrase ending placed, in the main line and in the line as it stood at each moment, how
 //! many members of its chords sound, whether it lies in a single line, and whether it matches a label.
 
 use harmo::engine::model::KeySegment;
-use harmo::engine::path::settled_segments;
 use harmo::engine::ruleset::RuleSet;
 use harmo::engine::search::analyze;
-use harmo::heard::Heard;
+use harmo::offers::main_line::events::{endings_of, judgments_of};
+use harmo::offers::main_line::{MainLine, segments_of};
 use harmo::readers::cadence::judgment::{Judgment, Role};
-use harmo::readers::cadence::reader::CadenceListener;
-use harmo::readers::cadence::reader::judgments_top;
 use harmo::readers::cadence::trace::describe;
 use harmo::readers::cadence::{Cadence, CadenceKind};
-use harmo::readers::phrase::conditions::{ending_slices_now, ending_slices_top};
 use harmo::readers::phrase::melody::MelodyNote;
 use harmo::score::slicing::Slice;
 use harmo_bench::cadence::labels::CadenceLabel;
@@ -45,10 +42,10 @@ pub struct LoneSite {
     pub dominant_members: Option<usize>,
     /// The texture of the stretch of one pitch class that contains the site, if one does.
     pub texture: Option<&'static str>,
-    /// For a cadence of the reading ranked first at the end, whether at most one note sounds at a time in the arrival's first
+    /// For a cadence of the main line, whether at most one note sounds at a time in the arrival's first
     /// two quarter notes.
     pub single_voice: Option<bool>,
-    /// For an authentic or deceptive cadence of the reading ranked first at the end, whether at most one note sounds at a time in
+    /// For an authentic or deceptive cadence of the main line, whether at most one note sounds at a time in
     /// its dominant's first two quarter notes.
     pub dominant_single_voice: Option<bool>,
     /// For a phrase ending in music of one pitch class, whether another part continues the line before the
@@ -90,14 +87,11 @@ fn piece_sites(piece: &BenchPiece, rules: &RuleSet, config: &EvalConfig) -> Vec<
         dominant_single_voice: None,
     };
     let labels = piece.cadence_labels.as_ref().map(|l| l.labels.as_slice());
-    let top = judgments_top(&analysis, slices, config.offers.offer_lag);
     let lag = config.offers.offer_lag;
-    let moments = Heard::moments(&analysis, slices, lag);
-    let moments = moments.map(|heard| heard.with_bars(&piece.measures));
-    let mut listener = CadenceListener::default();
-    let now: Vec<Cadence> = moments.filter_map(|heard| listener.hear(&heard, lag)).collect();
-    let settled = Heard::moments(&analysis, slices, config.offers.settled_lag);
-    let now_endings = ending_slices_now(settled, lag);
+    let line = MainLine::of(&analysis, slices, &config.offers);
+    let top = judgments_of(line.whole(), slices, lag);
+    let now: Vec<Cadence> = line.cadences_at_each_moment(&analysis, lag);
+    let now_endings = line.endings_at_each_moment(&analysis, (config.offers.settled_lag, lag));
     let mut sites = Vec::new();
     let top_matched =
         matches(labels, &top.iter().map(|j| slices[j.cadence().slice].start).collect::<Vec<_>>());
@@ -120,8 +114,7 @@ fn piece_sites(piece: &BenchPiece, rules: &RuleSet, config: &EvalConfig) -> Vec<
         });
     }
     let fermatas = fermata_slices(slices, &piece.melody);
-    let top_segments: Vec<KeySegment> =
-        settled_segments(&analysis, slices).iter().map(|s| analysis.layers.segment(s.hypothesis)).collect();
+    let top_segments = segments_of(line.whole());
     let phrase_labels: Option<Vec<CadenceLabel>> = piece
         .phrase_ends
         .as_ref()
@@ -133,7 +126,8 @@ fn piece_sites(piece: &BenchPiece, rules: &RuleSet, config: &EvalConfig) -> Vec<
     }
     let top_cadences: Vec<Cadence> = top.iter().map(Judgment::cadence).collect();
     for (reading, cadences, is_top) in [("top", &top_cadences, true), ("now", &now, false)] {
-        let endings = if is_top { ending_slices_top(&analysis, slices, lag) } else { now_endings.clone() };
+        let endings =
+            if is_top { endings_of(line.whole(), (&analysis, slices), lag) } else { now_endings.clone() };
         let times: Vec<f64> = endings.iter().map(|&s| slices[s].start).collect();
         let matched = matches(phrase_labels.as_deref(), &times);
         for (&slice, matched) in endings.iter().zip(matched) {

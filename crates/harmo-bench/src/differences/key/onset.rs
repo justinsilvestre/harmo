@@ -1,6 +1,6 @@
 //! How soon the engine hears the analyst's new key where the analyst changes key:
 //! when the new key is first offered by layer, when it first leads the beam,
-//! and when the reading ranked first at the end first takes it, beside when a note of the new key
+//! and when the main line first takes it, beside when a note of the new key
 //! outside the old one is first heard.
 
 use crate::differences::piece::context::PieceContext;
@@ -47,7 +47,7 @@ impl DelayTally {
     }
 }
 
-/// Delays by group of onsets ("missed" where the reading ranked first at the end lacks the new key at the onset,
+/// Delays by group of onsets ("missed" where the main line lacks the new key at the onset,
 /// "taken" otherwise) and by event.
 #[derive(Clone, Debug, Default, Serialize)]
 pub struct OnsetTally {
@@ -113,7 +113,7 @@ fn onset_delays(
     vec![
         ("foreign note heard", delay_of(span.iter().find(is_foreign))),
         ("offered by layer", delay_of(span.iter().find(offered))),
-        ("top reading", top.map(|f| (f - frame) as f64 * FRAME)),
+        ("main line", top.map(|f| (f - frame) as f64 * FRAME)),
     ]
 }
 

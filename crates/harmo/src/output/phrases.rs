@@ -1,4 +1,4 @@
-//! The phrase endings of the analysis document: those of the reading ranked first at the end, the endings that later
+//! The phrase endings of the analysis document: those of the main line, the endings that later
 //! music revised, and the endings held after each slice.
 //!
 //! Every ending comes from the conditions of `readers::phrase::conditions`, which weigh nothing
@@ -14,20 +14,20 @@ use super::cadences::alternatives::CadenceReading;
 use super::offered::events::{OfferedEvent, offered_events};
 use super::offered::moments::{HeardThere, OfferedMoment};
 use crate::heard::Heard;
+use crate::offers::main_line::events::{endings_of, judgments_of};
 use crate::readers::Finding;
-use crate::readers::cadence::reader::cadences_top;
-use crate::readers::phrase::conditions;
+use crate::readers::cadence::judgment::Judgment;
 use crate::score::model::Score;
 use crate::score::slicing::{Slice, measure_at};
 use serde::Serialize;
 
 #[derive(Serialize)]
 pub struct PhrasesOutput {
-    /// The phrase endings of the reading ranked first at the end, in time order.
+    /// The phrase endings of the main line, in time order.
     pub top: Vec<PhraseEndingOutput>,
-    /// Endings that the readings at the time heard but the reading ranked first at the end does not: revised away.
+    /// Endings that the readings at the time heard but the main line does not: revised away.
     pub only_held_at_moment: Vec<PlaceOutput>,
-    /// Endings of the reading ranked first at the end that the readings at the time did not hear: revised in.
+    /// Endings of the main line that the readings at the time did not hear: revised in.
     pub only_in_top: Vec<PlaceOutput>,
     /// Every ending that the division held after some slice has, with the moments at which it is held.
     pub held: Vec<HeldEndingOutput>,
@@ -41,7 +41,7 @@ pub struct PhraseEndingOutput {
     pub place: PlaceOutput,
     /// Determined: no other placement of the ending is weighed against it.
     pub status: Status,
-    /// The cadence of the reading ranked first at the end that arrives on the ending, if one does, as `cadences` gives it.
+    /// The cadence of the main line that arrives on the ending, if one does, as `cadences` gives it.
     pub cadence: Option<CadenceReading>,
     /// The rules that weighed the ending: none.
     pub trace: Vec<Finding>,
@@ -73,16 +73,16 @@ pub struct AlternativeOutput {
     pub place: Option<PlaceOutput>,
 }
 
-/// Describes the phrase endings of the reading ranked first at the end, those that later music revised, those held
+/// Describes the phrase endings of the main line, those that later music revised, those held
 /// after each slice, and those that the readings offered at each moment hear there.
 pub fn phrases_output(context: &CadenceContext, offered: &[OfferedMoment]) -> PhrasesOutput {
     let _unscored = crate::engine::unscored::forbid(true);
-    let CadenceContext { score, slices, analysis, config } = *context;
+    let CadenceContext { score, slices, analysis, config, line } = *context;
     let place = |slice: usize| place(score, slices, slice);
-    let cadences = cadences_top(analysis, slices, config.offer_lag);
-    let top = conditions::ending_slices_top(analysis, slices, config.offer_lag);
-    let now =
-        conditions::ending_slices_now(Heard::moments(analysis, slices, config.settled_lag), config.offer_lag);
+    let judgments = judgments_of(line.whole(), slices, config.offer_lag);
+    let cadences: Vec<_> = judgments.iter().map(Judgment::cadence).collect();
+    let top = endings_of(line.whole(), (analysis, slices), config.offer_lag);
+    let now = line.endings_at_each_moment(analysis, (config.settled_lag, config.offer_lag));
     let missing_from = |endings: &[usize], from: &[usize]| -> Vec<PlaceOutput> {
         endings.iter().filter(|slice| !from.contains(slice)).map(|&slice| place(slice)).collect()
     };

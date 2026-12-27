@@ -7,7 +7,7 @@ use crate::surface::counts::{ClassCounts, REPORTED_CLASSES};
 
 /// Prints, for every set, each class's share of labelled frames, the first-ranked reading's root, chord and
 /// full accuracy in it and, on pieces with two analyses, how often the analysts agree on the root
-/// and the chord and how often the reading ranked first at the end has the root and chord they agree on.
+/// and the chord and how often the main line has the root and chord they agree on.
 pub fn print_surface_overview(sets: &[SetDifferences]) {
     println!("\nsurface split: whether the notes under the main analyst's label spell its chord (%)");
     println!(
@@ -61,7 +61,7 @@ pub fn print_surface_kinds(set: &SetDifferences) {
     }
 }
 
-/// Prints the longest runs of hard frames where both analysts agree on the root and the reading ranked first at the end does not.
+/// Prints the longest runs of hard frames where both analysts agree on the root and the main line does not.
 pub fn print_hard_runs(set: &SetDifferences) {
     if set.surface.runs.is_empty() {
         return;

@@ -1,4 +1,4 @@
-//! The tonicizations of the analysis document: those of the reading ranked first at the end, each with what decided it,
+//! The tonicizations of the analysis document: those of the main line, each with what decided it,
 //! and those of the readings held after each slice.
 //!
 //! A tonicization is a stretch that turns toward another key and is heard within the key around it.
@@ -9,8 +9,9 @@ use super::cadences::held::extend_runs;
 use super::offered::events::{OfferedEvent, offered_events};
 use super::offered::moments::{HeardThere, OfferedMoment};
 use super::phrases::PlaceOutput;
-use crate::engine::path::{SegmentReading, settled_segments};
+use crate::engine::path::SegmentReading;
 use crate::heard::Heard;
+use crate::offers::main_line::spans_of;
 use crate::readers::Finding;
 use crate::readers::tonicization::trace::trace_tonicization;
 use crate::readers::tonicization::{Notation, Tonicization, tonicizations};
@@ -21,9 +22,9 @@ use serde::Serialize;
 
 #[derive(Serialize)]
 pub struct TonicizationsOutput {
-    /// The tonicizations of the reading ranked first at the end, in time order.
+    /// The tonicizations of the main line, in time order.
     pub top: Vec<TonicizationOutput>,
-    /// Every tonicization that the reading held after some slice has, with the moments at which it is held.
+    /// Every tonicization that the main line as it stood after some slice has, with the moments at which it is held.
     pub held: Vec<HeldTonicizationOutput>,
     /// The tonicizations that the readings offered where a stretch begins hear, judged two bars on.
     pub offered: Vec<OfferedEvent<TonicizationReading>>,
@@ -38,7 +39,7 @@ pub struct TonicizationOutput {
     /// The indices of the first and the last span of the stretch.
     pub spans: (usize, usize),
     pub trace: Vec<Finding>,
-    /// The first slice after which the reading held has this tonicization.
+    /// The first slice after which the line has this tonicization.
     pub heard: Option<PlaceOutput>,
 }
 
@@ -68,12 +69,12 @@ pub enum NotationOutput {
     BriefKeyArea,
 }
 
-/// A tonicization that the reading held after some slice has.
+/// A tonicization that the main line as it stood after some slice has.
 #[derive(Serialize)]
 pub struct HeldTonicizationOutput {
     #[serde(flatten)]
     pub reading: TonicizationReading,
-    /// The runs of moments at which the reading held has the tonicization,
+    /// The runs of moments at which the line has the tonicization,
     /// each given by the indices of its first and last slice.
     pub moments: Vec<(usize, usize)>,
 }
@@ -85,10 +86,10 @@ impl TonicizationReading {
     }
 }
 
-/// Describes the tonicizations of the reading ranked first at the end, those of the reading held after each slice,
+/// Describes the tonicizations of the main line, those of the main line as it stood after each slice,
 /// and those that the readings offered at each moment hear there.
 pub fn tonicizations_output(context: &CadenceContext, offered: &[OfferedMoment]) -> TonicizationsOutput {
-    let segments = settled_segments(context.analysis, context.slices);
+    let segments = spans_of(context.line.whole());
     let chords = chords_of(&segments);
     let held = held_tonicizations(context);
     let top: Vec<TonicizationOutput> = tonicizations(&chords)
@@ -141,7 +142,7 @@ fn held_tonicizations(context: &CadenceContext) -> Vec<HeldTonicizationOutput> {
     for heard in Heard::moments(context.analysis, context.slices, 0.0) {
         let heard = heard.with_bars(&context.score.measures);
         let at = heard.now();
-        for reading in tonicizations_held_after(&heard) {
+        for reading in tonicizations_held(heard.bars(), &spans_of(&context.line.after(at))) {
             let known = held.iter().rposition(|other| other.reading == reading);
             let index = known.unwrap_or_else(|| {
                 held.push(HeldTonicizationOutput { reading, moments: Vec::new() });
@@ -155,14 +156,12 @@ fn held_tonicizations(context: &CadenceContext) -> Vec<HeldTonicizationOutput> {
 }
 
 /// Returns the tonicizations of the reading held, placed in the bars heard.
-fn tonicizations_held_after(heard: &Heard) -> Vec<TonicizationReading> {
-    let measures = heard.bars();
-    let segments = heard.held_reading();
-    let found = tonicizations(&chords_of(&segments));
-    found.iter().map(|tonicization| tonicization_reading(measures, &segments, tonicization)).collect()
+fn tonicizations_held(measures: &[Measure], segments: &[SegmentReading]) -> Vec<TonicizationReading> {
+    let found = tonicizations(&chords_of(segments));
+    found.iter().map(|tonicization| tonicization_reading(measures, segments, tonicization)).collect()
 }
 
-/// Returns the first slice after which the reading held has a tonicization of the reading ranked first at the end.
+/// Returns the first slice after which the line has a tonicization of the main line.
 fn first_heard(
     context: &CadenceContext,
     held: &[HeldTonicizationOutput],

@@ -3,7 +3,7 @@
 usage: uv run tools/inspection/pages.py WORK_DIR PAGES_DIR
 
 PAGES_DIR gets PIECE.html, written by `harmo view`, and PIECE.expert.json, which holds for each
-analyst the start (in quarter notes), key and figure of every label; whether the reading ranked first at the end
+analyst the start (in quarter notes), key and figure of every label; whether the main line
 differs there (`differs`, which the screenshots mark); and, from the differences of `harmo view --expert`,
 the best verdict among the readings offered there (`verdict`), None where one of them is the expert's label. The pages load Verovio from PAGES_DIR/verovio-toolkit-wasm.js, so put a copy of
 that file there (see "view" in docs/commands.md). `viewer/e2e/expertShots.mjs` takes the

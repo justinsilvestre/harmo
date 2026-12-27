@@ -3,11 +3,11 @@
 usage: uv run tools/inspection/flows.py WORK_DIR
 
 At each change in the notes it compares two readings with the main analysis: the reading held at
-the moment (the best hypothesis two quarter notes later) and the reading ranked first at the end. A label matches when
+the moment (the first reading offered two quarter notes later) and the main line. A label matches when
 its key and its figure are the expert's, as `harmo inspect` writes them. Music is weighted by its
-length. The music the reading ranked first at the end loses is split by what it has wrong there.
+length. The music the main line loses is split by what it has wrong there.
 Each line also gives the share of its music where the expert's label is among the readings offered
-(`offered.joint`) on the span of the reading ranked first at the end that covers it.
+(`offered.joint`) on the span of the main line that covers it.
 """
 
 import bisect
@@ -37,7 +37,7 @@ def held_at_the_moment(document):
 
 
 def kind_of_loss(rows, at, first, held):
-    """Names what the reading ranked first at the end has wrong where the reading held at the moment was right."""
+    """Names what the main line has wrong where the reading held at the moment was right."""
     expert_key = rows[at]["expert"]["key"]
     if first is None or first["key"] == expert_key:
         same_chord = first and (first["root"], first["quality"]) == (held["root"], held["quality"])
@@ -95,13 +95,13 @@ def main():
     share = lambda length: f"{100 * length / music:5.1f}%"
     print(f"{music:.0f} quarter notes of tune")
     print(
-        f"reading ranked first at the end right {share(counts[True, True] + counts[True, False])}, held at the moment right {share(counts[True, True] + counts[False, True])}"
+        f"main line right {share(counts[True, True] + counts[True, False])}, held at the moment right {share(counts[True, True] + counts[False, True])}"
     )
     print(f"expert's label offered {share(sum(offered.values()))}")
     for right, name in (
-        ((True, True), "right at the moment and in the reading ranked first at the end"),
-        ((True, False), "wrong at the moment, right in the reading ranked first at the end"),
-        ((False, True), "right at the moment, wrong in the reading ranked first at the end"),
+        ((True, True), "right at the moment and in the main line"),
+        ((True, False), "wrong at the moment, right in the main line"),
+        ((False, True), "right at the moment, wrong in the main line"),
         ((False, False), "wrong in both"),
     ):
         print(f"{name} {share(counts[right])}; expert's label offered in {share(offered[right])}")

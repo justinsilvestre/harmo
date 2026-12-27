@@ -1,6 +1,6 @@
 //! Describes where a missed chord (see `missed_chord`) begins: the metric level of its onset,
 //! whether the bass moves there, how the notes sounding there fit the analyst's new chord,
-//! and what the reading ranked first at the end holds instead.
+//! and what the main line holds instead.
 
 use crate::differences::piece::context::PieceContext;
 use harmo::pitch::pitch_class;
@@ -20,7 +20,7 @@ pub enum UpperFit {
     AttackedOutside,
 }
 
-/// What sounds and what the reading ranked first at the end holds where a missed chord begins.
+/// What sounds and what the main line holds where a missed chord begins.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct OnsetFeatures {
     pub metric_level: u8,

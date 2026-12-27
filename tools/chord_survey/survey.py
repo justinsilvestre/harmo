@@ -5,7 +5,7 @@ and HARMO_DATA, the corpus directory (default data). Each takes a work directory
 `population.py` fills with one file per piece of `tune`.
 
 A frame is a thirty-second note, as in the bench. A frame of chord error is one where the main
-analyst and the reading ranked first at the end have the same key and another chord (root, quality or inversion),
+analyst and the main line have the same key and another chord (root, quality or inversion),
 and a second analyst, where there is one, agrees with the first.
 Each frame says whether it is acceptable: the reading ranked first gets a verdict other than unexplained against
 the main analyst (written differently or defensible), or a reading offered there is right, written differently

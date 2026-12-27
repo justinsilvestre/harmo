@@ -23,7 +23,7 @@ const TYPES: [CadenceKind; 5] =
 /// Which reading of the engine a figure reads.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Reading {
-    /// The reading ranked first at the end, traced back from the end of the piece.
+    /// The main line.
     Top,
     /// The readings held at each moment.
     Now,

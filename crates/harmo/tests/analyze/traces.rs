@@ -17,5 +17,5 @@ fn every_rule_a_trace_names_is_in_the_catalog() {
         let traced = rules_traced(&document, section);
         !traced.is_empty() && traced.iter().all(|rule| catalog.contains(&rule))
     };
-    assert!(is_catalogued("tonicization", "tonicizations"));
+    assert!(is_catalogued("applied_dominant", "tonicizations"));
 }

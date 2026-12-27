@@ -1,4 +1,4 @@
-//! Gathers the alternatives of a cadence of the reading ranked first at the end: the cadences its own key reading may
+//! Gathers the alternatives of a cadence of the main line: the cadences its own key reading may
 //! be heard to make instead, and the cadence readings that the other hypotheses held imply for its arrival.
 
 use crate::engine::model::KeyHypothesisId;
@@ -12,7 +12,7 @@ use crate::readers::cadence::judgment::Judgment;
 use crate::readers::cadence::trace::{trace, trace_alternative};
 use crate::score::slicing::Slice;
 
-/// Returns the alternatives of a cadence of the reading ranked first at the end. Those of its own key reading come
+/// Returns the alternatives of a cadence of the main line. Those of its own key reading come
 /// first, since the same hypothesis holds them; those of the other hypotheses held follow, in the order they were
 /// stored.
 pub fn rank_cadence(

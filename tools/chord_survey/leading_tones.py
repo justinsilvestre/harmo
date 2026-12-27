@@ -2,8 +2,8 @@
 
 usage: uv run tools/chord_survey/leading_tones.py WORK_DIR
 
-A chromatic tone is a note outside the scale of the main analyst's key, at a time when the reading
-ranked first at the end is in the same key. It rises when a note a semitone higher starts within two quarter
+A chromatic tone is a note outside the scale of the main analyst's key, at a time when the
+main line is in the same key. It rises when a note a semitone higher starts within two quarter
 notes after it ends, and the higher note is the root or third of the expert's chord sounding then.
 Two quarter notes is the lag a rule may wait for, so the rise is heard in time. Each rise is one of
 three shapes:

@@ -1,4 +1,4 @@
-//! The cadences of the analysis document: those of the reading ranked first at the end, with the chords that make them,
+//! The cadences of the analysis document: those of the main line, with the chords that make them,
 //! their traces and the cadence readings that other hypotheses of the beam imply for the same arrival,
 //! and the cadences that later music revised.
 
@@ -12,11 +12,12 @@ use super::offered::moments::{HeardThere, OfferedMoment};
 use crate::engine::model::KeySegment;
 use crate::engine::search::Analysis;
 use crate::offers::config::OfferConfig;
+use crate::offers::main_line::MainLine;
+use crate::offers::main_line::events::judgments_of;
 use crate::pitch::tpc_name;
 use crate::readers::Finding;
 use crate::readers::cadence::Cadence;
 use crate::readers::cadence::judgment::{Judgment, Role};
-use crate::readers::cadence::reader::{cadences_now, judgments_top};
 use crate::readers::cadence::trace::trace_cadences;
 use crate::score::model::Score;
 use crate::score::slicing::{Slice, measure_at};
@@ -27,13 +28,13 @@ use serde::Serialize;
 
 #[derive(Serialize)]
 pub struct CadencesOutput {
-    /// The cadences of the reading ranked first at the end, in time order.
+    /// The cadences of the main line, in time order.
     pub top: Vec<CadenceOutput>,
-    /// Cadences that the readings at the time heard but the reading ranked first at the end does not: revised away.
+    /// Cadences that the readings at the time heard but the main line does not: revised away.
     pub only_held_at_moment: Vec<CadencePlaceOutput>,
-    /// Cadences of the reading ranked first at the end that the readings at the time did not hear: revised in.
+    /// Cadences of the main line that the readings at the time did not hear: revised in.
     pub only_in_top: Vec<CadencePlaceOutput>,
-    /// Every cadence that the reading held after some slice has, with the moments at which it is held.
+    /// Every cadence that the main line as it stood after some slice has, with the moments at which it is held.
     pub held: Vec<HeldCadenceOutput>,
     /// The cadences that the readings offered at an arrival hear, judged two bars on.
     pub offered: Vec<OfferedEvent<CadencePlaceOutput>>,
@@ -79,9 +80,10 @@ pub struct CadenceContext<'a> {
     pub slices: &'a [Slice],
     pub analysis: &'a Analysis,
     pub config: &'a OfferConfig,
+    pub line: &'a MainLine<'a>,
 }
 
-/// Describes the cadences of the reading ranked first at the end, those that later music revised,
+/// Describes the cadences of the main line, those that later music revised,
 /// those held after each slice, given as `held_by_slice`, and those that the readings offered at each moment hear there.
 pub fn cadences_output(
     context: &CadenceContext,
@@ -89,10 +91,10 @@ pub fn cadences_output(
     offered: &[OfferedMoment],
 ) -> CadencesOutput {
     let (analysis, slices, lag) = (context.analysis, context.slices, context.config.offer_lag);
-    let judgments = judgments_top(analysis, slices, lag);
+    let judgments = judgments_of(context.line.whole(), slices, lag);
     let traces = trace_cadences(&judgments, slices);
     let top: Vec<Cadence> = judgments.iter().map(Judgment::cadence).collect();
-    let now = cadences_now(analysis, slices, lag);
+    let now = context.line.cadences_at_each_moment(analysis, lag);
     let missing_from = |cadences: &[Cadence], from: &[Cadence]| -> Vec<CadencePlaceOutput> {
         cadences.iter().filter(|c| !from.contains(c)).map(|c| place(context, c)).collect()
     };

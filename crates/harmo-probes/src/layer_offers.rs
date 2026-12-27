@@ -15,7 +15,7 @@ use harmo_bench::compare_runs::position::place_at;
 use harmo_bench::layer::judged::{LayerItem, LayerKey, layer_readings, layer_verdicts};
 use harmo_bench::practical::key::{Judged, KeyVerdict};
 use harmo_bench::practical::tally::{OfferedVerdict, PieceExperts};
-use harmo_bench::runner::{BenchPiece, EvalConfig, slice_values_by_frame, top_frames};
+use harmo_bench::runner::{BenchPiece, EvalConfig, slice_values_by_frame};
 use rayon::prelude::*;
 use serde::Serialize;
 
@@ -57,7 +57,7 @@ type SliceReadings = (Vec<LayerItem>, Vec<LayerItem>, Option<Label>);
 
 fn piece_offers(piece: &BenchPiece, rules: &RuleSet, config: &EvalConfig) -> Vec<SliceOffers> {
     let analysis = analyze(&piece.slices, rules, &config.offers.engine);
-    let count = top_frames(&analysis, piece).len();
+    let count = piece.analyses[0].1.len();
     let judged = config.judged();
     let slices = &piece.slices;
     let per_slice: Vec<SliceReadings> = (0..slices.len())

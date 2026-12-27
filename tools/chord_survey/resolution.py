@@ -1,8 +1,8 @@
-"""Counts the tonics read after their dominant, in the reading ranked first at the end, by whether the notes support them.
+"""Counts the tonics read after their dominant, in the main line, by whether the notes support them.
 
 usage: uv run tools/chord_survey/resolution.py WORK_DIR
 
-An arrival is a span of the reading ranked first at the end with a major or minor triad whose previous span is its
+An arrival is a span of the main line with a major or minor triad whose previous span is its
 dominant: a major triad or dominant seventh a fifth above, or a diminished triad or seventh a
 semitone below. Only arrivals where three or more pitch classes sound and the lowest note is
 struck with the span are counted, which leaves out pedals and suspensions in the bass.

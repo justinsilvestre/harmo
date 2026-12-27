@@ -32,7 +32,7 @@ impl PhraseCounts {
 }
 
 /// The phrase figures of one piece with labeled phrase endings, for each row of the measure,
-/// for the readings held at each moment and for the reading ranked first at the end.
+/// for the readings held at each moment and for the main line.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct PiecePhrases {
     pub bars: u64,
@@ -40,11 +40,11 @@ pub struct PiecePhrases {
     pub top: [PhraseCounts; PHRASE_ROWS],
 }
 
-/// The cadences heard at each moment and those of the reading ranked first at the end, with the phrase endings of each.
+/// The cadences heard at each moment and those of the main line, with the phrase endings of each.
 pub struct HeardCadences<'a> {
     /// The slices of the phrase endings heard at each moment, for each row of `ENDING_ROWS`.
     pub now_endings: &'a [Vec<usize>],
-    /// The slices of the phrase endings of the reading ranked first at the end, for each row of
+    /// The slices of the phrase endings of the main line, for each row of
     /// `ENDING_ROWS`.
     pub top_endings: &'a [Vec<usize>],
     pub now: &'a [Cadence],

@@ -38,7 +38,7 @@ pub struct Moment<'a> {
 
 impl Moment<'_> {
     /// Returns the readings offered for the moment's slice, and how the hearing of the slice came round to
-    /// the reading of `segment`, the span ranked first at the end that holds it.
+    /// the reading of `segment`, the span of the main line that holds it.
     pub fn output(&self, segment: &SegmentReading) -> MomentOutput {
         let heard = self.heard();
         let offered = offers_output(&self.offer_context(&heard));

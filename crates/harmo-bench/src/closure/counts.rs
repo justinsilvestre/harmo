@@ -65,7 +65,7 @@ pub struct SecondAnalyst {
     pub analysts: Matches,
     /// The second analyst's marks as labels and the reader's endings, held at the moment, as detections.
     pub now: Matches,
-    /// The same for the reading ranked first at the end.
+    /// The same for the main line.
     pub top: Matches,
 }
 

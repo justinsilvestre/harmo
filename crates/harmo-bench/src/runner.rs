@@ -24,16 +24,14 @@ use super::stability::{Stability, StabilitySources, stability};
 use super::surface::counts::AnalysisFrames;
 use super::surface::fit::SurfaceClass;
 use super::surface::split::surface_classes;
-use harmo::engine::model::KeyHypothesisId;
-use harmo::engine::path::segments_of;
 use harmo::engine::ruleset::RuleSet;
 use harmo::engine::search::timing::SearchTiming;
 use harmo::engine::search::{Analysis, analyze};
-use harmo::heard::Heard;
 use harmo::offers::config::OfferConfig;
+use harmo::offers::main_line::events::{endings_of, judgments_of};
+use harmo::offers::main_line::{LineChord, MainLine, main_line};
 use harmo::offers::offered::holders::offered_at;
-use harmo::readers::cadence::reader::{CadenceListener, cadences_top};
-use harmo::readers::phrase::conditions;
+use harmo::readers::cadence::judgment::Judgment;
 use harmo::readers::phrase::melody::{MelodyNote, melody_of};
 use harmo::score::frames::{FRAME, frame_labels, frame_slices};
 use harmo::score::model::Measure;
@@ -223,7 +221,7 @@ pub struct PieceResult {
     /// The counts behind the piece's cadence and phrase figures, when measured.
     #[serde(skip)]
     pub closure: Option<PieceClosure>,
-    /// The practical verdicts on the reading ranked first at the end and on the reading at the time.
+    /// The practical verdicts on the main line and on the reading at the time.
     pub practical: PracticalCounts,
     /// The verdicts on the readings offered, at each judging point.
     pub judged: ByPoint<JudgedOffers>,
@@ -319,8 +317,16 @@ pub fn evaluate_piece(piece: &BenchPiece, rules: &RuleSet, config: &EvalConfig) 
     }
     let analysis = analyze(&piece.slices, rules, &config.offers.engine);
     let search = started.elapsed().as_secs_f64();
-    let top = top_frames(&analysis, piece);
-    let now = now_frames(&analysis, piece, top.len(), config);
+    let line = MainLine::of(&analysis, &piece.slices, &config.offers);
+    let top = line_frames(line.whole(), piece);
+    let now_after = |lag: f64| match line.listed_first(lag) {
+        Some(firsts) => slice_values_by_frame(&piece.slices, top.len(), &firsts),
+        None => {
+            let offers = OfferConfig { offer_lag: lag, ..config.offers.clone() };
+            now_frames(&analysis, piece, top.len(), &EvalConfig { offers, ..config.clone() })
+        }
+    };
+    let now = now_after(config.offers.offer_lag);
     let offering_started = Instant::now();
     let experts = PieceExperts::new(piece, config);
     let slice_offers = SliceOffers::read(&analysis, piece, (config, &experts));
@@ -345,12 +351,9 @@ pub fn evaluate_piece(piece: &BenchPiece, rules: &RuleSet, config: &EvalConfig) 
     let sources =
         StabilitySources { expert: &piece.analyses[0].1, now: &now, top: &top, key_status: &key_status };
     let committed_key = committed_key_counts(&analysis, piece, &now, config);
-    let stability = Stability {
-        committed_key: committed_key.committed[0],
-        ..stability(&analysis, piece, &sources, config)
-    };
+    let stability = Stability { committed_key: committed_key.committed[0], ..stability(piece, &sources) };
     let (cadences, phrases, closure) = match config.measure_cadences {
-        true => piece_cadences(&analysis, piece, config),
+        true => piece_cadences(&analysis, piece, (&line, config)),
         false => (None, None, None),
     };
     PieceResult {
@@ -367,39 +370,35 @@ pub fn evaluate_piece(piece: &BenchPiece, rules: &RuleSet, config: &EvalConfig) 
         cadences,
         phrases,
         closure,
-        practical: practical_counts(&analysis, piece, (&top, (&offered, &slice_offers.kinds)), config),
+        practical: practical_counts(piece, (&top, &now_after), (&offered, &slice_offers.kinds), config),
         judged,
         thin: piece.thin.clone(),
         timing,
     }
 }
 
-/// Detects the cadences of the readings held at each moment and those of the reading ranked first at the end, and
+/// Detects the cadences of the readings held at each moment and those of the main line, and
 /// places phrase endings from them, comparing each with the piece's labels and, where a second analyst marks phrase endings, with that analyst's.
 fn piece_cadences(
     analysis: &Analysis,
     piece: &BenchPiece,
-    config: &EvalConfig,
+    (line, config): (&MainLine, &EvalConfig),
 ) -> (Option<PieceCadences>, Option<PiecePhrases>, Option<PieceClosure>) {
     let labels = piece.cadence_labels.as_ref();
     let count =
         |cadences: &[harmo::readers::cadence::Cadence]| count_cadences(labels, cadences, &piece.slices);
     let lag = config.offers.offer_lag;
-    let moments = Heard::moments(analysis, &piece.slices, lag);
-    let moments = moments.map(|heard| heard.with_bars(&piece.measures));
-    let top = cadences_top(analysis, &piece.slices, lag);
     // The phrase endings come from the conditions, which read no rule and have no kinds of evidence to add:
     // every row holds them. Those heard at the time are judged `settled_lag` quarter notes later.
     let rows = ENDING_ROWS.len();
-    let (now, now_endings, top_endings) = {
+    let (now, now_endings, top, top_endings) = {
         let _unscored = harmo::engine::unscored::forbid(true);
-        let settled_lag = config.offers.settled_lag;
-        let mut listener = CadenceListener::default();
-        let now: Vec<_> = moments.filter_map(|heard| listener.hear(&heard, lag)).collect();
-        let now_endings =
-            conditions::ending_slices_now(Heard::moments(analysis, &piece.slices, settled_lag), lag);
-        let top_endings = conditions::ending_slices_top(analysis, &piece.slices, lag);
-        (now, vec![now_endings; rows], vec![top_endings; rows])
+        let top: Vec<_> =
+            judgments_of(line.whole(), &piece.slices, lag).iter().map(Judgment::cadence).collect();
+        let now = line.cadences_at_each_moment(analysis, lag);
+        let now_endings = line.endings_at_each_moment(analysis, (config.offers.settled_lag, lag));
+        let top_endings = endings_of(line.whole(), (analysis, &piece.slices), lag);
+        (now, vec![now_endings; rows], top, vec![top_endings; rows])
     };
     let bars = piece.measures.len() as u64;
     let cadences =
@@ -415,22 +414,14 @@ fn piece_cadences(
     (Some(cadences), phrases, Some(closure))
 }
 
-/// Returns the label of the hypothesis ranked first at the end at each frame of the piece.
-pub fn top_frames(analysis: &Analysis, piece: &BenchPiece) -> Vec<Option<Label>> {
-    let count = piece.analyses[0].1.len();
-    let top =
-        analysis.settled.first().map(|&hypothesis| hypothesis_frames(analysis, piece, hypothesis, count));
-    top.unwrap_or_else(|| vec![None; count])
+/// Returns the label that the main line gives each frame of the piece: the reading ranked first there once settled.
+pub fn top_frames(analysis: &Analysis, piece: &BenchPiece, config: &OfferConfig) -> Vec<Option<Label>> {
+    line_frames(&main_line(analysis, &piece.slices, config), piece)
 }
 
-pub fn hypothesis_frames(
-    analysis: &Analysis,
-    piece: &BenchPiece,
-    hypothesis: KeyHypothesisId,
-    count: usize,
-) -> Vec<Option<Label>> {
-    let segments = segments_of(analysis, &piece.slices, hypothesis);
-    let timed: Vec<_> = segments.iter().map(|s| (s.start, Some(s.label))).collect();
+fn line_frames(line: &[LineChord], piece: &BenchPiece) -> Vec<Option<Label>> {
+    let count = piece.analyses[0].1.len();
+    let timed: Vec<_> = line.iter().map(|chord| (chord.span.start, Some(chord.span.label))).collect();
     let mut frames = frame_labels(&timed, count as f64 * FRAME);
     frames.resize(count, None);
     frames
@@ -486,9 +477,8 @@ pub fn offered_frames(
     slice_values_by_frame(slices, count, &per_slice)
 }
 
-/// Returns, for each frame, the reading of its slice held by the best hypothesis
-/// of the beam a short time later (see `EvalConfig::offer_lag`):
-/// the reading a listener would hold at that moment.
+/// Returns, for each frame, the first of the readings offered for its slice a short time later (see
+/// `EvalConfig::offer_lag`).
 pub fn now_frames(
     analysis: &Analysis,
     piece: &BenchPiece,
@@ -507,6 +497,5 @@ pub fn slice_values_by_frame<T: Clone + Default>(slices: &[Slice], count: usize,
 }
 
 fn now_at(analysis: &Analysis, slices: &[Slice], at: usize, config: &EvalConfig) -> Option<Label> {
-    let heard = Heard::at(analysis, slices, at, config.offers.offer_lag);
-    heard.reading_at(heard.latest_beam()?.first()?, at)
+    offered_at(analysis, slices, at, &config.offers).first().copied()
 }

@@ -2,7 +2,7 @@
 //! music after the time at which it says the report can be given (`Heard::given_at`) is taken away.
 //!
 //! For real pieces from each corpus, the engine runs on the piece and again on the piece cut off at
-//! several points, some at barlines and some within a bar. Everything the analysis reports as heard at a moment (the reading held, the
+//! several points, some at barlines and some within a bar. Everything the analysis reports as heard at a moment (the main line, the
 //! cadences, phrase endings and key changes held, the cadences and phrase endings heard at the moment,
 //! the readings offered, and the same once settled as `bench` judges them, with the cadence, phrase ending,
 //! key changes and tonicizations that each one's hypothesis hears,
@@ -28,6 +28,7 @@ use harmo::heard::lagged_slice;
 use harmo::offers::committed_key::{KEY_ORDERS, committed_keys};
 use harmo::offers::config::OfferConfig;
 use harmo::offers::layer::heard::layer_offers_at;
+use harmo::offers::main_line::{MainLine, spans_of};
 use harmo::offers::offer::pool::OfferPool;
 use harmo::offers::offered::closure::hear_offered;
 use harmo::offers::offered::holders::offered_from;
@@ -37,9 +38,7 @@ use harmo::output::cadences::offers::readings_in_beam;
 use harmo::output::key::status::key_status_output;
 use harmo::output::offered::moments::offered_moment;
 use harmo::output::offers::{OfferContext, OffersOutput, offers_output};
-use harmo::readers::cadence::reader::CadenceListener;
 use harmo::readers::modulation::key_changes;
-use harmo::readers::phrase::conditions::ending_slices_now;
 use harmo::score::model::{Offset, Score};
 use harmo::score::slicing::{Slice, slice_score};
 use harmo_bench::manifest::Manifest;
@@ -169,7 +168,9 @@ fn heard(score: &Score, setup: Setup) -> Run {
     let (rules, config) = setup();
     let analysis = analyze(&slices, &rules, &config.engine);
     let mut heard = Heard::new();
-    let run = Context { score, slices: &slices, analysis: &analysis, rules: &rules, config: &config };
+    let line = MainLine::of(&analysis, &slices, &config);
+    let run =
+        Context { score, slices: &slices, analysis: &analysis, rules: &rules, config: &config, line: &line };
     held(&run, &mut heard);
     offered(&run, &mut heard);
     settled_offers(&run, &mut heard);
@@ -186,15 +187,16 @@ struct Context<'a> {
     analysis: &'a Analysis,
     rules: &'a RuleSet,
     config: &'a OfferConfig,
+    line: &'a MainLine<'a>,
 }
 
-/// The reading held after each slice, with its cadences and key changes.
+/// The main line as it stands after each slice, with its cadences and key changes.
 fn held(run: &Context, heard: &mut Heard) {
     let (analysis, slices) = (run.analysis, run.slices);
-    let context = CadenceContext { score: run.score, slices, analysis, config: run.config };
+    let context = CadenceContext { score: run.score, slices, analysis, config: run.config, line: run.line };
     let cadences = cadences_held_by_slice(&context);
     for (at, held_cadences) in cadences.iter().enumerate().take(slices.len()) {
-        let segments = Moment::at(analysis, slices, at, 0.0).held_reading();
+        let segments = spans_of(&run.line.after(at));
         let readings: Vec<String> = segments
             .iter()
             .map(|s| {
@@ -209,7 +211,7 @@ fn held(run: &Context, heard: &mut Heard) {
             })
             .collect();
         let labels: Vec<_> = segments.iter().map(|s| s.label).collect();
-        heard.insert((at, "held reading".into()), readings.join(", "));
+        heard.insert((at, "main line".into()), readings.join(", "));
         heard.insert((at, "held cadences".into()), format!("{held_cadences:?}"));
         heard.insert((at, "held key changes".into()), format!("{:?}", key_changes(&labels)));
     }
@@ -256,6 +258,7 @@ fn settled_offers(run: &Context, heard: &mut Heard) {
             slices: run.slices,
             analysis: run.analysis,
             config: run.config,
+            line: run.line,
         };
         let marks = offered_moment(&context, &moment);
         heard.insert((beam, slice_kind("settled offered marks", at)), format!("{marks:?}"));
@@ -289,17 +292,13 @@ fn committed(run: &Context, heard: &mut Heard) {
 /// The cadences and phrase endings heard at the moment, each by the slice whose beam hears it.
 fn heard_now(run: &Context, heard: &mut Heard) {
     let lag = run.config.offer_lag;
-    let moments = Moment::moments(run.analysis, run.slices, lag);
-    let moments = moments.map(|moment| moment.with_bars(&run.score.measures));
-    let mut listener = CadenceListener::default();
-    let cadences: Vec<_> = moments.filter_map(|moment| listener.hear(&moment, lag)).collect();
-    for cadence in &cadences {
+    for cadence in run.line.cadences_at_each_moment(run.analysis, lag) {
         let entry = heard
             .entry((lagged_slice(run.slices, cadence.slice, lag), "cadence heard now".into()))
             .or_default();
         entry.push_str(&format!("{cadence:?} "));
     }
-    for ending in ending_slices_now(Moment::moments(run.analysis, run.slices, lag), lag) {
+    for ending in run.line.endings_at_each_moment(run.analysis, (lag, lag)) {
         let entry = heard
             .entry((lagged_slice(run.slices, ending, lag), "phrase ending heard now".into()))
             .or_default();

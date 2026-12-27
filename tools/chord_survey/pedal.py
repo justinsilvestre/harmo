@@ -128,7 +128,7 @@ def count_label(piece, label, pedal, errors, counts):
 
 
 def is_right(piece, label, frame):
-    """Reports whether the reading ranked first at the end names the expert's chord, any inversion, at a frame."""
+    """Reports whether the main line names the expert's chord, any inversion, at a frame."""
     segment = piece.segments.at(frame * survey.STEP)
     same = ("root", "quality")
     return bool(segment) and all(segment["reading"][k] == label["reading"][k] for k in same)

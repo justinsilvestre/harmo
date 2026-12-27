@@ -1,5 +1,5 @@
-//! Prints the music where one pitch class sounds, by texture: how much there is, how the reading ranked first at the end
-//! fares there, how the analyst and the reading ranked first at the end label it, and how much of the error lies there.
+//! Prints the music where one pitch class sounds, by texture: how much there is, how the main line
+//! fares there, how the analyst and the main line label it, and how much of the error lies there.
 
 use crate::differences::line::tally::{Labelling, TextureCounts};
 use crate::differences::line::texture::{BRIEF_QUARTERS, LINE_TEXTURES};
@@ -27,7 +27,7 @@ pub fn print_lines_overview(sets: &[SetDifferences]) {
 /// Prints the accuracy, labelling and error of each texture on one set, and the stretches with most key error.
 pub fn print_lines(set: &SetDifferences) {
     println!(
-        "\none pitch class sounding, by texture (single line and unison last {BRIEF_QUARTERS} quarter note or more; % of the texture's frames where the reading ranked first at the end has the main expert's key, chord or whole label, is right or written differently, or has the key right or written differently, and where the reading ranked first at the time has the key right and the whole label right)"
+        "\none pitch class sounding, by texture (single line and unison last {BRIEF_QUARTERS} quarter note or more; % of the texture's frames where the main line has the main expert's key, chord or whole label, is right or written differently, or has the key right or written differently, and where the reading ranked first at the time has the key right and the whole label right)"
     );
     println!(
         "  {:<16} {:>8} {:>6} {:>6} {:>6} {:>6} {:>28} {:>32} {:>21} {:>17}",

@@ -71,7 +71,7 @@ impl LikeliestHistories {
 }
 
 /// The hypotheses, at the slice before, of the histories that left the state of `hypothesis`: its own and its pasts.
-pub fn histories_before(
+pub(super) fn histories_before(
     heard: &Heard,
     hypothesis: KeyHypothesisId,
 ) -> impl Iterator<Item = KeyHypothesisId> {
@@ -79,7 +79,7 @@ pub fn histories_before(
 }
 
 /// Whether the history that goes from `before` to `after` goes on with the same chord there.
-pub fn goes_on(heard: &Heard, before: KeyHypothesisId, after: KeyHypothesisId) -> bool {
+pub(super) fn goes_on(heard: &Heard, before: KeyHypothesisId, after: KeyHypothesisId) -> bool {
     if before == heard.parent_of(after) {
         return heard.previous_of(after) != before;
     }

@@ -21,7 +21,7 @@ use harmo_bench::compare_runs::position::place_of;
 use harmo_bench::layer::judged::{LayerItem, LayerKey, layer_verdicts};
 use harmo_bench::practical::key::{Judged, KeyVerdict};
 use harmo_bench::practical::tally::PieceExperts;
-use harmo_bench::runner::{BenchPiece, EvalConfig, slice_values_by_frame, top_frames};
+use harmo_bench::runner::{BenchPiece, EvalConfig, slice_values_by_frame};
 use rayon::prelude::*;
 use serde::Serialize;
 
@@ -53,7 +53,7 @@ type SliceKeys = Vec<(LayerKey, Option<&'static str>)>;
 
 fn piece_added(piece: &BenchPiece, rules: &RuleSet, config: &EvalConfig) -> Vec<AddedKey> {
     let analysis = analyze(&piece.slices, rules, &config.offers.engine);
-    let count = top_frames(&analysis, piece).len();
+    let count = piece.analyses[0].1.len();
     let judged = config.judged();
     let slices = &piece.slices;
     let per_slice: Vec<SliceKeys> = (0..slices.len())

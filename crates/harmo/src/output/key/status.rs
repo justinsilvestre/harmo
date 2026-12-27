@@ -18,7 +18,7 @@ pub struct KeyStatusOutput {
     /// The key of the hypothesis that offers the first reading.
     pub leading_key: String,
     /// That hypothesis's reading of the slice.
-    /// It can differ from the span's `reading`, which comes from the hypothesis ranked first at the end traced back.
+    /// It can differ from the span's `reading`, which is that of the main line, once settled.
     pub leading_reading: ReadingOutput,
     /// The first reading offered in another key.
     pub rival: Option<RivalKeyOutput>,

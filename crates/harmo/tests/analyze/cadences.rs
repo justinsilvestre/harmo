@@ -1,14 +1,16 @@
 //! End-to-end tests of the cadences in the analysis document.
 
 use crate::common::analyze_fixture;
-use harmo::readers::cadence::reader::cadences_top;
+use harmo::offers::main_line::events::judgments_of;
+use harmo::offers::main_line::main_line;
 use serde_json::Value;
 
 /// The cadence fixture's analysis document as JSON, and the slices of the cadences the bench detects.
 fn analyze_cadence() -> (Value, Vec<usize>) {
     let analyzed = analyze_fixture("cadence");
-    let detected = cadences_top(&analyzed.analysis, &analyzed.slices, analyzed.config.offer_lag);
-    (serde_json::to_value(&analyzed.output).unwrap(), detected.iter().map(|c| c.slice).collect())
+    let line = main_line(&analyzed.analysis, &analyzed.slices, &analyzed.config);
+    let detected = judgments_of(&line, &analyzed.slices, analyzed.config.offer_lag);
+    (serde_json::to_value(&analyzed.output).unwrap(), detected.iter().map(|j| j.cadence().slice).collect())
 }
 
 #[test]

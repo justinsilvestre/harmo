@@ -1,19 +1,18 @@
 //! End-to-end tests of the tonicizations in the analysis document.
 //!
-//! The tonicization fixture is in C for four measures and in G for four more.
-//! From measure 2, beat 3, to the end of measure 3, its first-ranked reading has an applied chord of V in C, V2/V:
-//! a tonicization of V within C. From measure 5 it modulates to G, which is confirmed and is not a tonicization.
+//! The applied-dominant fixture is in C, with V65/V on the first half of measure 3: a tonicization of V within C.
+//! The tonicization fixture turns to G, which is confirmed and stays: its main line modulates there.
 
 use crate::common::fixture_document;
 use serde_json::{Value, json};
 
 fn top() -> Vec<Value> {
-    fixture_document("tonicization")["tonicizations"]["top"].as_array().unwrap().clone()
+    fixture_document("applied_dominant")["tonicizations"]["top"].as_array().unwrap().clone()
 }
 
 #[test]
-fn the_modulation_to_g_is_not_a_tonicization() {
-    assert_eq!(top().len(), 1);
+fn a_modulation_to_a_key_that_stays_is_not_a_tonicization() {
+    assert_eq!(fixture_document("tonicization")["tonicizations"]["top"], json!([]));
 }
 
 #[test]
@@ -26,12 +25,12 @@ fn an_applied_dominant_and_the_tonic_it_reaches_tonicize_the_dominant_within_the
 #[test]
 fn a_tonicization_covers_its_chords_from_the_first_to_the_end_of_the_last() {
     let turn = &top()[0];
-    assert_eq!([&turn["start"], &turn["last"], &turn["end"]], [&json!(6.0), &json!(6.0), &json!(12.0)]);
+    assert_eq!([&turn["start"], &turn["last"], &turn["end"]], [&json!(8.0), &json!(8.0), &json!(10.0)]);
 }
 
 #[test]
 fn a_tonicization_lies_inside_spans_of_the_key_around_it() {
-    let document = fixture_document("tonicization");
+    let document = fixture_document("applied_dominant");
     let turn = &document["tonicizations"]["top"][0];
     let (first, last) = (turn["spans"][0].as_u64().unwrap(), turn["spans"][1].as_u64().unwrap());
     let keys: Vec<&Value> =
@@ -50,8 +49,8 @@ fn the_trace_names_the_rule_that_found_the_tonicization() {
 }
 
 #[test]
-fn a_tonicization_that_the_top_reading_keeps_is_held_to_the_last_moment() {
-    let document = fixture_document("tonicization");
+fn a_tonicization_that_the_main_line_keeps_is_held_to_the_last_moment() {
+    let document = fixture_document("applied_dominant");
     let top = &document["tonicizations"]["top"][0];
     let held = document["tonicizations"]["held"].as_array().unwrap();
     let kept = held.iter().find(|turn| turn["start"] == top["start"] && turn["last"] == top["last"]).unwrap();
