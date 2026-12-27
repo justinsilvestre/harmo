@@ -6,6 +6,7 @@
 
 use crate::considered::follow::{Followed, at_moment, same_chord};
 use crate::engine::chord::change;
+use crate::engine::fast_hash::FastHashSet;
 use crate::engine::key::account::KeyAccounts;
 use crate::engine::layers::Layers;
 use crate::engine::model::KeyHypothesisId;
@@ -274,9 +275,9 @@ impl<'a> ChordAccounts<'a> {
 
     /// Adds to a beginning why its chord opened after each interpretation before it, as its slice heard again has it.
     fn opened(&self, beginning: &mut Beginning) -> Result<(), Differs> {
-        let mut before: Vec<KeyHypothesisId> = Vec::new();
+        let mut before: FastHashSet<KeyHypothesisId> = FastHashSet::default();
         for &id in &beginning.hypotheses {
-            before.push(self.layers.key.get(id).parent);
+            before.insert(self.layers.key.get(id).parent);
             before.extend(self.layers.merged.pasts_of(id));
         }
         let is_its = |label: &Label| same_chord(label, &beginning.reading);

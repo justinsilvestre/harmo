@@ -136,11 +136,11 @@ This is a check on paper: it applies the design's rules to the cause found for e
 
 ## What building the keys showed
 
-`KeysNow::hear` returns what a slice did to the keys as a list of changes, each with its grounds, and the keys after the slice are made from those changes and nothing else (`memory/key/play/one.rs`). The search drops the list. `KeyAccounts` (`engine/key/account.rs`) calls the same function again on the keys stored, and follows each way back to the latest event. `Layers::keys_heard` holds what the search decides for all interpretations at once. `harmo probe-key-accounts` checks all of it on whole pieces:
+`KeysNow::hear` returns what a slice did to the keys as a list of changes, each with its grounds, and the keys after the slice are made from those changes and nothing else (`memory/key/play/one.rs`). The search drops the list. `KeyAccounts` (`engine/key/account.rs`) calls the same function again on the keys stored, and follows each way back to the latest event ([below](#explaining-every-moment-of-a-piece)). `Layers::keys_heard` holds what the search decides for all interpretations at once. `harmo probe-key-accounts` checks all of it on whole pieces:
 
 - **The steps called again give the stored keys** for every interpretation of every piece in `tune`. Where one doesn't, the trace is an error.
 - **Each sign of a key is tested on its grounds alone:** the rule hears only the notes it reported and must decide the same. The test found two faults while the step was being built. The rule for a six-four had read its bass without reporting it. And a sign heard at the slice where another key was confirmed was told beside the key held before that; a change now says itself beside which key it was made.
-- **It costs the search 1–3% more time,** and about 120 bytes a slice. A trace of one moment takes about as long as before. The slowest readings took about 3 s to follow back. Following every moment of a long piece with one `KeyAccounts` took gigabytes, so the learner's text for a whole piece (step 4) needs a way to keep less.
+- **It costs the search 1–3% more time,** and about 120 bytes a slice. A trace of one moment takes about as long as before.
 - **What is still untrue is the wording.** Two samples judged blind gave 14 untrue sentences in 203, nearly all from two loose forms, such as a chord placed only where it began, though its notes came later. A third gave 10 in 85: four chord names that the engine holds against the notes, and six from three other loose forms. Each form was mended once for all pieces. The last mended ones haven't been judged again.
 - **Whether a past went on with its chord or began one isn't stored.** It is taken to go on where the chord is the same.
 
@@ -151,7 +151,7 @@ The search now hears each slice by one function, `Search::hear` (`engine/search/
 - **The design holds for chords and refusals.** All 375,615 slices of `tune`, heard again from the last to the first, gave the 77.5 million interpretations stored. They also dropped the same 343 million interpretations for the same reasons, and decided the same of all 97 million new readings proposed, as a record made during the search shows.
 - **One more thing had to be stored:** what every interpretation has heard of the keys as it stands after each slice (`Layers::keys_heard`), about 270 bytes a slice with what was stored before.
 - **A slice takes about as long to hear again as in the search,** 3 ms on average and at most 0.2 s, so an account of one reading, which needs a few slices, is cheap. Hearing every slice of a piece again costs one more search.
-- **A slice decides more than can be kept:** up to 3 million times whether a new reading opens after an interpretation, which takes up to 70 MB. Whoever explains many moments should take what it needs from a slice and let the rest go.
+- **A slice decides more than can be kept:** up to 3 million times whether a new reading opens after an interpretation, which takes up to 70 MB. So an explanation takes from a slice only what it needs ([below](#explaining-every-moment-of-a-piece)).
 
 ## What the chords' reasons name
 
@@ -176,11 +176,31 @@ Each rule that rules a chord out, keeps a reading from opening, suggests a chord
 - **The notes named are those in the score.** At 183 random places, a program that shares no code with harmo checked about 7,500 statements in the traces against the MusicXML. It found one untrue form, which said that a member doesn't sound where the rule asks only about one place. No statement was untrue once that was mended. The check can't tell whether a chord is well named, or whether a reason is the one a musician would want.
 - **Some reasons still name less than the rule read.** A key that isn't in play at the end is refused without the keys it was compared with. The sentence on what a reading costs is written in the engine as finished text. The signs of a key that were tried and not found are listed by a function that asks the rule again.
 
+## Explaining every moment of a piece
+
+The viewer has to explain every moment of a piece, in one process. Neighbouring moments and readings follow the same ways through the same slices, so what is found once is kept in a small form and used again. One moment is explained in the same way as a whole piece, and several moments can be explained at once.
+
+- **Keys.** `KeyAccounts` finds, for each place of a key in an interpretation, the latest events by which it came to be held, and the slice where its ways stop. The answer for several interpretations is put together from theirs: the events of those that stop latest, and whether the key stood so before on another way. Cadences need care. The cadences that one new group confirms are asked about together, and only the latest of them are told, so each answer keeps them apart from its other events. Equal answers and equal events are kept once. In the last movement of Beethoven's op. 18 no. 5 there are about 8,000 different answers and 4,600 events (`engine/key/account/came.rs`).
+- **Chords and refusals.** `SlicesAgain` (`engine/search/taken.rs`) hears each slice again once, when it is first needed. It keeps the new readings proposed and the interpretations dropped, with their reasons. It lets go of the decisions whether each new reading opens after each interpretation. For a chord asked about, the search's own step makes them again. `harmo probe-slices-again` checks that they are the same.
+- **Interpretations stored at different slices.** The interpretations that give a reading are sometimes stored at different slices. Their keys are followed back together, each by the same number of slices, so the event told is the one the fewest slices back from its interpretation, which may not be the latest in the music.
+
+`harmo probe-accounts` measures it for every reading offered at every moment of a piece, on one thread:
+
+| Piece | Moments | Readings | Search | Accounts | Memory after the search | Most memory |
+|---|---|---|---|---|---|---|
+| Mozart K. 284 i | 1,579 | 20,105 | 3 s | 11 s | 0.10 GB | 0.22 GB |
+| Beethoven op. 18 no. 5 iv | 1,796 | 19,452 | 6 s | 15 s | 0.17 GB | 0.34 GB |
+| Mozart K. 284 iii | 2,794 | 40,305 | 9 s | 25 s | 0.27 GB | 0.48 GB |
+| Mozart K. 354 | 3,067 | 24,480 | 5 s | 16 s | 0.16 GB | 0.32 GB |
+| Mozart K. 576 ii | 928 | 18,439 | 6 s | 43 s | 0.17 GB | 0.52 GB |
+
+A chord that begins after thousands of interpretations costs the most: in K. 576 ii one moment takes up to 0.9 s, in the others up to 0.2 s. With every reading that `harmo table` shows, offered or refused, the first two pieces have 147,067 and 177,743 readings, and their accounts take 37 s and 47 s. They add 0.13 GB and 0.19 GB to the search, whose own memory is larger there because it records its decisions to list the readings refused.
+
 ## What it costs
 
 - **Time in the search:** to be measured at each step. Finding notes instead of answering "yes" is little work, and keeping all key events took 1–2% more time in the trial.
-- **Time to explain:** replaying the keys of a whole piece took 0.2–1.7 s, where the search took 0.5–2.5 s. Chords and refusals add about 0.1 s for one moment. `harmo explain` runs the search once and hears again only the slices it needs. `harmo view` would take longer, since it explains every moment.
-- **Memory:** a few bytes for each slice.
+- **Time to explain:** replaying the keys of a whole piece took 0.2–1.7 s, where the search took 0.5–2.5 s. Chords and refusals add about 0.1 s for one moment. `harmo explain` runs the search once and hears again only the slices it needs. Every moment of a long piece takes two to seven times as long as its search, on one thread ([above](#explaining-every-moment-of-a-piece)).
+- **Memory:** a few bytes for each slice in the search, and 0.1–0.4 GB while every moment of a long piece is explained.
 - **The analysis document:** readings offered are 82–86% of it now (22 MB for 306 bars), half of that the data on the order. The forms should make it no larger; this has to be measured before the wording moves.
 - **Code:** every rule that decides something has to return its grounds. That is the bulk of the work, and it touches most of `rules/` and `memory/key/play.rs`.
 
