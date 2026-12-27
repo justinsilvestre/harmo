@@ -1,16 +1,19 @@
 //! Why a chord may be heard in a key, and why not.
 
 use super::Told;
-use crate::explain::trace::words::{self, Music, listed_or, none_of, pitch_against};
+use crate::explain::trace::keys::outside;
+use crate::explain::trace::words::{self, Music, listed_or, none_of, pitch, pitch_against};
+use harmo::account::SignHeard;
 use harmo::conditions::{self as c};
-use harmo::engine::parents::opens::{KeptOut, KeyLetIn};
+use harmo::engine::parents::opens::KeyLetIn;
 use harmo::engine::search::listener::keys::{NotCommon, NotInPlay, OtherMode, OutOfPlay, PivotUnborne};
-use harmo::rules::key::sign::{Sign, SignTest};
+use harmo::rules::grounds::HeardNote;
+use harmo::rules::key::sign::{NoSign, Sign};
 use harmo::theory::key::Key;
 
-/// What lets the key of a new reading in.
-pub fn let_in(why: KeyLetIn, key: Key) -> Told {
-    let key = words::key(key);
+/// What lets the key of a new reading in, with what a sign of it was made from, where one did and that is known.
+pub fn let_in(why: KeyLetIn, of: Key, by: (Option<&SignHeard>, Music)) -> Told {
+    let key = words::key(of);
     match why {
         KeyLetIn::FirstChord => Told::new(
             "first chord",
@@ -21,74 +24,99 @@ pub fn let_in(why: KeyLetIn, key: Key) -> Told {
         KeyLetIn::InPlay => {
             Told::new("in a local key", format!("{key} is possible beside the key held"), c::KEY_HEARD)
         }
-        KeyLetIn::Sign(sign) => by_sign(sign, &key),
+        KeyLetIn::Sign(sign) => by_sign(sign, of, by),
     }
 }
 
-fn by_sign(sign: Sign, key: &str) -> Told {
-    let sign_of = |says: String, test| Told::new("by a sign of its key", says, c::of_sign_test(test));
-    match sign {
-        Sign::Held => Told::new("yes", format!("{key} is the key held"), c::KEY_HELD),
-        Sign::Opening => sign_of(
-            format!("no key is held yet, and the chord is the tonic or dominant of {key}"),
-            SignTest::Opening,
-        ),
-        Sign::PointOfModulation => sign_of(
-            format!("the chord belongs to {key} rather than to the key held"),
-            SignTest::PointOfModulation,
-        ),
-        Sign::TonicSixFour => sign_of(
-            format!("the chord is {key}'s tonic six-four, going to its dominant"),
-            SignTest::TonicSixFour,
-        ),
-        Sign::TonicAfterDominant => {
-            sign_of(format!("the chord is {key}'s tonic after its dominant"), SignTest::TonicAfterDominant)
+fn by_sign(sign: Sign, key: Key, (heard, music): (Option<&SignHeard>, Music)) -> Told {
+    let name = words::key(key);
+    let from = heard.and_then(|heard| heard.from);
+    let held = from.map_or("the key held".to_string(), words::key);
+    let foreign: Vec<HeardNote> = heard.iter().flat_map(|heard| heard.found.foreign.iter()).collect();
+    let also: Vec<HeardNote> = heard.iter().flat_map(|heard| heard.found.also.iter()).collect();
+    let outside = || {
+        let outside = from.and_then(|from| outside(&foreign, from, music));
+        outside.map_or(String::new(), |outside| format!("; {outside}"))
+    };
+    let says = match (sign, also.as_slice()) {
+        (Sign::Held, _) => return Told::new("yes", format!("{name} is the key held"), c::KEY_HELD),
+        (Sign::Opening, _) => {
+            format!("no key is held yet, and the chord is the tonic or dominant of {name}")
         }
-        Sign::CommonChordBeforeAccidental => sign_of(
-            format!("the chord is common to {key} and the key held, and a note that only {key} has follows"),
-            SignTest::CommonChordBeforeAccidental,
+        (Sign::PointOfModulation, _) => {
+            format!("the chord belongs to {name} rather than to {held}{}", outside())
+        }
+        (Sign::TonicSixFour, [under, .., leading_tone]) => format!(
+            "the chord is {name}'s tonic six-four, going to its dominant: over its bass, {}, comes {} at {}{}",
+            pitch(under.tpc()),
+            pitch_against(leading_tone.tpc(), from.unwrap_or(key)),
+            music.place(leading_tone.slice()),
+            outside()
         ),
-        Sign::AugmentedSixth => sign_of(
-            format!("the chord is an augmented sixth, leading to the dominant of {key}"),
-            SignTest::AugmentedSixth,
-        ),
-    }
+        (Sign::TonicSixFour, _) => {
+            format!("the chord is {name}'s tonic six-four, going to its dominant{}", outside())
+        }
+        (Sign::TonicAfterDominant, _) => {
+            // It is heard up to the slice before, where the new chord begins; only its beginning is told.
+            let dominant = heard.and_then(|heard| heard.dominant).map_or(String::new(), |before| {
+                format!(", {} heard from {}", words::chord(before.chord), music.place(before.start))
+            });
+            format!("the chord is {name}'s tonic after its dominant{dominant}{}", outside())
+        }
+        (Sign::CommonChordBeforeAccidental, also) => {
+            let note = also.first().map_or(format!("a note that only {name} has follows"), |note| {
+                let (note, place) =
+                    (pitch_against(note.tpc(), from.unwrap_or(key)), music.place(note.slice()));
+                format!("{note}, which only {name} has, sounds at {place}")
+            });
+            format!("the chord is common to {name} and {held}, and {note}")
+        }
+        (Sign::AugmentedSixth, _) => {
+            format!("the chord is an augmented sixth, leading to the dominant of {name}{}", outside())
+        }
+    };
+    Told::new("by a sign of its key", says, c::of_sign_in_notes(sign))
+        .naming(heard.iter().flat_map(|heard| heard.found.notes()), music)
 }
 
-/// Why no sign brings a key in from a key held, or from none: the tests of one that fail.
-pub fn no_sign(key: Key, held: &[Key], tests: &[(SignTest, bool)]) -> Told {
-    let from = match held {
-        [] => String::new(),
-        held => format!(" from {}", listed_or(&held.iter().map(|&key| words::key(key)).collect::<Vec<_>>())),
-    };
+/// Why no sign brings a key in from the keys held, or from none.
+pub fn no_sign(key: Key, held: &[Key], why: NoSign) -> Told {
+    let held = listed_or(&held.iter().map(|&key| words::key(key)).collect::<Vec<_>>());
+    let from = if held.is_empty() { String::new() } else { format!(" from {held}") };
     let key = words::key(key);
-    let failed: Vec<SignTest> = tests.iter().filter(|(_, passed)| !passed).map(|(test, _)| *test).collect();
-    let is_not: Vec<String> = failed.iter().map(|test| missing_sign(*test, &key)).collect();
-    // Where the chord's foreign notes are silent, no other sign is looked for.
-    let says = match failed.contains(&SignTest::ForeignSounds) {
-        true => format!(
-            "no sign points to {key}{from}: the chord has notes foreign to the key held, and they do not all sound"
-        ),
-        false => format!("no sign points to {key}{from}: the chord is {}", none_of(&is_not)),
+    let (says, silent) = match why {
+        NoSign::NotOpening => {
+            (format!("no sign points to {key}: the chord is neither its tonic nor its dominant"), None)
+        }
+        NoSign::ForeignSilent(member) => {
+            let note = pitch(member);
+            let says = format!(
+                "no sign points to {key}{from}: the chord's {note} is foreign to {held}, and it does not sound here or within a half \
+                 note"
+            );
+            (says, Some(member))
+        }
+        NoSign::NoneOf => {
+            let is_not: Vec<String> =
+                Sign::AFTER_A_KEY.iter().filter_map(|&sign| missing_sign(sign, &key)).collect();
+            (format!("no sign points to {key}{from}: the chord is {}", none_of(&is_not)), None)
+        }
     };
-    // Every reading that an interpretation can't enter by a sign has failed one test at least.
-    let condition = failed.first().map_or(c::of_kept_out(KeptOut::NoSign), |&test| c::of_sign_test(test));
-    Told::new(format!("no sign of {key}"), says, condition)
+    Told::new(format!("no sign of {key}"), says, c::of_no_sign(why)).lacking(silent.into_iter().collect())
 }
 
-/// The sign that a test looks for, as a noun phrase.
-fn missing_sign(test: SignTest, key: &str) -> String {
-    match test {
-        SignTest::Opening => format!("{key}'s tonic or dominant"),
-        SignTest::ForeignSounds => "one whose notes foreign to the key held all sound".to_string(),
-        SignTest::PointOfModulation => format!("a chord of {key} rather than of the key held"),
-        SignTest::TonicSixFour => format!("{key}'s tonic six-four going to its dominant"),
-        SignTest::TonicAfterDominant => format!("{key}'s tonic after its dominant"),
-        SignTest::CommonChordBeforeAccidental => {
+/// A sign of a key that was looked for beside a key held, as a noun phrase.
+fn missing_sign(sign: Sign, key: &str) -> Option<String> {
+    Some(match sign {
+        Sign::Held | Sign::Opening => return None,
+        Sign::PointOfModulation => format!("a chord of {key} rather than of the key held"),
+        Sign::TonicSixFour => format!("{key}'s tonic six-four going to its dominant"),
+        Sign::TonicAfterDominant => format!("{key}'s tonic after its dominant"),
+        Sign::CommonChordBeforeAccidental => {
             format!("a chord of both keys followed within a half note by a note that only {key} has")
         }
-        SignTest::AugmentedSixth => format!("an augmented sixth leading to {key}'s dominant"),
-    }
+        Sign::AugmentedSixth => format!("an augmented sixth leading to {key}'s dominant"),
+    })
 }
 
 /// Why an interpretation is dropped by the key it names its chord in.

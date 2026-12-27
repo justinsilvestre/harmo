@@ -172,6 +172,11 @@ pub fn found<K: Passed, D: Reason>(found: Option<K>, why: impl FnOnce() -> D) ->
     Err(why)
 }
 
+/// Gives what a test found, as `found` does, where the test itself says why it found nothing.
+pub fn found_or<K: Passed, D: Reason>(tested: Result<K, D>) -> Result<K, D> {
+    tested.or_else(|why| found(None, || why))
+}
+
 /// Switches one rule off, for the unit tests of this crate only.
 #[cfg(test)]
 pub mod switch {

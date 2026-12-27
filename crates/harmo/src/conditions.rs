@@ -17,7 +17,7 @@ use crate::rules::chord::condition::stated::Missing;
 use crate::rules::chord::condition::stray::Why;
 use crate::rules::key::given_up::Left;
 use crate::rules::key::in_play::Sign;
-use crate::rules::key::sign::SignTest;
+use crate::rules::key::sign::{NoSign, Sign as NotesSign};
 
 /// Where the design makes a test a condition.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -270,7 +270,7 @@ fn of_ruled(ruled: Ruled) -> Condition {
 /// The condition behind the test that kept a new reading from opening after a held interpretation.
 pub fn of_kept_out(why: KeptOut) -> Condition {
     match why {
-        KeptOut::NotAdmitted => unnumbered(
+        KeptOut::NotAdmitted(_) => unnumbered(
             KEY_ENTRY_NAME,
             "the music does not enter the reading's key at this chord from the current key",
             Some("KPA pp. 302–304"),
@@ -359,47 +359,56 @@ pub fn of_sign(sign: Sign) -> Condition {
     }
 }
 
-/// The condition behind a test of a sign of a new key (`rules::key::sign::sign_found`).
-pub fn of_sign_test(test: SignTest) -> Condition {
+/// The condition behind the lack of a sign of a new key: what every sign needs, or that no sign fits.
+pub fn of_no_sign(why: NoSign) -> Condition {
+    match why {
+        NoSign::NotOpening => of_sign_in_notes(NotesSign::Opening),
+        NoSign::ForeignSilent(_) => unnumbered(
+            "the rule that a sign's foreign notes must sound",
+            "a sign of a new key needs the chord's notes foreign to the current key to sound, heard and not only named",
+            Some("KPA p. 304; B&S p. 380"),
+            "rules::key::sign",
+        ),
+        NoSign::NoneOf => of_sign_in_notes(NotesSign::PointOfModulation),
+    }
+}
+
+/// The condition behind a sign of a new key at a new chord (`rules::key::sign::sign_of_heard`).
+pub fn of_sign_in_notes(sign: NotesSign) -> Condition {
     let code = "rules::key::sign";
-    match test {
-        SignTest::Opening => unnumbered(
+    match sign {
+        NotesSign::Held => KEY_HELD,
+        NotesSign::Opening => unnumbered(
             "the opening-chord sign",
             "before any key is established, a chord brings in the keys of which it is the tonic or the dominant",
             Some("KPA p. 180"),
             code,
         ),
-        SignTest::ForeignSounds => unnumbered(
-            "the rule that a sign's foreign notes must sound",
-            "a sign of a new key needs the chord's notes foreign to the current key to sound, heard and not only named",
-            Some("KPA p. 304; B&S p. 380"),
-            code,
-        ),
-        SignTest::PointOfModulation => unnumbered(
+        NotesSign::PointOfModulation => unnumbered(
             "the rule that a chord already in the key marks no change of key",
             "a chord that functions more naturally in the new key than in the current key marks the point of modulation",
             Some("KPA p. 304"),
             code,
         ),
-        SignTest::TonicSixFour => unnumbered(
+        NotesSign::TonicSixFour => unnumbered(
             TONIC_SIX_FOUR,
             "the new key's tonic six-four, continuing over its bass to the dominant, brings in the key",
             Some("KPA pp. 299, 304"),
             code,
         ),
-        SignTest::TonicAfterDominant => unnumbered(
+        NotesSign::TonicAfterDominant => unnumbered(
             TONIC_AFTER_DOMINANT,
             "the new key's tonic after a dominant of it brings in the key",
             Some("KPA pp. 298, 305"),
             code,
         ),
-        SignTest::AugmentedSixth => condition(
+        NotesSign::AugmentedSixth => condition(
             "an augmented sixth chord brings in the key whose dominant it leads to",
             Basis::Decision(29),
             Some("KPA pp. 382–383"),
             code,
         ),
-        SignTest::CommonChordBeforeAccidental => unnumbered(
+        NotesSign::CommonChordBeforeAccidental => unnumbered(
             "the rule that a chord shared by both keys brings in the new key only with a note foreign to the current key",
             "a chord common to both keys brings in the new key where a note of the new key's scale foreign to the old sounds at it or within a half note after it",
             Some("KPA p. 304"),

@@ -13,7 +13,7 @@ use harmo::engine::decision::Reason;
 use harmo::engine::parents::opens::KeptOut;
 use harmo::engine::search::decisions::DropReason;
 use harmo::rules::grounds::ChordHeld;
-use harmo::rules::key::sign::SignTest;
+use harmo::rules::key::sign::NoSign;
 use harmo::theory::chord::Chord;
 use harmo::theory::key::Key;
 use harmo::theory::label::Label;
@@ -184,8 +184,8 @@ fn refusal(
             suggests(by),
             words::cited(&c::VOCABULARY)
         )],
-        RefusedBy::Unentered(by, held) => {
-            let why = kept_out(KeptOut::NotAdmitted, reading, music).cited();
+        RefusedBy::Unentered(by, held, why) => {
+            let why = kept_out(KeptOut::NotAdmitted(*why), reading, music).cited();
             vec![format!(
                 "{}; but the music cannot enter {key} with it from {}: {why}.",
                 suggests(by),
@@ -213,9 +213,6 @@ fn refusal(
     }
 }
 
-/// The tests for a sign of a key made from one key held, each with whether it passed.
-type Tests = Vec<(SignTest, bool)>;
-
 /// Why a chord doesn't begin in the key of a reading after some interpretations: one clause, or where no sign brings the key in,
 /// one for each kind of key held.
 fn not_begun(after: &KeptOutAfter, reading: &Label, music: Music) -> Vec<String> {
@@ -223,16 +220,15 @@ fn not_begun(after: &KeptOutAfter, reading: &Label, music: Music) -> Vec<String>
     if after.signs.is_empty() {
         return vec![format!("it does not begin{held}, as {}", kept_out(after.why, reading, music).cited())];
     }
-    let mut alike: Vec<(&Tests, Vec<Key>)> = Vec::new();
-    for (key, tests) in &after.signs {
-        match alike.iter_mut().find(|(other, _)| *other == tests) {
-            Some((_, keys)) if keys.contains(key) => {}
-            Some((_, keys)) => keys.push(*key),
-            None => alike.push((tests, vec![*key])),
+    let mut alike: Vec<(NoSign, Vec<Key>)> = Vec::new();
+    for &(key, why) in &after.signs {
+        match alike.iter_mut().find(|(other, _)| *other == why) {
+            Some((_, keys)) => keys.push(key),
+            None => alike.push((why, vec![key])),
         }
     }
-    let told = |(tests, held): (&Tests, Vec<Key>)| {
-        format!("it does not begin, as {}", no_sign(reading.key, &held, tests).cited())
+    let told = |(why, held): (NoSign, Vec<Key>)| {
+        format!("it does not begin, as {}", no_sign(reading.key, &held, why).cited())
     };
     alike.into_iter().map(told).collect()
 }

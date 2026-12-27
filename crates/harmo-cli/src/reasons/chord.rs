@@ -129,11 +129,16 @@ pub fn kept_out(why: KeptOut, reading: &Label, music: Music) -> Told {
     let key = words::key(reading.key);
     let condition = c::of_kept_out(why);
     match why {
-        KeptOut::NotAdmitted => Told::new(
-            format!("no way into {key}"),
-            format!("its notes do not all lie in {key}'s scale, and it is no chord of the key held either"),
-            condition,
-        ),
+        KeptOut::NotAdmitted(why) => {
+            let outside = why.outside(reading.chord()).map(|note| pitch_against(note, reading.key));
+            let outside: Vec<String> = outside.collect();
+            let lie = if outside.len() == 1 { "lies" } else { "lie" };
+            let says = format!(
+                "its {} {lie} outside {key}'s scale, and it is no chord of the key held either",
+                listed(&outside)
+            );
+            Told::new(format!("no way into {key}"), says, condition)
+        }
         KeptOut::OutsideFirstScale(note) => {
             let name = pitch_against(note.tpc(), reading.key);
             let says = format!("{name}, sounding with the first chord, lies outside {key}");

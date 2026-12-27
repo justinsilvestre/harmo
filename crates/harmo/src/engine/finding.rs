@@ -5,7 +5,7 @@
 //! The search calls it with `Silent`, which records nothing and compiles away,
 //! and a trace calls it with a list, so the findings and the judgment come from the same code.
 
-use super::key::hooks::{Admitted, KeyAdmitContext};
+use super::key::hooks::{Admitted, KeyAdmitContext, NotAdmitted};
 use serde::Serialize;
 use std::collections::BTreeMap;
 
@@ -124,11 +124,14 @@ impl Recorder for Vec<Finding> {
     }
 }
 
+/// An admission hook run with a recorder (`AdmitFn`).
+pub type ExplainAdmitFn = fn(&KeyAdmitContext, &[f64], &mut Vec<Finding>) -> Result<Admitted, NotAdmitted>;
+
 /// A rule's hook run with a recorder: it returns the same judgment as the hook and records what it found.
 #[derive(Clone, Copy)]
 pub enum Explainer {
     /// An admission hook run with a recorder: it returns whether the hook admits the reading.
-    KeyAdmit(fn(&KeyAdmitContext, &[f64], &mut Vec<Finding>) -> Option<Admitted>),
+    KeyAdmit(ExplainAdmitFn),
 }
 
 impl Explainer {

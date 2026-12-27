@@ -1,9 +1,9 @@
-//! The tests that `sign_found` reports for the trace of `harmo explain --trace` agree with the sign it returns.
+//! What the search for a sign of a new key reports: the sign with the notes it was found by, or why there is none.
 
 use harmo::engine::model::{Category, Function, Reading};
 use harmo::engine::test_layers::slice_of;
-use harmo::pitch::tpc_from_name;
-use harmo::rules::key::sign::{SignTest, sign_found, sign_of};
+use harmo::pitch::{Tpc, tpc_from_name};
+use harmo::rules::key::sign::{NoSign, NotesAhead, Sign, SignFound, sign_of_heard};
 use harmo::theory::chord::{Chord, Quality};
 use harmo::theory::key::Key;
 
@@ -37,32 +37,54 @@ fn cases() -> Vec<Case> {
     ]
 }
 
-/// The sign found and the tests made, for each case.
-fn found() -> Vec<(bool, Vec<(SignTest, bool)>)> {
-    let held = Some(key("C", "major"));
-    let found = |(previous, next, notes): (Option<Reading>, Reading, Vec<(&str, i32)>)| {
-        let slices = [slice_of(0.0, &notes)];
-        let mut tests = Vec::new();
-        let sign = sign_found(held, previous, (&next, next.chord.root), (&slices, 0), &mut tests);
-        assert_eq!(sign, sign_of(held, previous, (&next, next.chord.root), (&slices, 0)));
-        (sign.is_some(), tests)
+/// What is found of a sign from C major, for a case.
+fn found((previous, next, notes): &Case) -> Result<SignFound, NoSign> {
+    let slices = [slice_of(0.0, notes)];
+    let heard = (&slices[..], 0, &NotesAhead::default());
+    sign_of_heard(Some(key("C", "major")), *previous, (next, next.chord.root), heard)
+}
+
+fn tpc(name: &str) -> Tpc {
+    tpc_from_name(name).unwrap()
+}
+
+#[test]
+fn a_sign_names_the_notes_it_was_found_by() {
+    let signs: Vec<_> = cases().iter().map(|case| found(case).map(|found| found.sign)).collect();
+    let expected = [
+        Ok(Sign::PointOfModulation),
+        Err(NoSign::NoneOf),
+        Ok(Sign::CommonChordBeforeAccidental),
+        Ok(Sign::TonicAfterDominant),
+        Err(NoSign::ForeignSilent(tpc("F#"))),
+        Ok(Sign::PointOfModulation),
+    ];
+    assert_eq!(signs, expected);
+    let notes = |place: usize| {
+        let found = found(&cases()[place]).unwrap();
+        found.notes().map(|note| note.tpc()).collect::<Vec<_>>()
     };
-    cases().into_iter().map(found).collect()
+    assert_eq!(notes(0), [tpc("F#")]);
+    assert_eq!(notes(2), [tpc("F#")]);
 }
 
+/// Each case with only the notes that its sign names gives the same sign, and the one where a note is silent, with that note
+/// besides, gives a sign or another reason.
 #[test]
-fn a_sign_is_found_exactly_where_the_last_test_made_passed() {
-    for (found, tests) in found() {
-        assert_eq!(found, tests.last().is_some_and(|(_, passed)| *passed));
-    }
-}
-
-/// Every sign tried before the last was not found. The test that the chord's foreign notes sound is no sign but a
-/// condition of every sign, so it passes before them.
-#[test]
-fn every_sign_tried_before_the_last_was_not_found() {
-    for (_, tests) in found() {
-        let signs = tests[..tests.len() - 1].iter().filter(|(test, _)| *test != SignTest::ForeignSounds);
-        assert!(signs.clone().all(|(_, passed)| !passed));
+fn a_sign_stands_by_its_notes_alone() {
+    for (previous, next, notes) in cases() {
+        match found(&(previous, next, notes.clone())) {
+            Ok(sign) => {
+                let is_named = |name: &str| sign.notes().any(|note| note.tpc() == tpc(name));
+                let named = notes.into_iter().filter(|(name, _)| is_named(name)).collect();
+                assert_eq!(found(&(previous, next, named)).map(|found| found.sign), Ok(sign.sign));
+            }
+            Err(NoSign::ForeignSilent(member)) => {
+                assert_eq!(member, tpc("F#"));
+                let with = notes.into_iter().chain([("F#", 66)]).collect();
+                assert_ne!(found(&(previous, next, with)), Err(NoSign::ForeignSilent(member)));
+            }
+            Err(why) => assert_eq!(why, NoSign::NoneOf),
+        }
     }
 }

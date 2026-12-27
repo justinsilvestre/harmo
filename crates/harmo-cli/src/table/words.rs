@@ -49,8 +49,10 @@ pub fn passed(
                 c::NAMED_ANEW,
             )
         }
-        Passed::LetIn { why, at: began } => opened(&why.began.opens, reading, Some(music.place(*began))),
-        Passed::Opens(opens) => opened(opens, reading, None),
+        Passed::LetIn { why, at: began } => {
+            opened(&why.began.opens, reading, Some(music.place(*began)), music)
+        }
+        Passed::Opens(opens) => opened(opens, reading, None, music),
         Passed::Survives { held, of } => Told {
             short: "yes".to_string(),
             says: format!(
@@ -78,8 +80,8 @@ pub fn passed(
 }
 
 /// Tells why a chord may begin in its key and, where it `began` before, at what place.
-fn opened(opens: &Opens, reading: &Label, began: Option<String>) -> Told {
-    let told = let_in(opens.key, reading.key);
+fn opened(opens: &Opens, reading: &Label, began: Option<String>, music: Music) -> Told {
+    let told = let_in(opens.key, reading.key, (None, music));
     let begins = began.map(|place| format!("its chord begins at {place}"));
     let before = gives_way(opens.before).map(|before| before.says);
     let says = std::iter::once(told.says.clone()).chain(begins).chain(before);

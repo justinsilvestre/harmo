@@ -1,6 +1,8 @@
 //! The key layer's hooks of a rule set.
 
-use crate::engine::key::hooks::{AdmitFn, Admitted, InterpretFn, KeyAdmitContext, KeyHook, ProposeKeysFn};
+use crate::engine::key::hooks::{
+    AdmitFn, Admitted, InterpretFn, KeyAdmitContext, KeyHook, NotAdmitted, ProposeKeysFn,
+};
 use crate::engine::model::Reading;
 use crate::score::slicing::Slice;
 use crate::theory::key::Key;
@@ -33,8 +35,8 @@ impl KeyRules {
     }
 
     /// Returns why the reading may open a new segment after an interpretation that holds `held`, or after nothing at the
-    /// start of the piece, as the last admission hook gives it, or `None` where a hook does not let it.
-    pub fn admits(&self, held: Option<Key>, next: &Reading) -> Option<Admitted> {
+    /// start of the piece, as the last admission hook gives it, or why a hook does not let it.
+    pub fn admits(&self, held: Option<Key>, next: &Reading) -> Result<Admitted, NotAdmitted> {
         let context = KeyAdmitContext { held, next };
         self.admit.iter().try_fold(Admitted::Unrestricted, |_, (f, params)| f(&context, params))
     }

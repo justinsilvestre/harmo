@@ -5,7 +5,8 @@ use crate::reasons::Told;
 use crate::reasons::chord::{gives_way, suggested};
 use crate::reasons::key::let_in;
 use harmo::account::Beginning;
-use harmo::engine::parents::opens::{KeyLetIn, Opens};
+use harmo::account::OpensBy;
+use harmo::engine::parents::opens::KeyLetIn;
 use harmo::rules::key::sign::Sign;
 use harmo::theory::label::Label;
 
@@ -46,16 +47,18 @@ fn began(reading: &Label, beginning: &Beginning, music: Music) -> String {
     let mut told: Vec<String> = Vec::new();
     // The reason for which it began on the most ways.
     if let Some((opens, _)) = beginning.opens.first() {
-        told.extend(opened(opens, first).iter().map(Told::cited));
+        told.extend(opened(opens, first, music).iter().map(Told::cited));
     }
     std::iter::once(lead).chain(told).collect::<Vec<_>>().join("; ") + "."
 }
 
 /// Why a chord may begin in its key, where that takes more than the key held.
-fn opened(opens: &Opens, reading: &Label) -> Vec<Told> {
+fn opened(OpensBy { opens, sign }: &OpensBy, reading: &Label, music: Music) -> Vec<Told> {
     let key = match opens.key {
         KeyLetIn::Held | KeyLetIn::InPlay | KeyLetIn::Sign(Sign::Held) => None,
-        KeyLetIn::FirstChord | KeyLetIn::Sign(_) => Some(let_in(opens.key, reading.key)),
+        KeyLetIn::FirstChord | KeyLetIn::Sign(_) => {
+            Some(let_in(opens.key, reading.key, (sign.as_ref(), music)))
+        }
     };
     gives_way(opens.before).into_iter().chain(key).collect()
 }

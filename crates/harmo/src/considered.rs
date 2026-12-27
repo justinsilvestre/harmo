@@ -313,10 +313,9 @@ fn asked_about(
                 (r.chord, r.function.key, r.function.tonicized)
                     == (reading.chord(), reading.key, reading.tonicized)
             };
-            let why = match decisions.unentered.iter().any(is_it) {
-                true => Stopped::KeptOut(KeptOut::NotAdmitted),
-                false => Stopped::Unnamed,
-            };
+            let unentered = decisions.unentered.iter().find(|(reading, _)| is_it(reading));
+            let why =
+                unentered.map_or(Stopped::Unnamed, |(_, why)| Stopped::KeptOut(KeptOut::NotAdmitted(*why)));
             (vec![Passed::Suggested { by: rules.chord.ids_of(*by), since: None }], Step::LetIn, why)
         }
     };

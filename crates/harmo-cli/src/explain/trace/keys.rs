@@ -393,7 +393,7 @@ fn follows(event: &KeyEvent, dominant: Option<ChordHeld>, music: Music) -> Strin
 
 /// Says that the notes found lie outside a key, each with where it was found: "E♮ at m. 37, beat 1 and G♯ at m. 37, beat 2 lie
 /// outside C minor".
-fn outside(notes: &[HeardNote], held: Key, music: Music) -> Option<String> {
+pub fn outside(notes: &[HeardNote], held: Key, music: Music) -> Option<String> {
     let mut said: Vec<(String, String)> = Vec::new();
     for note in notes {
         let (name, place) = (pitch_against(note.tpc(), held), music.place(note.slice()));
