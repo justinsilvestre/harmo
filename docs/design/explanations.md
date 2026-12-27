@@ -1,0 +1,165 @@
+# Design: explanations that come from the decisions themselves
+
+This is a proposal; none of it is built. It covers the explanation for learners (`harmo explain` and the viewer) and the trace for developers (`harmo explain --trace`).
+
+## Summary
+
+- **What is wrong.** The engine decides, and other code afterwards works out what to say about it. That code collects facts from every interpretation the engine followed, matches them by the name of a key or a chord, and sometimes computes them a second time by another method.
+- **What changes.** Each step of the engine returns what it decided together with the notes and the earlier decisions it went by. An explanation follows one offered reading back through the steps that led to it and puts each step into words. No other code may write a sentence about the music or the engine.
+- **One mechanism serves both.** The learner's explanation and the trace are two tellings of the same account.
+- **What it guarantees.** A sentence can only report something that a step decided, for the reading being explained, with the notes that the step read.
+- **What it can't guarantee.** That the engine's own hearing is right. Where the engine believes in a chord that the notes barely support, the explanation says "is heard as", names the notes that sound, and so shows the fault instead of hiding it.
+
+## How explanations are made now
+
+A judge marked at least one sentence untrue in 19 of 20 explanations of readings offered, and in all 10 of readings not offered. The causes of all 84 sentences marked have since been traced.
+
+The learner's text is written by the viewer's code (`viewer/src/wording/`) from the analysis document, and the trace by `crates/harmo-cli/src/explain/trace/`, from events recorded in a second run of the search. Since 24 December most steps that keep or leave out a reading return a reason with the decision. The traces were still often untrue, for five reasons:
+
+1. **The reason names a rule, not what the rule read.** The rule for a minor key's raised sixth finds two notes, E rising to F, and answers only "yes". The trace then attaches the chord that the interpretation happened to hold and says that the chord did it.
+2. **Only keeping and leaving out were covered.** How a key comes into play, is settled or is confirmed changes what an interpretation holds without leaving anything out. Those changes were still reported at the side, by calls beside the code that makes them.
+3. **Facts from all interpretations are put in one heap.** The trace looks up "the latest sign of F major" among everything any interpretation heard, so it may tell an event that the reading explained has no part in. At 50 places, 107 of the 248 signs of a key that it told differ from what the reading's own interpretations heard; 29 are in none of them.
+4. **A name can stand for two things.** `VII7` in D minor names two chords, and a reading can be refused at several points. The refusal told may be another one's.
+5. **The learner's text was left as it was.** It reads a history chosen for the telling, cadences and confirmations that are worked out only for the telling, and the reading held at the end of the piece, which nothing ranks. Some sentences are fixed text computed from nothing. In 9 of 19 explanations, "the listener has held X" names a key that the search didn't hold as established there; no judge noticed.
+
+The branch `true-reasons` corrects most of the cases found, case by case. It also shows that following the reading's own interpretations works. But the events are still told at the side, and a new sentence can go wrong in the same ways.
+
+## The design
+
+### 1. A decision carries what it was made from
+
+A test returns its answer with its **grounds**, never a bare yes or no. Grounds are of two kinds, which are different types in the code:
+
+- **Heard:** a note, with its place. It can only be made by looking the note up in the score.
+- **Held:** something the interpretation believed by then, such as the chord it hears or the key it is in. It is a link to the earlier step that decided that.
+
+A step that changes what an interpretation holds returns the new state with the reason for the change. The fields of the state are private to the module that makes these changes, so other code can't change a key without giving a reason.
+
+The two kinds decide the wording. Only a note that is *heard* may be said to sound. A chord that is *held* "is heard as", followed by those of its notes that sound.
+
+### 2. The account is worked out again by the same code, not recorded
+
+The search is a chain of steps: the interpretations after one slice of music follow from those before it and the notes. The interpretations are already stored. To explain a moment, the engine calls **the same step** on the stored interpretations and reads the reasons it returns, including those for what it left out. If the step doesn't give exactly the interpretations stored, the program reports an error instead of an explanation.
+
+A trial did this for the keys of five pieces, 282,345 interpretations. The replay gave the stored keys for all of them, once the few decisions that the search takes for all interpretations at once were given to it.
+
+So the search keeps no extra reasons, and there is no second recording to fall behind. For each slice it has to store what it now throws away: which keys were settled or given up for all interpretations at once, and how many of those stored carry other answers to an open question.
+
+Keeping the reasons during the search instead would be cheap for keys (1–2% more time). But it would say nothing of the readings left out, which are far more, nor by which of several ways a reason came.
+
+### 3. An explanation follows one way to one reading
+
+The **account** of a reading is the chain of steps from the offer back to where its chord began and its key came into play. It is found by following links, never by searching for an event with the same name.
+
+Several ways nearly always lead to the same reading, since the engine combines interpretations that come to hear the music alike. In the trial, 467 of 512 readings had ways that differ in where or how the key came. So the account needs a rule for what to tell:
+
+- **It tells the notes, not the chord that one way happened to hold.** At the latest event, the ways of 130 readings differed in the chord, but in 123 of those they had read the same notes.
+- **It tells the latest event since which the key has been in play,** and the trace says that there are other ways, and how many.
+- **"Not yet", "no" and "only" are said of all ways.** "Not yet confirmed" needs a fact that covers every way to the reading. One way without a cadence isn't enough.
+
+A reading that isn't offered has an account too: its ways end in steps that left it out. A name that stands for several chords is told as several. Each is told to have failed at its own last step.
+
+### 4. The order is added up from the list that is told
+
+What speaks against a reading is a list of items, each with its notes and amount. The total can only be made by adding up that list. `true-reasons` already does this. The list is made once, when the readings are put in order, and kept with the offer; now it is worked out again for the text.
+
+### 5. A sentence is made only from a fact
+
+Every kind of fact has one form of words for learners and one for developers, written beside the rule in the engine. The compiler asks for both, or for a statement that learners aren't told. A `Sentence` can be made in no other way, and the notes it names are those of the fact, which the viewer highlights.
+
+The analysis document carries the forms once, and for each sentence the number of its form with the notes, places and names to put in. The viewer only fills them in, and its own code for wording explanations goes. So does the need for Node.js in `harmo explain`.
+
+Words that compare are facts as well. "Later" needs an event that has been compared with the moment and comes after it. "First" needs a place in the list offered. The hearing at the end of the piece has no type that an explanation accepts.
+
+### 6. Each sentence can be checked by a machine
+
+A sentence carries its claims in a form a program can read: this note sounds here, this event comes later, these amounts make this total. A test checks the claims in every explanation of every reading offered in `tune` against the score and the offers, with code that shares nothing with the engine's rules.
+
+The grounds are tested too. A rule could still find two notes and report two others. So a test gives each rule only the notes it reported, and checks that it decides the same.
+
+## Explanations and traces are one mechanism
+
+Yes, they can be. Both answer "by which steps did the engine come to this?", and the account is the answer.
+
+| | Explanation for learners | Trace |
+|---|---|---|
+| Account | the same | the same |
+| Steps told | those that tell the readings apart, and how the key came | all |
+| Words | plain, about the music | names rules, sources and interpretations |
+| Readings not offered | not told | told up to the step that left them out |
+
+Only the choice of steps and the words differ. Neither telling can add a fact that the other lacks.
+
+## One explanation, from the decision to the sentence
+
+Beethoven, op. 18 no. 5, finale, m. 225. G♯ rises to A in one voice, and on the A the notes F♯, C♯, A and E sound. At m. 226 the engine offers, among others, `vii°` in A major.
+
+1. **The decision.** B minor is the key held. A rule finds that G♯ rises to A. G♯ is the raised sixth of B minor and also the leading tone of A major, so A major comes into play beside B minor.
+2. **What is printed now.** The rule answers only "yes". The trace attaches a chord that one interpretation held: "At the second half of beat 2 in m. 225 …, **the C♯ minor triad** uses the minor key's raised sixth as the leading tone of the key on its lowered seventh". C♯, E and G♯ never sound together there. The decision has a good reason, and the sentence gives another.
+3. **With the design.** The rule returns the two notes it found and a link to the step that made B minor the key held. The engine makes the new state from that answer, so it can't have the one without the other.
+4. **The account.** `vii°` in A leads back, through the interpretations that give it, to the step that brought in A major. That step holds the two notes.
+5. **The sentences.** For learners: "In m. 225 G♯ rises to A. G♯ is the raised sixth of B minor, but it is also the leading tone of A major, so the music can now be heard in A major too." In the trace: "m. 225, second half of beat 2: A major comes into play beside B minor, as G♯4 rises to A4 (KPA pp. 55, 300). Some ways to this reading had A major in play before."
+
+No chord is in the rule's answer, so no sentence can name one.
+
+## What it guarantees and what it doesn't
+
+**Guaranteed by how the code is built:**
+
+- Each sentence reports something that a step decided on a way to the reading explained, or left out on a way to one not offered.
+- A note said to sound does sound, at the place given.
+- The amounts told make up the total that put the readings in order.
+- Nothing is told from the hearing at the end of the piece, from another reading, or from a computation made only for the telling.
+- When a rule changes, its explanation changes with it. A rule without words doesn't compile.
+
+**Not guaranteed:**
+
+- **That the hearing is right.** The engine lets a chord bring in a key when only some of its notes sound. Told truthfully, the latest event behind 186 of 312 readings names a chord with a silent note, whichever way is told; for 117 it is the root or third. These are faults of the engine, to be mended in its rules. The explanations will show them, and they can be counted.
+- **That the words fit the fact.** The compiler can't read English. "Within two beats" was said of a rule that stops just short of two beats. There are far fewer forms than sentences, so each can be judged once, on examples, when it is written.
+- **That the most useful thing is told.** Which steps a learner is told is a choice.
+
+## The check against the untrue sentences
+
+| | Sentences | Still possible? |
+|---|---|---|
+| Told from another interpretation, the end of the piece, a separate computation or nothing; wrong place, name or refusal; amounts that don't add up | 62 | No |
+| The engine holds a chord or cadence that the notes barely support | 15 | The false wording, no. The true sentence would still say something odd: "F sounds alone, heard as part of G♯–B–D–F" |
+| The fact was right and the words were loose: "fits best", "the chord heard here", "one step from the tonic", "within two beats" | 6 | Yes, if a form is badly written |
+| The judge was mistaken | 1 | It was true, and stays |
+| **All** | **84** | |
+
+Of 13 further cases found since, 5 would be impossible. In the other 8 the notes would be placed correctly, but the engine's own hearing is doubtful; three of them are cadences that it offers where the notes don't make one.
+
+This is a check on paper: it applies the design's rules to the cause found for each sentence.
+
+## What it costs
+
+- **Time in the search:** to be measured at each step. Finding notes instead of answering "yes" is little work, and keeping all key events took 1–2% more time in the trial.
+- **Time to explain:** replaying the keys of a whole piece took 0.2–1.7 s, where the search took 0.5–2.5 s. Chords and refusals come on top and weren't tried; the search's own time is a fair guess for all of it. `harmo explain` now runs the search twice, and would run it once and replay only the measures it needs. `harmo view` would take longer, since it explains every moment.
+- **Memory:** a few bytes for each slice.
+- **The analysis document:** readings offered are 82–86% of it now (22 MB for 306 bars), half of that the data on the order. The forms should make it no larger; this has to be measured before the wording moves.
+- **Code:** every rule that decides something has to return its grounds. That is the bulk of the work, and it touches most of `rules/` and `memory/key/play.rs`.
+
+**It would replace:**
+
+| Code | Lines |
+|---|---|
+| The viewer's wording of explanations, with its Node.js program | about 2,200, and 1,200 of tests |
+| The trace's own wording and choice of events (`explain/trace/steps.rs`) | 2,344 |
+| The recording during the search (`listener/trace.rs`, `trace/record.rs`) | 968 |
+| The history told, what it remembered, and the changes of hearing (`offers/told.rs`, `output/remembered.rs`, `output/revision.rs`) | 669, and parts of `memory/key.rs` |
+
+The new forms and accounts take some of this back, how much isn't known. The search's other observers (`watch`, `fires` and the censuses) could later read the same steps.
+
+## Building it in steps
+
+Each step is a branch of its own, leaves every reading and its order unchanged, and is judged by the untrue sentences in a fresh blind sample.
+
+1. **Merge `true-reasons` first,** once its readings and order have been compared on all of `tune`. It mends most cases found, and its list of amounts is kept.
+2. **Keys.** The rules for keys return their grounds, the search stores the decisions taken for all interpretations, and the trace tells keys from the replay. The machine check of the notes said to sound starts here. This step tests the whole idea where most faults of the trace are. If the replay doesn't match or costs too much, stop here.
+3. **Chords and refusals.** The trace tells everything from the account. The recording and the second search go.
+4. **The learner's key and cadences** come from the account, and the history made for the telling goes.
+5. **The order's list** is kept with the offer instead of being worked out again.
+6. **The wording** moves beside the rules, and the viewer fills in the forms.
+
+Mending the engine's hearing is separate work: first of all the applied chords that bring in a key with neither root nor third sounding.
