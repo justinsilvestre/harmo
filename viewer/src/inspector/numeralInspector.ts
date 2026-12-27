@@ -72,7 +72,7 @@ function atTheTimeSection(context: InspectorContext, segment: Segment): HTMLElem
     el(
       "p",
       "",
-      `${capitalized(lag)} after this chord began, the reading ranked first is ${readingInKey(before)}. The main line, one hearing of the whole piece, has ${readingInKey(segment.reading)}.`,
+      `${capitalized(lag)} after this chord began, the reading ranked first is ${readingInKey(before)}. The main line, the reading ranked first two bars later, has ${readingInKey(segment.reading)}.`,
     ),
   ]);
 }

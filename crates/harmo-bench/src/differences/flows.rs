@@ -1,5 +1,5 @@
 //! Tallies what later listening corrects and what it spoils: frames by whether the reading held at
-//! the moment (the reading ranked first at the time) and the reading ranked first at the end are right, counting as right
+//! the moment (the reading ranked first at the time) and the main line are right, counting as right
 //! first the expert's own label and then also a label written differently,
 //! with the spoiled frames split by the first-ranked reading's error and the corrected ones by the moment's.
 //! It is report-only: no check uses it.
@@ -29,11 +29,11 @@ pub struct Flows {
 pub struct FlowTally {
     pub right: Flows,
     pub written_differently: Flows,
-    /// Spoiled frames, counting only the expert's own label as right, by the error kind of the reading ranked first at the end.
+    /// Spoiled frames, counting only the expert's own label as right, by the error kind of the main line.
     pub spoiled_kinds: BTreeMap<String, u64>,
     /// Corrected frames, counting only the expert's own label as right, by the error kind of the reading held at the moment.
     pub corrected_kinds: BTreeMap<String, u64>,
-    /// Spoiled frames, counting only the expert's own label as right, by how the reading ranked first at the end differs (see `flow_shape`).
+    /// Spoiled frames, counting only the expert's own label as right, by how the main line differs (see `flow_shape`).
     pub spoiled_shapes: BTreeMap<String, u64>,
     /// Corrected frames, counting only the expert's own label as right, by how the reading held at the moment differs.
     pub corrected_shapes: BTreeMap<String, u64>,

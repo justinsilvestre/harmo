@@ -31,12 +31,12 @@ pub struct OfferedEvent<T> {
     /// Interpretive where some reading offered at the moment does not hear it, so that the readings offered there
     /// differ on it; Determined where every one does.
     pub status: Status,
-    /// Whether the reading ranked first at the end has it too, which only a view of the whole piece may read.
+    /// Whether the main line has it too, which only a view of the whole piece may read.
     pub in_top: bool,
 }
 
 /// Lists, moment by moment, the events that `events_of` finds in each offered reading, each marked with whether
-/// `is_top` finds it in the reading ranked first at the end. An event that several readings hear at one moment,
+/// `is_top` finds it in the main line. An event that several readings hear at one moment,
 /// as `is_same` tells, is listed once, as the first of them has it.
 pub fn offered_events<T: Clone>(
     moments: &[OfferedMoment],

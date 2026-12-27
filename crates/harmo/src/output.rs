@@ -10,6 +10,5 @@ pub mod offered;
 pub mod offers;
 pub mod phrases;
 pub mod remembered;
-pub mod revision;
 pub mod slices;
 pub mod tonicizations;

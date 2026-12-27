@@ -36,7 +36,7 @@ export function readingStatusSentence(document: AnalysisDocument, segment: Segme
 
 /** Says how an offered reading that is not ranked first relates to the one that is. */
 export function otherReadingSentence(segment: Segment): string {
-  return `This is one of the other Roman-numeral readings offered here; the main line, one hearing of the whole piece, has ${readingInKey(segment.reading)}.`;
+  return `This is one of the other Roman-numeral readings offered here; the main line, the reading ranked first two bars later, has ${readingInKey(segment.reading)}.`;
 }
 
 /** Says whether a cadence is settled, and if not, how else its arrival may be heard. */

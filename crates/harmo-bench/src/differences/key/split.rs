@@ -16,7 +16,7 @@ pub enum KeySplitKind {
     Applied,
     /// The same tonic in the other mode.
     Parallel,
-    /// The frame lies in a key area of the reading ranked first at the end in which its tonic is never labelled.
+    /// The frame lies in a key area of the main line in which its tonic is never labelled.
     NoFooting,
     RestSameChord,
     RestChordDiffers,

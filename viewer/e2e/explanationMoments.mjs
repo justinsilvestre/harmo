@@ -18,13 +18,13 @@ const chorale = (number) =>
   `early-choral-bach-johann-sebastian-chorales-${String(number).padStart(3, "0")}`;
 /** Each moment's piece and the time it explains, in quarter notes. */
 const MOMENTS = {
-  k545: { piece: K545, time: 57 },
-  chorale003: { piece: chorale(3), time: 10 },
+  k545: { piece: K545, time: 52.5 },
+  chorale003: { piece: chorale(3), time: 9.5 },
   chorale007: { piece: chorale(7), time: 106 },
   pivot: { piece: chorale(10), time: 32 },
   suspension: { piece: chorale(25), time: 21 },
-  applied: { piece: chorale(12), time: 17 },
-  change: { piece: K545, time: 52 },
+  applied: { piece: chorale(12), time: 16 },
+  change: { piece: K545, time: 48.25 },
 };
 
 const args = process.argv.slice(2);
@@ -114,7 +114,6 @@ function moment(document, time, previous) {
     end: span.end,
     measure: span.measure,
     reading: span.reading,
-    revisions: span.revisions ?? [],
   };
   const last = Math.max(0, ...slicesNamed({ offers, segment }));
   const slices = document.slices.slice(0, last + 1);

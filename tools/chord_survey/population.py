@@ -3,7 +3,7 @@
 usage: uv run tools/chord_survey/population.py WORK_DIR
 
 For each piece it runs `harmo view --expert` and writes WORK_DIR/pieces/PIECE.json with the
-segments of the reading ranked first at the end, each with the readings offered for it, the experts' labels
+segments of the main line, each with the readings offered for it, the experts' labels
 with the differences the page marks, and the notes. The offered readings are kept without their traces.
 """
 

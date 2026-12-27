@@ -74,10 +74,10 @@ pub struct SetRecord {
     /// Older runs lack it.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub key_status: Option<KeyStatusCounts>,
-    /// The practical verdicts on the reading ranked first at the end and on the reading at the time. Older runs lack them.
+    /// The practical verdicts on the main line and on the reading at the time. Older runs lack them.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub practical: Option<PracticalCounts>,
-    /// The low and high ends of the 95% interval of each practical category's share of the reading ranked first at the end,
+    /// The low and high ends of the 95% interval of each practical category's share of the main line,
     /// in percent, from resampling the set's pieces. Older runs lack them.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub practical_intervals: Option<Vec<(f64, f64)>>,
@@ -365,7 +365,7 @@ pub fn print_timing(results: &[PieceResult]) {
 }
 
 /// Prints, for each set, the share of the music where a relation on the whole label decides the verdict on the
-/// reading ranked first at the end, by the relation.
+/// main line, by the relation.
 pub fn print_equivalence_credits(sets: &[SetRecord]) {
     let names: Vec<&str> = EQUIVALENCES.iter().map(|e| e.name()).collect();
     println!("\n{:<28} {}{:>13}", "by whole-label relation (%)", header(&names), "total");

@@ -26,7 +26,6 @@ const DROPPED = new Set([
   "findings",
   "remembered",
   "following",
-  "revisions",
   "keys",
   "secondary",
   "category",

@@ -1,19 +1,20 @@
 //! End-to-end tests that the analysis document offers each span the readings the bench offers.
 
 use crate::common::{Analyzed, analyze_fixture};
-use harmo::engine::path::settled_segments;
 use harmo::heard::Heard;
 use harmo::offers::layer::ChordName;
 use harmo::offers::layer::heard::layer_offers_at;
+use harmo::offers::main_line::main_line;
 use harmo::offers::offer::pool::{Futures, OfferPool};
 use harmo::offers::offered::holders::offered_from;
 use harmo::output::analysis::{SegmentOutput, Status};
 use harmo::output::offers::JointOfferOutput;
 use harmo::pitch::tpc_name;
 
-/// The first slice of each span of the hypothesis ranked first at the end.
+/// The first slice of each span of the main line.
 fn span_starts(analyzed: &Analyzed) -> Vec<usize> {
-    settled_segments(&analyzed.analysis, &analyzed.slices).iter().map(|s| s.slices.0).collect()
+    let line = main_line(&analyzed.analysis, &analyzed.slices, &analyzed.config);
+    line.iter().map(|chord| chord.span.slices.0).collect()
 }
 
 #[test]

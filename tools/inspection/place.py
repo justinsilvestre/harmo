@@ -4,9 +4,9 @@ usage: uv run tools/inspection/place.py [--no-engine] WORK_DIR PIECE_ID TIME [BE
 
 TIME is in quarter notes from the start of the piece, as `harmo inspect` prints it; BEFORE and
 AFTER (5 and 8 by default) set the stretch shown around it. It prints, for that stretch:
-- each analyst's labels beside the reading ranked first at the end, as `harmo inspect` gives them;
+- each analyst's labels beside the main line, as `harmo inspect` gives them;
 - at each onset, the notes struck there and the notes still sounding, from the lowest up;
-- the spans of the reading ranked first at the end, each with the readings offered there and the rival key if the key is open;
+- the spans of the main line, each with the readings offered there and the rival key if the key is open;
 - what the listener held for TIME after each slice at which that changed;
 - for the readings offered at TIME, the rules that separate each from the first.
 
@@ -54,7 +54,7 @@ def print_notes(pieces, pid, low, high):
 
 
 def print_spans(document, low, high):
-    print("--- spans of the reading ranked first at the end, with the readings offered and the rival key")
+    print("--- spans of the main line, with the readings offered and the rival key")
     for span in document["segments"]:
         if span["end"] <= low or span["start"] > high:
             continue

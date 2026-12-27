@@ -1,5 +1,5 @@
 //! How often the key and the chord change, for the main analyst,
-//! for the readings held at the moment and for the reading ranked first at the end traced back from the end.
+//! for the readings held at the moment and for the main line.
 //!
 //! Only frames that the main analyst labels count, and a change is counted
 //! between two consecutive such frames that both have a value and differ.
@@ -9,10 +9,7 @@ pub mod kinds;
 
 use super::committed_key_counts::KeyAtTime;
 use super::key_status::counts::settled_key_changes;
-use super::runner::{BenchPiece, EvalConfig, slice_values_by_frame};
-use harmo::engine::history::chord_reading_at;
-use harmo::engine::search::Analysis;
-use harmo::heard::lagged_slice;
+use super::runner::BenchPiece;
 use harmo::offers::key_status::KeyStatus;
 use harmo::offers::layer::ChordName;
 use harmo::theory::label::Label;
@@ -31,10 +28,9 @@ pub struct Changes {
 pub struct Stability {
     pub bars: u64,
     pub expert: Changes,
-    /// The in-the-moment readings: the key of the first state held
-    /// a short time later (see `EvalConfig::offer_lag`), and the chord it reads.
+    /// The in-the-moment readings: the first reading offered a short time later (see `EvalConfig::offer_lag`).
     pub now: Changes,
-    /// The reading ranked first at the end, traced back from the hypothesis ranked first at the end.
+    /// The main line.
     pub top: Changes,
     /// The changes of the in-the-moment key, by kind.
     #[serde(default)]
@@ -74,21 +70,13 @@ impl Stability {
 }
 
 /// Counts the changes of one piece.
-pub fn stability(
-    analysis: &Analysis,
-    piece: &BenchPiece,
-    sources: &StabilitySources,
-    config: &EvalConfig,
-) -> Stability {
-    let now_chords = now_chord_frames(analysis, piece, sources.expert.len(), config);
-    let now_chords = now_chords.iter().zip(sources.expert).map(|(chord, expert)| expert.and(*chord));
-    let now = label_changes(sources.expert, sources.now);
+pub fn stability(piece: &BenchPiece, sources: &StabilitySources) -> Stability {
     Stability {
         bars: piece.measures.len() as u64,
         expert: label_changes(sources.expert, sources.expert),
-        now: Changes { chord: count_changes(now_chords), ..now },
+        now: label_changes(sources.expert, sources.now),
         top: label_changes(sources.expert, sources.top),
-        now_key: now_key_changes(analysis, piece, (sources.expert, sources.now), config),
+        now_key: now_key_changes(sources.expert, sources.now),
         settled_key: settled_key_changes(sources.expert, sources.now, sources.key_status),
         committed_key: KeyAtTime::default(),
     }
@@ -101,26 +89,6 @@ fn label_changes(expert: &[Option<Label>], frames: &[Option<Label>]) -> Changes 
         key: count_changes(labeled.iter().map(|l| l.map(|l| l.key))),
         chord: count_changes(labeled.iter().map(|l| l.as_ref().map(ChordName::of))),
     }
-}
-
-/// Returns, for each frame, the chord that the best chord hypothesis of the beam
-/// a short time later gives its slice.
-fn now_chord_frames(
-    analysis: &Analysis,
-    piece: &BenchPiece,
-    count: usize,
-    config: &EvalConfig,
-) -> Vec<Option<ChordName>> {
-    let slices = &piece.slices;
-    let at_slice = |at: usize| {
-        let best =
-            analysis.layers.chord.ranking(lagged_slice(slices, at, config.offers.offer_lag))?.first()?;
-        let reading = chord_reading_at(analysis, best, at)?;
-        let (root, quality) = (reading.chord.root, reading.chord.quality);
-        Some(ChordName { root, quality, inversion: reading.chord.inversion(reading.bass) })
-    };
-    let per_slice: Vec<Option<ChordName>> = (0..slices.len()).map(at_slice).collect();
-    slice_values_by_frame(slices, count, &per_slice)
 }
 
 /// Counts the consecutive pairs of values that are both present and differ.

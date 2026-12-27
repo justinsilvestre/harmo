@@ -1,5 +1,5 @@
-//! Finds the chords that the main analyst hears and the reading ranked first at the end does not:
-//! the analyst changes root, the reading ranked first at the end keeps its own root through the change,
+//! Finds the chords that the main analyst hears and the main line does not:
+//! the analyst changes root, the main line keeps its own root through the change,
 //! and so reads a wrong root under the analyst's new chord.
 //!
 //! This is a tag that cuts across the error kinds: a frame under a missed chord keeps its own kind
@@ -16,14 +16,14 @@ use harmo::theory::label::Label;
 /// for the chord to count as heard: a sixteenth note.
 pub const ONSET_REACH: f64 = 0.25;
 
-/// A chord of the main analyst that the reading ranked first at the end does not hear.
+/// A chord of the main analyst that the main line does not hear.
 #[derive(Clone, Debug, PartialEq)]
 pub struct MissedChord {
     /// The frame at which the analyst's root changes.
     pub onset: usize,
     /// One past the last frame before the analyst's next root change or unlabeled frame.
     pub end: usize,
-    /// The frames of the chord where the analysts agree and the reading ranked first at the end has another root.
+    /// The frames of the chord where the analysts agree and the main line has another root.
     pub frames: Vec<usize>,
 }
 

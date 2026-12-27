@@ -19,7 +19,7 @@ fn every_slice_has_a_moment() {
 }
 
 #[test]
-fn the_last_moment_rebuilds_the_spans_of_the_top_reading() {
+fn the_last_moment_rebuilds_the_spans_of_the_main_line() {
     let document = fixture_document("cadence");
     let span = |s: &Value| json!({"start": s["start"], "end": s["end"], "reading": s["reading"]});
     let spans: Vec<Value> = list(&document, "segments").iter().map(span).collect();
@@ -71,7 +71,7 @@ fn the_first_reading_offered_gives_each_span_its_leading_key() {
 }
 
 #[test]
-fn the_cadences_held_at_the_last_moment_are_those_of_the_top_reading() {
+fn the_cadences_held_at_the_last_moment_are_those_of_the_main_line() {
     let document = fixture_document("cadence");
     let place = |c: &&Value| json!([c["kind"], c["key"], c["slice"]]);
     let held: Vec<Value> = held_at_last_moment(&document, "cadences").iter().map(place).collect();

@@ -15,7 +15,7 @@ use harmo::theory::label::Label;
 use harmo::theory::label::matching::is_exact_match;
 use std::collections::BTreeMap;
 
-/// A disagreement frame: its class, the two analysts' labels and the reading ranked first at the end.
+/// A disagreement frame: its class, the two analysts' labels and the main line.
 type DisagreementFrame = (DisagreementClass, Label, Label, Option<Label>);
 
 /// The readings offered at each frame: the joint list of whole readings, and the readings offered by layer.

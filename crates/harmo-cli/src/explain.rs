@@ -6,7 +6,8 @@ pub mod trace;
 
 use crate::analyze::{ScoreSearch, search_score};
 use crate::args::Args;
-use harmo::engine::path::{SegmentReading, segment_covering, settled_segments};
+use harmo::engine::path::{SegmentReading, segment_covering};
+use harmo::offers::main_line::{LineChord, main_line};
 use harmo::output::analysis::AnalysisOutput;
 use harmo::output::analysis::{ReadingOutput, segment_document};
 use harmo::output::offers::JointOfferOutput;
@@ -143,17 +144,18 @@ pub fn run(args: &Args) -> Result<(), String> {
     Ok(())
 }
 
-/// Returns the span that holds slice `at` and its place among the document's spans: the span of the main line, or, where that interpretation began after the moment, as the engine's may after every
-/// interpretation held was ruled out, the span of the first interpretation held after the moment's slice, added to the
-/// document.
+/// Returns the span that holds slice `at` and its place among the document's spans: the span of the main line, or, where the
+/// line begins after the moment since nothing is offered there, the span of the first interpretation held after the moment's
+/// slice, added to the document.
 fn covering_segment(
     search: &ScoreSearch,
     (score, document): (&harmo::score::model::Score, &mut AnalysisOutput),
     at: usize,
 ) -> Option<(usize, SegmentReading)> {
-    let settled = settled_segments(&search.analysis, &search.slices);
-    if let Some(index) = settled.iter().position(|s| s.slices.0 <= at && at < s.slices.1) {
-        return Some((index, settled[index].clone()));
+    let line = main_line(&search.analysis, &search.slices, &search.config.offers);
+    let covers = |chord: &LineChord| chord.span.slices.0 <= at && at < chord.span.slices.1;
+    if let Some(index) = line.iter().position(covers) {
+        return Some((index, line[index].span.clone()));
     }
     let first = search.analysis.layers.key.ranking(at)?.first()?;
     let held = segment_covering(&search.analysis, &search.slices, first, at)?;
@@ -245,7 +247,7 @@ mod tests {
     fn a_reading_named_with_its_flat_as_a_minus_sign_is_the_one_offered_with_a_b() {
         let score = read_score(Path::new("../../tests/fixtures/cadence.musicxml")).unwrap();
         let search = search_score(&Args::parse(std::iter::empty()), &score).unwrap();
-        let default = settled_segments(&search.analysis, &search.slices)[0].label;
+        let default = main_line(&search.analysis, &search.slices, &search.config.offers)[0].span.label;
         assert_eq!(as_written("I64 in E-", default, &search), "I64 in Eb");
     }
 }

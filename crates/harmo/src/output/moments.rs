@@ -1,22 +1,21 @@
 //! The moments of the analysis document: the reading that the listener held after each slice,
-//! given as its changes from the reading held after the slice before.
+//! given as its changes from the line after the slice before.
 
 use super::analysis::{ReadingOutput, reading_output};
 use crate::engine::path::SegmentReading;
-use crate::engine::search::Analysis;
-use crate::heard::Heard;
+use crate::offers::main_line::{MainLine, spans_of};
 use crate::score::slicing::Slice;
 use serde::Serialize;
 
-/// The reading held after one slice: the segments of the best hypothesis of the beam,
-/// from the first that the reading held after the slice before does not have.
+/// The main line after one slice: its segments,
+/// from the first that the line after the slice before does not have.
 /// The earlier segments are those of that reading which begin before the first one listed.
 #[derive(Serialize)]
 pub struct MomentOutput {
     pub segments: Vec<HeldSegmentOutput>,
 }
 
-/// A segment of the reading held at a moment.
+/// A segment of the main line at a moment.
 #[derive(Serialize, Clone, PartialEq, Debug)]
 pub struct HeldSegmentOutput {
     pub start: f64,
@@ -24,17 +23,15 @@ pub struct HeldSegmentOutput {
     pub reading: ReadingOutput,
 }
 
-/// Describes the reading held after each slice, in order.
-pub fn moments_output(analysis: &Analysis, slices: &[Slice]) -> Vec<MomentOutput> {
+/// Describes the main line as it stood after each slice, in order.
+pub fn moments_output(line: &MainLine, slices: &[Slice]) -> Vec<MomentOutput> {
     let mut held: Vec<SegmentReading> = Vec::new();
-    let moments = Heard::moments(analysis, slices, 0.0);
-    moments.map(|heard| moment_output(&heard, &mut held)).collect()
+    (0..slices.len()).map(|at| moment_output(spans_of(&line.after(at)), &mut held)).collect()
 }
 
-/// Describes the reading held after the slice heard now, given the reading held after the slice before,
+/// Describes the main line after the slice heard now, given the line after the slice before,
 /// which it then replaces.
-fn moment_output(heard: &Heard, held: &mut Vec<SegmentReading>) -> MomentOutput {
-    let segments = heard.held_reading();
+fn moment_output(segments: Vec<SegmentReading>, held: &mut Vec<SegmentReading>) -> MomentOutput {
     let kept = shared_segments(held, &segments);
     let moment = MomentOutput { segments: segments[kept..].iter().map(held_segment).collect() };
     *held = segments;

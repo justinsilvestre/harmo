@@ -50,9 +50,7 @@ pub fn print_report(sets: &[SetDifferences]) {
 }
 
 fn print_overview(sets: &[SetDifferences]) {
-    println!(
-        "\nframes lost, by group (% of frames; right: the reading ranked first at the end is the main expert's label)"
-    );
+    println!("\nframes lost, by group (% of frames; right: the main line is the main expert's label)");
     let columns: String = GROUPS.iter().map(|(_, short)| format!("{short:>15}")).collect();
     println!("{:<28} {:>8} {:>6} {:>28}{columns}", "set", "frames", "right", "right or written differently");
     for set in sets {

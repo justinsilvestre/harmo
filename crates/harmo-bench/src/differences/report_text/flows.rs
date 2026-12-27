@@ -1,5 +1,5 @@
 //! Prints what later listening corrects and spoils on each set: the reading held at the moment
-//! against the reading ranked first at the end, and the kinds of the frames that change between them.
+//! against the main line, and the kinds of the frames that change between them.
 
 use crate::differences::flows::{FlowTally, Flows};
 use crate::differences::report_text::percent;
@@ -12,9 +12,7 @@ const KIND_LIMIT: usize = 10;
 /// Prints the four flows for every set, counting as correct the main expert's label (right), and that label or one
 /// written differently from it.
 pub fn print_flows_overview(sets: &[SetDifferences]) {
-    println!(
-        "\nthe reading ranked first at the moment against the reading ranked first at the end (% of frames)"
-    );
+    println!("\nthe reading ranked first at the moment against the main line (% of frames)");
     let header = format!("{:>8} {:>8} {:>8} {:>8}", "both", "correct", "spoil", "neither");
     println!("{:<28} {:<28} {header}", "set", "counted as correct");
     for set in sets {

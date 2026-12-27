@@ -2,7 +2,7 @@
 
 usage: uv run tools/chord_survey/sample.py WORK_DIR > places.json
 
-A run is a stretch of frames of chord error with one pair of labels, where the reading ranked first at the end
+A run is a stretch of frames of chord error with one pair of labels, where the main line
 is unexplained against the main analyst and no acceptable reading is offered (see `survey.py`).
 It draws 24 runs at random, with a chance proportional to their length and a fixed number from each
 collection, and a moment within each; then, for each kind of difference, the longest run in each of

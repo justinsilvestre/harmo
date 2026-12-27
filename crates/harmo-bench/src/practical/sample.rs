@@ -125,7 +125,7 @@ pub fn places_at(
         if wanted.is_empty() {
             return vec![];
         }
-        let top = top_frames(&analyze(&piece.slices, rules, &config.offers.engine), piece);
+        let top = top_frames(&analyze(&piece.slices, rules, &config.offers.engine), piece, &config.offers);
         let kinds = PieceExperts::new(piece, config).kinds_of(&top);
         let judged = |&(order, moment): &(usize, &Moment)| {
             let frame = (moment.time / FRAME).round() as usize;
@@ -244,7 +244,7 @@ fn candidates(
     only: Option<&str>,
 ) -> PieceCandidates {
     let analysis = analyze(&piece.slices, rules, &config.offers.engine);
-    let top = top_frames(&analysis, piece);
+    let top = top_frames(&analysis, piece, &config.offers);
     match draw {
         Draw::Alternatives => alternatives(piece, index, (&analysis, top.len()), (config, seed), only),
         Draw::Trials => trials::trials(piece, index, (&analysis, top.len()), (config, seed)),

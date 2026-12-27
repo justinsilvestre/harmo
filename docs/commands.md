@@ -25,7 +25,7 @@ cargo build --release
 
 `--help` or `-h` on any command prints the usage text, which lists each command with its options.
 
-Terms used below. A **slice** is a stretch of the score in which the set of sounding notes does not change. The **listener** is the model that holds interpretations of the music heard so far; see [search.md](search.md) and [engine.md](engine.md). The **readings offered** at a moment are the readings that the listener's states give for it, in a fixed order that names no preference ([search.md](search.md)). The **main line** is one interpretation of the whole piece: of those held after the last slice, the one stored first, traced back through the piece. The order in which they are stored expresses no preference, so the main line is one way of hearing the piece, not the likeliest, and its reading of a chord is often not the one ranked first among the readings offered there, or not offered there at all. The **checks** decide whether a change is kept ([measures.md](measures.md#keeping-a-change)).
+Terms used below. A **slice** is a stretch of the score in which the set of sounding notes does not change. The **listener** is the model that holds interpretations of the music heard so far; see [search.md](search.md) and [engine.md](engine.md). The **readings offered** at a moment are the readings that the listener's states give for it, in a fixed order that names no preference ([search.md](search.md)). The **main line** gives each moment one reading: the one ranked first among those offered two bars later (`settled_lag`). It isn't the one correct analysis, only the likeliest reading at each place by the comparisons, and its readings at two places may come from different interpretations of the piece ([search.md](search.md)). The **checks** decide whether a change is kept ([measures.md](measures.md#keeping-a-change)).
 
 ## Options and settings
 
@@ -74,12 +74,13 @@ harmo analyze SCORE [--json]
 
 `SCORE` is a MusicXML or compressed MusicXML file. It takes the options and settings above.
 
-**Span lines.** Each line gives the measure, the start in quarter notes, the key and Roman numeral of the main line, a `?` where the span is open to interpretation (more than one reading is offered for its first slice), and up to three other readings offered for the span at the time, from the states `offer_lag` quarter notes after it begins, as `KEY: FIGURE`. After `once settled:` come the readings offered at `settled_lag`, or `none` where only the span's own reading is left. `(at the beat)` marks a reading that is the chord as sounding at the beat; `(named by the notes)` marks a chord or key that the notes support, named otherwise than its holder names it. To see which reading is ranked first at a place, use [`harmo explain`](#explain) or [`harmo table`](#table). From Mozart's K. 279/i:
+**Span lines.** Each line gives the measure, the start in quarter notes, the key and Roman numeral of the main line, a `?` where the span is open to interpretation (more than one reading is offered for its first slice), and up to three other readings offered for the span at the time, from the states `offer_lag` quarter notes after it begins, as `KEY: FIGURE`. After `once settled:` come the readings offered at `settled_lag`, or `none` where only the span's own reading is left. `(at the beat)` marks a reading that is the chord as sounding at the beat; `(named by the notes)` marks a chord or key that the notes support, named otherwise than its holder names it. From Mozart's K. 279/i:
 
 ```
-m1        0.00  C    I         ? C: I7, G: IV, G: IV7; once settled: C: I7
+m1        0.00  C    I         ? G: IV, e: VI, a: III; once settled: C: I7
             key open, common chord: I in C, or IV in G (since m1)
-m2        4.00  C    V2        ? C: IV, C: ii65, C: viio64; once settled: C: IV, C: ii65, C: viio64
+m1        3.75  C    I6        ? C: V2, C: iii, C: ii6
+m2        4.00  C    ii6       ? C: ii65, C: IV, C: viio64
 ```
 
 Where the readings offered for a span hold more than one key, an indented line says how the two relate and where they part.
@@ -95,16 +96,15 @@ Where the readings offered for a span hold more than one key, an indented line s
 | `segments` | The spans of the main line (below). |
 | `cadences`, `phrases`, `key_changes`, `tonicizations` | Events (below). |
 | `slices` | Each slice's `start`, `end` (quarter notes) and `measure`, and `given_slice`, the last slice that must have been heard before what is read from the states held after this slice can be given: the entries of `moments`, the runs of slices in the `held` lists, and the places named `heard` among the events. A slice index anywhere in the document is a position in this list. |
-| `moments` | The first interpretation held after each slice (below). |
-| `held_starts` | The readings offered at each place where a segment held at some moment begins and no final span does. |
+| `moments` | The main line as it stood after each slice (below). |
+| `held_starts` | The readings offered at each place where a segment held at some moment begins and no span of the main line does. |
 | `committed_keys` | The key the listener is committed to, as stretches with `slice`, `time`, `measure`, `key`, `leading_key`, `beam_slice`, the slice whose states it is read from, and `given_slice`, the slice that must have been heard before the listener knows of it. It changes only when no state held holds the committed key. |
 
 **`segments`.** Each has `start`, `end`, `measure`, `reading`, `status` (`Interpretive` or `Determined`) and:
 - `offered`, and `settled` (the same at `settled_lag`): `beam_slice`, the slice whose states offer the readings; `given_slice`, the last slice that must have been heard before they can be given, and `given_at`, when it ends in quarter notes; `joint`, the whole readings in offer order, each with its `reading`, its `rank` from 1 (readings that no comparison tells apart share a rank, and their order within it expresses no preference), `preferred` where it is [preferred](design/preferred-readings.md) (the `rule` that decided it, and the reason in a few words, `short`, and in a sentence, `says`; a reading without it is possible, which doesn't mean wrong), `order` (what each comparison found in it), the `findings` of the rules that report findings (`rule`, `kind`, `slice`, notes and values) and `remembered` (the key held as the chord arrived, the main keys held since the opening by any interpretation (`opening_keys`), its confirmation, the dominant awaited and the last cadence, all from the reading's likeliest history); and `keys` and `chords`, those offered by layer, each once.
 - `key_status`: `open`, `leading_key`, `leading_reading` and `rival` (the first reading offered in another key, with its `rivalry` and where the interpretations part).
-- `revisions`: each place where the first interpretation held after a slice came round to the main line's reading of the span, having read it otherwise before, with `from`, `to` and the `rules` that found something since.
 
-**Events.** Each of the four event keys has `top` (events of the main line, with `trace`, the rules that decided each and what they `found`), `held` (every event that the reading after some slice has, with its `moments`, runs of slices as first and last index) and `offered` (events that the readings offered at a slice contain, with `heard_by` (each reading offered that hears it, with its `rank` and, where another reading shares that rank, `shares_rank`), `heard`, `status` and `in_top`, which uses later music). Cadences and phrases also have `only_held_at_moment` and `only_in_top`, the events that later music revised.
+**Events.** Each of the four event keys has `top` (events of the main line, with `trace`, the rules that decided each and what they `found`), `held` (every event that the main line has as it stood after some slice, with its `moments`, runs of slices as first and last index) and `offered` (events that the readings offered at a slice contain, with `heard_by` (each reading offered that hears it, with its `rank` and, where another reading shares that rank, `shares_rank`), `heard`, `status` and `in_top`, which uses later music). Cadences and phrases also have `only_held_at_moment` and `only_in_top`, the events that later music revised.
 
 | Key | Main fields of a `top` entry |
 | --- | --- |
@@ -115,7 +115,7 @@ Where the readings offered for a span hold more than one key, an indented line s
 
 A pivot chord has every note in both keys' scales. A tonicization is a run of applied chords, or a stretch written in another key that is entered from one key, left at once for the same key and not confirmed by a cadence. The conditions are `Credit::Pivot` and `Credit::Tonicization` in `crates/harmo-bench/src/equivalence.rs`. They run after the search and change nothing in it.
 
-**`moments`.** One entry for each slice: the segments of the first state held after it, listing only the segments from the first one that differs from the entry before. To rebuild the reading after slice *i*, go through entries 0 to *i* in order; at each, drop the segments that start at or after the start of the first listed segment, then add the listed ones. The last entry gives the main line. Which interpretation comes first after a slice expresses no preference, so a change from one entry to the next need not be a change in what is likeliest.
+**`moments`.** One entry for each slice: the main line as it stood after it, listing only the segments from the first one that differs from the entry before. The line then takes, for each slice before, the reading ranked first two bars after it; where two bars have not been heard, the one ranked first two quarter notes after it; and in the last two quarter notes the chord before for as long as it is offered, or else the reading ranked first. To rebuild the reading after slice *i*, go through entries 0 to *i* in order; at each, drop the segments that start at or after the start of the first listed segment, then add the listed ones. The last entry gives the main line.
 
 ## view
 
@@ -400,7 +400,7 @@ By default `bench` prints a summary: a main table, whose figures judge the readi
 - the second check, with the order figures as well;
 - for the test pieces, how often the reading listed first is exactly the expert's label, beside AugmentedNet's published figure, at the end of the piece and two bars after each moment, with the key alone, the chord alone and any reading offered. Where several readings share the first rank, the share of them that is exact counts, and the last two columns give how often that happens and how often one of them is exact;
 - the listener's figures: `revision window`, changes per bar, `key status at the time`, `committed key at the time`, and `offer delay` (the median delay in quarter notes before the states held offer the expert's own label, which can be [given](engine.md#when-the-readings-can-be-given) only later, and the shares offered within a beat, within a bar and not at all);
-- with `--compare`, the change in these and in `stability`, `verdict ranked first at the end`, `offered verdict`, `alternatives per frame` and `by layer`; some need a previous run that saved the matching counts.
+- with `--compare`, the change in these and in `stability`, `verdict on the main line`, `offered verdict`, `alternatives per frame` and `by layer`; some need a previous run that saved the matching counts.
 
 `HARMO_EXTRA_DECIMALS=N` prints each change and its interval with N more decimals.
 
@@ -412,7 +412,7 @@ By default `bench` prints a summary: a main table, whose figures judge the readi
 
 **Key changes, with `--cadences`** ([measures.md](measures.md#key-changes)), for each split and for each collection of ten pieces or more, each figure with its 95% interval and its change from the run compared with: `labels offered`, and how much of it is there `by chance` and `beyond chance`; the share of the changes offered that `no expert` accounts for, and the share that one hears as `tonicized there`; and the mean `range in quarters`.
 
-Each has a 95% interval from resampling the pieces and, with `--compare`, its change. The same figures follow for the reading ranked first at the time and at the end, with precision, recall and F1.
+Each has a 95% interval from resampling the pieces and, with `--compare`, its change. The same figures follow for the [main line](#analyze) as it stood at each moment and at the end, with precision, recall and F1.
 
 **Saved data and environment.**
 - Each run saves, for each piece, the readings offered at each labelled frame with their verdicts, at the end of the piece (`judged.at_end.lists`) and two bars after each moment (`judged.two_bars.lists`), in runs of consecutive frames with the same list. A frame is a thirty-second note, so frame × 0.125 is the time in quarter notes. Where several labels are options of one reading not yet settled, `options` gives, for each run, the reading each label belongs to. `--frames` writes those of the end of the piece.
@@ -562,7 +562,7 @@ Prints, as JSON, moments for judges of the practical verdicts ([measures.md](mea
 harmo practical-sample [--set NAME]... [--count N] [--seed N] [--trials | --alternatives [--only RULE]] | --at PLACES.json
 ```
 
-By default it draws `--count` frames (default 16) from each verdict group other than right, for the reading ranked first at the end, at most one from a piece in each group. Each has its piece, time, measure, the experts' labels, the label ranked first, its group and the group's share of the music. The draw depends only on the seed (default 1), the piece and the frame.
+By default it draws `--count` frames (default 16) from each verdict group other than right, for the main line, at most one from a piece in each group. Each has its piece, time, measure, the experts' labels, the label ranked first, its group and the group's share of the music. The draw depends only on the seed (default 1), the piece and the frame.
 
 | Option | Meaning |
 | --- | --- |
@@ -603,7 +603,7 @@ It judges the readings offered as `bench` does, so its totals equal the bench's 
 
 | Option | Meaning |
 | --- | --- |
-| `--ranked-first` | Lists instead the differences of the reading ranked first at the end (below). |
+| `--ranked-first` | Lists instead the differences of the main line (below). |
 | `--compare FILE` | Prints, for each set that is not a subset of another, the change from an earlier `differences` run by kind, over the pieces in both: unexplained and acceptable alternatives per moment, acceptable less twice unexplained (the two-to-one rule of [measures.md](measures.md#keeping-a-change)), and the share of moments misordered, each with a 95% interval. |
 | `--json` | Writes everything as JSON. |
 | `--places N` | Up to 24. For each kind where the experts agree, prints N places drawn at random as `PIECE MEASURE.BEAT FRAMES: expert / first reading offered`, ready for `harmo explain`. |
@@ -617,12 +617,12 @@ Each run saves the alternatives of each piece by kind to `runs/differences-TIMES
 
 `--json` gives `best_offered` and `alternatives` for each set.
 
-**`--ranked-first`.** Assigns every frame that the final reading gets wrong to one kind, ranked by frames lost, for each set and its subsets:
+**`--ranked-first`.** Assigns every frame that the main line gets wrong to one kind, ranked by frames lost, for each set and its subsets:
 - **Where the experts agree, or there is one:** key errors by relation (relative, dominant, subdominant, parallel, tonicization against modulation, other), each sustained or brief; then, in the right key, a root a third, fifth or step away, a function (applied or not), a seventh added or missing, or an inversion. Labels the engine cannot produce are counted apart, by reason. A right label shifted by up to a quarter note counts as timing.
-- **Where they disagree:** frames are classified by what the experts differ on (cadential six-four as I64 or V, tonicization against modulation, seventh against triad, and so on). Each class is scored on the layer where its experts differ (key, chord or the joint list): how often the final reading matches either expert, how often both readings are offered, and why a missing reading is missing (`unproducible`, `held` but not offered, or `never` held).
-- **Missed chords:** chords the main expert has that the final reading does not (its root does not change within a sixteenth note of the expert's change of root). This is a tag across the error kinds, not a kind. The report gives their number, frames, lengths, how the frames spread over the kinds, and how often the expert's chord is among the chords offered by layer two quarter notes later, by key correctness and by the metric level of the onset.
+- **Where they disagree:** frames are classified by what the experts differ on (cadential six-four as I64 or V, tonicization against modulation, seventh against triad, and so on). Each class is scored on the layer where its experts differ (key, chord or the joint list): how often the main line matches either expert, how often both readings are offered, and why a missing reading is missing (`unproducible`, `held` but not offered, or `never` held).
+- **Missed chords:** chords the main expert has that the main line does not (its root does not change within a sixteenth note of the expert's change of root). This is a tag across the error kinds, not a kind. The report gives their number, frames, lengths, how the frames spread over the kinds, and how often the expert's chord is among the chords offered by layer two quarter notes later, by key correctness and by the metric level of the onset.
 - **Report-only splits**, each under its own `--json` key: `surface` (whether the notes under the label spell its chord, `crates/harmo-bench/src/surface/fit.rs`), `key_split` (key errors by kind, such as pivot placement or parallel mode), `lines` (stretches in which every sounding note has one spelled pitch class) and `key_onsets` (how soon a note of the new key sounds after each change of key, and whether the new key is offered and taken).
-- **Corrections later:** the shares of frames right in both the reading ranked first at the time and at the end, corrected later, made wrong later and wrong in both, with the error kinds of the made-wrong and corrected frames (`flows` in `--json`).
+- **Corrections later:** the shares of frames right in both the reading ranked first at the time and the main line, corrected later, made wrong later and wrong in both, with the error kinds of the made-wrong and corrected frames (`flows` in `--json`).
 - Chord changes per bar, and the largest wrong spans where the analysts agree.
 
 ## rules

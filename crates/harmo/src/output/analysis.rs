@@ -1,4 +1,4 @@
-//! The analysis document: the favored reading of each chord span, the readings offered for it,
+//! The analysis document: the main line, one reading for each chord span, the readings offered for it,
 //! and the rules behind each reading.
 
 use super::cadences::held::cadences_held_by_slice;
@@ -11,11 +11,10 @@ use super::moments::{MomentOutput, moments_output};
 use super::offered::moments::offered_moments;
 use super::offers::{OfferContext, OfferSettings, OffersOutput, offers_output};
 use super::phrases::{PhrasesOutput, phrases_output};
-use super::revision::{RevisionContext, RevisionOutput, revisions_output};
 use super::slices::{SliceOutput, slices_output};
 use super::tonicizations::{TonicizationsOutput, tonicizations_output};
 use crate::engine::model::Category;
-use crate::engine::path::{SegmentReading, settled_segments};
+use crate::engine::path::SegmentReading;
 use crate::engine::rule::{Citation, Principle, Rule, Topic};
 use crate::engine::ruleset::RuleSet;
 use crate::engine::search::Analysis;
@@ -23,6 +22,7 @@ use crate::heard::Heard;
 use crate::memory::{KINDS, MemoryKind};
 use crate::offers::config::OfferConfig;
 use crate::offers::interpretive_spans::is_interpretive;
+use crate::offers::main_line::MainLine;
 use crate::offers::order::{COMPARISONS, Comparison};
 use crate::offers::preferred::rules::{PREFERENCE_RULES, PreferenceRule};
 use crate::offers::told::CHORD_START;
@@ -42,16 +42,16 @@ pub struct AnalysisOutput {
     pub segments: Vec<SegmentOutput>,
     pub cadences: CadencesOutput,
     pub phrases: PhrasesOutput,
-    /// Where the reading ranked first at the end changes key, each change with its pivot chord or the reason it has none.
+    /// Where the main line changes key, each change with its pivot chord or the reason it has none.
     pub key_changes: KeyChangesOutput,
     /// The stretches that turn toward another key for a moment and are heard within the key around them,
-    /// in the reading ranked first at the end and in the reading held after each slice.
+    /// in the main line and in the main line as it stood after each slice.
     pub tonicizations: TonicizationsOutput,
     /// When each slice sounds. Slice indices elsewhere in the document are positions in this list.
     pub slices: Vec<SliceOutput>,
-    /// The reading held after each slice, one entry per slice.
+    /// The main line as it stood after each slice, one entry per slice.
     pub moments: Vec<MomentOutput>,
-    /// What was offered where a reading held after some slice begins a chord and the reading ranked first at the end does not.
+    /// What was offered where the line as it stood after some slice begins a chord and the main line does not.
     pub held_starts: Vec<HeldStartOutput>,
     /// The key the listener is committed to and the key that leads at the time, over the piece.
     pub committed_keys: Vec<CommittedKeyOutput>,
@@ -101,10 +101,6 @@ pub struct SegmentOutput {
     pub settled: OffersOutput,
     /// Whether the key of the span's first slice is settled or open, from the beam that offers its readings.
     pub key_status: Option<KeyStatusOutput>,
-    /// How the listener came round to hearing the span's chord and key so, where it heard them otherwise
-    /// when the readings were offered.
-    #[serde(skip_serializing_if = "Vec::is_empty")]
-    pub revisions: Vec<RevisionOutput>,
 }
 
 #[derive(Serialize, Clone, PartialEq, Debug)]
@@ -120,7 +116,7 @@ pub struct ReadingOutput {
     pub category: Category,
 }
 
-/// Everything needed to describe one segment of the favored hypothesis.
+/// Everything needed to describe one segment.
 struct Context<'a> {
     score: &'a Score,
     slices: &'a [Slice],
@@ -129,7 +125,7 @@ struct Context<'a> {
     config: &'a OfferConfig,
 }
 
-/// Describes each span of the hypothesis ranked first at the end,
+/// Describes each span of the main line,
 /// offering readings under the offer settings of `config`.
 pub fn build_output(
     score: &Score,
@@ -139,10 +135,10 @@ pub fn build_output(
     config: &OfferConfig,
 ) -> AnalysisOutput {
     let context = Context { score, slices, analysis, rules, config };
-    let top = settled_segments(analysis, slices);
-    let segments = top.iter().map(|s| segment_output(s, &context)).collect();
-    let held_starts = held_start_slices(analysis, slices, &top);
-    let cadence_context = CadenceContext { score, slices, analysis, config };
+    let line = MainLine::of(analysis, slices, config);
+    let segments = line.whole().iter().map(|chord| segment_output(&chord.span, &context)).collect();
+    let held_starts = held_start_slices(&line, slices);
+    let cadence_context = CadenceContext { score, slices, analysis, config, line: &line };
     let cadences_held = cadences_held_by_slice(&cadence_context);
     let offered = offered_moments(&cadence_context);
     AnalysisOutput {
@@ -155,7 +151,7 @@ pub fn build_output(
         key_changes: key_changes_output(&cadence_context, &offered),
         tonicizations: tonicizations_output(&cadence_context, &offered),
         slices: slices_output(score, slices, analysis),
-        moments: moments_output(analysis, slices),
+        moments: moments_output(&line, slices),
         held_starts: held_starts.into_iter().map(|at| held_start_output(at, &context)).collect(),
         committed_keys: committed_keys_output(&CommittedKeyContext { score, slices, analysis, config }),
     }
@@ -185,8 +181,8 @@ fn settled_offers(offer_context: &OfferContext, context: &Context) -> OffersOutp
     offers_output(&OfferContext { heard: &heard, config: &config, ..*offer_context })
 }
 
-/// Returns the document's account of one span, as `build_output` gives each span of the reading ranked first at the
-/// end, for a span of another interpretation.
+/// Returns the document's account of one span, as `build_output` gives each span of the main line, for a span of
+/// another interpretation.
 pub fn segment_document(
     (score, slices): (&Score, &[Slice]),
     (analysis, rules): (&Analysis, &RuleSet),
@@ -203,13 +199,6 @@ fn segment_output(segment: &SegmentReading, context: &Context) -> SegmentOutput 
     let offer_context =
         OfferContext { heard: &heard, score: context.score, rules: context.rules, config: context.config };
     let offered = offers_output(&offer_context);
-    let revision_context = RevisionContext {
-        score: context.score,
-        slices: context.slices,
-        analysis: context.analysis,
-        rules: context.rules,
-    };
-    let revisions = revisions_output(&revision_context, segment, offered.beam_slice);
     let is_open = is_interpretive(context.analysis, context.slices, segment, context.config);
     let measures = &context.score.measures;
     SegmentOutput {
@@ -221,7 +210,6 @@ fn segment_output(segment: &SegmentReading, context: &Context) -> SegmentOutput 
         offered,
         settled: settled_offers(&offer_context, context),
         key_status: key_status_output(&offer_context),
-        revisions,
     }
 }
 

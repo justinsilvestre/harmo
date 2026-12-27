@@ -29,9 +29,10 @@ use harmo::engine::search::audit::properties::{
 use harmo::engine::search::listener::order::Order;
 use harmo::engine::search::{Analysis, analyze};
 use harmo::heard::Heard;
+use harmo::offers::main_line::MainLine;
+use harmo::offers::main_line::events::endings_of;
 use harmo::offers::offered::closure::hear_offered;
 use harmo::offers::offered::holders::offered_at;
-use harmo::readers::phrase::conditions::{ending_slices_now, ending_slices_top};
 use harmo::score::model::Score;
 use harmo::score::slicing::{Slice, slice_score};
 use harmo::theory::label::Label;
@@ -157,14 +158,15 @@ fn no_phrase_ending_needs_a_score() {
         let slices = slice_score(&score);
         let analysis = run(&slices, &Overrides::new());
         let (_, config) = listener_setup();
+        // The order of the readings offered decides which the main line takes, so it is found before scores are forbidden.
+        let line = MainLine::of(&analysis, &slices, &config);
         let heard = std::panic::catch_unwind(|| {
             let _forbidden = harmo::engine::unscored::forbid(true);
             let offered = heard_offered(&analysis, &slices, &score);
-            let now = Heard::moments(&analysis, &slices, config.settled_lag);
             (
                 offered,
-                ending_slices_now(now, config.offer_lag),
-                ending_slices_top(&analysis, &slices, config.offer_lag),
+                line.endings_at_each_moment(&analysis, (config.settled_lag, config.offer_lag)),
+                endings_of(line.whole(), (&analysis, &slices), config.offer_lag),
             )
         });
         if heard.is_err() {

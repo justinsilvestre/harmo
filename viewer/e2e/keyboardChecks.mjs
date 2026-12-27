@@ -50,14 +50,27 @@ function readLandmarks(page) {
     const { segments, cadences, phrases, slices } = analysis;
     const givenAt = (slice) => slices[slices[slice].given_slice ?? slice].start;
     const turns = analysis.tonicizations?.top ?? [];
-    const isWithinTurn = (change) =>
-      turns.some(
+    const isWithinTurn = (change, among = turns) =>
+      among.some(
         (turn) =>
           turn.notation === "brief_key_area" &&
           [change.from, change.to].sort().join() === [turn.home, turn.key].sort().join() &&
           turn.start <= change.time &&
-          change.time <= turn.end,
+          change.time <= (turn.end ?? turn.last),
       );
+    // At the moment a change is first heard, the line may still hear it as the way into a tonicization, which has no pivot box.
+    const heldAt = (events, slice) =>
+      (events?.held ?? []).filter((event) =>
+        event.moments.some(([first, last]) => first <= slice && slice <= last),
+      );
+    const isShownAsTurn = ({ heard, pivot }) => {
+      if (!heard) return false;
+      const asHeard = heldAt(analysis.key_changes, heard.slice).filter(
+        (held) => held.pivot?.time === pivot.time && held.pivot.label === pivot.label,
+      );
+      const turnsThen = heldAt(analysis.tonicizations, heard.slice);
+      return asHeard.some((held) => isWithinTurn(held, turnsThen));
+    };
     const tonicizations = turns.map((turn) => ({
       stop: turn.heard ? givenAt(turn.heard.slice) : turn.start,
       start: turn.start,
@@ -65,7 +78,7 @@ function readLandmarks(page) {
     const allKeyChanges = (analysis.key_changes?.top ?? []).map((change) => ({
       isWithinTurn: isWithinTurn(change),
       stop: change.heard ? givenAt(change.heard.slice) : change.time,
-      pivot: change.pivot ? segments[change.pivot_span].start : null,
+      pivot: change.pivot && !isShownAsTurn(change) ? segments[change.pivot_span].start : null,
       label: change.pivot?.label ?? null,
       agreesWithNumeral:
         !change.pivot ||
@@ -204,7 +217,8 @@ async function inspect(page) {
   const toFirstReading = ["Home"];
   toFirstReading.push(...Array(await slicesBeforeFirstReading(page)).fill("ArrowRight"));
   const opened = await after(page, ...toFirstReading, "Enter");
-  const followed = await after(page, ".", ".");
+  // The readings are shown a little after their chords, so the playhead goes on by several chords.
+  const followed = await after(page, ...Array(8).fill("."));
   const hasFollowed = ({ selected, time }) =>
     selected !== null && selected.start <= time && selected.start > opened.selected?.start;
   const cadence = await after(page, ...toFirstReading, "Enter", "c");

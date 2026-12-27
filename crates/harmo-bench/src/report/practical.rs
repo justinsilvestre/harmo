@@ -39,14 +39,14 @@ pub fn print_practical(sets: &[SetRecord]) {
     }
 }
 
-const FINAL: &str = "first at the end";
+const FINAL: &str = "main line";
 
-/// The rows of a set: the reading ranked first at the end, the same against the main expert alone where that differs,
+/// The rows of a set: the main line, the same against the main expert alone where that differs,
 /// and the reading at the time at each delay.
 fn rows(counts: &PracticalCounts) -> Vec<(String, &KindCounts)> {
     let mut rows = vec![(FINAL.to_string(), &counts.any)];
     if counts.main != counts.any {
-        rows.push(("first at the end, main expert alone".to_string(), &counts.main));
+        rows.push(("main line, main expert alone".to_string(), &counts.main));
     }
     for (delay, kinds) in DELAYS.iter().zip(&counts.at_time) {
         rows.push((format!("at the time, {delay} quarter notes on"), kinds));
@@ -63,7 +63,7 @@ fn peer_row(counts: &PracticalCounts) -> Option<String> {
     (counts.peer_frames > 0).then(|| shares(&counts.peer, counts.peer_frames))
 }
 
-/// Returns the share of the unexplained frames of the reading ranked first at the end where an expert's reading is offered.
+/// Returns the share of the unexplained frames of the main line where an expert's reading is offered.
 fn unexplained_offered(counts: &PracticalCounts) -> String {
     let unexplained = Category::Unexplained as usize;
     format!(
@@ -72,7 +72,7 @@ fn unexplained_offered(counts: &PracticalCounts) -> String {
     )
 }
 
-/// Lists the kinds of the category with the share of the music where the reading ranked first at the end is of each.
+/// Lists the kinds of the category with the share of the music where the main line is of each.
 fn kinds_of(counts: &PracticalCounts, category: Category) -> String {
     let kinds = KINDS.iter().filter(|kind| kind.category() == category);
     let cell =

@@ -18,7 +18,7 @@ pub struct PieceContext<'a> {
     pub piece: &'a BenchPiece,
     /// An analysis with pruned hypotheses recorded.
     pub analysis: Analysis,
-    /// The reading ranked first at the end at each frame.
+    /// The main line at each frame.
     pub top: Vec<Option<Label>>,
     /// The slice sounding at each frame.
     pub frame_slices: Vec<usize>,
@@ -38,7 +38,7 @@ impl<'a> PieceContext<'a> {
             before(piece);
         }
         let analysis = analyze(&piece.slices, rules, &engine);
-        let top = top_frames(&analysis, piece);
+        let top = top_frames(&analysis, piece, &config.offers);
         let frame_slices = frame_slices(&piece.slices, top.len());
         let gap_frames =
             |(_, frames): &(String, Vec<Option<Label>>)| frame_gaps(piece, rules, &frame_slices, frames);

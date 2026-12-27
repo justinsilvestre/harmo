@@ -4,8 +4,8 @@
 //! that slice. The readers that run after it (the cadence detector, the phrase endings, key changes,
 //! offered readings and what is held at each moment) work moment by moment, and each moment hands them a
 //! `Heard`: the slices up to the moment and those that begin within the lag after it, the beams after
-//! them, and the hypotheses those beams hold. Nothing later can be reached through it. The settled
-//! reading, ranked once the whole piece has been heard, is `Analysis::settled`, which only reports that
+//! them, and the hypotheses those beams hold. Nothing later can be reached through it. The states held
+//! once the whole piece has been heard are `Analysis::settled`, which only reports that
 //! may use hindsight read.
 
 use crate::engine::finding::Finding;
@@ -169,19 +169,6 @@ impl<'a> Heard<'a> {
     /// Returns the beam after the last slice heard.
     pub fn latest_beam(&self) -> Option<Ranking<Function>> {
         self.beam(self.last())
-    }
-
-    /// Returns the hypothesis whose reading is held after slice `at`: the best of the beam after it, or,
-    /// once the piece is over, the hypothesis ranked first at the end.
-    pub fn held_after(&self, at: usize) -> Option<KeyHypothesisId> {
-        let is_end = self.is_over && at == self.last();
-        let top = self.analysis.settled.first().copied().filter(|_| is_end);
-        top.or_else(|| self.beam(at)?.first())
-    }
-
-    /// The segments of the reading held after the slice heard now (see `held_after`).
-    pub fn held_reading(&self) -> Vec<SegmentReading> {
-        self.held_after(self.now).map_or(vec![], |hypothesis| self.segments_of(hypothesis))
     }
 
     /// The hearings that the search recorded as merged where new segments began (see `merged`).

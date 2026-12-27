@@ -63,13 +63,13 @@ pub struct SetDifferences {
     /// Whether a hypothesis holding the analyst's key survived, on frames with the key wrong.
     /// How soon the analyst's new key is heard where the analyst changes key.
     pub key_onsets: OnsetTally,
-    /// Frames under chords that the analyst changes to and the reading ranked first at the end does not hear.
+    /// Frames under chords that the analyst changes to and the main line does not hear.
     pub missed_chords: MissedTally,
     /// Accuracy, agreement and error kinds where the notes spell the expert's chord and where they do not.
     pub surface: SurfaceTally,
     /// Key-error frames by kind of key difference, and how much of each is labelling practice.
     pub key_split: KeySplitTally,
-    /// What later listening corrects and spoils: the reading held at the moment against the reading ranked first at the end.
+    /// What later listening corrects and spoils: the reading held at the moment against the main line.
     pub flows: FlowTally,
     /// The point at which `alternatives` are judged, and the details of `best_offered` are given.
     #[serde(skip)]

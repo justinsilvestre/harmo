@@ -18,12 +18,10 @@
 //! where "the subsequent event is heard to initiate a new group" (Caplin 2024, p. 102), and the only sign of that read here is
 //! that the music stops.
 
-use crate::engine::search::Analysis;
 use crate::heard::Heard;
 use crate::readers::cadence::CadenceKind;
 use crate::readers::cadence::borne_out::{borne_out, follows_break};
 use crate::readers::cadence::judgment::Judgment;
-use crate::readers::cadence::reader::{judgments_heard, judgments_top};
 use crate::rules::key::group_boundary::begins_group;
 use crate::score::slicing::Slice;
 
@@ -31,34 +29,13 @@ use crate::score::slicing::Slice;
 const LOOK_AHEAD: f64 = 2.0;
 const EPSILON: f64 = 1e-6;
 
-/// Returns the slices at which the reading held after each moment ends a phrase, each moment heard as given:
-/// "the reading held" is the first in the order the states are kept, which names no preference. Its cadences are judged on
-/// `lag` quarter notes after their arrival.
-pub fn ending_slices_now<'a>(moments: impl Iterator<Item = Heard<'a>>, lag: f64) -> Vec<usize> {
-    let ends = |heard: &Heard| {
-        let slices = heard.slices();
-        let is_judged = |slice: usize| heard.is_over() || heard.end() > slices[slice].start + lag + EPSILON;
-        let Some(hypothesis) = heard.held_after(heard.now()) else { return false };
-        let judgments = judgments_heard(heard, hypothesis, lag);
-        let judged = judgments.iter().filter(|judgment| is_judged(judgment.cadence().slice));
-        ends_phrase(heard, arrives_perfectly(slices, judged, heard.now()))
-    };
-    moments.filter(|heard| ends(heard)).map(|heard| heard.now()).collect()
-}
-
-/// Returns the slices at which the reading ranked first at the end ends a phrase, with the whole piece heard: the
-/// first reading in the order the states are kept, which names no preference.
-pub fn ending_slices_top(analysis: &Analysis, slices: &[Slice], lag: f64) -> Vec<usize> {
-    if analysis.settled.is_empty() {
-        return vec![];
-    }
-    let judgments = judgments_top(analysis, slices, lag);
-    let last = slices.len().saturating_sub(1);
-    let ends = |&now: &usize| {
-        let heard = Heard::through(analysis, slices, now, last);
-        ends_phrase(&heard, arrives_perfectly(slices, judgments.iter(), now))
-    };
-    (0..slices.len()).filter(ends).collect()
+/// Reports whether a line of chords, given with the judgments of its cadences, ends a phrase at the moment heard. A cadence
+/// counts once the music heard reaches `lag` quarter notes past its arrival.
+pub fn is_ending(heard: &Heard, judgments: &[Judgment], lag: f64) -> bool {
+    let slices = heard.slices();
+    let is_judged = |slice: usize| heard.is_over() || heard.end() > slices[slice].start + lag + EPSILON;
+    let judged = judgments.iter().filter(|judgment| is_judged(judgment.cadence().slice));
+    ends_phrase(heard, arrives_perfectly(slices, judged, heard.now()))
 }
 
 /// Returns whether one of the cadences judged is perfect and arrives at slice `now` by the notes.

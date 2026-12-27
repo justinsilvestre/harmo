@@ -2,7 +2,7 @@
 //!
 //! The detector does not take part in the search. It reads a sequence of key segments, as a hypothesis
 //! holds them, and judges each segment that opens by the rules in `rules`, every one of which cites its
-//! sources. `reader` applies it to the readings held at each moment and to the reading ranked first at the end.
+//! sources. `reader` applies it to the readings held at each moment and to the main line.
 
 pub mod arrival;
 pub mod borne_out;

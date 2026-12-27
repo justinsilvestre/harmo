@@ -1,5 +1,5 @@
 //! Counts the frames under missed chords (see `missed_chord`) and whether the chord is offered,
-//! split by whether the reading ranked first at the end has the key right.
+//! split by whether the main line has the key right.
 
 use crate::differences::bass_change_sites::{BassSiteTally, tally_bass_sites};
 use crate::differences::error_kind::ErrorKind;
@@ -17,7 +17,7 @@ use std::collections::BTreeMap;
 /// an eighth, a quarter and a half note; longer chords fall in a fourth band.
 pub const LENGTH_BANDS: [f64; 3] = [0.5, 1.0, 2.0];
 
-/// Missed chords with the key right and wrong, as the reading ranked first at the end has it at each frame.
+/// Missed chords with the key right and wrong, as the main line has it at each frame.
 #[derive(Clone, Debug, Default, Serialize)]
 pub struct MissedTally {
     pub key_right: MissedSide,
@@ -40,7 +40,7 @@ pub struct MissedSide {
     pub kinds: BTreeMap<String, u64>,
     /// Frames whose analyst chord is among the chords offered by layer.
     pub offered: u64,
-    /// What sounds at the chords' onsets and what the reading ranked first at the end holds there.
+    /// What sounds at the chords' onsets and what the main line holds there.
     pub onset: OnsetTally,
 }
 

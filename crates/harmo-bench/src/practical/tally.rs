@@ -7,9 +7,7 @@ use crate::practical::chord::ChordPlace;
 use crate::practical::counts::{DELAYS, FrameKinds, PracticalCounts};
 use crate::practical::key::{Judged, KeyVerdict, key_category, key_relation};
 use crate::practical::{Category, ExpertRuns, Kind, ReadingRuns, Refinements, credited_kind, kind_against};
-use crate::runner::{BenchPiece, EvalConfig, now_frames};
-use harmo::engine::search::Analysis;
-use harmo::offers::config::OfferConfig;
+use crate::runner::{BenchPiece, EvalConfig};
 use harmo::score::frames::LabelRuns;
 use harmo::theory::label::Label;
 
@@ -210,17 +208,19 @@ fn practical_judging(config: &EvalConfig) -> Judging {
     Judging { inversion_heard: true, ..config.judging() }
 }
 
+/// The reading ranked first at each frame, given how long after it in quarter notes.
+pub type ReadingAfter<'a> = dyn Fn(f64) -> Vec<Option<Label>> + 'a;
+
 /// The readings offered at each frame, with the verdict on each.
 pub type JudgedOffers<'a> = (&'a [Vec<Label>], &'a [Vec<Kind>]);
 
-/// Counts the practical verdicts on the reading ranked first at the end, on the readings offered at each frame, given with
-/// their verdicts, and on the reading ranked first at the
-/// time at each of `DELAYS`,
+/// Counts the practical verdicts on the main line, `top`, on the readings offered at each frame, given with
+/// their verdicts, on the reading ranked first at the time at each of `DELAYS`,
 /// and on the second expert's labels where the piece has them.
 pub fn practical_counts(
-    analysis: &Analysis,
     piece: &BenchPiece,
-    (top, (offered, kinds_offered)): (&[Option<Label>], JudgedOffers),
+    (top, now_after): (&[Option<Label>], &ReadingAfter),
+    (offered, kinds_offered): JudgedOffers,
     config: &EvalConfig,
 ) -> PracticalCounts {
     let experts = PieceExperts::new(piece, config);
@@ -245,12 +245,7 @@ pub fn practical_counts(
         }
     }
     for (index, delay) in DELAYS.into_iter().enumerate() {
-        let delayed = EvalConfig {
-            offers: OfferConfig { offer_lag: delay, ..config.offers.clone() },
-            ..config.clone()
-        };
-        let now = now_frames(analysis, piece, top.len(), &delayed);
-        for kinds in experts.kinds_of(&now).into_iter().flatten() {
+        for kinds in experts.kinds_of(&now_after(delay)).into_iter().flatten() {
             counts.add_at_time(index, kinds);
         }
     }

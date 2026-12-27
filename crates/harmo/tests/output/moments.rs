@@ -1,12 +1,10 @@
 use harmo::engine::path::SegmentReading;
-use harmo::engine::path::settled_segments;
 use harmo::engine::ruleset::Overrides;
 use harmo::engine::ruleset::RuleSet;
-use harmo::engine::search::Analysis;
 use harmo::engine::search::analyze;
 use harmo::engine::test_layers::slice_of;
-use harmo::heard::Heard;
 use harmo::offers::config::OfferConfig;
+use harmo::offers::main_line::{LineChord, MainLine, spans_of};
 use harmo::output::moments::*;
 use harmo::rules::default_rules;
 use harmo::score::musicxml::read_score;
@@ -14,15 +12,14 @@ use harmo::score::slicing::Slice;
 use harmo::score::slicing::slice_score;
 use std::path::Path;
 
-/// The cadence fixture's slices and analysis, and the moments described from them.
-fn cadence_moments() -> (Vec<Slice>, Analysis, Vec<MomentOutput>) {
+/// The main line of the cadence fixture after each slice, and the moments described from it.
+fn cadence_moments() -> (Vec<Vec<LineChord>>, Vec<MomentOutput>) {
     let score = read_score(Path::new("../../tests/fixtures/cadence.musicxml")).unwrap();
     moments_of(slice_score(&score))
 }
 
-/// The slices, analysis and moments of A minor, C, D7, G, in which the listener first hears
-/// a chord in a key that the reading ranked first at the end gives up.
-fn revised_moments() -> (Vec<Slice>, Analysis, Vec<MomentOutput>) {
+/// The same of A minor, C, D7, G, in which the listener first hears a chord in a key that the main line gives up.
+fn revised_moments() -> (Vec<Vec<LineChord>>, Vec<MomentOutput>) {
     let a_minor = [("A", 45), ("C", 64), ("E", 69)];
     let c = [("C", 48), ("E", 64), ("G", 67)];
     let d7 = [("D", 50), ("F#", 66), ("A", 69), ("C", 72)];
@@ -31,16 +28,18 @@ fn revised_moments() -> (Vec<Slice>, Analysis, Vec<MomentOutput>) {
     moments_of(chords.iter().enumerate().map(|(i, chord)| slice_of(i as f64, chord)).collect())
 }
 
-fn moments_of(slices: Vec<Slice>) -> (Vec<Slice>, Analysis, Vec<MomentOutput>) {
+fn moments_of(slices: Vec<Slice>) -> (Vec<Vec<LineChord>>, Vec<MomentOutput>) {
     let rules = RuleSet::new(default_rules(), &Overrides::new()).unwrap();
-    let analysis = analyze(&slices, &rules, &OfferConfig::default().engine);
-    let moments = moments_output(&analysis, &slices);
-    (slices, analysis, moments)
+    let config = OfferConfig::default();
+    let analysis = analyze(&slices, &rules, &config.engine);
+    let line = MainLine::of(&analysis, &slices, &config);
+    let lines = (0..slices.len()).map(|at| line.after(at)).collect();
+    (lines, moments_output(&line, &slices))
 }
 
-/// For each listed segment, whether the reading ranked first at the end keeps it.
-fn kept(analysis: &Analysis, slices: &[Slice], moments: &[MomentOutput]) -> Vec<bool> {
-    let top = held_segments(&settled_segments(analysis, slices));
+/// For each listed segment, whether the main line keeps it to the end.
+fn kept(lines: &[Vec<LineChord>], moments: &[MomentOutput]) -> Vec<bool> {
+    let top = held_segments(&spans_of(lines.last().unwrap()));
     let is_kept = |held: &HeldSegmentOutput| {
         top.iter().any(|t| t.start == held.start && t.reading == held.reading && t.end >= held.end)
     };
@@ -68,35 +67,28 @@ fn held_segments(segments: &[SegmentReading]) -> Vec<HeldSegmentOutput> {
 
 #[test]
 fn there_is_a_moment_for_every_slice() {
-    let (slices, _, moments) = cadence_moments();
-    assert_eq!(moments.len(), slices.len());
+    let (lines, moments) = cadence_moments();
+    assert_eq!(moments.len(), lines.len());
 }
 
 #[test]
-fn each_moment_rebuilds_the_reading_of_the_best_hypothesis_of_its_beam() {
-    let (slices, analysis, moments) = cadence_moments();
+fn each_moment_rebuilds_the_main_line_as_it_stood_then() {
+    let (lines, moments) = cadence_moments();
     let expected: Vec<Vec<HeldSegmentOutput>> =
-        Heard::moments(&analysis, &slices, 0.0).map(|heard| held_segments(&heard.held_reading())).collect();
+        lines.iter().map(|line| held_segments(&spans_of(line))).collect();
     assert_eq!(rebuild(&moments), expected);
 }
 
 #[test]
-fn the_last_moment_rebuilds_the_top_reading() {
-    let (slices, analysis, moments) = cadence_moments();
-    let readings = rebuild(&moments);
-    assert_eq!(readings.last().unwrap(), &held_segments(&settled_segments(&analysis, &slices)));
-}
-
-#[test]
 fn a_moment_lists_only_the_segments_that_changed() {
-    let (_, _, moments) = cadence_moments();
+    let (_, moments) = cadence_moments();
     let listed: usize = moments.iter().map(|moment| moment.segments.len()).sum();
     let whole: usize = rebuild(&moments).iter().map(Vec::len).sum();
     assert!(listed < whole);
 }
 
 #[test]
-fn the_listener_may_hold_a_segment_that_the_top_reading_drops() {
-    let (slices, analysis, moments) = revised_moments();
-    assert!(kept(&analysis, &slices, &moments).iter().any(|&kept| !kept));
+fn the_line_may_have_a_segment_for_a_time_that_it_then_drops() {
+    let (lines, moments) = revised_moments();
+    assert!(kept(&lines, &moments).iter().any(|&kept| !kept));
 }

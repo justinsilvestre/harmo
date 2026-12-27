@@ -1,9 +1,10 @@
-//! The key changes of the analysis document: those of the reading ranked first at the end, each with its pivot chord
+//! The key changes of the analysis document: those of the main line, each with its pivot chord
 //! or the reason it has none, and those of the readings held after each slice.
 
 pub mod held;
 
-use crate::engine::path::{SegmentReading, settled_segments};
+use crate::engine::path::SegmentReading;
+use crate::offers::main_line::spans_of;
 use crate::output::cadences::CadenceContext;
 use crate::output::offered::events::{OfferedEvent, offered_events};
 use crate::output::offered::moments::{HeardThere, OfferedMoment};
@@ -19,9 +20,9 @@ use serde::Serialize;
 
 #[derive(Serialize)]
 pub struct KeyChangesOutput {
-    /// The key changes of the reading ranked first at the end, in time order.
+    /// The key changes of the main line, in time order.
     pub top: Vec<KeyChangeOutput>,
-    /// Every key change that the reading held after some slice has, with the moments at which it is held.
+    /// Every key change that the main line as it stood after some slice has, with the moments at which it is held.
     pub held: Vec<HeldKeyChangeOutput>,
     /// The key changes that the readings offered where a new key begins hear, judged two bars on.
     pub offered: Vec<OfferedEvent<KeyChangeReading>>,
@@ -36,7 +37,7 @@ pub struct KeyChangeOutput {
     /// The index of the pivot chord's span.
     pub pivot_span: Option<usize>,
     pub trace: Vec<Finding>,
-    /// The first slice after which the reading held has this key change:
+    /// The first slice after which the line has this key change:
     /// for a change with a pivot chord, the moment the listener first hears the chord as that pivot.
     pub heard: Option<PlaceOutput>,
 }
@@ -84,10 +85,10 @@ impl KeyChangeReading {
     }
 }
 
-/// Describes the key changes of the reading ranked first at the end, those of the reading held after each slice,
+/// Describes the key changes of the main line, those of the main line as it stood after each slice,
 /// and those that the readings offered at each moment hear there.
 pub fn key_changes_output(context: &CadenceContext, offered: &[OfferedMoment]) -> KeyChangesOutput {
-    let segments = settled_segments(context.analysis, context.slices);
+    let segments = spans_of(context.line.whole());
     let chords: Vec<Label> = segments.iter().map(|segment| segment.label).collect();
     let held = held_key_changes(context);
     let top: Vec<KeyChangeOutput> = key_changes(&chords)

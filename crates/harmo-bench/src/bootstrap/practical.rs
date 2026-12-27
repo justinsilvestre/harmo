@@ -11,7 +11,7 @@ use std::collections::HashMap;
 /// The seed of the practical intervals, shared by those of the readings offered.
 pub const SEED: u64 = 5;
 
-/// Returns the low and high ends of the 95% interval of each category's share of the reading ranked first at the end,
+/// Returns the low and high ends of the 95% interval of each category's share of the main line,
 /// in percent, from resampling the pieces with replacement. A set without frames has none.
 pub fn share_intervals(pieces: &[&PracticalCounts]) -> Option<Vec<(f64, f64)>> {
     let counts: Vec<Vec<f64>> =
@@ -28,14 +28,14 @@ fn frames_and_shares(piece: &PracticalCounts) -> Vec<f64> {
     [piece.frames].into_iter().chain(by_category(&piece.any)).map(|count| count as f64).collect()
 }
 
-/// Prints, for each set, the change in each category's share of the reading ranked first at the end from `previous`,
+/// Prints, for each set, the change in each category's share of the main line from `previous`,
 /// in points, with a 95% interval from resampling the set's pieces, paired by id.
 /// Pieces missing from either run, or without the verdicts in the previous run, are left out.
 pub fn print_practical_intervals(sets: &[SetRecord], results: &[PieceResult], previous: &RunRecord) {
     let old: HashMap<&str, &PracticalCounts> =
         previous.pieces.iter().filter_map(|p| Some((p.id.as_str(), p.practical.as_ref()?))).collect();
     if old.is_empty() {
-        println!("verdict ranked first at the end, 95% vs previous: the previous run lacks the verdicts");
+        println!("verdict on the main line, 95% vs previous: the previous run lacks the verdicts");
         return;
     }
     for set in sets {
@@ -50,7 +50,7 @@ pub fn print_practical_intervals(sets: &[SetRecord], results: &[PieceResult], pr
             .zip(bootstrap(&pieces, RESAMPLES, SEED))
             .map(|(category, interval)| format!("{} {}", category.name(), format_interval(&interval)))
             .collect();
-        println!("verdict ranked first at the end, 95% vs previous: {:<22} {}", set.name, cells.join("   "));
+        println!("verdict on the main line, 95% vs previous: {:<22} {}", set.name, cells.join("   "));
     }
 }
 

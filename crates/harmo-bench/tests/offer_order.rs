@@ -80,7 +80,7 @@ fn one_reading_offered_at_each_moment_is_judged_as_the_sequence_of_them() {
 
 /// The frames of `piece` where the reading ranked first, judged as offered, gets other verdicts than as a sequence.
 fn sequence_differences(piece: &BenchPiece, rules: &RuleSet, config: &EvalConfig) -> Vec<String> {
-    let top = top_frames(&analyze(&piece.slices, rules, &config.offers.engine), piece);
+    let top = top_frames(&analyze(&piece.slices, rules, &config.offers.engine), piece, &config.offers);
     let experts = PieceExperts::new(piece, config);
     let offered = experts.offered_verdicts(&Offer::sequence(&top));
     let sequence = experts.sequence_verdicts(&top);

@@ -9,7 +9,7 @@ pub struct ClassTally {
     /// The layer on which the class is judged (see `OfferLayer`).
     pub layer: String,
     pub frames: u64,
-    /// Frames where the reading ranked first at the end matches either analyst's whole reading.
+    /// Frames where the main line matches either analyst's whole reading.
     pub top_matches_either: u64,
     /// Frames where both analysts' readings of the class's layer are offered.
     pub both_offered: u64,

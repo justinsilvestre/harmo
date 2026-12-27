@@ -337,7 +337,7 @@ pub const RESTATED_BEGINNING: ReaderRule = ReaderRule {
               one phrase and the next begins at once, so the authentic cadence stands. The restatement \
               is heard after the tonic, later than the dominant's own moment, so the half cadence is \
               heard by revision: the reading held at the moment has it only where the restatement has \
-              sounded two quarter notes after the dominant, and the reading ranked first at the end once two quarter notes \
+              sounded two quarter notes after the dominant, and the main line once two quarter notes \
               of the restatement have sounded.",
     citations: &[
         Citation {

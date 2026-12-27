@@ -1,4 +1,4 @@
-//! Counts of frames by practical verdict, for the reading ranked first at the end and for the reading at several delays.
+//! Counts of frames by practical verdict, for the main line and for the reading at several delays.
 
 use crate::practical::{ACCEPTABLE, CATEGORIES, Category, KINDS, Kind};
 use serde::{Deserialize, Serialize};
@@ -25,9 +25,9 @@ pub struct FrameKinds {
 pub struct PracticalCounts {
     /// Frames that the main expert labels.
     pub frames: u64,
-    /// The reading ranked first at the end against the main expert alone.
+    /// The main line against the main expert alone.
     pub main: KindCounts,
-    /// The reading ranked first at the end against every expert of the piece, each frame taking its best verdict.
+    /// The main line against every expert of the piece, each frame taking its best verdict.
     pub any: KindCounts,
     /// Of `any`, the frames where an expert's reading or an equivalent of it is among those offered.
     pub offered: KindCounts,
@@ -43,17 +43,17 @@ pub struct PracticalCounts {
     pub peer_frames: u64,
     /// The second expert's labels on those frames, judged against the main expert's as a reading is.
     pub peer: KindCounts,
-    /// The key alone of the reading ranked first at the end, by category, against every expert, each frame taking its best.
+    /// The key alone of the main line, by category, against every expert, each frame taking its best.
     #[serde(default)]
     pub key: CategoryCounts,
-    /// The frames where a relation on the whole label decides the verdict on the reading ranked first at the end,
+    /// The frames where a relation on the whole label decides the verdict on the main line,
     /// by the relation's name.
     #[serde(default)]
     pub credited: BTreeMap<String, u64>,
 }
 
 impl PracticalCounts {
-    /// Adds a frame of the reading ranked first at the end, and whether an expert's reading is offered there.
+    /// Adds a frame of the main line, and whether an expert's reading is offered there.
     pub fn add_final(&mut self, kinds: FrameKinds, is_offered: bool) {
         self.frames += 1;
         self.main[kinds.main.index()] += 1;
@@ -83,12 +83,12 @@ impl PracticalCounts {
         self.peer[kinds.main.index()] += 1;
     }
 
-    /// Adds the category of the key alone of a frame of the reading ranked first at the end.
+    /// Adds the category of the key alone of a frame of the main line.
     pub fn add_key(&mut self, category: Category) {
         self.key[category as usize] += 1;
     }
 
-    /// Adds a frame of the reading ranked first at the end whose verdict the named relation on the whole label decides.
+    /// Adds a frame of the main line whose verdict the named relation on the whole label decides.
     pub fn add_credited(&mut self, relation: &str) {
         *self.credited.entry(relation.to_string()).or_default() += 1;
     }

@@ -13,7 +13,7 @@ use harmo_bench::groundtruth::load_labels;
 use harmo_bench::manifest::Manifest;
 use harmo_bench::practical::Category;
 use harmo_bench::practical::tally::{OfferedVerdict, PieceExperts};
-use harmo_bench::runner::{EvalConfig, load_pieces, top_frames};
+use harmo_bench::runner::{EvalConfig, load_pieces};
 use std::path::Path;
 
 /// Prints, for each label of the chosen analysis, the first of the readings offered at `config.judged_at`, marked `≠`
@@ -31,7 +31,7 @@ pub fn run(args: &Args, overrides: &Overrides, config: &EvalConfig) -> Result<()
     let piece = pieces.pop().ok_or_else(|| format!("cannot load {}: {errors:?}", entry.id))?;
     let rules = RuleSet::new(default_rules(), overrides)?;
     let analysis = analyze(&piece.slices, &rules, &config.offers.engine);
-    let frames = top_frames(&analysis, &piece).len();
+    let frames = piece.analyses[0].1.len();
     let judged = config.judged();
     let offers = harmo_bench::slice_offers::offers_by_frame(&analysis, &piece, frames, &judged);
     let verdicts = PieceExperts::new(&piece, config).offered_verdicts(&offers);

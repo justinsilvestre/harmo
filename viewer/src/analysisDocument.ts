@@ -174,33 +174,6 @@ export interface FollowingSegment {
   findings: RuleFinding[];
 }
 
-/** A rule that found something in the new hearing or the old one since they parted, with what it found in each. */
-export interface RevisionRule {
-  rule: string;
-  to: RuleFinding[];
-  from: RuleFinding[];
-}
-
-/** How the listener came round to hearing a span's chord or key as it is heard at the end. */
-export interface Revision {
-  /** What changed: "chord", "key" or both. */
-  about: string[];
-  slice: number;
-  time: number;
-  measure: string;
-  from: Reading;
-  to: Reading;
-  /** How the new hearing reads the music where the change is heard. */
-  heard_there: Reading;
-  parted?: number;
-  parted_measure?: string;
-  rules: RevisionRule[];
-  /** Where the hearing comes round to the reading for the last time, when it turns away and back. */
-  kept_from?: { slice: number; time: number; measure: string };
-  /** The earlier measure that the measure of the change repeats note for note. */
-  repeats?: string;
-}
-
 export interface JointOffer {
   reading: Reading;
   /** True for its holder's harmony as heard at the beat, with another bass or seventh than the holder's reading. */
@@ -515,7 +488,7 @@ export interface KeyStatus {
   rival: KeyRival | null;
 }
 
-/** A span of the reading ranked first at the end: one chord in one key. */
+/** A span of the main line: one chord in one key. */
 export interface Segment {
   start: number;
   end: number;
@@ -527,7 +500,6 @@ export interface Segment {
   /** The readings offered for it once settled, as the bench judges them. */
   settled?: Offered;
   key_status: KeyStatus | null;
-  revisions?: Revision[];
 }
 
 export interface Place {

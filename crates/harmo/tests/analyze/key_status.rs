@@ -2,20 +2,26 @@
 
 use crate::common::{Analyzed, analyze_fixture_with};
 use harmo::engine::history::segment_at;
-use harmo::engine::path::settled_segments;
 use harmo::heard::Heard;
 use harmo::offers::config::OfferConfig;
 use harmo::offers::key_status::{KeyRivalry, KeyStatus, key_status_with};
+use harmo::offers::main_line::main_line;
 use harmo::output::analysis::SegmentOutput;
 
-/// The bench's key status of the first slice of each span of the hypothesis ranked first at the end.
+/// The first slice of each span of the main line.
+fn span_starts(analyzed: &Analyzed) -> Vec<usize> {
+    let line = main_line(&analyzed.analysis, &analyzed.slices, &analyzed.config);
+    line.iter().map(|chord| chord.span.slices.0).collect()
+}
+
+/// The bench's key status of the first slice of each span of the main line.
 fn bench_statuses(analyzed: &Analyzed) -> Vec<KeyStatus> {
     let config = &analyzed.config;
     let status = |at| {
         key_status_with(&Heard::at(&analyzed.analysis, &analyzed.slices, at, config.offer_lag), config)
             .unwrap()
     };
-    settled_segments(&analyzed.analysis, &analyzed.slices).iter().map(|s| status(s.slices.0)).collect()
+    span_starts(analyzed).into_iter().map(status).collect()
 }
 
 #[test]
@@ -30,7 +36,7 @@ fn a_span_is_open_in_key_when_the_bench_finds_its_first_slice_open() {
 #[test]
 fn a_span_leads_with_the_key_of_the_best_hypothesis_of_its_beam() {
     let analyzed = analyze_fixture_with("cadence", OfferConfig::default());
-    let starts = settled_segments(&analyzed.analysis, &analyzed.slices).into_iter().map(|s| s.slices.0);
+    let starts = span_starts(&analyzed);
     let key_of = |(status, at): (KeyStatus, usize)| {
         segment_at(&analyzed.analysis, status.leader, at).unwrap().function.key.name()
     };
