@@ -94,7 +94,7 @@ fn traced(
             false => labels_bearing(name, default, (search, &weighed)),
         };
         if bearing.is_empty() {
-            let unnamed = format!("No reading the vocabulary writes is named {name:?}, so it is not traced.");
+            let unnamed = format!("harmo knows no chord by the name {name:?}, so nothing is told of it.");
             lines.push(unnamed.clone());
             summary.get_or_insert(unnamed);
             continue;
@@ -128,7 +128,7 @@ fn reading_lines(
     )];
     let mut told = chord::begun(reading, &account.begun, music);
     let key = keys::key_told(account, (keys, "this reading"), music)?;
-    told.extend(key.map(|(clause, condition)| format!("{clause} {}.", words::cited(&condition))));
+    told.extend(key);
     told.push(ending.summary.clone());
     told.extend(ending.more.iter().cloned());
     lines.extend(told.into_iter().map(|line| format!("- {line}")));
@@ -154,7 +154,7 @@ fn how_far(account: &ChordAccount) -> (usize, usize) {
     match &account.end {
         End::Offered { .. } => (4, 0),
         End::LeftOut(_) => (3, 0),
-        End::GivenAs(_) => (2, 0),
+        End::GivenAs(_) | End::NamedAs(_) => (2, 0),
         End::Lost(loss) => (1, loss.at),
         End::NeverBegun(_) => (0, 0),
     }

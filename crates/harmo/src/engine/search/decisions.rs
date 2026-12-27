@@ -89,8 +89,8 @@ impl DropReason {
     pub fn told_by(&self) -> (&'static str, Option<HeardNote>, Option<NoKind>) {
         let (note, kind) = match self {
             DropReason::Chord(why) => why.note().map(|note| (note.line.note, note.why)).unzip(),
-            DropReason::Opening(OutOfOpening::OutsideScale(note)) => (Some(*note), None),
-            DropReason::Opening(OutOfOpening::SettledElsewhere(_)) | DropReason::Key(_) => (None, None),
+            DropReason::Opening(OutOfOpening::OutsideScale(note, _)) => (Some(*note), None),
+            DropReason::Opening(OutOfOpening::SettledElsewhere(..)) | DropReason::Key(_) => (None, None),
         };
         (self.rule(), note, kind)
     }

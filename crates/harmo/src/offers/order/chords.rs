@@ -308,6 +308,41 @@ pub fn steps_of(label: &Label) -> u32 {
     }
 }
 
+/// By what a reading's chord lies from the tonic of its key as far as `steps_of` counts, for an explanation.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Distance {
+    /// It is the tonic triad.
+    Tonic,
+    /// It holds the leading tone, given, as a third, a seventh or part of a tritone.
+    Pulling(Tpc),
+    /// It is a chord of the key without the leading tone.
+    Neutral,
+    /// It holds the leading tone, given, only as its fifth.
+    Settled(Tpc),
+    /// It is applied to the tonic triad of this key, and lies a step beyond that triad.
+    Applied(Key),
+    /// It has a note outside the key.
+    Foreign,
+}
+
+/// Returns by what the chord of a reading lies as far from the tonic of its key as `steps_of` says.
+pub fn distance(label: &Label) -> Distance {
+    if let Some(goal) = label.tonicized {
+        return Distance::Applied(goal);
+    }
+    let (root, key) = (pitch_class(label.root), key_index(pitch_class(label.key.tonic), label.key.mode));
+    let leading = label.key.tonic + 5;
+    let place =
+        own_degree(root, label.quality, key).map(|degree| own_place(root, label.quality, degree, key));
+    match place {
+        Some(Place::Tonic) => Distance::Tonic,
+        Some(Place::Pulling) => Distance::Pulling(leading),
+        Some(Place::Neutral) => Distance::Neutral,
+        Some(Place::Settled) => Distance::Settled(leading),
+        Some(Place::Applied { .. } | Place::Foreign) | None => Distance::Foreign,
+    }
+}
+
 /// How many steps `chord` lies from the tonic of the key with index `key`, by whichever of its places there (`place`) is nearest.
 pub fn steps_in(chord: Chord, key: usize) -> u32 {
     place(pitch_class(chord.root), chord.quality, key).steps()
@@ -498,6 +533,29 @@ mod tests {
 
     const C_MAJOR: usize = 0;
     const C_MINOR: usize = 1;
+
+    #[test]
+    fn a_distance_is_told_by_what_makes_it_so_many_steps() {
+        let (c, a_minor) = (Key::new(0, Mode::Major), Key::new(3, Mode::Minor));
+        let chords = (-6..=10).flat_map(|root| QUALITIES.map(|quality| Chord::new(root, quality)));
+        for (chord, key) in chords.flat_map(|chord| [(chord, c), (chord, a_minor)]) {
+            let label = Label::new(key, None, chord, chord.root);
+            let steps = match distance(&label) {
+                Distance::Tonic => 0,
+                Distance::Pulling(_) => 1,
+                Distance::Neutral => 2,
+                Distance::Settled(_) => 3,
+                Distance::Foreign => FOREIGN,
+                Distance::Applied(_) => panic!("{label:?} is applied to nothing"),
+            };
+            assert_eq!(steps, steps_of(&label), "{label:?}");
+        }
+        let applied = Label::new(c, Some(Key::new(1, Mode::Major)), Chord::new(2, Quality::Major), 2);
+        assert_eq!(
+            (distance(&applied), steps_of(&applied)),
+            (Distance::Applied(Key::new(1, Mode::Major)), 2)
+        );
+    }
 
     #[test]
     fn a_chord_sounds_complete_where_its_members_and_no_others_sound() {

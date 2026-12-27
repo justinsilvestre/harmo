@@ -40,10 +40,10 @@ fn a_reading_left_out_is_told_with_what_left_it_out() {
         &told,
         &[
             "go on give the moment this reading, but it is not offered:",
-            "it has 10.7 points more against it than I in C major, which has the least",
-            "9.3 or more behind is not offered, as much as a change of key counts",
+            "it has 10.7 points more against it than I in C major, the reading with the least",
+            "9.3 or more behind is not offered, which is as much as a change of key counts",
             "D minor suits the music just around the moment less well than F major (8.5)",
-            "its chord lies 2 steps from the tonic of D minor, where the dominant lies 1 (2.2)",
+            "the C major triad is in D minor, but lacks the leading tone and so points to the tonic less than the dominant does (2.2)",
         ],
     );
 }
@@ -51,7 +51,10 @@ fn a_reading_left_out_is_told_with_what_left_it_out() {
 #[test]
 fn a_reading_over_another_bass_is_told_with_the_reading_given() {
     let told = told("cadence.musicxml", 0, "ii6 in d");
-    assert_told(&told, &["chord go on, but give the moment only ii in D minor, over E."]);
+    assert_told(
+        &told,
+        &["go on hear its chord in D minor here, but over another bass: ii in D minor, over E."],
+    );
 }
 
 #[test]
@@ -64,7 +67,10 @@ fn a_reading_that_ends_at_the_moment_is_told_with_the_chord_and_its_notes_that_s
 #[test]
 fn a_reading_that_ends_later_is_told_with_the_place_and_the_chord_that_followed() {
     let told = told("cadence.musicxml", 0, "iii6 in F");
-    assert_told(&told, &["end at m. 3, beat 1:", "they had gone on to the B♭ major triad", "is ruled out"]);
+    assert_told(
+        &told,
+        &["end at m. 3, beat 1:", "by then they had gone on to the B♭ major triad", "is ruled out"],
+    );
 }
 
 #[test]
@@ -78,7 +84,7 @@ fn a_chord_that_the_key_has_no_name_for_is_told_so() {
     let (score, search) = searched("cadence.musicxml");
     let reading = Label::new(Key::new(6, Mode::Major), None, Chord::new(0, Quality::Major), 0);
     let told = Trace::of((&score, &search), 0, (&[], reading)).why_not_offered(false);
-    assert_told(&told, &["the notes suggest the C major triad", "no chord of F♯ major is named so"]);
+    assert_told(&told, &["the notes suggest the C major triad", "F♯ major has no such chord"]);
 }
 
 #[test]
@@ -105,7 +111,7 @@ fn a_key_that_no_sign_brings_in_is_told_with_the_signs_that_are_missing() {
     let told = told("modulation.musicxml", 9, "v6 in d");
     assert_told(
         &told,
-        &["only as ii6 in G major", "no sign points to D minor from C major or G major", "tonic"],
+        &["They hear it as ii6 in G major", "no sign points to D minor from C major or G major", "tonic"],
     );
 }
 
@@ -115,7 +121,7 @@ fn a_reading_that_ended_before_the_moment_is_told_with_where() {
     assert_told(
         &told,
         &[
-            "heard it so before, and the last of them end at m. 1, beat 3:",
+            "heard this chord in this key before, but the last of them end at m. 1, beat 3:",
             "F, A and C",
             "state the F major triad",
         ],
@@ -129,7 +135,7 @@ fn a_sign_of_a_key_is_told_with_its_notes() {
     let names = ["viio in G", "I64 in G", "ii in G"].map(String::from);
     let told = Trace::of((&score, &search), 5, (&names, default)).lines.join("\n");
     let parts = [
-        "belongs to G major rather than to C major; F♯ at m. 3, beat 3 lies outside C major",
+        "belongs to G major rather than to C major. F♯ at m. 3, beat 3 lies outside C major",
         "tonic six-four, going to its dominant: over its bass, D, comes F♯ at m. 3, beat 3",
         "common to G major and C major, and F♯, which only G major has, sounds at m. 3, beat 3",
     ];

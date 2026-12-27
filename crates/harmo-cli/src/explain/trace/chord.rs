@@ -16,16 +16,20 @@ const PLACES_TOLD: usize = 3;
 /// Says where the chord of a reading began on every way to it, the earliest first, and by which notes.
 pub fn begun(reading: &Label, begun: &[Beginning], music: Music) -> Vec<String> {
     let (told, others) = begun.split_at(begun.len().min(PLACES_TOLD));
-    let line = |(i, beginning): (usize, &Beginning)| match (i, began(reading, beginning, music)) {
-        (0, line) => format!("At {line}"),
-        (_, line) => format!("In other interpretations instead, at {line}"),
+    let line = |(i, beginning): (usize, &Beginning)| {
+        let line = began(reading, beginning, music);
+        match i.checked_sub(1).map(|before| told[before].at == beginning.at) {
+            None => format!("At {line}"),
+            Some(true) => format!("In other interpretations it begins there under another name: at {line}"),
+            Some(false) => format!("In other interpretations the chord begins at another place: at {line}"),
+        }
     };
     let mut lines: Vec<String> = told.iter().enumerate().map(line).collect();
     let mut others: Vec<usize> = others.iter().map(|beginning| beginning.at).collect();
     others.dedup();
     others.retain(|at| told.iter().all(|beginning| beginning.at != *at));
     if !others.is_empty() {
-        lines.push(format!("In others again, the chord begins only at {}.", one_of_places(&others, music)));
+        lines.push(format!("In others again, the chord begins at {}.", one_of_places(&others, music)));
     }
     lines
 }
@@ -36,9 +40,9 @@ fn began(reading: &Label, beginning: &Beginning, music: Music) -> String {
         (first.key, first.tonicized, first.chord()) == (reading.key, reading.tonicized, reading.chord());
     let renamed = match is_same {
         true => String::new(),
-        false => format!(", first as {}", words::reading(first)),
+        false => format!(", named {} at first", words::reading(first)),
     };
-    let why = suggested(&beginning.by, *at, music).cited();
+    let why = suggested(&beginning.by, music).cited();
     let lead =
         format!("{}, {} begins{renamed}: {why}", music.where_sounding(*at), words::chord(first.chord()));
     let mut told: Vec<String> = Vec::new();
@@ -46,7 +50,8 @@ fn began(reading: &Label, beginning: &Beginning, music: Music) -> String {
     if let Some((opens, _)) = beginning.opens.first() {
         told.extend(opened(opens, first, (&beginning.in_place_of, *at), music).iter().map(Told::cited));
     }
-    std::iter::once(lead).chain(told).collect::<Vec<_>>().join("; ") + "."
+    let told = told.iter().map(|said| words::capitalized(said));
+    std::iter::once(lead).chain(told).collect::<Vec<_>>().join(". ") + "."
 }
 
 /// Why a chord may begin in its key, where that takes more than the key held.

@@ -10,6 +10,7 @@
 //! what the search holds: a reading removed at one moment can still be the past of a reading offered later.
 
 use super::against::{Against, Reason as AgainstBy};
+pub use super::chords::Distance;
 use super::chords::{self, STEP};
 use super::spans::{Judged, Spans};
 use super::{KEYS, KeyFits, KeyTerms, Moment, Standing, chord_tones, chord_window, key_index};
@@ -117,6 +118,8 @@ pub struct Unexplained {
     pub more: usize,
     /// How many the best chord leaves there.
     pub fewest: usize,
+    /// The reading whose chord leaves the fewest there, the first of those that do.
+    pub best: Label,
     pub span: &'static str,
 }
 
@@ -161,7 +164,7 @@ pub fn costs(moment: &Moment, labels: &[Label]) -> Vec<Cost> {
     let standings: Vec<Standing> = labels.iter().map(|label| chord_tones(&moment.notes, label)).collect();
     let chords: Vec<Judged> =
         labels.iter().zip(&standings).map(|(label, standing)| Judged::of(label, standing)).collect();
-    let spans = span_costs(&moment.spans, &chords);
+    let spans = span_costs(&moment.spans, labels, &chords);
     let keys = key_costs(&moment.keys, labels);
     let cost = |(((label, standing), key), over_span): (((&Label, &Standing), _), _)| {
         let on_beat =
@@ -273,14 +276,18 @@ fn key_costs(keys: &KeyFits, labels: &[Label]) -> Vec<KeyCost> {
 /// For each reading, how many more notes its chord leaves unexplained than the best chord among the readings, over the unit
 /// round the moment where it does best: a passing chord may be labelled or left
 /// inside the chord around it, so no one span decides.
-fn span_costs(spans: &Spans, chords: &[Judged]) -> Vec<Unexplained> {
-    let mut least = vec![Unexplained { more: usize::MAX, fewest: 0, span: "" }; chords.len()];
+fn span_costs(spans: &Spans, labels: &[Label], chords: &[Judged]) -> Vec<Unexplained> {
+    let none_yet = |&best: &Label| Unexplained { more: usize::MAX, fewest: 0, best, span: "" };
+    let mut least: Vec<Unexplained> = labels.iter().map(none_yet).collect();
     for span in spans.iter() {
         let unexplained: Vec<usize> = chords.iter().map(|chord| chord.unexplained(span)).collect();
-        let fewest = unexplained.iter().copied().min().unwrap_or(0);
+        let Some((fewest, &best)) = unexplained.iter().copied().zip(labels).min_by_key(|(count, _)| *count)
+        else {
+            break;
+        };
         for (least, count) in least.iter_mut().zip(unexplained) {
             if count - fewest < least.more {
-                *least = Unexplained { more: count - fewest, fewest, span: span.name };
+                *least = Unexplained { more: count - fewest, fewest, best, span: span.name };
             }
         }
     }
@@ -353,12 +360,20 @@ pub enum What {
     /// gives the first and last slice of that stretch.
     OnBeat { about: AgainstBy, notes: Vec<HeardNote>, missing: Vec<Tpc>, within: (usize, usize) },
     /// More notes left unexplained over a span than by the chord that leaves the fewest: the notes outside the chord, each time
-    /// one is struck, and its members that do not sound.
-    OverSpan { span: &'static str, outside: Vec<HeardNote>, missing: Vec<Tpc>, fewest: usize },
+    /// one is struck, and its members that do not sound. `within` gives the first and last slice of the span, and `best` the
+    /// reading whose chord leaves the fewest.
+    OverSpan {
+        span: &'static str,
+        within: (usize, usize),
+        outside: Vec<HeardNote>,
+        missing: Vec<Tpc>,
+        fewest: usize,
+        best: Label,
+    },
     /// A key less likely than the likeliest of the readings compared.
     Key { likeliest: Key, over: Stretch },
-    /// The steps of the chord from the tonic of its key.
-    Steps(u32),
+    /// How far the chord lies from the tonic of its key, in steps, and by what.
+    Steps(u32, Distance),
 }
 
 /// Returns the readings that cost too much, each with why, against the first of the cheapest.
@@ -404,14 +419,16 @@ fn items((heard, moment): (&Heard, &Moment), label: &Label, cost: &Cost) -> Vec<
     let judged = Judged::of(label, &chord_tones(&moment.notes, label));
     if let Some(span) = moment.spans.iter().find(|span| span.name == cost.over_span.span) {
         let (outside, missing) = judged.left_unexplained(span, chord, slices);
-        let Unexplained { more, fewest, span } = cost.over_span;
+        let Unexplained { more, fewest, best, span: name } = cost.over_span;
         debug_assert_eq!(outside.len() + missing.len(), more + fewest);
-        let what = What::OverSpan { span, outside, missing, fewest };
+        let within = span.within();
+        let what = What::OverSpan { span: name, within, outside, missing, fewest, best };
         items.push(Item { what, amount: NOTE.ln() * more as f64 });
     }
     let KeyCost { amount, likeliest, over } = cost.key;
     items.push(Item { what: What::Key { likeliest, over }, amount });
-    items.push(Item { what: What::Steps(cost.steps), amount: STEP.ln() * f64::from(cost.steps) });
+    let steps = What::Steps(cost.steps, chords::distance(label));
+    items.push(Item { what: steps, amount: STEP.ln() * f64::from(cost.steps) });
     items.retain(|item| item.amount > 0.0);
     items
 }
@@ -478,8 +495,9 @@ mod tests {
 
     fn cost(on_beat: usize, over_span: usize, key: f64, steps: u32) -> Cost {
         let on_beat = vec![Against::counted(AgainstBy::Outside, on_beat as f64, NOTE)];
-        let over_span = Unexplained { more: over_span, fewest: 0, span: "beat" };
-        let key = KeyCost { amount: key, likeliest: reading(C, None, C_MAJOR).key, over: Stretch::Passage };
+        let best = reading(C, None, C_MAJOR);
+        let over_span = Unexplained { more: over_span, fewest: 0, best, span: "beat" };
+        let key = KeyCost { amount: key, likeliest: best.key, over: Stretch::Passage };
         Cost { on_beat, over_span, key, steps }
     }
 
@@ -510,13 +528,11 @@ mod tests {
     fn a_chord_is_judged_over_the_span_where_it_does_best() {
         let c = ["C", "E", "G"];
         let slices = beats(&[&c, &["D", "F", "A"], &c, &c]);
-        let judged = |root: &str, quality: Quality| {
-            Judged::of(&reading(C, None, (root, quality)), &Standing::default())
-        };
-        let chords =
-            [judged("C", Quality::Major), judged("D", Quality::Minor), judged("B", Quality::Diminished)];
+        let labels = [("C", Quality::Major), ("D", Quality::Minor), ("B", Quality::Diminished)]
+            .map(|chord| reading(C, None, chord));
+        let chords = labels.map(|label| Judged::of(&label, &Standing::default()));
         let costs: Vec<usize> =
-            span_costs(&Spans::of(&slices, 1), &chords).into_iter().map(|over| over.more).collect();
+            span_costs(&Spans::of(&slices, 1), &labels, &chords).into_iter().map(|over| over.more).collect();
         assert_eq!(costs[..2], [0, 0]);
         assert!(costs[2] > 0);
     }

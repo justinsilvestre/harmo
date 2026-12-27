@@ -10,10 +10,10 @@ use harmo::engine::search::decisions::DropReason;
 use harmo::engine::search::taken::SlicesAgain;
 use harmo::heard::Heard;
 use harmo::offers::config::OfferConfig;
-use harmo::offers::evidence::notes::Lacking;
+use harmo::offers::evidence::notes::{BassHeard, Lacking, identifying_members};
 use harmo::offers::offer::common_chord::TurnsBy;
 use harmo::offers::offer::filter::Unheard;
-use harmo::offers::offer::pool::reasons::LeftOut;
+use harmo::offers::offer::pool::reasons::{LeftOut, Offered};
 use harmo::offers::offered::reasons::{LetIn, NotOffered, Question};
 use harmo::pitch::Tpc;
 use harmo::rules::chord::condition::RuledBy;
@@ -21,6 +21,7 @@ use harmo::rules::chord::condition::stated::{Unstated, heard_ahead_to};
 use harmo::rules::default_rules;
 use harmo::score::musicxml::read_score;
 use harmo::score::slicing::{Slice, slice_score};
+use harmo::theory::label::Label;
 
 /// Checks the facts that an account of a reading of slice `at` gives beside its reasons: a note told as silent is silent over the
 /// stretch told, a chord that takes another's place says which, and a key is told with what turned to it.
@@ -50,7 +51,17 @@ fn facts_hold(account: &ChordAccount, at: usize, (keys, slices): (&KeyAccounts, 
             }
         }
         End::Lost(loss) => assert!(loss.dropped.iter().all(|lost| silent_since(lost, loss.at)), "{place}"),
-        End::Offered { given, turns, .. } => {
+        End::Offered { given, why, turns, .. } => {
+            assert_eq!(why.rule(), given.why().rule(), "{place}");
+            let begins_last = account.begun.last().map(|beginning| beginning.at);
+            if let LetIn::Held(Offered::BorneOut { bass: BassHeard::AtMoment, over, notes }) = why {
+                let chord = account.reading.chord();
+                let latest = begins_last.unwrap_or(at);
+                let sounds_since = identifying_members(slices, (latest, over.1.max(latest)), chord).is_ok();
+                let is_since = notes.members.iter().all(|note| note.slice() >= latest);
+                assert!(is_since || !sounds_since, "{place}: {notes:?} since {latest}");
+                assert!(notes.members.iter().all(|note| chord.member_index_enharmonic(note.tpc()).is_some()));
+            }
             let is_common = matches!(given.why(), LetIn::Answer { question: Question::CommonChord, .. });
             assert_eq!(turns.is_some(), is_common, "{place}");
             if let Some(TurnsBy { chord, at: turned }) = turns {
@@ -60,6 +71,15 @@ fn facts_hold(account: &ChordAccount, at: usize, (keys, slices): (&KeyAccounts, 
                     "{place}: {chord:?}"
                 );
             }
+        }
+        End::NamedAs(named) => {
+            let is_its = |label: &&Label| {
+                (label.root, label.quality) == (account.reading.root, account.reading.quality)
+            };
+            let in_its_key = |label: &&Label| {
+                (label.key, label.tonicized) == (account.reading.key, account.reading.tonicized)
+            };
+            assert!(named.iter().all(|label| is_its(&label) && !in_its_key(&label)), "{place}: {named:?}");
         }
         End::GivenAs(_) | End::NeverBegun(_) => {}
     }
@@ -107,7 +127,7 @@ fn ends(name: &str) -> [usize; 4] {
                     assert!(reasons.iter().any(|left| left.why.rule() == why.rule()), "{place}");
                     counts[1] += 1;
                 }
-                End::GivenAs(_) => {
+                End::GivenAs(_) | End::NamedAs(_) => {
                     assert_eq!(stopped.map(|stop| stop.step), Some(Step::BorneOut), "{place}")
                 }
                 End::Lost(loss) => {

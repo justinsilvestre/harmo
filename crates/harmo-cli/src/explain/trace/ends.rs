@@ -34,8 +34,9 @@ pub struct Ending {
 pub fn ending(account: &ChordAccount, at: usize, music: Music) -> Ending {
     let reading = &account.reading;
     match &account.end {
-        End::Offered { place, given, turns, .. } => {
-            let why = offered(&given.why(), (reading, *turns), at, music).cited();
+        End::Offered { place, why, turns, .. } => {
+            let latest = account.begun.last().map(|beginning| beginning.at);
+            let why = offered(why, (reading, *turns, latest), at, music).cited();
             Ending { summary: format!("It is offered, in place {}: {why}.", place + 1), more: vec![] }
         }
         End::LeftOut(reasons) => {
@@ -48,13 +49,17 @@ pub fn ending(account: &ChordAccount, at: usize, music: Music) -> Ending {
                     each.push(why);
                 }
             }
-            let untold =
-                shorten(&mut each, |more| format!("Others leave it out for {more}, not listed here."));
+            let untold = shorten(&mut each, |more| format!("For others it fails for {more}."));
             let summary = format!(
                 "Interpretations that go on give the moment this reading, but it is not offered: {}.",
                 each.remove(0)
             );
-            let more = each.iter().map(|why| format!("From others of them: {why}.")).chain(untold).collect();
+            let more = each.iter().map(|why| {
+                format!(
+                    "Other interpretations give it too, and theirs is not offered for another reason: {why}."
+                )
+            });
+            let more = more.chain(untold).collect();
             Ending { summary, more }
         }
         End::GivenAs(others) => {
@@ -63,8 +68,26 @@ pub fn ending(account: &ChordAccount, at: usize, music: Music) -> Ending {
                 true => "Interpretations with its chord go on, but none gives the moment this reading."
                     .to_string(),
                 false => format!(
-                    "Interpretations with its chord go on, but give the moment only {}.",
+                    "Interpretations that go on hear its chord in {} here, but over another bass: {}.",
+                    words::key(reading.key),
                     listed(&others)
+                ),
+            };
+            Ending { summary, more: vec![] }
+        }
+        End::NamedAs(named) => {
+            // Over which bass it is heard there doesn't matter.
+            let in_root = |label: &Label| words::reading(&Label { inversion: 0, ..*label });
+            let named: Vec<String> = named.iter().map(in_root).collect();
+            let key = words::key(reading.key);
+            let summary = match named.is_empty() {
+                true => format!(
+                    "Interpretations that heard its chord in {key} go on, but none gives the moment this reading."
+                ),
+                false => format!(
+                    "Interpretations that go on heard its chord in {key} at first, but before it ends each of them names it in another \
+                     key: {}. A reading is offered only as the chord is named by its end.",
+                    listed(&named)
                 ),
             };
             Ending { summary, more: vec![] }
@@ -74,7 +97,7 @@ pub fn ending(account: &ChordAccount, at: usize, music: Music) -> Ending {
             let place = music.place(loss.at);
             let untold = shorten(&mut each, |more| {
                 format!(
-                    "Other interpretations end at {place} for {more}, each of another chord or key, not listed here."
+                    "Other interpretations end at {place} for {more}, which concern other chords or keys."
                 )
             });
             let mut each = each.into_iter();
@@ -112,8 +135,11 @@ fn lost(loss: &Loss, moment: usize, music: Music) -> Vec<String> {
         let named = of_key.map_or(String::new(), |reading| format!(", as {},", words::reading(&reading)));
         let why = dropped(*why, (reading, Some(*start), *change), loss.at, music).cited();
         told.push(match *start > moment {
-            true => format!("they had gone on to {held}, which{named} is ruled out, as {why}"),
-            false => format!("{held}{named} is ruled out, as {why}"),
+            true => format!(
+                "by then they had gone on to {held}, and that chord{named} is ruled out. {}",
+                words::capitalized(&why)
+            ),
+            false => format!("{held}{named} is ruled out. {}", words::capitalized(&why)),
         });
     }
     told
@@ -133,7 +159,7 @@ fn shorten(each: &mut Vec<String>, tell: impl Fn(String) -> String) -> Option<St
 /// Tells the reason that dropped the most of the interpretations lost at a slice, and whether there were others.
 fn mostly_lost(loss: &Loss, music: Music) -> String {
     let each = lost(loss, loss.at, music);
-    let among = if each.len() > 1 { "; others end there for other reasons" } else { "" };
+    let among = if each.len() > 1 { ". Others end there for other reasons" } else { "" };
     each.first().map_or(String::new(), |why| format!(": {why}{among}"))
 }
 
@@ -145,20 +171,20 @@ fn never_begun(never: &NeverBegun, reading: &Label, at: usize, music: Music) -> 
         each.insert(
             0,
             format!(
-                "Interpretations heard it so before, and the last of them end at {}{why}.",
+                "Interpretations heard this chord in this key before, but the last of them end at {}{why}.",
                 music.place(loss.at)
             ),
         );
     }
     let key = words::key(reading.key);
     let summary = match never.in_other_keys.is_empty() {
-        true => "No interpretation hears the moment so.".to_string(),
+        true => "No interpretation hears this chord here.".to_string(),
         false => {
             let mut others: Vec<String> = never.in_other_keys.iter().map(words::reading).collect();
             others.sort();
             others.dedup();
             format!(
-                "Interpretations hear the chord, but none in {key}, only as {}.",
+                "Interpretations hear this chord here, but none hears it in {key}. They hear it as {}.",
                 listed_to(&others, OTHERS_NAMED)
             )
         }
@@ -178,7 +204,7 @@ fn refusal(
     let place = music.where_sounding(*at);
     let key = words::key(reading.key);
     let suggests = |by: &Suggested| {
-        let by = suggested(by, *at, music);
+        let by = suggested(by, music);
         format!("At {place}, the notes suggest {}: {}", words::chord(reading.chord()), by.cited())
     };
     match by {
@@ -187,15 +213,13 @@ fn refusal(
         RefusedBy::Unsuggested(missed) => {
             vec![format!("At {place}, {}.", unsuggested(missed, reading, *at, music).cited())]
         }
-        RefusedBy::Unnamed(by) => vec![format!(
-            "{}; but no chord of {key} is named so {}.",
-            suggests(by),
-            words::cited(&c::VOCABULARY)
-        )],
+        RefusedBy::Unnamed(by) => {
+            vec![format!("{}. But {key} has no such chord {}.", suggests(by), words::cited(&c::VOCABULARY))]
+        }
         RefusedBy::Unentered(by, held, why) => {
             let why = kept_out(KeptOut::NotAdmitted(*why), reading, music).cited();
             vec![format!(
-                "{}; but the music cannot enter {key} with it from {}: {why}.",
+                "{}. But the music cannot enter {key} with it from {}: {why}.",
                 suggests(by),
                 keys(held)
             )]
@@ -209,16 +233,14 @@ fn refusal(
                 after.iter().filter(goes_on).flat_map(|after| not_begun(after, reading, music)).collect();
             if *opens > 0 {
                 let loss = Loss { at: *at, dropped: dropped.clone() };
-                lines.insert(0, format!("it ends as it begins{}", mostly_lost(&loss, music)));
+                lines.insert(0, format!("it is dropped at once{}", mostly_lost(&loss, music)));
             }
             let untold = shorten(&mut lines, |more| {
                 let place = music.place(*at);
-                format!(
-                    "At {place}, it does not begin in {key} after other interpretations for {more}, not listed here."
-                )
+                format!("At {place}, it does not begin in {key} after other interpretations for {more}.")
             });
             let Some((first, others)) = lines.split_first() else { return vec![] };
-            let mut said = vec![format!("{}; but in {key} {first}.", suggests(by))];
+            let mut said = vec![format!("{}. But in {key} {first}.", suggests(by))];
             said.extend(others.iter().map(|other| format!("At {}, in {key}, {other}.", music.place(*at))));
             said.extend(untold);
             said

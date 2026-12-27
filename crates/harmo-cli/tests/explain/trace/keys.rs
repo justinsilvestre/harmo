@@ -159,15 +159,15 @@ fn a_key_is_said_to_have_stood_already_only_where_an_interpretation_came_to_it_e
         for (at, reading) in cases(&search) {
             let heard = Heard::at(&search.analysis, &search.slices, at, offers.offer_lag);
             let account = ChordAccounts::new(&heard, offers, (&keys, &again)).of(reading).unwrap();
-            let Some((told, _)) = key_told(&account, (&keys, "this reading"), music).unwrap() else {
+            let Some(told) = key_told(&account, (&keys, "this reading"), music).unwrap() else {
                 continue;
             };
             let standings = keys.of(&account.given, reading.key.tonic).unwrap();
             let events = || standings.iter().flat_map(|standing| standing.latest.events.iter().map(|e| e.at));
             let is_earlier = standings.iter().any(|standing| standing.latest.stood_before)
                 || events().min() < events().max();
-            let says_so =
-                told.contains("the key was in play before") || told.contains("it was the key before");
+            let says_so = told.to_lowercase().contains("in some the key was possible before")
+                || told.to_lowercase().contains("in some it was the key before");
             assert!(is_earlier || !says_so, "{fixture} at slice {at}: {told}");
             said[usize::from(says_so)] += 1;
         }

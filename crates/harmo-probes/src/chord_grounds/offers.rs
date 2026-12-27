@@ -19,7 +19,7 @@ use harmo::offers::offered::holders::offering;
 use harmo::offers::offered::left_behind::{HowLeft, LeftBehind};
 use harmo::offers::offered::reasons::NotOffered;
 use harmo::offers::order::against::Reason;
-use harmo::offers::order::cost::{CostsMore, Item, What, margin, unexplained_over};
+use harmo::offers::order::cost::{CostsMore, Distance, Item, What, margin, unexplained_over};
 use harmo::pitch::{Tpc, pitch_class};
 use harmo::rules::chord::condition::stray::{Stray, StrayBy, stray_note};
 use harmo::rules::chord::let_go::let_go;
@@ -136,6 +136,7 @@ impl Moment<'_, '_> {
             .chain(costs.against_cheapest.iter().map(|item| (&costs.cheapest, item)))
         {
             let chord = label.chord();
+            let is_outside_chord = |tpc: &Tpc| chord.member_index_enharmonic(*tpc).is_none();
             let is_outside = |note: &HeardNote| chord.member_index_enharmonic(note.tpc()).is_none();
             let (kind, stands) = match &item.what {
                 What::OnBeat { about: Reason::Outside | Reason::StepsOn, notes, .. } => {
@@ -150,7 +151,7 @@ impl Moment<'_, '_> {
                 What::OnBeat { notes, .. } => {
                     ("TooCostly, no member", !notes.is_empty() && !notes.iter().any(is_outside))
                 }
-                What::OverSpan { span, outside, missing, .. } => {
+                What::OverSpan { span, outside, missing, fewest, best, .. } => {
                     let now = self.now;
                     let count =
                         |slices: &[Slice]| unexplained_over(span, label, (&slices[..=self.last], now));
@@ -159,11 +160,23 @@ impl Moment<'_, '_> {
                     let mut with = self.only.all.to_vec();
                     missing.iter().for_each(|&member| add(&mut with[now], member, false));
                     let stands = alone == outside.len() + chord.members().count()
-                        && count(&with) + missing.len() == whole;
+                        && count(&with) + missing.len() == whole
+                        && (*fewest == 0
+                            || unexplained_over(span, best, (&self.only.all[..=self.last], now)) >= *fewest);
                     ("TooCostly, over a span", stands)
                 }
                 What::Key { likeliest, .. } => ("TooCostly, key", *likeliest != label.key),
-                What::Steps(steps) => ("TooCostly, steps", *steps > 0),
+                What::Steps(steps, distance) => {
+                    let is_as_far = match distance {
+                        Distance::Tonic => false,
+                        Distance::Pulling(leading) => *steps == 1 && !is_outside_chord(leading),
+                        Distance::Neutral => *steps == 2 && is_outside_chord(&(label.key.tonic + 5)),
+                        Distance::Settled(leading) => *steps == 3 && !is_outside_chord(leading),
+                        Distance::Applied(goal) => *steps > 0 && label.tonicized == Some(*goal),
+                        Distance::Foreign => *steps == 5,
+                    };
+                    ("TooCostly, steps", is_as_far)
+                }
             };
             checked.count(kind, stands, || describe(self.now, label, item));
         }

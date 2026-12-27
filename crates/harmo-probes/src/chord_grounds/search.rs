@@ -298,13 +298,13 @@ impl At<'_> {
     ) {
         let (index, key) = (self.index, state.play.established);
         let (kind, stands) = match why {
-            OutOfOpening::OutsideScale(note) => {
+            OutOfOpening::OutsideScale(note, held) => {
                 let found = note_outside(key, only.hears([*note]).slices(), index);
-                ("OutsideScale", found.map(HeardNote::tpc) == Some(note.tpc()))
+                ("OutsideScale", *held == key && found.map(HeardNote::tpc) == Some(note.tpc()))
             }
-            OutOfOpening::SettledElsewhere(settled) => {
+            OutOfOpening::SettledElsewhere(settled, held) => {
                 let is_settled = self.layers.keys_heard[index].by_all.settled.contains(settled);
-                ("SettledElsewhere", is_settled && settled.key != key && state.play.opening)
+                ("SettledElsewhere", is_settled && *held == key && settled.key != key && state.play.opening)
             }
         };
         checked.count(kind, stands, || format!("slice {index}, {key:?}: {why:?}"));

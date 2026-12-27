@@ -83,7 +83,7 @@ fn a_reading_the_vocabulary_cannot_name_is_reported_and_the_others_traced() {
     let named = format!("{} in {}", sounding.figure(), sounding.key.name());
     let lines = Trace::of((&score, &search), 0, (&["V13[no5] in C".to_string(), named], sounding)).lines;
     let told = |start: &str| lines.iter().filter(|line| line.starts_with(start)).count();
-    assert_eq!((told("No reading the vocabulary writes"), told("Reading: ")), (1, 1));
+    assert_eq!((told("harmo knows no chord by the name"), told("Reading: ")), (1, 1));
 }
 
 #[test]

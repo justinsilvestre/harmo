@@ -327,8 +327,9 @@ pub fn motion(motion: Motion, approach: bool) -> String {
 }
 
 impl Music<'_> {
-    /// Names where a note sounds among those of its slice, and its part: "the lowest note, in the lowest part", or "neither the
-    /// lowest nor the highest note, in the top part".
+    /// Names where a note sounds among those of its slice, and where the score has several parts, its part: ", the lowest note, in
+    /// the lowest part,", ", an inner note," or where it sounds alone in a score of one part, " ". A part may hold several
+    /// voices, as that of a piano does.
     pub fn voice(&self, slice: usize, note: &SliceNote) -> String {
         let notes = &self.slices[slice].notes;
         let same = |n: &SliceNote| n.midi == note.midi && n.part == note.part && n.voice == note.voice;
@@ -336,17 +337,19 @@ impl Music<'_> {
         let ordinal = ["first", "second", "third", "fourth", "fifth", "sixth"];
         let lowest = self.slices.iter().flat_map(|s| s.notes.iter().map(|n| n.part)).max();
         let part = match ordinal.get(note.part as usize) {
-            _ if note.part == 0 => "the top part".to_string(),
-            _ if Some(note.part) == lowest => "the lowest part".to_string(),
-            Some(nth) => format!("the {nth} part from the top"),
-            None => format!("part {} from the top", note.part + 1),
+            _ if lowest == Some(0) => None,
+            _ if note.part == 0 => Some("in the top part".to_string()),
+            _ if Some(note.part) == lowest => Some("in the lowest part".to_string()),
+            Some(nth) => Some(format!("in the {nth} part from the top")),
+            None => Some(format!("in part {} from the top", note.part + 1)),
         };
-        match place {
-            Some(0) if notes.len() > 1 => format!("the lowest note, in {part}"),
-            Some(i) if i + 1 == notes.len() && notes.len() > 1 => format!("the highest note, in {part}"),
-            Some(_) if notes.len() > 1 => format!("neither the lowest nor the highest note, in {part}"),
-            _ => format!("in {part}"),
-        }
+        let place = place.filter(|_| notes.len() > 1).map(|place| match place {
+            0 => "the lowest note".to_string(),
+            place if place + 1 == notes.len() => "the highest note".to_string(),
+            _ => "an inner note".to_string(),
+        });
+        let said: Vec<String> = place.into_iter().chain(part).collect();
+        if said.is_empty() { " ".to_string() } else { format!(", {}, ", said.join(", ")) }
     }
 }
 

@@ -37,7 +37,7 @@ pub fn passed(
             Told::new("yes", "an interpretation comes to hear it here later", c::of_proposers(by))
         }
         Passed::Suggested { since: None, .. } => {
-            suggested(&rules.chord.suggested_by(music.slices, at, reading.chord()), at, music)
+            suggested(&rules.chord.suggested_by(music.slices, at, reading.chord()), music)
         }
         Passed::LetIn { why, at: began } if why.named == NamedIn::BroughtIn => {
             let place = music.place(*began);
@@ -63,7 +63,7 @@ pub fn passed(
             notes: vec![],
             silent: vec![],
         },
-        Passed::BorneOut(why) => borne_out(why, reading, music),
+        Passed::BorneOut(why) => borne_out(why, (reading, None), music),
         Passed::Offered { rank, why: LetIn::Held(_), more, .. } => {
             let says = match *more < 0.05 {
                 true => "it is offered, and none costs less to believe".to_string(),
@@ -74,7 +74,7 @@ pub fn passed(
             Told::new(format!("rank {rank}"), says, c::TOO_COSTLY)
         }
         Passed::Offered { rank, why: why @ LetIn::Answer { .. }, .. } => {
-            Told { short: format!("rank {rank}"), ..offered(why, (reading, None), at, music) }
+            Told { short: format!("rank {rank}"), ..offered(why, (reading, None, None), at, music) }
         }
     }
 }

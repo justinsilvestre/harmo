@@ -36,7 +36,7 @@ impl RuledOut {
     /// Counts what the opening key ruled out, given whether the scale test was set aside.
     pub fn by_opening(left_out: &[(Stated, OutOfOpening)], undone: bool) -> RuledOut {
         let by_scale =
-            left_out.iter().filter(|(_, why)| matches!(why, OutOfOpening::OutsideScale(_))).count();
+            left_out.iter().filter(|(_, why)| matches!(why, OutOfOpening::OutsideScale(..))).count();
         RuledOut { by_scale, by_sign: left_out.len() - by_scale, undone, ..RuledOut::default() }
     }
 }
@@ -62,20 +62,20 @@ impl Passed for InOpening {
     const SWITCHED_OFF: InOpening = InOpening::SwitchedOff;
 }
 
-/// Why a hypothesis is dropped by its opening key.
+/// Why a hypothesis is dropped by its opening key, which is given with the reason: the chord may be named in another key.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum OutOfOpening {
     /// The note given, of the slice, lies outside the key's scale.
-    OutsideScale(HeardNote),
+    OutsideScale(HeardNote, Key),
     /// A sign settled the opening reading on other keys, of which this is the first.
-    SettledElsewhere(SettledForAll),
+    SettledElsewhere(SettledForAll, Key),
 }
 
 impl Reason for OutOfOpening {
     fn rule(&self) -> &'static str {
         match self {
-            OutOfOpening::OutsideScale(_) => "opening.scale",
-            OutOfOpening::SettledElsewhere(_) => "opening.settled",
+            OutOfOpening::OutsideScale(..) => "opening.scale",
+            OutOfOpening::SettledElsewhere(..) => "opening.settled",
         }
     }
 }
@@ -163,13 +163,13 @@ impl<'a> OpeningTests<'a> {
         };
         let opened = opening_tonic(&self.slices[..=self.index]) == Some(play.established);
         let opened = opened.then_some(InOpening::OpenedOnTonic);
-        found(opened, || OutOfOpening::OutsideScale(outside))
+        found(opened, || OutOfOpening::OutsideScale(outside, play.established))
     }
 
     fn is_not_settled_elsewhere(&self, play: &KeyPlay) -> Result<(), OutOfOpening> {
         let is_out = play.opening && !self.is_settled(play.established);
         let elsewhere = self.settled.first().filter(|_| is_out);
-        stops(elsewhere.map(|&settled| OutOfOpening::SettledElsewhere(settled)))
+        stops(elsewhere.map(|&settled| OutOfOpening::SettledElsewhere(settled, play.established)))
     }
 
     fn is_settled(&self, key: Key) -> bool {

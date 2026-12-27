@@ -27,6 +27,14 @@ pub struct Span {
     slices: Vec<Sounding>,
 }
 
+impl Span {
+    /// Its first and last slice.
+    pub fn within(&self) -> (usize, usize) {
+        let at = |slice: Option<&Sounding>| slice.map_or(0, |slice| slice.at);
+        (at(self.slices.first()), at(self.slices.last()))
+    }
+}
+
 /// The pitch classes heard in a slice, as bit sets.
 struct Sounding {
     all: u16,

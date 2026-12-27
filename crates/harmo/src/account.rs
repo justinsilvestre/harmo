@@ -19,11 +19,11 @@ use crate::engine::search::listener::keys::NamedIn;
 use crate::engine::search::taken::{Gone, SlicesAgain};
 use crate::heard::Heard;
 use crate::offers::config::OfferConfig;
-use crate::offers::evidence::notes::Lacking;
+use crate::offers::evidence::notes::{BassHeard, Lacking, NotesFound, identifying_members};
 use crate::offers::offer::common_chord::{TurnsBy, turns_by};
 use crate::offers::offer::pool::OfferPool;
 use crate::offers::offer::pool::futures::Tonics;
-use crate::offers::offer::pool::reasons::LeftOut;
+use crate::offers::offer::pool::reasons::{LeftOut, Offered};
 use crate::offers::offered::by_states::Given;
 use crate::offers::offered::holders::{Offering, offering};
 use crate::offers::offered::reasons::{LetIn, NotOffered, Question};
@@ -101,13 +101,17 @@ pub struct SignHeard {
 #[derive(Debug)]
 pub enum End {
     /// It is offered, at the place given in the list, from 0.
+    /// `why` is `given.why()`, but with notes of the chord that every way to it hears while the chord lasts, where there are such.
     /// Where it names a common chord in the key that the music turns to next, `turns` is the chord by which it does.
-    Offered { place: usize, given: Given, cost: Affordable, turns: Option<TurnsBy> },
+    Offered { place: usize, given: Given, why: LetIn, cost: Affordable, turns: Option<TurnsBy> },
     /// Interpretations give it, and the offering leaves it out from each of them: the reasons, those that came furthest
     /// first.
     LeftOut(Vec<LeftOutFrom>),
-    /// Interpretations with its chord go on, but give the moment only these readings.
+    /// Interpretations with its chord go on, but give the moment that chord only as these readings, over another bass.
     GivenAs(Vec<Label>),
+    /// Interpretations with its chord go on, but name the chord in another key before it ends: as these readings, one for each
+    /// key.
+    NamedAs(Vec<Label>),
     /// Every interpretation that gave the moment its chord was dropped.
     Lost(Loss),
     /// No interpretation gives the moment its chord in its key.
@@ -235,7 +239,6 @@ impl<'a> ChordAccounts<'a> {
         let Some(chord) = self.followed.place(&reading) else {
             return self.never_held(reading);
         };
-        let now = self.heard.now();
         if let Some(at) = self.followed.lost(chord) {
             let ends = |gone: &Gone| self.followed.ends(gone.before.iter().copied(), chord);
             let end = End::Lost(self.loss(at, self.again.at(at)?.dropped().filter(ends)));
@@ -248,14 +251,26 @@ impl<'a> ChordAccounts<'a> {
                 others.push(*label);
             }
         }
-        if others.is_empty() {
-            for from in self.followed.carrying(self.heard.last(), chord) {
-                let label = self.heard.reading_at(from, now);
-                others.extend(label.filter(|label| !others.contains(label)));
+        let end =
+            if others.is_empty() { End::NamedAs(self.named_later(&reading)) } else { End::GivenAs(others) };
+        let from = self.followed.giving(self.last_giving(chord), chord).collect();
+        self.held(reading, from, end)
+    }
+
+    /// The readings as which the interpretations that hold a reading after the moment's slice name its chord where it ends, one
+    /// for each key and goal.
+    fn named_later(&self, reading: &Label) -> Vec<Label> {
+        let mut named: Vec<Label> = Vec::new();
+        let Some(futures) = self.pool.as_deref().and_then(|pool| pool.futures()) else { return named };
+        let states = futures.states_at(self.heard);
+        for state in states.into_iter().filter(|&id| same_chord(&self.layers.segment(id).label(), reading)) {
+            for end in futures.chord_ends(self.heard, state) {
+                if !named.iter().any(|other| same_chord(other, &end.label)) {
+                    named.push(end.label);
+                }
             }
         }
-        let from = self.followed.giving(self.last_giving(chord), chord).collect();
-        self.held(reading, from, End::GivenAs(others))
+        named
     }
 
     /// The last slice after which an interpretation gives the moment a chord on its own way.
@@ -271,7 +286,7 @@ impl<'a> ChordAccounts<'a> {
         let mut offered = offering.offered.iter().enumerate();
         if let Some((place, (given, cost))) = offered.find(|(_, (given, _))| given.label() == *reading) {
             let turns = self.turns_by(given);
-            let end = End::Offered { place, given: given.clone(), cost: *cost, turns };
+            let end = End::Offered { place, given: given.clone(), why: given.why(), cost: *cost, turns };
             return Some((given.givers(), end));
         }
         let mut reasons: Vec<(NotOffered, Vec<KeyHypothesisId>)> = Vec::new();
@@ -350,7 +365,33 @@ impl<'a> ChordAccounts<'a> {
         given.sort_unstable_by_key(|id| id.0);
         given.dedup();
         let begun = self.begun(&given)?;
+        let end = match end {
+            End::Offered { place, given, why, cost, turns } => {
+                let why = self.heard_on_every_way(why, &reading, &begun);
+                End::Offered { place, given, why, cost, turns }
+            }
+            end => end,
+        };
         Ok(ChordAccount { reading, given, begun, end })
+    }
+
+    /// Gives the reason for offering a reading with notes that identify its chord heard since the last place where the chord
+    /// begins on a way to it, where all of them sound from there on. The notes that the offering found may come before that
+    /// place, since it asks for them from the first place on.
+    fn heard_on_every_way(&self, why: LetIn, reading: &Label, begun: &[Beginning]) -> LetIn {
+        let LetIn::Held(Offered::BorneOut { bass: bass @ BassHeard::AtMoment, over, notes }) = why else {
+            return why;
+        };
+        let Some(latest) = begun.last().map(|beginning| beginning.at) else { return why };
+        if notes.members.iter().all(|note| note.slice() >= latest) {
+            return why;
+        }
+        match identifying_members(self.heard.slices(), (latest, over.1.max(latest)), reading.chord()) {
+            Ok(members) => {
+                LetIn::Held(Offered::BorneOut { bass, over, notes: NotesFound { members, ..notes } })
+            }
+            Err(_) => why,
+        }
     }
 
     /// Where the last chord of some interpretations began on every way to them, and why.

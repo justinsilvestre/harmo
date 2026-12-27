@@ -9,7 +9,8 @@ use harmo::theory::label::Label;
 use std::error::Error;
 
 /// The heading of the readings in keys that the interpretations they are offered from don't hold.
-const IN_NO_KEY_HELD: &str = "- Each of the readings below is another name, in a key that is not in play, of a chord that an interpretation hears:";
+const IN_NO_KEY_HELD: &str = "- The interpretations from which the readings below are offered are in other keys. Each reading is another name for a chord \
+                              that one of them hears.";
 
 /// Lists the readings offered of slice `at`, those of one key together, each with its place in the order.
 pub fn offered_lines(
@@ -21,11 +22,11 @@ pub fn offered_lines(
     let readings: Vec<Label> = accounts.offered().map(|given| given.label()).collect();
     for reading in &readings {
         let account = accounts.of(*reading)?;
-        let End::Offered { place, given, turns, .. } = &account.end else { continue };
-        let key = key_told(&account, (keys, "the readings below"), music)?
-            .map(|(clause, condition)| format!("- {clause} {}:", words::cited(&condition)));
+        let End::Offered { place, why, turns, .. } = &account.end else { continue };
+        let key = key_told(&account, (keys, "the readings below"), music)?.map(|told| format!("- {told}"));
         let mut places: Vec<usize> = account.begun.iter().map(|beginning| beginning.at).collect();
         places.dedup();
+        let latest = places.last().copied();
         let places = one_of_places(&places, music);
         let line = format!(
             "  {}. {} ({} over {}): its chord begins at {places}. {}.",
@@ -33,7 +34,7 @@ pub fn offered_lines(
             words::reading(reading),
             words::notes_of(reading.chord()),
             words::pitch(reading.bass()),
-            capitalized(&offered(&given.why(), (reading, *turns), at, music).cited())
+            capitalized(&offered(why, (reading, *turns, latest), at, music).cited())
         );
         match groups.iter_mut().find(|(other, _)| *other == key) {
             Some((_, lines)) => lines.push(line),

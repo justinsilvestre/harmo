@@ -157,14 +157,14 @@ pub fn of_dropped(why: DropReason) -> Condition {
 fn of_out_of_opening(why: OutOfOpening) -> Condition {
     use Basis::Decision;
     match why {
-        OutOfOpening::OutsideScale(_) => condition(
+        OutOfOpening::OutsideScale(..) => condition(
             "while no sign has settled the key, a key is possible only while its scale holds every note so far, unless the \
              music opened on its tonic",
             Decision(51),
             Some("Temperley 2001, pp. 169, 181; Caplin p. 7"),
             "listener::opening",
         ),
-        OutOfOpening::SettledElsewhere(_) => condition(
+        OutOfOpening::SettledElsewhere(..) => condition(
             "a sign settled the key on another of the possible keys, so the others are no longer possible",
             Decision(4),
             Some("Caplin p. 62"),
