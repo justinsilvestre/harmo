@@ -248,6 +248,8 @@ export interface Preference {
 export interface ChordInKey {
   /** Its notes, from the root. */
   notes: string[];
+  /** The slice at which it begins, which may come after the moment. */
+  slice?: number;
   /** Its Roman numeral, in root position; none where it is foreign to the key. */
   figure?: string;
   /** The tonic triad; a chord whose leading tone is unsettled and pulls to the tonic; one without the leading tone; one
@@ -258,19 +260,38 @@ export interface ChordInKey {
   member?: "root" | "third" | "fifth" | "seventh";
 }
 
+/** One thing that speaks against a reading's chord (`offers::order::against`): what it is, the notes it is about, how many times
+ * it counts and what it comes to in all; for `steps`, the likeliest key and what the chord is in it (`ChordInKey.place`). */
+export interface Against {
+  about: AgainstReason;
+  notes?: string[];
+  times: number;
+  amount: number;
+  in_key?: [string, ChordInKey["place"]];
+}
+
+export type AgainstReason =
+  | "outside"
+  | "steps_on"
+  | "decorating"
+  | "decorating_missing"
+  | "decorated_triad"
+  | "incomplete"
+  | "incomplete_later"
+  | "unresolved"
+  | "unconvincing"
+  | "missing"
+  | "six_four"
+  | "essential_notes"
+  | "bass"
+  | "around_outside"
+  | "around_missing"
+  | "steps";
+
 /** What speaks against a reading (`order.least_cost`), its chord and its key apart, as natural logarithms: a note that nothing
  * explains counts ln 12. */
 export interface WholeCost {
-  /** How many things the other comparisons find against its chord, each counted as one unexplained note. */
-  against: number;
-  /** How many of these are notes that move on by step to a member of the chord, each counted as ln 4 instead of ln 12. */
-  ornamental: number;
-  /** How many notes its chord leaves unexplained, on average over the part of the beat, the beat,
-   * and the half bar, or the bar where it has two or three beats. */
-  around: number;
-  /** How many steps its chord lies from the tonic of the key that fits the music heard best. */
-  steps: number;
-  /** All that speaks against its chord: the four above. */
+  /** All that speaks against its chord: the amounts of `Standing.against`. */
   chord: number;
   /** What speaks against its key: how much less likely it makes the music heard than the likeliest key. */
   key: number;
@@ -313,6 +334,8 @@ export interface Standing {
   kind: string;
   /** `order.least_cost`: this decides before every other comparison. */
   cost?: WholeCost;
+  /** `order.least_cost`: all that speaks against the reading's chord, thing by thing; the amounts add up to `cost.chord`. */
+  against?: Against[];
   notes?: string[];
   is_part?: boolean;
   is_struck?: boolean;
@@ -416,9 +439,9 @@ export interface CadenceHeard {
 
 /** A dominant chord heard and the goal it points to, the tonic chord of the key it is the dominant of. */
 export interface AwaitedDominant {
-  /** When the dominant began: the first of a run of dominants on its root. */
+  /** When the notes that identify it had all sounded, for the first of a run of dominants on its root. */
   at: number;
-  /** Its Roman numeral as heard there, such as "V2/IV". */
+  /** Its Roman numeral as heard there, in root position, such as "V7/IV". */
   figure: string;
   /** The key it was heard in. */
   key: string;
@@ -529,7 +552,10 @@ export interface CadenceName {
   key: string;
 }
 
-export interface CadencePlace extends CadenceName, Place {}
+export interface CadencePlace extends CadenceName, Place {
+  /** Whether it is an authentic cadence that the notes bear out and that arrives on a beat. */
+  is_clear?: boolean;
+}
 
 /** A cadence with the runs of slices, first to last, after which the reading held has it. */
 export interface HeldCadence extends CadencePlace {

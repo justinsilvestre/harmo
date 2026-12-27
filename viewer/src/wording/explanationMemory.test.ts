@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
 import type { CadenceHeard, JointOffer, KeyConfirmation } from "../analysisDocument";
 import { offer, reading } from "../testing/documentBuilders";
-import { memorySection } from "./explanationMemory";
+import { type OfferedEvents, memorySection } from "./explanationMemory";
 import type { ExplanationInput } from "./explanationTypes";
 
 /** An authentic cadence in G whose tonic arrived at m. 3, beat 1, each beat lasting a quarter note in 4/4. */
@@ -17,7 +17,7 @@ function heard(held: string, cadence: CadenceHeard, confirmed?: KeyConfirmation)
   });
 }
 
-function sentencesOf(offered: JointOffer): string[] {
+function sentencesOf(offered: JointOffer, cadences?: object[], phrases?: object[]): string[] {
   const input: ExplanationInput = {
     offers: [offered],
     inspected: 0,
@@ -25,12 +25,20 @@ function sentencesOf(offered: JointOffer): string[] {
     measureOf: (slice) => String(Math.floor(slice / 4) + 1),
     timeOf: (slice) => slice,
   };
-  return memorySection(input)?.sentences.map((sentence) => sentence.text) ?? [];
+  const events = {
+    cadences: { top: [], offered: cadences },
+    phrases: { top: [], offered: phrases },
+  };
+  return (
+    memorySection(input, cadences && (events as unknown as OfferedEvents))?.sentences.map(
+      (sentence) => sentence.text,
+    ) ?? []
+  );
 }
 
 test("names the last cadence heard in another key", () => {
   expect(sentencesOf(heard("C", inG))).toContain(
-    "The last cadence it heard was an authentic cadence in G major arriving on m. 3, beat 1.",
+    "The last clear cadence before it was an authentic cadence in G major arriving on m. 3, beat 1.",
   );
 });
 
@@ -60,6 +68,53 @@ test("names the main key where the reading has heard the opening in another", ()
 
 test("says that the listener has held the only key the opening may have", () => {
   expect(heldInG(["G"])).toBe(
-    "Up to this chord, the listener has held G major since the opening, confirmed by the phrase ending at the fermata on m. 2, beat 3.",
+    "Up to this chord, the listener has held G major since the opening, confirmed by the phrase ending on m. 2, beat 3.",
+  );
+});
+
+/** A cadence in `key` heard by the reading of rank `rank` where it arrives. */
+const heardThere = (key: string, time: number, rank = 1, kind = "PAC") => ({
+  kind,
+  key,
+  time,
+  is_clear: kind === "PAC",
+  heard_by: [{ rank }],
+});
+
+test("takes a cadence that the reading ranked first hears to confirm the key", () => {
+  expect(sentencesOf(heard("C", inG), [heardThere("C", 4), heardThere("C", 8, 2)])).toEqual([
+    "Up to this chord, the listener has held C major since the opening, confirmed by the authentic cadence arriving on m. 2, beat 1.",
+  ]);
+});
+
+test("tells a cadence that only a less likely reading hears as no clear one", () => {
+  expect(sentencesOf(heard("C", inG), [heardThere("C", 4, 2)])).toEqual([
+    "Up to this chord, the listener has held C major since the opening, not yet confirmed by a clear authentic cadence, or by a phrase ending on its tonic or dominant, though a reading offered there hears an authentic cadence arriving on m. 2, beat 1.",
+  ]);
+});
+
+test("names the last cadence offered before the chord, of any kind", () => {
+  const cadences = [heardThere("a", 10, 1, "HC"), heardThere("C", 12)];
+  expect(sentencesOf(heard("C", inG), cadences)).toEqual([
+    "Up to this chord, the listener has held C major since the opening, not yet confirmed by a clear authentic cadence, or by a phrase ending on its tonic or dominant.",
+    "The last clear cadence before it was a half cadence in A minor arriving on m. 3, beat 3.",
+  ]);
+});
+
+test("names a later cadential six-four that went to its dominant", () => {
+  const sixFour: CadenceHeard = { kind: "cadential_six_four", key: "C", at: 11 };
+  expect(sentencesOf(heard("C", sixFour), [heardThere("a", 4)])).toContain(
+    "The last sign of a cadence before it was a cadential six-four in C major that resolved to V on m. 3, beat 4.",
+  );
+});
+
+test("takes a phrase that the reading ranked first hears end on the dominant to confirm the key", () => {
+  const ending = (figure: string, time: number) => ({
+    time,
+    heard_by: [{ rank: 1, key: "C", figure }],
+  });
+  const phrases = [ending("V", 6), ending("IV", 8)];
+  expect(sentencesOf(heard("C", inG), [heardThere("C", 4, 2)], phrases)[0]).toBe(
+    "Up to this chord, the listener has held C major since the opening, confirmed by the phrase ending on m. 2, beat 3.",
   );
 });

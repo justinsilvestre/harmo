@@ -1,7 +1,8 @@
 import type { ChordInKey, Standing, WholeCost } from "../analysisDocument";
+import { againstWords, decimal } from "./againstWords";
 import type { ExplanationInput, ExplanationSection, Sentence } from "./explanationTypes";
 import { capitalized, listWords } from "./grammar";
-import { figureWords, noteWords, readingName } from "./explanationNotes";
+import { figureWords, noteWords, onsetsWords, readingName } from "./explanationNotes";
 import { keyWords } from "./keyWords";
 
 /** The comparison of the notes each reading hears as chord tones (`order.chord_tones`). */
@@ -10,22 +11,8 @@ const CHORD_TONES = "order.chord_tones";
 /** The comparison of how well each reading's key fits the music heard (`order.key_fit`). */
 const KEY_FIT = "order.key_fit";
 
-/** The comparison of the notes outside each reading's chord that are unconvincing as nonchord tones. */
-const NONCHORD_TONES = "order.nonchord_tones";
-
 /** The comparison of the members of each reading's chord that do not sound (`order.complete`). */
 const COMPLETE = "order.complete";
-
-/** The comparison of whether each reading's chord is a six-four, a triad over its fifth, in none of its recognised uses
- * (`order.six_four`). */
-const SIX_FOUR = "order.six_four";
-
-/** The comparison of whether each reading's chord takes in the notes of the beat left without its passing and neighbour notes,
- * where they make up a triad (`order.essential_notes`). */
-const ESSENTIAL_NOTES = "order.essential_notes";
-
-/** The comparison of whether each reading's bass is the note sounding lowest at the beat's onset (`order.bass`). */
-const BASS = "order.bass";
 
 /** The comparison of all that speaks against each reading, added up (`order.least_cost`). */
 const LEAST_COST = "order.least_cost";
@@ -161,13 +148,15 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
   // so what is said of the beat's notes would not be true.
   const isNotOfTheBeat = !!first?.is_broken || !!first?.is_struck;
   const told = isNotOfTheBeat
-    ? sentencesInOrder.filter(
-        (sentence) => ![opening, ...sentences].includes(sentence) && !isAboutTheBeat(sentence),
-      )
+    ? sentencesInOrder.filter((sentence) => ![opening, ...sentences].includes(sentence))
     : sentencesInOrder;
+  const stretch = first?.is_broken
+    ? "the half bar or bar around this beat"
+    : "this part of the beat";
+  const isBeat = !first?.is_broken && !first?.is_part;
   return {
     title: "Why the readings come in this order",
-    sentences: first?.is_part ? told.map(ofThePart) : told,
+    sentences: isBeat ? told : told.map((sentence) => startingAt(sentence, stretch)),
   };
 }
 
@@ -196,7 +185,7 @@ function costSentences(input: ExplanationInput): Sentence[] {
       why: because("two_questions"),
     },
     {
-      text: `What speaks against a chord is added up: a note that nothing explains counts ${decimal(Math.log(12))}, and so does a note of the chord that doesn't sound. One note can count more than once, on the beat and around it.`,
+      text: `What speaks against a chord is added up: a note that nothing explains counts ${decimal(Math.log(12))}, and so does a note of the chord that doesn't sound. One note can count more than once: here, around the moment, and each time it is struck there. The amounts are rounded, so their sums can differ a little from the totals.`,
       sources: cited(every, LEAST_COST),
       notes: [],
       why: because("least_cost"),
@@ -238,19 +227,20 @@ const EVEN = 1e-6;
  * its key: nothing." */
 function amountWords(offer: Offer, cost: WholeCost): string {
   const name = readingName(offer.reading);
-  if (cost.total < 0.05) return `Nothing speaks against ${name}.`;
-  const chord = againstWords(offer, cost);
-  const things = chord.length > 0 ? chord : ["what is said of it above"];
+  if (cost.total <= EVEN) return `Nothing speaks against ${name}.`;
+  const chord = againstWords(offer.order ?? []);
   const ofChord =
     cost.chord <= EVEN
       ? `Nothing speaks against the chord of ${name}.`
-      : `Against the chord of ${name}: ${things.join("; ")}. That comes to ${decimal(cost.chord)}.`;
+      : `Against the chord of ${name}: ${chord.join("; ")}. That comes to ${decimal(cost.chord)}.`;
   const ofKey =
-    cost.key < 0.05
+    cost.key <= EVEN
       ? "Nothing speaks against its key."
-      : cost.key > CHANGE_OF_KEY - EVEN
-        ? `Against its key: another fits the music heard so much better that hearing this one takes a change of key, which comes to ${decimal(cost.key)}.`
-        : `Against its key: another fits the music heard better, which comes to ${decimal(cost.key)}.`;
+      : cost.key < 0.05
+        ? "Almost nothing speaks against its key."
+        : cost.key > CHANGE_OF_KEY - EVEN
+          ? `Against its key: another fits the music heard so much better that hearing this one takes a change of key, which comes to ${decimal(cost.key)}.`
+          : `Against its key: another fits the music heard better, which comes to ${decimal(cost.key)}.`;
   return `${ofChord} ${ofKey}`;
 }
 
@@ -267,15 +257,17 @@ function decisionWords(
   if (stated)
     return `The key does not decide here: the notes state the chord of ${readingName(stated.reading)} in full, since it takes in all of them and none of its own is missing. So ${name} comes after it, though its key fits better.`;
   const leading = readingName(input.offers[0]!.reading);
+  const isHidden = (one: number, other: number) => decimal(one) === decimal(other);
+  const hidden = ", by less than the rounded amounts show";
   switch (cost.decided_by) {
     case "chord":
       return cost.key < first.key - EVEN
         ? `The chord decides: ${leading} comes before ${name} by its chord, though its key fits less well.`
-        : `The chord decides: ${leading} comes before ${name} by its chord.`;
+        : `The chord decides: ${leading} comes before ${name} by its chord${isHidden(cost.chord, first.chord) ? hidden : ""}.`;
     case "key":
       return cost.chord < first.chord - EVEN
         ? `The key decides: ${leading} comes before ${name} by its key, though its chord has more against it.`
-        : `The key decides: ${leading} comes before ${name} by its key.`;
+        : `The key decides: ${leading} comes before ${name} by its key${isHidden(cost.key, first.key) ? hidden : ""}.`;
     case "both":
       return `The chord and the key both speak for ${leading} rather than ${name}.`;
     default:
@@ -286,74 +278,6 @@ function decisionWords(
 /** How many of the readings are told what speaks against them. */
 const TOLD = 3;
 
-/** What speaks against a reading's chord, each in a few words; what else is wrong with its seventh is said before. */
-function againstWords(offer: Offer, cost: WholeCost): string[] {
-  const unconvincing = (found(offer, NONCHORD_TONES)?.outside ?? []).map(noteWords);
-  const complete = found(offer, COMPLETE);
-  const missing = (complete?.missing ?? [])
-    .filter((note) => !complete?.stands_for?.some(({ member }) => member === note))
-    .map(noteWords);
-  const sixFour = found(offer, SIX_FOUR);
-  const isInUse = sixFour?.is_pedal || sixFour?.is_cadential;
-  const isUnstable = (sixFour?.is_six_four && !isInUse) || sixFour?.is_apparent_six_three;
-  const essential = found(offer, ESSENTIAL_NOTES);
-  const bass = found(offer, BASS);
-  const tones = found(offer, CHORD_TONES);
-  const ornamental = (tones?.ornamental ?? []).map(noteWords);
-  const excused = [
-    ...(tones?.ornamental ?? []),
-    ...(tones?.stands_for ?? []).map(({ note }) => note),
-  ];
-  const plain = (tones?.outside ?? []).filter((note) => !excused.includes(note)).map(noteWords);
-  const isCountedAgain = plain.length + ornamental.length + missing.length > 0;
-  const again = isCountedAgain ? ", those on the beat counted once more" : "";
-  const plural = (notes: string[], one: string, more: string) => (notes.length === 1 ? one : more);
-  return [
-    ...(plain.length ? [`${listWords(plain)} ${plural(plain, "is", "are")} outside it`] : []),
-    ...(ornamental.length
-      ? [
-          `${listWords(ornamental)} ${plural(ornamental, "is", "are")} outside it but ${plural(ornamental, "moves", "move")} on by step to one of its notes, so ${plural(ornamental, "it counts", "they count")} for less than another note would`,
-        ]
-      : []),
-    ...(unconvincing.length
-      ? [
-          `${listWords(unconvincing)} ${plural(unconvincing, "sounds", "sound")} at the start of the beat outside the chord and ${plural(unconvincing, "does", "do")} not each time move straight on by step, so ${plural(unconvincing, "it counts", "they count")} once more`,
-        ]
-      : []),
-    ...(missing.length
-      ? [
-          `${listWords(missing)} ${plural(missing, "belongs", "belong")} to the chord but ${plural(missing, "does", "do")} not sound`,
-        ]
-      : []),
-    ...(isUnstable ? ["the chord is no more stable than a six-four"] : []),
-    ...(leavesEssentialNotes(essential)
-      ? [
-          `it leaves out a note of ${listWords((essential?.notes ?? []).map(noteWords))}, the triad left without the passing and neighbour notes, which counts once more`,
-        ]
-      : []),
-    ...(isOnTheBass(bass)
-      ? []
-      : [
-          `its bass is ${noteWords(bass!.bass!)}, though ${noteWords(bass!.lowest!)} is the lowest note at the start of the beat`,
-        ]),
-    ...(cost.around > 0
-      ? [
-          `the chord leaves ${decimal(cost.around)} ${cost.around === 1 ? "note" : "notes"} around the moment unexplained${again}`,
-        ]
-      : []),
-    ...(cost.steps > 0
-      ? [
-          `the chord lies ${NUMBERS[cost.steps - 1] ?? cost.steps} ${cost.steps === 1 ? "step" : "steps"} from the tonic of the likeliest key`,
-        ]
-      : []),
-  ];
-}
-
-/** A number with at most one decimal: "2", "3.5". */
-function decimal(amount: number): string {
-  return `${Math.round(amount * 10) / 10}`;
-}
-
 type Offer = ExplanationInput["offers"][number];
 
 /** What a comparison found in a reading. */
@@ -361,16 +285,11 @@ function found(offer: Offer, comparison: string): Standing | undefined {
   return offer.order?.find((standing) => standing.comparison === comparison);
 }
 
-/** Whether the sentence speaks of the notes of the beat. */
-function isAboutTheBeat(sentence: Sentence): boolean {
-  return /\b(this|the) beat\b/.test(sentence.text);
-}
-
-/** The sentence with the beat's start named as the start of the part of the beat that counts. */
-function ofThePart(sentence: Sentence): Sentence {
+/** The sentence with the beat's start named as the start of the stretch whose notes count. */
+function startingAt(sentence: Sentence, stretch: string): Sentence {
   return {
     ...sentence,
-    text: sentence.text.replaceAll("the start of the beat", "the start of this part of the beat"),
+    text: sentence.text.replaceAll("the start of the beat", `the start of ${stretch}`),
   };
 }
 
@@ -446,10 +365,11 @@ function keySentences(input: ExplanationInput): Sentence[] {
   });
   if (byKey.size === 0) return displacingSentences(input);
   const keys = [...byKey].sort((a, b) => b[1] - a[1]).map(([key]) => keyWords(key));
+  const best = `of the keys of these readings ${keys[0]} fits best`;
   const order =
     keys.length < 3
-      ? [`${keys[0]} fits best`, ...keys.slice(1)].join(", then ")
-      : `${keys[0]} fits best, then ${listWords(keys.slice(1))}, in that order`;
+      ? [best, ...keys.slice(1)].join(", then ")
+      : `${best}, then ${listWords(keys.slice(1))}, in that order`;
   const principle = input.principle?.(KEY_FIT, "key_fit");
   const fitting: Sentence = {
     text: `The less well a key fits the music heard so far, the more this counts against its readings. Taking the notes of each half bar heard so far (each bar where the bar has two or three beats) and the chords that come in on its beats, and letting the key change only where these give strong reason, ${order}.`,
@@ -467,7 +387,7 @@ function keySentences(input: ExplanationInput): Sentence[] {
 
 /**
  * Says what the chords that come in around the moment are in each key of the readings offered, by their pull to its tonic:
- * "The chord heard here is G–B–D. In C major it is V, whose third, B, is unsettled and pulls to C; in G major it is I,
+ * "The chord counted for the key is G–B–D, which comes in at m. 5, beat 1. In C major it is V, whose third, B, is unsettled and pulls to C; in G major it is I,
  * where the pull comes to rest."
  */
 function chordsSentence(input: ExplanationInput): Sentence | null {
@@ -479,7 +399,11 @@ function chordsSentence(input: ExplanationInput): Sentence | null {
   const [heard] = byKey.values();
   if (heard === undefined) return null;
   const isOne = heard.length === 1;
-  const names = heard.map((chord) => chord.notes.map(noteWords).join("–"));
+  const named = heard.map((chord) => {
+    const time = chord.slice === undefined ? undefined : input.timeOf?.(chord.slice);
+    const at = time === undefined ? "" : onsetsWords(input, [time], true);
+    return `${chord.notes.map(noteWords).join("–")}${at ? ` at ${at}` : ""}`;
+  });
   const places = [...byKey].map(([key, chords]) => {
     // Each phrase holds a comma, so one also comes before "and".
     const words = groupedByPlace(chords)
@@ -489,7 +413,7 @@ function chordsSentence(input: ExplanationInput): Sentence | null {
   });
   const principle = input.principle?.(KEY_FIT, "chords");
   return {
-    text: `The ${isOne ? "chord heard here is" : "chords heard here are"} ${listWords(names)}. ${capitalized(places.join("; "))}.`,
+    text: `The ${isOne ? "chord counted for the key is" : "chords counted for the key are"} ${listWords(named)}. ${capitalized(places.join("; "))}.`,
     sources: input.offers.map((_, offer) => ({
       kind: "order" as const,
       offer,
@@ -590,45 +514,6 @@ function resolvingWords(key: string, other: string): string {
   return `The music is resolving into ${key}: of ${key} and ${other}, ${key} is the one whose dominant is next heard to go to its tonic, and the last note that belongs to only one of them belongs to it. So ${key} counts as fitting no less well than ${other}, though ${other} fits the music heard so far better.`;
 }
 
-/** Whether the reading leaves outside its chord a note of the triad that the beat's essential notes make up, other than one
- * that stands for a member of the chord. */
-function leavesEssentialNotes(standing: Standing | undefined): boolean {
-  return (standing?.outside?.length ?? 0) > (standing?.stands_for?.length ?? 0);
-}
-
-const PITCH_CLASSES: Record<string, number> = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
-
-/** The pitch class of a note name such as "F#" or "Bb". */
-function pitchClass(name: string): number {
-  let pc = PITCH_CLASSES[name[0]!] ?? 0;
-  for (const sign of name.slice(1)) pc += sign === "#" ? 1 : sign === "x" ? 2 : -1;
-  return ((pc % 12) + 12) % 12;
-}
-
-/**
- * Whether a reading's bass is the note sounding lowest at the beat's onset, enharmonic notes alike; true where no note
- * sounds there, or where the comparison is not given.
- */
-function isOnTheBass(standing: Standing | undefined): boolean {
-  if (standing?.lowest === undefined || standing.bass === undefined) return true;
-  return pitchClass(standing.lowest) === pitchClass(standing.bass);
-}
-
-const NUMBERS = [
-  "one",
-  "two",
-  "three",
-  "four",
-  "five",
-  "six",
-  "seven",
-  "eight",
-  "nine",
-  "ten",
-  "eleven",
-  "twelve",
-];
-
 /**
  * Says which notes the readings of a group hear outside their chord: "Heard as IV⁶ in G or vi in G, F♯ and D are
  * notes outside the chord", or "Heard as V⁶ in G, all of them are chord tones"; and where the root or the seventh
@@ -650,9 +535,9 @@ function heardWords(
   const apparent = standing?.apparent ?? [];
   const heard = `Heard as ${names}`;
   const decorating = standing?.decorating ?? [];
-  const againstIt = "which counts against it like one more note outside it";
+  const counting = (notes: string) => `which counts against it like ${notes} outside it`;
   const unresolved = standing?.unresolved?.length
-    ? `${listWords(standing.unresolved.map(noteWords))}, the seventh of the chord, does not move down by step, as a seventh almost always does, ${againstIt}`
+    ? `${listWords(standing.unresolved.map(noteWords))}, the seventh of the chord, does not move down by step, as a seventh almost always does, ${counting("one more note")}`
     : "";
   const only = apparent.length
     ? `${listWords(apparent.map(noteWords))}, the root of the seventh chord, comes after the start of the beat and moves by step on both sides, so the chord is only an apparent seventh chord and its root is heard as a passing or neighbour note`
@@ -661,7 +546,7 @@ function heardWords(
       : decorating.length
         ? `${listWords(decorating.map(noteWords))}, the seventh of the chord, only passes by or moves on up by step, so it is heard as a note that decorates the triad`
         : standing?.is_incomplete
-          ? `not every note of the seventh chord sounds, ${againstIt}`
+          ? `not every note of the seventh chord sounds, ${counting("two more notes")}`
           : "";
   const delaying = standIns.length ? standInWords(standIns, completeness) : "";
   const root = [delaying, only, unresolved].filter((words) => words !== "").join("; ");

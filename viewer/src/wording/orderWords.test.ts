@@ -1,5 +1,12 @@
 import { expect, test } from "vitest";
-import type { ChordInKey, JointOffer, Standing, WholeCost } from "../analysisDocument";
+import type {
+  Against,
+  AgainstReason,
+  ChordInKey,
+  JointOffer,
+  Standing,
+  WholeCost,
+} from "../analysisDocument";
 import { offer } from "../testing/documentBuilders";
 import type { ExplanationInput } from "./explanationTypes";
 import { orderSection } from "./orderWords";
@@ -166,28 +173,28 @@ test("says when a note of a seventh chord does not sound, and counts it like a n
   ];
   expect(textsOf(offers).slice(1)).toEqual([
     "Heard as I in B♭, C, A and E♭ are notes outside the chord.",
-    "Heard as I⁷ in B♭, C and E♭ are notes outside the chord; not every note of the seventh chord sounds, which counts against it like one more note outside it.",
+    "Heard as I⁷ in B♭, C and E♭ are notes outside the chord; not every note of the seventh chord sounds, which counts against it like two more notes outside it.",
     "Ranked first, I in B♭; second, I⁷ in B♭.",
   ]);
   expect(textsOf([heard("V", {}), heard("vi42", { is_incomplete: true })])[2]).toBe(
-    "Heard as vi⁴₂ in B♭, all of them are chord tones, but not every note of the seventh chord sounds, which counts against it like one more note outside it.",
+    "Heard as vi⁴₂ in B♭, all of them are chord tones, but not every note of the seventh chord sounds, which counts against it like two more notes outside it.",
   );
 });
 
 /** A reading with what the comparisons found in it, and what it costs to believe. */
 function costing(
   [key, figure]: [string, string],
-  cost: Partial<WholeCost>,
+  cost: Partial<WholeCost> & { against?: Against[] },
   found: Standing[],
   rank?: number,
 ): JointOffer {
-  const { chord = 0, key: ofKey = 0 } = cost;
-  const nothing = { against: 0, ornamental: 0, around: 0, steps: 0 };
-  const whole = { ...nothing, chord, key: ofKey, total: chord + ofKey, ...cost };
+  const { against = [], ...given } = cost;
+  const { chord = against.reduce((sum, one) => sum + one.amount, 0), key: ofKey = 0 } = given;
+  const whole = { chord, key: ofKey, total: chord + ofKey, ...given };
   return offer(key, figure, {
     rank,
     order: [
-      { comparison: "order.least_cost", kind: "least_cost", cost: whole },
+      { comparison: "order.least_cost", kind: "least_cost", cost: whole, against },
       { comparison: "order.chord_tones", kind: "chord_tones", notes: NOTES, outside: [] },
       ...found,
     ],
@@ -195,6 +202,19 @@ function costing(
 }
 
 const NOTE = Math.log(12);
+
+/** One thing against a chord, which counts as often as it has notes, or `times` times. */
+function against(about: AgainstReason, notes: string[], times = notes.length || 1): Against {
+  return { about, notes, times, amount: times * (about === "steps_on" ? Math.log(4) : NOTE) };
+}
+
+/** A chord one step from the tonic of G major. */
+const PULLING: Against = {
+  about: "steps",
+  times: 1,
+  amount: Math.log(3),
+  in_key: ["G", "pulling"],
+};
 
 /** What is said of each reading after the opening and the notes on the beat, before the ranks. */
 const toldOf = (offers: JointOffer[]) => {
@@ -205,51 +225,69 @@ const toldOf = (offers: JointOffer[]) => {
 
 test("says what speaks against the chord of the first readings and against their keys, and which decides", () => {
   const offers = [
-    costing(["G", "V"], { around: 0.5, steps: 1, chord: 0.5 * NOTE + Math.log(3) }, []),
+    costing(["G", "V"], { against: [against("around_outside", [], 0.5), PULLING] }, []),
     costing(
       ["G", "viio"],
-      { against: 3, around: 1, steps: 1, chord: 4 * NOTE + Math.log(3), decided_by: "chord" },
-      [
-        { comparison: "order.nonchord_tones", kind: "nonchord_tones", outside: ["D"] },
-        { comparison: "order.complete", kind: "complete", missing: ["C"] },
-        { comparison: "order.bass", kind: "bass", lowest: "D", bass: "F#" },
-      ],
+      {
+        against: [
+          against("unconvincing", ["D"]),
+          against("missing", ["C"]),
+          against("bass", []),
+          against("around_missing", [], 1),
+          PULLING,
+        ],
+        decided_by: "chord",
+      },
+      [{ comparison: "order.bass", kind: "bass", lowest: "D", bass: "F#" }],
     ),
   ];
   expect(textsOf(offers).slice(2)).toEqual([
     "Two things can speak against a reading: its chord and its key. Both are given here as amounts, and the reading with the least against it in all comes first.",
-    "What speaks against a chord is added up: a note that nothing explains counts 2.5, and so does a note of the chord that doesn't sound. One note can count more than once, on the beat and around it.",
+    "What speaks against a chord is added up: a note that nothing explains counts 2.5, and so does a note of the chord that doesn't sound. One note can count more than once: here, around the moment, and each time it is struck there. The amounts are rounded, so their sums can differ a little from the totals.",
     "The notes around the moment count on average over this part of the beat, the beat, and the half bar, or the bar where it has two or three beats, since its chord may last as long as any of these.",
-    "Against the chord of V in G: the chord leaves 0.5 notes around the moment unexplained; the chord lies one step from the tonic of the likeliest key. That comes to 2.3. Nothing speaks against its key.",
-    "Against the chord of vii° in G: D sounds at the start of the beat outside the chord and does not each time move straight on by step, so it counts once more; C belongs to the chord but does not sound; its bass is F♯, though D is the lowest note at the start of the beat; the chord leaves 1 note around the moment unexplained, those on the beat counted once more; the chord lies one step from the tonic of the likeliest key. That comes to 11. Nothing speaks against its key.",
+    "Against the chord of V in G: around the moment, notes outside it are heard 0.5 times on average (1.2); in G major, the likeliest key, it holds the leading tone, which pulls to the tonic, one step from the tonic chord (1.1). That comes to 2.3. Nothing speaks against its key.",
+    "Against the chord of vii° in G: D sounds at the start of the beat outside the chord and does not each time move straight on by step, so it counts once more (2.5); C belongs to the chord but does not sound here (2.5); its bass is F♯, though D is the lowest note at the start of the beat (2.5); around the moment, 1 of its own notes is missing on average (2.5); in G major, the likeliest key, it holds the leading tone, which pulls to the tonic, one step from the tonic chord (1.1). That comes to 11. Nothing speaks against its key.",
     "The chord decides: V in G comes before vii° in G by its chord.",
     "Ranked first, V in G; second, vii° in G.",
   ]);
 });
 
 test("says that a chord is unstable or leaves out an essential note", () => {
+  const listed = [against("six_four", []), against("essential_notes", [])];
+  const essential = { comparison: "order.essential_notes", kind: "essential_notes" };
   const texts = textsOf([
-    costing(["G", "I64"], { against: 2, chord: 2 * NOTE }, [
-      { comparison: "order.six_four", kind: "six_four", is_six_four: true },
-      {
-        comparison: "order.essential_notes",
-        kind: "essential_notes",
-        notes: ["D", "F#", "A"],
-        outside: ["A"],
-      },
-    ]),
+    costing(["G", "I64"], { against: listed }, [{ ...essential, notes: ["D", "F#", "A"] }]),
     costing(["G", "V"], {}, []),
   ]);
   expect(texts).toContain(
-    "Against the chord of I⁶₄ in G: the chord is no more stable than a six-four; it leaves out a note of D, F♯ and A, the triad left without the passing and neighbour notes, which counts once more. That comes to 5. Nothing speaks against its key.",
+    "Against the chord of I⁶₄ in G: the chord is no more stable than a six-four (2.5); it leaves out a note of D, F♯ and A, the triad left without the passing and neighbour notes, which counts once more (2.5). That comes to 5. Nothing speaks against its key.",
   );
 });
 
 test("says that a note that steps on to a note of the chord counts for less", () => {
-  const passing = costing(["G", "V"], { against: 1, ornamental: 1, chord: Math.log(4) }, []);
-  Object.assign(passing.order![1]!, { notes: ["D", "F#", "G"], outside: ["G"], ornamental: ["G"] });
+  const passing = costing(["G", "V"], { against: [against("steps_on", ["G"])] }, []);
   expect(textsOf([passing, costing(["G", "I"], {}, [])])).toContain(
-    "Against the chord of V in G: G is outside it but moves on by step to one of its notes, so it counts for less than another note would. That comes to 1.4. Nothing speaks against its key.",
+    "Against the chord of V in G: G is outside it but moves on by step to one of its notes, so it counts for less than another note would (1.4). That comes to 1.4. Nothing speaks against its key.",
+  );
+});
+
+test("tells the ways in which a seventh that only decorates counts as one", () => {
+  const reasons = ["decorating", "decorated_triad", "decorating_missing"] as const;
+  const seventh = reasons.map((about) => against(about, about === "decorated_triad" ? [] : ["B"]));
+  const one = costing(["C", "I7"], { against: seventh }, []);
+  one.order![1]!.decorating = ["B"];
+  expect(textsOf([one, costing(["C", "I"], {}, [])])).toContain(
+    "Against the chord of I⁷ in C: B belongs to the seventh chord but only decorates a simpler one, so it counts as a note outside the chord and as a missing one, and once more since it is the seventh (7.5). That comes to 7.5. Nothing speaks against its key.",
+  );
+});
+
+test("says that a difference is hidden by the rounding", () => {
+  const offers = [
+    costing(["C", "I"], { key: 6.31 }, []),
+    costing(["c", "i"], { key: 6.33, decided_by: "key" }, []),
+  ];
+  expect(textsOf(offers)).toContain(
+    "The key decides: I in C comes before i in c by its key, by less than the rounded amounts show.",
   );
 });
 
@@ -275,13 +313,17 @@ test("says what a key counts for, and when the key decides", () => {
   const there = Math.log(0.998 / (0.002 / 23));
   const offers = [
     costing(["C", "IV6"], { chord: 3 }, []),
-    costing(["G", "V7"], { chord: 2, key: 4, decided_by: "key" }, []),
-    costing(["D", "V7"], { chord: 4, key: there, decided_by: "both" }, []),
+    costing(["G", "V7"], { against: [against("outside", ["C"])], key: 4, decided_by: "key" }, []),
+    costing(
+      ["D", "V7"],
+      { against: [against("outside", ["C", "G"])], key: there, decided_by: "both" },
+      [],
+    ),
   ];
   expect(toldOf(offers).slice(-4)).toEqual([
-    "Against the chord of V⁷ in G: what is said of it above. That comes to 2. Against its key: another fits the music heard better, which comes to 4.",
+    "Against the chord of V⁷ in G: C is outside it (2.5). That comes to 2.5. Against its key: another fits the music heard better, which comes to 4.",
     "The key decides: IV⁶ in C comes before V⁷ in G by its key, though its chord has more against it.",
-    "Against the chord of V⁷ in D: what is said of it above. That comes to 4. Against its key: another fits the music heard so much better that hearing this one takes a change of key, which comes to 9.3.",
+    "Against the chord of V⁷ in D: C and G are outside it (5). That comes to 5. Against its key: another fits the music heard so much better that hearing this one takes a change of key, which comes to 9.3.",
     "The chord and the key both speak for IV⁶ in C rather than V⁷ in D.",
   ]);
 });
@@ -310,7 +352,7 @@ function keyed(key: string, fit: number, found: Partial<Standing> = {}): JointOf
 
 test("says which keys fit the music heard best", () => {
   expect(textsOf([keyed("G", -10), keyed("e", -14), keyed("D", -20)])).toContain(
-    "The less well a key fits the music heard so far, the more this counts against its readings. Taking the notes of each half bar heard so far (each bar where the bar has two or three beats) and the chords that come in on its beats, and letting the key change only where these give strong reason, G major fits best, then E minor and D major, in that order.",
+    "The less well a key fits the music heard so far, the more this counts against its readings. Taking the notes of each half bar heard so far (each bar where the bar has two or three beats) and the chords that come in on its beats, and letting the key change only where these give strong reason, of the keys of these readings G major fits best, then E minor and D major, in that order.",
   );
 });
 
@@ -334,7 +376,7 @@ test("says what the chords heard are in each key by their pull to the tonic", ()
     { notes: d7!, figure: "IV", place: "neutral" },
   ];
   expect(textsOf([keyed("C", -10, { chords: inC }), keyed("D", -20, { chords: inD })])).toContain(
-    "The chords heard here are E–G–B and D–F♯–A–C. In C major they are iii, whose fifth, B, is settled and hardly pulls to C, and V⁷/V, which pulls to another chord than the tonic; in D major they are ii and IV, which lack the leading tone.",
+    "The chords counted for the key are E–G–B and D–F♯–A–C. In C major they are iii, whose fifth, B, is settled and hardly pulls to C, and V⁷/V, which pulls to another chord than the tonic; in D major they are ii and IV, which lack the leading tone.",
   );
 });
 
@@ -345,7 +387,7 @@ test("says that a minor key's major tonic triad is its tonic with the third rais
   expect(
     textsOf([keyed("a", -10, { chords: minor }), keyed("A", -11, { chords: major })]),
   ).toContain(
-    "The chord heard here is A–C♯–E. In A minor it is I, the tonic with its third raised, where the pull comes to rest; in A major it is I, where the pull comes to rest.",
+    "The chord counted for the key is A–C♯–E. In A minor it is I, the tonic with its third raised, where the pull comes to rest; in A major it is I, where the pull comes to rest.",
   );
 });
 

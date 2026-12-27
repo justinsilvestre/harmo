@@ -29,12 +29,12 @@ export function explanation(input: ExplanationInput, hindsight?: Hindsight): Exp
     return section && section.sentences.length > 0 ? [section] : [];
   });
   const summary = summarySection(input, questions, asked);
-  const later = hindsight ? hindsightSections(input, questions, hindsight) : [];
+  const later = hindsight ? hindsightSections(questions, hindsight) : [];
   const other = otherFindingsSection(input);
   const order = orderSection(input);
   const preferred = preferredSection(input);
   const sections = [
-    memorySection(input),
+    memorySection(input, hindsight?.document),
     ...asked,
     summary,
     other,

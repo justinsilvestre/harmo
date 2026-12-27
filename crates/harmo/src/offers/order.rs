@@ -13,6 +13,7 @@
 //! Each comparison decides through one function that also says what it found, so that `harmo explain` reports the
 //! reason from the same code that decides.
 
+mod against;
 mod chords;
 mod closes;
 pub mod cost;
@@ -21,6 +22,7 @@ mod resolution;
 mod six_fours;
 mod spans;
 
+use self::against::Against;
 use self::chords::{ChordInKey, HeardChord};
 use self::least_cost::{LEAST_COST, WholeCost, by_list, least_cost};
 use self::six_fours::SixFours;
@@ -147,7 +149,7 @@ pub const CHORD_TONES: Comparison = Comparison {
         Principle {
             about: "chord_tones",
             text: "Listeners prefer to hear the notes that sound as belonging to the chord rather than as decorations \
-                   outside it, so the reading that takes in more of the notes on the beat is listed first.",
+                   outside it, so each note that a reading leaves outside its chord speaks against it.",
             citation: 0,
             pages: "pp. 153–154",
         },
@@ -202,8 +204,8 @@ pub const CHORD_TONES: Comparison = Comparison {
         Principle {
             about: "incomplete",
             text: "Seventh chords other than dominants are usually heard complete, above all in inversion; in root position \
-                   the fifth is often left out. So where a note of such a chord does not sound, a simpler chord that \
-                   explains the notes as well is listed first.",
+                   the fifth is often left out. So a note of such a chord that does not sound \
+                   speaks against hearing it.",
             citation: 1,
             pages: "p. 100",
         },
@@ -326,8 +328,8 @@ pub const KEY_FIT: Comparison = Comparison {
         Principle {
             about: "key_fit",
             text: "Listeners hear the key that best accounts for the notes and chords heard half bar by half bar, and \
-                   stay in a key unless these give strong and persistent reason to leave it, so readings in that key \
-                   are listed first.",
+                   stay in a key unless these give strong and persistent reason to leave it, so the less well a \
+                   key fits, the more speaks against the readings in it.",
             citation: 0,
             pages: "pp. 84–89",
         },
@@ -409,7 +411,7 @@ pub const NONCHORD_TONES: Comparison = Comparison {
     principles: &[Principle {
         about: "nonchord_tones",
         text: "A note outside the chord is easiest to hear as a decoration where it is weak, or where its line moves on \
-               by step, so a reading that leaves a strong note outside its chord without such a step is listed later.",
+               by step, so a strong note left outside the chord without such a step speaks against a reading.",
         citation: 0,
         pages: "pp. 153–154",
     }],
@@ -440,8 +442,8 @@ pub const COMPLETE: Comparison = Comparison {
     }],
     principles: &[Principle {
         about: "complete",
-        text: "A chord is usually heard with all its notes present, so a reading whose chord sounds complete is \
-               listed before one that leaves some of its chord's notes unheard. A single chord note that is only \
+        text: "A chord is usually heard with all its notes present, so each note of its chord that is \
+               not heard speaks against a reading. A single chord note that is only \
                delayed, by a note that moves on to it by step, counts as present.",
         citation: 0,
         pages: "pp. 82, 121, 195–196",
@@ -494,7 +496,7 @@ pub const SIX_FOUR: Comparison = Comparison {
         Principle {
             about: "six_four",
             text: "A triad over its fifth, a six-four, sounds much less stable than the same triad over its root or its \
-               third, so where the notes can be heard as another chord as well, that chord is listed first. This does \
+               third, so being one speaks against a reading. This does \
                not count against a six-four over a bass that stays from a triad in root position on the same note, or \
                on the tonic before the dominant that it delays over the same bass, where such a chord is expected.",
             citation: 0,
@@ -571,7 +573,7 @@ pub const ESSENTIAL_NOTES: Comparison = Comparison {
         about: "essential_notes",
         text: "A weak note that only passes by step between other notes decorates the chord, even where it is consonant with \
                them. So where the notes of the beat without such decorations make up a triad, a reading that leaves one of \
-               these three notes outside its chord is listed later, unless that note leans on a note of its chord as an \
+               these three notes outside its chord has more against it, unless that note leans on a note of its chord as an \
                appoggiatura or a suspension does.",
         citation: 1,
         pages: "pp. 95, 369, 376",
@@ -643,7 +645,7 @@ pub const BASS: Comparison = Comparison {
     principles: &[Principle {
         about: "bass",
         text: "Listeners hear the note sounding lowest at the start of the beat, where the beat is strong, as the \
-               bass, so the reading whose bass is that note is listed first.",
+               bass, so another bass speaks against a reading.",
         citation: 0,
         pages: "pp. 115, 134",
     }],
@@ -715,6 +717,9 @@ pub struct Standing {
     /// What the reading costs to believe, all told (`LEAST_COST`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub cost: Option<WholeCost>,
+    /// All that speaks against the reading's chord, thing by thing, which adds up to `WholeCost::chord` (`LEAST_COST`).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub against: Vec<Against>,
     /// The notes it looked at, one spelling for each pitch class, in the order first heard: those of the beat
     /// (`CHORD_TONES`), or those left without `ornaments` where they make up a triad, and else none (`ESSENTIAL_NOTES`).
     #[serde(skip_serializing_if = "Vec::is_empty")]
@@ -868,24 +873,6 @@ impl Standing {
     /// (`ESSENTIAL_NOTES`).
     fn leaves_essential_notes(&self) -> bool {
         self.outside.len() > self.stands_for.len()
-    }
-
-    /// How many things the comparison finds against the reading, each of which costs as much as an unexplained note
-    /// (`LEAST_COST`). The key and the distance from the tonic have costs of their own, and an inversion costs nothing, since
-    /// listeners have no rule "preferring the bass note as root" (Temperley 2001, p. 295).
-    fn against(&self) -> usize {
-        match self.kind {
-            "chord_tones" => {
-                let (count, comes_later) = self.outside_chord();
-                count + usize::from(comes_later)
-            }
-            "nonchord_tones" => self.outside.len(),
-            "complete" => self.missing_members(),
-            "six_four" => usize::from(self.is_unstable()),
-            "essential_notes" => usize::from(self.leaves_essential_notes()),
-            "bass" => usize::from(!on_the_bass(self)),
-            _ => 0,
-        }
     }
 }
 

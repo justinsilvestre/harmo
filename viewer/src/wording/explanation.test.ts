@@ -70,9 +70,9 @@ function citedRule(input: ExplanationInput, sentence: Sentence): string[] {
   });
 }
 
-/** The sentences that say a question stays open, which cite no finding because none settles it. */
+/** The sentences on later cadences, which cite no finding: they say what the readings offered later hear. */
 const LEFT_OPEN =
-  /^(Nothing later|No later cadence)|a reading offered there, but .* stays open to interpretation\.$/;
+  /^(No clear authentic cadence|The next clear authentic cadence in one of these keys)/;
 
 for (const [name, moment] of Object.entries(MOMENTS)) {
   const input = inputFor(moment);
@@ -83,22 +83,6 @@ for (const [name, moment] of Object.entries(MOMENTS)) {
     const sentences = sentencesOf(input, whole);
     const uncited = sentences.filter((sentence) => sentence.sources.length === 0);
     expect(uncited.filter((sentence) => !LEFT_OPEN.test(sentence.text))).toEqual([]);
-  });
-
-  test(`what later music did at ${name} is told only from what settles it or changed the hearing`, () => {
-    const later = explanation(input, whole).filter((section) =>
-      ["Why the hearing changed", "What later music settles"].includes(section.title),
-    );
-    const texts = later.flatMap((section) => section.sentences.map((s) => s.text));
-    expect(texts.filter((text) => /stops hearing|left the|search/.test(text))).toEqual([]);
-  });
-
-  test(`the change of hearing at ${name} is told as a story, not as a log`, () => {
-    const changed = explanation(input, whole).find(
-      (section) => section.title === "Why the hearing changed",
-    );
-    const texts = (changed?.sentences ?? []).map((s) => s.text);
-    expect(texts.filter((text) => /^(So |Just before|Still,)|trade places/.test(text))).toEqual([]);
   });
 
   test(`each principle about ${name} is given once, and each section gives at most one in its text`, () => {
@@ -206,19 +190,9 @@ test("figures are set as a theory text sets them", () => {
   ]);
 });
 
-test("the change of hearing at K. 545/i, m. 15 is told as a story in musical order", () => {
-  const changed = explanation(inputFor(MOMENTS.k545!), hindsightFor(MOMENTS.k545!)).find(
-    (section) => section.title === "Why the hearing changed",
-  );
-  expect(changed!.sentences.map((s) => s.text)).toEqual([
-    "At m. 15 at 57.25, the B chord comes back.",
-    "The hearing turns from V⁶₄ in C to iii⁷ in G there.",
-  ]);
-});
-
 test("without hindsight an explanation says nothing of what later music did", () => {
   const titles = explanation(inputFor(MOMENTS.k545!)).map((section) => section.title);
-  expect(titles).not.toContain("Why the hearing changed");
+  expect(titles).not.toContain("What comes later");
   expect(titles).not.toContain("What later music settles");
 });
 
@@ -226,24 +200,25 @@ test("the key so far names the key each moment's inspected reading holds, where 
   const texts = Object.fromEntries(
     Object.entries(MOMENTS).map(([name, moment]) => [
       name,
-      explanation(inputFor(moment)).find((section) => section.title === "The key so far")
-        ?.sentences[0]?.text,
+      explanation(inputFor(moment), hindsightFor(moment)).find(
+        (section) => section.title === "The key so far",
+      )?.sentences[0]?.text,
     ]),
   );
   expect(texts).toEqual({
-    k545: "Up to this chord, the listener has held G major since m. 12, beat 2, after C major, the home key, not yet confirmed by a cadence or a phrase ending.",
+    k545: "Up to this chord, the listener has held G major since m. 12, beat 1, after C major, the home key, not yet confirmed by a clear authentic cadence, or by a phrase ending on its tonic or dominant.",
     chorale003:
       "Up to this chord, the opening may still be heard in A major, A minor or E major; this reading hears it in A minor.",
     chorale007:
-      "Up to this chord, the listener has held A major since m. 33, beat 1, after E major, confirmed by the phrase ending at the fermata on m. 34, beat 1.",
+      "Up to this chord, the listener has held A major since m. 33, beat 1, after E major, confirmed by the phrase ending on m. 34, beat 1.",
     pivot:
-      "Up to this chord, the listener has held A minor since the opening, confirmed by the phrase ending at the fermata on m. 3, beat 1.",
+      "Up to this chord, the listener has held A minor since the opening, confirmed by the authentic cadence arriving on m. 8, beat 1.",
     suspension:
-      "Up to this chord, the listener has held A♭ major since m. 5, beat 2, after F minor, the home key, not yet confirmed by a cadence or a phrase ending.",
+      "Up to this chord, the listener has held A♭ major since m. 5, beat 2, after F minor, the home key, not yet confirmed by a clear authentic cadence, or by a phrase ending on its tonic or dominant.",
     applied:
       "Up to this chord, this reading has heard the music in G major since the opening, beside A minor, the main key on which the opening has settled.",
     change:
-      "Up to this chord, the listener has held C major since the opening, confirmed by the cadential six-four that resolved to V on m. 11, beat 1.",
+      "Up to this chord, the listener has held C major since the opening, confirmed by the phrase ending on m. 12, beat 3.",
   });
 });
 

@@ -222,6 +222,11 @@ pub fn chord(chord: Chord) -> String {
     format!("the {} {kind}", pitch(chord.root))
 }
 
+/// Names the notes of a chord from its root: "G–B–D–F".
+pub fn notes_of(chord: Chord) -> String {
+    chord.members().map(pitch).collect::<Vec<_>>().join("–")
+}
+
 /// Writes a reading in prose: "V7 in C major", "vii°6 in F minor", "♭III6 in E♭ major".
 pub fn reading(label: &Label) -> String {
     let output = reading_output(label, Category::Diatonic);

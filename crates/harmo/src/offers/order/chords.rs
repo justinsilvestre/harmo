@@ -76,6 +76,18 @@ impl Place {
             Place::Foreign => FOREIGN,
         }
     }
+
+    /// Its name in a finding (`ChordInKey::place`).
+    fn name(self) -> &'static str {
+        match self {
+            Place::Tonic => "tonic",
+            Place::Pulling => "pulling",
+            Place::Neutral => "neutral",
+            Place::Settled => "settled",
+            Place::Applied { .. } => "applied",
+            Place::Foreign => "foreign",
+        }
+    }
 }
 
 /// What a chord heard is in a reading's key, as `Place` tells.
@@ -83,6 +95,8 @@ impl Place {
 pub struct ChordInKey {
     /// Its notes, from the root.
     pub notes: Vec<String>,
+    /// The slice at which it begins, which may come after the moment.
+    pub slice: usize,
     /// Its Roman numeral, in root position; none where it is foreign to the key.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub figure: Option<String>,
@@ -299,6 +313,11 @@ pub fn steps_in(chord: Chord, key: usize) -> u32 {
     place(pitch_class(chord.root), chord.quality, key).steps()
 }
 
+/// What `chord` is in the key with index `key` (`ChordInKey::place`), as `steps_in` counts it.
+pub fn place_name(chord: Chord, key: usize) -> &'static str {
+    place(pitch_class(chord.root), chord.quality, key).name()
+}
+
 /// Whether `after` is the tonic of the key with index `key` and `before` its dominant or its leading-tone chord, so that the
 /// key's dominant reaches its tonic.
 pub fn resolves(before: &HeardChord, after: &HeardChord, key: usize) -> bool {
@@ -324,6 +343,7 @@ pub fn in_key(heard: &HeardChord, key: Key) -> ChordInKey {
     if heard.raised_until.is_some() && key.mode == Mode::Minor && root == pitch_class(key.tonic) {
         return ChordInKey {
             notes: chord.members().map(tpc_name).collect(),
+            slice: heard.slice,
             figure: Some(Label::new(key, None, chord, chord.root).figure()),
             place: "raised_tonic",
             leading_tone: None,
@@ -336,15 +356,9 @@ pub fn in_key(heard: &HeardChord, key: Key) -> ChordInKey {
     let member = chord.members().position(|note| pitch_class(note) == leading).filter(|_| is_own);
     ChordInKey {
         notes: chord.members().map(tpc_name).collect(),
+        slice: heard.slice,
         figure: figure(chord, key),
-        place: match place {
-            Place::Tonic => "tonic",
-            Place::Pulling => "pulling",
-            Place::Neutral => "neutral",
-            Place::Settled => "settled",
-            Place::Applied { .. } => "applied",
-            Place::Foreign => "foreign",
-        },
+        place: place.name(),
         leading_tone: member.and_then(|index| chord.members().nth(index)).map(tpc_name),
         member: member.map(|index| ["root", "third", "fifth", "seventh"][index]),
     }

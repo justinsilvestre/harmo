@@ -63,7 +63,7 @@ test("an open span and the readings that keep it open form one block", () => {
   expect(blocks).toEqual(["first", "middle", "last"]);
 });
 
-test("the question mark sits once on the block, on the reading ranked first at the end", () => {
+test("the question mark sits once on the block, on the main line at the end", () => {
   const marks = numeralsOf(document, undefined).rows.map(
     (row) => row.find((box) => box.start === 4)?.uncertain,
   );
@@ -111,7 +111,7 @@ test("a reading that divides the music differently is outside the block and says
     block: undefined,
     strength: "far",
     texture: "dashed",
-    hint: "V in G, heard as one longer chord that takes in the chord of the reading ranked first",
+    hint: "V in G, heard as one longer chord that takes in the chord of the main line",
   });
 });
 

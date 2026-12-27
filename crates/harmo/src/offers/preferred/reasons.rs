@@ -80,7 +80,7 @@ impl Because {
                     .to_string()
             }
             Because::FitsMoment { better_than } => format!(
-                "Every note sounding belongs to its chord, which explains this part of the beat better than {}.",
+                "Every note sounding at this moment belongs to its chord, which explains this part of the beat better than {}.",
                 name(better_than)
             ),
             Because::CloseKey { beside, sign } => {

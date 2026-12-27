@@ -55,15 +55,15 @@ function finalStack(document: AnalysisDocument, span: Segment, index: number): L
   ];
 }
 
-/** Returns the reading the listener held for a span at the time, where the reading ranked first at the end differs from it. */
+/** Returns the reading of a span that was ranked first at the time, where the main line has another. */
 export function readingAtTheTime(span: Segment): Reading | undefined {
   const heard = span.key_status?.leading_reading;
   return heard && !isSameReading(heard, span.reading) ? heard : undefined;
 }
 
-/** Says that a span was heard otherwise at the time. */
+/** Says that another reading of a span was ranked first at the time. */
 export function heardBeforeWords(before: Reading): string {
-  return `Heard at the time as ${readingInKey(before)}, revised later.`;
+  return `Ranked first at the time: ${readingInKey(before)}.`;
 }
 
 /** Takes a box out of a block, for a span that the engine does not mark as open. */

@@ -48,7 +48,7 @@ test("says the notes form a chord only where they are the chord's notes, and oth
   whole.reading = reading("G", "I6", { root: "G", quality: "M", inversion: 1 });
   const [first, second] = hearings([rising, whole]);
   expect(first).toBe(
-    "Heard as vii°⁶₄/vi in C, the chord is a G♯ diminished triad in second inversion, with D in the bass; its G♯ and B do not sound and are only implied, and the C♯ that sounds is not part of it.",
+    "Heard as vii°⁶₄/vi in C, the chord is a G♯ diminished triad in second inversion, with D in the bass; its G♯ and B do not sound and are only implied, and the C♯ that sounds on this beat is not part of it.",
   );
   expect(second).toBe(
     "Heard as I⁶ in G, the notes form a G major triad in first inversion, with B in the bass.",

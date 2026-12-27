@@ -2,9 +2,13 @@
 //! decides nothing (docs/design/listener-state.md, principle 5), so what `harmo explain` tells of the past of a reading
 //! cannot be read from the history stored. It is read from the one whose keys best account for the music heard, by the key
 //! model that orders the readings (`order::KeyTerms`): "we prefer to remain in the key we are in, unless there is strong
-//! and persistent evidence to the contrary" (Temperley 2001, p. 188). The key held, the key before it, the cadences and
-//! phrase endings and the goal awaited are all read from that one history. Where the reading's chord began is told from all of
+//! and persistent evidence to the contrary" (Temperley 2001, p. 188), and whose chords best account for the notes
+//! (`chord_terms`). The key held, the key before it, the cadences and
+//! phrase endings and the goal awaited are all read from that one history, as far as the notes bear them out (`past`). Where the reading's chord began is told from all of
 //! them (`chord_start`). Neither decides anything offered, nor its order.
+
+pub mod chord_terms;
+pub mod past;
 
 use super::order::KeyTerms;
 use crate::engine::fast_hash::FastHashSet;
@@ -12,12 +16,13 @@ use crate::engine::finding::Finding;
 use crate::engine::model::{KeyHypothesisId, KeySegment};
 use crate::engine::rule::Citation;
 use crate::heard::Heard;
-use crate::memory::key::KeyMemory;
 use crate::readers::ReaderRule;
 use crate::rules::sources::TEMPERLEY_2001;
 use crate::score::slicing::Slice;
 use crate::theory::chord::Chord;
 use crate::theory::label::Label;
+use chord_terms::ChordTerms;
+use past::Past;
 
 /// For each stored hypothesis, the likeliest of the histories that left its state. A hypothesis's history depends on
 /// nothing heard after it.
@@ -27,7 +32,7 @@ pub struct LikeliestHistories {
 
 #[derive(Clone, Copy)]
 struct Step {
-    /// The log probability of the history's keys and of the music heard in them.
+    /// The log probability of the history's keys and chords and of the music heard in them.
     fit: f64,
     /// The hypothesis before, at the slice before.
     before: KeyHypothesisId,
@@ -37,18 +42,22 @@ impl LikeliestHistories {
     /// Finds them for every hypothesis stored in the music heard.
     pub fn of(heard: &Heard) -> LikeliestHistories {
         let terms = KeyTerms::of(heard.slices());
+        let mut chords = ChordTerms::of(heard.slices());
         let mut steps: Vec<Step> = Vec::new();
         for at in 0..heard.slices().len() {
             for id in steps.len() as u32..heard.first_stored_after(at) {
                 let hypothesis = KeyHypothesisId::new(id);
-                let key = heard.segment(hypothesis).function.key;
+                let segment = heard.segment(hypothesis);
+                let key = segment.function.key;
+                let (begun, held) = (chords.beginning(at, &segment), chords.going_on(at, &segment));
                 let after = |before: KeyHypothesisId| {
                     if before == KeyHypothesisId::NONE {
-                        return Step { fit: 0.0, before };
+                        return Step { fit: begun, before };
                     }
                     let is_held = heard.segment(before).function.key == key;
                     let change = if is_held { 0.0 } else { KeyTerms::change() };
-                    Step { fit: steps[before.0 as usize].fit + change, before }
+                    let chord = if goes_on(heard, before, hypothesis) { held } else { begun };
+                    Step { fit: steps[before.0 as usize].fit + change + chord, before }
                 };
                 let ways = histories_before(heard, hypothesis).map(after);
                 let likeliest = ways.reduce(|a, b| if b.fit > a.fit { b } else { a }).expect("a history");
@@ -242,14 +251,23 @@ impl ToldHistory {
     }
 
     /// What the history remembered as the reading's chord arrived; none where that chord is its first.
-    pub fn remembered(&self, heard: &Heard) -> Option<KeyMemory> {
+    pub fn past(&self, heard: &Heard) -> Option<Past> {
         let slices = heard.slices();
-        let (_, before) = self.chords.split_last()?;
+        let (last, before) = self.chords.split_last()?;
         let (first, others) = before.split_first()?;
-        let closed = |memory: KeyMemory, chord: &KeySegment| {
-            memory.entering(chord.function.key, chord.heard.start).after(chord, slices)
-        };
-        Some(others.iter().fold(KeyMemory::opening(first).after(first, slices), closed))
+        let nexts = self.chords[2..].iter().map(|chord| chord.heard.start as usize);
+        let second = others.first().unwrap_or(last).heard.start as usize;
+        let past = Past::opening(first, second, slices);
+        Some(others.iter().zip(nexts).fold(past, |past, (chord, next)| past.after(chord, next, slices)))
+    }
+
+    /// The first and the last slice of the chord that the history hears at slice `at`.
+    pub fn span_at(&self, at: usize) -> Option<(usize, usize)> {
+        let start_of = |chord: &KeySegment| chord.heard.start as usize;
+        let after = self.chords.partition_point(|chord| start_of(chord) <= at);
+        let first = start_of(self.chords.get(after.checked_sub(1)?)?);
+        let next = self.chords.get(after).map(start_of)?;
+        Some((first, next - 1))
     }
 
     /// The label the history gives slice `at`.

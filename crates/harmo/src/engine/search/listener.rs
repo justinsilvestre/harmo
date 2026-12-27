@@ -55,7 +55,12 @@ pub fn hold(
     let mut memories = Memories::new(moment.layers, moment.slices);
     let proposed = kept.len();
     let at = (moment.slices, moment.index);
-    let stated = kept.map(|h| (h, memories.state(pending, &h)));
+    let stated = kept.map(|h| {
+        trace::listen();
+        let state = memories.state(pending, &h);
+        trace::keys_heard(pending, moment, &h);
+        (h, state)
+    });
     let tests = OpeningTests::at(&stated, at, &mut keys_heard.settled);
     let mut opening = tests.rule_out(stated);
     trace::dropped(pending, moment, &opening.left_out, |stated| tests.all_dropping(stated));

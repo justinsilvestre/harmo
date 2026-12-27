@@ -286,7 +286,7 @@ fn chords_on(roots: &[Tpc]) -> impl Iterator<Item = Chord> + '_ {
     roots.iter().flat_map(|&root| QUALITIES.iter().map(move |&q| Chord::new(root, q)))
 }
 
-fn set_of(chord: Chord) -> PcSet {
+pub fn set_of(chord: Chord) -> PcSet {
     chord.members().fold(0, |set, tpc| set | 1 << pitch_class(tpc))
 }
 

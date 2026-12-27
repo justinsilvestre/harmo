@@ -49,6 +49,11 @@ pub fn borne_out(slices: &[Slice], at: usize, (kind, key): (CadenceKind, Key)) -
     }
 }
 
+/// Whether the notes bear out an authentic cadence in `key` heard to arrive at slice `at`, perfect or imperfect.
+pub fn is_authentic_by_notes(slices: &[Slice], at: usize, key: Key) -> bool {
+    [CadenceKind::Pac, CadenceKind::Iac].into_iter().any(|kind| borne_out(slices, at, (kind, key)).is_ok())
+}
+
 /// Returns the note struck in the bass at slice `at`, where the bass comes to it from the note a fifth above, as to a tonic from
 /// the root of its dominant.
 pub fn tonic_reached(slices: &[Slice], at: usize) -> Option<Tpc> {

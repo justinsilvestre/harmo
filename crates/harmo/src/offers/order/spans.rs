@@ -67,10 +67,28 @@ impl Spans {
 
     /// How many notes the chord leaves unexplained, on average over the units up to the one above the beat: each is as likely as
     /// the others to be how long the chord lasts. A whole bar of four beats holds the notes of too many other chords.
-    pub fn unexplained_on_average(&self, chord: &Judged) -> f64 {
+    pub fn unexplained_on_average(&self, chord: &Judged) -> Unexplained {
         let near = &self.0[..self.0.len().min(NEAR)];
-        let counts = near.iter().map(|span| chord.unexplained(span)).sum::<usize>();
-        counts as f64 / near.len().max(1) as f64
+        let counts: Vec<(usize, usize)> = near.iter().map(|span| chord.outside_and_missing(span)).collect();
+        let average = |total: usize| total as f64 / near.len().max(1) as f64;
+        Unexplained {
+            outside: average(counts.iter().map(|(outside, _)| outside).sum()),
+            missing: average(counts.iter().map(|(_, missing)| missing).sum()),
+        }
+    }
+}
+
+/// What a chord leaves unexplained over some notes: how many of them lie outside it, each time one is struck, and how many of its
+/// members do not sound.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Unexplained {
+    pub outside: f64,
+    pub missing: f64,
+}
+
+impl Unexplained {
+    pub fn total(&self) -> f64 {
+        self.outside + self.missing
     }
 }
 
@@ -116,6 +134,11 @@ impl Judged {
     /// struck later, once for each slice where it is struck, and each of its members that never sounds. Among the notes on which
     /// the readings are compared, a note that stands for a member counts as that member.
     pub fn unexplained(&self, span: &Span) -> usize {
+        let (outside, missing) = self.outside_and_missing(span);
+        outside + missing
+    }
+
+    fn outside_and_missing(&self, span: &Span) -> (usize, usize) {
         let (mut heard, mut outside) = (0u16, 0);
         for slice in &span.slices {
             let (stand_ins, stood_for) =
@@ -123,7 +146,7 @@ impl Judged {
             heard |= slice.all | stood_for;
             outside += (slice.entering & !(self.chord | stand_ins)).count_ones();
         }
-        (outside + (self.chord & !heard).count_ones()) as usize
+        (outside as usize, (self.chord & !heard).count_ones() as usize)
     }
 }
 
@@ -165,7 +188,7 @@ mod tests {
     fn the_units_up_to_the_half_bar_count_alike_in_the_average() {
         let c: &[&str] = &["C", "E", "G"];
         let spans = Spans::of(&beats(&[c, &["D", "F", "A"], c, c]), 1);
-        assert_eq!(spans.unexplained_on_average(&judged("D", Quality::Minor)), 1.0);
+        assert_eq!(spans.unexplained_on_average(&judged("D", Quality::Minor)).total(), 1.0);
     }
 
     /// C, E and G last the half bar with a B that only decorates I⁷ on the beat: it explains the B no better than I does.
@@ -175,7 +198,7 @@ mod tests {
         let seventh = reading(C, None, ("C", Quality::MajorSeventh));
         let decorating = Standing { decorating: vec!["B".into()], ..Standing::default() };
         let counted = |standing| spans.unexplained_on_average(&Judged::as_heard(&seventh, &standing));
-        assert_eq!(counted(Standing::default()), 0.0);
+        assert_eq!(counted(Standing::default()).total(), 0.0);
         assert_eq!(counted(decorating), spans.unexplained_on_average(&judged("C", Quality::Major)));
     }
 }

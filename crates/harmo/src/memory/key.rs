@@ -159,10 +159,9 @@ pub struct Awaited {
 /// How a key area was confirmed.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Confirmation {
-    /// A phrase ended within the area.
-    PhraseEnding,
-    /// An authentic cadence, whose tonic arrived at the slice given.
-    AuthenticCadence(u32),
+    /// A phrase that ended on the key's tonic or dominant, with its last slice.
+    PhraseEnding(u32),
+    AuthenticCadence(Arrival),
     /// A cadential six-four, whose dominant arrived at the slice given.
     CadentialSixFour(u32),
 }
@@ -301,19 +300,6 @@ impl KeyHeld {
             before,
             home,
         }
-    }
-
-    /// Returns what confirmed the area by the given slice, if anything did: a phrase ending since
-    /// it began, an authentic cadence or a cadential six-four.
-    pub fn confirmation(&self, slices: &[Slice], slice: &Slice) -> Option<Confirmation> {
-        let start = slices.get(self.start as usize);
-        if start.is_some_and(|start| start.phrase != slice.phrase) {
-            return Some(Confirmation::PhraseEnding);
-        }
-        if let Some(arrival) = self.cadence {
-            return Some(Confirmation::AuthenticCadence(arrival.at));
-        }
-        self.six_four.map(Confirmation::CadentialSixFour)
     }
 }
 
