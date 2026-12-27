@@ -148,6 +148,7 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
         states_held = held.states;
         let behind = layers.keys_behind.last().copied().unwrap_or_default();
         layers.keys_behind.push(behind.after(&slices[index], &keys_heard.established));
+        layers.keys_by_all.push(std::mem::take(&mut keys_heard.by_all));
         if let Some(mut audit) = search.audit.take() {
             audit::record_held(&mut audit, &pending, &decided.left_out, held.kept.len());
             holding.push(audit);

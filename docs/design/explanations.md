@@ -1,6 +1,6 @@
 # Design: explanations that come from the decisions themselves
 
-This is a proposal; none of it is built. It covers the explanation for learners (`harmo explain` and the viewer) and the trace for developers (`harmo explain --trace`).
+The keys in the trace are built so (step 2 below); the rest is a proposal. It covers the explanation for learners (`harmo explain` and the viewer) and the trace for developers (`harmo explain --trace`).
 
 ## Summary
 
@@ -54,7 +54,7 @@ The **account** of a reading is the chain of steps from the offer back to where 
 Several ways nearly always lead to the same reading, since the engine combines interpretations that come to hear the music alike. In the trial, 467 of 512 readings had ways that differ in where or how the key came. So the account needs a rule for what to tell:
 
 - **It tells the notes, not the chord that one way happened to hold.** At the latest event, the ways of 130 readings differed in the chord, but in 123 of those they had read the same notes.
-- **It tells the latest event since which the key has been in play,** and the trace says that there are other ways, and how many.
+- **It tells the latest event since which the key has been in play,** and the trace says whether the key was in play before it on other ways. It doesn't say on how many: counting them means following every way back to the start of the piece, which took minutes and gigabytes in long pieces.
 - **"Not yet", "no" and "only" are said of all ways.** "Not yet confirmed" needs a fact that covers every way to the reading. One way without a cadence isn't enough.
 
 A reading that isn't offered has an account too: its ways end in steps that left it out. A name that stands for several chords is told as several. Each is told to have failed at its own last step.
@@ -131,6 +131,16 @@ No chord is in the rule's answer, so no sentence can name one.
 Of 13 further cases found since, 5 would be impossible. In the other 8 the notes would be placed correctly, but the engine's own hearing is doubtful; three of them are cadences that it offers where the notes don't make one.
 
 This is a check on paper: it applies the design's rules to the cause found for each sentence.
+
+## What building the keys showed
+
+`KeysNow::hear` returns what a slice did to the keys as a list of changes, each with its grounds, and the keys after the slice are made from those changes and nothing else (`memory/key/play/one.rs`). The search drops the list. `KeyAccounts` (`engine/key/account.rs`) calls the same function again on the keys stored, and follows each way back to the latest event. `Layers::keys_by_all` holds what the search decides for all interpretations at once. `harmo probe-key-accounts` checks all of it on whole pieces:
+
+- **The steps called again give the stored keys** for every interpretation of every piece in `tune`. Where one doesn't, the trace is an error.
+- **Each sign of a key is tested on its grounds alone:** the rule hears only the notes it reported and must decide the same. The test found two faults while the step was being built. The rule for a six-four had read its bass without reporting it. And a sign heard at the slice where another key was confirmed was told beside the key held before that; a change now says itself beside which key it was made.
+- **It costs the search 1–3% more time,** and about 120 bytes a slice. A trace of one moment takes about as long as before. The slowest readings took about 3 s to follow back. Following every moment of a long piece with one `KeyAccounts` took gigabytes, so the learner's text for a whole piece (step 4) needs a way to keep less.
+- **What is still untrue is the wording.** Two samples judged blind gave 14 untrue sentences in 203, nearly all from two loose forms, such as a chord placed only where it began, though its notes came later. A third gave 10 in 85: four chord names that the engine holds against the notes, and six from three other loose forms. Each form was mended once for all pieces. The last mended ones haven't been judged again.
+- **Whether a past went on with its chord or began one isn't stored.** It is taken to go on where the chord is the same.
 
 ## What it costs
 

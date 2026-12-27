@@ -101,7 +101,10 @@ impl Search<'_> {
                 decided.kept.iter().map(|&(position, why)| (position, Ok(why))).collect();
             after.extend(decided.left_out.iter().map(|&(position, why)| (position, Err(why))));
             after.sort_unstable_by_key(|(position, _)| *position);
-            let tried = after.into_iter().map(|after| self.tried((moment, exits), opening, after));
+            let tried = after.into_iter().map(|(position, decision)| {
+                let tried = self.tried((moment, exits), opening, (position, decision));
+                (tried, exits.keys[position].hypothesis)
+            });
             trace::opening(moment, label, parents, tried.collect());
         }
     }
@@ -131,7 +134,7 @@ impl Search<'_> {
         trace::Tried {
             decision,
             also: stops.into_iter().skip(1).collect(),
-            keys: exit.memory.map(|memory| trace::keys_held(exit.hypothesis, memory.play)),
+            keys: exit.memory.map(|memory| trace::KeysHeld::of(&memory.play)),
             previous: exit.segment.map(|s| s.label()),
             previous_start: exit.segment.map(|s| s.heard.start as usize),
             signs,

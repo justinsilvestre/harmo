@@ -3,8 +3,10 @@
 //! given by its number (`rule_name`), wherever it is cited. Where a test in the code has no decision or no page
 //! in the design, the table says so (`Basis::None`, `source: None`) rather than lend it one.
 
-use super::record::{Fate, Settle};
+use super::record::Fate;
+use crate::engine::key::account::{By, KeyEvent};
 use crate::engine::search::audit::Outcome;
+use crate::memory::key::play::change::SettledBy;
 use crate::offers::evidence::notes::BassHeard;
 use crate::offers::offer::pool::reasons::{LeftOut, Offered};
 use crate::offers::offered::reasons::{LetIn, NotOffered, Question};
@@ -422,21 +424,27 @@ pub const KEY_ENTRY: Condition = unnumbered(
     "key.entry",
 );
 
-/// The condition behind a sign that settles the opening reading.
-pub fn of_settle(way: Option<Settle>) -> Condition {
-    if way == Some(Settle::OpeningTonic) {
-        return OPENING_TONIC;
+/// The condition behind an event that brought a key in or established it.
+pub fn of_key_event(event: &KeyEvent) -> Condition {
+    match &event.by {
+        By::Start => OPENING_READING,
+        By::Sign(signed, _) => of_sign(signed.sign()),
+        By::Settled { by, .. } => of_settled(*by),
+        By::SettledAsOpeningTonic => OPENING_TONIC,
+        By::Cadence(_) | By::Confirmed { .. } => CONFIRMED,
+        By::TookOver { why, .. } => of_given_up(*why),
     }
-    let (name, says) = match way {
-        Some(Settle::TonicAfterDominant) => (
+}
+
+/// The condition behind a sign that settles the opening reading.
+fn of_settled(by: SettledBy) -> Condition {
+    let (name, says) = match by {
+        SettledBy::TonicAfterDominant(_) => (
             "the rule that the tonic after its dominant confirms a key possible from the start",
             "the key's tonic triad after its dominant, stated in the notes",
         ),
-        Some(Settle::CadenceInLocal | Settle::Cadence) => {
+        SettledBy::CadenceInLocal(_) | SettledBy::Cadence(_) => {
             ("the rule that a cadence confirms a key possible from the start", "a cadence in the key")
-        }
-        None | Some(Settle::OpeningTonic) => {
-            ("the rule that a sign confirms a key possible from the start", "a sign of the key")
         }
     };
     Condition { name, ..condition(says, Basis::Decision(4), Some("Caplin p. 62"), "memory::key::play") }
@@ -558,7 +566,7 @@ pub const GIVEN_UP_AT_OPENING: Condition = condition(
 /// The condition by which a key was given up.
 pub fn of_given_up(why: Left) -> Condition {
     match why {
-        Left::Cadence => GIVEN_UP,
+        Left::Cadence(_) => GIVEN_UP,
         Left::OpeningTonic => GIVEN_UP_AT_OPENING,
     }
 }

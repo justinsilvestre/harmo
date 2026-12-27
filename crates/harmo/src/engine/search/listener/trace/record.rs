@@ -1,13 +1,14 @@
 //! What a trace records (`search::listener::trace`).
 
-use super::keys_came::{Came, KeyHeard, KeyStands};
+use crate::engine::key::account::{KeyEvent, KeyStanding};
 use crate::engine::key::hooks::Admitted;
 use crate::engine::model::KeyHypothesisId;
 use crate::engine::parents::opens::{GivesWay, KeptOut, Opens};
 use crate::engine::search::audit::Outcome;
-use crate::engine::search::listener::keys::{NamedIn, OutOfPlay};
-use crate::engine::search::listener::merge::{Held, MergedInto, Stands};
+use crate::engine::search::listener::keys::OutOfPlay;
+use crate::engine::search::listener::merge::{MergedInto, Stands};
 use crate::engine::search::listener::opening::OutOfOpening;
+use crate::memory::key::key_set::KeySet;
 use crate::memory::key::play::KeyPlay;
 use crate::offers::offer::pool::reasons::LeftOut;
 use crate::offers::offered::reasons::{LetIn, NotOffered};
@@ -16,12 +17,14 @@ use crate::rules::chord::condition::unresolved::{NoKind, NoteOutside};
 use crate::rules::chord::condition::{Ruled, RuledBy};
 use crate::rules::chord::nonchord_tone::{Motion, NoteLine};
 use crate::rules::chord::ornament_figure::LOOK_AHEAD;
+use crate::rules::grounds::ChordHeld;
 use crate::rules::key::given_up::Left;
+use crate::rules::key::in_play::Signed;
 use crate::rules::key::sign::SignTest;
 use crate::score::slicing::{Slice, SliceNote};
 use crate::theory::key::Key;
 use crate::theory::label::Label;
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 
 /// The moment and reading traced, and the slices over which the trace follows it.
 #[derive(Clone, Copy, Debug)]
@@ -182,6 +185,8 @@ pub struct Opening {
     /// What became of it after the held interpretations, each kind with how many: whether a test kept it from
     /// opening after them, the keys they held, and the tests of a sign made.
     pub tried: Vec<(Tried, usize)>,
+    /// Those held interpretations, stored at the slice before, in the order of `tried`.
+    pub after: Vec<Vec<KeyHypothesisId>>,
 }
 
 impl Opening {
@@ -231,44 +236,57 @@ impl Tried {
     }
 }
 
-/// The keys an interpretation holds, and how each came to stand so in it.
-#[derive(Clone, Debug, PartialEq, Eq)]
+/// The keys an interpretation holds. How each came to stand so is told by its account (`engine::key::account`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct KeysHeld {
-    pub established: Key,
-    /// Whether the key established is still an unsettled opening reading.
-    pub opening: bool,
-    /// The key established first, then the other keys in play as local tonics.
-    pub keys: Vec<KeyStands>,
-}
-
-/// How the reading's key stands, after a slice, in an interpretation that names the reading's chord in it.
-#[derive(Clone, Debug, PartialEq, Eq)]
-pub struct KeyNamed {
-    pub slice: usize,
-    /// The key held, or the opening reading while `opening` holds.
+    /// The key established, or the opening reading while `opening` holds.
     pub established: Key,
     pub opening: bool,
-    /// Whether every interpretation held after the slice holds that key established.
-    pub in_all: bool,
-    /// Why the chord may be named in the key.
-    pub named: NamedIn,
-    /// How the key on the reading's tonic stands, where it is in force.
-    pub stands: Option<KeyStands>,
+    /// The local tonics held possible beside it.
+    pub locals: KeySet,
 }
 
-impl KeyNamed {
-    pub fn new(
-        (slice, held): (usize, &[&Held]),
-        play: KeyPlay,
-        named: NamedIn,
-        stands: Option<KeyStands>,
-    ) -> KeyNamed {
-        let holds = |other: KeyPlay| {
-            !other.opening && !play.opening && other.established.tonic == play.established.tonic
-        };
-        let in_all = held.iter().all(|h| holds(h.state.play));
-        KeyNamed { slice, established: play.established, opening: play.opening, in_all, named, stands }
+impl KeysHeld {
+    pub fn of(play: &KeyPlay) -> KeysHeld {
+        let locals = play.locals.keys().filter(|key| *key != play.established).collect();
+        KeysHeld { established: play.established, opening: play.opening, locals }
     }
+
+    /// The key established, then the local tonics.
+    pub fn keys(&self) -> impl Iterator<Item = Key> + use<> {
+        std::iter::once(self.established).chain(self.locals.iter())
+    }
+}
+
+/// How the reading's key stands in the interpretations that hear its chord, from their accounts
+/// (`engine::key::account`), which the record gets once the search is done.
+#[derive(Clone, Debug, Default)]
+pub struct KeysTold {
+    /// In those that begin its chord, by the slice where they do.
+    pub begun: Vec<Standings>,
+    /// In those that give the moment the reading, or later come to name its chord so.
+    pub given: Option<Standings>,
+    /// The keys that signs settled the opening reading on up to the report point.
+    pub settled: Vec<KeyEvent>,
+    /// Every key of the interpretations after which the reading was tried, by the keys they hold.
+    pub tried: Vec<KeysTried>,
+}
+
+/// How each key stands in the interpretations that hold the same keys and after which the reading was tried at a slice.
+#[derive(Clone, Debug)]
+pub struct KeysTried {
+    pub slice: usize,
+    pub held: KeysHeld,
+    pub each: Vec<KeyStanding>,
+}
+
+/// How a key stands in some interpretations after a slice.
+#[derive(Clone, Debug)]
+pub struct Standings {
+    pub slice: usize,
+    pub each: Vec<KeyStanding>,
+    /// Whether every interpretation held after the slice holds the same key established.
+    pub in_all: bool,
 }
 
 /// The interpretations stored after a slice from the moment on that follow its reading on.
@@ -283,24 +301,11 @@ pub struct Onward {
     pub held: usize,
 }
 
-/// How a sign settled an interpretation's opening reading.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Settle {
-    /// The key's tonic triad after its dominant.
-    TonicAfterDominant,
-    /// A cadence in a local tonic heard beside the opening reading.
-    CadenceInLocal,
-    /// A cadence in the opening reading's own key.
-    Cadence,
-    /// The sign of another key, whose tonic is a chord of the key on whose tonic the music opened.
-    OpeningTonic,
-}
-
 /// Why the reading's key, a local key of an interpretation, is not among its keys in play after a slice.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum LocalLeft {
-    /// A sign of a third key brought that key in in its place.
-    Replaced(KeyHeard),
+    /// A sign of a third key brought that key in in its place, beside the key held, in the chord given.
+    Replaced { key: Key, by: Signed, held: Key, heard: ChordHeld },
     /// It lapsed as a chord that is not its own began after its applied chord's resolution (decision 17).
     Lapsed,
     /// The music went on in the key held, or a cadence in the key held ended it.
@@ -358,18 +363,12 @@ pub struct Record {
     pub fates: Vec<FateCount>,
     pub proposals: Vec<Proposal>,
     pub openings: Vec<Opening>,
-    /// How the reading's key stands in the interpretations that open its chord, by the slice where they do, each kind with
-    /// how many.
-    pub keys: Vec<(KeyNamed, usize)>,
-    /// The same for the interpretations held that give the moment the reading, at the first slice from the moment on where
-    /// some do.
-    pub followed: Vec<(KeyNamed, usize)>,
     pub onward: Vec<Onward>,
     /// Where the chord began in each interpretation stored after the moment's slice that gives the moment the
     /// reading's chord in its key, each slice once, in order.
     pub entry_starts: Vec<usize>,
-    /// The keys that signs settled the opening reading on, each with the slice where it was first settled, and how.
-    pub settled: Vec<(usize, Key, Option<Came>)>,
+    /// How the reading's key stands, and by which events.
+    pub keys: KeysTold,
     /// The keys given up.
     pub given_up: Vec<GivenUp>,
     /// The slices whose notes fit no chord that an interpretation held or could hear begin, where each went on with the
@@ -385,7 +384,7 @@ pub struct Record {
     /// slice, and why; none where it never left them so, or stands in them there.
     pub local_left: Option<LeftAt>,
     /// The same for each hypothesis stored after the last slice recorded, up to the moment.
-    pub(super) left_by: std::collections::HashMap<KeyHypothesisId, LeftAt>,
+    pub(super) left_by: HashMap<KeyHypothesisId, LeftAt>,
     /// The same for each hypothesis held at the slice being recorded, until it is stored.
     pub(super) pending_left: Vec<Option<LeftAt>>,
     /// The hypotheses stored after the last slice recorded that follow the reading on.
@@ -412,18 +411,16 @@ impl Record {
             fates: Vec::new(),
             proposals: Vec::new(),
             openings: Vec::new(),
-            keys: Vec::new(),
-            followed: Vec::new(),
             onward: Vec::new(),
             entry_starts: Vec::new(),
-            settled: Vec::new(),
+            keys: KeysTold::default(),
             given_up: Vec::new(),
             unfitted: Vec::new(),
             offer_entries: Vec::new(),
             standing: Vec::new(),
             possible_keys: Vec::new(),
             local_left: None,
-            left_by: std::collections::HashMap::new(),
+            left_by: HashMap::new(),
             pending_left: Vec::new(),
             carriers: HashSet::new(),
             pending_carriers: Vec::new(),

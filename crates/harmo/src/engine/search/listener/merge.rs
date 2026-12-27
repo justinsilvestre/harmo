@@ -12,11 +12,11 @@ use crate::engine::fast_hash::FastHashMap;
 use crate::engine::merged::merge_key;
 use crate::engine::model::KeyHypothesisId;
 use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
-use crate::memory::key::play::{KeyPlay, Locals};
+use crate::memory::key::play::Locals;
 
 /// Returns what tells the state apart from others: all of it but its local tonics, which are held as one set.
 pub fn identity(state: &ListenerState) -> ListenerState {
-    ListenerState { play: KeyPlay { locals: Locals::none(), ..state.play }, ..*state }
+    ListenerState { play: state.play.with_locals(Locals::none()), ..*state }
 }
 
 /// A hypothesis held for its state, with the pasts merged into it.
@@ -83,7 +83,7 @@ pub fn by_state(
     let held = decided.kept.map(|position| {
         let ((hypothesis, (state, _)), _) = stated[position];
         let (locals, others) = merged.next().expect("one for each hypothesis held");
-        let state = ListenerState { play: KeyPlay { locals, ..state.play }, ..state };
+        let state = ListenerState { play: state.play.with_locals(locals), ..state };
         let mut pasts = pasts_of(pending, &others);
         order.apply(&mut pasts, slice);
         Held { hypothesis, state, stated: position, pasts }

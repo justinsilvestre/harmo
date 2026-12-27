@@ -19,10 +19,11 @@ use crate::engine::fast_hash::FastHashMap;
 use crate::engine::layers::Layers;
 use crate::engine::model::{ChordSegment, Function, HeldBass, KeyHypothesisId, KeySegment};
 use crate::engine::search::listener::chord_kind::{ChordKind, kind_of};
-use crate::engine::search::listener::{fires, trace};
+use crate::engine::search::listener::fires;
 use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
 use crate::memory::key::KeyMemory;
-use crate::memory::key::play::{KeyPlay, KeysNow, Locals};
+use crate::memory::key::play::change::Change;
+use crate::memory::key::play::{Heeded, KeyPlay, KeysNow, Locals};
 use crate::pitch::Tpc;
 use crate::rules::key::in_play::{Lead, lead_of};
 use crate::score::slicing::Slice;
@@ -139,7 +140,7 @@ impl ListenerState {
     /// set within each answer, and answers whose sets differ are one state.
     pub fn without_answers(&self) -> ListenerState {
         let expectations = Expectations { tonic: false, dominant: false, ..self.expectations };
-        let play = KeyPlay { locals: Locals::none(), ..self.play };
+        let play = self.play.with_locals(Locals::none());
         let state = ListenerState {
             function: Function::diatonic(self.play.established),
             play,
@@ -206,7 +207,7 @@ impl<'a> Memories<'a> {
         let heard = &segment.heard;
         let made_of = (before, heard.start, heard.chord, heard.bass_tpc(), heard.members_heard);
         let now = match self.after.get(&made_of) {
-            Some(&found) if !(trace::is_on() || fires::is_on()) => found,
+            Some(&found) if !fires::is_on() => found,
             _ => {
                 let now = before.after(&segment, self.slices);
                 self.after.insert(made_of, now);
@@ -214,6 +215,12 @@ impl<'a> Memories<'a> {
             }
         };
         state_with(&segment, (before, now), self.slices)
+    }
+
+    /// Returns what the slice does to the keys of a proposed hypothesis, and why, as `state` hears it.
+    pub fn heeded(&mut self, pending: &Pending, hypothesis: &PendingKeyHypothesis) -> Heeded<Vec<Change>> {
+        let segment = pending.segment(hypothesis);
+        self.keys_before(hypothesis, &segment).hear(&segment, self.slices).1
     }
 
     /// Returns the keys in play at the slice before the hypothesis's: those of the hypothesis it extends, or, where

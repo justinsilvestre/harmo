@@ -5,10 +5,12 @@
 
 pub mod keys;
 pub mod steps;
+pub mod told;
 pub mod words;
 
 use crate::analyze::{ScoreSearch, search_score};
 use crate::args::Args;
+use harmo::engine::key::account::KeyAccounts;
 use harmo::engine::search::listener::trace::{self, Record, Target};
 use harmo::heard::{Heard, lagged_slice};
 use harmo::offers::offer::pool::OfferPool;
@@ -218,17 +220,28 @@ pub fn traced(
     let elsewhere: Vec<Target> = elsewhere(readings[0], search).into_iter().map(target).collect();
     trace::start(&[asked.clone(), first.clone(), elsewhere.clone()].concat());
     // The offering runs with the record still on, so that what it found of each reading traced is recorded.
-    let offered_again = search_score(args, score).map(|again| offered_in(&again));
+    let again = search_score(args, score);
+    let offered_again = again.as_ref().map(&offered_in).unwrap_or_default();
     let mut records = trace::finish().into_iter();
     let mut asked: Vec<Record> = records.by_ref().take(asked.len()).collect();
     let mut by_reading: Vec<(Label, Record)> =
         first.iter().map(|t| t.reading).zip(records.by_ref().take(first.len())).collect();
-    let elsewhere: Vec<Record> = records.collect();
+    let mut elsewhere: Vec<Record> = records.collect();
     if asked.is_empty() {
         return Err("the trace recorded nothing".to_string());
     }
+    let again = again?;
+    let accounts = KeyAccounts::new(&again.analysis.layers, &again.slices);
+    // The offered readings' own steps are written only with `--all`.
+    let of_offered = by_reading.iter_mut().map(|(_, record)| (record, args.has("all")));
+    let of_others = elsewhere.iter_mut().map(|record| (record, false));
+    for (record, with_tried) in
+        asked.iter_mut().map(|record| (record, true)).chain(of_offered).chain(of_others)
+    {
+        told::tell(record, &accounts, with_tried).map_err(|differs| differs.to_string())?;
+    }
     let record = asked.remove(0);
-    let offered = offered_again?.into_iter().map(|(label, why)| {
+    let offered = offered_again.into_iter().map(|(label, why)| {
         let at = by_reading.iter().position(|(l, _)| *l == label);
         (label, why, at.map(|at| by_reading.remove(at).1))
     });

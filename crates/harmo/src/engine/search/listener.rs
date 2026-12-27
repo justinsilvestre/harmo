@@ -56,19 +56,18 @@ pub fn hold(
     let proposed = kept.len();
     let at = (moment.slices, moment.index);
     let stated = kept.map(|h| {
-        trace::listen();
         let state = memories.state(pending, &h);
-        trace::keys_heard(pending, moment, &h);
         (h, state)
     });
-    let tests = OpeningTests::at(&stated, at, &mut keys_heard.settled);
+    let tests = OpeningTests::at(&stated, at, &mut keys_heard.settled, |(h, _)| {
+        opening::sign_heard(pending, &mut memories, h)
+    });
     let mut opening = tests.rule_out(stated);
     trace::dropped(pending, moment, &opening.left_out, |stated| tests.all_dropping(stated));
     trace::opening_out(moment, &opening.left_out);
     watch::dropped(pending, moment, opening.left_out.iter().map(|(s, _)| (&s.0, "opening key".into())));
     let mut ruled = opening::RuledOut::by_opening(&opening.left_out, tests.set_aside);
     keys_heard.give_up(opening.kept.as_mut_slice(), at);
-    trace::opening_settled(moment.index, &keys_heard.settled);
     let by_key = keys::rule_out(pending, opening.kept, moment);
     trace::dropped(pending, moment, &by_key.left_out, |stated| keys::all_dropping(pending, moment, stated));
     watch::dropped(pending, moment, by_key.left_out.iter().map(|(s, _)| (&s.0, "key out of play".into())));
@@ -91,7 +90,7 @@ pub fn hold(
         watch_merge(pending, moment, &stated, &every);
     }
     held.as_mut_slice().sort_by_key(|(_, why)| *why != Stands::ForState);
-    trace::held(pending, moment, &stated, (&held, &merged));
+    trace::held((pending, &mut memories), moment, &stated, (&held, &merged));
     if let Some(record) = record {
         record.record_held(&held);
     }
@@ -185,12 +184,15 @@ mod tests {
             let at = (moment.slices, moment.index);
             let (pending, before) = stated(moment, held, rules);
             let settled = heard.settled.clone();
-            let tests = OpeningTests::at(&before, at, &mut heard.settled);
+            let sign_heard = |(h, _): &Stated| {
+                opening::sign_heard(&pending, &mut Memories::new(moment.layers, moment.slices), h)
+            };
+            let tests = OpeningTests::at(&before, at, &mut heard.settled, sign_heard);
             let mut opening = tests.rule_out(before);
             let run = || -> Vec<(Stated, OutOfOpening)> {
                 let mut settled = settled.clone();
                 let before = stated(moment, held, rules).1;
-                OpeningTests::at(&before, at, &mut settled).rule_out(before).left_out
+                OpeningTests::at(&before, at, &mut settled, sign_heard).rule_out(before).left_out
             };
             met.extend(check(&opening.left_out, |stated| tests.all_dropping(stated), run));
             heard.give_up(opening.kept.as_mut_slice(), at);

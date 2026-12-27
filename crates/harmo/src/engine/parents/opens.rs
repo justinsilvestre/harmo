@@ -11,7 +11,6 @@ use crate::engine::ruleset::RuleSet;
 use crate::engine::search::exits::{Exits, begins_again, restates};
 use crate::engine::search::listener::fires;
 use crate::engine::search::proposals::Opening;
-use crate::memory::key::play::KeyPlay;
 use crate::rules::chord::condition::unresolved::{NoteOutside, pedal_left};
 use crate::rules::key::opening::note_outside;
 use crate::rules::key::sign::{Sign, SignTest, is_dominant_of, sign_found, sign_of_heard};
@@ -278,7 +277,7 @@ impl Exits {
             let outside = note_outside(key, moment.slices, moment.index).map(KeptOut::OutsideFirstScale);
             return Some(stops(outside).map(|()| KeyLetIn::FirstChord));
         };
-        let KeyPlay { established, .. } = memory.play;
+        let established = memory.play.established;
         memory.play.holds(key).then_some(Ok(match established.tonic == key.tonic {
             true => KeyLetIn::Held,
             false => KeyLetIn::InPlay,

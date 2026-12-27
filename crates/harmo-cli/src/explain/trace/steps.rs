@@ -4,13 +4,15 @@
 
 use super::Traced;
 use super::keys::{
-    brings_in, key_clause_at_moment, key_step, key_step_at_moment, keys_held, keys_read, sharpened,
-    sharpened_clause,
+    came, key_clause_at_moment, key_step, key_step_at_moment, keys_held, sharpened, sharpened_clause,
 };
 use super::words::{self, Music, cited, code, line, listed, reading, reading_over_bass};
+use harmo::engine::key::account::{By, KeyEvent};
 use harmo::engine::search::audit::Outcome;
 use harmo::engine::search::listener::trace::conditions::{self as c, Condition};
-use harmo::engine::search::listener::trace::{Fate, FateCount, KeysHeld, LocalLeft, Opening, Record, Tried};
+use harmo::engine::search::listener::trace::{
+    Fate, FateCount, KeysHeld, KeysTried, LocalLeft, Opening, Record, Tried,
+};
 use harmo::offers::evidence::notes::{BassHeard, Lacking, classes_of};
 use harmo::offers::offer::pool::reasons::{LeftOut, Offered};
 use harmo::offers::offered::reasons::{LetIn, NotOffered};
@@ -376,7 +378,7 @@ fn never_entered_reason(record: &Record, music: Music) -> String {
                     .tried
                     .iter()
                     .filter_map(|t| t.0.keys.as_ref())
-                    .flat_map(keys_read)
+                    .flat_map(KeysHeld::keys)
                     .collect::<Vec<_>>(),
             ),
             proposal.slice,
@@ -474,12 +476,18 @@ pub fn local_left(record: &Record, key: Key, lost: usize, music: Music) -> (Cond
     );
     // A sign of a third key decides wherever it took the key's place; the lapse or the music going on otherwise.
     let replaced = whys.iter().find_map(|why| match why {
-        LocalLeft::Replaced(heard) => Some(heard),
+        LocalLeft::Replaced { key, by, held, heard } => Some(KeyEvent {
+            at: *slice,
+            key: *key,
+            held: *held,
+            heard: Some(*heard),
+            by: By::Sign(*by, None),
+        }),
         _ => None,
     });
-    if let Some(heard) = replaced {
+    if let Some(sign) = replaced {
         let clause =
-            format!("{lead}, where {} took its place: {}", words::key(heard.key), brings_in(heard, music));
+            format!("{lead}, where {} took its place: {}", words::key(sign.key), came(&sign, music).0);
         return (c::LOCAL_REPLACED, clause);
     }
     match whys.contains(&LocalLeft::Lapsed) {
@@ -907,25 +915,29 @@ fn kept_out(
         }
         _ => format!("  {who}, the music does not enter {name} here from their keys.{}", code(&c::KEY_ENTRY)),
     }];
-    let mut groups: Vec<(&Option<KeysHeld>, usize)> = Vec::new();
+    let mut groups: Vec<(Option<&KeysHeld>, usize)> = Vec::new();
     for (t, n) in &tried {
-        match groups.iter_mut().find(|(k, _)| *k == &t.keys) {
+        match groups.iter_mut().find(|(k, _)| *k == t.keys.as_ref()) {
             Some(group) => group.1 += n,
-            None => groups.push((&t.keys, *n)),
+            None => groups.push((t.keys.as_ref(), *n)),
         }
     }
-    let holds_key = |k: &KeysHeld| keys_read(k).any(|held| held.tonic == target_key.tonic);
+    let holds_key = |k: &KeysHeld| k.keys().any(|held| held.tonic == target_key.tonic);
     if opening.parents > 0 && !opening.tried.iter().any(|(t, _)| t.keys.as_ref().is_some_and(holds_key)) {
         steps.extend(why_key_absent(record, target_key, opening.slice, music));
     }
-    let all_opening = groups.iter().all(|(k, _)| k.as_ref().is_none_or(|k| k.opening && k.keys.len() == 1));
+    let all_opening = groups.iter().all(|(k, _)| k.is_none_or(|k| k.opening && k.locals.is_empty()));
 
     let mut parts: Vec<String> = Vec::new();
     for (keys, _) in &groups {
         let part = match keys {
             None => "no key yet".to_string(),
             Some(keys) if all_opening => words::key(keys.established),
-            Some(keys) => keys_held(keys, music),
+            Some(keys) => {
+                let is_it = |tried: &&KeysTried| tried.slice == opening.slice && tried.held == **keys;
+                let told = record.keys.tried.iter().find(is_it);
+                keys_held(told.map_or(&[], |told| &told.each), music)
+            }
         };
         if !parts.contains(&part) {
             parts.push(part);
@@ -962,7 +974,7 @@ fn kept_out(
     if outcome == Outcome::NotAdmitted {
         let mut held: Vec<String> = Vec::new();
         for (t, _) in &tried {
-            for key in t.keys.iter().flat_map(keys_read).chain(t.signs.iter().map(|(k, _)| *k)) {
+            for key in t.keys.iter().flat_map(KeysHeld::keys).chain(t.signs.iter().map(|(k, _)| *k)) {
                 let key = words::key(key);
                 if !held.contains(&key) {
                     held.push(key);

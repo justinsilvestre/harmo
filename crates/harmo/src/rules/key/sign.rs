@@ -39,6 +39,7 @@ use crate::memory::bass::LEAP;
 use crate::memory::key::KeyHeld;
 use crate::pitch::Tpc;
 use crate::rules::function::vocabulary::{interpret, reads_as_diatonic};
+use crate::rules::grounds::{HeardNote, HeardNotes};
 use crate::rules::key::in_play::key_of_augmented_sixth;
 use crate::score::slicing::{Slice, SliceNote};
 use crate::theory::chord::{Chord, Quality};
@@ -226,13 +227,20 @@ pub fn is_dominant_of(chord: Chord, key: Key) -> bool {
 }
 
 /// Reports whether every member of the chord outside the key held's scale sounds from the slice up to the
-/// look-ahead: the accidental that marks the point of modulation is heard, not only named by a chord.
+/// look-ahead (`foreign_members_heard`).
 pub fn sounds_foreign_members(chord: Chord, held: Key, slices: &[Slice], index: usize) -> bool {
-    let Some(end) = slices.get(index).map(|slice| slice.start + LOOK_AHEAD) else { return false };
-    let mut foreign = chord.members().filter(|&member| !held.is_scale_tone(member));
-    foreign.all(|member| {
-        let mut ahead = slices[index..].iter().take_while(|slice| slice.start < end);
-        ahead.any(|slice| slice.notes.iter().any(|note| note.tpc == member))
+    foreign_members_heard(chord, held, slices, index).is_some()
+}
+
+/// Returns a note for every member of the chord outside the key held's scale, each where it first sounds from the slice up
+/// to the look-ahead, or `None` where one doesn't: the accidental that marks the point of modulation is heard, not only
+/// named by a chord.
+pub fn foreign_members_heard(chord: Chord, held: Key, slices: &[Slice], index: usize) -> Option<HeardNotes> {
+    let end = slices.get(index).map(|slice| slice.start + LOOK_AHEAD)?;
+    let foreign = chord.members().filter(|&member| !held.is_scale_tone(member));
+    HeardNotes::all(foreign, |member| {
+        let ahead = (index..slices.len()).take_while(|&at| slices[at].start < end);
+        HeardNote::first(slices, ahead, member)
     })
 }
 
@@ -273,8 +281,12 @@ impl NotesAhead {
 /// Reports whether the key's leading tone sounds over its fifth degree in the bass before the bass moves: the six-four
 /// resolves "to a root-position V chord" (Kostka, Payne and Almén 2023, p. 135), over the bass it stands on.
 pub fn resolves_to_dominant(key: Key, slices: &[Slice], index: usize) -> bool {
-    let mut over_bass = slices_over_bass(key.tonic + 1, slices, index);
-    over_bass.any(|at| slices[at].notes.iter().any(|note| note.tpc == key.tonic + 5))
+    leading_tone_over_bass(key, slices, index).is_some()
+}
+
+/// Returns the leading tone by which the key's six-four resolves (`resolves_to_dominant`), where it is first heard.
+pub fn leading_tone_over_bass(key: Key, slices: &[Slice], index: usize) -> Option<HeardNote> {
+    HeardNote::first(slices, slices_over_bass(key.tonic + 1, slices, index), key.tonic + 5)
 }
 
 /// Returns the slices from `index` on over the bass `bass`, held or struck again, across rests: up to the first whose
@@ -295,12 +307,15 @@ pub fn slices_over_bass(bass: Tpc, slices: &[Slice], index: usize) -> impl Itera
 /// Reports whether a note in the new key's scale and outside the old key's sounds from the slice up to the
 /// look-ahead.
 pub fn has_accidental_ahead(old: Key, new: Key, slices: &[Slice], index: usize) -> bool {
-    let Some(end) = slices.get(index).map(|slice| slice.start + LOOK_AHEAD) else { return false };
-    slices[index..]
-        .iter()
-        .take_while(|slice| slice.start < end)
-        .flat_map(|slice| &slice.notes)
-        .any(|note| new.is_scale_tone(note.tpc) && !old.is_scale_tone(note.tpc))
+    accidental_ahead(old, new, slices, index).is_some()
+}
+
+/// Returns the first note in the new key's scale and outside the old key's from the slice up to the look-ahead.
+pub fn accidental_ahead(old: Key, new: Key, slices: &[Slice], index: usize) -> Option<HeardNote> {
+    let end = slices.get(index).map(|slice| slice.start + LOOK_AHEAD)?;
+    let is_new = |note: &SliceNote| new.is_scale_tone(note.tpc) && !old.is_scale_tone(note.tpc);
+    let mut ahead = (index..slices.len()).take_while(|&at| slices[at].start < end);
+    ahead.find_map(|at| HeardNote::find(slices, at, is_new))
 }
 
 /// Reports whether a piece may open on the chord in the key: as its tonic triad, or as its dominant.

@@ -158,7 +158,7 @@ fn sign_at(heard: &Heard, entry: KeyHypothesisId, label: &Label) -> &'static str
     };
     let sign = sign_of_new_key(before.play.established, before.play.locals.only(), now.awaited, &chord)
         .filter(|(key, _)| key.tonic == label.key.tonic)
-        .map(|(_, sign)| sign);
+        .map(|(_, by)| by.sign());
     match sign {
         Some(Sign::Applied) => "applied",
         Some(Sign::TonicSixFour) => "six_four",

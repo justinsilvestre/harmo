@@ -459,7 +459,9 @@ fn a_key_not_in_force_is_told_by_the_last_change_in_its_standing_before_the_mome
                 assert!(named, "{place} not named as the last change: {summary}");
                 if let Some((_, whys)) = left {
                     let code = match whys {
-                        _ if whys.iter().any(|w| matches!(w, LocalLeft::Replaced(..))) => "memory::key::play",
+                        _ if whys.iter().any(|w| matches!(w, LocalLeft::Replaced { .. })) => {
+                            "memory::key::play"
+                        }
                         _ if whys.contains(&LocalLeft::Lapsed) => "memory::key::play::past_applied",
                         _ => "rules::key::in_play::goes_on_in",
                     };
@@ -549,7 +551,8 @@ fn a_reading_offered_says_its_notes_sound_only_where_the_notes_bear_out_some_rea
 
 #[test]
 fn a_local_key_is_told_gone_by_how_it_left_the_interpretations_that_lead_to_the_moment() {
-    use harmo::engine::search::listener::trace::{KeyEvent, KeyHeard};
+    use harmo::rules::grounds::{ChordHeld, HeardNotes};
+    use harmo::rules::key::in_play::Signed;
     use harmo::theory::key::{Key, Mode};
     use harmo_cli::explain::trace::steps::local_left;
     let (score, search) = searched(FIXTURES[1]);
@@ -566,18 +569,17 @@ fn a_local_key_is_told_gone_by_how_it_left_the_interpretations_that_lead_to_the_
     let third = Key::new(local.tonic - 1, Mode::Minor);
     let chord =
         harmo::theory::chord::Chord { root: third.tonic + 1, quality: harmo::theory::chord::Quality::Major };
-    let event = KeyEvent::Sign(Sign::Applied);
-    let sign =
-        KeyHeard { event, key: third, held: label.key, slice: 4, chord, start: 4, before: None, silent: 0 };
+    let by = Signed::Applied(HeardNotes::default());
+    let sign = LocalLeft::Replaced { key: third, by, held: label.key, heard: ChordHeld { chord, start: 4 } };
     let place = music.place(4);
     let cases = [
-        (vec![LocalLeft::Replaced(sign)], conditions::LOCAL_REPLACED.code),
-        (vec![LocalLeft::Lapsed, LocalLeft::Replaced(sign)], conditions::LOCAL_REPLACED.code),
+        (vec![sign], conditions::LOCAL_REPLACED.code),
+        (vec![LocalLeft::Lapsed, sign], conditions::LOCAL_REPLACED.code),
         (vec![LocalLeft::Lapsed], conditions::LOCAL_LAPSED.code),
         (vec![LocalLeft::GoesOn], conditions::LOCAL_ENDED.code),
     ];
     for (whys, code) in cases {
-        let replaced = whys.iter().any(|w| matches!(w, LocalLeft::Replaced(..)));
+        let replaced = whys.iter().any(|w| matches!(w, LocalLeft::Replaced { .. }));
         record.local_left = Some((4, whys));
         let (condition, clause) = local_left(&record, local, 2, music);
         assert_eq!(condition.code, code, "{clause}");
