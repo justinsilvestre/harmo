@@ -69,6 +69,9 @@ pub struct SuggestedBy {
     pub notes: HeardNotes,
     /// For `chord.propose_resolution`, each note above the bass that moves by step within the look-ahead.
     pub moves: Arc<[Move]>,
+    /// For `chord.propose_resolution`, a note of another pitch than the bass sounding with it, so that the slice is no line
+    /// alone.
+    pub beside: Option<HeardNote>,
 }
 
 /// A note with the one that it moves to by step.
@@ -80,13 +83,13 @@ pub struct Move {
 
 impl SuggestedBy {
     pub fn notes(&self) -> impl Iterator<Item = HeardNote> + '_ {
-        self.notes.iter().chain(self.moves.iter().flat_map(|moves| [moves.from, moves.to]))
+        self.notes.iter().chain(self.moves.iter().flat_map(|moves| [moves.from, moves.to])).chain(self.beside)
     }
 }
 
 fn propose_templates(slices: &[Slice], index: usize, _: &[f64]) -> Vec<(Chord, SuggestedBy)> {
     let moves: Arc<[Move]> = Arc::new([]);
-    let by = |(chord, notes)| (chord, SuggestedBy { notes, moves: Arc::clone(&moves) });
+    let by = |(chord, notes)| (chord, SuggestedBy { notes, moves: Arc::clone(&moves), beside: None });
     templates_of(sounding(slices, index)).into_iter().map(by).collect()
 }
 
@@ -105,9 +108,9 @@ pub fn propose_resolutions(slices: &[Slice], index: usize, params: &[f64]) -> Ve
     let slice = &slices[index];
     let resolved = || {
         is_on_beat(slice)?;
-        has_several_lines(slice)?;
+        let beside = has_several_lines(slices, index)?;
         let (bass, resolved) = moves(slices, index)?;
-        Ok::<_, Unproposed>(resolved_into(&resolved, bass, params))
+        Ok::<_, Unproposed>(resolved_into(&resolved, (bass, beside), params))
     };
     resolved().unwrap_or_default()
 }
@@ -117,9 +120,12 @@ fn is_on_beat(slice: &Slice) -> Result<(), Unproposed> {
     fails(slice.metric_level < RESOLUTION_LEVEL, || Unproposed::NotOnBeat { level: slice.metric_level })
 }
 
-/// Tests whether more than one line sounds in a slice.
-fn has_several_lines(slice: &Slice) -> Result<(), Unproposed> {
-    fails(slice.is_single_line(), || Unproposed::SingleLine)
+/// Tests whether more than one line sounds in a slice, and returns a note of another pitch than its bass, which a slice where
+/// something sounds then has.
+fn has_several_lines(slices: &[Slice], index: usize) -> Result<Option<HeardNote>, Unproposed> {
+    let slice = &slices[index];
+    fails(slice.is_single_line(), || Unproposed::SingleLine)?;
+    Ok(slice.bass().and_then(|bass| HeardNote::find(slices, index, |note| note.tpc != bass.tpc)))
 }
 
 /// Tests whether an upper note moves by step within the look-ahead, and returns the bass with what `upper_resolutions`
@@ -147,7 +153,11 @@ fn upper_resolutions(slices: &[Slice], index: usize, bass: &SliceNote) -> Vec<Re
 
 /// Returns the chords that hold the bass, at least two of the pitches sounding once each note that moves has
 /// moved, and the pitches `HELD_RESOLUTIONS` asks for.
-fn resolved_into(resolved: &[Resolution], bass: HeardNote, params: &[f64]) -> Vec<(Chord, SuggestedBy)> {
+fn resolved_into(
+    resolved: &[Resolution],
+    (bass, beside): (HeardNote, Option<HeardNote>),
+    params: &[f64],
+) -> Vec<(Chord, SuggestedBy)> {
     let held: Vec<HeardNote> = match HELD_RESOLUTIONS.read(params) as u8 {
         0 => vec![bass],
         1 => resolved.iter().filter_map(|&(_, to)| to).chain([bass]).collect(),
@@ -156,7 +166,7 @@ fn resolved_into(resolved: &[Resolution], bass: HeardNote, params: &[f64]) -> Ve
     let holds_all =
         |(chord, _): &(Chord, HeardNotes)| held.iter().all(|note| chord.member_index(note.tpc()).is_some());
     let moves: Arc<[Move]> = resolved.iter().filter_map(|&(from, to)| Some(Move { from, to: to? })).collect();
-    let by = |(chord, notes)| (chord, SuggestedBy { notes, moves: Arc::clone(&moves) });
+    let by = |(chord, notes)| (chord, SuggestedBy { notes, moves: Arc::clone(&moves), beside });
     templates_of(once_resolved(resolved, bass)).into_iter().filter(holds_all).map(by).collect()
 }
 
@@ -207,10 +217,10 @@ pub fn unproposed(
 ) -> Vec<(&'static str, Vec<Unproposed>)> {
     let slice = &slices[index];
     let into_chord = moves(slices, index).and_then(|(bass, resolved)| {
-        let makes = resolved_into(&resolved, bass, params).iter().any(|(other, _)| *other == chord);
+        let makes = resolved_into(&resolved, (bass, None), params).iter().any(|(other, _)| *other == chord);
         fails(!makes, || Unproposed::ResolvesElsewhere)
     });
-    let resolution = [is_on_beat(slice), has_several_lines(slice), into_chord];
+    let resolution = [is_on_beat(slice), has_several_lines(slices, index).map(|_| ()), into_chord];
     let templates = has_two_pitches(chord, &distinct(sounding(slices, index)));
     let misses = [
         ("chord.propose_templates", templates.err().into_iter().collect::<Vec<_>>()),
@@ -320,6 +330,20 @@ mod tests {
         ];
         let tonic = Chord::new(tpc_from_name("Eb").unwrap(), Quality::Major);
         assert!(chords(propose_resolutions(&slices, 0, &[0.0])).contains(&tonic));
+    }
+
+    #[test]
+    fn a_chord_that_a_beat_resolves_into_is_suggested_by_the_notes_that_move_and_where_they_go() {
+        let slices = moving_off_a_dominant();
+        let e_minor = Chord::new(tpc_from_name("E").unwrap(), Quality::Minor);
+        let (_, by) =
+            propose_resolutions(&slices, 0, &[0.0]).into_iter().find(|(c, _)| *c == e_minor).unwrap();
+        let midi = |note: HeardNote| note.note(&slices).midi;
+        assert_eq!(by.notes.iter().map(midi).collect::<Vec<_>>(), [64, 47]);
+        assert_eq!(
+            by.moves.iter().map(|m| (midi(m.from), midi(m.to))).collect::<Vec<_>>(),
+            [(59, 57), (63, 64), (66, 64)]
+        );
     }
 
     /// F, B♭, E and G on a weak slice, the B♭ and G moving by step to A and F at a slice that starts a hair past two

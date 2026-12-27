@@ -256,7 +256,7 @@ fn stated(other: &ChordStated, music: Music) -> String {
 }
 
 /// Tells of a note outside a chord by how its line moves, and why that fits no kind of nonchord tone.
-fn outside(NoteOutside { line, why, .. }: NoteOutside, music: Music) -> String {
+fn outside(NoteOutside { line, why, began_in, .. }: NoteOutside, music: Music) -> String {
     // The rule may find it held on as the chord begins.
     let (slice, note) = (struck_at(music, line.note).0, line.note.note(music.slices));
     let comes = line
@@ -278,7 +278,8 @@ fn outside(NoteOutside { line, why, .. }: NoteOutside, music: Music) -> String {
             goes_on(line, music)
         ),
         NoKind::PedalLeft => format!(
-            "was held on as a pedal point, but {} before a chord holds it again",
+            "was held on as a pedal point{}, but {} before a chord holds it again",
+            began_in.map_or(String::new(), |began| format!(" since {}", music.place(began.since.slice()))),
             goes_on(line, music)
         ),
     };

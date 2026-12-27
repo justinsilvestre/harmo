@@ -17,6 +17,8 @@ use crate::theory::label::Label;
 pub struct MemberBass {
     pub member: Tpc,
     pub note: HeardNote,
+    /// The lowest note at the moment, where it is no member of the chord and so not heard as its bass.
+    pub over: Option<HeardNote>,
 }
 
 /// Returns the member of the chord of a history's reading (`hypothesis`, reading `label`) last heard lowest since
@@ -32,15 +34,17 @@ pub fn since(heard: &Heard, label: Label, (start, end): (usize, usize)) -> Optio
     let (slices, now) = (heard.slices(), heard.now());
     let chord = label.chord();
     let member_of = |tpc: Tpc| chord.members().find(|&m| pitch_class(m) == pitch_class(tpc));
-    if member_of(slices[now].bass()?.tpc).is_some() {
+    let lowest = HeardNote::lowest(slices, now)?;
+    if member_of(lowest.tpc()).is_some() {
         return None;
     }
     let mut basses = (start..=now).rev().filter_map(|i| HeardNote::lowest(slices, i));
     let over_pedal = || {
         let pedal = tonic_pedal::under(slices, (start, now, end), &label)?;
-        Some(MemberBass { member: chord.root, note: pedal.bass })
+        Some(MemberBass { member: chord.root, note: pedal.bass, over: None })
     };
-    let bass = |note: HeardNote| Some(MemberBass { member: member_of(note.tpc())?, note });
+    let bass =
+        |note: HeardNote| Some(MemberBass { member: member_of(note.tpc())?, note, over: Some(lowest) });
     basses.find_map(bass).or_else(over_pedal)
 }
 
@@ -54,6 +58,8 @@ pub fn lowest_in_span(heard: &Heard, label: Label, (first, last): (usize, usize)
     let chord = label.chord();
     let member_of = |tpc: Tpc| chord.members().find(|&m| pitch_class(m) == pitch_class(tpc));
     let basses = (first..=last).filter_map(|at| HeardNote::lowest(heard.slices(), at));
-    let members = basses.filter_map(|note| Some(MemberBass { member: member_of(note.tpc())?, note }));
+    let over = HeardNote::lowest(heard.slices(), heard.now()).filter(|note| member_of(note.tpc()).is_none());
+    let bass = |note: HeardNote| Some(MemberBass { member: member_of(note.tpc())?, note, over });
+    let members = basses.filter_map(bass);
     members.min_by_key(|bass| bass.note.note(heard.slices()).midi)
 }

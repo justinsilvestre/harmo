@@ -67,16 +67,23 @@ fn by_bass(bass: BassHeard, notes: &NotesFound, reading: &Label, music: Music) -
     match bass {
         BassHeard::AtMoment => {
             let heard = placed(notes.members.iter().chain([notes.bass]), music);
+            // Another note is lowest at the moment, where the bass is one remembered.
+            let below = notes.also.iter().next().map_or(String::new(), |note| {
+                format!(", though the lowest note at {} is {}", music.place(note.slice()), pitch(note.tpc()))
+            });
             (
                 "yes",
                 format!(
-                    "its bass is the {lowest} heard at {at}, and the notes that identify its chord sound: {heard}"
+                    "its bass is the {lowest} heard at {at}{below}, and the notes that identify its chord sound: {heard}"
                 ),
             )
         }
         BassHeard::LedChord => {
-            let struck =
-                notes.also.map_or(String::new(), |note| format!(", struck at {}", music.place(note.slice())));
+            let struck = notes
+                .also
+                .iter()
+                .next()
+                .map_or(String::new(), |note| format!(", struck at {}", music.place(note.slice())));
             (
                 "over the bass that led it",
                 format!(

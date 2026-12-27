@@ -2,6 +2,7 @@
 
 pub mod added_keys;
 pub mod cadences;
+pub mod chord_grounds;
 pub mod drops;
 pub mod key_accounts;
 pub mod key_play;

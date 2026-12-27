@@ -60,14 +60,21 @@ pub struct NotesFound {
     pub bass: HeardNote,
     /// The members that identify its chord.
     pub members: HeardNotes,
-    /// Another note that the way its bass is heard goes by: for `BassHeard::LedChord`, the bass where it was struck on the
-    /// strongest beat; for `UnderLine`, the line's note at the moment; for `TonicPedal`, the pedal before the chord began.
-    pub also: Option<HeardNote>,
+    /// The other notes that the way its bass is heard goes by:
+    /// - for `BassHeard::AtMoment`, the lowest note at the moment, where that is no member of the chord and the bass is one
+    ///   heard lowest at another slice: the last before it, or the lowest of its beat. The lowest notes of the slices between
+    ///   are not given;
+    /// - for `LedChord`, the bass where it was struck on the strongest beat, and where it lay lowest. It is compared with every lowest note since the
+    ///   chord began or was last left, and each note outside the chord goes on to one of it, which are not given;
+    /// - for `UnderLine`, the line's note at the moment. The line is every note since `bass` last sounded, of which
+    ///   those outside the chord go on to one of it;
+    /// - for `TonicPedal`, the pedal before the chord began. It is the lowest note of every slice from there to `bass`.
+    pub also: HeardNotes,
 }
 
 impl NotesFound {
     pub fn notes(&self) -> impl Iterator<Item = HeardNote> + '_ {
-        [self.bass].into_iter().chain(self.members.iter()).chain(self.also)
+        [self.bass].into_iter().chain(self.members.iter()).chain(self.also.iter())
     }
 }
 
@@ -211,8 +218,8 @@ impl MomentNotes {
     ) -> Borne {
         let lacking = match self.bass_or_member_heard(heard, label, member) {
             None => Lacking::Bass { needed: label.bass(), heard: self.lowest_heard() },
-            Some(bass) => match self.members_near(heard, label.chord(), own) {
-                Ok(members) => return Ok((BassHeard::AtMoment, NotesFound { bass, members, also: None })),
+            Some((bass, also)) => match self.members_near(heard, label.chord(), own) {
+                Ok(members) => return Ok((BassHeard::AtMoment, NotesFound { bass, members, also })),
                 Err(silent) => Lacking::Members(silent),
             },
         };
@@ -237,8 +244,14 @@ impl MomentNotes {
     }
 
     /// Returns the note that bears out the bass of a reading whose chord began at slice `start` as `bear_out_past` asks, if one
-    /// does: the bass heard at the moment, or a member of the chord that stands for it.
-    pub fn bass_borne_out(&self, heard: &Heard, label: &Label, start: usize) -> Option<HeardNote> {
+    /// does: the bass heard at the moment, or a member of the chord that stands for it, with the lowest note at the moment where
+    /// the member stands for that (`MemberBass::over`).
+    pub fn bass_borne_out(
+        &self,
+        heard: &Heard,
+        label: &Label,
+        start: usize,
+    ) -> Option<(HeardNote, HeardNotes)> {
         self.bass_or_member_heard(heard, label, &|| member_bass::since(heard, *label, (start, heard.now())))
     }
 
@@ -247,11 +260,16 @@ impl MomentNotes {
         heard: &Heard,
         label: &Label,
         member: &dyn Fn() -> Option<MemberBass>,
-    ) -> Option<HeardNote> {
+    ) -> Option<(HeardNote, HeardNotes)> {
         let is_bass = |bass: &MemberBass| bass.member == label.bass();
         let lowest_member = || member_bass::lowest_in_span(heard, *label, self.figure).filter(is_bass);
-        let member = || member().filter(is_bass).or_else(lowest_member).map(|bass| bass.note);
-        self.bass_heard(heard, label).or_else(member)
+        let member = || {
+            member()
+                .filter(is_bass)
+                .or_else(lowest_member)
+                .map(|bass| (bass.note, HeardNotes::found(bass.over.into_iter())))
+        };
+        self.bass_heard(heard, label).map(|note| (note, HeardNotes::default())).or_else(member)
     }
 
     /// Reports whether a reading's bass is the bass heard at the moment (`bass_heard`).
@@ -474,6 +492,7 @@ fn fits_within(chord: Chord, (weights, spelled): &Window, tolerance: f64) -> boo
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::engine::test_layers::slice_of;
     use crate::pitch::tpc_from_name;
 
     fn window(names: &[&str]) -> Window {
@@ -536,5 +555,16 @@ mod tests {
     #[test]
     fn a_seventh_chord_without_its_seventh_is_not_identified() {
         assert!(!identifying_members_sound(chord("G", Quality::DominantSeventh), classes(&["G", "B", "D"])));
+    }
+
+    #[test]
+    fn the_members_that_identify_a_chord_are_found_or_named_as_silent() {
+        let slices = [slice_of(0.0, &[("G", 43), ("D", 62)]), slice_of(1.0, &[("B", 59)])];
+        let seventh = chord("G", Quality::DominantSeventh);
+        let found = identifying_members(&slices, (0, 1), chord("G", Quality::Major)).unwrap();
+        let places: Vec<_> = found.iter().map(|note| (note.slice(), note.note(&slices).midi)).collect();
+        assert_eq!(places, [(0, 43), (1, 59)]);
+        let silent = identifying_members(&slices, (0, 1), seventh).unwrap_err();
+        assert_eq!(silent.iter().collect::<Vec<_>>(), [tpc_from_name("F").unwrap()]);
     }
 }

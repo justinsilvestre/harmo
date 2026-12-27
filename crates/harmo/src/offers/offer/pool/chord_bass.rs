@@ -9,7 +9,7 @@ use crate::offers::evidence::notes::{NotesFound, identifying_members, members_so
 use crate::pitch::{Tpc, pitch_class};
 use crate::rules::chord::condition::stray::unresolved_notes;
 use crate::rules::chord::sounding;
-use crate::rules::grounds::HeardNote;
+use crate::rules::grounds::{HeardNote, HeardNotes};
 use crate::score::slicing::Slice;
 use crate::theory::chord::Chord;
 
@@ -46,7 +46,7 @@ impl Basses {
     }
 
     /// Returns the notes by which the chord is still heard at the moment over `bass`, a note that need not sound there any more,
-    /// if it is: that note where it last sounded lowest, and where it was struck on the strongest beat (`NotesFound::also`). It is
+    /// if it is: that note where it last sounded lowest, and where it was struck on the strongest beat and lay lowest (`NotesFound::also`). It is
     /// the lowest bass the chord has had, struck on as strong a beat as any other. The root, third and any seventh have sounded
     /// since it last sounded lowest, every note of the moment belongs to the chord, and those notes state no whole chord,
     /// which would be heard over its own lowest note.
@@ -62,7 +62,11 @@ impl Basses {
             return None;
         }
         let members = identifying_members(slices, (last.slice(), now), chord).ok()?;
-        Some(NotesFound { bass: last, members, also: Some(strongest.note) })
+        Some(NotesFound {
+            bass: last,
+            members,
+            also: HeardNotes::found([strongest.note, self.lowest()?.note].into_iter()),
+        })
     }
 
     /// Returns the notes by which the chord is still heard over `bass` under a line that goes on alone, in one part or in octaves, if
@@ -89,7 +93,11 @@ impl Basses {
         }
         identifying_members(slices, (last, last), chord).ok()?;
         let members = members_sounding(slices, (last, last), chord);
-        Some(NotesFound { bass: lowest.note, members, also: HeardNote::lowest(slices, now) })
+        Some(NotesFound {
+            bass: lowest.note,
+            members,
+            also: HeardNotes::found(HeardNote::lowest(slices, now).into_iter()),
+        })
     }
 
     /// Returns the note of a figure that gives the chord the bass `bass`, if that is all it is, with the lowest bass that the chord
