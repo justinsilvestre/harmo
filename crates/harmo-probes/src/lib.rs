@@ -1,6 +1,7 @@
 //! Research probes: one-off measures and rules that read the expert labels, used to find out why the engine
 //! reads a place as it does. None of them is part of the benchmark.
 
+pub mod accounts;
 pub mod added_keys;
 pub mod cadences;
 pub mod chord_grounds;

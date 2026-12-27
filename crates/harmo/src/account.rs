@@ -34,6 +34,7 @@ use crate::theory::label::Label;
 pub type Suggested = Vec<(&'static str, SuggestedBy)>;
 
 /// The account of a reading of a moment.
+#[derive(Debug)]
 pub struct ChordAccount {
     pub reading: Label,
     /// The interpretations that give the moment the reading, or the reading it answers, each as it stood when its chord at
@@ -45,6 +46,7 @@ pub struct ChordAccount {
 }
 
 /// A slice at which the chord of a reading began on some of the ways to it.
+#[derive(Debug)]
 pub struct Beginning {
     pub at: usize,
     /// The reading in which the chord began, whose key may be another than the one it is named in later.
@@ -60,6 +62,7 @@ pub struct Beginning {
 }
 
 /// The last step of a reading. Each covers every way to it.
+#[derive(Debug)]
 pub enum End {
     /// It is offered, at the place given in the list, from 0.
     Offered { place: usize, given: Given, cost: Affordable },
@@ -75,6 +78,7 @@ pub enum End {
 }
 
 /// The slice at which the last interpretations carrying a chord were dropped.
+#[derive(Debug)]
 pub struct Loss {
     pub at: usize,
     /// Why, each reason with the chord that it speaks of, those that dropped the most first.
@@ -94,6 +98,7 @@ pub struct Lost {
 }
 
 /// Why no interpretation gives a moment a chord in a key.
+#[derive(Debug)]
 pub struct NeverBegun {
     /// What was decided of the chord in the key at the moment's slice and, where interpretations hold the chord in another
     /// key, at each slice where it began in them, the earliest first.
@@ -106,11 +111,13 @@ pub struct NeverBegun {
 }
 
 /// What was decided at one slice of a chord in a key that no interpretation holds.
+#[derive(Debug)]
 pub struct Refused {
     pub at: usize,
     pub by: RefusedBy,
 }
 
+#[derive(Debug)]
 pub enum RefusedBy {
     /// No rule suggests the chord: what each of them lacks.
     Unsuggested(Vec<(&'static str, Vec<Unproposed>)>),
@@ -123,6 +130,7 @@ pub enum RefusedBy {
 }
 
 /// The interpretations after which a chord didn't begin for one reason.
+#[derive(Debug)]
 pub struct KeptOutAfter {
     pub why: KeptOut,
     /// How many they are.

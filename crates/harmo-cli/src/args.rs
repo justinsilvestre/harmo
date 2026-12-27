@@ -24,6 +24,7 @@ const SWITCHES: &[&str] = &[
     "all",
     "lone",
     "ranked-first",
+    "refused",
     "texture",
     "per-piece",
     "two-bars",
