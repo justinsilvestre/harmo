@@ -172,7 +172,7 @@ fn followed(heard: &Heard, rules: &RuleSet) -> Vec<Path> {
         let mut passed = vec![suggested(heard, rules, (named.reading, since)), let_in(heard, first)];
         let stopped = followed.lost(chord).map(|slice| {
             let dropped = heard.decisions(slice).dropped.iter().filter(|d| followed.ends(d, chord));
-            stop(most(dropped.map(|dropped| dropped.why)), slice)
+            stop(most(dropped), slice)
         });
         if stopped.is_none() {
             let of = stored(heard, last).count();
@@ -222,7 +222,7 @@ fn dropped_at_once(heard: &Heard, rules: &RuleSet, reading: Label) -> Path {
     let gone_on =
         dropped.clone().filter(|d| d.start < now).min_by_key(|d| d.start).map(|d| let_in(heard, d.parent));
     passed.extend(gone_on.or_else(|| opens(heard.decisions(now), &reading)));
-    let stopped = Some(stop(most(dropped.map(|dropped| dropped.why)), now));
+    let stopped = Some(stop(most(dropped), now));
     Path { reading, passed, stopped }
 }
 
@@ -244,20 +244,25 @@ fn never_begun(heard: &Heard, rules: &RuleSet, reading: Label) -> Option<Path> {
     Some(Path { reading, passed: vec![suggested(heard, rules, (reading, None))], stopped })
 }
 
-fn stop(why: Option<DropReason>, slice: usize) -> Stop {
-    Stop { step: Step::Survives, slice, why: why.map_or(Stopped::NotGiven, Stopped::Dropped) }
+fn stop(why: Option<(DropReason, Label)>, slice: usize) -> Stop {
+    Stop {
+        step: Step::Survives,
+        slice,
+        why: why.map_or(Stopped::NotGiven, |(why, reading)| Stopped::Dropped(why, reading)),
+    }
 }
 
-/// The reason given most often: of the rule that dropped the most, the reason that it gave most.
-fn most(reasons: impl Iterator<Item = DropReason>) -> Option<DropReason> {
-    let mut counts: Vec<(DropReason, usize)> = Vec::new();
-    for why in reasons {
-        match counts.iter_mut().find(|(other, _)| *other == why) {
+/// The reason given most often: of the rule that dropped the most, the reason that it gave most, with the last chord of the first
+/// interpretation that it dropped.
+fn most<'d>(dropped: impl Iterator<Item = &'d Dropped>) -> Option<(DropReason, Label)> {
+    let mut counts: Vec<((DropReason, Label), usize)> = Vec::new();
+    for &Dropped { why, reading, .. } in dropped {
+        match counts.iter_mut().find(|((other, _), _)| *other == why) {
             Some((_, count)) => *count += 1,
-            None => counts.push((why, 1)),
+            None => counts.push(((why, reading), 1)),
         }
     }
     let of_rule =
-        |rule: &str| counts.iter().filter(|(why, _)| why.rule() == rule).map(|(_, n)| n).sum::<usize>();
-    counts.iter().max_by_key(|(why, count)| (of_rule(why.rule()), *count)).map(|(why, _)| *why)
+        |rule: &str| counts.iter().filter(|((why, _), _)| why.rule() == rule).map(|(_, n)| n).sum::<usize>();
+    counts.iter().max_by_key(|((why, _), count)| (of_rule(why.rule()), *count)).map(|(why, _)| *why)
 }

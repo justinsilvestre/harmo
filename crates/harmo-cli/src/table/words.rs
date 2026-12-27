@@ -93,7 +93,22 @@ pub fn stopped(stop: &Stop, reading: &Label, at: usize, music: Music) -> Told {
         Stopped::Unsuggested(missed) => unsuggested(missed, reading, at, music),
         Stopped::Unnamed => Told::new(format!("no such chord in {key}"), c::VOCABULARY.says, c::VOCABULARY),
         Stopped::KeptOut(why) => kept_out(*why, reading, music),
-        Stopped::Dropped(why) => dropped(*why, reading, stop.slice, music),
+        Stopped::Dropped(why, last) => {
+            let told = dropped(*why, last, stop.slice, music);
+            match last.chord() == reading.chord() {
+                true => told,
+                // The words are about the chord that followed.
+                false => Told {
+                    short: format!("as {} followed, {}", words::reading(last), told.short),
+                    says: format!(
+                        "the last interpretations with it had gone on to {}: {}",
+                        words::chord(last.chord()),
+                        told.says
+                    ),
+                    ..told
+                },
+            }
+        }
         Stopped::OverAnotherBass(others) => {
             let others: Vec<String> = others.iter().map(words::reading).collect();
             let short = format!("over another bass: {}", listed_or(&others));

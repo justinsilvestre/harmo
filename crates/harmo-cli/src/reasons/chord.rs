@@ -1,6 +1,6 @@
 //! Why the notes suggest a chord or don't, why it begins after the chord before or doesn't, and why the notes rule it out.
 
-use super::{Told, placed};
+use super::{Told, placed, struck_at};
 use crate::explain::trace::words::{self, Music, listed, pitch, pitch_against};
 use harmo::account::Suggested;
 use harmo::conditions::{self as c, Condition};
@@ -152,7 +152,7 @@ pub fn kept_out(why: KeptOut, reading: &Label, music: Music) -> Told {
             let says = format!(
                 "the {name} struck at {}, a pedal point under the chord before, {}, and this chord does not hold it, as the \
                  chord that ends a pedal point must",
-                music.place(line.note.slice()),
+                music.place(struck_at(music, line.note).0),
                 goes_on(line, music)
             );
             Told::new(format!("the pedal point {name} moves on"), says, condition).naming(line.notes(), music)
@@ -257,7 +257,8 @@ fn stated(other: &ChordStated, music: Music) -> String {
 
 /// Tells of a note outside a chord by how its line moves, and why that fits no kind of nonchord tone.
 fn outside(NoteOutside { line, why, .. }: NoteOutside, music: Music) -> String {
-    let (slice, note) = (line.note.slice(), line.note.note(music.slices));
+    // The rule may find it held on as the chord begins.
+    let (slice, note) = (struck_at(music, line.note).0, line.note.note(music.slices));
     let comes = line
         .before
         .map_or("comes after silence".to_string(), |before| format!("comes from {}", pitch(before.tpc())));

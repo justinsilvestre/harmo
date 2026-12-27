@@ -158,7 +158,9 @@ pub fn not_offered(why: &NotOffered, reading: &Label, at: usize, music: Music) -
             let key = words::key(reading.key);
             told(
                 format!("{key} is not in force"),
-                format!("{key} is no longer in force in the interpretations that go on from it"),
+                format!(
+                    "{key} is not in force, by the end of the music heard, in the interpretations that go on from it"
+                ),
             )
         }
         NotOffered::Pool(LeftOut::NotBorneOut { lacking: Lacking::Bass { needed, heard }, .. }) => {

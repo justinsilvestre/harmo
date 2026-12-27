@@ -57,7 +57,7 @@ impl Told {
 }
 
 /// Where a note heard was struck: the slice, and its place among the notes there.
-fn struck_at(music: Music, heard: HeardNote) -> (usize, usize) {
+pub fn struck_at(music: Music, heard: HeardNote) -> (usize, usize) {
     let note = heard.note(music.slices);
     let is_it = |other: &SliceNote| {
         (other.midi, other.tpc, other.part, other.voice) == (note.midi, note.tpc, note.part, note.voice)

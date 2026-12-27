@@ -47,7 +47,7 @@ fn ends(name: &str) -> [usize; 4] {
                 }
                 End::Lost(loss) => {
                     assert_eq!(stopped.map(|stop| stop.slice), Some(loss.at), "{place}");
-                    let Some(Stopped::Dropped(why)) = stopped.map(|stop| &stop.why) else {
+                    let Some(Stopped::Dropped(why, _)) = stopped.map(|stop| &stop.why) else {
                         panic!("{place}: lost, but {stopped:?}");
                     };
                     assert!(loss.dropped.iter().any(|lost| lost.why == *why), "{place}");
