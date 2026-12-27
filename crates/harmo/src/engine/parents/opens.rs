@@ -163,7 +163,12 @@ type LetIn = Result<(Admitted, KeyLetIn), KeptOut>;
 
 /// The signs that bring in the key of one opening, or why there is none, as found so far.
 #[derive(Debug, Default)]
-pub struct SignsFound(Vec<(SignAsked, Result<SignFound, NoSign>)>);
+pub struct SignsFound {
+    signs: Vec<(SignAsked, Option<Sign>)>,
+    /// For each of `signs`, what the search found or missed. It is kept apart, since the search reads the signs often and this
+    /// never.
+    why: Vec<Result<SignFound, NoSign>>,
+}
 
 impl SignsFound {
     /// Returns what was found from each key that the history of one exit holds or reads as held, up to the first sign. An exit
@@ -182,7 +187,7 @@ impl SignsFound {
     }
 
     fn get(&self, asked: SignAsked) -> Option<Result<SignFound, NoSign>> {
-        self.0.iter().find(|(other, _)| *other == asked).map(|(_, found)| *found)
+        self.signs.iter().position(|(other, _)| *other == asked).map(|place| self.why[place])
     }
 }
 
@@ -340,12 +345,14 @@ impl Exits {
         let after_dominant = comes_after_dominant(exit, opening.reading.function.key);
         exit.keys_read().find_map(|held| {
             let asked = (held, after_dominant);
-            let found = signs.get(asked).unwrap_or_else(|| {
-                let found = sign_of_heard(held, previous, next, heard);
-                signs.0.push((asked, found));
-                found
-            });
-            found.ok().map(|found| found.sign)
+            if let Some((_, sign)) = signs.signs.iter().find(|(other, _)| *other == asked) {
+                return *sign;
+            }
+            let found = sign_of_heard(held, previous, next, heard);
+            let sign = found.ok().map(|found| found.sign);
+            signs.signs.push((asked, sign));
+            signs.why.push(found);
+            sign
         })
     }
 

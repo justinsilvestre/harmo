@@ -87,7 +87,7 @@ fn readings_along(heard: &Heard, states: &[KeyHypothesisId], futures: &Futures) 
             false => {
                 let end = chord_span(heard, (hypothesis, None), &segment).1;
                 let members = segment.heard.members_heard;
-                let key_in_play = futures.tonics_through(hypothesis).holds(own.key.tonic);
+                let key_in_play = futures.tonics_through(hypothesis).hold(own.key.tonic);
                 vec![ChordEnd { end, members, label: own, key_in_play }]
             }
         };

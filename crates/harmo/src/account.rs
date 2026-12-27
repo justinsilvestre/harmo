@@ -20,6 +20,8 @@ use crate::engine::search::listener::keys::NamedIn;
 use crate::heard::Heard;
 use crate::offers::config::OfferConfig;
 use crate::offers::offer::pool::OfferPool;
+use crate::offers::offer::pool::futures::Tonics;
+use crate::offers::offer::pool::reasons::LeftOut;
 use crate::offers::offered::by_states::Given;
 use crate::offers::offered::holders::{Offering, offering};
 use crate::offers::offered::reasons::NotOffered;
@@ -248,7 +250,20 @@ impl<'a> ChordAccounts<'a> {
         let mut reasons: Vec<(NotOffered, Vec<KeyHypothesisId>)> = Vec::new();
         let not_listed = offering.not_listed.iter().filter(|(given, _)| given.label() == *reading);
         reasons.extend(not_listed.map(|(given, why)| (why.clone(), given.givers())));
+        // Of the keys in play, the account tells those of every way.
+        let in_play =
+            self.left_out.iter().filter(|(label, ..)| label == reading).filter_map(|(_, why, _)| match why {
+                NotOffered::Pool(LeftOut::KeyNotInPlay { in_play, .. }) => Some(*in_play),
+                _ => None,
+            });
+        let every = in_play.fold(Tonics::default(), Tonics::with);
         for (_, why, from) in self.left_out.iter().filter(|(label, ..)| label == reading) {
+            let why = match *why {
+                NotOffered::Pool(LeftOut::KeyNotInPlay { until, .. }) => {
+                    &NotOffered::Pool(LeftOut::KeyNotInPlay { in_play: every, until })
+                }
+                _ => why,
+            };
             match reasons.iter_mut().find(|(other, _)| format!("{other:?}") == format!("{why:?}")) {
                 Some((_, all)) => all.push(*from),
                 None => reasons.push((why.clone(), vec![*from])),

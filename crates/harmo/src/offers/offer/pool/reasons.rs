@@ -2,6 +2,7 @@
 
 use crate::engine::decision::Reason;
 use crate::offers::evidence::notes::{BassHeard, Lacking, NotesFound};
+use crate::offers::offer::pool::futures::Tonics;
 use crate::rules::chord::condition::stray::{Stray, Why};
 use crate::rules::chord::let_go::LetGo;
 use crate::rules::grounds::HeardNotes;
@@ -30,8 +31,9 @@ pub enum Offered {
 /// Why a reading is not offered from a hypothesis.
 #[derive(Clone, Copy, Debug)]
 pub enum LeftOut {
-    /// Its key is not in play by the report point.
-    KeyNotInPlay,
+    /// Its key is not in play from the moment to the report point, the slice `until`, on the ways on which its chord goes on so.
+    /// Only the keys on the tonics given are.
+    KeyNotInPlay { in_play: Tonics, until: usize },
     /// The notes do not bear it out over the span of its chord.
     NotBorneOut { lacking: Lacking, over: ChordSpan },
     /// Its chord has let go of its root or seventh.
@@ -67,7 +69,7 @@ impl LeftOut {
     /// How many of them it had passed when it was left out.
     pub fn tests_passed(&self) -> usize {
         match self {
-            LeftOut::KeyNotInPlay => 0,
+            LeftOut::KeyNotInPlay { .. } => 0,
             LeftOut::NotBorneOut { .. } => 1,
             LeftOut::LetGo(_) => 2,
             LeftOut::KeptOut(_) => 3,
@@ -93,7 +95,7 @@ impl Reason for Offered {
 impl Reason for LeftOut {
     fn rule(&self) -> &'static str {
         match self {
-            LeftOut::KeyNotInPlay => "pool.key_not_in_play",
+            LeftOut::KeyNotInPlay { .. } => "pool.key_not_in_play",
             LeftOut::NotBorneOut { .. } => "pool.not_borne_out",
             LeftOut::LetGo(_) => "pool.let_go",
             LeftOut::KeptOut(stray) => match stray.why() {

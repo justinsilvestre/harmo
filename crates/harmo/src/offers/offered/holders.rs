@@ -12,7 +12,7 @@ use crate::offers::offer::pool::OfferPool;
 use crate::offers::offer::pool::reasons::LeftOut;
 use crate::offers::offered::by_states::unsettled::unsettled_places;
 use crate::offers::offered::by_states::{ByStates, Given, given_by_states};
-use crate::offers::offered::left_behind::withhold;
+use crate::offers::offered::left_behind::{LeftBehind, how_left, withhold};
 use crate::offers::offered::reasons::NotOffered;
 use crate::offers::order::cost::{
     Affordable, ByCost, Cost, CostsMore, TooCostly, by_cost, costs, margin, reasons,
@@ -165,7 +165,8 @@ fn listed(
     let mut not_listed: Vec<(Given, NotOffered)> = told.into_iter().filter_map(of_chosen).collect();
     let decided = withhold(heard, decided.kept.filter_map(|(weighed, _)| weighed.chosen()));
     let left_behind = decided.left_out.into_iter().filter(|_| tells);
-    not_listed.extend(left_behind.map(|(given, why)| (given, NotOffered::LeftBehind(why))));
+    let how = |why: LeftBehind| NotOffered::LeftBehind(why, how_left(heard, &why));
+    not_listed.extend(left_behind.map(|(given, why)| (given, how(why))));
     let mut kept = decided.kept.with_reasons(|_, (affordable, ())| affordable);
     put_in_order(&moment, kept.as_mut_slice(), |(given, _)| given.label());
     (kept, not_listed)

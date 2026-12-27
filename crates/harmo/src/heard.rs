@@ -28,6 +28,7 @@ use crate::offers::offer::pool::SharedPools;
 use crate::score::model::Measure;
 use crate::score::model::Offset;
 use crate::score::slicing::Slice;
+use crate::theory::key::Key;
 use crate::theory::label::Label;
 
 /// The music and analysis heard at the moment of slice `now`: the slices up to the last one that begins
@@ -164,6 +165,11 @@ impl<'a> Heard<'a> {
     /// Returns the keys that the music has left behind after slice `at`, which must have been heard.
     pub fn keys_behind(&self, at: usize) -> Option<KeysBehind> {
         self.analysis.layers.keys_behind.get(self.checked(at)).copied()
+    }
+
+    /// Returns the key of a cadence that arrives at slice `at`, which must have been heard.
+    pub fn cadence_arriving(&self, at: usize) -> Option<Key> {
+        self.analysis.layers.keys_heard.get(self.checked(at)).and_then(|heard| heard.established.cadence)
     }
 
     /// Returns the beam after the last slice heard.

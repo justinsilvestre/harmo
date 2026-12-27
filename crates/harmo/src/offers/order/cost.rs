@@ -22,6 +22,7 @@ use crate::rules::sources::{
     ALDWELL_SCHACHTER_CADWALLADER_2019, BURSTEIN_STRAUS_2016, CAPLIN_2024, KOSTKA_PAYNE_ALMEN_2023,
     KRUMHANSL_1990, TEMPERLEY_2001, TEMPERLEY_2007,
 };
+use crate::score::slicing::Slice;
 use crate::theory::key::{Key, Mode};
 use crate::theory::label::Label;
 
@@ -286,6 +287,14 @@ fn span_costs(spans: &Spans, chords: &[Judged]) -> Vec<Unexplained> {
     least
 }
 
+/// How many notes a chord leaves unexplained over the span named round the moment, where no note stands for a member of it: for the
+/// check of the notes that `What::OverSpan` names.
+pub fn unexplained_over(span: &str, chord: &Label, (slices, now): (&[Slice], usize)) -> usize {
+    let spans = Spans::of(slices, now);
+    let judged = Judged::of(chord, &Standing::default());
+    spans.iter().find(|other| other.name == span).map_or(0, |span| judged.unexplained(span))
+}
+
 /// Why a reading is offered beside the cheapest: it costs this much more, within one change of key.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Affordable {
@@ -340,8 +349,9 @@ pub struct Item {
 #[derive(Clone, Debug, PartialEq)]
 pub enum What {
     /// Something that counts as notes outside the chord on the beat, or on the part of it or the bar with a chord of its own
-    /// (`chord_window`): the notes, each where it is first heard there. A chord that lacks members has those instead.
-    OnBeat { about: AgainstBy, notes: Vec<HeardNote>, missing: Vec<Tpc> },
+    /// (`chord_window`): the notes, each where it is first heard there. A chord that lacks members has those instead. `within`
+    /// gives the first and last slice of that stretch.
+    OnBeat { about: AgainstBy, notes: Vec<HeardNote>, missing: Vec<Tpc>, within: (usize, usize) },
     /// More notes left unexplained over a span than by the chord that leaves the fewest: the notes outside the chord, each time
     /// one is struck, and its members that do not sound.
     OverSpan { span: &'static str, outside: Vec<HeardNote>, missing: Vec<Tpc>, fewest: usize },
@@ -385,7 +395,10 @@ fn items((heard, moment): (&Heard, &Moment), label: &Label, cost: &Cost) -> Vec<
         let notes = against.notes.iter().filter_map(first).collect();
         let is_incomplete = against.about == AgainstBy::Incomplete;
         let missing = chord.members().filter(|&member| is_incomplete && !sounds(member)).collect();
-        Item { what: What::OnBeat { about: against.about, notes, missing }, amount: against.amount }
+        Item {
+            what: What::OnBeat { about: against.about, notes, missing, within: (onset, end - 1) },
+            amount: against.amount,
+        }
     };
     let mut items: Vec<Item> = cost.on_beat.iter().map(on_beat).collect();
     let judged = Judged::of(label, &chord_tones(&moment.notes, label));

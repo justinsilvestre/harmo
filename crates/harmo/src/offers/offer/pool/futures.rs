@@ -44,15 +44,18 @@ struct TurnsFrom {
 /// Where a chord ends on a future of a history, the members of it heard by then (one bit each from the root), how
 /// it is named there, and whether the key it is named in is in play on that future, up to the chord's end or on
 /// any way on from there: the notes bear a chord out or not by where it ends, whatever follows, so a reading is
-/// borne out with its key in play on one future where both hold for one of its ends. Only whether the key of the
-/// label is in play is kept, not every tonic in play, so that futures alike in what tells are one end.
+/// borne out with its key in play on one future where both hold for one of its ends. Futures that agree in whether the key of
+/// the label is in play are one end, and where it is not, the end has the tonics in play on any of them.
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct ChordEnd {
     pub end: usize,
     pub members: u8,
     pub label: Label,
-    pub key_in_play: bool,
+    pub key_in_play: InPlay,
 }
+
+/// Whether a key is in play over a stretch, or the tonics of the keys that are instead.
+pub type InPlay = Result<(), Tonics>;
 
 /// A `ChordEnd` as kept for each hypothesis: the label by its place in `Links`, with the tonic of its key.
 #[derive(Clone, Copy, PartialEq, Eq, Hash)]
@@ -258,7 +261,10 @@ impl Futures {
             end: end.end as usize,
             members: end.members,
             label: *self.links.named(end.label),
-            key_in_play: end.key_in_play,
+            key_in_play: match end.key_in_play {
+                true => Ok(()),
+                false => Err(self.tonics_to(heard, at, *end, &ends)),
+            },
         };
         ends.lists[list as usize].iter().map(named).collect()
     }
@@ -275,6 +281,34 @@ impl Futures {
             }
         }
         names
+    }
+
+    /// Returns the tonics in play on the ways on which the chord of the hypothesis at a place goes on to an end of it (`chord_ends`),
+    /// where the key it is named in there is in play on none of them. `ends` must hold the ends of the chord.
+    fn tonics_to(&self, heard: &Heard, at: usize, end: End, ends: &Ends) -> Tonics {
+        let mut tonics = Tonics::default();
+        let mut seen: Vec<(usize, u8)> = Vec::new();
+        let mut ahead = vec![(at, end.members)];
+        while let Some((at, members)) = ahead.pop() {
+            if seen.contains(&(at, members)) {
+                continue;
+            }
+            seen.push((at, members));
+            let index = self.first + at;
+            let is_end = self.links.slice(index) == end.end as usize;
+            tonics =
+                tonics.with(if is_end { self.through[at].tonics } else { self.links.held(index).tonics });
+            let own = heard.segment(self.hypothesis(at)).heard.members_heard;
+            for next in self.ahead(self.links.goes_on(index)).filter(|_| !is_end) {
+                let is_it = |other: &&End| {
+                    (other.end, other.label, other.key_in_play) == (end.end, end.label, false)
+                        && other.members | own == members
+                };
+                let list = &ends.lists[ends.of[next] as usize];
+                ahead.extend(list.iter().filter(is_it).map(|other| (next, other.members)));
+            }
+        }
+        tonics
     }
 
     /// Finds the ends of the chord of the hypothesis at a place, and returns their place in `Ends::lists`.
@@ -529,7 +563,7 @@ impl Tonics {
 
     /// The tonics of the keys a hypothesis holds in play: every tonic where it holds the opening reading or worked
     /// out no keys in play.
-    fn in_play(heard: &Heard, hypothesis: KeyHypothesisId) -> Tonics {
+    pub fn in_play(heard: &Heard, hypothesis: KeyHypothesisId) -> Tonics {
         match heard.keys_in_play(hypothesis) {
             Some(keys) if !keys.play.opening => {
                 let locals = keys.play.locals.keys().fold(0, |set, key| set | Tonics::bit(key.tonic));
@@ -539,7 +573,8 @@ impl Tonics {
         }
     }
 
-    fn with(self, other: Tonics) -> Tonics {
+    /// The tonics of either.
+    pub fn with(self, other: Tonics) -> Tonics {
         Tonics(self.0 | other.0)
     }
 
@@ -547,6 +582,16 @@ impl Tonics {
     /// does, since only `EVERY` holds every bit: no keys in play span 128 tonics.
     pub fn holds(self, tonic: Tpc) -> bool {
         self.0 == Tonics::EVERY.0 || self.0 & Tonics::bit(tonic) != 0
+    }
+
+    /// Returns whether a key with the tonic is in play, or these tonics.
+    pub fn hold(self, tonic: Tpc) -> InPlay {
+        if self.holds(tonic) { Ok(()) } else { Err(self) }
+    }
+
+    /// The tonics, from the flattest.
+    pub fn iter(self) -> impl Iterator<Item = Tpc> {
+        (0..128).map(|place| place - 64).filter(move |&tonic| self.0 & Tonics::bit(tonic) != 0)
     }
 }
 

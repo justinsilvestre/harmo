@@ -722,7 +722,7 @@ fn of_offered(offered: &Offered) -> Condition {
 /// The condition by which the offering leaves a reading out.
 pub fn of_not_offered(why: &NotOffered) -> Condition {
     match why {
-        NotOffered::Pool(LeftOut::KeyNotInPlay) => KEY_HEARD,
+        NotOffered::Pool(LeftOut::KeyNotInPlay { .. }) => KEY_HEARD,
         NotOffered::Pool(LeftOut::NotBorneOut { .. }) => BORNE_OUT,
         NotOffered::Pool(LeftOut::LetGo(_)) => LET_GO,
         NotOffered::Pool(LeftOut::KeptOut(stray)) => match stray.why() {
@@ -731,7 +731,7 @@ pub fn of_not_offered(why: &NotOffered) -> Condition {
         },
         NotOffered::LacksMember(_) => IDENTIFYING_MEMBER,
         NotOffered::TooCostly(_) => TOO_COSTLY,
-        NotOffered::LeftBehind(_) => LEFT_BEHIND,
+        NotOffered::LeftBehind(..) => LEFT_BEHIND,
     }
 }
 

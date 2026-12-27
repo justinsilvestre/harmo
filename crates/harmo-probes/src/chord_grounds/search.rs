@@ -9,13 +9,15 @@ use harmo::engine::chord::listening::{ChordListening, Unresolved};
 use harmo::engine::layers::Layers;
 use harmo::engine::model::{ChordHypothesisId, ChordSegment};
 use harmo::engine::moment::Moment;
-use harmo::engine::parents::opens::KeptOut;
+use harmo::engine::parents::opens::{KeptOut, OpensAfter};
 use harmo::engine::ruleset::RuleSet;
 use harmo::engine::search::Config;
 use harmo::engine::search::again::HeardAgain;
+use harmo::engine::search::exits::Exits;
 use harmo::engine::search::listener::chord::context_of;
 use harmo::engine::search::listener::keys::{NotCommon, NotInPlay, OutOfPlay, named_in_mode};
 use harmo::engine::search::listener::opening::{OutOfOpening, Stated};
+use harmo::engine::search::proposals::Opening;
 use harmo::pitch::pitch_class;
 use harmo::rules::chord::condition::change::{follow, sounds_another_chord};
 use harmo::rules::chord::condition::stated::{Unstated, missing};
@@ -24,7 +26,7 @@ use harmo::rules::chord::condition::{Ruled, RuledBy};
 use harmo::rules::grounds::HeardNote;
 use harmo::rules::key::mode::begin_search;
 use harmo::rules::key::opening::{note_outside, note_outside_so_far};
-use harmo::rules::key::sign::{has_accidental_ahead, is_diatonic_chord};
+use harmo::rules::key::sign::{NoSign, NotesAhead, has_accidental_ahead, is_diatonic_chord, sign_of_heard};
 use harmo::score::lines::is_same_line;
 use harmo::score::slicing::{Slice, SliceNote};
 use harmo::theory::chord::Chord;
@@ -126,10 +128,58 @@ impl At<'_> {
         }
     }
 
+    /// Checks what the searches for a sign of a reading's key found from each key held.
+    fn check_signs(
+        &self,
+        only: &mut Only,
+        (opening, decided): (&Opening, &OpensAfter),
+        exits: &Exits,
+        checked: &mut Checked,
+    ) {
+        let (index, reading) = (self.index, &opening.reading);
+        let mut seen = HashSet::new();
+        for exit in &exits.keys {
+            let previous = exit.segment.map(|segment| segment.reading());
+            for (held, found) in decided.signs.after(exit, reading.function.key) {
+                if !seen.insert((held, found)) {
+                    continue;
+                }
+                let sign = |slices: &[Slice]| {
+                    sign_of_heard(
+                        held,
+                        previous,
+                        (reading, opening.bass),
+                        (slices, index, &NotesAhead::default()),
+                    )
+                };
+                let (kind, stands) = match found {
+                    Ok(by) => {
+                        let alone = sign(only.hears(by.notes()).slices());
+                        ("Sign", alone.map(|other| other.sign) == Ok(by.sign))
+                    }
+                    Err(why @ NoSign::ForeignSilent(member)) => {
+                        ("NoSign, a note silent", sign(&only.with(index, (member, false))) != Err(why))
+                    }
+                    Err(why) => ("NoSign", sign(only.all) == Err(why)),
+                };
+                checked
+                    .count(kind, stands, || format!("slice {index}, {reading:?} from {held:?}: {found:?}"));
+            }
+        }
+    }
+
     fn check_kept_out(&self, only: &mut Only, again: &HeardAgain, checked: &mut Checked) {
         let index = self.index;
+        for (reading, why) in &again.proposals.unentered {
+            let (key, chord) = (reading.function.key, reading.chord);
+            let outside: Vec<_> = why.outside(chord).collect();
+            let stands = !outside.is_empty()
+                && chord.members().all(|member| outside.contains(&member) != key.is_scale_tone(member));
+            checked.count("NotAdmitted", stands, || format!("slice {index}, {reading:?}: {why:?}"));
+        }
         let mut seen = HashSet::new();
         for (opening, decided) in again.proposals.openings.iter().zip(&again.opens) {
+            self.check_signs(only, (opening, decided), &again.exits, checked);
             for &(position, why) in &decided.left_out {
                 let (key, chord) = (opening.reading.function.key, opening.reading.chord);
                 let exit = &again.exits.keys[position];

@@ -42,7 +42,12 @@ impl ChordsStated<'_> {
 
     /// Whether one of them is the tonic triad, in either mode.
     pub fn have_tonic(&self, tonic: Tpc) -> bool {
-        self.chords.iter().any(|&chord| is_tonic_triad(chord, tonic))
+        self.tonic_triad(tonic).is_some()
+    }
+
+    /// The tonic triad among them, in either mode.
+    pub fn tonic_triad(&self, tonic: Tpc) -> Option<Chord> {
+        self.chords.iter().copied().find(|&chord| is_tonic_triad(chord, tonic))
     }
 
     /// Whether all of them are the tonic triad, in either mode.
@@ -58,7 +63,12 @@ impl ChordsStated<'_> {
     /// Whether one of them is the dominant seventh or a leading-tone chord of the tonic. V7 "has so strong a drive toward I
     /// that the listener is prepared for the return of the tonic" (Aldwell, Schachter and Cadwallader 2019, p. 252).
     fn have_dominant_seventh(&self, tonic: Tpc) -> bool {
-        self.chords.iter().any(|chord| match chord.quality {
+        self.dominant_seventh(tonic).is_some()
+    }
+
+    /// That chord.
+    fn dominant_seventh(&self, tonic: Tpc) -> Option<Chord> {
+        self.chords.iter().copied().find(|chord| match chord.quality {
             Quality::DominantSeventh => chord.root == tonic + 1,
             Quality::Diminished | Quality::DiminishedSeventh | Quality::HalfDiminishedSeventh => {
                 chord.root == tonic + 5
@@ -103,8 +113,14 @@ impl ChordsStated<'_> {
     /// Whether one of them is the dominant of `other` and tells it from the key on `tonic`: its dominant seventh or
     /// leading-tone chord, or its dominant triad where the key on `tonic` lacks it.
     pub fn approach(&self, other: Key, tonic: Tpc) -> bool {
+        self.approaching(other, tonic).is_some()
+    }
+
+    /// The chord that does.
+    pub fn approaching(&self, other: Key, tonic: Tpc) -> Option<Chord> {
         let triad = dominant_triad(other.tonic);
-        self.have_dominant_seventh(other.tonic) || self.chords.contains(&triad) && !is_in_key_on(triad, tonic)
+        let tells = self.chords.contains(&triad) && !is_in_key_on(triad, tonic);
+        self.dominant_seventh(other.tonic).or(tells.then_some(triad))
     }
 
     /// Whether no key on `tonic` has any of them, even as an applied chord.

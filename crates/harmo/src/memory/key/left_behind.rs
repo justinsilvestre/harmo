@@ -102,7 +102,12 @@ impl KeysBehind {
     /// inference.
     pub fn has_left(&self, key: Key) -> bool {
         let is_fifth_away = |cadence: Key| (cadence.tonic - key.tonic).abs() == 1;
-        self.left.contains(tonic_of(key)) && !self.cadence.is_some_and(is_fifth_away)
+        self.is_gone(key) && !self.cadence.is_some_and(is_fifth_away)
+    }
+
+    /// Whether the music has gone on in the key of a cadence so that the key would be left behind but for `has_left`'s exception.
+    pub fn is_gone(&self, key: Key) -> bool {
+        self.left.contains(tonic_of(key))
     }
 
     /// Whether the key shows itself again at the slice.
