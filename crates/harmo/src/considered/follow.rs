@@ -202,11 +202,12 @@ fn stop(why: Option<DropReason>, slice: usize) -> Stop {
     Stop { step: Step::Survives, slice, why: why.map_or(Stopped::NotGiven, Stopped::Dropped) }
 }
 
-/// The reason given most often: of the rule that dropped the most, the reason that it gave most.
+/// The reason given most often: of the rule that dropped the most, the reason that it gave most, where
+/// reasons told by the same note are one (`DropReason::told_by`) and the first of them is returned.
 fn most(reasons: impl Iterator<Item = DropReason>) -> Option<DropReason> {
     let mut counts: Vec<(DropReason, usize)> = Vec::new();
     for why in reasons {
-        match counts.iter_mut().find(|(other, _)| *other == why) {
+        match counts.iter_mut().find(|(other, _)| other.told_by() == why.told_by()) {
             Some((_, count)) => *count += 1,
             None => counts.push((why, 1)),
         }

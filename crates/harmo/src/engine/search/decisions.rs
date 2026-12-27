@@ -15,6 +15,8 @@ use crate::engine::search::proposals::{Opening, Proposals};
 use crate::engine::search::slice::Observer;
 use crate::pitch::Tpc;
 use crate::rules::chord::condition::RuledBy;
+use crate::rules::chord::condition::unresolved::NoKind;
+use crate::rules::grounds::HeardNote;
 use crate::theory::chord::Chord;
 use crate::theory::label::Label;
 
@@ -73,6 +75,19 @@ pub enum DropReason {
     Key(OutOfPlay),
 }
 
+impl DropReason {
+    /// The rule that dropped the interpretation, with the note outside the chord or the key that it names, if it names one, and
+    /// why that note fits no kind. Reasons alike in this are counted as one, though they may differ in what else they name.
+    pub fn told_by(&self) -> (&'static str, Option<HeardNote>, Option<NoKind>) {
+        let (note, kind) = match self {
+            DropReason::Chord(why) => why.note().map(|note| (note.line.note, note.why)).unzip(),
+            DropReason::Opening(OutOfOpening::OutsideScale(note)) => (Some(*note), None),
+            DropReason::Opening(OutOfOpening::SettledElsewhere(_)) | DropReason::Key(_) => (None, None),
+        };
+        (self.rule(), note, kind)
+    }
+}
+
 impl Reason for DropReason {
     fn rule(&self) -> &'static str {
         match self {
@@ -123,5 +138,24 @@ impl OpeningDecided {
         let first = decided.kept.iter().next().map(|(_, why)| *why);
         let Opening { reading, bass, .. } = *opening;
         OpeningDecided { reading, bass, opens: decided.kept.len(), first, kept_out }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::engine::search::listener::keys::NotInPlay;
+    use crate::memory::key::play::Locals;
+    use crate::theory::key::{Key, Mode};
+
+    #[test]
+    fn a_key_out_of_play_beside_different_keys_is_told_as_one_reason() {
+        let beside = |tonic| {
+            let (held, locals) = (Key::new(tonic, Mode::Major), Locals::none());
+            let keys = NotInPlay { held, locals, other_mode: None, ended: false, not_common: None };
+            DropReason::Key(OutOfPlay::NotInPlay(keys))
+        };
+        assert_ne!(beside(0), beside(1));
+        assert_eq!(beside(0).told_by(), beside(1).told_by());
     }
 }
