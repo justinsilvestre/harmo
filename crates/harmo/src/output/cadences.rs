@@ -11,13 +11,15 @@ use super::offered::events::{OfferedEvent, offered_events};
 use super::offered::moments::{HeardThere, OfferedMoment};
 use crate::engine::model::KeySegment;
 use crate::engine::search::Analysis;
+use crate::offers::beat::BEAT_LEVEL;
 use crate::offers::config::OfferConfig;
 use crate::pitch::tpc_name;
 use crate::readers::Finding;
-use crate::readers::cadence::Cadence;
+use crate::readers::cadence::borne_out::is_authentic_by_notes;
 use crate::readers::cadence::judgment::{Judgment, Role};
 use crate::readers::cadence::reader::{cadences_now, judgments_top};
 use crate::readers::cadence::trace::trace_cadences;
+use crate::readers::cadence::{Cadence, CadenceKind};
 use crate::score::model::Score;
 use crate::score::slicing::{Slice, measure_at};
 use alternatives::{CadenceReading, Ranked};
@@ -62,6 +64,10 @@ pub struct CadencePlaceOutput {
     pub slice: usize,
     pub time: f64,
     pub measure: String,
+    /// Whether it is an authentic cadence, perfect or imperfect, that the notes bear out (`borne_out`) and that arrives on a beat:
+    /// a tonic reached within a beat may only be part of a figure.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub is_clear: bool,
 }
 
 #[derive(Serialize)]
@@ -144,5 +150,8 @@ pub(super) fn place(context: &CadenceContext, cadence: &Cadence) -> CadencePlace
         slice: cadence.slice,
         time,
         measure: measures[measure_at(measures, time)].number.clone(),
+        is_clear: matches!(cadence.kind, CadenceKind::Pac | CadenceKind::Iac)
+            && context.slices[cadence.slice].metric_level >= BEAT_LEVEL
+            && is_authentic_by_notes(context.slices, cadence.slice, cadence.key),
     }
 }

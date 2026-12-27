@@ -5,8 +5,7 @@
 use crate::engine::model::KeySegment;
 use crate::memory::key::{CadenceHeard, Completion, Confirmation, KeyMemory, is_tonic};
 use crate::offers::evidence::notes::{classes_of, identifying_members_sound};
-use crate::readers::cadence::CadenceKind;
-use crate::readers::cadence::borne_out::borne_out;
+use crate::readers::cadence::borne_out::is_authentic_by_notes;
 use crate::readers::cadence::chords::cadential_dominant_key;
 use crate::score::slicing::Slice;
 use crate::theory::chord::{Chord, Quality};
@@ -72,9 +71,9 @@ fn stronger(known: Option<Confirmation>, new: Confirmation) -> Confirmation {
 /// Whether the notes state a cadence that the chord before slice `next` completes, after a chord begun at `before`.
 fn is_borne_out(cadence: &CadenceHeard, (before, next): (Option<usize>, usize), slices: &[Slice]) -> bool {
     match cadence.completion {
-        Completion::AuthenticCadence(arrival) => [CadenceKind::Pac, CadenceKind::Iac]
-            .into_iter()
-            .any(|kind| borne_out(slices, arrival.at as usize, (kind, cadence.key)).is_ok()),
+        Completion::AuthenticCadence(arrival) => {
+            is_authentic_by_notes(slices, arrival.at as usize, cadence.key)
+        }
         Completion::CadentialSixFour(at) => {
             before.is_some_and(|before| is_six_four_stated(cadence.key, (before, at as usize, next), slices))
         }

@@ -72,7 +72,7 @@ function citedRule(input: ExplanationInput, sentence: Sentence): string[] {
 
 /** The sentences on later cadences, which cite no finding: they say what the readings offered later hear. */
 const LEFT_OPEN =
-  /^(No reading offered later hears|The next authentic cadence in one of these keys)/;
+  /^(No clear authentic cadence|The next clear authentic cadence in one of these keys)/;
 
 for (const [name, moment] of Object.entries(MOMENTS)) {
   const input = inputFor(moment);
@@ -200,24 +200,25 @@ test("the key so far names the key each moment's inspected reading holds, where 
   const texts = Object.fromEntries(
     Object.entries(MOMENTS).map(([name, moment]) => [
       name,
-      explanation(inputFor(moment)).find((section) => section.title === "The key so far")
-        ?.sentences[0]?.text,
+      explanation(inputFor(moment), hindsightFor(moment)).find(
+        (section) => section.title === "The key so far",
+      )?.sentences[0]?.text,
     ]),
   );
   expect(texts).toEqual({
-    k545: "Up to this chord, the listener has held G major since m. 12, beat 1, after C major, the home key, not yet confirmed by a cadence or a phrase ending.",
+    k545: "Up to this chord, the listener has held G major since m. 12, beat 1, after C major, the home key, not yet confirmed by a clear authentic cadence, or by a phrase ending on its tonic or dominant.",
     chorale003:
       "Up to this chord, the opening may still be heard in A major, A minor or E major; this reading hears it in A minor.",
     chorale007:
-      "Up to this chord, the listener has held A major since m. 33, beat 1, after E major, not yet confirmed by a cadence or a phrase ending.",
+      "Up to this chord, the listener has held A major since m. 33, beat 1, after E major, confirmed by the phrase ending on m. 34, beat 1.",
     pivot:
-      "Up to this chord, the listener has held A minor since the opening, confirmed by the phrase ending at the fermata on m. 3, beat 1.",
+      "Up to this chord, the listener has held A minor since the opening, confirmed by the authentic cadence arriving on m. 8, beat 1.",
     suspension:
-      "Up to this chord, the listener has held A♭ major since m. 5, beat 2, after F minor, the home key, not yet confirmed by a cadence or a phrase ending.",
+      "Up to this chord, the listener has held A♭ major since m. 5, beat 2, after F minor, the home key, not yet confirmed by a clear authentic cadence, or by a phrase ending on its tonic or dominant.",
     applied:
       "Up to this chord, this reading has heard the music in G major since the opening, beside A minor, the main key on which the opening has settled.",
     change:
-      "Up to this chord, the listener has held C major since the opening, confirmed by the cadential six-four that resolved to V on m. 12, beat 1.",
+      "Up to this chord, the listener has held C major since the opening, confirmed by the phrase ending on m. 12, beat 3.",
   });
 });
 

@@ -1,9 +1,7 @@
 import type {
   AnalysisDocument,
   Cadence,
-  CadencePlace,
   JointOffer,
-  KeyChange,
   Rule,
   Segment,
   Source,
@@ -26,8 +24,8 @@ export interface Moment {
   segment: Segment;
   cadences: Cadence[];
   /** The cadences after the moment that readings offered hear. */
-  offeredCadences: CadencePlace[];
-  keyChanges: KeyChange[];
+  offeredCadences: NonNullable<AnalysisDocument["cadences"]["offered"]>;
+  offeredPhrases: NonNullable<AnalysisDocument["phrases"]["offered"]>;
 }
 
 /** The rules and sources that the moments' explanations cite. */
@@ -77,7 +75,7 @@ export function hindsightFor(moment: Moment): Hindsight {
   return {
     document: {
       cadences: { top: moment.cadences, offered: moment.offeredCadences },
-      key_changes: { top: moment.keyChanges },
+      phrases: { top: [], offered: moment.offeredPhrases },
     } as unknown as AnalysisDocument,
     segment: moment.segment,
     place: (time, measure) => `m. ${measure} at ${time}`,

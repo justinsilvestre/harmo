@@ -1,4 +1,4 @@
-import type { AnalysisDocument, JointOffer, RuleFinding } from "../analysisDocument";
+import type { JointOffer, RuleFinding } from "../analysisDocument";
 import { el } from "../dom/element";
 import { explanation } from "../wording/explanation";
 import type { Hindsight } from "../wording/explanationHindsight";
@@ -175,7 +175,6 @@ function sourceRow(
   group: Source[],
   mark: number,
 ): HTMLElement {
-  const document: AnalysisDocument = context.document;
   const row = (children: (Node | string | null)[]) =>
     el("li", "insp-dev-row", children, { "data-mark": String(mark), id: `insp-dev-${mark}` });
   const source = group[0]!;
@@ -193,20 +192,6 @@ function sourceRow(
       ...findings.map((finding) =>
         el("p", "insp-note", `${finding.kind} · ${findingWords(context, finding)}`),
       ),
-    ]);
-  }
-  if (source.kind === "keyChange") {
-    const change = document.key_changes?.top[source.index];
-    return row([
-      el("b", "", `key change ${change?.from} to ${change?.to}`),
-      ...(change?.trace ?? []).map((f) => el("p", "insp-note", `${f.rule}: ${f.found}`)),
-    ]);
-  }
-  if (source.kind === "cadence") {
-    const cadence = document.cadences.top[source.index];
-    return row([
-      el("b", "", `cadence ${cadence?.kind} in ${cadence?.key} at ${cadence?.time}`),
-      ...(cadence?.trace ?? []).map((f) => el("p", "insp-note", `${f.rule}: ${f.found}`)),
     ]);
   }
   const offer = offers[source.offer]!;

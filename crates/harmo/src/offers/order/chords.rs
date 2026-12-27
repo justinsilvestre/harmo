@@ -76,6 +76,18 @@ impl Place {
             Place::Foreign => FOREIGN,
         }
     }
+
+    /// Its name in a finding (`ChordInKey::place`).
+    fn name(self) -> &'static str {
+        match self {
+            Place::Tonic => "tonic",
+            Place::Pulling => "pulling",
+            Place::Neutral => "neutral",
+            Place::Settled => "settled",
+            Place::Applied { .. } => "applied",
+            Place::Foreign => "foreign",
+        }
+    }
 }
 
 /// What a chord heard is in a reading's key, as `Place` tells.
@@ -301,6 +313,11 @@ pub fn steps_in(chord: Chord, key: usize) -> u32 {
     place(pitch_class(chord.root), chord.quality, key).steps()
 }
 
+/// What `chord` is in the key with index `key` (`ChordInKey::place`), as `steps_in` counts it.
+pub fn place_name(chord: Chord, key: usize) -> &'static str {
+    place(pitch_class(chord.root), chord.quality, key).name()
+}
+
 /// Whether `after` is the tonic of the key with index `key` and `before` its dominant or its leading-tone chord, so that the
 /// key's dominant reaches its tonic.
 pub fn resolves(before: &HeardChord, after: &HeardChord, key: usize) -> bool {
@@ -341,14 +358,7 @@ pub fn in_key(heard: &HeardChord, key: Key) -> ChordInKey {
         notes: chord.members().map(tpc_name).collect(),
         slice: heard.slice,
         figure: figure(chord, key),
-        place: match place {
-            Place::Tonic => "tonic",
-            Place::Pulling => "pulling",
-            Place::Neutral => "neutral",
-            Place::Settled => "settled",
-            Place::Applied { .. } => "applied",
-            Place::Foreign => "foreign",
-        },
+        place: place.name(),
         leading_tone: member.and_then(|index| chord.members().nth(index)).map(tpc_name),
         member: member.map(|index| ["root", "third", "fifth", "seventh"][index]),
     }

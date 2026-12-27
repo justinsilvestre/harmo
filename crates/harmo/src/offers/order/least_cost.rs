@@ -15,8 +15,7 @@
 //! The key may choose between chords that the notes leave open. It may not put another chord before one that the notes state in
 //! full (`by_list`).
 
-use super::chords::STEP;
-use super::cost::NOTE;
+use super::against::against_chord;
 use super::spans::Judged;
 use super::{CHORD_TONES, COMPLETE, Comparison, Moment, Standing, compare, key_index};
 use crate::engine::rule::{Citation, Principle};
@@ -111,26 +110,13 @@ pub const LEAST_COST: Comparison = Comparison {
                  chord stated in full, the judges put that chord ahead in 59% and the other in 25%",
 };
 
-/// What a note outside the chord costs that moves on by step to a member of it: it is named by its step, one of four, up or down
-/// by a semitone or a tone.
-const STEP_ON: f64 = 4.0;
-
 /// Amounts closer than this are the same.
 const EVEN: f64 = 1e-6;
 
 /// What speaks against a reading, its chord and its key apart, as natural logarithms.
 #[derive(Clone, Copy, Debug, PartialEq, Serialize)]
 pub struct WholeCost {
-    /// How many things the other comparisons find against its chord (`Standing::against`).
-    pub against: usize,
-    /// How many of these are notes that move on by step to a member of the chord, and so cost less (`Standing::ornamental`).
-    pub ornamental: usize,
-    /// How many notes its chord leaves unexplained round the moment, on average (`Spans::unexplained_on_average`).
-    pub around: f64,
-    /// How many steps its chord lies from the tonic of the key that fits the music heard best, whichever key the reading names it
-    /// in: how the chords heard sit in each key already counts in `key`.
-    pub steps: u32,
-    /// All that speaks against its chord: the four above.
+    /// All that speaks against its chord: the amounts of `Standing::against`.
     pub chord: f64,
     /// What speaks against its key (`KeyFits::shortfall`).
     pub key: f64,
@@ -188,25 +174,24 @@ impl WholeCost {
 
 /// Adds up what speaks against a reading's chord and against its key, given what the other comparisons found.
 pub fn least_cost(moment: &Moment, label: &Label, found: &[Standing]) -> Standing {
-    let against: usize = found.iter().map(Standing::against).sum();
-    let ornamental = found[0].ornamental.len();
     let around = moment.spans.unexplained_on_average(&Judged::as_heard(label, &found[0]));
-    let steps = moment.keys.steps_in(label, moment.keys.first());
-    let notes = NOTE.ln() * ((against - ornamental) as f64 + around) + STEP_ON.ln() * ornamental as f64;
-    let chord = notes + STEP.ln() * f64::from(steps);
+    let against = against_chord(moment, label, found, &around);
+    let chord: f64 = against.iter().map(|one| one.amount).sum();
     let key = moment.keys.shortfall(key_index(pitch_class(label.key.tonic), label.key.mode));
     let cost = WholeCost {
-        against,
-        ornamental,
-        around,
-        steps,
         chord: rounded(chord),
         key: rounded(key),
         total: rounded(chord + key),
         behind: None,
         decided_by: None,
     };
-    Standing { comparison: LEAST_COST.id, kind: "least_cost", cost: Some(cost), ..Standing::default() }
+    Standing {
+        comparison: LEAST_COST.id,
+        kind: "least_cost",
+        cost: Some(cost),
+        against,
+        ..Standing::default()
+    }
 }
 
 /// Finds what a reading's place owes to the others of the list.
@@ -264,21 +249,12 @@ fn rounded(amount: f64) -> f64 {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::offers::order::against::Reason;
     use crate::offers::order::cost::testing::{C, beats, reading};
     use crate::offers::order::{BeatNotes, KeyFits, SixFours, compare, deciding, spans::Spans, standings};
     use crate::theory::chord::Quality;
 
-    const NOTHING: WholeCost = WholeCost {
-        against: 0,
-        ornamental: 0,
-        around: 0.0,
-        steps: 0,
-        chord: 0.0,
-        key: 0.0,
-        total: 0.0,
-        behind: None,
-        decided_by: None,
-    };
+    const NOTHING: WholeCost = WholeCost { chord: 0.0, key: 0.0, total: 0.0, behind: None, decided_by: None };
 
     /// Quarter notes in C major, given the notes of each, as heard at the beat `now`.
     fn moment(chords: &[&[&str]], now: usize) -> Moment {
@@ -292,8 +268,11 @@ mod tests {
         }
     }
 
-    fn cost_of(moment: &Moment, chord: (&str, Quality)) -> WholeCost {
-        standings(moment, &[reading(C, None, chord)])[0][0].cost.expect("a cost")
+    /// How often each reason counts against a reading in C major, and all that speaks against it.
+    fn against(moment: &Moment, chord: (&str, Quality)) -> (Vec<(Reason, f64)>, f64) {
+        let found = standings(moment, &[reading(C, None, chord)]).remove(0).remove(0);
+        let listed = found.against.iter().map(|one| (one.about, one.times)).collect();
+        (listed, found.cost.expect("a cost").total)
     }
 
     /// C, E and G last a bar. I in C leaves nothing to accept. V lacks its B and D, leaves C and E outside, both struck again on
@@ -302,11 +281,19 @@ mod tests {
     fn whatever_the_comparisons_find_is_added_up() {
         let c: &[&str] = &["C", "E", "G"];
         let moment = moment(&[c, c, c, c], 0);
-        let one = cost_of(&moment, ("C", Quality::Major));
-        assert_eq!((one.against, one.around, one.steps, one.total), (0, 0.0, 0, 0.0));
-        let five = cost_of(&moment, ("G", Quality::Major));
-        assert_eq!((five.against, five.around, five.steps), (7, 14.0 / 3.0, 1));
-        assert!((five.total - ((7.0 + 14.0 / 3.0) * 12f64.ln() + 3f64.ln())).abs() < 1e-6);
+        assert_eq!(against(&moment, ("C", Quality::Major)), (vec![], 0.0));
+        let (listed, total) = against(&moment, ("G", Quality::Major));
+        let expected = [
+            (Reason::Outside, 2.0),
+            (Reason::Unconvincing, 2.0),
+            (Reason::Missing, 2.0),
+            (Reason::Bass, 1.0),
+            (Reason::AroundOutside, 8.0 / 3.0),
+            (Reason::AroundMissing, 2.0),
+            (Reason::Steps, 1.0),
+        ];
+        assert_eq!(listed, expected);
+        assert!((total - ((7.0 + 14.0 / 3.0) * 12f64.ln() + 3f64.ln())).abs() < 1e-6);
     }
 
     /// A note outside the chord that steps on to a member costs ln 4 in place of ln 12.
@@ -335,9 +322,9 @@ mod tests {
         let five = reading(C, None, ("G", Quality::Major));
         let one = reading(("G", crate::theory::key::Mode::Major), None, ("G", Quality::Major));
         let found = standings(&moment, &[five, one]);
-        let [five, one] = [0, 1].map(|at| found[at][0].cost.expect("a cost"));
-        assert_eq!((five.steps, one.steps, five.key), (1, 1, 0.0));
-        assert!(one.key > 0.0);
+        let steps = |at: usize| found[at][0].against.last().map(|one| (one.about, one.in_key.clone()));
+        assert_eq!(steps(0), Some((Reason::Steps, Some(("C".to_string(), "pulling")))));
+        assert_eq!(steps(0), steps(1));
     }
 
     /// A reading that takes in fewer notes on the beat comes first where it costs less in all, and the notes on the beat decide
@@ -346,7 +333,7 @@ mod tests {
     fn a_note_more_on_the_beat_may_be_outweighed() {
         let held = Standing { kind: "least_cost", ..Standing::default() };
         let with = |total: f64, outside: usize| {
-            let cost = WholeCost { against: outside, total, chord: total, ..NOTHING };
+            let cost = WholeCost { total, chord: total, ..NOTHING };
             let notes = vec!["A".to_string(); outside];
             let tones = Standing { kind: "chord_tones", outside: notes, ..Standing::default() };
             vec![Standing { comparison: LEAST_COST.id, cost: Some(cost), ..held.clone() }, tones]

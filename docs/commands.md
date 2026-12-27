@@ -108,7 +108,7 @@ Where the readings offered for a span hold more than one key, an indented line s
 
 | Key | Main fields of a `top` entry |
 | --- | --- |
-| `cadences` | `kind` (`PAC`, `IAC`, `HC`, `DC`), `key`, arrival `slice`, `time`, `measure`; `chords` used; `alternatives`; `status`. |
+| `cadences` | `kind` (`PAC`, `IAC`, `HC`, `DC`), `key`, arrival `slice`, `time`, `measure`; `chords` used; `alternatives`; `status`. `is_clear` marks an authentic cadence that the notes bear out and that arrives on a beat; the explanations tell only these as confirming a key. |
 | `phrases` | `slice`, `time`, `measure`, and the `cadence` arriving there or `null`. |
 | `key_changes` | `from`, `to`, `time`, `measure`, `passage` (`pivot`, `change_of_mode`, `no_common_chord`) and `pivot` (with `label` such as `"C: IV = G: I"`, or `null`). |
 | `tonicizations` | `home`, `key`, `degree`, `start`, `last`, `end`, `notation` (`applied_chords` or `brief_key_area`). |

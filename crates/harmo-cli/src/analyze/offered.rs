@@ -106,6 +106,7 @@ mod tests {
             slice: 3,
             time: 44.0,
             measure: "12".into(),
+            is_clear: false,
         }
     }
 
