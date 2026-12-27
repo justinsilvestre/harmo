@@ -325,12 +325,17 @@ fn continues_pitch_class(slices: &[Slice], index: usize, note: &SliceNote) -> bo
 /// in any octave and across rests of any length, as a pedal point "may also contain rests" (Kostka, Payne and
 /// Almén 2023, p. 211), with no length given (decision 3 of docs/design/listener-state.md).
 pub fn pedal_onset(slices: &[Slice], index: usize, note: &SliceNote) -> usize {
+    pedal_begun(slices, index, note).0
+}
+
+/// Returns the note of the line that `pedal_onset` finds, with its slice.
+pub fn pedal_begun(slices: &[Slice], index: usize, note: &SliceNote) -> (usize, SliceNote) {
     let (mut at, mut current) = (index, *note);
     loop {
         let onset = onset_index(slices, at, &current);
         match previous_of_pitch_class(slices, onset, &current, f64::INFINITY) {
             Some((slice, previous)) if slice < onset => (at, current) = (slice, previous),
-            _ => return onset,
+            _ => return (onset, current),
         }
     }
 }

@@ -57,7 +57,8 @@ fn six_four(slices: &[Slice], index: usize) -> Option<HeardNotes> {
 fn propose_cadential_dominant(slices: &[Slice], index: usize, _: &[f64]) -> Vec<(Chord, SuggestedBy)> {
     let Some(notes) = six_four(slices, index) else { return vec![] };
     let bass = slices[index].bass().map_or(0, |bass| bass.tpc);
-    let on_bass = |quality| (Chord::new(bass, quality), SuggestedBy { notes, moves: Arc::new([]) });
+    let on_bass =
+        |quality| (Chord::new(bass, quality), SuggestedBy { notes, moves: Arc::new([]), beside: None });
     [Quality::Major, Quality::DominantSeventh].map(on_bass).into()
 }
 

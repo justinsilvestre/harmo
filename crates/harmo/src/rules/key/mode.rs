@@ -200,4 +200,13 @@ mod tests {
         begin_search();
         assert_eq!(mode_heard_last(0, &slices, 0), Some(Mode::Minor));
     }
+
+    #[test]
+    fn a_mode_that_has_not_taken_over_is_told_by_the_third_heard_last() {
+        let slices = [slice_of(0.0, &[("C", 48), ("E", 64)]), slice_of(1.0, &[("C", 48), ("G", 67)])];
+        begin_search();
+        let (minor, major) = (Key::new(0, Mode::Minor), Key::new(0, Mode::Major));
+        let third = mode_taken_over(minor, major, &slices, 1).unwrap_err().unwrap();
+        assert_eq!((third.mode, third.note.slice(), third.note.note(&slices).midi), (Mode::Major, 0, 64));
+    }
 }

@@ -47,7 +47,7 @@ pub fn under(
     Some(NotesFound {
         bass: HeardNote::lowest(slices, now)?,
         members: (start..=now).find_map(stated).or_else(in_succession)?,
-        also: HeardNote::lowest(slices, start - 1),
+        also: HeardNotes::found(HeardNote::lowest(slices, start - 1).into_iter()),
     })
 }
 

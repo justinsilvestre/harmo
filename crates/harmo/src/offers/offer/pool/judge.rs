@@ -412,11 +412,11 @@ fn offer_left_open(
             let is_out = matches!(outcome, Err(LeftOut::NotBorneOut { .. } | LeftOut::KeptOut(_)));
             if is_out
                 && stray.is_none()
-                && let Some(bass) = notes.bass_borne_out(heard, &entry.label, span.start)
+                && let Some((bass, also)) = notes.bass_borne_out(heard, &entry.label, span.start)
             {
                 let members =
                     members_sounding(heard.slices(), (heard.now(), heard.now()), entry.label.chord());
-                *outcome = Ok(Offered::LeftOpen(NotesFound { bass, members, also: None }));
+                *outcome = Ok(Offered::LeftOpen(NotesFound { bass, members, also }));
             }
         }
     }
