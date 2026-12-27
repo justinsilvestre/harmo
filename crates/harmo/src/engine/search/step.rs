@@ -131,7 +131,7 @@ impl Search<'_> {
         trace::Tried {
             decision,
             also: stops.into_iter().skip(1).collect(),
-            keys: exit.memory.map(|memory| trace::keys_held(moment, exit.hypothesis, memory.play)),
+            keys: exit.memory.map(|memory| trace::keys_held(exit.hypothesis, memory.play)),
             previous: exit.segment.map(|s| s.label()),
             previous_start: exit.segment.map(|s| s.heard.start as usize),
             signs,

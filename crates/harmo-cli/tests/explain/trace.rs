@@ -1,6 +1,8 @@
 //! End-to-end tests of `explain --trace`: that what the trace says of a reading agrees with what the engine
 //! held and offered, on the test fixtures, and that recording it changes nothing the search does.
 
+mod keys;
+
 use harmo::engine::search::analyze;
 use harmo::engine::search::audit::Outcome;
 use harmo::engine::search::listener::trace::conditions::{self, Basis};
@@ -547,7 +549,7 @@ fn a_reading_offered_says_its_notes_sound_only_where_the_notes_bear_out_some_rea
 
 #[test]
 fn a_local_key_is_told_gone_by_how_it_left_the_interpretations_that_lead_to_the_moment() {
-    use harmo::engine::search::listener::trace::SignHeard;
+    use harmo::engine::search::listener::trace::{KeyEvent, KeyHeard};
     use harmo::theory::key::{Key, Mode};
     use harmo_cli::explain::trace::steps::local_left;
     let (score, search) = searched(FIXTURES[1]);
@@ -564,11 +566,13 @@ fn a_local_key_is_told_gone_by_how_it_left_the_interpretations_that_lead_to_the_
     let third = Key::new(local.tonic - 1, Mode::Minor);
     let chord =
         harmo::theory::chord::Chord { root: third.tonic + 1, quality: harmo::theory::chord::Quality::Major };
-    let sign = SignHeard { slice: 4, start: 4, key: third, sign: Sign::Applied, chord };
+    let event = KeyEvent::Sign(Sign::Applied);
+    let sign =
+        KeyHeard { event, key: third, held: label.key, slice: 4, chord, start: 4, before: None, silent: 0 };
     let place = music.place(4);
     let cases = [
-        (vec![LocalLeft::Replaced(sign, label.key)], conditions::LOCAL_REPLACED.code),
-        (vec![LocalLeft::Lapsed, LocalLeft::Replaced(sign, label.key)], conditions::LOCAL_REPLACED.code),
+        (vec![LocalLeft::Replaced(sign)], conditions::LOCAL_REPLACED.code),
+        (vec![LocalLeft::Lapsed, LocalLeft::Replaced(sign)], conditions::LOCAL_REPLACED.code),
         (vec![LocalLeft::Lapsed], conditions::LOCAL_LAPSED.code),
         (vec![LocalLeft::GoesOn], conditions::LOCAL_ENDED.code),
     ];
@@ -581,7 +585,7 @@ fn a_local_key_is_told_gone_by_how_it_left_the_interpretations_that_lead_to_the_
         assert!(clause.contains("in the interpretations that lead to those followed at"), "{clause}");
         if replaced {
             let goal = harmo_cli::explain::trace::words::key(third);
-            assert!(clause.contains(&format!("and {goal} took its place")), "{clause}");
+            assert!(clause.contains(&format!("where {goal} took its place")), "{clause}");
         }
     }
     // Where none of the interpretations that lead to the moment held it, no cause is told, only where it last stood.
@@ -599,7 +603,7 @@ fn a_reading_the_vocabulary_cannot_name_is_left_out_and_the_others_traced() {
     let key = harmo::theory::key::Key::new(sounding.key.tonic, sounding.key.mode);
     let named = format!("{} in {}", sounding.figure(), key.name());
     let names = ["V13[no5] in C".to_string(), named.clone(), "not a reading".to_string()];
-    let (labels, unnamed) = harmo_cli::explain::trace::labels_named(&names, sounding, &search);
+    let (labels, unnamed) = harmo_cli::explain::trace::labels_named(&names, sounding, (&search, &[]));
     assert_eq!(labels, vec![sounding], "{named}");
     assert_eq!(unnamed, vec![names[0].clone(), names[2].clone()]);
 }

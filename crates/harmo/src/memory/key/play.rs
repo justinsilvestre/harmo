@@ -17,7 +17,7 @@
 
 use super::key_set::KeySet;
 use crate::engine::model::KeySegment;
-use crate::engine::search::listener::trace::{self, Settle};
+use crate::engine::search::listener::trace::{self, KeyEvent, Settle};
 use crate::rules::key::given_up::KeysLeft;
 use crate::rules::key::group_boundary::begins_group;
 use crate::rules::key::in_play::{
@@ -232,7 +232,7 @@ impl KeyPlay {
         let is_in_play = |key: Key| key.tonic == self.established.tonic || self.locals.has_tonic(key.tonic);
         for key in self.given_up.iter().filter(|&key| !is_in_play(key)) {
             if goes_on_in(key, self.established, lead, &heard) {
-                trace::sign((segment.heard.start as usize, heard.index), key, Sign::Return, heard.chord);
+                trace::key_event(KeyEvent::Sign(Sign::Return), key, self.established);
                 back = back.union(Locals::one(Some(key), Tonicized::AtApplied));
             }
         }
@@ -345,7 +345,8 @@ impl One {
         let mut play = One { lead: lead_of(chord, bass, members), ..before };
         let settled = settles(before.lead, &heard, before.established);
         if settled && before.opening {
-            trace::settle_way(at, before.established, Settle::TonicAfterDominant);
+            let settled = before.established;
+            trace::key_event(KeyEvent::Settle(Settle::TonicAfterDominant), settled, settled);
         }
         play.opening &= !settled;
         let (held, local) = (before.established, before.in_play);
@@ -355,14 +356,13 @@ impl One {
         let opening_subtonic = |sign: &(Key, Sign)| before.opening && sign.1 == Sign::Subtonic;
         let sign = sign_of_new_key(held, local, before.lead, &heard)
             .filter(|sign| !own_tonic && !opening_subtonic(sign));
-        let sign = match (sign, local) {
-            (Some((goal, Sign::Applied)), Some(local)) if keeps_dominant_key(held, local, goal) => {
-                Some((local, Sign::Applied))
-            }
-            _ => sign,
-        };
-        if let Some((key, sign)) = sign {
-            trace::sign((start, at), key, sign, chord);
+        let kept_by_sign = local.filter(
+            |&local| matches!(sign, Some((goal, Sign::Applied)) if keeps_dominant_key(held, local, goal)),
+        );
+        let sign = kept_by_sign.map(|local| (local, Sign::Applied)).or(sign);
+        // A sign that keeps a key already in play brings none in.
+        if let Some((key, sign)) = sign.filter(|_| kept_by_sign.is_none()) {
+            trace::key_event(KeyEvent::Sign(sign), key, held);
         }
         if let Some((key, Sign::AugmentedSixth)) = sign
             && crate::engine::search::listener::fires::is_on()
@@ -402,7 +402,7 @@ impl One {
                     && before.opening =>
             {
                 print_settled_on_local((held, local), (slices, start, at));
-                trace::settle_way(at, local, Settle::CadenceInLocal);
+                trace::key_event(KeyEvent::Settle(Settle::CadenceInLocal), local, held);
                 One {
                     established: settle_mode(local, &heard),
                     in_play: None,
@@ -412,21 +412,24 @@ impl One {
                     ..play
                 }
             }
-            Some(key) if let Some(local) = local.filter(|local| local.tonic == key.tonic) => One {
-                in_play: Some(settle_mode(local, &heard)).inspect(|&now| {
-                    print_picardy(Some(key).filter(|&old| old != now), Some(now), (slices, start, at))
-                }),
-                cadence_open: true,
-                opening: false,
-                ..play
-            },
+            Some(key) if let Some(local) = local.filter(|local| local.tonic == key.tonic) => {
+                trace::key_event(KeyEvent::Cadence, local, held);
+                One {
+                    in_play: Some(settle_mode(local, &heard)).inspect(|&now| {
+                        print_picardy(Some(key).filter(|&old| old != now), Some(now), (slices, start, at))
+                    }),
+                    cadence_open: true,
+                    opening: false,
+                    ..play
+                }
+            }
             Some(key) if key.tonic == held.tonic && before.opening && is_ambiguous(before.lead, &heard) => {
                 print_ambiguous(key, (slices, start, at));
                 play
             }
             Some(key) if key.tonic == held.tonic => {
                 if before.opening {
-                    trace::settle_way(at, held, Settle::Cadence);
+                    trace::key_event(KeyEvent::Settle(Settle::Cadence), held, held);
                 }
                 One { in_play: None, cadence_open: false, opening: false, tonicized: Tonicized::No, ..play }
             }
@@ -448,7 +451,7 @@ impl One {
                 if has_accidental_ahead(local, self.established, slices, at) {
                     One { cadence_open: false, ..self }
                 } else {
-                    self.confirmed(at, local)
+                    self.confirmed(local)
                 }
             }
             _ if at == chord_start => One { cadence_open: false, ..self },
@@ -476,8 +479,8 @@ impl One {
 
     /// Returns the keys in play once a cadence confirms the key in play, `local`, as a new group begins at slice `at`: the
     /// key before is dropped.
-    fn confirmed(self, at: usize, local: Key) -> One {
-        trace::confirmed(at, local);
+    fn confirmed(self, local: Key) -> One {
+        trace::key_event(KeyEvent::Confirmed, local, self.established);
         One { established: local, in_play: None, cadence_open: false, tonicized: Tonicized::No, ..self }
     }
 }
