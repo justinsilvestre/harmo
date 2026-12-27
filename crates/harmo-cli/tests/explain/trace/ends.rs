@@ -38,7 +38,13 @@ fn a_reading_left_out_is_told_with_what_left_it_out() {
     let told = told("cadence.musicxml", 0, "VII in d");
     assert_told(
         &told,
-        &["go on give the moment this reading, but it is not offered:", "10.7 more to believe"],
+        &[
+            "go on give the moment this reading, but it is not offered:",
+            "10.7 points more speak against it than against I in C major",
+            "a change of key counts 9.3",
+            "D minor suits the music just around the moment less well than F major (8.5)",
+            "its chord lies 2 steps from the tonic of D minor, where the dominant lies 1 (2.2)",
+        ],
     );
 }
 
@@ -78,7 +84,14 @@ fn a_chord_that_the_key_has_no_name_for_is_told_so() {
 #[test]
 fn a_key_that_the_music_cannot_enter_is_told_with_the_keys_held() {
     let told = told("modulation.musicxml", 2, "bIII43 in E");
-    assert_told(&told, &["the music cannot enter E major with it from", "C major", "(KPA pp. 302–304)"]);
+    assert_told(
+        &told,
+        &[
+            "the music cannot enter E major with it from",
+            "its G♮ and D♮ lie outside E major's scale",
+            "(KPA pp. 302–304)",
+        ],
+    );
 }
 
 #[test]

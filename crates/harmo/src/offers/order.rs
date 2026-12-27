@@ -13,7 +13,7 @@
 //! Each comparison decides through one function that also says what it found, so that `harmo explain` reports the
 //! reason from the same code that decides.
 
-mod against;
+pub mod against;
 mod chords;
 mod closes;
 pub mod cost;

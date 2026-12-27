@@ -73,7 +73,7 @@ impl Against {
         Against { about, notes: notes.to_vec(), times, amount: times * base.ln(), in_key: None }
     }
 
-    fn counted(about: Reason, times: f64, base: f64) -> Against {
+    pub(super) fn counted(about: Reason, times: f64, base: f64) -> Against {
         Against { about, notes: vec![], times, amount: times * base.ln(), in_key: None }
     }
 
@@ -90,18 +90,15 @@ impl Standing {
         let of_notes = |about, notes: &[String]| Against::of_notes(about, notes, NOTE);
         match self.kind {
             "chord_tones" => {
-                let stands_for =
-                    |note: &String| self.stands_for.iter().any(|stand_in| stand_in.note == *note);
-                let is_plain = |note: &&String| !stands_for(note) && !self.ornamental.contains(note);
-                let plain: Vec<String> = self.outside.iter().filter(is_plain).cloned().collect();
+                let [outside, steps_on, decorating, incomplete, unresolved] = self.tones_against(STEP_ON);
                 vec![
-                    of_notes(Reason::Outside, &plain),
-                    Against::of_notes(Reason::StepsOn, &self.ornamental, STEP_ON),
-                    of_notes(Reason::Decorating, &self.members_not_counted()),
+                    outside,
+                    steps_on,
+                    decorating,
                     Against::once_if(Reason::DecoratedTriad, !self.decorating.is_empty()),
-                    Against::once_if(Reason::Incomplete, self.is_incomplete),
+                    incomplete,
                     Against::once_if(Reason::IncompleteLater, self.is_incomplete),
-                    of_notes(Reason::Unresolved, &self.unresolved),
+                    unresolved,
                 ]
             }
             "nonchord_tones" => vec![of_notes(Reason::Unconvincing, &self.outside)],
@@ -121,6 +118,21 @@ impl Standing {
             "bass" => vec![Against::once_if(Reason::Bass, !on_the_bass(self))],
             _ => vec![],
         }
+    }
+
+    /// What counts as a note outside the reading's chord on the beat (`outside_chord`), a note that steps on costing `step_on`.
+    pub(super) fn tones_against(&self, step_on: f64) -> [Against; 5] {
+        let of_notes = |about, notes: &[String]| Against::of_notes(about, notes, NOTE);
+        let stands_for = |note: &String| self.stands_for.iter().any(|stand_in| stand_in.note == *note);
+        let is_plain = |note: &&String| !stands_for(note) && !self.ornamental.contains(note);
+        let plain: Vec<String> = self.outside.iter().filter(is_plain).cloned().collect();
+        [
+            of_notes(Reason::Outside, &plain),
+            Against::of_notes(Reason::StepsOn, &self.ornamental, step_on),
+            of_notes(Reason::Decorating, &self.members_not_counted()),
+            Against::once_if(Reason::Incomplete, self.is_incomplete),
+            of_notes(Reason::Unresolved, &self.unresolved),
+        ]
     }
 
     fn members_not_counted(&self) -> Vec<String> {

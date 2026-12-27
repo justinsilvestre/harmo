@@ -14,7 +14,9 @@ use crate::offers::offered::by_states::unsettled::unsettled_places;
 use crate::offers::offered::by_states::{ByStates, Given, given_by_states};
 use crate::offers::offered::left_behind::withhold;
 use crate::offers::offered::reasons::NotOffered;
-use crate::offers::order::cost::{Affordable, ByCost, Cost, TooCostly, by_cost, costs, margin, reasons};
+use crate::offers::order::cost::{
+    Affordable, ByCost, Cost, CostsMore, TooCostly, by_cost, costs, margin, reasons,
+};
 use crate::offers::order::{Moment, put_in_order};
 use crate::score::slicing::Slice;
 use crate::theory::label::Label;
@@ -155,8 +157,8 @@ fn listed(
     let yardsticks = yardsticks(pool, &chosen);
     let readings = chosen.into_iter().map(Weighed::Chosen);
     let decided = decided_by_cost(&moment, readings.collect(), yardsticks);
-    let told = if tells { reasons(&decided, Weighed::label) } else { Vec::new() };
-    let of_chosen = |(weighed, reason): (&Weighed, String)| match weighed {
+    let told = if tells { reasons((heard, &moment), &decided, Weighed::label) } else { Vec::new() };
+    let of_chosen = |(weighed, reason): (&Weighed, CostsMore)| match weighed {
         Weighed::Chosen(given) => Some((given.clone(), NotOffered::TooCostly(reason))),
         Weighed::Yardstick(_) => None,
     };

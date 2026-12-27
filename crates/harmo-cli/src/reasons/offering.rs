@@ -8,6 +8,8 @@ use harmo::offers::offer::filter::Unheard;
 use harmo::offers::offer::pool::reasons::{LeftOut, Offered};
 use harmo::offers::offered::left_behind::LeftBehind;
 use harmo::offers::offered::reasons::{LetIn, NotOffered, Question};
+use harmo::offers::order::against::Reason;
+use harmo::offers::order::cost::{CostsMore, Item, Stretch, What, margin};
 use harmo::rules::chord::condition::stray::{Stray, StrayBy, Unsuggested};
 use harmo::rules::chord::let_go::LetGo;
 use harmo::rules::grounds::HeardNote;
@@ -132,8 +134,10 @@ pub fn not_offered(why: &NotOffered, reading: &Label, at: usize, music: Music) -
     let condition = c::of_not_offered(why);
     let told = |short: String, says: String| Told::new(short, says, condition);
     match why {
-        NotOffered::TooCostly(reason) => {
-            told("much less likely than another".to_string(), reason.trim_end_matches('.').to_string())
+        NotOffered::TooCostly(costs) => {
+            let notes = costs.against.iter().flat_map(notes_against).copied().collect::<Vec<_>>();
+            told("much less likely than another".to_string(), costs_more(costs, reading, music))
+                .naming(notes, music)
         }
         NotOffered::LeftBehind(LeftBehind { key, cadence, since }) => {
             let (key, cadence) = (words::key(*key), words::key(*cadence));
@@ -213,6 +217,108 @@ pub fn not_offered(why: &NotOffered, reading: &Label, at: usize, music: Music) -
         }
         NotOffered::Pool(LeftOut::KeptOut(stray)) => kept_from_moment(stray, condition, music),
     }
+}
+
+/// Says how much more speaks against a reading than against the cheapest, and what it is, leaving out what speaks against both
+/// alike.
+fn costs_more(costs: &CostsMore, reading: &Label, music: Music) -> String {
+    let CostsMore { more, cheapest, against, against_cheapest } = costs;
+    let list = |of: &[Item], others: &[Item], label: &Label| {
+        let of_these = |item: &&Item| !others.contains(item);
+        of.iter().filter(of_these).map(|item| speaks_against(item, label, music)).collect::<Vec<_>>()
+    };
+    let other = words::reading(cheapest);
+    let mut says = format!(
+        "{more:.1} points more speak against it than against {other}, where a change of key counts {:.1} and no reading that is \
+         further behind is offered. Against it: {}",
+        margin(),
+        list(against, against_cheapest, reading).join("; ")
+    );
+    let against_other = list(against_cheapest, against, cheapest);
+    if !against_other.is_empty() {
+        says += &format!(". Against {other}: {}", against_other.join("; "));
+    }
+    says
+}
+
+/// The notes named by one thing that speaks against a reading.
+fn notes_against(item: &Item) -> &[HeardNote] {
+    match &item.what {
+        What::OnBeat { notes, .. } => notes,
+        What::OverSpan { outside, .. } => outside,
+        What::Key { .. } | What::Steps(_) => &[],
+    }
+}
+
+/// Says one thing that speaks against a reading, with its points.
+fn speaks_against(Item { what, amount }: &Item, reading: &Label, music: Music) -> String {
+    let does =
+        |count: usize, one: &str, more: &str| if count == 1 { one.to_string() } else { more.to_string() };
+    let says = match what {
+        What::OnBeat { about, notes, missing } => {
+            let count = notes.len();
+            let notes = placed(notes.iter().copied(), music);
+            match about {
+                Reason::Outside => format!("{notes} {} outside its chord", does(count, "lies", "lie")),
+                Reason::StepsOn => format!(
+                    "{notes} {} outside its chord, though {} on by step to a note of it",
+                    does(count, "lies", "lie"),
+                    does(count, "it moves", "they move")
+                ),
+                Reason::Unresolved => format!("{notes}, its seventh, does not go on down by step"),
+                Reason::Incomplete => format!(
+                    "it is a seventh chord, and its {} {} not sound on the beat",
+                    listed(&missing.iter().copied().map(pitch).collect::<Vec<_>>()),
+                    does(missing.len(), "does", "do")
+                ),
+                _ => format!("{notes}, a note of its chord, only decorates another chord"),
+            }
+        }
+        What::OverSpan { span, outside, missing, fewest } => {
+            let mut left = Vec::new();
+            if !outside.is_empty() {
+                let mut names: Vec<String> = Vec::new();
+                for name in outside.iter().map(|note| pitch(note.tpc())) {
+                    if !names.contains(&name) {
+                        names.push(name);
+                    }
+                }
+                let times = if outside.len() > names.len() {
+                    format!(", {} times in all,", outside.len())
+                } else {
+                    String::new()
+                };
+                left.push(format!(
+                    "{}{times} {} outside its chord",
+                    listed(&names),
+                    does(names.len(), "lies", "lie")
+                ));
+            }
+            if !missing.is_empty() {
+                let names: Vec<String> = missing.iter().copied().map(pitch).collect();
+                left.push(format!("its {} {} not sound", listed(&names), does(names.len(), "does", "do")));
+            }
+            let best = match fewest {
+                0 => String::new(),
+                1 => ", less one note that every chord leaves unexplained there".to_string(),
+                n => format!(", less {n} notes that every chord leaves unexplained there"),
+            };
+            format!("over the {span}, {}{best}", left.join(" and "))
+        }
+        What::Key { likeliest, over } => {
+            let heard = match over {
+                Stretch::Passage => "the music heard",
+                Stretch::Around => "the music just around the moment",
+            };
+            format!("{} suits {heard} less well than {}", words::key(reading.key), words::key(*likeliest))
+        }
+        What::Steps(1) => format!("its chord lies a step from the tonic of {}", words::key(reading.key)),
+        What::Steps(steps) => format!(
+            "its chord lies {steps} steps from the tonic of {}, where the dominant lies 1",
+            words::key(reading.key)
+        ),
+    };
+    format!("{says} ({amount:.1})")
 }
 
 /// How a note sounding at the moment keeps a chord from being offered there.
