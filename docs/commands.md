@@ -226,7 +226,7 @@ From a sandbox, publish the port with `sbx ports claude-harmo --publish 8080:808
 Prints the explanation that the whole-piece inspector gives for a reading at a place.
 
 ```sh
-harmo explain SCORE MEASURE.BEAT [--reading TEXT]... [--sources] [--code] [--trace [--all]]
+harmo explain SCORE MEASURE.BEAT [--reading TEXT]... [--sources] [--code] [--trace]
 ```
 
 `MEASURE.BEAT` counts beats in quarter notes from 1; `15.2.5` is the half beat after beat 2. The text comes from the viewer's wording code (`viewer/src/explainCli.ts`, bundled into `viewer/dist/harmo-explain.cjs`), which runs with Node.js, so Node must be on the path. It takes the options and settings above.
@@ -235,7 +235,7 @@ harmo explain SCORE MEASURE.BEAT [--reading TEXT]... [--sources] [--code] [--tra
 harmo explain score.mxl 15.2                              # the first reading listed at m. 15, beat 2
 harmo explain score.mxl 15.2 --reading "V43/V in C"       # another reading, offered there or not
 harmo explain score.mxl 15.2 --sources --code             # with the rules, citations and code behind each sentence
-harmo explain score.mxl 15.2 --reading "V7 in C" --trace  # and the listener's steps to it
+harmo explain score.mxl 15.2 --reading "V7 in C" --trace  # and how the engine came to it
 ```
 
 | Option | Meaning |
@@ -243,15 +243,19 @@ harmo explain score.mxl 15.2 --reading "V7 in C" --trace  # and the listener's s
 | `--reading TEXT` | Explains another reading, written `FIGURE in KEY` or `KEY: FIGURE`. Repeatable: the first is explained, and `--trace` traces each. |
 | `--sources` | Adds under each sentence the rules it comes from, with citation numbers, and lists the citations under *References*. |
 | `--code` | Adds where each rule is registered in the source, and lists the search's decisions with where each is made. With `--texture-analysis 1` it also lists the notes found in implied voices at the moment. |
-| `--trace` | Adds the listener's steps to the reading (below). |
-| `--all` | With `--trace`, traces every reading offered. |
+| `--trace` | Adds how the engine came to the reading, or where it ended (below). |
 | `--offer-lag N` | Reads the states held N quarter notes after the slice in place of `settled_lag`. |
 
 The readings compared are those offered from the states `settled_lag` after the slice that holds the moment. To see those the bench's main figures judge, at the end of the piece, give a delay longer than the piece, such as `--offer-lag 100000`. The line under the heading lists them by rank, readings that share a rank together, then those offered from the states at `offer_lag`, each with how long after the moment they can be given. *Which readings are preferred* gives the reason for each that is, and names the others as also possible. *Why the readings come in this order* says what each comparison found, gives each reading's rank, and says that readings sharing a rank are equally likely by the comparisons. Where the readings offered are in different keys, *What comes later* tells the next authentic cadence in one of those keys that a reading offered hears, and where the main line changes between them.
 
 A reading that is not offered gets *Why this reading is not offered* first: where its path ended and by which rule, in the words of the summary that begins its `--trace`. For a reading left out by its cost, it gives the difference from the cheapest reading and what makes it up.
 
-`--trace` records the steps in a second search of the piece (`crates/harmo/src/engine/search/listener/trace.rs`). How a key came into play is not recorded: the engine calls the steps that decided it again and tells the reasons they give ([explanations.md](design/explanations.md)). Where they do not give the keys that the search kept, the trace is an error. The output lists the readings offered for the moment, then the steps by which the listener came to hold the reading asked for, or the step at which its path ended: how the key came into play, where the notes suggested the chord and by which rule, where interpretations were confirmed or ruled out and by which condition. Each step has its measure and beat, the notes sounding, and the rule with source and page. Each reading's steps begin with `Reading: ...`; steps shared word for word are written once under `Shared by ...:`.
+`--trace` tells the account of each reading ([explanations.md](design/explanations.md)). Nothing is recorded during the search, and the piece isn't searched again: the engine calls the steps that decided again on what the search stored, and tells the reasons they return. Where they don't give what the search stored, the trace is an error. It tells, in this order:
+
+1. **The readings offered**, those of one key together under how that key came to stand, each with its place in the order, where its chord began and why it is offered.
+2. **For each reading asked about:** where its chord began on every way to it and by which notes; how its key stands; and whether it is offered or at which step it ended, with the notes and the source. A figure that stands for several chords is told as each.
+
+A chord is said to be *heard* where the engine hears it, followed by those of its notes that sound, if not all do. Only notes are said to sound. With `--code`, each source is followed by the decision of the design and the place in the code.
 
 ## table
 
@@ -278,7 +282,7 @@ Rank  Reading            Chord      Suggested  Let in  Survives  Borne out  Offe
 
 **The last column** says why a reading offered is [preferred](design/preferred-readings.md), by the first reason that holds, or that it is only possible. A possible reading may still be right. With `--reading`, the reason is given in full.
 
-The readings are those offered from the states held `settled_lag` quarter notes after the moment, as `explain` shows them, or `--offer-lag` after it. The heading says by which place the music that they rest on has been heard. Those offered come first, in their order, then the experts' readings where the score is a piece of the corpus, then the others, those that went furthest first. A reading offered as another name of a chord that an interpretation holds, such as V6 beside vii°, shows `·` for the steps that the other reading took. Each reason is the one that the step returned as it decided, so the table and `explain --trace` can't differ.
+The readings are those offered from the states held `settled_lag` quarter notes after the moment, as `explain` shows them, or `--offer-lag` after it. The heading says by which place the music that they rest on has been heard. Those offered come first, in their order, then the experts' readings where the score is a piece of the corpus, then the others, those that went furthest first. A reading offered as another name of a chord that an interpretation holds, such as V6 beside vii°, shows `·` for the steps that the other reading took. Each reason is the one that the step returned as it decided, and has one form of words, which `explain --trace` uses too (`crates/harmo-cli/src/reasons/`).
 
 **Past judgements.** Where blind judges of past rounds were asked about a reading at the moment, the table marks it, `(judged wrong by 2 of 2)`, adds a row for it if it has none, and gives each judge's verdict and reason below. They are read from the folders of the rounds, `tools/practical`, or the folder that `--judgements DIR` names, each time the command runs, so a new round's verdicts show as soon as they are saved. A verdict on a chord or a key is given as such.
 

@@ -138,8 +138,8 @@ impl<'a> OpeningTests<'a> {
         decided
     }
 
-    /// Returns every reason that drops a hypothesis by its opening key, in the order in which `rule_out` tests for them,
-    /// for the trace.
+    /// Returns every reason that drops a hypothesis by its opening key, in the order in which `rule_out` tests for them.
+    #[cfg(test)]
     pub fn all_dropping(&self, (_, (state, _)): &Stated) -> Vec<OutOfOpening> {
         let play = &state.play;
         self.scale_holds(play).err().into_iter().chain(self.is_not_settled_elsewhere(play).err()).collect()

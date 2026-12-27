@@ -64,7 +64,8 @@ pub fn rule_out<K>(
 }
 
 /// Returns every reason that drops a hypothesis by the key it names its chord in, in the order in which `rule_out`
-/// tests for them, for the trace.
+/// tests for them.
+#[cfg(test)]
 pub fn all_dropping(pending: &Pending, moment: &Moment, stated: &Stated) -> Vec<OutOfPlay> {
     let named = named_in_play(pending, stated, moment).err();
     named.into_iter().chain(bears_out_pivot(moment, stated).err()).collect()

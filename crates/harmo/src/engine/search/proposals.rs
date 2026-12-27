@@ -7,7 +7,7 @@ use crate::engine::model::{ChordSegment, Reading};
 use crate::engine::moment::Moment;
 use crate::engine::parents::opens::KeptOut;
 use crate::engine::ruleset::RuleSet;
-use crate::engine::search::listener::{fires, trace};
+use crate::engine::search::listener::fires;
 use crate::engine::search::segment_extension::open_segment;
 use crate::pitch::Tpc;
 use crate::score::slicing::Slice;
@@ -75,7 +75,6 @@ pub fn propose(
     let admits = |reading: &Reading| held.iter().find_map(|&key| rules.key.admits(key, reading));
     let all = readings(&chords, moment.slice(), rules);
     let decided = Decided::each(all, |reading| found(admits(reading), || Unentered));
-    trace::proposed(moment, &chords, &decided, rules);
     let openings = decided.kept.iter().map(|(reading, _)| opening(*reading, &chords)).collect();
     let unentered = decided.left_out.into_iter().map(|(reading, _)| reading).collect();
     Proposals { chords, openings, unentered }

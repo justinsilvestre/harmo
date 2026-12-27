@@ -1,0 +1,259 @@
+//! Why a reading that an interpretation gives a moment is offered, or left out.
+
+use super::{Told, placed};
+use crate::explain::trace::words::{self, Music, listed, pitch};
+use harmo::conditions as c;
+use harmo::offers::evidence::notes::{BassHeard, Lacking, NotesFound};
+use harmo::offers::offer::filter::Unheard;
+use harmo::offers::offer::pool::reasons::{LeftOut, Offered};
+use harmo::offers::offered::left_behind::LeftBehind;
+use harmo::offers::offered::reasons::{LetIn, NotOffered, Question};
+use harmo::rules::chord::condition::stray::{Stray, StrayBy, Unsuggested};
+use harmo::rules::chord::let_go::LetGo;
+use harmo::rules::grounds::HeardNote;
+use harmo::theory::label::Label;
+
+/// Why a reading is offered.
+pub fn offered(why: &LetIn, reading: &Label, music: Music) -> Told {
+    match why {
+        LetIn::Held(held) => borne_out(held, reading, music),
+        LetIn::Answer { question, reading: other, .. } => answers(*question, other, c::of_let_in(why)),
+    }
+}
+
+/// Why the pool of the moment offers a reading that an interpretation gives.
+pub fn borne_out(why: &Offered, reading: &Label, music: Music) -> Told {
+    let condition = c::of_let_in(&LetIn::Held(*why));
+    let told = |short: &str, says: String| Told::new(short, says, condition);
+    match why {
+        Offered::BorneOut { bass, notes, .. } => {
+            let (short, says) = by_bass(*bass, notes, reading, music);
+            told(short, says).naming(notes.notes(), music)
+        }
+        Offered::LeftOpen(notes) => told(
+            "left open",
+            "it holds every note sounding, though not all the notes that identify its chord have sounded, and each reading that \
+             the notes bear out leaves one of them unaccounted for"
+                .to_string(),
+        )
+        .naming(notes.notes(), music),
+        Offered::NoneBorneOut => told(
+            "as none is",
+            "the notes bear out no reading of this moment, so every one whose key is in force is offered".to_string(),
+        ),
+        Offered::InKeyHeld(stray, notes) => told(
+            "names the chord stated",
+            format!(
+                "it names the chord of {} in the key of an interpretation whose own chord the {} struck at {} keeps out",
+                placed(notes.iter(), music),
+                pitch(stray.note.tpc()),
+                music.place(stray.note.slice())
+            ),
+        )
+        .naming(notes.iter().chain([stray.note]), music),
+        Offered::GoesOnAs(let_go, notes) => told(
+            "what is left of the seventh chord",
+            format!("of the seventh chord heard before, {}, so it goes on as this triad", steps_of(let_go, music)),
+        )
+        .naming(notes_of(let_go).chain(notes.notes()), music),
+    }
+}
+
+/// How the notes bear out a reading over its bass, in a few words and in a clause.
+fn by_bass(bass: BassHeard, notes: &NotesFound, reading: &Label, music: Music) -> (&'static str, String) {
+    let lowest = pitch(notes.bass.tpc());
+    let at = music.place(notes.bass.slice());
+    let members = placed(notes.members.iter(), music);
+    match bass {
+        BassHeard::AtMoment => {
+            let heard = placed(notes.members.iter().chain([notes.bass]), music);
+            // Another note is lowest at the moment, where the bass is one remembered.
+            let below = notes.also.iter().next().map_or(String::new(), |note| {
+                format!(", though the lowest note at {} is {}", music.place(note.slice()), pitch(note.tpc()))
+            });
+            (
+                "yes",
+                format!(
+                    "its bass is the {lowest} heard at {at}{below}, and the notes that identify its chord sound: {heard}"
+                ),
+            )
+        }
+        BassHeard::LedChord => {
+            let struck = notes
+                .also
+                .iter()
+                .next()
+                .map_or(String::new(), |note| format!(", struck at {}", music.place(note.slice())));
+            (
+                "over the bass that led it",
+                format!(
+                    "its chord, {members}, lasts over the lowest bass it has had, {lowest}{struck}, though another of its notes is lowest now"
+                ),
+            )
+        }
+        BassHeard::UnderLine => (
+            "yes",
+            format!(
+                "{lowest} at {at} was the lowest of the notes that stated its chord, {members}, before a line went on alone"
+            ),
+        ),
+        BassHeard::TonicPedal => (
+            "above a pedal point",
+            format!(
+                "its notes, {members}, state the chord above {}, held in the bass as a pedal point",
+                pitch(reading.key.tonic)
+            ),
+        ),
+    }
+}
+
+/// Why the other answer to a question that a reading leaves open is offered beside it.
+fn answers(question: Question, other: &Label, condition: c::Condition) -> Told {
+    let other = words::reading(other);
+    let says = match question {
+        Question::LocalTonic => {
+            format!("the chord of {other} is named both in the current key and in the local key beside it")
+        }
+        Question::Dominant => {
+            format!("it is the other name of {other}: a dominant whose root is silent is both V and vii°")
+        }
+        Question::ParallelMode => format!("it names the chord of {other} in the parallel key"),
+        Question::CommonChord => {
+            format!(
+                "it names the chord of {other}, common to both keys, in the key that the music turns to next"
+            )
+        }
+    };
+    Told::new("another name", says, condition)
+}
+
+/// Why a reading of slice `at` is not offered.
+pub fn not_offered(why: &NotOffered, reading: &Label, at: usize, music: Music) -> Told {
+    let condition = c::of_not_offered(why);
+    let told = |short: String, says: String| Told::new(short, says, condition);
+    match why {
+        NotOffered::TooCostly(reason) => {
+            told("much less likely than another".to_string(), reason.trim_end_matches('.').to_string())
+        }
+        NotOffered::LeftBehind(LeftBehind { key, cadence, since }) => {
+            let (key, cadence) = (words::key(*key), words::key(*cadence));
+            told(
+                format!("{key} has been left behind"),
+                format!(
+                    "the music has gone on in {cadence}, the key of a cadence, since {}, and neither {key}'s own dominant nor its \
+                     tonic shows {key} again",
+                    music.place(*since)
+                ),
+            )
+        }
+        NotOffered::LacksMember(member) => {
+            let (name, tpc) = match *member {
+                Unheard::Root(tpc) => ("root", tpc),
+                Unheard::Seventh(tpc) => ("seventh", tpc),
+            };
+            let its = pitch(tpc);
+            told(
+                format!("its {name}, {its}, does not sound"),
+                format!(
+                    "its {name}, {its}, has not sounded, and a seventh chord is offered only once it has"
+                ),
+            )
+            .naming_all(at, music)
+            .lacking(vec![tpc])
+        }
+        NotOffered::Pool(LeftOut::KeyNotInPlay) => {
+            let key = words::key(reading.key);
+            told(
+                format!("{key} is not in force"),
+                format!(
+                    "{key} is not in force, by the end of the music heard, in the interpretations that go on from it"
+                ),
+            )
+        }
+        NotOffered::Pool(LeftOut::NotBorneOut { lacking: Lacking::Bass { needed, heard }, .. }) => {
+            let needed = pitch(*needed);
+            let heard_as = heard.map_or(String::new(), |heard| {
+                format!(": the lowest note is {} at {}", pitch(heard.tpc()), music.place(heard.slice()))
+            });
+            told(
+                format!("{needed} is not the bass"),
+                format!("{needed}, the bass it names, is not heard as the bass{heard_as}"),
+            )
+            .naming(*heard, music)
+        }
+        NotOffered::Pool(LeftOut::NotBorneOut { lacking: Lacking::Members(silent), .. }) => {
+            let silent: Vec<_> = silent.iter().collect();
+            let names: Vec<String> = silent.iter().copied().map(pitch).collect();
+            let (short, says) = match names.as_slice() {
+                [] => (
+                    "its notes do not sound together".to_string(),
+                    "the notes that identify its chord do not sound together near the moment".to_string(),
+                ),
+                [one] => (
+                    format!("{one} does not sound"),
+                    format!("{one}, by which its chord is known, does not sound while it lasts"),
+                ),
+                several => {
+                    let several = listed(several);
+                    (
+                        format!("{several} do not sound"),
+                        format!("{several}, by which its chord is known, do not sound while it lasts"),
+                    )
+                }
+            };
+            told(short, says).naming_all(at, music).lacking(silent)
+        }
+        NotOffered::Pool(LeftOut::LetGo(let_go)) => {
+            let gone: Vec<String> = let_go.steps().map(|step| pitch(step.from.tpc())).collect();
+            told(
+                format!("{} has moved on", listed(&gone)),
+                format!("{}, and does not come back while the chord lasts", steps_of(let_go, music)),
+            )
+            .naming(notes_of(let_go), music)
+        }
+        NotOffered::Pool(LeftOut::KeptOut(stray)) => kept_from_moment(stray, condition, music),
+    }
+}
+
+/// How a note sounding at the moment keeps a chord from being offered there.
+fn kept_from_moment(stray: &Stray, condition: c::Condition, music: Music) -> Told {
+    let (note, place) = (pitch(stray.note.tpc()), music.place(stray.note.slice()));
+    let (short, says) = match &stray.by {
+        StrayBy::ChordNotSuggested(Unsuggested { member, next, .. }) => {
+            let member = member.map_or("none".to_string(), |member| format!("only {}", pitch(member.tpc())));
+            let next = next.map_or(String::new(), |next| {
+                format!(" until it goes on to {} at {}", pitch(next.tpc()), music.place(next.slice()))
+            });
+            (
+                format!("{note} belongs to another chord"),
+                format!(
+                    "the {note} struck at {place} lies outside it and stays{next}, while {member} of the chord's notes sounds, so \
+                     it is a note of another chord"
+                ),
+            )
+        }
+        StrayBy::FigureNote { lowest } => (
+            format!("{note} is no bass of its own"),
+            format!(
+                "its bass, the {note} struck at {place}, is only a note of a broken chord, which is offered over the lowest bass \
+                 it has had, {} at {}",
+                pitch(lowest.tpc()),
+                music.place(lowest.slice())
+            ),
+        ),
+    };
+    Told::new(short, says, condition).naming([stray.note], music)
+}
+
+/// How the root or seventh of a chord moved on: "its E has moved by step to F♯ at m. 25, beat 1".
+fn steps_of(let_go: &LetGo, music: Music) -> String {
+    let steps = let_go.steps().map(|step| {
+        let (from, to) = (pitch(step.from.tpc()), pitch(step.to.tpc()));
+        format!("its {from} has moved by step to {to} at {}", music.place(step.to.slice()))
+    });
+    listed(&steps.collect::<Vec<_>>())
+}
+
+fn notes_of(let_go: &LetGo) -> impl Iterator<Item = HeardNote> + use<> {
+    let_go.steps().flat_map(|step| [step.from, step.to])
+}

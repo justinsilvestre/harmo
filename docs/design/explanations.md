@@ -1,6 +1,6 @@
 # Design: explanations that come from the decisions themselves
 
-The keys in the trace are built so (step 2 below). For chords and readings left out (step 3), the engine can hear a slice again, and its rules return the notes they went by, but nothing is told from them yet. The rest is a proposal. It covers the explanation for learners (`harmo explain` and the viewer) and the trace for developers (`harmo explain --trace`).
+The trace is built so (steps 2 and 3 below): it tells keys, chords and readings left out from the account of each reading, and nothing is recorded during the search. The rest is a proposal. It covers the explanation for learners (`harmo explain` and the viewer) and the trace for developers (`harmo explain --trace`).
 
 ## Summary
 
@@ -10,7 +10,9 @@ The keys in the trace are built so (step 2 below). For chords and readings left 
 - **What it guarantees.** A sentence can only report something that a step decided, for the reading being explained, with the notes that the step read.
 - **What it can't guarantee.** That the engine's own hearing is right. Where the engine believes in a chord that the notes barely support, the explanation says "is heard as", names the notes that sound, and so shows the fault instead of hiding it.
 
-## How explanations are made now
+## How explanations were made before
+
+The trace has since been rebuilt (steps 2 and 3). The learner's text is still made as described here.
 
 A judge marked at least one sentence untrue in 19 of 20 explanations of readings offered, and in all 10 of readings not offered. The causes of all 84 sentences marked have since been traced.
 
@@ -190,7 +192,7 @@ Each step is a branch of its own, leaves every reading and its order unchanged, 
 
 1. **Merge `true-reasons` first,** once its readings and order have been compared on all of `tune`. It mends most cases found, and its list of amounts is kept.
 2. **Keys.** The rules for keys return their grounds, the search stores the decisions taken for all interpretations, and the trace tells keys from the replay. The machine check of the notes said to sound starts here. This step tests the whole idea where most faults of the trace are. If the replay doesn't match or costs too much, stop here.
-3. **Chords and refusals.** The trace tells everything from the account. The recording and the second search go.
+3. **Chords and refusals.** Done: the trace tells everything from the account (`harmo::account`). The recording and the second search are gone.
 4. **The learner's key and cadences** come from the account, and the history made for the telling goes.
 5. **The order's list** is kept with the offer instead of being worked out again.
 6. **The wording** moves beside the rules, and the viewer fills in the forms.

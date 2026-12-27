@@ -3,7 +3,7 @@
 //! as it runs (`search::decisions`) and kept with each interpretation (`Layers::let_in`), and the offering returns its own
 //! (`holders::offering`). Nothing here tests the notes, but for a reading asked about that no step considered.
 
-mod follow;
+pub(crate) mod follow;
 mod rule;
 
 use crate::engine::decision::Reason;
@@ -88,8 +88,9 @@ pub enum Stopped {
     Unnamed,
     /// It does not begin after any interpretation, for this reason after most.
     KeptOut(KeptOut),
-    /// Every interpretation with it is dropped, most of the last for this reason.
-    Dropped(DropReason),
+    /// Every interpretation with it is dropped, most of the last for this reason, which speaks of the last chord of an
+    /// interpretation dropped: this reading, or one that followed it.
+    Dropped(DropReason, Label),
     /// The interpretations that go on name its chord only over other basses, as in these readings.
     OverAnotherBass(Vec<Label>),
     /// No interpretation of the moment that goes on gives it.
@@ -137,7 +138,7 @@ impl Stopped {
             Stopped::Unsuggested(_) => "chord.suggested",
             Stopped::Unnamed => "function.vocabulary",
             Stopped::KeptOut(why) => why.rule(),
-            Stopped::Dropped(why) => why.rule(),
+            Stopped::Dropped(why, _) => why.rule(),
             Stopped::OverAnotherBass(_) => "pool.another_bass",
             Stopped::NotGiven => "pool.not_given",
             Stopped::NotOffered(why) => why.rule(),

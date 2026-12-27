@@ -96,7 +96,7 @@ impl Verdict {
     }
 }
 
-/// Why a note outside the chord fits no kind of nonchord tone, as `harmo explain --trace` tells it.
+/// Why a note outside the chord fits no kind of nonchord tone, for a trace.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum NoKind {
     /// Its line approaches and leaves it in a way no kind has.

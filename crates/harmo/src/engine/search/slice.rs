@@ -8,7 +8,7 @@ use super::exits::Exits;
 use super::listener::given_up::KeysHeard;
 use super::listener::holding::Holding;
 use super::listener::merge::opening_merged;
-use super::listener::{self, trace, watch};
+use super::listener::{self, watch};
 use super::pending::{Pending, PendingKeyHypothesis};
 use super::proposals::{Opening, Proposals};
 use super::step::Search;
@@ -100,7 +100,6 @@ impl Search<'_> {
         let mut decided = evidence::hold_by_evidence(&mut pending, moment, &ruled);
         let left_out = decided.left_out.iter().map(|(h, by)| (h, format!("ruled: {}", by.ruled().name())));
         watch::dropped(&pending, moment, left_out);
-        trace::contradicted(&pending, moment, &decided);
         let Config { listener_order: order, .. } = *self.config;
         let record: Option<&mut ListenerRecord> =
             self.audit.as_mut().map(|audit| audit.listener.insert(Default::default()));

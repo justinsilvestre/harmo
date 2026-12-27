@@ -1,7 +1,7 @@
 //! Decisions that carry their reasons. A step that lets readings go on or leaves them out gives, for each, a reason
 //! either way (`Decided::each`), and hands on what it kept as a `Kept`, which nothing else can make. So a step that
 //! takes a `Kept` can't be given a list from which something was left out without a reason, and the trace
-//! (`search::listener::trace`) can only repeat the reasons the decisions gave.
+//! (`account`) can only repeat the reasons the decisions gave.
 
 /// Why a step kept a reading or left it out.
 pub trait Reason {

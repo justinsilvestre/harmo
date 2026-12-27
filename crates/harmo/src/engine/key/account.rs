@@ -84,8 +84,8 @@ pub struct KeyStanding {
     pub established: Key,
     /// The key on the tonic and how it stands, or none where it is not in play.
     pub stands: Option<(Key, Stands)>,
-    /// Why the first of them may name its chord in the key it does.
-    pub named: NamedIn,
+    /// Why the first of them may name its chord in the key it does, and the slice at which that was decided.
+    pub named: (NamedIn, usize),
     pub latest: Latest,
 }
 
@@ -104,6 +104,8 @@ pub struct Differs {
     pub slice: usize,
     pub hypothesis: KeyHypothesisId,
 }
+
+impl std::error::Error for Differs {}
 
 impl std::fmt::Display for Differs {
     fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
@@ -167,6 +169,11 @@ impl<'a> KeyAccounts<'a> {
         self.layers
     }
 
+    /// All the slices of the music, past those heard at any moment asked about.
+    pub fn slices(&self) -> &'a [Slice] {
+        self.slices
+    }
+
     /// Returns how the key on `tonic` stands in the hypotheses given, with the events by which it came to.
     pub fn of(&self, hypotheses: &[KeyHypothesisId], tonic: Tpc) -> Result<Vec<KeyStanding>, Differs> {
         let mut found: Vec<(KeyStanding, Vec<Held>)> = Vec::new();
@@ -183,6 +190,7 @@ impl<'a> KeyAccounts<'a> {
                 }
                 None => {
                     let ((_, named), _) = self.layers.reasons[hypothesis.0 as usize];
+                    let named = (named, self.slice_of(hypothesis));
                     let established = play.established;
                     found.push((
                         KeyStanding { count: 1, established, stands, named, latest: Latest::default() },
@@ -444,11 +452,6 @@ impl<'a> KeyAccounts<'a> {
             SettledWith::OpeningTonic => (None, By::SettledAsOpeningTonic),
         };
         KeyEvent { at, key, held: key, heard, by }
-    }
-
-    /// The events by which signs settled the opening reading for every history, up to a slice.
-    pub fn settled_by(&self, slice: usize) -> Vec<KeyEvent> {
-        self.layers.keys_heard[slice].by_all.settled.iter().map(|settled| self.settling(settled)).collect()
     }
 
     fn is_settled(&self, at: usize, key: Key) -> bool {

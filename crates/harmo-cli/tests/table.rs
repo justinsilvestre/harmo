@@ -58,8 +58,7 @@ fn a_reading_that_the_notes_do_not_bear_out_is_told_as_its_trace_tells_it() {
             let name = format!("{} in {}", reading.figure, reading.key);
             let default = search.analysis.layers.segment(search.analysis.settled[0]).label();
             let label = label_named(&name, default, &search).unwrap();
-            let trace =
-                Trace::of(&args(), (&score, &search), moment.slice, (std::slice::from_ref(&name), label));
+            let trace = Trace::of((&score, &search), moment.slice, (std::slice::from_ref(&name), label));
             let says = trace.why_not_offered(false);
             assert!(says.contains(&reason.says) || reason.says.contains(&reason.short), "{name}: {says}");
             told += 1;

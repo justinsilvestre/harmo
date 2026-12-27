@@ -17,7 +17,7 @@ const PASSED: &str = "✓";
 /// step that stopped them.
 pub fn print(tables: &TableOutput, (score, slices): (&Score, &[Slice]), asked: &[Label]) {
     let moment = &tables.moments[0];
-    let music = Music { score, slices, offered: &[], elsewhere: &[] };
+    let music = Music { score, slices };
     println!(
         "Readings considered for {}, as heard by {}\n",
         music.where_sounding(moment.slice),

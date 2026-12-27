@@ -15,7 +15,6 @@ pub mod unsettled;
 use crate::engine::decision::{Decided, fails};
 use crate::engine::fast_hash::FastHashMap;
 use crate::engine::model::KeyHypothesisId;
-use crate::engine::search::listener::trace;
 use crate::heard::Heard;
 use crate::offers::config::OfferConfig;
 use crate::offers::offer::filter::{
@@ -136,18 +135,11 @@ fn held_readings<'a>(
     pool: &'a OfferPool,
     config: &OfferConfig,
 ) -> Decided<InPool<'a>, LetIn, Unheard> {
-    let decided = Decided::each(pool.readings(), |((hypothesis, label), why)| {
+    Decided::each(pool.readings(), |((hypothesis, label), why)| {
         let lacking = lacking(heard, pool, config, (*hypothesis, label));
         lacking.map_or(Ok(()), |member| fails(true, || member))?;
         Ok(LetIn::Held(*why))
-    });
-    if trace::is_on() {
-        trace::offer_lacks(
-            heard.now(),
-            decided.left_out.iter().map(|((reading, _), member)| (*reading, *member)),
-        );
-    }
-    decided
+    })
 }
 
 /// Returns the member that identifies the chord of a reading of the pool and has not sounded along any future on which the

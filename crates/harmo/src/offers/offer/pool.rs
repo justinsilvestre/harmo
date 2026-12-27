@@ -3,7 +3,6 @@
 use crate::engine::decision::{Decided, Kept};
 use crate::engine::fast_hash::FastHashMap;
 use crate::engine::model::KeyHypothesisId;
-use crate::engine::search::listener::trace;
 use crate::heard::Heard;
 use crate::offers::config::OfferConfig;
 use crate::offers::evidence::notes::chord_span;
@@ -193,10 +192,8 @@ impl OfferPool {
         if let Some(seed) = order {
             permute(&mut judged, seed ^ heard.now() as u64);
         }
-        let decided = Decided::each(judged, |Judged { reading, outcomes, failed }| {
-            let outcome = telling(outcomes).expect("a reading has a span over which its chord is heard");
-            trace::offer_entry(heard.now(), (reading.hypothesis, reading.label), failed, outcome);
-            outcome
+        let decided = Decided::each(judged, |Judged { outcomes, .. }| {
+            telling(outcomes).expect("a reading has a span over which its chord is heard")
         });
         Some(OfferPool::of(heard, decided, futures))
     }
