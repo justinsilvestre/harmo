@@ -5,7 +5,6 @@
 //! doesn't give what the search stored, there is no account but an error (`Differs`).
 
 use crate::considered::follow::{Followed, at_moment, same_chord};
-use crate::engine::chord::rules::Proposers;
 use crate::engine::key::account::KeyAccounts;
 use crate::engine::layers::Layers;
 use crate::engine::model::KeyHypothesisId;
@@ -23,10 +22,13 @@ use crate::offers::offered::by_states::Given;
 use crate::offers::offered::holders::{Offering, offering};
 use crate::offers::offered::reasons::NotOffered;
 use crate::offers::order::cost::Affordable;
-use crate::rules::chord::proposal::Unproposed;
+use crate::rules::chord::proposal::{SuggestedBy, Unproposed};
 use crate::rules::key::sign::SignTest;
 use crate::theory::key::Key;
 use crate::theory::label::Label;
+
+/// The notes by which each rule that suggests a chord does, with the rule's id.
+pub type Suggested = Vec<(&'static str, SuggestedBy)>;
 
 /// The account of a reading of a moment.
 pub struct ChordAccount {
@@ -46,8 +48,8 @@ pub struct Beginning {
     pub reading: Label,
     /// The interpretations it began in, as stored.
     pub hypotheses: Vec<KeyHypothesisId>,
-    /// The rules that suggested the chord there.
-    pub by: Option<Proposers>,
+    /// The notes by which each rule suggested the chord there.
+    pub by: Suggested,
     /// Why it opened after the interpretations before, each reason with how many.
     pub opens: Vec<(Opens, usize)>,
     /// Why the first of them may name it in its key.
@@ -108,11 +110,11 @@ pub enum RefusedBy {
     /// No rule suggests the chord: what each of them lacks.
     Unsuggested(Vec<(&'static str, Vec<Unproposed>)>),
     /// The chord is suggested, but the key has no name for it.
-    Unnamed(Proposers),
+    Unnamed(Suggested),
     /// The chord is suggested, and none of the keys that interpretations hold, those given, lets the music enter the key.
-    Unentered(Proposers, Vec<Key>),
+    Unentered(Suggested, Vec<Key>),
     /// The reading was tried after every interpretation held.
-    Tried { by: Proposers, kept_out: Vec<KeptOutAfter>, opens: usize, dropped: Vec<Lost> },
+    Tried { by: Suggested, kept_out: Vec<KeptOutAfter>, opens: usize, dropped: Vec<Lost> },
 }
 
 /// The interpretations after which a chord didn't begin for one reason.
@@ -256,7 +258,7 @@ impl<'a> ChordAccounts<'a> {
                         at,
                         reading,
                         hypotheses: vec![id],
-                        by: None,
+                        by: vec![],
                         opens: vec![],
                         named,
                     });
@@ -284,7 +286,6 @@ impl<'a> ChordAccounts<'a> {
             if !same_chord(&label_of(opening), &beginning.reading) {
                 continue;
             }
-            beginning.by = Some(again.proposals.chords[opening.chord_index].by);
             let after = opens.kept.iter().filter(|(p, _)| before.contains(&again.exits.keys[*p].hypothesis));
             for (_, why) in after {
                 match beginning.opens.iter_mut().find(|(other, _)| other == why) {
@@ -293,6 +294,8 @@ impl<'a> ChordAccounts<'a> {
                 }
             }
         }
+        let (rules, slices) = (self.search.0, self.keys.slices());
+        beginning.by = rules.chord.suggested_by(slices, beginning.at, beginning.reading.chord());
         beginning.opens.sort_by_key(|(_, count)| std::cmp::Reverse(*count));
     }
 
@@ -364,11 +367,11 @@ impl<'a> ChordAccounts<'a> {
     /// What a slice heard again decided of a chord in a key that no interpretation holds after it.
     fn refused(&self, again: &HeardAgain, at: usize, reading: &Label) -> Refused {
         let (rules, slices) = (self.search.0, self.keys.slices());
-        let suggested = again.proposals.chords.iter().find(|proposed| proposed.chord == reading.chord());
-        let Some(by) = suggested.map(|proposed| proposed.by) else {
+        let by = rules.chord.suggested_by(slices, at, reading.chord());
+        if by.is_empty() {
             let missed = rules.chord.unproposed(slices, at, reading.chord());
             return Refused { at, by: RefusedBy::Unsuggested(missed) };
-        };
+        }
         let openings = || {
             let all = again.proposals.openings.iter().zip(&again.opens);
             all.filter(|(opening, _)| same_chord(&label_of(opening), reading))

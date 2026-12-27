@@ -98,7 +98,7 @@ impl Search<'_> {
         let mut pending = self.step(moment, &held, observer);
         let ruled = listener::chord::hear_all(&mut pending, moment);
         let mut decided = evidence::hold_by_evidence(&mut pending, moment, &ruled);
-        let left_out = decided.left_out.iter().map(|(h, by)| (h, format!("ruled: {}", by.ruled.name())));
+        let left_out = decided.left_out.iter().map(|(h, by)| (h, format!("ruled: {}", by.ruled().name())));
         watch::dropped(&pending, moment, left_out);
         let Config { listener_order: order, .. } = *self.config;
         let record: Option<&mut ListenerRecord> =

@@ -8,6 +8,7 @@
 //! "because B♭ is the tonal center throughout, this is not a modulation" (p. 362).
 
 use crate::pitch::Tpc;
+use crate::rules::grounds::HeardNote;
 use crate::rules::key::group_boundary::begins_group;
 use crate::score::slicing::Slice;
 use crate::theory::key::{Key, Mode};
@@ -19,8 +20,15 @@ use std::sync::atomic::{AtomicU64, Ordering};
 /// alone does not tell, since the slices of another score may later lie where these did.
 type Identity = (usize, usize, u64);
 
-/// The mode whose third was heard last, by the tonic and the slice, for the slices of one identity.
-type Memo = (Identity, HashMap<(Tpc, usize), Option<Mode>>);
+/// The third of a key heard, alone, and the mode that it shows.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct ThirdHeard {
+    pub mode: Mode,
+    pub note: HeardNote,
+}
+
+/// The third that was heard last, by the tonic and the slice, for the slices of one identity.
+type Memo = (Identity, HashMap<(Tpc, usize), Option<ThirdHeard>>);
 
 /// What the notes have marked of a minor key's mode, by the tonic and the slice, for the slices of one identity.
 type PendingMemo = (Identity, HashMap<(Tpc, usize), Marked>);
@@ -56,12 +64,34 @@ fn identity(slices: &[Slice]) -> Identity {
 /// Reports whether the notes up to slice `index` hold `key`'s mode in play beside `in_play`, the key in play on the
 /// same tonic: it is `in_play`'s own mode, or the third of `key`'s mode was heard after the other mode's third.
 pub fn holds_mode(key: Key, in_play: Key, slices: &[Slice], index: usize) -> bool {
-    key.mode == in_play.mode || mode_heard_last(key.tonic, slices, index) == Some(key.mode)
+    mode_taken_over(key, in_play, slices, index).is_ok()
+}
+
+/// Tests what `holds_mode` reports. Where the mode has not taken over, returns the third heard last, that of the other
+/// mode, or `None` where neither third has been heard alone.
+pub fn mode_taken_over(
+    key: Key,
+    in_play: Key,
+    slices: &[Slice],
+    index: usize,
+) -> Result<(), Option<ThirdHeard>> {
+    if key.mode == in_play.mode {
+        return Ok(());
+    }
+    match third_heard_last(key.tonic, slices, index) {
+        Some(third) if third.mode == key.mode => Ok(()),
+        third => Err(third),
+    }
 }
 
 /// Returns the mode of the key on `tonic` whose third sounded last up to slice `index`, alone, without the other
 /// mode's third beside it; none where neither has.
 pub fn mode_heard_last(tonic: Tpc, slices: &[Slice], index: usize) -> Option<Mode> {
+    third_heard_last(tonic, slices, index).map(|third| third.mode)
+}
+
+/// Returns the third by which `mode_heard_last` tells the mode, in the last slice where it sounds alone.
+pub fn third_heard_last(tonic: Tpc, slices: &[Slice], index: usize) -> Option<ThirdHeard> {
     let identity = identity(slices);
     HEARD.with(|heard| {
         let mut heard = heard.borrow_mut();
@@ -73,13 +103,14 @@ pub fn mode_heard_last(tonic: Tpc, slices: &[Slice], index: usize) -> Option<Mod
         let mut scanned = Vec::new();
         let mut found = None;
         for at in (0..=last).rev() {
-            if let Some(&mode) = memo.get(&(tonic, at)) {
-                found = mode;
+            if let Some(&third) = memo.get(&(tonic, at)) {
+                found = third;
                 break;
             }
             scanned.push(at);
             if let Some(mode) = third_sounding(tonic, &slices[at]) {
-                found = Some(mode);
+                let third = if mode == Mode::Major { tonic + 4 } else { tonic - 3 };
+                found = HeardNote::first(slices, [at], third).map(|note| ThirdHeard { mode, note });
                 break;
             }
         }

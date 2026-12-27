@@ -46,6 +46,8 @@ pub const LEFT_BEHIND: Removal = Removal {
 pub struct LeftBehind {
     pub key: Key,
     pub cadence: Key,
+    /// The slice since which the key is left behind: the chord there told that the music goes on in the key of the cadence.
+    pub since: usize,
 }
 
 impl Reason for LeftBehind {
@@ -64,11 +66,17 @@ pub fn withhold<K>(heard: &Heard, listed: Kept<Given, K>) -> Decided<Given, (K, 
     let decide = |given: &Given| {
         let key = given.label().key;
         match cadence {
-            Some(cadence) => fails(left(key), || LeftBehind { key, cadence }),
+            Some(cadence) => fails(left(key), || LeftBehind { key, cadence, since: left_since(heard, key) }),
             None => Ok(()),
         }
     };
     listed.then(decide, None)
+}
+
+/// Returns the slice since which a key that is left behind at the moment has been so.
+fn left_since(heard: &Heard, key: Key) -> usize {
+    let is_left = |&at: &usize| heard.keys_behind(at).is_some_and(|behind| behind.has_left(key));
+    (0..=heard.now()).rev().take_while(is_left).last().unwrap_or(heard.now())
 }
 
 /// Whether the key left behind shows itself again by the report point, with no chord on a beat from the moment up to there that it lacks.

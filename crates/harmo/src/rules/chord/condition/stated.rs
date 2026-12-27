@@ -30,8 +30,43 @@ use crate::engine::search::listener::fires;
 use crate::pitch::{Tpc, letter_index, pitch_class};
 use crate::rules::chord::nonchord_tone::{NonchordKind, NoteLine};
 use crate::rules::chord::ornament_figure::LOOK_AHEAD;
+use crate::rules::grounds::{HeardNote, NoteInLine};
 use crate::score::slicing::SliceNote;
 use crate::theory::chord::Quality;
+
+/// What the notes leave out of a chord that it can't do without.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Unstated {
+    /// The member has not sounded by the slice, nor up to the look-ahead past it.
+    Silent { missing: Missing, member: Tpc },
+    /// The member does not sound at the slice, and its letter sounds altered there, in the note given. As the chord goes on,
+    /// the notes before and after that note tell that it is no chromatic passing or neighbor tone. Where the chord would
+    /// enter its line is not read, and only the note is given.
+    Altered { member: Tpc, by: NoteInLine },
+}
+
+impl Unstated {
+    pub fn missing(&self) -> Missing {
+        match self {
+            Unstated::Silent { missing, .. } => *missing,
+            Unstated::Altered { .. } => Missing::Altered,
+        }
+    }
+
+    /// The member of the chord that is missing.
+    pub fn member(&self) -> Tpc {
+        match self {
+            Unstated::Silent { member, .. } | Unstated::Altered { member, .. } => *member,
+        }
+    }
+
+    pub fn notes(&self) -> Vec<HeardNote> {
+        match self {
+            Unstated::Silent { .. } => Vec::new(),
+            Unstated::Altered { by, .. } => by.notes().collect(),
+        }
+    }
+}
 
 /// The member whose absence rules a chord out.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
@@ -44,36 +79,46 @@ pub enum Missing {
     Altered,
 }
 
-/// Returns the member whose absence rules the context's chord out at its slice, if any.
-pub fn missing(context: &ChordSliceContext) -> Option<Missing> {
+/// Returns what the context's chord can't do without and the notes leave out at its slice, if anything.
+pub fn missing(context: &ChordSliceContext) -> Option<Unstated> {
     let chord = context.chord;
     let members: Vec<Tpc> = chord.members().collect();
     if let Some(missing) = identifying_missing(context, &members) {
         return Some(missing);
     }
-    let is_chromatic_tone = |note: &&SliceNote| {
-        let line = NoteLine::of(context.slices, context.index, note);
-        let kind = line.kind(false, false);
-        matches!(kind, Some(NonchordKind::PassingTone | NonchordKind::NeighboringTone))
-    };
     let sounds = |tpc: Tpc| context.slice.notes.iter().any(|note| pitch_class(note.tpc) == pitch_class(tpc));
     let against = |heard: Tpc| move |&tpc: &Tpc| letter_index(heard) == letter_index(tpc) && heard != tpc;
-    let judged = context.slice.notes.iter().filter(|note| {
+    let altered = context.slice.notes.iter().enumerate().find_map(|(place, note)| {
         let is_member = chord.member_index_enharmonic(note.tpc).is_some();
         let is_struck = context.is_opening || note.attacked;
-        is_struck && !is_member && (context.is_opening || !is_chromatic_tone(note))
+        if !is_struck || is_member {
+            return None;
+        }
+        let member = *members.iter().filter(|&&tpc| !sounds(tpc)).find(|&tpc| against(note.tpc)(tpc))?;
+        Some(Unstated::Altered { member, by: no_chromatic_tone(context, (place, note))? })
     });
-    let is_altered = |heard: Tpc| members.iter().filter(|&&tpc| !sounds(tpc)).any(against(heard));
-    let altered = judged.map(|note| note.tpc).any(is_altered);
-    if !altered && fires::is_on() && was_altered(context, &members) {
+    if altered.is_none() && fires::is_on() && was_altered(context, &members) {
         fires::print("altered", context.slice.start, context.slice.start, None);
     }
-    altered.then_some(Missing::Altered)
+    altered
+}
+
+/// Returns a note of the context's slice, given with its place there, unless it is a chromatic passing or neighbor tone as
+/// the chord goes on. Its line is read only then.
+fn no_chromatic_tone(context: &ChordSliceContext, (place, note): (usize, &SliceNote)) -> Option<NoteInLine> {
+    let (slices, at) = (context.slices, (context.index, place));
+    if context.is_opening {
+        return Some(NoteInLine { note: HeardNote::at(slices, at), before: None, next: None });
+    }
+    let line = NoteLine::of(slices, context.index, note);
+    let is_chromatic_tone =
+        matches!(line.kind(false, false), Some(NonchordKind::PassingTone | NonchordKind::NeighboringTone));
+    (!is_chromatic_tone).then(|| line.heard(slices, at))
 }
 
 /// Returns the member that identifies the chord, a seventh chord's root or seventh or an augmented triad's raised
 /// fifth, that has not sounded by the slice or up to the look-ahead, if any.
-fn identifying_missing(context: &ChordSliceContext, members: &[Tpc]) -> Option<Missing> {
+fn identifying_missing(context: &ChordSliceContext, members: &[Tpc]) -> Option<Unstated> {
     let needed: &[(usize, Missing)] = match context.chord.quality {
         quality if is_seventh_chord(quality) => &[(0, Missing::Root), (3, Missing::Seventh)],
         Quality::Augmented => &[(2, Missing::Fifth)],
@@ -81,7 +126,8 @@ fn identifying_missing(context: &ChordSliceContext, members: &[Tpc]) -> Option<M
     };
     let is_heard =
         |member: usize| context.members_heard & 1 << member != 0 || sounds_ahead(context, members[member]);
-    needed.iter().find(|(member, _)| !is_heard(*member)).map(|&(_, missing)| missing)
+    let silent = needed.iter().find(|(member, _)| !is_heard(*member));
+    silent.map(|&(member, missing)| Unstated::Silent { missing, member: members[member] })
 }
 
 /// Reports whether a note spelled `tpc` sounds from the context's slice up to the look-ahead past it.

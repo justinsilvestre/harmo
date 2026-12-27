@@ -5,14 +5,16 @@ use super::words::{self, Music, listed, listed_or, listed_to};
 use crate::reasons::chord::{dropped, kept_out, suggested, unsuggested};
 use crate::reasons::key::no_sign;
 use crate::reasons::offering::{not_offered, offered};
-use harmo::account::{ChordAccount, End, KeptOutAfter, Loss, Lost, NeverBegun, Refused, RefusedBy};
+use harmo::account::{
+    ChordAccount, End, KeptOutAfter, Loss, Lost, NeverBegun, Refused, RefusedBy, Suggested,
+};
 use harmo::conditions as c;
-use harmo::engine::chord::rules::Proposers;
+use harmo::engine::decision::Reason;
 use harmo::engine::parents::opens::KeptOut;
-use harmo::engine::ruleset::RuleSet;
 use harmo::engine::search::decisions::DropReason;
 use harmo::rules::grounds::ChordHeld;
 use harmo::rules::key::sign::SignTest;
+use harmo::theory::chord::Chord;
 use harmo::theory::key::Key;
 use harmo::theory::label::Label;
 
@@ -29,11 +31,11 @@ pub struct Ending {
 }
 
 /// Says how a reading of slice `at` ended.
-pub fn ending(account: &ChordAccount, at: usize, rules: &RuleSet, music: Music) -> Ending {
+pub fn ending(account: &ChordAccount, at: usize, music: Music) -> Ending {
     let reading = &account.reading;
     match &account.end {
         End::Offered { place, given, .. } => {
-            let why = offered(&given.why(), reading, at, music).cited();
+            let why = offered(&given.why(), reading, music).cited();
             Ending { summary: format!("It is offered, in place {}: {why}.", place + 1), more: vec![] }
         }
         End::LeftOut(reasons) => {
@@ -76,38 +78,39 @@ pub fn ending(account: &ChordAccount, at: usize, rules: &RuleSet, music: Music) 
             };
             Ending { summary, more: each.map(|why| format!("Others end there too: {why}.")).collect() }
         }
-        End::NeverBegun(never) => never_begun(never, reading, (at, rules), music),
+        End::NeverBegun(never) => never_begun(never, reading, at, music),
     }
 }
 
-/// What dropped the interpretations lost at a slice, a clause for each reason: those that dropped the most first.
+/// What dropped the interpretations lost at a slice, a clause for each rule and chord: those that dropped the most first.
 fn lost(loss: &Loss, moment: usize, music: Music) -> Vec<String> {
+    let mut rules: Vec<(&str, usize, Chord, Option<Label>)> = Vec::new();
     let mut told: Vec<String> = Vec::new();
     for Lost { why, reading, start, .. } in &loss.dropped {
-        let held = chord_from(ChordHeld { chord: reading.chord(), start: *start }, loss.at, music);
-        let named = match why {
-            DropReason::Chord(_) => held,
-            DropReason::Opening(_) | DropReason::Key(_) => format!("{held}, as {},", words::reading(reading)),
+        let of_key = match why {
+            DropReason::Chord(_) => None,
+            DropReason::Opening(_) | DropReason::Key(_) => Some(*reading),
         };
-        let why = dropped(*why, reading, loss.at, music).cited();
-        let says = match *start > moment {
-            true => format!("they had gone on to {named}, which is ruled out, as {why}").replace(",,", ","),
-            false => format!("{named} is ruled out, as {why}"),
-        };
-        if !told.contains(&says) {
-            told.push(says);
+        let rule = (why.rule(), *start, reading.chord(), of_key);
+        if rules.contains(&rule) {
+            continue;
         }
+        rules.push(rule);
+        let held = chord_from(ChordHeld { chord: reading.chord(), start: *start }, loss.at, music);
+        let named = of_key.map_or(String::new(), |reading| format!(", as {},", words::reading(&reading)));
+        let why = dropped(*why, reading, loss.at, music).cited();
+        told.push(match *start > moment {
+            true => format!("they had gone on to {held}, which{named} is ruled out, as {why}"),
+            false => format!("{held}{named} is ruled out, as {why}"),
+        });
     }
     told.truncate(REASONS_TOLD);
     told
 }
 
-fn never_begun(never: &NeverBegun, reading: &Label, (at, rules): (usize, &RuleSet), music: Music) -> Ending {
-    let mut each: Vec<String> = never
-        .refused
-        .iter()
-        .flat_map(|refused| refusal(refused, never, reading, (rules, at), music))
-        .collect();
+fn never_begun(never: &NeverBegun, reading: &Label, at: usize, music: Music) -> Ending {
+    let mut each: Vec<String> =
+        never.refused.iter().flat_map(|refused| refusal(refused, never, reading, at, music)).collect();
     if let Some(loss) = &never.lost_before {
         let why = lost(loss, loss.at, music);
         let why = why.first().map_or(String::new(), |why| format!(": {why}"));
@@ -141,13 +144,13 @@ fn refusal(
     Refused { at, by }: &Refused,
     never: &NeverBegun,
     reading: &Label,
-    (rules, moment): (&RuleSet, usize),
+    moment: usize,
     music: Music,
 ) -> Vec<String> {
     let place = music.where_sounding(*at);
     let key = words::key(reading.key);
-    let suggests = |by: &Proposers| {
-        let by = suggested(&rules.chord.ids_of(*by), reading, *at, music);
+    let suggests = |by: &Suggested| {
+        let by = suggested(by, *at, music);
         format!("At {place}, the notes suggest {}: {}", words::chord(reading.chord()), by.cited())
     };
     match by {
@@ -162,7 +165,7 @@ fn refusal(
             words::cited(&c::VOCABULARY)
         )],
         RefusedBy::Unentered(by, held) => {
-            let why = kept_out(KeptOut::NotAdmitted, reading, *at, music).cited();
+            let why = kept_out(KeptOut::NotAdmitted, reading, music).cited();
             vec![format!(
                 "{}; but the music cannot enter {key} with it from {}: {why}.",
                 suggests(by),
@@ -174,11 +177,8 @@ fn refusal(
                 after.why != KeptOut::BeginsAgain
                     || (never.in_other_keys.is_empty() && after.keys.contains(&reading.key))
             };
-            let mut lines: Vec<String> = after
-                .iter()
-                .filter(goes_on)
-                .flat_map(|after| not_begun(after, reading, *at, music))
-                .collect();
+            let mut lines: Vec<String> =
+                after.iter().filter(goes_on).flat_map(|after| not_begun(after, reading, music)).collect();
             if *opens > 0 {
                 let loss = Loss { at: *at, dropped: dropped.clone() };
                 let why = lost(&loss, *at, music);
@@ -199,13 +199,10 @@ type Tests = Vec<(SignTest, bool)>;
 
 /// Why a chord doesn't begin in the key of a reading after some interpretations: one clause, or where no sign brings the key in,
 /// one for each kind of key held.
-fn not_begun(after: &KeptOutAfter, reading: &Label, at: usize, music: Music) -> Vec<String> {
+fn not_begun(after: &KeptOutAfter, reading: &Label, music: Music) -> Vec<String> {
     let held = if after.keys.is_empty() { String::new() } else { format!(" after {}", keys(&after.keys)) };
     if after.signs.is_empty() {
-        return vec![format!(
-            "it does not begin{held}, as {}",
-            kept_out(after.why, reading, at, music).cited()
-        )];
+        return vec![format!("it does not begin{held}, as {}", kept_out(after.why, reading, music).cited())];
     }
     let mut alike: Vec<(&Tests, Vec<Key>)> = Vec::new();
     for (key, tests) in &after.signs {

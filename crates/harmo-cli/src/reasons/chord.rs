@@ -1,37 +1,53 @@
 //! Why the notes suggest a chord or don't, why it begins after the chord before or doesn't, and why the notes rule it out.
 
-use super::{Told, sounding};
-use crate::explain::trace::words::{self, Music, listed, motion, pitch, pitch_against};
+use super::{Told, placed};
+use crate::explain::trace::words::{self, Music, listed, pitch, pitch_against};
+use harmo::account::Suggested;
 use harmo::conditions::{self as c, Condition};
 use harmo::engine::parents::opens::{GivesWay, KeptOut};
 use harmo::engine::search::decisions::DropReason;
 use harmo::engine::search::listener::opening::OutOfOpening;
-use harmo::rules::chord::condition::stated::Missing;
+use harmo::rules::chord::condition::RuledBy;
+use harmo::rules::chord::condition::change::{Away, ChordStated};
+use harmo::rules::chord::condition::stated::{Missing, Unstated};
 use harmo::rules::chord::condition::unresolved::{NoKind, NoteOutside};
-use harmo::rules::chord::condition::{Ruled, RuledBy};
 use harmo::rules::chord::proposal::Unproposed;
+use harmo::rules::grounds::NoteInLine;
 use harmo::theory::label::Label;
 
-/// Why the notes of slice `at` suggest a chord, by the ids of the rules that do.
-pub fn suggested(by: &[&str], reading: &Label, at: usize, music: Music) -> Told {
-    let condition = c::of_proposers(by);
-    let is_ours = |tpc| reading.chord().member_index(tpc).is_some();
-    let notes = &music.slices[at].notes;
-    let ours: Vec<_> = notes.iter().filter(|note| is_ours(note.tpc)).collect();
+/// Why the notes of slice `at` suggest a chord: the notes by which each rule does, with the rule's id.
+pub fn suggested(by: &Suggested, at: usize, music: Music) -> Told {
+    // Where several rules suggest it, the notes of it that sound are the plainest reason.
+    let plainest = by.iter().find(|(id, _)| *id == "chord.propose_templates").or(by.first());
+    let Some((id, by)) = plainest else {
+        return Told::new("yes", "the notes suggest it", c::of_proposers(&[]));
+    };
     let mut names: Vec<String> = Vec::new();
-    for name in ours.iter().map(|note| pitch(note.tpc)) {
+    for note in by.notes.iter().filter(|note| note.slice() == at) {
+        let name = pitch(note.tpc());
         if !names.contains(&name) {
             names.push(name);
         }
     }
-    let says = match by {
-        ["chord.propose_resolution"] => {
-            "on this beat, the upper voices move by step into notes that make it over the bass".to_string()
+    let mut moves: Vec<String> = Vec::new();
+    for step in by.moves.iter() {
+        let (from, to) = (pitch(step.from.tpc()), pitch(step.to.tpc()));
+        let moved = format!("{from} moves by step to {to} at {}", music.place(step.to.slice()));
+        if !moves.contains(&moved) {
+            moves.push(moved);
         }
-        _ if names.len() == 1 => format!("{}, one of its notes, sounds alone", names[0]),
-        _ => format!("of its notes, {} sound", listed(&names)),
+    }
+    let says = match (names.as_slice(), moves.as_slice()) {
+        (notes, _) if *id == "chord.propose_cadential_dominant" => {
+            format!("{} sound, a six-four that may delay the dominant on its bass", listed(notes))
+        }
+        ([], []) => "the notes suggest it".to_string(),
+        ([one], []) => format!("{one} sounds, one of its notes"),
+        (several, []) => format!("of its notes, {} sound", listed(several)),
+        (_, moves) => format!("above the bass, {}", listed(moves)),
     };
-    Told::new("yes", says, condition).naming(ours.iter().map(|note| super::struck_at(music, at, note)))
+    let named = by.moves.iter().flat_map(|step| [step.from, step.to]).chain(by.notes.iter());
+    Told::new("yes", says, c::of_proposers(&[*id])).naming(named, music)
 }
 
 /// Why the notes of slice `at` don't suggest a chord: the tests that they fail, by the rule that would suggest it.
@@ -63,7 +79,7 @@ pub fn unsuggested(
     let says = format!("the notes do not suggest {}: {}", words::chord(chord), reasons.join(", and "));
     let silent =
         chord.members().filter(|&member| !music.slices[at].notes.iter().any(|note| note.tpc == member));
-    Told::new(short, says, c::CHORD_PROPOSED).naming(sounding(music, at)).lacking(silent.collect())
+    Told::new(short, says, c::CHORD_PROPOSED).naming_all(at, music).lacking(silent.collect())
 }
 
 fn unproposed(test: Unproposed, heard: &[String]) -> String {
@@ -108,8 +124,8 @@ pub fn gives_way(before: GivesWay) -> Option<Told> {
     }
 }
 
-/// Why a new reading doesn't begin at slice `at` after an interpretation.
-pub fn kept_out(why: KeptOut, reading: &Label, at: usize, music: Music) -> Told {
+/// Why a new reading doesn't begin after an interpretation.
+pub fn kept_out(why: KeptOut, reading: &Label, music: Music) -> Told {
     let key = words::key(reading.key);
     let condition = c::of_kept_out(why);
     match why {
@@ -119,13 +135,9 @@ pub fn kept_out(why: KeptOut, reading: &Label, at: usize, music: Music) -> Told 
             condition,
         ),
         KeptOut::OutsideFirstScale(note) => {
-            let name = pitch_against(music.slices[at].notes[note as usize].tpc, reading.key);
-            Told::new(
-                format!("{name} is outside {key}"),
-                format!("{name}, sounding with the first chord, lies outside {key}"),
-                condition,
-            )
-            .naming([(at, note as usize)])
+            let name = pitch_against(note.tpc(), reading.key);
+            let says = format!("{name}, sounding with the first chord, lies outside {key}");
+            Told::new(format!("{name} is outside {key}"), says, condition).naming([note], music)
         }
         KeptOut::NoSign => {
             Told::new(format!("no sign of {key}"), format!("no sign points to {key}"), condition)
@@ -135,10 +147,16 @@ pub fn kept_out(why: KeptOut, reading: &Label, at: usize, music: Music) -> Told 
             "the chord sounds already, so it does not begin again",
             condition,
         ),
-        KeptOut::PedalLeft(note) => about(note, at, condition, music, |name| {
-            let says = "a pedal point must end with a chord that holds it, and this chord does not";
-            (format!("the pedal point {name} moves on"), says.to_string())
-        }),
+        KeptOut::PedalLeft(line) => {
+            let name = pitch(line.note.tpc());
+            let says = format!(
+                "the {name} struck at {}, a pedal point under the chord before, {}, and this chord does not hold it, as the \
+                 chord that ends a pedal point must",
+                music.place(line.note.slice()),
+                goes_on(line, music)
+            );
+            Told::new(format!("the pedal point {name} moves on"), says, condition).naming(line.notes(), music)
+        }
     }
 }
 
@@ -147,86 +165,106 @@ pub fn dropped(why: DropReason, reading: &Label, at: usize, music: Music) -> Tol
     let key = words::key(reading.key);
     let condition = c::of_dropped(why);
     match why {
-        DropReason::Chord(by) => ruled(by, reading, at, (condition, music)),
+        DropReason::Chord(by) => ruled(by, at, condition, music),
         DropReason::Opening(OutOfOpening::OutsideScale(note)) => {
-            let name = pitch_against(music.slices[at].notes[note as usize].tpc, reading.key);
+            let name = pitch_against(note.tpc(), reading.key);
             let says =
                 format!("{name} sounds, which lies outside {key}, and no sign has settled the key yet");
-            Told::new(format!("{name} is outside {key}"), says, condition).naming([(at, note as usize)])
+            Told::new(format!("{name} is outside {key}"), says, condition).naming([note], music)
         }
-        DropReason::Opening(OutOfOpening::SettledElsewhere) => Told::new(
+        DropReason::Opening(OutOfOpening::SettledElsewhere(settled)) => Told::new(
             "another key is confirmed",
-            format!("a sign settles the key on another than {key}, which was only one of the possible keys"),
+            format!(
+                "a sign settles the key on {}, and {key} was only another of the possible keys",
+                words::key(settled.key)
+            ),
             condition,
         ),
-        DropReason::Key(why) => super::key::out_of_play(why, reading.key),
+        DropReason::Key(why) => super::key::out_of_play(why, reading.key, music),
     }
 }
 
 /// Why the notes rule a chord out at slice `at`.
-fn ruled(by: RuledBy, reading: &Label, at: usize, (condition, music): (Condition, Music)) -> Told {
-    let member = |place: usize| {
-        let member = reading.chord().members().nth(place).unwrap_or(reading.root);
-        (pitch(member), member)
-    };
-    let unstated = |(place, name, chord): (usize, &str, &str)| {
-        let (its, member) = member(place);
-        Told::new(
-            format!("its {name}, {its}, does not sound"),
-            format!("its {name}, {its}, has not sounded, and {chord} is not heard until it has"),
-            condition,
-        )
-        .naming(sounding(music, at))
-        .lacking(vec![member])
-    };
-    let outside = |short: &str, says: &str| match by.note {
-        Some(note) => about(note, at, condition, music, |name| (format!("{name} {short}"), String::new())),
-        None => Told::new("a note does not fit it", says, condition),
-    };
-    let states_another = |says: &str| {
-        let says = format!(
-            "the notes state another chord while it goes on, and {says}, so that chord is no passing or neighbor chord within it"
-        );
-        Told::new("the notes state another chord", says, condition).naming(sounding(music, at))
-    };
-    match by.ruled {
-        Ruled::Unstated(Missing::Root) => unstated((0, "root", "a seventh chord")),
-        Ruled::Unstated(Missing::Seventh) => unstated((3, "seventh", "a seventh chord")),
-        Ruled::Unstated(Missing::Fifth) => unstated((2, "raised fifth", "an augmented triad")),
-        Ruled::Unstated(Missing::Altered) => Told::new(
-            "a note of it sounds altered",
-            "one of its notes does not sound, and the same letter sounds altered in its place",
-            condition,
-        )
-        .naming(sounding(music, at)),
-        Ruled::NoKind => outside("does not fit it", "a note outside it moves as no nonchord tone does"),
-        Ruled::UnansweredAnticipation => outside(
-            "anticipates no chord",
-            "a note outside it, taken as an anticipation, anticipated nothing",
-        ),
-        Ruled::ChangeByLeap => states_another("the bass comes or leaves by leap"),
-        Ruled::ChangeAfterRest => states_another("the bass enters after a rest"),
-        Ruled::ChangeNotReturned => states_another("the bass moves on before this chord returns"),
+fn ruled(by: RuledBy, at: usize, condition: Condition, music: Music) -> Told {
+    let told = |short: String, says: String| Told::new(short, says, condition).naming(by.notes(), music);
+    let states_another = |says: String| told("the notes state another chord".to_string(), says);
+    match by {
+        RuledBy::Unstated(Unstated::Silent { missing, member }) => {
+            let its = pitch(member);
+            let (name, chord) = match missing {
+                Missing::Root => ("root", "a seventh chord"),
+                Missing::Seventh => ("seventh", "a seventh chord"),
+                Missing::Fifth => ("raised fifth", "an augmented triad"),
+                Missing::Altered => ("member", "a chord"),
+            };
+            Told::new(
+                format!("its {name}, {its}, does not sound"),
+                format!("its {name}, {its}, has not sounded, and {chord} is not heard until it has"),
+                condition,
+            )
+            .naming_all(at, music)
+            .lacking(vec![member])
+        }
+        RuledBy::Unstated(Unstated::Altered { member, by: line }) => {
+            let (its, altered) = (pitch(member), pitch(line.note.tpc()));
+            told(
+                format!("{altered} sounds, not {its}"),
+                format!(
+                    "its {its} does not sound, and {altered} sounds in its place at {}",
+                    music.place(line.note.slice())
+                ),
+            )
+            .lacking(vec![member])
+        }
+        RuledBy::NoKind(note) => {
+            let name = pitch(note.line.note.tpc());
+            told(format!("{name} does not fit it"), outside(note, music))
+        }
+        RuledBy::UnansweredAnticipation(note) => {
+            let name = pitch(note.line.note.tpc());
+            told(format!("{name} anticipates no chord"), outside(note, music))
+        }
+        RuledBy::ChangeByLeap(change) => states_another(format!(
+            "{}, over a bass that comes{} by leap, so that it is no passing or neighbor chord",
+            stated(&change.other, music),
+            change.before.map_or(String::new(), |before| format!(" from {}", pitch(before.tpc())))
+        )),
+        RuledBy::ChangeAfterRest(change) => states_another(format!(
+            "{}, over a bass that enters after a rest, so that it is no passing or neighbor chord",
+            stated(&change.other, music)
+        )),
+        RuledBy::ChangeNotReturned(change) => {
+            let away = match change.away {
+                Away::Stated(other) => format!("; there {}", stated(&other, music)),
+                Away::Lingers(note) => {
+                    format!("; there {}, a note of the other chord, still sounds", pitch(note.tpc()))
+                }
+                Away::NothingReturns => "; there no note sounds that only this chord has".to_string(),
+            };
+            states_another(format!(
+                "the notes stated another chord while it went on, and the bass moves on to {} at {} before it returns{away}",
+                pitch(change.bass.tpc()),
+                music.place(change.bass.slice())
+            ))
+        }
     }
 }
 
-/// Tells of a note outside a chord, and how its line moves. `more` gives the short form from the note's name, and what is to be
-/// said after the note.
-fn about(
-    outside: NoteOutside,
-    at: usize,
-    condition: Condition,
-    music: Music,
-    more: impl Fn(String) -> (String, String),
-) -> Told {
-    let onset = outside.onset as usize;
-    let line = outside.line(music.slices, at);
-    let note = line.note();
-    let (short, after) = more(pitch(note.tpc));
-    let moves =
-        format!("approached {} and left {}", motion(line.approach(), true), motion(line.departure(), false));
-    let why = match outside.why {
-        NoKind::Leaving => format!("lies outside it and is {moves}, as no nonchord tone is"),
+/// Says that the notes state another chord: "C, E and G at m. 1, beat 2 state the C major triad while it goes on".
+fn stated(other: &ChordStated, music: Music) -> String {
+    format!("{} state {}", placed(other.notes.iter(), music), words::chord(other.chord))
+}
+
+/// Tells of a note outside a chord by how its line moves, and why that fits no kind of nonchord tone.
+fn outside(NoteOutside { line, why, .. }: NoteOutside, music: Music) -> String {
+    let (slice, note) = (line.note.slice(), line.note.note(music.slices));
+    let comes = line
+        .before
+        .map_or("comes after silence".to_string(), |before| format!("comes from {}", pitch(before.tpc())));
+    let why = match why {
+        NoKind::Leaving => {
+            format!("lies outside it, {comes} and {}, as no nonchord tone does", goes_on(line, music))
+        }
         NoKind::StopsAtRest => {
             "lies outside it and stops where every voice rests, with no chord tone to move to".to_string()
         }
@@ -234,21 +272,25 @@ fn about(
             "lies outside it and enters after every voice has rested, with no chord tone before it"
                 .to_string()
         }
-        NoKind::AnticipationMovedOn => {
-            format!(
-                "lies outside it and was taken as an anticipation, but is {moves} before the chord changes"
-            )
-        }
-        NoKind::PedalLeft => {
-            "was held on as a pedal point, but its line leaves it before a chord holds it again".to_string()
-        }
+        NoKind::AnticipationMovedOn => format!(
+            "lies outside it and was taken as an anticipation, but {} before the chord changes",
+            goes_on(line, music)
+        ),
+        NoKind::PedalLeft => format!(
+            "was held on as a pedal point, but {} before a chord holds it again",
+            goes_on(line, music)
+        ),
     };
-    let says = format!(
-        "the {} struck at {}, {}, {why}",
-        pitch(note.tpc),
-        music.place(onset),
-        music.voice(onset, &note)
-    );
-    let says = if after.is_empty() { says } else { format!("{says}; {after}") };
-    Told::new(short, says, condition).naming([(onset, outside.note as usize)])
+    format!("the {} struck at {}, {}, {why}", pitch(note.tpc), music.place(slice), music.voice(slice, note))
+}
+
+/// How a line goes on from a note.
+fn goes_on(line: NoteInLine, music: Music) -> String {
+    match line.next {
+        Some(next) if next.tpc() == line.note.tpc() => {
+            format!("is struck again at {}", music.place(next.slice()))
+        }
+        Some(next) => format!("goes on to {} at {}", pitch(next.tpc()), music.place(next.slice())),
+        None => "goes on to no other note".to_string(),
+    }
 }

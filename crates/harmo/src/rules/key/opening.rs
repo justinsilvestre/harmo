@@ -9,6 +9,7 @@
 
 use crate::engine::model::Category;
 use crate::rules::function::vocabulary::interpret;
+use crate::rules::grounds::HeardNote;
 use crate::score::slicing::Slice;
 use crate::theory::chord::{Chord, Quality};
 use crate::theory::diatonic::is_diatonic;
@@ -22,7 +23,7 @@ pub fn holds_notes(key: Key, slice: &Slice) -> bool {
 /// Reports whether the notes heard up to slice `last` leave the key possible at the opening: no slice up to it
 /// rules the key out (`rules_out_at`).
 pub fn holds_notes_so_far(key: Key, slices: &[Slice], last: usize) -> bool {
-    slices.iter().take(last + 1).all(|slice| holds_notes(key, slice))
+    note_outside_so_far(key, slices, last).is_none()
 }
 
 /// Reports whether the notes heard at slice `index` rule the key out at the opening: a note outside its scale
@@ -31,9 +32,15 @@ pub fn rules_out_at(key: Key, slices: &[Slice], index: usize) -> bool {
     note_outside(key, slices, index).is_some()
 }
 
-/// Returns the place among the notes of slice `index` of the first that lies outside the key's scale, if one does.
-pub fn note_outside(key: Key, slices: &[Slice], index: usize) -> Option<u32> {
-    slices[index].notes.iter().position(|note| !key.is_scale_tone(note.tpc)).map(|place| place as u32)
+/// Returns the first note of slice `index` that lies outside the key's scale, if one does.
+pub fn note_outside(key: Key, slices: &[Slice], index: usize) -> Option<HeardNote> {
+    HeardNote::find(slices, index, |note| !key.is_scale_tone(note.tpc))
+}
+
+/// Returns the first note heard up to slice `last` that lies outside the key's scale, by which the key is no longer possible
+/// at the opening.
+pub fn note_outside_so_far(key: Key, slices: &[Slice], last: usize) -> Option<HeardNote> {
+    (0..slices.len().min(last + 1)).find_map(|index| note_outside(key, slices, index))
 }
 
 /// Returns the key on whose tonic the music opens, given the slices heard: its tonic triad is the first chord, over its

@@ -4,6 +4,7 @@
 
 use crate::engine::model::{ChordSegment, KeyHypothesisId};
 use crate::heard::Heard;
+use crate::pitch::Tpc;
 use crate::theory::chord::Quality;
 use crate::theory::label::Label;
 
@@ -29,11 +30,11 @@ pub enum OfferFilter {
     UnheardRootOrSeventhInPlace,
 }
 
-/// Which member of an alternative's chord, not yet heard, leaves it out of the readings offered.
+/// Which member of an alternative's chord, not yet heard, leaves it out of the readings offered, with the note it is.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Unheard {
-    Root,
-    Seventh,
+    Root(Tpc),
+    Seventh(Tpc),
 }
 
 /// An alternative that may be offered after the readings already chosen at slice `at`.
@@ -76,10 +77,11 @@ pub fn lacks_identifying_member_heard(
 }
 
 fn lacks(label: &Label, unheard: u8) -> Option<Unheard> {
+    let chord = label.chord();
     if unheard & SEVENTH != 0 {
-        return Some(Unheard::Seventh);
+        return chord.members().nth(3).map(Unheard::Seventh);
     }
-    (needs_root_and_seventh(label.quality) && unheard & ROOT != 0).then_some(Unheard::Root)
+    (needs_root_and_seventh(label.quality) && unheard & ROOT != 0).then_some(Unheard::Root(chord.root))
 }
 
 const ROOT: u8 = 0b0001;

@@ -2,19 +2,26 @@
 //! its source, and the notes it names. The reasons have the words that the trace gives them (`reasons`).
 
 use crate::explain::trace::words::{self, Music, listed, listed_or};
+use crate::reasons::Told;
 use crate::reasons::chord::{dropped, gives_way, kept_out, suggested, unsuggested};
 use crate::reasons::key::let_in;
 use crate::reasons::offering::{borne_out, not_offered, offered};
-use crate::reasons::{Told, sounding};
 use harmo::conditions as c;
 use harmo::considered::{Passed, Stop, Stopped};
 use harmo::engine::parents::opens::{KeptOut, Opens};
+use harmo::engine::ruleset::RuleSet;
 use harmo::engine::search::listener::keys::NamedIn;
 use harmo::offers::offered::reasons::LetIn;
+use harmo::rules::grounds::HeardNote;
 use harmo::theory::label::Label;
 
 /// Tells why a reading of slice `at` passed a step, where the readings were offered at slice `until`.
-pub fn passed(passed: &Passed, reading: &Label, (at, until): (usize, usize), music: Music) -> Told {
+pub fn passed(
+    passed: &Passed,
+    reading: &Label,
+    (at, until): (usize, usize),
+    (music, rules): (Music, &RuleSet),
+) -> Told {
     let key = words::key(reading.key);
     match passed {
         Passed::Suggested { by, since: Some(since) } => {
@@ -29,7 +36,9 @@ pub fn passed(passed: &Passed, reading: &Label, (at, until): (usize, usize), mus
         Passed::Suggested { by, since: None } if by.is_empty() => {
             Told::new("yes", "an interpretation comes to hear it here later", c::of_proposers(by))
         }
-        Passed::Suggested { by, since: None } => suggested(by, reading, at, music),
+        Passed::Suggested { since: None, .. } => {
+            suggested(&rules.chord.suggested_by(music.slices, at, reading.chord()), at, music)
+        }
         Passed::LetIn { why, at: began } if why.named == NamedIn::BroughtIn => {
             let place = music.place(*began);
             Told::new(
@@ -52,7 +61,7 @@ pub fn passed(passed: &Passed, reading: &Label, (at, until): (usize, usize), mus
             notes: vec![],
             silent: vec![],
         },
-        Passed::BorneOut(why) => borne_out(why, reading, at, music),
+        Passed::BorneOut(why) => borne_out(why, reading, music),
         Passed::Offered { rank, why: LetIn::Held(_), more, .. } => {
             let says = match *more < 0.05 {
                 true => "it is offered, and none costs less to believe".to_string(),
@@ -63,7 +72,7 @@ pub fn passed(passed: &Passed, reading: &Label, (at, until): (usize, usize), mus
             Told::new(format!("rank {rank}"), says, c::TOO_COSTLY)
         }
         Passed::Offered { rank, why: why @ LetIn::Answer { .. }, .. } => {
-            Told { short: format!("rank {rank}"), ..offered(why, reading, at, music) }
+            Told { short: format!("rank {rank}"), ..offered(why, reading, music) }
         }
     }
 }
@@ -83,13 +92,13 @@ pub fn stopped(stop: &Stop, reading: &Label, at: usize, music: Music) -> Told {
     let told = match &stop.why {
         Stopped::Unsuggested(missed) => unsuggested(missed, reading, at, music),
         Stopped::Unnamed => Told::new(format!("no such chord in {key}"), c::VOCABULARY.says, c::VOCABULARY),
-        Stopped::KeptOut(why) => kept_out(*why, reading, stop.slice, music),
+        Stopped::KeptOut(why) => kept_out(*why, reading, music),
         Stopped::Dropped(why) => dropped(*why, reading, stop.slice, music),
         Stopped::OverAnotherBass(others) => {
             let others: Vec<String> = others.iter().map(words::reading).collect();
             let short = format!("over another bass: {}", listed_or(&others));
             let says = format!("the interpretations that go on name this chord only as {}", listed(&others));
-            Told::new(short, says, c::BASS_HEARD).naming(sounding(music, at).into_iter().take(1))
+            Told::new(short, says, c::BASS_HEARD).naming(HeardNote::lowest(music.slices, at), music)
         }
         Stopped::NotGiven => Told::new("not carried on", c::OFFERED_FROM_STATES.says, c::OFFERED_FROM_STATES),
         Stopped::NotOffered(why) => not_offered(why, reading, at, music),

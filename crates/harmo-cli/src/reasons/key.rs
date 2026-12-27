@@ -1,10 +1,10 @@
 //! Why a chord may be heard in a key, and why not.
 
 use super::Told;
-use crate::explain::trace::words::{self, listed_or, none_of};
+use crate::explain::trace::words::{self, Music, listed_or, none_of, pitch_against};
 use harmo::conditions::{self as c};
 use harmo::engine::parents::opens::{KeptOut, KeyLetIn};
-use harmo::engine::search::listener::keys::OutOfPlay;
+use harmo::engine::search::listener::keys::{NotCommon, NotInPlay, OtherMode, OutOfPlay, PivotUnborne};
 use harmo::rules::key::sign::{Sign, SignTest};
 use harmo::theory::key::Key;
 
@@ -92,26 +92,69 @@ fn missing_sign(test: SignTest, key: &str) -> String {
 }
 
 /// Why an interpretation is dropped by the key it names its chord in.
-pub fn out_of_play(why: OutOfPlay, key: Key) -> Told {
-    let key = words::key(key);
+pub fn out_of_play(why: OutOfPlay, key: Key, music: Music) -> Told {
+    let name = words::key(key);
     let condition = c::of_out_of_play(why);
     match why {
-        OutOfPlay::OpeningKeyLacks => Told::new(
-            format!("{key} lacks a note heard"),
-            format!("{key} lacks a note heard so far, and no sign has settled the key yet"),
-            condition,
-        ),
-        OutOfPlay::NotInPlay => Told::new(
-            format!("{key} is not in force"),
-            format!("{key} is neither the key held nor a local key beside it there"),
-            condition,
-        ),
-        OutOfPlay::PivotUnborne => Told::new(
-            "no sign of its key followed",
-            format!(
-                "the chord was named in {key} ahead of a sign of it, and a chord in another key begins before one came"
-            ),
-            condition,
-        ),
+        OutOfPlay::OpeningKeyLacks(note) => {
+            let outside = pitch_against(note.tpc(), key);
+            let place = music.place(note.slice());
+            Told::new(
+                format!("{name} lacks a note heard"),
+                format!(
+                    "{outside}, heard at {place}, lies outside {name}, and no sign has settled the key yet"
+                ),
+                condition,
+            )
+            .naming([note], music)
+        }
+        OutOfPlay::NotInPlay(not) => {
+            let third = not.other_mode.and_then(|other| other.third).map(|third| third.note);
+            Told::new(format!("{name} is not in force"), not_in_play(not, &name, music), condition)
+                .naming(third, music)
+        }
+        OutOfPlay::PivotUnborne(PivotUnborne { named, chord }) => {
+            let named = words::key(named);
+            let says = format!(
+                "{} heard from {} was named in {named} ahead of a sign of it, and a chord in another key begins before one came",
+                words::chord(chord.chord),
+                music.place(chord.start)
+            );
+            Told::new(format!("no sign of {named} followed"), says, condition)
+        }
     }
+}
+
+/// By what a key is none of those in force.
+fn not_in_play(not: NotInPlay, name: &str, music: Music) -> String {
+    let locals = not.locals.each().filter_map(|(key, _)| key).map(words::key);
+    let mut others = vec![format!("the key held ({})", words::key(not.held))];
+    for local in locals.map(|local| format!("the local key {local}")) {
+        if !others.contains(&local) {
+            others.push(local);
+        }
+    }
+    let mut says = format!("{name} is {}", none_of(&others));
+    if not.ended {
+        says += ", and was a local key only until this chord began";
+    }
+    if let Some(OtherMode { in_play, third }) = not.other_mode {
+        let third = third.map_or(String::new(), |third| {
+            format!(
+                ", whose third, {}, was heard last, at {}",
+                pitch_against(third.note.tpc(), in_play),
+                music.place(third.note.slice())
+            )
+        });
+        says += &format!("; its other mode, {}, is in force{third}", words::key(in_play));
+    }
+    // A chord may be named in a key ahead of a sign of it, where both keys have the chord.
+    let ahead = not.not_common.map(|why| match why {
+        NotCommon::NotInKey => format!("{name}'s own scale does not have the chord"),
+        NotCommon::NotInHeld => format!("{} does not have the chord", words::key(not.held)),
+        NotCommon::NothingAhead => format!("no note that only {name} has follows within a half note"),
+    });
+    says + &ahead.map_or(String::new(), |why| {
+        format!("; nor is this a common chord ahead of a sign of {name}, as {why}")
+    })
 }

@@ -6,9 +6,10 @@ use crate::engine::model::{KeyHypothesisId, KeySegment};
 use crate::heard::Heard;
 use crate::offers::beat::{BEAT_LEVEL, end_after, unit};
 use crate::offers::offer::pool::chord_bass::Basses;
-use crate::offers::offer::pool::member_bass;
+use crate::offers::offer::pool::member_bass::{self, MemberBass};
 use crate::pitch::{Tpc, pitch_class};
-use crate::score::slicing::Slice;
+use crate::rules::grounds::{HeardNote, HeardNotes};
+use crate::score::slicing::{Slice, SliceNote};
 use crate::theory::chord::{Chord, Quality};
 use crate::theory::label::Label;
 use crate::theory::pitch_class_fit::{PcSet, PcWeights, fit};
@@ -52,13 +53,45 @@ pub enum BassHeard {
     TonicPedal,
 }
 
+/// The notes found that bear out a reading.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct NotesFound {
+    /// The note heard as its bass, where it sounds or last sounded; for `BassHeard::TonicPedal`, the pedal.
+    pub bass: HeardNote,
+    /// The members that identify its chord.
+    pub members: HeardNotes,
+    /// Another note that the way its bass is heard goes by: for `BassHeard::LedChord`, the bass where it was struck on the
+    /// strongest beat; for `UnderLine`, the line's note at the moment; for `TonicPedal`, the pedal before the chord began.
+    pub also: Option<HeardNote>,
+}
+
+impl NotesFound {
+    pub fn notes(&self) -> impl Iterator<Item = HeardNote> + '_ {
+        [self.bass].into_iter().chain(self.members.iter()).chain(self.also)
+    }
+}
+
 /// What the notes heard lack to bear out a reading: the first thing asked for that they do not have.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Lacking {
-    /// Its bass is not the bass heard.
-    Bass,
-    /// The members that identify its chord have not all sounded together with that bass.
-    Members,
+    /// Its bass, `needed`, is not the bass heard: that is `heard`, unless nothing has sounded.
+    Bass { needed: Tpc, heard: Option<HeardNote> },
+    /// The members that identify its chord have not all sounded together with that bass. Those given are silent as long as the
+    /// chord lasts.
+    Members(Silent),
+}
+
+/// Over what bass the notes heard bear out a reading, with the notes, or what they lack for it.
+pub type Borne = Result<(BassHeard, NotesFound), Lacking>;
+
+/// The members that identify a chord and don't sound where they were looked for.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Silent([Option<Tpc>; 4]);
+
+impl Silent {
+    pub fn iter(&self) -> impl Iterator<Item = Tpc> + '_ {
+        self.0.iter().flatten().copied()
+    }
 }
 
 /// The notes of a moment: those of its slice and of its beat up to the report point, with the lowest notes since
@@ -71,10 +104,10 @@ pub struct MomentNotes {
     /// it is held into. The chord's bass may come in late, under notes already held, "the upper voices of a 5/3 chord whose
     /// bass is delayed" (Aldwell, Schachter and Cadwallader 2019, p. 355), so it is looked for in all of them.
     figure: (usize, usize),
-    lowest: Vec<u8>,
+    lowest: Vec<HeardNote>,
     /// Where nothing sounds from the beat's onset to the moment, the lowest note and the notes of the last slice
     /// before that sounded: what is heard through the rest.
-    before_silence: Option<(u8, Window)>,
+    before_silence: Option<(HeardNote, Window)>,
     /// The last slice that sounded before the rest, where `before_silence` is.
     before_silence_at: Option<usize>,
     /// The basses of a chord held since a slice (`Basses::of`), as found so far.
@@ -87,12 +120,11 @@ impl MomentNotes {
         let so_far = &slices[..=heard.last()];
         let (onset, end) = unit(so_far, now, BEAT_LEVEL).window();
         let figure = (onset, end_after(so_far, now, BEAT_LEVEL) - 1);
-        let lowest: Vec<u8> =
-            (onset..=now).filter_map(|i| slices[i].bass()).map(|n| pitch_class(n.tpc)).collect();
+        let lowest: Vec<HeardNote> = (onset..=now).filter_map(|i| HeardNote::lowest(slices, i)).collect();
         let last_sounding =
             (0..onset).rev().find(|&i| slices[i].bass().is_some()).filter(|_| lowest.is_empty());
         let before_silence = last_sounding
-            .and_then(|i| slices[i].bass().map(|n| (pitch_class(n.tpc), span_notes(slices, i, i))));
+            .and_then(|i| HeardNote::lowest(slices, i).map(|note| (note, span_notes(slices, i, i))));
         let windows = [span_notes(slices, now, now), span_notes(slices, onset, end - 1)];
         let spans = [(now, now), (onset, end - 1)];
         let before_silence_at = last_sounding;
@@ -109,7 +141,7 @@ impl MomentNotes {
         let slice = &self.windows[0];
         let is_spelled =
             chord.members().enumerate().filter(|&(i, _)| i != 2).all(|(_, m)| slice.1.contains(&m));
-        self.lowest.last() == Some(&pitch_class(bass)) && is_spelled && settles(chord, slice)
+        self.lowest.last().map(class_of) == Some(pitch_class(bass)) && is_spelled && settles(chord, slice)
     }
 
     /// Reports whether the notes heard of a reading's chord support it: its root, third and any seventh sound, it
@@ -135,7 +167,7 @@ impl MomentNotes {
                 || fits_nearly_best(chord, &span_notes(slices, start, end)))
     }
 
-    /// Returns over what bass the notes heard bear out a history's reading of the moment (`hypothesis`, reading `label`),
+    /// Returns over what bass, and by which notes, the notes heard bear out a history's reading of the moment (`hypothesis`, reading `label`),
     /// or what they lack for it. They bear it out as they bear out a reading the listener holds there (docs/design/listener-state.md, "Which chord sounds"):
     /// its bass is the bass heard at the moment (`is_bass_heard`), or, where the lowest note is no member of its
     /// chord, the member of it last heard lowest since the chord began (`member_bass`; decision 21); and the members
@@ -156,7 +188,7 @@ impl MomentNotes {
         heard: &Heard,
         (hypothesis, end): (KeyHypothesisId, Option<usize>),
         label: &Label,
-    ) -> Result<BassHeard, Lacking> {
+    ) -> Borne {
         let segment = heard.segment_at(hypothesis, heard.now());
         let own = segment.map(|segment| chord_span(heard, (hypothesis, end), &segment));
         let member = || member_bass::of(heard, hypothesis, *label);
@@ -165,12 +197,7 @@ impl MomentNotes {
 
     /// Returns what `bear_out_past` does for a history's reading of the moment, with the span of its chord given: where the chord began in that history, to where it ended on one of its futures or
     /// the report point (`offer::pool::futures`).
-    pub fn bear_out_over(
-        &self,
-        heard: &Heard,
-        label: &Label,
-        own: (usize, usize),
-    ) -> Result<BassHeard, Lacking> {
+    pub fn bear_out_over(&self, heard: &Heard, label: &Label, own: (usize, usize)) -> Borne {
         let member = || member_bass::since(heard, *label, own);
         self.bear_out_within(heard, label, &member, Some(own))
     }
@@ -179,78 +206,104 @@ impl MomentNotes {
         &self,
         heard: &Heard,
         label: &Label,
-        member: &dyn Fn() -> Option<Tpc>,
+        member: &dyn Fn() -> Option<MemberBass>,
         own: Option<(usize, usize)>,
-    ) -> Result<BassHeard, Lacking> {
-        let (slices, chord) = (heard.slices(), label.chord());
-        let near = [Some(self.spans[0]), Some(self.spans[1]), self.before_silence_at.map(|at| (at, at))];
-        let is_identified = |span| identifying_members_sound(chord, classes_of(slices, span));
-        let lacking = if !self.is_bass_or_member_heard(heard, label, member) {
-            Lacking::Bass
-        } else if near.into_iter().chain([own]).flatten().any(is_identified) {
-            return Ok(BassHeard::AtMoment);
-        } else {
-            Lacking::Members
+    ) -> Borne {
+        let lacking = match self.bass_or_member_heard(heard, label, member) {
+            None => Lacking::Bass { needed: label.bass(), heard: self.lowest_heard() },
+            Some(bass) => match self.members_near(heard, label.chord(), own) {
+                Ok(members) => return Ok((BassHeard::AtMoment, NotesFound { bass, members, also: None })),
+                Err(silent) => Lacking::Members(silent),
+            },
         };
         own.and_then(|(start, _)| self.bass_still_heard(heard, label, start)).ok_or(lacking)
     }
 
-    /// Reports whether the bass of a reading whose chord began at slice `start` is borne out as `bear_out_past` asks: it is
-    /// the bass heard at the moment, or a member of the chord that stands for it.
-    pub fn is_bass_borne_out(&self, heard: &Heard, label: &Label, start: usize) -> bool {
-        self.is_bass_or_member_heard(heard, label, &|| {
-            member_bass::since(heard, *label, (start, heard.now()))
-        })
+    /// Returns the members that identify a chord where they sound in the moment's slice, its beat, the last slice before a rest,
+    /// or the span of the chord, the first of these that has them all; or those silent in the last of them.
+    fn members_near(
+        &self,
+        heard: &Heard,
+        chord: Chord,
+        own: Option<(usize, usize)>,
+    ) -> Result<HeardNotes, Silent> {
+        let mut found = identifying_members(heard.slices(), self.spans[0], chord);
+        for span in
+            [Some(self.spans[1]), self.before_silence_at.map(|at| (at, at)), own].into_iter().flatten()
+        {
+            found = found.or_else(|_| identifying_members(heard.slices(), span, chord));
+        }
+        found
     }
 
-    fn is_bass_or_member_heard(
+    /// Returns the note that bears out the bass of a reading whose chord began at slice `start` as `bear_out_past` asks, if one
+    /// does: the bass heard at the moment, or a member of the chord that stands for it.
+    pub fn bass_borne_out(&self, heard: &Heard, label: &Label, start: usize) -> Option<HeardNote> {
+        self.bass_or_member_heard(heard, label, &|| member_bass::since(heard, *label, (start, heard.now())))
+    }
+
+    fn bass_or_member_heard(
         &self,
         heard: &Heard,
         label: &Label,
-        member: &dyn Fn() -> Option<Tpc>,
-    ) -> bool {
-        let lowest_member = || member_bass::lowest_in_span(heard, *label, self.figure);
-        self.is_bass_heard(heard, label)
-            || member() == Some(label.bass())
-            || lowest_member() == Some(label.bass())
+        member: &dyn Fn() -> Option<MemberBass>,
+    ) -> Option<HeardNote> {
+        let is_bass = |bass: &MemberBass| bass.member == label.bass();
+        let lowest_member = || member_bass::lowest_in_span(heard, *label, self.figure).filter(is_bass);
+        let member = || member().filter(is_bass).or_else(lowest_member).map(|bass| bass.note);
+        self.bass_heard(heard, label).or_else(member)
     }
 
-    /// Reports whether a reading's bass is the bass heard at the moment: the lowest note sounding, or, in a rest,
+    /// Reports whether a reading's bass is the bass heard at the moment (`bass_heard`).
+    pub fn is_bass_heard(&self, heard: &Heard, label: &Label) -> bool {
+        self.bass_heard(heard, label).is_some()
+    }
+
+    /// Returns the bass heard at the moment that is a reading's bass, if one is: the lowest note sounding, or, in a rest,
     /// the lowest note of the last slice that sounded, or the bass remembered below the notes sounding
     /// (`memory.bass`).
-    pub fn is_bass_heard(&self, heard: &Heard, label: &Label) -> bool {
-        let class = pitch_class(label.bass());
-        let remembered =
-            heard.bass_memory(heard.now()).and_then(|m| m.remembered).map(|b| pitch_class(b.tpc));
-        let lowest = self.lowest.last().copied().or(self.before_silence.as_ref().map(|(lowest, _)| *lowest));
-        lowest == Some(class) || remembered == Some(class)
+    fn bass_heard(&self, heard: &Heard, label: &Label) -> Option<HeardNote> {
+        let is_bass = |note: &HeardNote| class_of(note) == pitch_class(label.bass());
+        let remembered = heard.bass_memory(heard.now()).and_then(|memory| memory.remembered);
+        let remembered = || HeardNote::lowest(heard.slices(), remembered?.slice as usize).filter(is_bass);
+        self.lowest_heard().filter(is_bass).or_else(remembered)
+    }
+
+    /// The lowest note sounding, or, in a rest, that of the last slice that sounded.
+    fn lowest_heard(&self) -> Option<HeardNote> {
+        self.lowest.last().copied().or(self.before_silence.as_ref().map(|(lowest, _)| *lowest))
     }
 
     /// Reports whether the notes of the moment itself support the reading's chord: its bass is the lowest note
     /// sounding at the moment, and it fits the notes of the moment's slice or beat nearly as well as any chord.
     /// For diagnosis.
     pub fn supports_at_moment(&self, label: &Label) -> bool {
-        self.lowest.last() == Some(&pitch_class(label.bass()))
+        self.lowest.last().map(class_of) == Some(pitch_class(label.bass()))
             && self.windows.iter().any(|window| fits_nearly_best(label.chord(), window))
     }
 
     /// Returns how the chord of a reading, begun at slice `start`, is still heard over its bass though that does not sound lowest
     /// at the moment, if it is: under a line that goes on alone, or as the chord that its bass led (`chord_bass`).
-    fn bass_still_heard(&self, heard: &Heard, label: &Label, start: usize) -> Option<BassHeard> {
+    fn bass_still_heard(
+        &self,
+        heard: &Heard,
+        label: &Label,
+        start: usize,
+    ) -> Option<(BassHeard, NotesFound)> {
         let (slices, now) = (&heard.slices()[..=heard.last()], heard.now());
         let (chord, bass) = (label.chord(), label.bass());
         let basses = Rc::clone(
             (self.basses.borrow_mut().entry((chord, start)))
                 .or_insert_with(|| Rc::new(Basses::of(slices, now, chord, start))),
         );
-        if basses.is_heard_under_a_line(slices, now, chord, bass) {
-            return Some(BassHeard::UnderLine);
-        }
-        basses.is_still_heard(slices, now, chord, bass).then_some(BassHeard::LedChord)
+        let under_line = basses.heard_under_a_line(slices, now, chord, bass);
+        let under_line = under_line.map(|notes| (BassHeard::UnderLine, notes));
+        let led = || basses.still_heard(slices, now, chord, bass).map(|notes| (BassHeard::LedChord, notes));
+        under_line.or_else(led)
     }
 
     fn is_bass_lowest(&self, label: &Label) -> bool {
-        self.lowest.contains(&pitch_class(label.bass()))
+        self.lowest.iter().any(|note| class_of(note) == pitch_class(label.bass()))
     }
 }
 
@@ -295,10 +348,62 @@ pub fn set_of(chord: Chord) -> PcSet {
 /// pp. 82, 121). An augmented triad without its raised fifth sounds as the major triad on its root, and a
 /// diminished triad without its diminished fifth as the minor triad, so that E–G is no diminished triad on E.
 pub fn identifying_members_sound(chord: Chord, classes: PcSet) -> bool {
+    identifying(chord).all(|member| classes & 1 << pitch_class(member) != 0)
+}
+
+/// The members that identify a chord, as `identifying_members_sound` asks for them.
+fn identifying(chord: Chord) -> impl Iterator<Item = Tpc> {
     let root = pitch_class(chord.root);
-    let is_perfect_fifth = |tpc: Tpc| (pitch_class(tpc) + 12 - root) % 12 == 7;
-    let sounds = |tpc: Tpc| classes & 1 << pitch_class(tpc) != 0;
-    chord.members().enumerate().all(|(i, member)| sounds(member) || (i == 2 && is_perfect_fifth(member)))
+    let is_perfect_fifth = move |tpc: Tpc| (pitch_class(tpc) + 12 - root) % 12 == 7;
+    chord
+        .members()
+        .enumerate()
+        .filter(move |&(i, member)| i != 2 || !is_perfect_fifth(member))
+        .map(|(_, m)| m)
+}
+
+/// Returns a note for each of the members that identify a chord, where it first sounds from the first to the last slice given;
+/// or the members that don't sound there, if any.
+pub fn identifying_members(
+    slices: &[Slice],
+    over: (usize, usize),
+    chord: Chord,
+) -> Result<HeardNotes, Silent> {
+    identifying_members_among(slices, over, chord, |_| true)
+}
+
+/// Returns what `identifying_members` does, reading only the notes that `counts` accepts.
+pub fn identifying_members_among(
+    slices: &[Slice],
+    (first, last): (usize, usize),
+    chord: Chord,
+    counts: impl Fn(&SliceNote) -> bool,
+) -> Result<HeardNotes, Silent> {
+    let (mut found, mut silent) = ([None; 4], [None; 4]);
+    identifying(chord).zip(&mut silent).for_each(|(member, place)| *place = Some(member));
+    for at in first..=last {
+        for (place, note) in slices[at].notes.iter().enumerate().filter(|(_, note)| counts(note)) {
+            let is_it = |member: &Option<Tpc>| member.map(pitch_class) == Some(pitch_class(note.tpc));
+            if let Some(member) = silent.iter().position(is_it) {
+                silent[member] = None;
+                found[member] = Some(HeardNote::at(slices, (at, place)));
+            }
+        }
+        if silent.iter().all(Option::is_none) {
+            return Ok(HeardNotes::found(found.into_iter().flatten()));
+        }
+    }
+    Err(Silent(silent))
+}
+
+/// Returns a note for each member of a chord that sounds from the first to the last slice given.
+pub fn members_sounding(slices: &[Slice], (first, last): (usize, usize), chord: Chord) -> HeardNotes {
+    let note = |member| HeardNote::first_of_class(slices, first..=last, member);
+    HeardNotes::found(chord.members().filter_map(note))
+}
+
+fn class_of(note: &HeardNote) -> u8 {
+    pitch_class(note.tpc())
 }
 
 /// The pitch classes sounding from slice `first` to slice `last`.

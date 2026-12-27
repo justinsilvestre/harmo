@@ -10,6 +10,7 @@
 use crate::engine::chord::hooks::ChordSliceContext;
 use crate::pitch::letter_index;
 use crate::rules::chord::ornament_figure::LOOK_AHEAD;
+use crate::rules::grounds::{HeardNote, NoteInLine};
 use crate::score::lines::{Adjacent, next_in_line, onset_index, previous_across_rest, previous_in_line};
 use crate::score::slicing::{Slice, SliceNote};
 
@@ -102,6 +103,8 @@ pub struct NoteLine {
     continues_pitch_class: bool,
     previous: Option<SliceNote>,
     before_previous: Option<SliceNote>,
+    /// Where the note before last sounds: its slice and its place among the slice's notes.
+    previous_at: Option<(usize, usize)>,
     /// The notes of the line after this one, in order, as far as the look-ahead reaches.
     following: Vec<SliceNote>,
     /// Where the first of `following` is struck: its slice and its place among the slice's notes.
@@ -121,7 +124,7 @@ impl NoteLine {
     pub fn heard_until(slices: &[Slice], index: usize, note: &SliceNote, until: f64) -> NoteLine {
         let previous = adjacent_note(slices, previous_in_line(slices, index, note));
         let before_previous =
-            previous.and_then(|(at, p)| adjacent_note(slices, previous_in_line(slices, at, &p)));
+            previous.and_then(|((at, _), p)| adjacent_note(slices, previous_in_line(slices, at, &p)));
         let (positions, end) = following(slices, index, note, until);
         let following = positions.iter().map(|&(slice, index)| slices[slice].notes[index]).collect();
         NoteLine {
@@ -130,6 +133,7 @@ impl NoteLine {
             continues_pitch_class: continues_pitch_class(slices, index, note),
             previous: previous.map(|(_, p)| p),
             before_previous: before_previous.map(|(_, p)| p),
+            previous_at: previous.map(|(at, _)| at),
             following,
             next_at: positions.first().copied(),
             end,
@@ -146,6 +150,12 @@ impl NoteLine {
     /// Returns the note.
     pub fn note(&self) -> SliceNote {
         self.note
+    }
+
+    /// Returns the note, which lies at the place given as its slice and its place there, with the notes before and after it.
+    pub fn heard(&self, slices: &[Slice], at: (usize, usize)) -> NoteInLine {
+        let note = |at| HeardNote::at(slices, at);
+        NoteInLine { note: note(at), before: self.previous_at.map(note), next: self.next_at.map(note) }
     }
 
     /// Returns the note of the line before the note, if one sounds just before it.
@@ -266,10 +276,10 @@ pub fn motion(from: &SliceNote, to: &SliceNote) -> Motion {
     }
 }
 
-/// Returns the note an `Adjacent` names, with its slice.
-fn adjacent_note(slices: &[Slice], adjacent: Adjacent) -> Option<(usize, SliceNote)> {
+/// Returns the note an `Adjacent` names, with its slice and its place there.
+fn adjacent_note(slices: &[Slice], adjacent: Adjacent) -> Option<((usize, usize), SliceNote)> {
     match adjacent {
-        Adjacent::Note { slice, index } => Some((slice, slices[slice].notes[index])),
+        Adjacent::Note { slice, index } => Some(((slice, index), slices[slice].notes[index])),
         Adjacent::Silence | Adjacent::Beyond => None,
     }
 }
@@ -303,8 +313,8 @@ fn previous_of_pitch_class(
     note: &SliceNote,
     max_rest: f64,
 ) -> Option<(usize, SliceNote)> {
-    let previous = adjacent_note(slices, previous_across_rest(slices, index, note, max_rest))?;
-    (previous.1.midi.rem_euclid(12) == note.midi.rem_euclid(12)).then_some(previous)
+    let ((slice, _), previous) = adjacent_note(slices, previous_across_rest(slices, index, note, max_rest))?;
+    (previous.midi.rem_euclid(12) == note.midi.rem_euclid(12)).then_some((slice, previous))
 }
 
 fn continues_pitch_class(slices: &[Slice], index: usize, note: &SliceNote) -> bool {

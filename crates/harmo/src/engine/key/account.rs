@@ -84,8 +84,8 @@ pub struct KeyStanding {
     pub established: Key,
     /// The key on the tonic and how it stands, or none where it is not in play.
     pub stands: Option<(Key, Stands)>,
-    /// Why the first of them may name its chord in the key it does.
-    pub named: NamedIn,
+    /// Why the first of them may name its chord in the key it does, and the slice at which that was decided.
+    pub named: (NamedIn, usize),
     pub latest: Latest,
 }
 
@@ -190,6 +190,7 @@ impl<'a> KeyAccounts<'a> {
                 }
                 None => {
                     let ((_, named), _) = self.layers.reasons[hypothesis.0 as usize];
+                    let named = (named, self.slice_of(hypothesis));
                     let established = play.established;
                     found.push((
                         KeyStanding { count: 1, established, stands, named, latest: Latest::default() },

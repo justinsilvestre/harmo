@@ -9,6 +9,7 @@ pub mod offering;
 use crate::explain::trace::words::{self, Music};
 use harmo::conditions::Condition;
 use harmo::pitch::Tpc;
+use harmo::rules::grounds::HeardNote;
 use harmo::score::slicing::SliceNote;
 
 /// What is told of a reason.
@@ -31,13 +32,15 @@ impl Told {
         Told { short, says, condition: Some(condition), notes: vec![], silent: vec![] }
     }
 
-    pub fn naming(self, notes: impl IntoIterator<Item = (usize, usize)>) -> Told {
-        Told { notes: notes.into_iter().collect(), ..self }
+    /// Marks the notes heard, each where it was struck.
+    pub fn naming(self, notes: impl IntoIterator<Item = HeardNote>, music: Music) -> Told {
+        Told { notes: notes.into_iter().map(|note| struck_at(music, note)).collect(), ..self }
     }
 
-    /// Names the notes given where none is named yet.
-    pub fn or_naming(self, notes: impl FnOnce() -> Vec<(usize, usize)>) -> Told {
-        if self.notes.is_empty() { self.naming(notes()) } else { self }
+    /// Marks every note sounding at a slice.
+    pub fn naming_all(self, at: usize, music: Music) -> Told {
+        let notes = 0..music.slices[at].notes.len();
+        self.naming(notes.map(|place| HeardNote::at(music.slices, (at, place))), music)
     }
 
     pub fn lacking(self, silent: Vec<Tpc>) -> Told {
@@ -53,21 +56,39 @@ impl Told {
     }
 }
 
-/// Every note sounding at a slice, each by the slice it was struck at.
-pub fn sounding(music: Music, slice: usize) -> Vec<(usize, usize)> {
-    music.slices[slice].notes.iter().map(|note| struck_at(music, slice, note)).collect()
-}
-
-/// Where a note sounding at a slice was struck: the slice, and its place among the notes there.
-pub fn struck_at(music: Music, slice: usize, note: &SliceNote) -> (usize, usize) {
+/// Where a note heard was struck: the slice, and its place among the notes there.
+fn struck_at(music: Music, heard: HeardNote) -> (usize, usize) {
+    let note = heard.note(music.slices);
     let is_it = |other: &SliceNote| {
         (other.midi, other.tpc, other.part, other.voice) == (note.midi, note.tpc, note.part, note.voice)
     };
     let place = |slice: usize| music.slices[slice].notes.iter().position(is_it);
-    let mut at = (slice, place(slice).unwrap_or(0));
+    let mut at = (heard.slice(), heard.place());
     while at.0 > 0 && !music.slices[at.0].notes[at.1].attacked {
         let Some(before) = place(at.0 - 1) else { break };
         at = (at.0 - 1, before);
     }
     at
+}
+
+/// Names notes heard, each spelling once, those of one place together: "F♯ and A at m. 1, beat 1 and C♯ at m. 1, beat 2".
+pub fn placed(notes: impl IntoIterator<Item = HeardNote>, music: Music) -> String {
+    let mut told: Vec<HeardNote> = Vec::new();
+    let mut places: Vec<(usize, Vec<String>)> = Vec::new();
+    for note in notes {
+        if told.iter().any(|other| other.tpc() == note.tpc()) {
+            continue;
+        }
+        told.push(note);
+        let name = words::pitch(note.tpc());
+        match places.iter_mut().find(|(slice, _)| *slice == note.slice()) {
+            Some((_, names)) => names.push(name),
+            None => places.push((note.slice(), vec![name])),
+        }
+    }
+    places.sort_by_key(|(slice, _)| *slice);
+    let at = |(slice, names): &(usize, Vec<String>)| {
+        format!("{} at {}", words::listed(names), music.place(*slice))
+    };
+    words::listed(&places.iter().map(at).collect::<Vec<_>>())
 }

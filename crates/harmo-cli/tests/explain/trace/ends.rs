@@ -99,5 +99,12 @@ fn a_key_that_no_sign_brings_in_is_told_with_the_signs_that_are_missing() {
 #[test]
 fn a_reading_that_ended_before_the_moment_is_told_with_where() {
     let told = told("modulation.musicxml", 2, "ii6 in G");
-    assert_told(&told, &["heard it so before, and the last of them end at m. 1, beat 3:", "the notes state"]);
+    assert_told(
+        &told,
+        &[
+            "heard it so before, and the last of them end at m. 1, beat 3:",
+            "F, A and C",
+            "state the F major triad",
+        ],
+    );
 }

@@ -7,20 +7,22 @@ use super::words::{self, Music, listed, pitch_against};
 use harmo::account::ChordAccount;
 use harmo::conditions::{self as c, Condition};
 use harmo::engine::key::account::{By, Differs, KeyAccounts, KeyEvent, KeyStanding, Stands};
-use harmo::engine::search::listener::keys::{NamedIn, OutOfPlay};
+use harmo::engine::model::KeyHypothesisId;
+use harmo::engine::search::listener::keys::NamedIn;
 use harmo::memory::key::play::change::SettledBy;
 use harmo::pitch::Tpc;
 use harmo::rules::grounds::{ChordHeld, HeardNote};
 use harmo::rules::key::given_up::{Left, StatedChord};
 use harmo::rules::key::in_play::{GoesOn, RaisedSixth, Signed};
 use harmo::rules::key::mode::mode_heard_last;
-use harmo::rules::key::sign::LOOK_AHEAD;
+use harmo::rules::key::sign::accidental_ahead;
 use harmo::theory::chord::{Chord, Quality};
 use harmo::theory::key::{Key, Mode};
 use harmo::theory::label::Label;
 
 /// How the key of a reading stands in most of the interpretations that give the moment the reading, as a sentence without its
-/// source, with its condition. `what` names the reading.
+/// source, with its condition; nothing where they name the chord in another key, and this one is not in play in them. `what`
+/// names the reading.
 pub fn key_told(
     account: &ChordAccount,
     (accounts, what): (&KeyAccounts, &str),
@@ -29,6 +31,11 @@ pub fn key_told(
     let key = account.reading.key;
     let standings = accounts.of(&account.given, key.tonic)?;
     let slice = account.given.iter().map(|&id| accounts.slice_of(id)).max().unwrap_or(0);
+    // An interpretation that names its chord in another key holds no reason for naming it in this one.
+    let names_it = |&id: &KeyHypothesisId| accounts.layers().segment(id).label().key == key;
+    if standings.iter().all(|standing| standing.stands.is_none()) && !account.given.iter().any(names_it) {
+        return Ok(None);
+    }
     Ok(key_stands(key, &standings, (what, slice), music))
 }
 
@@ -55,7 +62,7 @@ fn key_stands(
             let mode = other_mode(key, (in_force, slice), music);
             stands_clause((key, in_force), (stands, standing.established), &ways, (mode, music))
         }
-        None => not_in_force(key, (slice, standing), music),
+        None => not_in_force(key, standing, music),
     };
     let all = standings.iter().map(|standing| standing.count).sum::<usize>();
     let whose = if count(most) == all { "In" } else { "In some of" };
@@ -179,9 +186,10 @@ fn stands_clause(
 }
 
 /// Why a chord is named in a key that is not in force, as the search decided it.
-fn not_in_force(key: Key, (slice, named): (usize, &KeyStanding), music: Music) -> (String, Condition) {
+fn not_in_force(key: Key, named: &KeyStanding, music: Music) -> (String, Condition) {
     let (name, held) = (words::key(key), words::key(named.established));
-    match named.named {
+    let (why, slice) = named.named;
+    match why {
         NamedIn::OpeningScale | NamedIn::Opening => {
             let clause = format!(
                 "no sign has settled the key yet, and {name}'s scale holds every note so far, so the chord may be named in it"
@@ -189,34 +197,34 @@ fn not_in_force(key: Key, (slice, named): (usize, &KeyStanding), music: Music) -
             (clause, c::OPENING_READING)
         }
         NamedIn::SignAhead => {
-            let is_new = |tpc: Tpc| key.is_scale_tone(tpc) && !named.established.is_scale_tone(tpc);
-            let ahead = first_ahead(slice, is_new, music).map_or(String::new(), |(note, at)| {
-                format!(
-                    ", but {}, a note of {name} foreign to {held}, sounds at {}",
-                    pitch_against(note, named.established),
-                    music.place(at)
-                )
-            });
+            let ahead =
+                accidental_ahead(named.established, key, music.slices, slice).map_or(String::new(), |note| {
+                    format!(
+                        ", but {}, a note of {name} foreign to {held}, sounds at {}",
+                        pitch_against(note.tpc(), named.established),
+                        music.place(note.slice())
+                    )
+                });
             let clause = format!(
                 "{name} has not been brought in yet beside {held}{ahead}, so the chord, which both keys have, may \
                  be named in it before its sign"
             );
-            (clause, c::of_out_of_play(OutOfPlay::PivotUnborne))
+            (clause, c::PIVOT_UNBORNE)
         }
         NamedIn::NoneInPlay => {
             let clause = format!(
                 "{name} is not in force, but neither is any key in which an interpretation names its chord here, so \
                  none is ruled out for that"
             );
-            (clause, c::of_out_of_play(OutOfPlay::NotInPlay))
+            (clause, c::KEY_NOT_IN_PLAY)
         }
         NamedIn::InPlayBefore => {
             let clause = format!("{name} was in force until this chord began");
-            (clause, c::of_out_of_play(OutOfPlay::NotInPlay))
+            (clause, c::KEY_NOT_IN_PLAY)
         }
         NamedIn::InPlay | NamedIn::BroughtIn => {
             let clause = format!("{name} was in force as the chord was named in it, and is not any longer");
-            (clause, c::of_out_of_play(OutOfPlay::NotInPlay))
+            (clause, c::KEY_NOT_IN_PLAY)
         }
     }
 }
@@ -434,12 +442,4 @@ fn sounding(chord: Chord, (from, until): (usize, usize), music: Music) -> Vec<Tp
     let slices = &music.slices[from..=until.clamp(from, music.slices.len() - 1)];
     let sounds = |member: &Tpc| slices.iter().any(|slice| slice.notes.iter().any(|note| note.tpc == *member));
     chord.members().filter(sounds).collect()
-}
-
-/// The first note that `is_it` accepts from a slice up to a half note after it, with the slice where it sounds.
-fn first_ahead(slice: usize, is_it: impl Fn(Tpc) -> bool, music: Music) -> Option<(Tpc, usize)> {
-    let end = music.slices[slice].start + LOOK_AHEAD;
-    let ahead = (slice..music.slices.len()).take_while(|&at| music.slices[at].start < end);
-    let mut notes = ahead.flat_map(|at| music.slices[at].notes.iter().map(move |note| (note.tpc, at)));
-    notes.find(|(tpc, _)| is_it(*tpc))
 }

@@ -11,7 +11,8 @@ use crate::engine::ruleset::RuleSet;
 use crate::engine::search::exits::{Exits, begins_again, restates};
 use crate::engine::search::listener::fires;
 use crate::engine::search::proposals::Opening;
-use crate::rules::chord::condition::unresolved::{NoteOutside, pedal_left};
+use crate::rules::chord::condition::unresolved::pedal_left;
+use crate::rules::grounds::{HeardNote, NoteInLine};
 use crate::rules::key::opening::note_outside;
 use crate::rules::key::sign::{Sign, SignTest, is_dominant_of, sign_found, sign_of_heard};
 use crate::theory::chord::Chord;
@@ -65,14 +66,15 @@ pub enum GivesWay {
 pub enum KeptOut {
     /// No admission hook lets the reading's key be entered from the keys held.
     NotAdmitted,
-    /// It would be the first chord, and the note at the place given among those sounding lies outside the key's scale.
-    OutsideFirstScale(u32),
+    /// It would be the first chord, and the note given, sounding there, lies outside the key's scale.
+    OutsideFirstScale(HeardNote),
     /// No sign in the notes brings the key into play.
     NoSign,
     /// It would begin again the chord that goes on.
     BeginsAgain,
-    /// A pedal point under the chord before is left there, and the new chord does not agree with it.
-    PedalLeft(NoteOutside),
+    /// A pedal point under the chord before, held as not yet ended, moves on to the note after it in its line, and the new
+    /// chord does not have its pitch class.
+    PedalLeft(NoteInLine),
 }
 
 impl Reason for KeptOut {

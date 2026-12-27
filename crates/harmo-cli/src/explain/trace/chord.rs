@@ -6,7 +6,6 @@ use crate::reasons::chord::{gives_way, suggested};
 use crate::reasons::key::let_in;
 use harmo::account::Beginning;
 use harmo::engine::parents::opens::{KeyLetIn, Opens};
-use harmo::engine::ruleset::RuleSet;
 use harmo::rules::key::sign::Sign;
 use harmo::theory::label::Label;
 
@@ -14,10 +13,9 @@ use harmo::theory::label::Label;
 const PLACES_TOLD: usize = 3;
 
 /// Says where the chord of a reading began on every way to it, the earliest first, and by which notes.
-pub fn begun(reading: &Label, begun: &[Beginning], rules: &RuleSet, music: Music) -> Vec<String> {
+pub fn begun(reading: &Label, begun: &[Beginning], music: Music) -> Vec<String> {
     let (told, others) = begun.split_at(begun.len().min(PLACES_TOLD));
-    let mut lines: Vec<String> =
-        told.iter().map(|beginning| began(reading, beginning, rules, music)).collect();
+    let mut lines: Vec<String> = told.iter().map(|beginning| began(reading, beginning, music)).collect();
     let mut others: Vec<usize> = others.iter().map(|beginning| beginning.at).collect();
     others.dedup();
     others.retain(|at| told.iter().all(|beginning| beginning.at != *at));
@@ -34,7 +32,7 @@ pub fn begun(reading: &Label, begun: &[Beginning], rules: &RuleSet, music: Music
     lines
 }
 
-fn began(reading: &Label, beginning: &Beginning, rules: &RuleSet, music: Music) -> String {
+fn began(reading: &Label, beginning: &Beginning, music: Music) -> String {
     let Beginning { at, reading: first, .. } = beginning;
     let is_same =
         (first.key, first.tonicized, first.chord()) == (reading.key, reading.tonicized, reading.chord());
@@ -42,10 +40,9 @@ fn began(reading: &Label, beginning: &Beginning, rules: &RuleSet, music: Music) 
         true => String::new(),
         false => format!(", first as {}", words::reading(first)),
     };
-    let by = beginning.by.map(|by| suggested(&rules.chord.ids_of(by), first, *at, music));
-    let why = by.map_or(String::new(), |by| format!(": {}", by.cited()));
+    let why = suggested(&beginning.by, *at, music).cited();
     let lead =
-        format!("At {}, {} begins{renamed}{why}", music.where_sounding(*at), words::chord(first.chord()));
+        format!("At {}, {} begins{renamed}: {why}", music.where_sounding(*at), words::chord(first.chord()));
     let mut told: Vec<String> = Vec::new();
     // The reason for which it began on the most ways.
     if let Some((opens, _)) = beginning.opens.first() {

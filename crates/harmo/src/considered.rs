@@ -230,7 +230,7 @@ fn given_row(
     let reading = given.label();
     let through = match given.why() {
         LetIn::Answer { reading, .. } => Some(reading),
-        LetIn::Held(Offered::InKeyHeld(_) | Offered::GoesOnAs(_)) => {
+        LetIn::Held(Offered::InKeyHeld(..) | Offered::GoesOnAs(..)) => {
             heard.reading_at(given.first(), heard.now())
         }
         LetIn::Held(_) => None,

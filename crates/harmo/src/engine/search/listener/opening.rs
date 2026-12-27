@@ -4,12 +4,12 @@
 //! same chords leave play.
 
 use super::state::{ListenerState, Memories};
-use crate::engine::decision::{Decided, Kept, Passed, Reason, fails, found};
+use crate::engine::decision::{Decided, Kept, Passed, Reason, found, stops};
 use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
 use crate::memory::key::play::KeyPlay;
 use crate::memory::key::play::by_all::{SettledForAll, SettledWith};
 use crate::memory::key::play::change::Change;
-use crate::rules::grounds::ChordHeld;
+use crate::rules::grounds::{ChordHeld, HeardNote};
 use crate::rules::key::opening::{has_as_degree, note_outside, opening_tonic, rules_out_at};
 use crate::score::slicing::Slice;
 use crate::theory::key::Key;
@@ -65,17 +65,17 @@ impl Passed for InOpening {
 /// Why a hypothesis is dropped by its opening key.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum OutOfOpening {
-    /// A note of the slice, at the place given among its notes, lies outside the key's scale.
-    OutsideScale(u32),
-    /// A sign settled the opening reading on another key.
-    SettledElsewhere,
+    /// The note given, of the slice, lies outside the key's scale.
+    OutsideScale(HeardNote),
+    /// A sign settled the opening reading on other keys, of which this is the first.
+    SettledElsewhere(SettledForAll),
 }
 
 impl Reason for OutOfOpening {
     fn rule(&self) -> &'static str {
         match self {
             OutOfOpening::OutsideScale(_) => "opening.scale",
-            OutOfOpening::SettledElsewhere => "opening.settled",
+            OutOfOpening::SettledElsewhere(_) => "opening.settled",
         }
     }
 }
@@ -167,8 +167,9 @@ impl<'a> OpeningTests<'a> {
     }
 
     fn is_not_settled_elsewhere(&self, play: &KeyPlay) -> Result<(), OutOfOpening> {
-        let elsewhere = play.opening && !self.settled.is_empty() && !self.is_settled(play.established);
-        fails(elsewhere, || OutOfOpening::SettledElsewhere)
+        let is_out = play.opening && !self.is_settled(play.established);
+        let elsewhere = self.settled.first().filter(|_| is_out);
+        stops(elsewhere.map(|&settled| OutOfOpening::SettledElsewhere(settled)))
     }
 
     fn is_settled(&self, key: Key) -> bool {

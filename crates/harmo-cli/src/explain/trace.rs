@@ -80,7 +80,7 @@ fn traced(
         music.place(at),
         music.place(heard.given_through())
     )];
-    let offered = offered::offered_lines((&accounts, &keys), at, music)?;
+    let offered = offered::offered_lines((&accounts, &keys), music)?;
     lines.extend(if offered.is_empty() { vec!["- none.".to_string()] } else { offered });
     let weighed = readings_weighed(search, at);
     let default_name = [String::new()];
@@ -100,10 +100,9 @@ fn traced(
         let mut told: Vec<ChordAccount> =
             bearing.into_iter().map(|label| accounts.of(label)).collect::<Result<_, _>>()?;
         told.sort_by_key(|account| std::cmp::Reverse(how_far(account)));
-        let endings: Vec<Ending> =
-            told.iter().map(|account| ending(account, at, &search.rules, music)).collect();
+        let endings: Vec<Ending> = told.iter().map(|account| ending(account, at, music)).collect();
         for (account, ending) in told.iter().zip(&endings) {
-            lines.extend(reading_lines(account, ending, (&keys, search), at, music)?);
+            lines.extend(reading_lines(account, ending, &keys, at, music)?);
         }
         summary.get_or_insert_with(|| summed(&told, &endings));
     }
@@ -114,7 +113,7 @@ fn traced(
 fn reading_lines(
     account: &ChordAccount,
     ending: &Ending,
-    (keys, search): (&KeyAccounts, &ScoreSearch),
+    keys: &KeyAccounts,
     at: usize,
     music: Music,
 ) -> Result<Vec<String>, Box<dyn Error>> {
@@ -125,7 +124,7 @@ fn reading_lines(
         words::notes_of(reading.chord()),
         music.place(at)
     )];
-    let mut told = chord::begun(reading, &account.begun, &search.rules, music);
+    let mut told = chord::begun(reading, &account.begun, music);
     let key = keys::key_told(account, (keys, "this reading"), music)?;
     told.extend(key.map(|(clause, condition)| format!("{clause} {}.", words::cited(&condition))));
     told.push(ending.summary.clone());

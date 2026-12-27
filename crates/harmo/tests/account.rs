@@ -62,7 +62,7 @@ fn ends(name: &str) -> [usize; 4] {
             }
             // A chord began on every way for a reason that its slice, heard again, gives.
             for beginning in &account.begun {
-                assert!(beginning.by.is_some() && !beginning.opens.is_empty(), "{place}");
+                assert!(!beginning.by.is_empty() && !beginning.opens.is_empty(), "{place}");
                 assert!(beginning.at <= at, "{place}");
             }
         }

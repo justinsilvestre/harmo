@@ -148,7 +148,7 @@ const TONIC_AFTER_DOMINANT: &str = "the rule that a key's tonic after its domina
 /// The condition by which an interpretation is dropped.
 pub fn of_dropped(why: DropReason) -> Condition {
     match why {
-        DropReason::Chord(by) => of_ruled(by.ruled),
+        DropReason::Chord(by) => of_ruled(by.ruled()),
         DropReason::Opening(why) => of_out_of_opening(why),
         DropReason::Key(why) => of_out_of_play(why),
     }
@@ -164,7 +164,7 @@ fn of_out_of_opening(why: OutOfOpening) -> Condition {
             Some("Temperley 2001, pp. 169, 181; Caplin p. 7"),
             "listener::opening",
         ),
-        OutOfOpening::SettledElsewhere => condition(
+        OutOfOpening::SettledElsewhere(_) => condition(
             "a sign settled the key on another of the possible keys, so the others are no longer possible",
             Decision(4),
             Some("Caplin p. 62"),
@@ -173,29 +173,35 @@ fn of_out_of_opening(why: OutOfOpening) -> Condition {
     }
 }
 
+/// A chord is named only in a key in force.
+pub const KEY_NOT_IN_PLAY: Condition = condition(
+    "a chord is named only in a key in force, the current key or a local key, at every slice it sounds",
+    Basis::Decision(22),
+    Some("Temperley 2001, p. 217"),
+    "listener::keys",
+);
+
+/// A chord named in a key ahead of a sign of it needs the sign.
+pub const PIVOT_UNBORNE: Condition = condition(
+    "a chord named in a key before that key's sign must be followed by the sign before a chord in \
+         another key begins",
+    Basis::Decision(6),
+    Some("KPA p. 304"),
+    "listener::keys::leaves_pivot_unborne",
+);
+
 /// The condition by which an interpretation is dropped by the key it names its chord in.
 pub fn of_out_of_play(why: OutOfPlay) -> Condition {
     use Basis::Decision;
     match why {
-        OutOfPlay::OpeningKeyLacks => condition(
+        OutOfPlay::OpeningKeyLacks(_) => condition(
             "while no sign has settled the key, a chord is named only in a key whose scale holds every note so far",
             Decision(4),
             Some("Temperley 2001, p. 169"),
             "listener::keys",
         ),
-        OutOfPlay::NotInPlay => condition(
-            "a chord is named only in a key in force, the current key or a local key, at every slice it sounds",
-            Decision(22),
-            Some("Temperley 2001, p. 217"),
-            "listener::keys",
-        ),
-        OutOfPlay::PivotUnborne => condition(
-            "a chord named in a key before that key's sign must be followed by the sign before a chord in \
-             another key begins",
-            Decision(6),
-            Some("KPA p. 304"),
-            "listener::keys::leaves_pivot_unborne",
-        ),
+        OutOfPlay::NotInPlay(_) => KEY_NOT_IN_PLAY,
+        OutOfPlay::PivotUnborne(_) => PIVOT_UNBORNE,
     }
 }
 
@@ -525,10 +531,22 @@ pub const CHORD_RESOLVED: Condition = Condition {
     )
 };
 
+/// A dominant suggested by the six-four that delays it.
+pub const CHORD_DELAYED: Condition = Condition {
+    name: "the rule that a six-four suggests the dominant that it delays",
+    ..condition(
+        "a six-four over a bass suggests the dominant on that bass, which it may delay",
+        Basis::Principle(1),
+        Some("KPA p. 135"),
+        "chord.propose_cadential_dominant",
+    )
+};
+
 /// The condition by which the proposing rules named suggested a chord: the resolution's where only it did.
 pub fn of_proposers(by: &[&str]) -> Condition {
     match by {
         ["chord.propose_resolution"] => CHORD_RESOLVED,
+        ["chord.propose_cadential_dominant"] => CHORD_DELAYED,
         _ => CHORD_PROPOSED,
     }
 }
@@ -685,10 +703,10 @@ fn of_offered(offered: &Offered) -> Condition {
         Offered::BorneOut { bass: BassHeard::TonicPedal, .. } => TONIC_PEDAL,
         Offered::BorneOut { bass: BassHeard::LedChord, .. } => LED_BY_BASS,
         Offered::BorneOut { .. } => BORNE_OUT,
-        Offered::LeftOpen => LEFT_OPEN,
+        Offered::LeftOpen(_) => LEFT_OPEN,
         Offered::NoneBorneOut => NONE_BORNE_OUT,
-        Offered::InKeyHeld(_) => NAMED_IN_KEY_HELD,
-        Offered::GoesOnAs(_) => LET_GO,
+        Offered::InKeyHeld(..) => NAMED_IN_KEY_HELD,
+        Offered::GoesOnAs(..) => LET_GO,
     }
 }
 
@@ -698,7 +716,7 @@ pub fn of_not_offered(why: &NotOffered) -> Condition {
         NotOffered::Pool(LeftOut::KeyNotInPlay) => KEY_HEARD,
         NotOffered::Pool(LeftOut::NotBorneOut { .. }) => BORNE_OUT,
         NotOffered::Pool(LeftOut::LetGo(_)) => LET_GO,
-        NotOffered::Pool(LeftOut::KeptOut(stray)) => match stray.why {
+        NotOffered::Pool(LeftOut::KeptOut(stray)) => match stray.why() {
             Why::ChordNotSuggested => CHORD_NOT_SUGGESTED,
             Why::FigureNote => FIGURE_NOTE,
         },

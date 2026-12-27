@@ -73,7 +73,7 @@ pub fn tables(
         (heard, considered(&heard, &search.rules, config, &named), (named, known))
     };
     let found: Vec<_> = moments.par_iter().map(moment).collect();
-    let mut tables = Tables::new(music, lag);
+    let mut tables = Tables::new((music, &search.rules), lag);
     for (heard, rows, (named, known)) in &found {
         tables.add(heard, rows, (named, known, all));
     }

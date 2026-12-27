@@ -27,7 +27,7 @@ fn before_at((id, start): (&str, f64), after_rest: AfterRest) -> Option<i32> {
     let slices = slice_score(&score);
     let index = slices.iter().position(|slice| (slice.start - start).abs() < 1e-6)?;
     let bass = slices[index].bass()?;
-    bass_before(&slices, index, bass, after_rest).map(|note| note.midi)
+    bass_before(&slices, index, bass, after_rest).map(|note| note.note(&slices).midi)
 }
 
 #[test]
