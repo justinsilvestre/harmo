@@ -36,7 +36,7 @@ export function beatInspector(context: InspectorContext, span: number, index: nu
   const offered = offeredSection({
     ...shown,
     top: segment.reading,
-    topTag: "ranked first",
+    topTag: "in the main line",
     selected: { beat: index },
     choose: (choice) =>
       context.select(

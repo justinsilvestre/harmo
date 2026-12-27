@@ -1,7 +1,7 @@
 import type { ChordInKey, Standing, WholeCost } from "../analysisDocument";
 import type { ExplanationInput, ExplanationSection, Sentence } from "./explanationTypes";
 import { capitalized, listWords } from "./grammar";
-import { figureWords, noteWords, readingName } from "./explanationNotes";
+import { figureWords, noteWords, onsetsWords, readingName } from "./explanationNotes";
 import { keyWords } from "./keyWords";
 
 /** The comparison of the notes each reading hears as chord tones (`order.chord_tones`). */
@@ -467,7 +467,7 @@ function keySentences(input: ExplanationInput): Sentence[] {
 
 /**
  * Says what the chords that come in around the moment are in each key of the readings offered, by their pull to its tonic:
- * "The chord heard here is G–B–D. In C major it is V, whose third, B, is unsettled and pulls to C; in G major it is I,
+ * "The chord counted for the key is G–B–D, which comes in at m. 5, beat 1. In C major it is V, whose third, B, is unsettled and pulls to C; in G major it is I,
  * where the pull comes to rest."
  */
 function chordsSentence(input: ExplanationInput): Sentence | null {
@@ -479,7 +479,11 @@ function chordsSentence(input: ExplanationInput): Sentence | null {
   const [heard] = byKey.values();
   if (heard === undefined) return null;
   const isOne = heard.length === 1;
-  const names = heard.map((chord) => chord.notes.map(noteWords).join("–"));
+  const named = heard.map((chord) => {
+    const time = chord.slice === undefined ? undefined : input.timeOf?.(chord.slice);
+    const at = time === undefined ? "" : onsetsWords(input, [time], true);
+    return `${chord.notes.map(noteWords).join("–")}${at ? ` at ${at}` : ""}`;
+  });
   const places = [...byKey].map(([key, chords]) => {
     // Each phrase holds a comma, so one also comes before "and".
     const words = groupedByPlace(chords)
@@ -489,7 +493,7 @@ function chordsSentence(input: ExplanationInput): Sentence | null {
   });
   const principle = input.principle?.(KEY_FIT, "chords");
   return {
-    text: `The ${isOne ? "chord heard here is" : "chords heard here are"} ${listWords(names)}. ${capitalized(places.join("; "))}.`,
+    text: `The ${isOne ? "chord counted for the key is" : "chords counted for the key are"} ${listWords(named)}. ${capitalized(places.join("; "))}.`,
     sources: input.offers.map((_, offer) => ({
       kind: "order" as const,
       offer,

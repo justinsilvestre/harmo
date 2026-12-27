@@ -52,7 +52,7 @@ export function offeredInspector(context: InspectorContext, selection: OfferedSe
   const words = markWords({ selection, mark });
   const place = context.place(placeOf(mark));
   const status = offeredStatusSentence(mark.status);
-  const final = heard ? "" : " The reading ranked first at the end does not hear it so.";
+  const final = heard ? "" : " The main line does not hear it so.";
   const meaning = [el("p", "", OFFERED_MEANING)];
   if (selection.kind === "offeredKeyChange" || selection.kind === "offeredTonicization")
     meaning.push(el("p", "", MODULATION_DIFFERENCE));

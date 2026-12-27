@@ -139,7 +139,7 @@ test("the final view marks a chord that the listener heard otherwise at the time
 
 test("the final view says how a revised chord was heard at the time", () => {
   expect(at(finalNumerals, 39)?.hint).toBe(
-    "V7/IV in G, m. 14. Heard at the time as V7 in C, revised later. Open to interpretation: these readings are close.",
+    "V7/IV in G, m. 14. Ranked first at the time: V7 in C. Open to interpretation: these readings are close.",
   );
 });
 

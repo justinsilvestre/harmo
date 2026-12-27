@@ -17,7 +17,7 @@ Experts often disagree. A passage can be heard as a brief excursion toward anoth
 
 - **Reading:** how one stretch of music is heard: a chord, the key it is heard in, and its role there, such as V⁷ in G. At each moment the engine offers several readings.
 - **Interpretation so far:** a sequence of readings covering all the music heard up to a moment, with the changes of key and the cadences that follow from them. The engine holds several at once. Where a passage has just said "so far", it may say simply "interpretation".
-- **Whole-piece interpretation:** an interpretation so far once the whole piece has been heard. Reports that use hindsight, such as the reading ranked first at the end (that of the first whole-piece interpretation held), come from these.
+- **Whole-piece interpretation:** an interpretation so far once the whole piece has been heard. Reports that use hindsight, such as the main line (the first whole-piece interpretation held, an order that expresses no preference), come from these.
 - **Verdict:** how a reading compares with the experts' labels, judged by what the sources say of the way it differs. It is **right** where it is an expert's label, **written differently** where it says the same by another convention, **defensible** where it gives another answer to a question the sources leave open, **against a tendency** where the sources call it less usual rather than wrong, and **unexplained** otherwise. The first three are **acceptable**. [measures.md](docs/measures.md#practical-verdicts) gives the rules of each.
 
 ## How it works

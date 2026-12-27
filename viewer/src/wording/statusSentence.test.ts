@@ -60,7 +60,7 @@ test.each(READING_CASES)("the status of a span that is %s is well formed", (name
 
 test("another reading names the one ranked first at the end", () => {
   expect(otherReadingSentence(segment(0, 1, "I"))).toBe(
-    "This is one of the other Roman-numeral readings offered here; the one ranked first once the whole piece is heard is I in G.",
+    "This is one of the other Roman-numeral readings offered here; the main line, one hearing of the whole piece, has I in G.",
   );
 });
 

@@ -44,7 +44,7 @@ export function numeralInspector(
       ...shown,
       atTheTime: segment.settled && offersAtTheTime(context.document, segment),
       top: segment.reading,
-      topTag: "ranked first",
+      topTag: "in the main line",
       selected: { offer: offerIndex },
       choose: (choice) =>
         context.select(
@@ -63,16 +63,16 @@ export function numeralInspector(
   ].filter((node): node is HTMLElement => node !== null);
 }
 
-/** Builds the note on a span that the listener heard otherwise at the time: what was heard then, and that later music changed it. */
+/** Builds the note on a span whose reading ranked first at the time is not the main line's. */
 function atTheTimeSection(context: InspectorContext, segment: Segment): HTMLElement | null {
   const before = readingAtTheTime(segment);
   if (!before) return null;
   const lag = countWords(offersAtTheTime(context.document, segment).lag, "quarter note");
-  return section("Heard differently at the time", [
+  return section("Another reading ranked first at the time", [
     el(
       "p",
       "",
-      `${capitalized(lag)} after this chord began, the listener heard it as ${readingInKey(before)}. Later music changed the hearing: once the whole piece is heard, the reading ranked first is ${readingInKey(segment.reading)}.`,
+      `${capitalized(lag)} after this chord began, the reading ranked first is ${readingInKey(before)}. The main line, one hearing of the whole piece, has ${readingInKey(segment.reading)}.`,
     ),
   ]);
 }

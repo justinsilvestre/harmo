@@ -9,7 +9,6 @@ import type { FoundNote, JointOffer, Reading, RuleFinding } from "../analysisDoc
  */
 export type Source =
   | { kind: "finding"; offer: number; finding: number; following?: number }
-  | { kind: "revision"; revision: number; rule: number }
   | { kind: "keyChange"; index: number }
   | { kind: "cadence"; index: number }
   | { kind: "order"; offer: number; comparison: string }

@@ -334,7 +334,7 @@ test("says what the chords heard are in each key by their pull to the tonic", ()
     { notes: d7!, figure: "IV", place: "neutral" },
   ];
   expect(textsOf([keyed("C", -10, { chords: inC }), keyed("D", -20, { chords: inD })])).toContain(
-    "The chords heard here are E–G–B and D–F♯–A–C. In C major they are iii, whose fifth, B, is settled and hardly pulls to C, and V⁷/V, which pulls to another chord than the tonic; in D major they are ii and IV, which lack the leading tone.",
+    "The chords counted for the key are E–G–B and D–F♯–A–C. In C major they are iii, whose fifth, B, is settled and hardly pulls to C, and V⁷/V, which pulls to another chord than the tonic; in D major they are ii and IV, which lack the leading tone.",
   );
 });
 
@@ -345,7 +345,7 @@ test("says that a minor key's major tonic triad is its tonic with the third rais
   expect(
     textsOf([keyed("a", -10, { chords: minor }), keyed("A", -11, { chords: major })]),
   ).toContain(
-    "The chord heard here is A–C♯–E. In A minor it is I, the tonic with its third raised, where the pull comes to rest; in A major it is I, where the pull comes to rest.",
+    "The chord counted for the key is A–C♯–E. In A minor it is I, the tonic with its third raised, where the pull comes to rest; in A major it is I, where the pull comes to rest.",
   );
 });
 

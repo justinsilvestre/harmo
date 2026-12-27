@@ -53,7 +53,7 @@ export function explanationView(
     el(
       "ol",
       "insp-dev-rows",
-      sources.map((group, index) => sourceRow(context, offers, group, index + 1, hindsight)),
+      sources.map((group, index) => sourceRow(context, offers, group, index + 1)),
     ),
   );
   return [...nodes, developer];
@@ -153,7 +153,6 @@ function tableView(table: NonNullable<ExplanationSection["table"]>): HTMLElement
 
 /** Groups the findings of one rule in one reading under one mark. */
 function markKey(offers: JointOffer[], source: Source): string {
-  if (source.kind === "revision") return `revision ${source.revision} ${source.rule}`;
   if (source.kind !== "finding") return JSON.stringify(source);
   return `${source.offer} ${source.following ?? ""} ${findingOf(offers, source).rule}`;
 }
@@ -175,7 +174,6 @@ function sourceRow(
   offers: JointOffer[],
   group: Source[],
   mark: number,
-  hindsight?: Omit<Hindsight, "place">,
 ): HTMLElement {
   const document: AnalysisDocument = context.document;
   const row = (children: (Node | string | null)[]) =>
@@ -194,21 +192,6 @@ function sourceRow(
       location ? el("p", "insp-note", `code: ${location}`) : null,
       ...findings.map((finding) =>
         el("p", "insp-note", `${finding.kind} · ${findingWords(context, finding)}`),
-      ),
-    ]);
-  }
-  if (source.kind === "revision") {
-    const revision = hindsight?.segment.revisions?.[source.revision];
-    const share = revision?.rules[source.rule];
-    const what = `change of hearing at ${revision?.measure}: ${revision?.from.figure} in ${revision?.from.key} to ${revision?.to.figure} in ${revision?.to.key}`;
-    if (!share) return row([el("b", "", what)]);
-    return row([
-      ruleDetails(context.catalog, share.rule, [ruleName(share.rule), ` in the ${what}`]),
-      ...[
-        ...share.to.map((f) => ["new", f] as const),
-        ...share.from.map((f) => ["old", f] as const),
-      ].map(([side, finding]) =>
-        el("p", "insp-note", `${side} · ${finding.kind} · ${findingWords(context, finding)}`),
       ),
     ]);
   }

@@ -83,6 +83,8 @@ impl Place {
 pub struct ChordInKey {
     /// Its notes, from the root.
     pub notes: Vec<String>,
+    /// The slice at which it begins, which may come after the moment.
+    pub slice: usize,
     /// Its Roman numeral, in root position; none where it is foreign to the key.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub figure: Option<String>,
@@ -324,6 +326,7 @@ pub fn in_key(heard: &HeardChord, key: Key) -> ChordInKey {
     if heard.raised_until.is_some() && key.mode == Mode::Minor && root == pitch_class(key.tonic) {
         return ChordInKey {
             notes: chord.members().map(tpc_name).collect(),
+            slice: heard.slice,
             figure: Some(Label::new(key, None, chord, chord.root).figure()),
             place: "raised_tonic",
             leading_tone: None,
@@ -336,6 +339,7 @@ pub fn in_key(heard: &HeardChord, key: Key) -> ChordInKey {
     let member = chord.members().position(|note| pitch_class(note) == leading).filter(|_| is_own);
     ChordInKey {
         notes: chord.members().map(tpc_name).collect(),
+        slice: heard.slice,
         figure: figure(chord, key),
         place: match place {
             Place::Tonic => "tonic",

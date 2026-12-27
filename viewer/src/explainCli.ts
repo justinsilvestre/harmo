@@ -3,13 +3,7 @@
 // explanation as the whole-piece inspector gives it. With `sources` it adds, after
 // each sentence, the rules and the citations it is written from; with `code`, where in the source those
 // rules are registered and the search's own decisions that shaped what is offered there.
-import type {
-  AnalysisDocument,
-  JointOffer,
-  Reading,
-  Revision,
-  RuleFinding,
-} from "./analysisDocument";
+import type { AnalysisDocument, JointOffer, Reading, RuleFinding } from "./analysisDocument";
 import { catalogOf } from "./catalog";
 import { explanation } from "./wording/explanation";
 import { preferredSection } from "./wording/preferredWords";
@@ -22,17 +16,16 @@ interface Decision {
   code: string;
 }
 
-/** The moment explained: the slice that holds it, the readings offered for it and how its hearing changed later. */
+/** The moment explained: the slice that holds it and the readings offered for it. */
 interface Moment {
   slice: number;
   time: number;
   offered: { joint: JointOffer[] };
-  revisions: Revision[];
 }
 
 interface Request {
   document: AnalysisDocument;
-  /** The span ranked first at the end that holds the moment. */
+  /** The span of the main line that holds the moment. */
   segment: number;
   moment: Moment;
   reading: string | null;
@@ -59,7 +52,7 @@ interface RankedReading {
 function main(request: Request): string[] {
   const { document, moment } = request;
   const { unoffered } = request;
-  const segment = { ...document.segments[request.segment]!, revisions: moment.revisions };
+  const segment = document.segments[request.segment]!;
   const offered = moment.offered.joint;
   const offers = offered;
   const named = (offer: (typeof offers)[number]) =>
@@ -96,7 +89,7 @@ function main(request: Request): string[] {
   const name = request.reading ?? `${segment.reading.figure} in ${segment.reading.key}`;
   const why = unoffered ? unofferedSection(unoffered) : null;
   const explained = offers[inspected]
-    ? explanation(input, { document, segment, place: (time) => place(time) })
+    ? explanation(input, { document, segment, time: moment.time, place: (time) => place(time) })
     : [offeredSection(offered), preferredSection(input)].filter((section) => section !== null);
   const sections: ExplanationSection[] = why ? [why, ...explained] : explained;
   const heading = unoffered
@@ -115,8 +108,6 @@ function main(request: Request): string[] {
           : offer.following![source.following]!.findings;
       return findings[source.finding]?.rule;
     }
-    if (source.kind === "revision")
-      return segment.revisions?.[source.revision]?.rules[source.rule]?.rule;
     if (source.kind === "memory") return source.memory;
     if (source.kind === "order") return source.comparison;
     return undefined;

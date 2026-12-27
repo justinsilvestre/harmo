@@ -248,6 +248,8 @@ export interface Preference {
 export interface ChordInKey {
   /** Its notes, from the root. */
   notes: string[];
+  /** The slice at which it begins, which may come after the moment. */
+  slice?: number;
   /** Its Roman numeral, in root position; none where it is foreign to the key. */
   figure?: string;
   /** The tonic triad; a chord whose leading tone is unsettled and pulls to the tonic; one without the leading tone; one

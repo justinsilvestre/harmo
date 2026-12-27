@@ -1,14 +1,12 @@
 //! What `explain` reads at the moment it is asked about: the readings offered for the slice that holds the
-//! moment, and how the hearing of that slice changed later. Why a reading is not offered there is for the trace to say
+//! moment. Why a reading is not offered there is for the trace to say
 //! (`explain::trace`).
 
 use crate::analyze::ScoreSearch;
-use harmo::engine::path::SegmentReading;
 use harmo::heard::Heard;
 use harmo::offers::config::OfferConfig;
 use harmo::output::analysis::ReadingOutput;
 use harmo::output::offers::{JointOfferOutput, OfferContext, OffersOutput, offers_output};
-use harmo::output::revision::{RevisionContext, RevisionOutput, revisions_output};
 use harmo::score::model::Score;
 use serde::Serialize;
 
@@ -19,13 +17,12 @@ pub struct RankedReading {
     pub rank: usize,
 }
 
-/// The readings offered at the moment's slice and how the hearing of that slice changed afterwards.
+/// The readings offered at the moment's slice.
 #[derive(Serialize)]
 pub struct MomentOutput {
     pub slice: usize,
     pub time: f64,
     pub offered: OffersOutput,
-    pub revisions: Vec<RevisionOutput>,
 }
 
 /// What reading the moment's readings are read from.
@@ -37,18 +34,11 @@ pub struct Moment<'a> {
 }
 
 impl Moment<'_> {
-    /// Returns the readings offered for the moment's slice, and how the hearing of the slice came round to
-    /// the reading of `segment`, the span ranked first at the end that holds it.
-    pub fn output(&self, segment: &SegmentReading) -> MomentOutput {
+    /// Returns the readings offered for the moment's slice.
+    pub fn output(&self) -> MomentOutput {
         let heard = self.heard();
         let offered = offers_output(&self.offer_context(&heard));
-        let from_moment = SegmentReading {
-            slices: (self.at, segment.slices.1),
-            start: self.search.slices[self.at].start,
-            ..segment.clone()
-        };
-        let revisions = revisions_output(&self.revision_context(), &from_moment, offered.beam_slice);
-        MomentOutput { slice: self.at, time: from_moment.start, offered, revisions }
+        MomentOutput { slice: self.at, time: self.search.slices[self.at].start, offered }
     }
 
     /// The readings offered from the states held `lag` quarter notes after the moment, each with its rank.
@@ -74,15 +64,5 @@ impl Moment<'_> {
     fn offer_context<'b>(&'b self, heard: &'b Heard<'b>) -> OfferContext<'b> {
         let search = self.search;
         OfferContext { heard, score: self.score, rules: &search.rules, config: &search.config.offers }
-    }
-
-    fn revision_context(&self) -> RevisionContext<'_> {
-        let search = self.search;
-        RevisionContext {
-            score: self.score,
-            slices: &search.slices,
-            analysis: &search.analysis,
-            rules: &search.rules,
-        }
     }
 }

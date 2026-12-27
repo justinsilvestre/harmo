@@ -74,7 +74,7 @@ pub fn run(args: &Args) -> Result<(), String> {
     let (segment, held) = covering_segment(&search, (&score, &mut document), at)
         .ok_or_else(|| format!("no reading covers {place}: the score sounds no notes there"))?;
     let moment = Moment { search: &search, score: &score, at };
-    let moment_output = moment.output(&held);
+    let moment_output = moment.output();
     let first_offered =
         |offer: &JointOfferOutput| format!("{} in {}", offer.reading.figure, offer.reading.key);
     let written = |name: &String| as_written(&as_figure_in_key(name), held.label, &search);
@@ -143,8 +143,7 @@ pub fn run(args: &Args) -> Result<(), String> {
     Ok(())
 }
 
-/// Returns the span that holds slice `at` and its place among the document's spans: the span of the reading ranked
-/// first at the end, or, where that interpretation began after the moment, as the engine's may after every
+/// Returns the span that holds slice `at` and its place among the document's spans: the span of the main line, or, where that interpretation began after the moment, as the engine's may after every
 /// interpretation held was ruled out, the span of the first interpretation held after the moment's slice, added to the
 /// document.
 fn covering_segment(

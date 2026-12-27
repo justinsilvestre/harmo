@@ -61,7 +61,7 @@ Where several relations hold, the one of the best nature decides: notation, then
 Runs record the scheme they were judged by as the setting `verdict_scheme`. The present scheme is 11. Scheme 8 brought in the judging of each reading offered with every way in which the hypotheses it is offered from went on after the moment ([below](#offered-in-context)); scheme 9 the conditions on a [tonicization against a modulation](#tonicization-against-modulation), that a brief chord or a cadential six-four sounds at the moment where a reading labels it, and every history that came to a hypothesis, not only the one the search stored; scheme 10 that a seventh added sounds within the expert's chord; scheme 11 the conditions on [a seventh added](#seventh-heard) and on [the dominant against the leading-tone chord](#dominant-against-leading-tone), and no longer counts another chord that fits a bare line. `bench --compare` refuses to mix runs judged by different schemes.
 
 Where a piece has two experts, the better verdict counts. Shares are of frames. They are given for:
-- **the reading ranked first at the end,** once the whole piece is heard;
+- **the reading ranked first at the end,** which is the [main line](commands.md): that of the first interpretation held once the whole piece is heard;
 - **the reading ranked first at the time,** the first reading offered two quarter notes after the moment, for information only;
 - **the readings offered,** judged at the end of the piece, and again two bars after each moment as a second check ([below](#judging-points)). Two figures come from them: the **best offered**, the best verdict among them at each moment, and the **alternatives**, every reading offered after the first with its own verdict. They are read beside the mean number of readings offered, since offering more makes the best offered easier.
 
@@ -71,7 +71,7 @@ Where a piece has two experts, the better verdict counts. Shares are of frames. 
 
 One bench run gives both. In what follows, "the readings offered" are those at the end of the piece unless another point is named.
 
-"Ranked first" means first in the engine's order: at the time, the first of the readings offered as the comparisons order them, which may share its rank with others; at the end, the first state held, whose order expresses no preference ([design](design/listener-state.md#what-the-model-leaves-unranked)).
+"Ranked first" means first in the engine's order: at the time, the first of the readings offered as the comparisons order them, which may share its rank with others; at the end, only the first state held, whose order expresses no preference, so that it is often not first among the readings offered ([design](design/listener-state.md#what-the-model-leaves-unranked)).
 
 <a id="order-figures"></a>**The order of the readings offered.** The readings offered at a moment are ranked by the comparisons; readings that no comparison tells apart share a rank, and the search's order within a rank expresses no preference ([design](design/listener-state.md#the-order-of-the-readings-offered)). The order figures judge how soon a good reading comes, in the ranks at the judging point. Moments whose notes state no chord ([below](#thin-textures)) are left out, as in figure 1 of the checks. Each run records, for each moment, the rank of each reading, from the same code that ranks them (`harmo::offers::order::tied_groups`).
 

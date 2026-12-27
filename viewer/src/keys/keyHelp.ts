@@ -14,7 +14,7 @@ const PLAYHEAD: KeyHelpGroup = {
   lines: [
     { keys: ["←", "→"], does: "Back or on by one change in the notes" },
     { keys: ["B", "b"], does: "Back or on by a beat" },
-    { keys: [",", "."], does: "Back or on by a chord of the reading ranked first at the end" },
+    { keys: [",", "."], does: "Back or on by a chord of the main line" },
     { keys: ["Shift ←", "Shift →"], does: "Back or on by a bar" },
     { keys: ["C", "c"], does: "To the cadence before or after" },
     { keys: ["P", "p"], does: "To the phrase ending before or after" },
