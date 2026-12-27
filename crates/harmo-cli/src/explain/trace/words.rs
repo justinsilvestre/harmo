@@ -1,13 +1,10 @@
 //! How the trace writes places, notes, chords, keys, readings and the conditions it cites.
 
+use harmo::conditions::{Basis, Condition};
 use harmo::engine::model::Category;
-use harmo::engine::search::listener::trace::conditions::{Basis, Condition};
-use harmo::engine::search::listener::trace::{Culprit, Record};
-use harmo::offers::offered::left_behind::LeftBehind;
 use harmo::output::analysis::reading_output;
 use harmo::pitch::{Tpc, tpc_name};
-use harmo::rules::chord::condition::unresolved::NoKind;
-use harmo::rules::chord::nonchord_tone::{Motion, NonchordKind};
+use harmo::rules::chord::nonchord_tone::Motion;
 use harmo::score::model::Score;
 use harmo::score::slicing::{Slice, SliceNote};
 use harmo::theory::chord::{Chord, Quality};
@@ -19,10 +16,6 @@ use harmo::theory::label::Label;
 pub struct Music<'a> {
     pub score: &'a Score,
     pub slices: &'a [Slice],
-    /// The readings offered for the moment traced, where the trace has them.
-    pub offered: &'a [Label],
-    /// The records of the reading's chord in other keys, where the trace has them.
-    pub elsewhere: &'a [Record],
 }
 
 impl Music<'_> {
@@ -35,21 +28,6 @@ impl Music<'_> {
         match beat.starts_with("beat ") {
             true => format!("m. {}, {beat}", measure.number),
             false => format!("{beat} in m. {}", measure.number),
-        }
-    }
-
-    /// Names a half note, the span the engine looks ahead from a chord, in the beats of the measure of a slice where
-    /// it is a whole number of them: "a beat" in 2/2, "two beats" in 4/4; "a half note" otherwise.
-    pub fn half_note(&self, slice: usize) -> String {
-        let measure = &self.score.measures[self.slices[slice].measure];
-        let beats = 2.0 / harmo::score::meter::beat_length(measure);
-        match beats.round() as i64 {
-            _ if (beats - beats.round()).abs() > 1e-6 => "a half note".to_string(),
-            1 => "a beat".to_string(),
-            2 => "two beats".to_string(),
-            3 => "three beats".to_string(),
-            4 => "four beats".to_string(),
-            _ => "a half note".to_string(),
         }
     }
 
@@ -161,6 +139,24 @@ pub fn listed(names: &[String]) -> String {
     }
 }
 
+/// Joins names as "not A", "neither A nor B" or "neither A, B nor C".
+pub fn none_of(names: &[String]) -> String {
+    match names {
+        [] => String::new(),
+        [only] => format!("not {only}"),
+        [rest @ .., last] => format!("neither {} nor {last}", rest.join(", ")),
+    }
+}
+
+/// Joins the first `most` names as `listed` does, with how many more there are.
+pub fn listed_to(names: &[String], most: usize) -> String {
+    match names.len().saturating_sub(most) {
+        0 => listed(names),
+        1 => format!("{} and one more", names[..most].join(", ")),
+        more => format!("{} and {more} more", names[..most].join(", ")),
+    }
+}
+
 /// Joins names as "A", "A or B" or "A, B or C".
 pub fn listed_or(names: &[String]) -> String {
     match names {
@@ -191,14 +187,6 @@ pub fn pitch_against(tpc: Tpc, key: Key) -> String {
 /// Names a key: "C major", "F♯ minor".
 pub fn key(key: Key) -> String {
     key.in_words()
-}
-
-/// Says why a reading in a key left behind is withheld.
-pub fn left_behind(LeftBehind { key: left, cadence }: &LeftBehind) -> String {
-    let (left, cadence) = (key(*left), key(*cadence));
-    format!(
-        "the music has gone on in {cadence} since its cadence, and neither {left}'s own dominant nor its tonic shows {left} again"
-    )
 }
 
 /// Names a chord: "the D major triad", "the G dominant seventh chord".
@@ -261,16 +249,10 @@ pub fn reading_over_bass(label: &Label) -> String {
     format!("{}, over {}", reading(label), pitch(label.bass()))
 }
 
-/// Writes a condition's rule and source in parentheses: "(the opening-key rule; Temperley 2001, p. 169)", or, for a rule
-/// stated as a sentence, "(rule: “a cadence confirms a new key”; Caplin p. 62)".
+/// Writes a condition's source in parentheses, "(KPA p. 224)", or nothing where the design gives none, with its decision and place in the code, which `show_code` leaves
+/// out unless they are asked for.
 pub fn cited(condition: &Condition) -> String {
-    let source = condition.source.unwrap_or("no page in the design");
-    // A rule stated as a sentence is quoted, so that it reads as the rule's name and not as part of the clause.
-    match condition.name.strip_prefix("the rule that ") {
-        _ if condition.name.is_empty() => format!("({source})"),
-        Some(rule) => format!("(rule: \u{201c}{rule}\u{201d}; {source})"),
-        None => format!("({}; {source})", condition.name),
-    }
+    format!("({}{})", condition.source.unwrap_or(""), code(condition))
 }
 
 /// Writes a condition's rule and source to stand by themselves: "a cadence confirms a new key (Caplin p. 62)".
@@ -280,14 +262,14 @@ pub fn cited_apart(condition: &Condition) -> String {
     format!("{rule}{source}")
 }
 
-/// The condition cited by its source alone, for a sentence that already says what its rule requires.
-pub fn stated(condition: Condition) -> Condition {
-    Condition { name: "", ..condition }
+/// Writes a sentence with a capital.
+pub fn capitalized(sentence: &str) -> String {
+    let mut chars = sentence.chars();
+    chars.next().map_or(String::new(), |first| first.to_uppercase().chain(chars).collect())
 }
 
-/// Writes where a condition stands in the design and the code, for the end of a line: " · decision 4 ·
-/// listener::opening". `show_code` keeps only this part of a line, and only under `--code`.
-pub fn code(condition: &Condition) -> String {
+/// Writes where a condition stands in the design and the code: " · decision 4 · listener::opening".
+fn code(condition: &Condition) -> String {
     match condition.basis {
         Basis::Decision(n) => format!(" · decision {n} · {}", condition.code),
         Basis::Principle(n) => format!(" · principle {n} · {}", condition.code),
@@ -295,23 +277,15 @@ pub fn code(condition: &Condition) -> String {
     }
 }
 
-/// A line as printed: with its decisions and code locations under `--code`, without them otherwise.
-pub fn show_code(line: &str, code: bool) -> &str {
-    match (code, line.find(" · ")) {
-        (false, Some(at)) => &line[..at],
-        _ => line,
+/// A line as printed: with the decision and code of each citation where `code` asks for them, without them otherwise.
+pub fn show_code(line: &str, code: bool) -> String {
+    if code {
+        return line.to_string();
     }
-}
-
-/// Writes a sentence whose condition a reader does not need, the condition's citation going with its decision and code,
-/// shown only under `--code`.
-pub fn quiet(sentence: &str, condition: &Condition) -> String {
-    format!("{}.{}", sentence.trim_end_matches('.'), code(condition))
-}
-
-/// Writes a sentence with its condition: the sentence and the condition's citation, then its decision and code.
-pub fn line(sentence: &str, condition: &Condition) -> String {
-    format!("{} {}.{}", sentence.trim_end_matches('.'), cited(condition), code(condition))
+    let mut parts = line.split(" · ");
+    let first = parts.next().unwrap_or("").to_string();
+    let shown = parts.fold(first, |shown, part| shown + part.find(')').map_or("", |end| &part[end..]));
+    shown.replace(" ()", "")
 }
 
 /// Names how a line moves to or from a note: "by step up", "by leap down", "after a rest".
@@ -324,25 +298,6 @@ pub fn motion(motion: Motion, approach: bool) -> String {
         Motion::Silence if approach => "after a rest".to_string(),
         Motion::Silence => "into a rest".to_string(),
         Motion::Beyond => "not yet heard leaving".to_string(),
-    }
-}
-
-/// Names a kind of nonchord tone: "passing tone".
-pub fn nonchord_kind(kind: NonchordKind) -> &'static str {
-    match kind {
-        NonchordKind::PassingTone => "passing tone",
-        NonchordKind::NeighboringTone => "neighbor tone",
-        NonchordKind::Suspension => "suspension",
-        NonchordKind::EmbellishedSuspension => "embellished suspension",
-        NonchordKind::Retardation => "retardation",
-        NonchordKind::Appoggiatura => "appoggiatura",
-        NonchordKind::EscapeTone => "escape tone",
-        NonchordKind::IncompleteNeighbor => "incomplete neighbor",
-        NonchordKind::NeighborGroup => "neighbor group",
-        NonchordKind::Anticipation => "anticipation",
-        NonchordKind::PedalPoint => "pedal point",
-        #[allow(unreachable_patterns)]
-        _ => "nonchord tone",
     }
 }
 
@@ -366,39 +321,6 @@ impl Music<'_> {
             Some(i) if i + 1 == notes.len() && notes.len() > 1 => format!("in the top voice ({part})"),
             Some(_) if notes.len() > 1 => format!("in an inner voice ({part})"),
             _ => format!("in {part}"),
-        }
-    }
-
-    /// Describes the note that ruled a chord out: which note, where, how its line moves, and why that fits no kind.
-    pub fn culprit(&self, culprit: &Culprit) -> String {
-        let note = format!(
-            "the {} struck at {}, {}",
-            pitch(culprit.note.tpc),
-            self.place(culprit.onset),
-            self.voice(culprit.onset, &culprit.note)
-        );
-        let moves = format!(
-            "approached {} and left {}",
-            motion(culprit.approach, true),
-            motion(culprit.departure, false)
-        );
-        match culprit.why {
-            NoKind::Leaving => format!("{note}, {moves}: no kind of nonchord tone moves so"),
-            NoKind::StopsAtRest => {
-                format!("{note}, stops where every voice rests, with no chord tone to move to")
-            }
-            NoKind::EntersFromRest => {
-                format!("{note}, enters after every voice has rested, with no chord tone before it")
-            }
-            NoKind::PedalLeft => format!(
-                "{note}, was held from a chord it belonged to, as a pedal point is, but its line leaves it before any \
-                 chord agrees with it again, and a pedal point ends as a chord tone (KPA p. 210)"
-            ),
-            NoKind::AnticipationMovedOn => {
-                format!(
-                    "{note}, {moves}, was taken as an anticipation, but moves on before the chord changes"
-                )
-            }
         }
     }
 }

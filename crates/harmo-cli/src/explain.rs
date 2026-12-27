@@ -90,8 +90,8 @@ pub fn run(args: &Args) -> Result<(), String> {
         None => offer.reading == *heard_first,
     });
     // One trace says both why the reading is not offered and the steps to it, so that the two cannot differ.
-    let trace = (args.has("trace") || !is_offered)
-        .then(|| Trace::of(args, (&score, &search), at, (&names, held.label)));
+    let trace =
+        (args.has("trace") || !is_offered).then(|| Trace::of((&score, &search), at, (&names, held.label)));
     let request = Request {
         document: &document,
         segment,
@@ -137,7 +137,7 @@ pub fn run(args: &Args) -> Result<(), String> {
     }
     if let Some(trace) = trace {
         match args.has("trace") {
-            true => trace.print(args),
+            true => trace.print(args.has("code")),
             false => trace.print_sources(),
         }
     }

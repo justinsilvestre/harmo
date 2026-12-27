@@ -142,9 +142,6 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
             holding.push(audit);
         }
         beam = commit(&mut layers, &pending.chord, held.kept);
-        if listener::trace::is_on() {
-            listener::trace::committed(&Moment { slices, index, layers: &layers }, &beam);
-        }
         if let Some(&first) = beam.first().filter(|_| !held.keys.is_empty()) {
             layers.key_memory.record_keys_now(first, held.keys);
         }

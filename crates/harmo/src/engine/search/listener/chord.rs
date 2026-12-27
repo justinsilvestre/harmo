@@ -7,7 +7,7 @@ use crate::engine::model::{ChordHypothesisId, ChordSegment, HeldBass};
 use crate::engine::moment::Moment;
 use crate::engine::search::pending::Pending;
 use crate::engine::search::segment_extension::held_bass_by_pitch_class;
-use crate::rules::chord::condition::{RuledBy, all_ruling, hear};
+use crate::rules::chord::condition::{RuledBy, hear};
 use crate::theory::chord::Chord;
 use std::collections::HashMap;
 
@@ -47,11 +47,12 @@ pub(crate) fn hear_segment(
     hear(&context_of(moment, segment), before)
 }
 
-/// Returns every reason for which the notes at the moment's slice rule the segment's chord out, for the trace.
+/// Returns every reason for which the notes at the moment's slice rule the segment's chord out.
+#[cfg(test)]
 pub(crate) fn all_ruling_segment(moment: &Moment, segment: &ChordSegment) -> Vec<RuledBy> {
     let is_opening = segment.start as usize == moment.index;
     let before = if is_opening { ChordListening::default() } else { segment.listening };
-    all_ruling(&context_of(moment, segment), before)
+    crate::rules::chord::condition::all_ruling(&context_of(moment, segment), before)
 }
 
 fn context_of<'a>(moment: &Moment<'a>, segment: &ChordSegment) -> ChordSliceContext<'a> {

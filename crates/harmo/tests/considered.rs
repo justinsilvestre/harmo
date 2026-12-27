@@ -1,9 +1,7 @@
 use crate::common::fixture_path;
-use harmo::considered::{Considered, Step, Stopped, considered};
-use harmo::engine::decision::Reason;
+use harmo::considered::{Considered, Step, considered};
 use harmo::engine::model::KeyHypothesisId;
 use harmo::engine::ruleset::{Overrides, RuleSet};
-use harmo::engine::search::listener::trace::{self, Fate, Record, Target};
 use harmo::engine::search::{Analysis, analyze};
 use harmo::heard::Heard;
 use harmo::offers::config::OfferConfig;
@@ -41,16 +39,6 @@ impl Searched {
 
     fn considered(&self, at: usize, asked: &[Label]) -> Vec<Considered> {
         considered(&self.heard(at), &self.rules, &self.config, asked)
-    }
-
-    /// The traces of the readings given at one moment, each in the same new search.
-    fn traced(&self, at: usize, readings: &[Label]) -> Vec<Record> {
-        let until = self.heard(at).last();
-        let targets: Vec<Target> =
-            readings.iter().map(|&reading| Target { reading, at, from: at, until }).collect();
-        trace::start(&targets);
-        analyze(&self.slices, &self.rules, &self.config.engine);
-        trace::finish()
     }
 }
 
@@ -121,39 +109,4 @@ fn recording_what_each_step_decides_changes_nothing_held() {
             .collect()
     };
     assert_eq!(held(&recorded.analysis), held(&plain));
-}
-
-/// The trace follows one reading in a search of its own. It finds a reading lost at the same slice, by the same rule.
-#[test]
-fn a_reading_that_does_not_survive_stops_where_its_trace_ends() {
-    each_moment(|searched, at| {
-        let rows = searched.considered(at, &[]);
-        let own: Vec<&Considered> = rows.iter().filter(|row| row.through.is_none()).collect();
-        let readings: Vec<Label> = own.iter().map(|row| row.reading).collect();
-        for (row, record) in own.iter().zip(searched.traced(at, &readings)) {
-            let held = |slice: usize| record.onward.iter().any(|o| o.slice == slice && o.states > 0);
-            let survives = row.stopped.as_ref().is_none_or(|stop| stop.step > Step::Survives);
-            assert_eq!(survives, held(record.target.until), "slice {at}: {row:?}");
-            let Some(stop) = row.stopped.as_ref().filter(|stop| stop.step == Step::Survives) else {
-                continue;
-            };
-            assert!(!held(stop.slice) && (stop.slice == at || held(stop.slice - 1)), "slice {at}: {row:?}");
-            let Stopped::Dropped(why) = &stop.why else { panic!("slice {at}: {row:?}") };
-            let is_told = record.fates_at(stop.slice).any(|fate| rule_of(fate.fate) == Some(why.rule()));
-            assert!(is_told, "slice {at}: {row:?}");
-        }
-    });
-}
-
-/// The name of the rule behind a fate that drops an interpretation.
-fn rule_of(fate: Fate) -> Option<&'static str> {
-    match fate {
-        Fate::Ruled(ruled) => Some(ruled.name()),
-        Fate::OpeningScale => Some("opening.scale"),
-        Fate::OpeningSettled => Some("opening.settled"),
-        Fate::OpeningKeyLacks => Some("key.opening_lacks"),
-        Fate::KeyOutOfPlay => Some("key.in_play"),
-        Fate::PivotUnborne => Some("key.pivot_unborne"),
-        Fate::Held | Fate::Answer | Fate::Merged => None,
-    }
 }

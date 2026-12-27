@@ -61,7 +61,7 @@ impl Verdict {
     }
 }
 
-/// Why a note outside the chord fits no kind of nonchord tone, as `harmo explain --trace` tells it.
+/// Why a note outside the chord fits no kind of nonchord tone, for a trace.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum NoKind {
     /// Its line approaches and leaves it in a way no kind has.
@@ -87,6 +87,13 @@ pub struct NoteOutside {
 impl NoteOutside {
     fn of(pending: &Unresolved, why: NoKind) -> NoteOutside {
         NoteOutside { onset: pending.onset as u32, note: pending.note as u32, why }
+    }
+
+    /// The note's line, as the listener had heard it at slice `index`.
+    pub fn line(&self, slices: &[Slice], index: usize) -> NoteLine {
+        let onset = self.onset as usize;
+        let note = slices[onset].notes[self.note as usize];
+        NoteLine::heard_by_listener(slices, onset, &note, slices[index].start + LOOK_AHEAD)
     }
 }
 

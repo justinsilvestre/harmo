@@ -56,6 +56,8 @@ pub enum Part {
     KeysBehind,
 }
 
+impl std::error::Error for Differs {}
+
 impl std::fmt::Display for Differs {
     fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
         let Differs { slice, what, hypothesis } = self;

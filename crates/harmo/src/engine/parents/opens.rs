@@ -193,7 +193,8 @@ impl Exits {
     }
 
     /// Returns every reason that keeps a new reading from opening after an exit, in the order in which `opens_after`
-    /// tests for them, for the trace.
+    /// tests for them.
+    #[cfg(test)]
     pub fn stops(
         &self,
         position: usize,

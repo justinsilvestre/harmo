@@ -3,8 +3,9 @@
 //! score.
 
 use super::beside::BesideMoment;
-use super::words::{self, Told};
+use super::words;
 use crate::explain::trace::words::{Music, cited_apart};
+use crate::reasons::Told;
 use harmo::considered::{Considered, Passed, Step};
 use harmo::heard::Heard;
 use harmo::output::offers::PreferredOutput;

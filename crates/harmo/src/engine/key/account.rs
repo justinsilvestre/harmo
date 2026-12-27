@@ -105,6 +105,8 @@ pub struct Differs {
     pub hypothesis: KeyHypothesisId,
 }
 
+impl std::error::Error for Differs {}
+
 impl std::fmt::Display for Differs {
     fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
         let Differs { slice, hypothesis } = self;
@@ -449,11 +451,6 @@ impl<'a> KeyAccounts<'a> {
             SettledWith::OpeningTonic => (None, By::SettledAsOpeningTonic),
         };
         KeyEvent { at, key, held: key, heard, by }
-    }
-
-    /// The events by which signs settled the opening reading for every history, up to a slice.
-    pub fn settled_by(&self, slice: usize) -> Vec<KeyEvent> {
-        self.layers.keys_heard[slice].by_all.settled.iter().map(|settled| self.settling(settled)).collect()
     }
 
     fn is_settled(&self, at: usize, key: Key) -> bool {

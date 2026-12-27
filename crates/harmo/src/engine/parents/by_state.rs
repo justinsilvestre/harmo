@@ -10,9 +10,9 @@ use crate::engine::moment::Moment;
 use crate::engine::parents::opens::OpenExits;
 use crate::engine::search::Config;
 use crate::engine::search::exits::{Exits, KeyExit, Predecessor};
+use crate::engine::search::listener::fires;
 use crate::engine::search::listener::keys::pivot_pending;
 use crate::engine::search::listener::state::{ListenerState, state_of};
-use crate::engine::search::listener::{fires, trace};
 use crate::engine::search::proposals::Opening;
 use crate::engine::search::segment_extension::{held_bass_by_pitch_class, held_bass_into_another_chord};
 use crate::memory::key::play::{KeyPlay, KeysNow};
@@ -123,7 +123,7 @@ impl Exits {
         let mut groups: Vec<Vec<usize>> = Vec::new();
         let mut by_state: FastHashMap<MergedBy, usize> = FastHashMap::default();
         let mut found = self.states_found.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
-        if trace::is_on() || fires::is_on() {
+        if fires::is_on() {
             // What brings a key in is told for each opening.
             found.clear();
         }

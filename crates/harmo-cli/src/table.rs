@@ -64,7 +64,7 @@ pub fn tables(
     moments: &[usize],
     (asked, beside, all): (&[Label], &Beside, bool),
 ) -> TableOutput {
-    let music = Music { score, slices: &search.slices, offered: &[], elsewhere: &[] };
+    let music = Music { score, slices: &search.slices };
     let lag = config.offer_lag;
     let moment = |&at: &usize| {
         let heard = Heard::at(&search.analysis, &search.slices, at, lag);

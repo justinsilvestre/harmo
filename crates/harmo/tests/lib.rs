@@ -3,6 +3,7 @@
 mod account;
 mod analyze;
 mod common;
+mod conditions;
 mod considered;
 mod engine;
 mod memory;

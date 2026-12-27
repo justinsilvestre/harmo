@@ -24,7 +24,6 @@ pub mod order;
 pub mod reading;
 pub mod rehear;
 pub mod state;
-pub mod trace;
 pub mod watch;
 
 use crate::engine::decision::Kept;
@@ -63,13 +62,10 @@ pub fn hold(
         opening::sign_heard(pending, &mut memories, h)
     });
     let mut opening = tests.rule_out(stated);
-    trace::dropped(pending, moment, &opening.left_out, |stated| tests.all_dropping(stated));
-    trace::opening_out(moment, &opening.left_out);
     watch::dropped(pending, moment, opening.left_out.iter().map(|(s, _)| (&s.0, "opening key".into())));
     let mut ruled = opening::RuledOut::by_opening(&opening.left_out, tests.set_aside);
     keys_heard.give_up(opening.kept.as_mut_slice(), at);
     let by_key = keys::rule_out(pending, opening.kept, moment);
-    trace::dropped(pending, moment, &by_key.left_out, |stated| keys::all_dropping(pending, moment, stated));
     watch::dropped(pending, moment, by_key.left_out.iter().map(|(s, _)| (&s.0, "key out of play".into())));
     ruled.by_key = by_key.left_out.len();
     let mut stated = by_key.kept;
@@ -83,14 +79,13 @@ pub fn hold(
     if let Some(record) = record.as_mut() {
         record.record_stated(pending, &stated, (proposed, ruled));
     }
-    let (mut held, merged) = merge::by_state(pending, &stated, (order, moment.index));
+    let mut held = merge::by_state(pending, &stated, (order, moment.index));
     let every: Vec<&merge::Held> = held.iter().map(|(h, _)| h).collect();
     let again = begin_census::count_again(pending, moment, &stated, &every);
-    if watch::is_on() || trace::is_on() {
+    if watch::is_on() {
         watch_merge(pending, moment, &stated, &every);
     }
     held.as_mut_slice().sort_by_key(|(_, why)| *why != Stands::ForState);
-    trace::held((pending, &mut memories), moment, &stated, (&held, &merged));
     if let Some(record) = record {
         record.record_held(&held);
     }

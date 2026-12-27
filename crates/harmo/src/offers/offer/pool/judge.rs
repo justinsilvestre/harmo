@@ -5,7 +5,6 @@ use super::{Basses, key_in_play, tonic_pedal};
 use crate::engine::decision::fails;
 use crate::engine::fast_hash::FastHashMap;
 use crate::engine::model::KeyHypothesisId;
-use crate::engine::search::listener::trace;
 use crate::heard::Heard;
 use crate::offers::evidence::notes::{BassHeard, Lacking, MomentNotes};
 use crate::offers::offer::common_chord::named_in;
@@ -35,8 +34,6 @@ pub struct Reading {
 pub struct Judged {
     pub reading: Reading,
     pub outcomes: Vec<Outcome>,
-    /// While a trace is recorded, each test that no span passes (`tests_failed`).
-    pub failed: Vec<LeftOut>,
 }
 
 #[derive(Clone, Copy)]
@@ -135,7 +132,6 @@ pub fn judge(heard: &Heard, mut entries: Vec<Reading>) -> Vec<Judged> {
         false => (Vec::new(), borne),
     };
     let figure_notes = over_figure_notes(heard, &entries, &outcomes);
-    let before = trace::is_on().then(|| outcomes.clone());
     leave_out_over(&figure_notes, &mut outcomes);
     if outcomes.iter().any(|outcomes| any_stands(outcomes)) {
         offer_left_open((heard, &notes), (&entries, &unresolved), &strays, &mut outcomes);
@@ -144,34 +140,9 @@ pub fn judge(heard: &Heard, mut entries: Vec<Reading>) -> Vec<Judged> {
             |outcome: &&mut Outcome| !matches!(outcome, Err(LeftOut::KeyNotInPlay | LeftOut::LetGo(_)));
         outcomes.iter_mut().flatten().filter(in_play).for_each(|out| *out = Ok(Offered::NoneBorneOut));
     }
-    let mut failed: Vec<Vec<LeftOut>> = vec![Vec::new(); entries.len()];
-    if let Some(before) = before {
-        for (index, ((failed, reading), strays)) in failed.iter_mut().zip(&entries).zip(&strays).enumerate() {
-            let figure_note = match any_stands(&before[index]) {
-                true => figure_notes[index],
-                false => figure_note_if_it_stood(heard, &entries, &before, index),
-            };
-            let strays = if strays_tell { &strays[..] } else { &[None] };
-            *failed = tests_failed([
-                &mut reading.spans.iter().map(|span| key_heard(reading, span).err()),
-                &mut reading.spans.iter().map(|span| bear_out(reading, span).err()),
-                &mut reading.spans.iter().zip(let_go_of(index)).map(|(_, let_go)| has_let_go(let_go).err()),
-                &mut strays.iter().map(|stray| stray.map(LeftOut::KeptOut)),
-                &mut std::iter::once(figure_note.map(LeftOut::KeptOut)),
-            ]);
-        }
-    }
-    let judged = entries.into_iter().zip(outcomes).zip(failed);
-    let judged = judged.map(|((reading, outcomes), failed)| Judged { reading, outcomes, failed });
+    let judged = entries.into_iter().zip(outcomes);
+    let judged = judged.map(|(reading, outcomes)| Judged { reading, outcomes });
     judged.chain(named).collect()
-}
-
-/// Returns, for each test, given what it finds over each span of a reading, why the reading fails it, where every span does.
-fn tests_failed(tests: [&mut dyn Iterator<Item = Option<LeftOut>>; LeftOut::TESTS + 1]) -> Vec<LeftOut> {
-    let failed = |test: &mut dyn Iterator<Item = Option<LeftOut>>| {
-        test.collect::<Option<Vec<LeftOut>>>()?.first().copied()
-    };
-    tests.into_iter().filter_map(failed).collect()
 }
 
 /// Returns what the seventh chord of each reading has let go of at the moment (`rules::chord::let_go`), for each of its spans.
@@ -286,7 +257,6 @@ fn named_at_moment(heard: &Heard, (hypothesis, label): (KeyHypothesisId, Label),
     Judged {
         reading: Reading { hypothesis, label, spans: vec![span], is_over_pedal: false, goes_on_from: None },
         outcomes: vec![Ok(Offered::InKeyHeld(stray))],
-        failed: Vec::new(),
     }
 }
 
@@ -359,22 +329,6 @@ fn figure_note(label: Label, basses: &Basses, standing: &[(Label, usize)]) -> Op
     standing.iter().any(is_led).then_some(Stray { onset, note, why: Why::FigureNote })
 }
 
-/// Returns, for the trace, the note of a broken chord that would keep a reading out if the tests before it did not: that
-/// which `over_figure_notes` finds where the reading stands beside those that do.
-fn figure_note_if_it_stood(
-    heard: &Heard,
-    entries: &[Reading],
-    outcomes: &[Vec<Outcome>],
-    index: usize,
-) -> Option<Stray> {
-    let as_standing = |(place, outcomes): (usize, &Vec<Outcome>)| match place == index {
-        true => vec![Ok(Offered::NoneBorneOut); outcomes.len()],
-        false => outcomes.clone(),
-    };
-    let standing: Vec<Vec<Outcome>> = outcomes.iter().enumerate().map(as_standing).collect();
-    over_figure_notes(heard, entries, &standing)[index]
-}
-
 /// Leaves out each reading that stands only over a note of a figure (`over_figure_notes`).
 fn leave_out_over(figure_notes: &[Option<Stray>], outcomes: &mut [Vec<Outcome>]) {
     for (outcomes, note) in outcomes.iter_mut().zip(figure_notes) {
@@ -430,13 +384,10 @@ mod tests {
     use crate::score::slicing::{Slice, slice_score};
     use std::path::Path;
 
-    /// Judges the readings of a moment with a trace on, so that every test each fails is given.
+    /// Judges the readings of a moment.
     fn judged(heard: &Heard) -> Vec<Judged> {
         let Some((states, futures)) = states_at_moment(heard) else { return vec![] };
-        trace::start(&[]);
-        let judged = judge(heard, readings_along(heard, &states, &futures));
-        trace::finish();
-        judged
+        judge(heard, readings_along(heard, &states, &futures))
     }
 
     fn searched(fixture: &str) -> (Vec<Slice>, Analysis) {
@@ -447,16 +398,9 @@ mod tests {
         (slices, analysis)
     }
 
-    /// Reports whether the switch let in another reading, which can keep out one that the reasons given of it alone did not.
-    fn lets_in_another((before, after): (&[Judged], &[Judged]), index: usize) -> bool {
-        let stands = |judged: &Judged| any_stands(&judged.outcomes);
-        let newly_stands = |(before, after): (&Judged, &Judged)| stands(after) && !stands(before);
-        before.iter().zip(after).enumerate().any(|(other, both)| other != index && newly_stands(both))
-    }
-
-    /// With the rule named switched off, each reading it left out is offered, or left out by another test it was said to fail.
+    /// With the rule named switched off, each reading it left out is offered, or left out by another rule.
     #[test]
-    fn a_reading_left_out_would_be_offered_but_for_the_rules_named() {
+    fn without_the_rule_named_a_reading_left_out_is_offered_or_left_out_by_another() {
         let mut rules_seen: Vec<&str> = Vec::new();
         for fixture in ["cadence.musicxml", "modulation.musicxml", "tonicization.musicxml"] {
             let (slices, analysis) = searched(fixture);
@@ -470,12 +414,7 @@ mod tests {
                         rules_seen.push(why.rule());
                     }
                     if let Some(Err(other)) = telling(&after[index].outcomes) {
-                        let is_told = before.failed.iter().any(|failed| failed.rule() == other.rule())
-                            || lets_in_another((&all, &after), index);
-                        assert!(
-                            is_told && other.rule() != why.rule(),
-                            "{why:?} then {other:?} in {fixture}, slice {at}"
-                        );
+                        assert_ne!(other.rule(), why.rule(), "{why:?} in {fixture}, slice {at}");
                     }
                 }
             }

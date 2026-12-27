@@ -6,7 +6,6 @@ use crate::engine::chord::listening::ChordListening;
 use crate::engine::decision::Decided;
 use crate::engine::layers::reasons::Began;
 use crate::engine::moment::Moment;
-use crate::engine::search::listener::chord::all_ruling_segment;
 use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
 use crate::rules::chord::condition::RuledBy;
 
@@ -56,14 +55,17 @@ pub fn hold_by_evidence(pending: &mut Pending, moment: &Moment, ruled: &[Option<
     decided
 }
 
-/// Returns every reason that drops a hypothesis by its chord, in the order in which `hold_by_evidence` tests for them,
-/// for the trace.
+/// Returns every reason that drops a hypothesis by its chord, in the order in which `hold_by_evidence` tests for them.
+#[cfg(test)]
 pub fn all_contradicting(
     pending: &Pending,
     moment: &Moment,
     hypothesis: &PendingKeyHypothesis,
 ) -> Vec<RuledBy> {
-    all_ruling_segment(moment, &pending.chord.get(hypothesis.reads).unit)
+    crate::engine::search::listener::chord::all_ruling_segment(
+        moment,
+        &pending.chord.get(hypothesis.reads).unit,
+    )
 }
 
 /// Has every hypothesis held go on with its chord through the moment's slice, where the notes fit no chord that
