@@ -219,8 +219,11 @@ async function inspect(page) {
   const opened = await after(page, ...toFirstReading, "Enter");
   // The readings are shown a little after their chords, so the playhead goes on by several chords.
   const followed = await after(page, ...Array(8).fill("."));
+  // At the end of a short piece the playhead stands at no slice and has no time.
   const hasFollowed = ({ selected, time }) =>
-    selected !== null && selected.start <= time && selected.start > opened.selected?.start;
+    selected !== null &&
+    selected.start <= (time ?? Infinity) &&
+    selected.start > opened.selected?.start;
   const cadence = await after(page, ...toFirstReading, "Enter", "c");
   const hasCadence = cadence.position > opened.position;
   const keyChange = await after(page, ...toFirstReading, "Enter", "k");
