@@ -105,7 +105,7 @@ pub fn hold(
     let held = held.with_reasons(|h, stands| (stated.as_slice()[h.stated].1, stands));
     let kept = held.map(|h| {
         keys.push(h.state.keys_now());
-        pasts.push(h.pasts);
+        pasts.push(merge::with_opening(pending, &h.hypothesis, h.pasts));
         h.hypothesis
     });
     Holding { kept, pasts, keys, states, by_opening: opening.left_out, by_key: by_key.left_out }

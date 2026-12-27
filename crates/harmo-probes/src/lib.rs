@@ -9,4 +9,5 @@ pub mod key_signs;
 pub mod layer_offers;
 pub mod lone;
 pub mod nonchord_tones;
+pub mod slices_again;
 pub mod texture_analysis;

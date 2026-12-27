@@ -4,6 +4,7 @@ use crate::engine::model::KeyHypothesisId;
 use crate::engine::moment::Moment;
 use crate::engine::ruleset::{Overrides, RuleSet};
 use crate::engine::search::continuations::{continuations, extend_chord_hypotheses};
+use crate::engine::search::decisions::SliceDecisions;
 use crate::engine::search::exits::Exits;
 use crate::engine::search::listener::rehear::ruled_out;
 use crate::engine::search::pending::Pending;
@@ -52,5 +53,5 @@ pub fn proposals(moment: &Moment, exits: &Exits, rules: &RuleSet) -> Proposals {
 /// Every interpretation proposed at the slice, before the tests of evidence.
 pub fn proposed(moment: &Moment, held: &[KeyHypothesisId], rules: &RuleSet) -> Pending {
     let (config, stopwatch) = (Config::default(), Stopwatch::start());
-    Search { rules, config: &config, stopwatch, audit: None, decisions: None }.step(moment, (held, &[]))
+    Search { rules, config: &config, stopwatch, audit: None }.step(moment, held, &mut None::<SliceDecisions>)
 }

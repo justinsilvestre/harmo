@@ -11,7 +11,7 @@ use crate::rules::grounds::ChordHeld;
 use crate::rules::key::given_up::KeysLeft;
 use crate::theory::key::Key;
 
-#[derive(Clone, Debug, Default)]
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct HeardByAll {
     /// The keys that signs have settled the opening reading on up to the slice, the home key first.
     pub settled: Vec<SettledForAll>,

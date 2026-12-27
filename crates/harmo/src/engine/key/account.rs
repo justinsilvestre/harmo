@@ -303,7 +303,7 @@ impl<'a> KeyAccounts<'a> {
         }
         let ways: Vec<Way> = before.into_iter().map(|from| self.way(id, from, at)).collect();
         let kept = self.keys(id);
-        let by_all = &self.layers.keys_by_all[at];
+        let by_all = &self.layers.keys_heard[at].by_all;
         let mut locals: Option<Locals> = None;
         for way in &ways {
             let (now, _) = &*way.heard;
@@ -418,7 +418,7 @@ impl<'a> KeyAccounts<'a> {
     /// The event by which every history came to hold the key established after the slice, where this one's own step does
     /// not give it.
     fn established_for_all(&self, way: &Way, at: usize) -> Option<KeyEvent> {
-        let HeardByAll { settled, left, .. } = &self.layers.keys_by_all[at];
+        let HeardByAll { settled, left, .. } = &self.layers.keys_heard[at].by_all;
         let own = way.heard.0.play;
         let given_up = left.iter().rev().find_map(|left| Some((left, left.stated(own.established)?)));
         if let Some((left, stated)) =
@@ -448,11 +448,11 @@ impl<'a> KeyAccounts<'a> {
 
     /// The events by which signs settled the opening reading for every history, up to a slice.
     pub fn settled_by(&self, slice: usize) -> Vec<KeyEvent> {
-        self.layers.keys_by_all[slice].settled.iter().map(|settled| self.settling(settled)).collect()
+        self.layers.keys_heard[slice].by_all.settled.iter().map(|settled| self.settling(settled)).collect()
     }
 
     fn is_settled(&self, at: usize, key: Key) -> bool {
-        self.layers.keys_by_all[at].settled.iter().any(|settled| settled.key == key)
+        self.layers.keys_heard[at].by_all.settled.iter().any(|settled| settled.key == key)
     }
 
     fn local_by(&self, way: &Way, at: usize, local: (Key, Tonicized)) -> Vec<From> {

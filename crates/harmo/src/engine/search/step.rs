@@ -11,12 +11,12 @@ use crate::engine::ruleset::RuleSet;
 use crate::engine::search::Config;
 use crate::engine::search::audit::{Outcome, SliceAudit, View};
 use crate::engine::search::continuations::{continuations, extend_chord_hypotheses};
-use crate::engine::search::decisions::SliceDecisions;
 use crate::engine::search::exits::{Exits, Predecessor};
 use crate::engine::search::listener::{trace, watch};
 use crate::engine::search::pending::Pending;
 use crate::engine::search::proposals::{Opening, Proposals, propose, propose_chords};
 use crate::engine::search::segment_extension::held_bass_after;
+use crate::engine::search::slice::Observer;
 use crate::engine::search::timing::{SearchPart, Stopwatch};
 use crate::theory::label::Label;
 use std::collections::HashMap;
@@ -30,33 +30,31 @@ pub struct Search<'a> {
     /// What became of everything proposed at the slice being searched, when it is recorded
     /// (`Config::record_holding`).
     pub audit: Option<SliceAudit>,
-    /// What each step decided at the slice being searched, when it is recorded (`Config::record_decisions`).
-    pub decisions: Option<SliceDecisions>,
 }
 
 impl Search<'_> {
     /// Proposes the hypotheses of one slice: every hypothesis held extended by the slice, and every new reading of
     /// the slice opened after the hypotheses it may open after.
-    /// The hypotheses `carried` carry other answers to the open questions of a state held, and are extended and
-    /// opened after as those held are (`search::listener::answers`).
+    /// Those that carry other answers to the open questions of a state are held as the others are
+    /// (`search::listener::answers`). Tells the observer what it decided of each new reading.
     pub fn step(
         &mut self,
         moment: &Moment,
-        (held, carried): (&[KeyHypothesisId], &[KeyHypothesisId]),
+        held: &[KeyHypothesisId],
+        observer: &mut impl Observer,
     ) -> Pending {
         let chords = propose_chords(moment, self.rules);
         self.stopwatch.lap(SearchPart::Chord);
-        let held: Vec<KeyHypothesisId> = held.iter().chain(carried).copied().collect();
-        let mut exits = self.exits(moment, &held);
+        let mut exits = self.exits(moment, held);
         let proposals = propose(chords, moment, self.rules, &exits.held_keys());
         self.stopwatch.lap(SearchPart::Key);
         if self.config.record_holding {
             self.audit = Some(SliceAudit::new(moment.index));
         }
-        self.decisions = self.config.record_decisions.then(|| SliceDecisions::of(&proposals));
-        let mut pending = self.extend(moment, &held);
+        let mut pending = self.extend(moment, held);
         exits.set_rehearing(&crate::engine::search::listener::rehear::ruled_out(&pending, moment));
-        self.open(&mut pending, moment, &proposals, &exits);
+        self.open(&mut pending, moment, (&proposals, &exits), observer);
+        observer.proposed(proposals, exits);
         pending
     }
 
@@ -143,7 +141,13 @@ impl Search<'_> {
     }
 
     /// Adds a hypothesis for each new reading after each hypothesis that it opens after.
-    fn open(&mut self, pending: &mut Pending, moment: &Moment, proposals: &Proposals, exits: &Exits) {
+    fn open(
+        &mut self,
+        pending: &mut Pending,
+        moment: &Moment,
+        (proposals, exits): (&Proposals, &Exits),
+        observer: &mut impl Observer,
+    ) {
         let mut audit = self.audit.take();
         let mut leads: Vec<(&Opening, Predecessor)> = Vec::new();
         for opening in &proposals.openings {
@@ -159,12 +163,10 @@ impl Search<'_> {
                     .collect();
                 watch::opening_merges(moment, &merges);
             }
-            if let Some(decisions) = self.decisions.as_mut() {
-                decisions.record_opening(opening, &decided);
-            }
             if let Some(audit) = audit.as_mut() {
                 View { exits, moment }.record_opening(audit, read, (&decided, &parents));
             }
+            observer.opening(opening, decided);
             for (predecessor, merged) in parents {
                 if !merged.is_empty() {
                     let parent = exits.keys[predecessor.exit].hypothesis;

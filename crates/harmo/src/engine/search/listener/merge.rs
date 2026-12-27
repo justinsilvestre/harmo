@@ -113,3 +113,16 @@ pub fn opening_merged<'a>(pending: &'a Pending, hypothesis: &PendingKeyHypothesi
     let key = merge_key(hypothesis.parent, &hypothesis.unit, &chord);
     pending.merged.get(&key).map_or(&[], Vec::as_slice)
 }
+
+/// Returns the pasts of a hypothesis held with those merged into it where its segment opens at the slice, each history
+/// once, in the order they were stored.
+pub fn with_opening(
+    pending: &Pending,
+    held: &PendingKeyHypothesis,
+    mut pasts: Vec<KeyHypothesisId>,
+) -> Vec<KeyHypothesisId> {
+    pasts.extend_from_slice(opening_merged(pending, held));
+    pasts.sort_unstable_by_key(|past| past.0);
+    pasts.dedup();
+    pasts
+}

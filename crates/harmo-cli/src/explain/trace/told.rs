@@ -47,9 +47,9 @@ pub fn tell(record: &mut Record, accounts: &KeyAccounts, with_tried: bool) -> Re
     let given = given.map(stand).transpose()?;
     let tried = if with_tried { keys_tried(record, accounts)? } else { Vec::new() };
     record.keys = KeysTold { begun, given, settled: accounts.settled_by(target.until), tried };
-    let left = layers.keys_by_all.iter().enumerate().take(target.until + 1);
+    let left = layers.keys_heard.iter().enumerate().take(target.until + 1);
     record.given_up = left
-        .flat_map(|(at, by_all)| by_all.left.iter().map(move |left| (at, left)))
+        .flat_map(|(at, heard)| heard.by_all.left.iter().map(move |left| (at, left)))
         .flat_map(|(at, left)| {
             left.keys()
                 .iter()

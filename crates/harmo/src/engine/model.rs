@@ -67,7 +67,7 @@ pub struct Reading {
 }
 
 /// The chord layer's state of a chord span that has been opened and may still be extended.
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub struct ChordSegment {
     pub chord: Chord,
     /// Index of the first slice in the segment.

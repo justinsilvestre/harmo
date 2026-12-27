@@ -18,7 +18,7 @@ use crate::score::slicing::Slice;
 use crate::theory::key::Key;
 
 /// The keys that what every history has heard bears on.
-#[derive(Debug, Default)]
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct KeysHeard {
     /// The keys that signs settled the opening reading on, the home key first.
     pub settled: Vec<SettledForAll>,
@@ -33,6 +33,11 @@ pub struct KeysHeard {
 }
 
 impl KeysHeard {
+    /// The bytes it takes, for a report.
+    pub fn size(&self) -> usize {
+        size_of::<KeysHeard>() - size_of::<HeardByAll>() + size_of_val(&self.settled[..]) + self.by_all.size()
+    }
+
     /// Has every history give up the keys that the music leaves at slice `index` for the key of the last cadence, then
     /// hears a cadence that arrives there.
     pub fn give_up<K>(&mut self, stated: &mut [(Stated, K)], (slices, index): (&[Slice], usize)) {

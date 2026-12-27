@@ -28,6 +28,7 @@ fn main() {
         Some("probe-layer-offers") => probe::layer_offers::run(&args),
         Some("probe-key-accounts") => probe::key_accounts::run(&args),
         Some("probe-key-play") => probe::key_play::run(&args),
+        Some("probe-slices-again") => probe::slices_again::run(&args),
         Some("probe-texture") => probe::texture::run(&args),
         Some("probe-key-signs") => probe::key_signs::run(&args),
         Some("probe-nonchord-tones") => probe::nonchord_tones::run(&args),

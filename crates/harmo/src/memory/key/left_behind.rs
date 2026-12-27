@@ -29,7 +29,7 @@ pub struct KeysBehind {
 }
 
 /// What a slice adds: the keys that histories hold established, and the key of a cadence that arrives.
-#[derive(Clone, Copy, Debug, Default)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct Established {
     pub keys: KeySet,
     pub cadence: Option<Key>,

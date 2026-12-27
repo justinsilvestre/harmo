@@ -1,6 +1,6 @@
 # Design: explanations that come from the decisions themselves
 
-The keys in the trace are built so (step 2 below); the rest is a proposal. It covers the explanation for learners (`harmo explain` and the viewer) and the trace for developers (`harmo explain --trace`).
+The keys in the trace are built so (step 2 below). For chords and readings left out (step 3), the engine can hear a slice again, but nothing is told from it yet. The rest is a proposal. It covers the explanation for learners (`harmo explain` and the viewer) and the trace for developers (`harmo explain --trace`).
 
 ## Summary
 
@@ -134,13 +134,22 @@ This is a check on paper: it applies the design's rules to the cause found for e
 
 ## What building the keys showed
 
-`KeysNow::hear` returns what a slice did to the keys as a list of changes, each with its grounds, and the keys after the slice are made from those changes and nothing else (`memory/key/play/one.rs`). The search drops the list. `KeyAccounts` (`engine/key/account.rs`) calls the same function again on the keys stored, and follows each way back to the latest event. `Layers::keys_by_all` holds what the search decides for all interpretations at once. `harmo probe-key-accounts` checks all of it on whole pieces:
+`KeysNow::hear` returns what a slice did to the keys as a list of changes, each with its grounds, and the keys after the slice are made from those changes and nothing else (`memory/key/play/one.rs`). The search drops the list. `KeyAccounts` (`engine/key/account.rs`) calls the same function again on the keys stored, and follows each way back to the latest event. `Layers::keys_heard` holds what the search decides for all interpretations at once. `harmo probe-key-accounts` checks all of it on whole pieces:
 
 - **The steps called again give the stored keys** for every interpretation of every piece in `tune`. Where one doesn't, the trace is an error.
 - **Each sign of a key is tested on its grounds alone:** the rule hears only the notes it reported and must decide the same. The test found two faults while the step was being built. The rule for a six-four had read its bass without reporting it. And a sign heard at the slice where another key was confirmed was told beside the key held before that; a change now says itself beside which key it was made.
 - **It costs the search 1–3% more time,** and about 120 bytes a slice. A trace of one moment takes about as long as before. The slowest readings took about 3 s to follow back. Following every moment of a long piece with one `KeyAccounts` took gigabytes, so the learner's text for a whole piece (step 4) needs a way to keep less.
 - **What is still untrue is the wording.** Two samples judged blind gave 14 untrue sentences in 203, nearly all from two loose forms, such as a chord placed only where it began, though its notes came later. A third gave 10 in 85: four chord names that the engine holds against the notes, and six from three other loose forms. Each form was mended once for all pieces. The last mended ones haven't been judged again.
 - **Whether a past went on with its chord or began one isn't stored.** It is taken to go on where the chord is the same.
+
+## What hearing a slice again showed
+
+The search now hears each slice by one function, `Search::hear` (`engine/search/slice.rs`), and stores what it keeps. `HeardAgain::at` (`engine/search/again.rs`) calls the same function on what is stored, and gives everything proposed at the slice with every reason to keep it or leave it out. It compares what the slice leads to with all that the search stored: each interpretation, its chord, its keys, its reasons, the pasts merged into it, and what all interpretations heard at once. Any difference is an error. `harmo probe-slices-again` checks whole pieces:
+
+- **The design holds for chords and refusals.** All 375,615 slices of `tune`, heard again from the last to the first, gave the 77.5 million interpretations stored. They also dropped the same 343 million interpretations for the same reasons, and decided the same of all 97 million new readings proposed, as a record made during the search shows.
+- **One more thing had to be stored:** what every interpretation has heard of the keys as it stands after each slice (`Layers::keys_heard`), about 270 bytes a slice with what was stored before.
+- **A slice takes about as long to hear again as in the search,** 3 ms on average and at most 0.2 s, so an account of one reading, which needs a few slices, is cheap. Hearing every slice of a piece again costs one more search.
+- **A slice decides more than can be kept:** up to 3 million times whether a new reading opens after an interpretation, which takes up to 70 MB. Whoever explains many moments should take what it needs from a slice and let the rest go.
 
 ## What it costs
 

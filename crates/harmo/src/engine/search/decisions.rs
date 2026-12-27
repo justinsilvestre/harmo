@@ -7,18 +7,19 @@ use crate::engine::chord::rules::Proposers;
 use crate::engine::decision::Reason;
 use crate::engine::model::{KeyHypothesisId, Reading};
 use crate::engine::parents::opens::{KeptOut, Opens, OpensAfter};
+use crate::engine::search::again::HeardAgain;
+use crate::engine::search::exits::Exits;
 use crate::engine::search::listener::keys::OutOfPlay;
-use crate::engine::search::listener::merge::opening_merged;
 use crate::engine::search::listener::opening::OutOfOpening;
-use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
 use crate::engine::search::proposals::{Opening, Proposals};
+use crate::engine::search::slice::Observer;
 use crate::pitch::Tpc;
 use crate::rules::chord::condition::RuledBy;
 use crate::theory::chord::Chord;
 use crate::theory::label::Label;
 
 /// What was decided at one slice.
-#[derive(Clone, Debug, Default)]
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct SliceDecisions {
     /// The chords that the notes suggest, each with the rules that proposed it.
     pub suggested: Vec<(Chord, Proposers)>,
@@ -30,7 +31,7 @@ pub struct SliceDecisions {
 }
 
 /// What was decided of a new reading after the interpretations held.
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct OpeningDecided {
     pub reading: Reading,
     /// The bass of its chord at the slice.
@@ -52,7 +53,7 @@ impl OpeningDecided {
 }
 
 /// An interpretation proposed at a slice and dropped there.
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct Dropped {
     /// The interpretation it grew from at the slice before, or `NONE`.
     pub parent: KeyHypothesisId,
@@ -82,35 +83,36 @@ impl Reason for DropReason {
     }
 }
 
-impl From<RuledBy> for DropReason {
-    fn from(why: RuledBy) -> DropReason {
-        DropReason::Chord(why)
+impl Observer for SliceDecisions {
+    fn opening(&mut self, opening: &Opening, decided: OpensAfter) {
+        self.openings.push(OpeningDecided::of(opening, &decided));
     }
-}
 
-impl From<OutOfOpening> for DropReason {
-    fn from(why: OutOfOpening) -> DropReason {
-        DropReason::Opening(why)
-    }
-}
-
-impl From<OutOfPlay> for DropReason {
-    fn from(why: OutOfPlay) -> DropReason {
-        DropReason::Key(why)
+    fn proposed(&mut self, proposals: Proposals, _: Exits) {
+        self.suggested = suggested(&proposals);
+        self.unentered = proposals.unentered;
     }
 }
 
 impl SliceDecisions {
-    /// Returns the record of a slice with what the notes suggest there and which readings no key held lets in.
-    pub fn of(proposals: &Proposals) -> SliceDecisions {
+    /// Returns what a slice heard again decided, as the search records it.
+    pub fn again(again: &HeardAgain) -> SliceDecisions {
+        let openings = again.proposals.openings.iter().zip(&again.opens);
         SliceDecisions {
-            suggested: proposals.chords.iter().map(|proposed| (proposed.chord, proposed.by)).collect(),
-            unentered: proposals.unentered.clone(),
-            ..SliceDecisions::default()
+            suggested: suggested(&again.proposals),
+            unentered: again.proposals.unentered.clone(),
+            openings: openings.map(|(opening, decided)| OpeningDecided::of(opening, decided)).collect(),
+            dropped: again.heard.dropped(),
         }
     }
+}
 
-    pub fn record_opening(&mut self, opening: &Opening, decided: &OpensAfter) {
+fn suggested(proposals: &Proposals) -> Vec<(Chord, Proposers)> {
+    proposals.chords.iter().map(|proposed| (proposed.chord, proposed.by)).collect()
+}
+
+impl OpeningDecided {
+    fn of(opening: &Opening, decided: &OpensAfter) -> OpeningDecided {
         let mut kept_out: Vec<(KeptOut, usize)> = Vec::new();
         for (_, why) in &decided.left_out {
             match kept_out.iter_mut().find(|(other, _)| other == why) {
@@ -120,24 +122,6 @@ impl SliceDecisions {
         }
         let first = decided.kept.iter().next().map(|(_, why)| *why);
         let Opening { reading, bass, .. } = *opening;
-        self.openings.push(OpeningDecided { reading, bass, opens: decided.kept.len(), first, kept_out });
-    }
-
-    /// Records the interpretations that a step dropped, each with the reason it gave.
-    pub fn record_dropped<'a, D: Copy + Into<DropReason> + 'a>(
-        &mut self,
-        pending: &Pending,
-        left_out: impl Iterator<Item = (&'a PendingKeyHypothesis, D)>,
-    ) {
-        self.dropped.extend(left_out.map(|(hypothesis, why)| {
-            let segment = pending.segment(hypothesis);
-            Dropped {
-                parent: hypothesis.parent,
-                merged: opening_merged(pending, hypothesis).into(),
-                reading: segment.label(),
-                start: segment.heard.start as usize,
-                why: why.into(),
-            }
-        }));
+        OpeningDecided { reading, bass, opens: decided.kept.len(), first, kept_out }
     }
 }

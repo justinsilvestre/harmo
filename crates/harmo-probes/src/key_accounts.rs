@@ -65,7 +65,7 @@ pub fn probe(
     let all = (0..layers.key.len() as u32).map(KeyHypothesisId::new);
     let differ = all.filter(|&hypothesis| accounts.check(hypothesis).is_err()).count();
     let check_seconds = start.elapsed().as_secs_f64();
-    let bytes_by_all = layers.keys_by_all.iter().map(|by_all| by_all.size()).sum();
+    let bytes_by_all = layers.keys_heard.iter().map(|heard| heard.by_all.size()).sum();
     let mut checked = Checked {
         piece: id.to_string(),
         slices: slices.len(),
