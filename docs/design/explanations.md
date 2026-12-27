@@ -179,10 +179,35 @@ Each rule that rules a chord out, keeps a reading from opening, suggests a chord
 
 `ChordAccounts` (`crates/harmo/src/account.rs`) follows a chord in a key along every way to it: each slice where it began and why, and how it ended. It is offered, left out by the offering, lost at a slice of the search, given only as another reading, or never begun. The trace puts the account into words (`crates/harmo-cli/src/reasons/`), and `harmo table` uses the same words.
 
-- **The way a reading ended is said of all ways,** so another reading's refusal can't be told. Where more than three reasons ended it at one step, the trace says how many more there are.
+- **The way a reading ended is said of all ways,** so another reading's refusal can't be told. Where more than three reasons ended it at one step, the trace says how many more there are, and where.
 - **The trace now costs next to nothing.** A second search and its record took between a seventh and a quarter of the time of `harmo explain --trace`. What remains is nearly all the learner's text.
 - **The notes named are those in the score.** At 183 random places, a program that shares no code with harmo checked about 7,500 statements in the traces against the MusicXML. It found one untrue form, which said that a member doesn't sound where the rule asks only about one place. No statement was untrue once that was mended. The check can't tell whether a chord is well named, or whether a reason is the one a musician would want.
 - **Some reasons still name less than the rule read.** A key less likely than another is told with that key, but not with the notes that make it so. Where a sign is missing because the chord is none of the signs, the trace lists them all without saying how near the chord comes to each.
+
+## What judging the trace showed
+
+Blind judges read 699 statements at 24 moments and marked 33 as untrue and 53 as unclear. Nearly all came from three causes, which have been corrected where the reasons are made:
+
+- **A fact was missing from the reason.** The words then said less than the rule had decided, and a reader took them for something else.
+    - A chord that begins because the notes rule out the one before now names that chord and what rules it out (`Beginning::in_place_of`). It is read from what the slice heard again dropped.
+    - A note that "has not sounded" is told with the stretch in which it was looked for: from the first slice where the chord began, and for a chord dropped by the search, up to a half note ahead (`stated::heard_ahead_to`). The same function sets the limit for the rule.
+    - A common chord named in the key that follows is told with the chord by which the music turns to that key (`common_chord::turns_by`). It is found along the futures by the memo that found the key.
+    - A key settled by the opening tonic is told with the sign that settled another key beside it, and a key left behind with the slice up to which it was looked for.
+    - Notes that a minor key's scale holds only as its raised sixth or seventh degree are named wherever the scale or the chord is said to fit.
+- **The account followed the wrong one of two things.** A local key may be possible in both modes at once. The account followed both back to their latest event, so a reading in G minor could be told by the sign that brought in G major. It now follows only the mode that the interpretation holds, and says at which chord that mode took over from the other (`KeyStanding::turned`).
+- **The words claimed more than the reason held.**
+    - The key in force is told as the key, and the reading's mode as another that its chords may be named in.
+    - What another interpretation heard is told as such.
+    - A step that ends in another voice is told so.
+    - Where interpretations hold a key in different ways, each way is told.
+
+**Some statements are true of the engine and still odd to a musician.** They are faults of its rules, to be mended there:
+
+- A note is taken to resolve to the nearest note a step away that is struck as it stops, in whichever voice.
+- The raised sixth counts as a note of the minor scale, so G–B♭–D is a chord common to F minor and D minor.
+- One later chord applied to another key's tonic is enough for a common chord to be offered in that key.
+- A minor local key turns major at any chord off its tonic once its major third has sounded alone, even as a passing note.
+- Where no interpretation names its chord in a key in force, a reading in any key they name is let through.
 
 ## What it costs
 
