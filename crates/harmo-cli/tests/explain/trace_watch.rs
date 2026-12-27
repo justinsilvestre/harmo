@@ -6,6 +6,7 @@ use harmo::account::{ChordAccounts, End};
 use harmo::engine::key::account::KeyAccounts;
 use harmo::engine::search::analyze;
 use harmo::engine::search::listener::watch::{self, Target};
+use harmo::engine::search::taken::SlicesAgain;
 use harmo::heard::{Heard, lagged_slice};
 use harmo::offers::offer::pool::OfferPool;
 use harmo::offers::offered::holders::offered_from;
@@ -38,6 +39,7 @@ fn the_account_holds_a_reading_at_the_report_point_where_the_watch_counts_it_hel
         search.config.offers = search.config.offers.settled();
         let (slices, offers) = (&search.slices, &search.config.offers);
         let keys = KeyAccounts::new(&search.analysis.layers, slices);
+        let again = SlicesAgain::new(&search.analysis.layers, slices, (&search.rules, &offers.engine));
         for at in 0..slices.len() {
             let heard = Heard::at(&search.analysis, slices, at, EARLY_LAG);
             let pool = OfferPool::for_offers(&heard, offers);
@@ -54,7 +56,7 @@ fn the_account_holds_a_reading_at_the_report_point_where_the_watch_counts_it_hel
             };
             let watched = seen.iter().find(|s| s.index == until).is_some_and(|s| held(s) > 0);
             let heard = Heard::at(&search.analysis, slices, at, offers.offer_lag);
-            let account = ChordAccounts::new(&heard, (&search.rules, offers), &keys).of(reading).unwrap();
+            let account = ChordAccounts::new(&heard, offers, (&keys, &again)).of(reading).unwrap();
             let followed = !matches!(account.end, End::Lost(_) | End::NeverBegun(_));
             // The watch counts only the interpretations that give the reading on their own way, not those merged into others.
             assert!(followed || !watched, "{fixture} at slice {at}");

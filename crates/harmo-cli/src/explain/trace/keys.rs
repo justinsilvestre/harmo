@@ -100,16 +100,18 @@ struct Ways<'a> {
     told: &'a KeyEvent,
     /// The other chords in which the same event was heard, by the same notes.
     other_chords: Vec<Chord>,
-    /// Whether another event was heard at the same place, or the key stood so before on another way.
+    /// Whether another event brought the key to stand so at the same place, by other notes or beside another key.
     has_others: bool,
     /// Where the event brought the key in in the other mode: the chord at which it turned to this one.
     turned: Option<KeyTurn>,
+    /// Whether on another way the key stood so before the event.
+    stood_before: bool,
 }
 
 impl<'a> Ways<'a> {
     fn of(standing: &'a KeyStanding) -> Option<Ways<'a>> {
         let events = || standing.latest.events.iter();
-        let told = events().last()?;
+        let told = standing.latest.told()?;
         let is_same = |event: &&KeyEvent| {
             (event.at, event.key, event.held) == (told.at, told.key, told.held)
                 && std::mem::discriminant(&event.by) == std::mem::discriminant(&told.by)
@@ -122,8 +124,9 @@ impl<'a> Ways<'a> {
                 other_chords.push(heard.chord);
             }
         }
-        let has_others = standing.latest.stood_before || events().any(|event| !is_same(&event));
-        Some(Ways { told, other_chords, has_others, turned: standing.turned })
+        let has_others = events().any(|event| event.at == told.at && !is_same(&event));
+        let stood_before = standing.latest.stood_before || events().any(|event| event.at < told.at);
+        Some(Ways { told, other_chords, has_others, turned: standing.turned, stood_before })
     }
 
     /// Says in which other chords the event was heard, and that the key was in play before on other ways: "; some
@@ -141,6 +144,9 @@ impl<'a> Ways<'a> {
             said.push(format!("some interpretations hear {} there instead", words::listed_or(&names)));
         }
         if self.has_others {
+            said.push("some come to the key there in another way".to_string());
+        }
+        if self.stood_before {
             said.push(match self.told.by {
                 By::Sign(..) => "in some the key was in play before that".to_string(),
                 _ => "in some it was the key before that".to_string(),

@@ -1,22 +1,22 @@
 //! How the engine came to offer a chord in a key for a moment, or the step at which its last way ended
 //! (docs/design/explanations.md). An account follows the links between the interpretations that the search stored, their
 //! parents and the pasts merged into them, and never looks for an event by the name of its chord. What the search doesn't
-//! store it hears again (`HeardAgain`), one slice at a time, taking from each slice what it needs. Where a slice heard again
+//! store it hears again, each slice once for all the moments asked about (`SlicesAgain`). Where a slice heard again
 //! doesn't give what the search stored, there is no account but an error (`Differs`).
 
 use crate::considered::follow::{Followed, at_moment, same_chord};
 use crate::engine::chord::change;
+use crate::engine::fast_hash::FastHashSet;
 use crate::engine::key::account::KeyAccounts;
 use crate::engine::key::hooks::NotAdmitted;
 use crate::engine::layers::Layers;
 use crate::engine::model::KeyHypothesisId;
 use crate::engine::parents::opens::{GivesWay, KeptOut, KeyLetIn, Opens, OpensAfter};
-use crate::engine::ruleset::RuleSet;
-use crate::engine::search::Config;
-use crate::engine::search::again::{Differs, HeardAgain};
-use crate::engine::search::decisions::{DropReason, Dropped};
+use crate::engine::search::again::Differs;
+use crate::engine::search::decisions::DropReason;
 use crate::engine::search::exits::KeyExit;
 use crate::engine::search::listener::keys::NamedIn;
+use crate::engine::search::taken::{Gone, SlicesAgain};
 use crate::heard::Heard;
 use crate::offers::config::OfferConfig;
 use crate::offers::evidence::notes::Lacking;
@@ -41,6 +41,7 @@ use std::sync::Arc;
 pub type Suggested = Vec<(&'static str, SuggestedBy)>;
 
 /// The account of a reading of a moment.
+#[derive(Debug)]
 pub struct ChordAccount {
     pub reading: Label,
     /// The interpretations that give the moment the reading, or the reading it answers, each as it stood when its chord at
@@ -52,6 +53,7 @@ pub struct ChordAccount {
 }
 
 /// Interpretations from which the offering leaves a reading out for one reason.
+#[derive(Debug)]
 pub struct LeftOutFrom {
     pub why: NotOffered,
     pub from: Vec<KeyHypothesisId>,
@@ -60,6 +62,7 @@ pub struct LeftOutFrom {
 }
 
 /// A slice at which the chord of a reading began on some of the ways to it.
+#[derive(Debug)]
 pub struct Beginning {
     pub at: usize,
     /// The reading in which the chord began, whose key may be another than the one it is named in later.
@@ -95,6 +98,7 @@ pub struct SignHeard {
 }
 
 /// The last step of a reading. Each covers every way to it.
+#[derive(Debug)]
 pub enum End {
     /// It is offered, at the place given in the list, from 0.
     /// Where it names a common chord in the key that the music turns to next, `turns` is the chord by which it does.
@@ -111,6 +115,7 @@ pub enum End {
 }
 
 /// The slice at which the last interpretations carrying a chord were dropped.
+#[derive(Debug)]
 pub struct Loss {
     pub at: usize,
     /// Why, each reason with the chord that it speaks of, those that dropped the most first.
@@ -130,6 +135,7 @@ pub struct Lost {
 }
 
 /// Why no interpretation gives a moment a chord in a key.
+#[derive(Debug)]
 pub struct NeverBegun {
     /// What was decided of the chord in the key at the moment's slice and, where interpretations hold the chord in another
     /// key, at each slice where it began in them, the earliest first.
@@ -142,11 +148,13 @@ pub struct NeverBegun {
 }
 
 /// What was decided at one slice of a chord in a key that no interpretation holds.
+#[derive(Debug)]
 pub struct Refused {
     pub at: usize,
     pub by: RefusedBy,
 }
 
+#[derive(Debug)]
 pub enum RefusedBy {
     /// No rule suggests the chord: what each of them lacks.
     Unsuggested(Vec<(&'static str, Vec<Unproposed>)>),
@@ -159,6 +167,7 @@ pub enum RefusedBy {
 }
 
 /// The interpretations after which a chord didn't begin for one reason.
+#[derive(Debug)]
 pub struct KeptOutAfter {
     pub why: KeptOut,
     /// How many they are.
@@ -173,7 +182,7 @@ pub struct KeptOutAfter {
 pub struct ChordAccounts<'a> {
     heard: &'a Heard<'a>,
     layers: &'a Layers,
-    search: (&'a RuleSet, &'a Config),
+    again: &'a SlicesAgain<'a>,
     keys: &'a KeyAccounts<'a>,
     followed: Followed,
     pool: Option<Arc<OfferPool>>,
@@ -184,11 +193,12 @@ pub struct ChordAccounts<'a> {
 }
 
 impl<'a> ChordAccounts<'a> {
-    /// Prepares the accounts of a moment of a search made with these rules and settings.
+    /// Prepares the accounts of a moment, whose readings are offered with these settings, from the keys and the slices of the
+    /// search heard again, which the accounts of its other moments may share.
     pub fn new(
         heard: &'a Heard<'a>,
-        (rules, config): (&'a RuleSet, &'a OfferConfig),
-        keys: &'a KeyAccounts<'a>,
+        config: &'a OfferConfig,
+        (keys, again): (&'a KeyAccounts<'a>, &'a SlicesAgain<'a>),
     ) -> ChordAccounts<'a> {
         let pool = OfferPool::for_offers(heard, config);
         let offering = pool.as_deref().map(|pool| offering(heard, pool, config));
@@ -202,7 +212,7 @@ impl<'a> ChordAccounts<'a> {
         ChordAccounts {
             heard,
             layers,
-            search: (rules, &config.engine),
+            again,
             keys,
             followed: Followed::of(heard),
             pool,
@@ -227,9 +237,8 @@ impl<'a> ChordAccounts<'a> {
         };
         let now = self.heard.now();
         if let Some(at) = self.followed.lost(chord) {
-            let dropped = self.again(at)?.heard.dropped();
-            let end =
-                End::Lost(self.loss(at, dropped.iter().filter(|dropped| self.followed.ends(dropped, chord))));
+            let ends = |gone: &Gone| self.followed.ends(gone.before.iter().copied(), chord);
+            let end = End::Lost(self.loss(at, self.again.at(at)?.dropped().filter(ends)));
             return self.held(reading, self.followed.giving(self.last_giving(chord), chord).collect(), end);
         }
         let mut others: Vec<Label> = Vec::new();
@@ -366,29 +375,23 @@ impl<'a> ChordAccounts<'a> {
             }
         }
         begun.sort_by_key(|beginning| beginning.at);
-        for of_slice in begun.chunk_by_mut(|a, b| a.at == b.at) {
-            let again = self.again(of_slice[0].at)?;
-            for beginning in of_slice {
-                self.opened(beginning, &again);
-            }
-        }
+        begun.iter_mut().try_for_each(|beginning| self.opened(beginning))?;
         Ok(begun)
     }
 
     /// Adds to a beginning why its chord opened after each interpretation before it, as its slice heard again has it.
-    fn opened(&self, beginning: &mut Beginning, again: &HeardAgain) {
-        let mut before: Vec<KeyHypothesisId> = Vec::new();
+    fn opened(&self, beginning: &mut Beginning) -> Result<(), Differs> {
+        let mut before: FastHashSet<KeyHypothesisId> = FastHashSet::default();
         for &id in &beginning.hypotheses {
-            before.push(self.layers.key.get(id).parent);
+            before.insert(self.layers.key.get(id).parent);
             before.extend(self.layers.merged.pasts_of(id));
         }
-        for (opening, opens) in again.proposals.openings.iter().zip(&again.opens) {
-            if !same_chord(&label_of(opening), &beginning.reading) {
-                continue;
-            }
-            let after = opens.kept.iter().filter(|(p, _)| before.contains(&again.exits.keys[*p].hypothesis));
-            for (position, why) in after {
-                let sign = sign_after(&again.exits.keys[*position], opening.reading.function.key, opens, why);
+        let is_its = |label: &Label| same_chord(label, &beginning.reading);
+        let openings = self.again.openings(beginning.at, |id| before.contains(&id), is_its)?;
+        for (opening, opens) in &openings.decided {
+            for (position, why) in opens.kept.iter() {
+                let exit = &openings.exits.keys[*position];
+                let sign = sign_after(exit, opening.reading.function.key, opens, why);
                 let why = OpensBy { opens: *why, sign };
                 match beginning.opens.iter_mut().find(|(other, _)| *other == why) {
                     Some((_, count)) => *count += 1,
@@ -396,38 +399,33 @@ impl<'a> ChordAccounts<'a> {
                 }
             }
         }
-        let reheard = beginning.opens.iter().any(|(by, _)| by.opens.before == GivesWay::Reheard);
-        if reheard {
-            let dropped = again.heard.dropped();
-            let gave_way = |dropped: &&Dropped| {
-                dropped.start < beginning.at
-                    && before.contains(&dropped.parent)
-                    && matches!(dropped.why, DropReason::Chord(_))
+        if beginning.opens.iter().any(|(by, _)| by.opens.before == GivesWay::Reheard) {
+            let gave_way = |gone: &Gone| {
+                gone.start < beginning.at
+                    && before.contains(&gone.before[0])
+                    && matches!(gone.why, DropReason::Chord(_))
             };
-            beginning.in_place_of = self.loss(beginning.at, dropped.iter().filter(gave_way)).dropped;
+            let dropped = self.again.at(beginning.at)?.dropped().filter(gave_way);
+            beginning.in_place_of = self.loss(beginning.at, dropped).dropped;
         }
-        let (rules, slices) = (self.search.0, self.keys.slices());
+        let (rules, slices) = (self.again.rules(), self.keys.slices());
         beginning.by = rules.chord.suggested_by(slices, beginning.at, beginning.reading.chord());
         beginning.opens.sort_by_key(|(_, count)| std::cmp::Reverse(*count));
+        Ok(())
     }
 
     /// The account of a reading whose chord in its key no interpretation held after the moment's slice gives it.
     fn never_held(&self, reading: Label) -> Result<ChordAccount, Differs> {
         let now = self.heard.now();
-        let again = self.again(now)?;
-        let dropped = again.heard.dropped();
-        let its = || dropped.iter().filter(|dropped| same_chord(&dropped.reading, &reading));
+        let taken = self.again.at(now)?;
+        let its = || taken.dropped().filter(|gone| same_chord(&gone.reading, &reading));
         if its().next().is_some() {
-            let given: Vec<KeyHypothesisId> = its()
-                .filter(|dropped| dropped.start < now)
-                .flat_map(|dropped| std::iter::once(dropped.parent).chain(dropped.merged.iter().copied()))
-                .collect();
+            let given: Vec<KeyHypothesisId> =
+                its().filter(|gone| gone.start < now).flat_map(|gone| gone.before.iter().copied()).collect();
             let end = End::Lost(self.loss(now, its()));
-            drop(again);
             return self.held(reading, given, end);
         }
-        let mut refused = vec![self.refused(&again, now, &reading)];
-        drop(again);
+        let mut refused = vec![self.refused(now, &reading)?];
         let alike = |label: &Label| (label.root, label.quality) == (reading.root, reading.quality);
         let mut holding = Vec::new();
         let mut in_other_keys: Vec<Label> = Vec::new();
@@ -445,7 +443,7 @@ impl<'a> ChordAccounts<'a> {
         starts.sort_unstable();
         starts.dedup();
         for &at in starts.iter().rev().filter(|&&at| at != now) {
-            refused.insert(0, self.refused(&self.again(at)?, at, &reading));
+            refused.insert(0, self.refused(at, &reading)?);
         }
         let lost_before = self.lost_before(&reading, starts.first().copied())?;
         let end = End::NeverBegun(NeverBegun { refused, lost_before, in_other_keys });
@@ -465,45 +463,43 @@ impl<'a> ChordAccounts<'a> {
             if held.is_empty() {
                 continue;
             }
-            let dropped = self.again(slice + 1)?.heard.dropped();
-            let goes_on = |dropped: &&Dropped| {
-                dropped.start <= slice
-                    && same_chord(&dropped.reading, reading)
-                    && (held.contains(&dropped.parent) || dropped.merged.iter().any(|id| held.contains(id)))
+            let goes_on = |gone: &Gone| {
+                gone.start <= slice
+                    && same_chord(&gone.reading, reading)
+                    && gone.before.iter().any(|id| held.contains(id))
             };
-            return Ok(Some(self.loss(slice + 1, dropped.iter().filter(goes_on))));
+            return Ok(Some(self.loss(slice + 1, self.again.at(slice + 1)?.dropped().filter(goes_on))));
         }
         Ok(None)
     }
 
     /// What a slice heard again decided of a chord in a key that no interpretation holds after it.
-    fn refused(&self, again: &HeardAgain, at: usize, reading: &Label) -> Refused {
-        let (rules, slices) = (self.search.0, self.keys.slices());
+    fn refused(&self, at: usize, reading: &Label) -> Result<Refused, Differs> {
+        let (rules, slices) = (self.again.rules(), self.keys.slices());
         let by = rules.chord.suggested_by(slices, at, reading.chord());
         if by.is_empty() {
             let missed = rules.chord.unproposed(slices, at, reading.chord());
-            return Refused { at, by: RefusedBy::Unsuggested(missed) };
+            return Ok(Refused { at, by: RefusedBy::Unsuggested(missed) });
         }
-        let openings = || {
-            let all = again.proposals.openings.iter().zip(&again.opens);
-            all.filter(|(opening, _)| same_chord(&label_of(opening), reading))
-        };
-        if openings().next().is_none() {
+        let taken = self.again.at(at)?;
+        let openings = self.again.openings(at, |_| true, |label| same_chord(label, reading))?;
+        if openings.decided.is_empty() {
             let is_it = |r: &crate::engine::model::Reading| {
                 (r.chord, r.function.key, r.function.tonicized)
                     == (reading.chord(), reading.key, reading.tonicized)
             };
-            let by = match again.proposals.unentered.iter().find(|(reading, _)| is_it(reading)) {
+            let by = match taken.unentered.iter().find(|(reading, _)| is_it(reading)) {
                 Some((_, why)) => {
-                    RefusedBy::Unentered(by, again.exits.held_keys().into_iter().flatten().collect(), *why)
+                    let held = openings.exits.held_keys().into_iter().flatten().collect();
+                    RefusedBy::Unentered(by, held, *why)
                 }
                 None => RefusedBy::Unnamed(by),
             };
-            return Refused { at, by };
+            return Ok(Refused { at, by });
         }
         let mut kept_out: Vec<KeptOutAfter> = Vec::new();
         let mut opens = 0;
-        for (opening, decided) in openings() {
+        for (opening, decided) in &openings.decided {
             opens += decided.kept.len();
             for &(position, why) in &decided.left_out {
                 let place = kept_out.iter().position(|other| other.why == why).unwrap_or_else(|| {
@@ -512,7 +508,7 @@ impl<'a> ChordAccounts<'a> {
                 });
                 let after = &mut kept_out[place];
                 after.count += 1;
-                let exit = &again.exits.keys[position];
+                let exit = &openings.exits.keys[position];
                 for key in exit.keys_read().flatten() {
                     if !after.keys.contains(&key) {
                         after.keys.push(key);
@@ -528,9 +524,9 @@ impl<'a> ChordAccounts<'a> {
             }
         }
         kept_out.sort_by_key(|after| std::cmp::Reverse(after.count));
-        let dropped = again.heard.dropped();
-        let its = dropped.iter().filter(|d| d.start == at && same_chord(&d.reading, reading));
-        Refused { at, by: RefusedBy::Tried { by, kept_out, opens, dropped: self.loss(at, its).dropped } }
+        let its = taken.dropped().filter(|gone| gone.start == at && same_chord(&gone.reading, reading));
+        let dropped = self.loss(at, its).dropped;
+        Ok(Refused { at, by: RefusedBy::Tried { by, kept_out, opens, dropped } })
     }
 
     fn stored(&self, slice: usize) -> impl Iterator<Item = KeyHypothesisId> + 'a {
@@ -538,21 +534,16 @@ impl<'a> ChordAccounts<'a> {
         layers.key.ranking(slice).into_iter().flat_map(|ranking| ranking.iter().collect::<Vec<_>>())
     }
 
-    fn again(&self, at: usize) -> Result<HeardAgain, Differs> {
-        // The slice heard again reads the notes ahead that the search read, which may go past those heard by the moment.
-        HeardAgain::at((self.layers, self.keys.slices()), at, self.search)
-    }
-
     /// Groups the interpretations dropped at a slice by reason and by their last chord.
-    fn loss<'d>(&self, at: usize, dropped: impl Iterator<Item = &'d Dropped>) -> Loss {
+    fn loss<'d>(&self, at: usize, dropped: impl Iterator<Item = Gone<'d>>) -> Loss {
         let mut lost: Vec<Lost> = Vec::new();
-        for dropped in dropped {
-            let &Dropped { why, reading, start, .. } = dropped;
+        for gone in dropped {
+            let Gone { why, reading, start, .. } = gone;
             let is_alike =
                 |other: &&mut Lost| (other.why, other.reading, other.start) == (why, reading, start);
             match lost.iter_mut().find(is_alike) {
                 Some(other) => other.count += 1,
-                None => lost.push(Lost { why, reading, start, change: self.change(dropped), count: 1 }),
+                None => lost.push(Lost { why, reading, start, change: self.change(&gone), count: 1 }),
             }
         }
         lost.sort_by_key(|lost| std::cmp::Reverse(lost.count));
@@ -560,9 +551,9 @@ impl<'a> ChordAccounts<'a> {
     }
 
     /// The chord that the notes first stated in the change that rules out an interpretation's chord as it ends, if one does.
-    fn change(&self, dropped: &Dropped) -> Option<ChordStated> {
-        let DropReason::Chord(RuledBy::ChangeNotReturned(_)) = dropped.why else { return None };
-        let held = self.layers.key.get(dropped.parent).reads;
+    fn change(&self, gone: &Gone) -> Option<ChordStated> {
+        let DropReason::Chord(RuledBy::ChangeNotReturned(_)) = gone.why else { return None };
+        let held = self.layers.key.get(gone.before[0]).reads;
         change::stated((self.layers, self.keys.slices()), held).pop()
     }
 }
@@ -573,9 +564,4 @@ fn sign_after(exit: &KeyExit, key: Key, opens: &OpensAfter, why: &Opens) -> Opti
     let (from, found) = opens.signs.after(exit, key).find_map(|(from, found)| Some((from, found.ok()?)))?;
     let dominant = exit.segment.filter(|_| found.sign == Sign::TonicAfterDominant);
     Some(SignHeard { from, found, dominant: dominant.map(|segment| ChordHeld::of(&segment.heard)) })
-}
-
-fn label_of(opening: &crate::engine::search::proposals::Opening) -> Label {
-    let function = opening.reading.function;
-    Label::new(function.key, function.tonicized, opening.reading.chord, opening.bass)
 }

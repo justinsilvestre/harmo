@@ -5,6 +5,12 @@
 //! each hypothesis back through its parent and the pasts merged into it, along the possibilities that lead to the key as
 //! it stands, to the events that brought the key in or established it. Where a step called again doesn't give the keys
 //! that the search kept, there is no account but an error (`Differs`).
+//!
+//! What is found for each place of a key in a hypothesis is kept (`Came`), and the answer for several is put together from
+//! those of each. So a moment follows only the ways that no moment before it has, and the accounts of a whole piece follow
+//! each way once.
+
+pub mod came;
 
 use crate::engine::fast_hash::FastHashMap;
 use crate::engine::layers::Layers;
@@ -21,8 +27,8 @@ use crate::rules::key::in_play::{Lead, RaisedSixth, Signed, lead_of};
 use crate::score::slicing::Slice;
 use crate::theory::chord::Chord;
 use crate::theory::key::Key;
-use std::cell::RefCell;
-use std::rc::Rc;
+use came::{Found, Step};
+use std::sync::{Arc, Mutex, PoisonError};
 
 /// An event that brought a key in or established it.
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
@@ -105,10 +111,17 @@ pub struct KeyTurn {
 /// The latest events by which a key came to stand as it does, over all the ways that lead to some interpretations.
 #[derive(Clone, Debug, Default)]
 pub struct Latest {
-    /// The events, all heard at one slice, in the chords in which interpretations heard them. The one told is the last.
-    pub events: Rc<Vec<KeyEvent>>,
+    /// The events, all heard at one slice, in the chords in which interpretations heard them.
+    pub events: Arc<Vec<KeyEvent>>,
     /// Whether on some other way the key stood so before them.
     pub stood_before: bool,
+}
+
+impl Latest {
+    /// The one of them to tell: the last, in the chord that began last.
+    pub fn told(&self) -> Option<&KeyEvent> {
+        self.events.iter().max_by_key(|event| (event.at, event.heard.map(|heard| heard.start)))
+    }
 }
 
 /// A step called again gave other keys than the search kept for a hypothesis.
@@ -142,13 +155,29 @@ enum Place {
 
 type Held = (KeyHypothesisId, Place);
 
+/// A new group that confirmed a key.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+struct Confirmation {
+    at: usize,
+    key: Key,
+    instead_of: Key,
+}
+
+impl Confirmation {
+    /// Puts the confirmations of one answer in one order, however they were met.
+    fn order(&self) -> impl Ord + use<> {
+        let Confirmation { at, key, instead_of } = *self;
+        (at, (key.tonic, key.mode as u8), (instead_of.tonic, instead_of.mode as u8))
+    }
+}
+
 /// Where a key's place after a slice comes from on one way there.
 enum From {
     /// It stood there before the slice.
     Before(Held),
     By(KeyEvent),
-    /// A new group confirmed the key at the slice, in place of another, after the cadence open before it.
-    Confirmed((usize, Key, Key), Held),
+    /// A new group confirmed the key, after the cadence open before it.
+    Confirmed(Confirmation, Held),
 }
 
 /// The keys after a slice heard again, with what it did to them.
@@ -158,24 +187,25 @@ type HeardAgain = (KeysNow, Heeded<Vec<Change>>);
 struct Way {
     from: KeyHypothesisId,
     chord: ChordHeld,
-    heard: Rc<HeardAgain>,
+    heard: Arc<HeardAgain>,
 }
 
 /// All that the keys after a slice follow from, besides the notes.
-type MadeOf = (u32, KeysNow, u32, Chord, Tpc, u8);
+type MadeOf = (KeysNow, u32, Chord, Tpc, u8);
+/// The steps heard again at one slice, each once for all the hypotheses that it is the same for.
+type Steps = FastHashMap<MadeOf, Arc<HeardAgain>>;
 
-/// The accounts of the keys of one search. It keeps what it has heard again, for the accounts asked of it later.
+/// The accounts of the keys of one search. Several moments may be asked about at once.
 pub struct KeyAccounts<'a> {
     layers: &'a Layers,
     slices: &'a [Slice],
-    heard: RefCell<FastHashMap<MadeOf, Rc<HeardAgain>>>,
-    /// The latest events of the places asked about and of those met on the way back, all of one slice, in order.
-    latest: RefCell<FastHashMap<Rc<[Held]>, Latest>>,
+    /// What has been found for the places asked about and those that they came from.
+    found: Mutex<Found>,
 }
 
 impl<'a> KeyAccounts<'a> {
     pub fn new(layers: &'a Layers, slices: &'a [Slice]) -> KeyAccounts<'a> {
-        KeyAccounts { layers, slices, heard: RefCell::default(), latest: RefCell::default() }
+        KeyAccounts { layers, slices, found: Mutex::default() }
     }
 
     pub fn layers(&self) -> &'a Layers {
@@ -221,8 +251,8 @@ impl<'a> KeyAccounts<'a> {
             }
         }
         let tell = |(standing, held): (KeyStanding, Vec<Held>)| {
-            let latest = self.latest(held.clone())?;
-            let turned = match (standing.stands, latest.events.last()) {
+            let latest = self.latest(&held)?;
+            let turned = match (standing.stands, latest.told()) {
                 (Some((key, Stands::Local)), Some(event)) if event.key.mode != key.mode => {
                     self.turned(held, event)?
                 }
@@ -251,22 +281,23 @@ impl<'a> KeyAccounts<'a> {
         (Some((key, Stands::Local)), places.collect())
     }
 
-    /// Returns the latest chord at which the local key in some places of one slice turned to the mode it is held in there, on the
-    /// ways back to the event given, one of their latest.
+    /// Returns the latest chord at which the local key in some places turned to the mode it is held in there, on the ways back
+    /// to the event given, one of their latest.
     fn turned(&self, mut places: Vec<Held>, event: &KeyEvent) -> Result<Option<KeyTurn>, Differs> {
-        while !places.is_empty() {
+        while let Some(at) = places.iter().map(|&(id, _)| self.slice_of(id)).max() {
             places.sort_unstable_by_key(|&(id, place)| (id.0, place));
             places.dedup();
-            let mut before: Vec<Held> = Vec::new();
-            for (id, place) in std::mem::take(&mut places) {
+            let (now, mut before): (Vec<Held>, Vec<Held>) =
+                places.into_iter().partition(|&(id, _)| self.slice_of(id) == at);
+            let mut steps = Steps::default();
+            for (id, place) in now {
                 let Place::Local(to, stage) = place else { continue };
-                let at = self.slice_of(id);
-                for way in &self.ways(id)? {
+                for way in &self.ways(id, &mut steps)? {
                     let turn = Some(KeyTurn { at, to, heard: way.chord });
                     for from in self.local_by(way, at, (to, stage)) {
                         match from {
                             From::By(found) if found == *event => return Ok(turn),
-                            From::Before(held) if self.latest(vec![held])?.events.contains(event) => {
+                            From::Before(held) if self.latest(&[held])?.events.contains(event) => {
                                 if matches!(held.1, Place::Local(key, _) if key.mode != to.mode) {
                                     return Ok(turn);
                                 }
@@ -309,7 +340,7 @@ impl<'a> KeyAccounts<'a> {
 
     /// Hears every step that leads to a hypothesis again, and checks that it gives the keys kept for it.
     pub fn check(&self, hypothesis: KeyHypothesisId) -> Result<(), Differs> {
-        self.ways(hypothesis).map(|_| ())
+        self.ways(hypothesis, &mut Steps::default()).map(|_| ())
     }
 
     fn keys(&self, hypothesis: KeyHypothesisId) -> KeysNow {
@@ -344,7 +375,7 @@ impl<'a> KeyAccounts<'a> {
     }
 
     /// Hears the slice of a hypothesis again after one before it, or at the start of the music after none.
-    fn way(&self, id: KeyHypothesisId, from: KeyHypothesisId, at: usize) -> Way {
+    fn way(&self, id: KeyHypothesisId, from: KeyHypothesisId, at: usize, steps: &mut Steps) -> Way {
         let mut segment = self.layers.segment(id);
         let before = if from == KeyHypothesisId::NONE {
             KeysNow::opening(KeyMemory::opening(&segment).play, segment.heard.chord)
@@ -357,21 +388,20 @@ impl<'a> KeyAccounts<'a> {
             if goes_on { now } else { KeysNow::opening(now.play, segment.heard.chord) }
         };
         let KeySegment { heard: chord, .. } = segment;
-        let made_of = (at as u32, before, chord.start, chord.chord, chord.bass_tpc(), chord.members_heard);
-        let mut heard = self.heard.borrow_mut();
-        let hear = || Rc::new(before.hear(&segment, self.slices));
-        Way { from, chord: ChordHeld::of(&chord), heard: heard.entry(made_of).or_insert_with(hear).clone() }
+        let made_of = (before, chord.start, chord.chord, chord.bass_tpc(), chord.members_heard);
+        let hear = || Arc::new(before.hear(&segment, self.slices));
+        Way { from, chord: ChordHeld::of(&chord), heard: steps.entry(made_of).or_insert_with(hear).clone() }
     }
 
     /// Hears the slice of a hypothesis again after each of those that lead to it, and checks that together they give the
     /// keys kept for it.
-    fn ways(&self, id: KeyHypothesisId) -> Result<Vec<Way>, Differs> {
+    fn ways(&self, id: KeyHypothesisId, steps: &mut Steps) -> Result<Vec<Way>, Differs> {
         let at = self.slice_of(id);
         let mut before = self.before(id);
         if before.is_empty() {
             before.push(KeyHypothesisId::NONE);
         }
-        let ways: Vec<Way> = before.into_iter().map(|from| self.way(id, from, at)).collect();
+        let ways: Vec<Way> = before.into_iter().map(|from| self.way(id, from, at, steps)).collect();
         let kept = self.keys(id);
         let by_all = &self.layers.keys_heard[at].by_all;
         let mut locals: Option<Locals> = None;
@@ -389,65 +419,64 @@ impl<'a> KeyAccounts<'a> {
         }
     }
 
-    /// Returns the latest events by which places of one slice came to be held, following them back slice by slice up to the
-    /// first at which one was.
-    fn latest(&self, mut places: Vec<Held>) -> Result<Latest, Differs> {
-        let mut met: Vec<Rc<[Held]>> = Vec::new();
-        let found = loop {
-            if places.is_empty() {
-                break Latest::default();
-            }
+    /// Returns the latest events by which places came to be held. The places may be of different slices.
+    fn latest(&self, places: &[Held]) -> Result<Latest, Differs> {
+        let mut found = self.found.lock().unwrap_or_else(PoisonError::into_inner);
+        let mut places = places.to_vec();
+        places.sort_unstable_by_key(|&(id, _)| id.0);
+        for of_slice in places.chunk_by(|a, b| self.slice_of(a.0) == self.slice_of(b.0)) {
+            self.find(of_slice, &mut found)?;
+        }
+        let came = found.of_all(&places);
+        Ok(found.told(&came))
+    }
+
+    /// Finds how places of one slice came to be held. It follows them back slice by slice, to an event on every way or to
+    /// a place already found, and puts the answers together on the way forward.
+    fn find(&self, places: &[Held], found: &mut Found) -> Result<(), Differs> {
+        let mut followed: Vec<Vec<(Held, Step)>> = Vec::new();
+        let mut places = places.to_vec();
+        loop {
+            places.retain(|held| !found.has(held));
             places.sort_unstable_by_key(|&(id, place)| (id.0, place));
             places.dedup();
-            let now: Rc<[Held]> = std::mem::take(&mut places).into();
-            if let Some(found) = self.latest.borrow().get(&now) {
-                break found.clone();
+            if places.is_empty() {
+                break;
             }
-            met.push(now.clone());
-            let mut events: Vec<KeyEvent> = Vec::new();
-            // The confirmations, each with the places before it that hold its cadence open.
-            let mut confirmed: Vec<((usize, Key, Key), Vec<Held>)> = Vec::new();
-            for &held in now.iter() {
-                self.comes_from(held, &mut |from| match from {
-                    From::Before(before) => places.push(before),
-                    From::By(event) if events.contains(&event) => {}
-                    From::By(event) => events.push(event),
-                    From::Confirmed(what, before) => {
-                        match confirmed.iter_mut().find(|(other, _)| *other == what) {
-                            Some((_, cadences)) => cadences.push(before),
-                            None => confirmed.push((what, vec![before])),
-                        }
-                    }
-                })?;
-            }
-            for ((at, key, held), cadences) in confirmed {
-                for cadence in self.latest(cadences)?.events.iter() {
-                    let by = By::Confirmed { cadence: Box::new(cadence.clone()) };
-                    events.push(KeyEvent { at, key, held, heard: None, by });
+            let (mut before, mut steps) = (Vec::new(), Steps::default());
+            let mut slice = Vec::with_capacity(places.len());
+            for of_one in places.chunk_by(|(a, _), (b, _)| a == b) {
+                let id = of_one[0].0;
+                let ways = self.ways(id, &mut steps)?;
+                for &held in of_one {
+                    let step = self.step(held, &ways, found);
+                    before.extend(step.asks());
+                    slice.push((held, step));
                 }
             }
-            if !events.is_empty() {
-                events.sort_by_cached_key(KeyEvent::place);
-                break Latest { events: Rc::new(events), stood_before: !places.is_empty() };
-            }
-        };
-        let mut latest = self.latest.borrow_mut();
-        latest.extend(met.into_iter().map(|places| (places, found.clone())));
-        Ok(found)
+            followed.push(slice);
+            places = before;
+        }
+        for (held, step) in followed.into_iter().rev().flatten() {
+            let came = found.after(self.slice_of(held.0), step);
+            found.keep(held, came);
+        }
+        Ok(())
     }
 
     /// Where a place held after a slice comes from, on every way there.
-    fn comes_from(&self, (id, place): Held, tell: &mut impl FnMut(From)) -> Result<(), Differs> {
+    fn step(&self, (id, place): Held, ways: &[Way], found: &mut Found) -> Step {
         let at = self.slice_of(id);
-        for way in &self.ways(id)? {
+        let mut step = Step::default();
+        for way in ways {
             let from = match place {
                 Place::Established => self.established_by(id, way, at),
                 Place::Local(key, stage) => self.local_by(way, at, (key, stage)),
                 Place::Cadence => self.cadence_by(way, at),
             };
-            from.into_iter().for_each(&mut *tell);
+            from.into_iter().for_each(|from| step.add(from, found));
         }
-        Ok(())
+        step
     }
 
     fn event(&self, way: &Way, at: usize, (key, held): (Key, Key), by: By) -> KeyEvent {
@@ -475,7 +504,7 @@ impl<'a> KeyAccounts<'a> {
                 }
                 // The cadence is found with those that the hypothesis before held open.
                 Change::Confirmed { key, instead_of } => {
-                    Some(From::Confirmed((at, key, instead_of), (way.from, Place::Cadence)))
+                    Some(From::Confirmed(Confirmation { at, key, instead_of }, (way.from, Place::Cadence)))
                 }
                 _ => None,
             };

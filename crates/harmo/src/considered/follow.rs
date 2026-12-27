@@ -150,10 +150,9 @@ impl Followed {
         if is_carried(last) { None } else { lost() }
     }
 
-    /// Whether an interpretation dropped would have carried a chord on.
-    pub fn ends(&self, dropped: &Dropped, chord: usize) -> bool {
-        let mut before = std::iter::once(&dropped.parent).chain(dropped.merged.iter());
-        before.any(|&h| self.carried.holds(h, chord))
+    /// Whether an interpretation dropped, which grew from those given, would have carried a chord on.
+    pub fn ends(&self, mut before: impl Iterator<Item = KeyHypothesisId>, chord: usize) -> bool {
+        before.any(|h| self.carried.holds(h, chord))
     }
 }
 
@@ -171,7 +170,7 @@ fn followed(heard: &Heard, rules: &RuleSet) -> Vec<Path> {
         let since = Some(heard.segment(first).heard.start as usize).filter(|&start| start < now);
         let mut passed = vec![suggested(heard, rules, (named.reading, since)), let_in(heard, first)];
         let stopped = followed.lost(chord).map(|slice| {
-            let dropped = heard.decisions(slice).dropped.iter().filter(|d| followed.ends(d, chord));
+            let dropped = heard.decisions(slice).dropped.iter().filter(|d| followed.ends(d.before(), chord));
             stop(most(dropped), slice)
         });
         if stopped.is_none() {

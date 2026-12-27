@@ -24,6 +24,7 @@ pub mod proposals;
 pub mod segment_extension;
 pub mod slice;
 pub mod step;
+pub mod taken;
 pub mod timing;
 
 use super::layers::Layers;

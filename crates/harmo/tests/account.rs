@@ -7,6 +7,7 @@ use harmo::engine::parents::opens::GivesWay;
 use harmo::engine::ruleset::{Overrides, RuleSet};
 use harmo::engine::search::analyze;
 use harmo::engine::search::decisions::DropReason;
+use harmo::engine::search::taken::SlicesAgain;
 use harmo::heard::Heard;
 use harmo::offers::config::OfferConfig;
 use harmo::offers::evidence::notes::Lacking;
@@ -69,8 +70,7 @@ fn facts_hold(account: &ChordAccount, at: usize, (keys, slices): (&KeyAccounts, 
     }
     for standing in keys.of(&account.given, account.reading.key.tonic).unwrap() {
         let Some((key, Stands::Local)) = standing.stands else { continue };
-        let came_in_other_mode =
-            standing.latest.events.last().is_some_and(|event| event.key.mode != key.mode);
+        let came_in_other_mode = standing.latest.told().is_some_and(|event| event.key.mode != key.mode);
         assert_eq!(standing.turned.map(|turn| turn.to), came_in_other_mode.then_some(key), "{place}");
     }
 }
@@ -85,10 +85,11 @@ fn ends(name: &str) -> [usize; 4] {
     config.engine.record_decisions = true;
     let analysis = analyze(&slices, &rules, &config.engine);
     let keys = KeyAccounts::new(&analysis.layers, &slices);
+    let again = SlicesAgain::new(&analysis.layers, &slices, (&rules, &config.engine));
     let mut counts = [0; 4];
     for at in 0..slices.len() {
         let heard = Heard::at(&analysis, &slices, at, config.offer_lag);
-        let accounts = ChordAccounts::new(&heard, (&rules, &config), &keys);
+        let accounts = ChordAccounts::new(&heard, &config, (&keys, &again));
         for row in considered(&heard, &rules, &config, &[]) {
             let account = accounts.of(row.reading).unwrap();
             let place = format!("{name}, slice {at}: {:?}", row.reading);

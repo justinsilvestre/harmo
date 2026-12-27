@@ -3,6 +3,7 @@
 use super::{FIXTURES, cases, searched};
 use harmo::account::ChordAccounts;
 use harmo::engine::key::account::{By, KeyAccounts, KeyEvent, Stands};
+use harmo::engine::search::taken::SlicesAgain;
 use harmo::heard::Heard;
 use harmo::pitch::Tpc;
 use harmo::rules::grounds::{ChordHeld, HeardNotes};
@@ -11,7 +12,7 @@ use harmo::theory::chord::{Chord, QUALITIES, Quality};
 use harmo::theory::key::{Key, Mode};
 use harmo::theory::label::Label;
 use harmo_cli::explain::trace::Trace;
-use harmo_cli::explain::trace::keys::came;
+use harmo_cli::explain::trace::keys::{came, key_told};
 use harmo_cli::explain::trace::words::{self, Music};
 
 /// Runs `check` on the lines of the trace of each reading of the fixtures' moments, and of its chord named in each key a fifth or
@@ -102,9 +103,11 @@ fn a_key_in_play_is_told_by_an_event_of_its_kind_heard_by_then() {
         let (_, search) = searched(fixture);
         let offers = &search.config.offers;
         let keys = KeyAccounts::new(&search.analysis.layers, &search.slices);
+        let again =
+            SlicesAgain::new(&search.analysis.layers, &search.slices, (&search.rules, &offers.engine));
         for (at, reading) in cases(&search) {
             let heard = Heard::at(&search.analysis, &search.slices, at, offers.offer_lag);
-            let account = ChordAccounts::new(&heard, (&search.rules, offers), &keys).of(reading).unwrap();
+            let account = ChordAccounts::new(&heard, offers, (&keys, &again)).of(reading).unwrap();
             let last = account.given.iter().map(|&id| keys.slice_of(id)).max();
             for standing in keys.of(&account.given, reading.key.tonic).unwrap() {
                 let Some((_, stands)) = standing.stands else { continue };
@@ -141,4 +144,33 @@ fn a_sign_in_a_chord_that_does_not_sound_in_full_says_which_of_its_notes_do() {
     };
     let (told, _) = came(&event, music);
     assert!(told.contains("(C–E–G–B♭, of its notes only"), "{told}");
+}
+
+#[test]
+fn a_key_is_said_to_have_stood_already_only_where_an_interpretation_came_to_it_earlier() {
+    let mut said = [0, 0];
+    for fixture in FIXTURES {
+        let (score, search) = searched(fixture);
+        let music = Music { score: &score, slices: &search.slices };
+        let offers = &search.config.offers;
+        let keys = KeyAccounts::new(&search.analysis.layers, &search.slices);
+        let again =
+            SlicesAgain::new(&search.analysis.layers, &search.slices, (&search.rules, &offers.engine));
+        for (at, reading) in cases(&search) {
+            let heard = Heard::at(&search.analysis, &search.slices, at, offers.offer_lag);
+            let account = ChordAccounts::new(&heard, offers, (&keys, &again)).of(reading).unwrap();
+            let Some((told, _)) = key_told(&account, (&keys, "this reading"), music).unwrap() else {
+                continue;
+            };
+            let standings = keys.of(&account.given, reading.key.tonic).unwrap();
+            let events = || standings.iter().flat_map(|standing| standing.latest.events.iter().map(|e| e.at));
+            let is_earlier = standings.iter().any(|standing| standing.latest.stood_before)
+                || events().min() < events().max();
+            let says_so =
+                told.contains("the key was in play before") || told.contains("it was the key before");
+            assert!(is_earlier || !says_so, "{fixture} at slice {at}: {told}");
+            said[usize::from(says_so)] += 1;
+        }
+    }
+    assert!(said.iter().all(|&count| count > 0), "{said:?}");
 }

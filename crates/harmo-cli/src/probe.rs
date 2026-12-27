@@ -1,5 +1,6 @@
 //! The `probe-*` commands: research measures that read the expert labels, each printing what it finds.
 
+pub mod accounts;
 pub mod added_keys;
 pub mod cadences;
 pub mod chord_grounds;

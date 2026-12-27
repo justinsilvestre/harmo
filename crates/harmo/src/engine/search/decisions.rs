@@ -68,6 +68,13 @@ pub struct Dropped {
     pub why: DropReason,
 }
 
+impl Dropped {
+    /// The interpretations that it grew from: its parent, then those merged into it.
+    pub fn before(&self) -> impl Iterator<Item = KeyHypothesisId> + '_ {
+        std::iter::once(self.parent).chain(self.merged.iter().copied())
+    }
+}
+
 /// Why an interpretation was dropped, by the step that dropped it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum DropReason {
