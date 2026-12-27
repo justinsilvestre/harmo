@@ -166,7 +166,7 @@ fn listed(
     let left_behind = decided.left_out.into_iter().filter(|_| tells);
     not_listed.extend(left_behind.map(|(given, why)| (given, NotOffered::LeftBehind(why))));
     for (given, why) in &not_listed {
-        trace::offer_not_listed(heard.now(), (given.first(), given.label()), why);
+        trace::offer_not_listed(heard.now(), given, why);
     }
     let mut kept = decided.kept.with_reasons(|_, (affordable, ())| affordable);
     put_in_order(&moment, kept.as_mut_slice(), |(given, _)| given.label());

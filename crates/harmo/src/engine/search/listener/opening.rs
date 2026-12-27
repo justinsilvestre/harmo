@@ -111,7 +111,7 @@ impl<'a> OpeningTests<'a> {
         let is_open = |key: Key| plays().any(|(play, _)| play.opening && play.established == key);
         let opened = opening_tonic(&slices[..=index]).filter(|&key| is_open(key));
         if let Some(opened) = opened.filter(|&key| stays_beside(key, settled)) {
-            trace::settle_way(index, opened, trace::Settle::OpeningTonic);
+            trace::settled_beside(index, opened);
             settled.push(opened);
         }
         OpeningTests { slices, index, settled, set_aside }

@@ -14,6 +14,7 @@
 //! The condition behind each event, with its decision and source, is in `conditions`.
 
 pub mod conditions;
+pub mod keys_came;
 pub mod record;
 
 use super::keys::Named;
@@ -30,38 +31,50 @@ use crate::engine::search::proposals::{ProposedChord, Readings};
 use crate::memory::key::play::{KeyPlay, Tonicized};
 use crate::offers::offer::filter::Unheard;
 use crate::offers::offer::pool::reasons::{LeftOut, Outcome};
+use crate::offers::offered::by_states::Given;
 use crate::offers::offered::reasons::{LetIn, NotOffered};
 use crate::rules::key::given_up::KeysLeft;
-use crate::rules::key::in_play::{Sign, is_own_chord};
-use crate::theory::chord::Chord;
+use crate::rules::key::in_play::is_own_chord;
 use crate::theory::key::Key;
 use crate::theory::label::Label;
+use keys_came::KeysCame;
+pub use keys_came::{Came, KeyEvent, KeyHeard, KeyStands, Stands};
 pub use record::{
-    Culprit, Fate, FateCount, GivenUp, KeyAtEntry, KeysHeld, LeftAt, LocalLeft, OfferEntry, Onward, Opening,
-    Proposal, Record, Settle, SignHeard, Standing, Target, Tried,
+    Culprit, Fate, FateCount, GivenUp, KeyNamed, KeysHeld, LeftAt, LocalLeft, OfferEntry, Onward, Opening,
+    Proposal, Record, Settle, Standing, Target, Tried,
 };
 use std::cell::{Cell, RefCell};
 
 thread_local! {
     static ON: Cell<bool> = const { Cell::new(false) };
     static RECORDS: RefCell<Vec<Record>> = const { RefCell::new(Vec::new()) };
+    static KEYS: RefCell<KeysCame> = RefCell::new(KeysCame::default());
 }
 
 /// Starts a trace of each target in one search, forgetting any trace before, on this thread.
 pub fn start(targets: &[Target]) {
     RECORDS.with(|r| *r.borrow_mut() = targets.iter().map(|&target| Record::new(target)).collect());
+    KEYS.with(|keys| *keys.borrow_mut() = KeysCame::default());
     ON.with(|on| on.set(true));
 }
 
 /// Stops the trace and returns what it recorded, a record for each target in the order given.
 pub fn finish() -> Vec<Record> {
     ON.with(|on| on.set(false));
+    KEYS.with(|keys| *keys.borrow_mut() = KeysCame::default());
     RECORDS.with(|r| std::mem::take(&mut *r.borrow_mut()))
 }
 
 /// Reports whether a trace is being recorded on this thread.
 pub fn is_on() -> bool {
     ON.with(Cell::get)
+}
+
+/// Runs `f` on what the interpretations have heard of the keys.
+fn with_keys(f: impl FnOnce(&mut KeysCame)) {
+    if is_on() {
+        KEYS.with(|keys| f(&mut keys.borrow_mut()));
+    }
 }
 
 /// Runs `f` on the record of each target.
@@ -165,57 +178,86 @@ pub fn contradicted(pending: &Pending, moment: &Moment, decided: &ByEvidence) {
 }
 
 /// Records what holding by state did with the hypotheses stated at the slice: which were held for their state, which
-/// carried beside one held as another answer, which kept as pasts; which held ones follow the moment's reading on;
-/// and, for those that open the reading's chord at the slice, the keys in play before and after it.
+/// carried beside one held as another answer, which kept as pasts; which held ones follow the moment's reading on; how the
+/// keys stand in each; and how the reading's key stands in those that open the reading's chord at the slice.
 pub fn held(
     pending: &Pending,
     moment: &Moment,
     stated: &Named,
     (held, merged): (&HeldAfter, &[(usize, MergedInto)]),
 ) {
+    let kept: Vec<&Held> = held.iter().map(|(h, _)| h).collect();
+    with_keys(|keys| keys.hold((pending, moment.index), stated, (&kept, merged)));
     with_record(|record| {
         let index = moment.index;
         if index <= record.target.at {
-            let key = record.target.reading.key;
-            let mut standing = Standing::default();
-            for (h, _) in held.iter() {
-                let play = h.state.play;
-                standing.opening |= play.opening && play.established == key;
-                standing.established |= !play.opening && play.established == key;
-                standing.local |= play.locals.has_tonic(key.tonic);
-            }
-            if record.standing.last().map(|s| s.1) != Some(standing) {
-                record.standing.push((index, standing));
-            }
-            if index == record.target.at {
-                let opening = held.iter().map(|(h, _)| h.state.play).filter(|play| play.opening);
-                opening.for_each(|play| match record.possible_keys.contains(&play.established) {
-                    true => {}
-                    false => record.possible_keys.push(play.established),
-                });
-            }
+            note_standing(record, index, &kept);
         }
         let mut fates: Vec<(usize, Fate)> = held.iter().map(|(h, why)| (h.stated, (*why).into())).collect();
         fates.extend(merged.iter().map(|&(i, why)| (i, why.into())));
         fates.sort_unstable_by_key(|(i, _)| *i);
-        for (((h, (state, before)), (_, named)), (_, fate)) in stated.iter().zip(fates) {
-            let Some((reading, now)) = followed(record, pending, moment, h) else { continue };
+        for ((one, (_, named)), (_, fate)) in stated.iter().zip(fates) {
+            let Some((reading, now)) = followed(record, pending, moment, &one.0) else { continue };
             record.count(index, (fate, reading, now), None, Vec::new());
-            if !record.named.contains(&(index, now, *named)) {
-                record.named.push((index, now, *named));
-            }
-            let opens = pending.segment(h).heard.start as usize == index;
+            let opens = pending.segment(&one.0).heard.start as usize == index;
             if opens && index <= record.target.at {
-                record.keys.push(KeyAtEntry { slice: index, before: *before, after: state.play, reading });
+                let tonic = record.target.reading.key.tonic;
+                let stands = KEYS.with(|keys| keys.borrow().stands((pending, index), one, tonic));
+                note_named(&mut record.keys, KeyNamed::new((index, &kept), one.1.0.play, *named, stands));
             }
         }
-        let kept = || held.iter().map(|(h, _)| h);
-        record.pending_carriers = kept().map(|h| carries(record, pending, moment, h)).collect();
+        record.pending_carriers = kept.iter().map(|h| carries(record, pending, moment, h)).collect();
+        note_followed(record, (index, stated), &kept);
         record.pending_left = match index <= record.target.at {
-            true => kept().map(|h| left_at(record, pending, (index, stated), h)).collect(),
+            true => kept.iter().map(|h| left_at(record, pending, (index, stated), h)).collect(),
             false => Vec::new(),
         };
     });
+}
+
+/// Records how the reading's key stands among the hypotheses held at a slice up to the moment, and at the moment the keys
+/// possible from the start.
+fn note_standing(record: &mut Record, index: usize, held: &[&Held]) {
+    let key = record.target.reading.key;
+    let mut standing = Standing::default();
+    for play in held.iter().map(|h| h.state.play) {
+        standing.opening |= play.opening && play.established == key;
+        standing.established |= !play.opening && play.established == key;
+        standing.local |= play.locals.has_tonic(key.tonic);
+    }
+    if record.standing.last().map(|s| s.1) != Some(standing) {
+        record.standing.push((index, standing));
+    }
+    if index == record.target.at {
+        for play in held.iter().map(|h| h.state.play).filter(|play| play.opening) {
+            if !record.possible_keys.contains(&play.established) {
+                record.possible_keys.push(play.established);
+            }
+        }
+    }
+}
+
+/// Records, at the first slice from the moment on where hypotheses held give the moment the reading, how its key stands in
+/// them.
+fn note_followed(record: &mut Record, (index, stated): (usize, &Named), all: &[&Held]) {
+    if !record.followed.is_empty() {
+        return;
+    }
+    let tonic = record.target.reading.key.tonic;
+    let carriers = all.iter().enumerate().zip(&record.pending_carriers).filter(|(_, carries)| **carries);
+    for ((place, held), _) in carriers {
+        let (_, (_, named)) = &stated.as_slice()[held.stated];
+        let stands = |keys: &KeysCame| keys.held(place).iter().find(|s| s.key.tonic == tonic).copied();
+        let stands = KEYS.with(|keys| stands(&keys.borrow()));
+        note_named(&mut record.followed, KeyNamed::new((index, all), held.state.play, *named, stands));
+    }
+}
+
+fn note_named(all: &mut Vec<(KeyNamed, usize)>, named: KeyNamed) {
+    match all.iter_mut().find(|(one, _)| *one == named) {
+        Some((_, count)) => *count += 1,
+        None => all.push((named, 1)),
+    }
 }
 
 /// Where the reading's key last left, as a local key, the interpretations that lead to a hypothesis held at slice
@@ -235,9 +277,13 @@ fn left_at(
         return None;
     }
     if before.locals.has_tonic(tonic) {
-        let sign = (record.signs.iter()).find(|s| {
-            s.slice == index && s.key.tonic != tonic && after.locals.keys().any(|k| k.tonic == s.key.tonic)
-        });
+        let is_replacing = |heard: &KeyHeard| {
+            matches!(heard.event, KeyEvent::Sign(_))
+                && heard.key.tonic != tonic
+                && after.locals.has_tonic(heard.key.tonic)
+        };
+        let heard = |keys: &KeysCame| keys.events(&held.hypothesis).iter().copied().find(is_replacing);
+        let sign = KEYS.with(|keys| heard(&keys.borrow()));
         let begins = pending.segment(&held.hypothesis).heard.start as usize == index;
         let lapses = begins
             && !is_own_chord(pending.segment(&held.hypothesis).heard.chord, record.target.reading.key)
@@ -245,7 +291,7 @@ fn left_at(
                 key.is_some_and(|k| k.tonic == tonic) && stage == Tonicized::AtResolution
             });
         let why = match sign {
-            Some(&sign) => LocalLeft::Replaced(sign, before.established),
+            Some(sign) => LocalLeft::Replaced(sign),
             None if lapses => LocalLeft::Lapsed,
             None => LocalLeft::GoesOn,
         };
@@ -296,6 +342,7 @@ fn carries(record: &Record, pending: &Pending, moment: &Moment, held: &Held) -> 
 /// Records which of the hypotheses stored after the slice, in the order they were held, follow the moment's reading
 /// on, and how many of them give the moment that reading in their own history.
 pub fn committed(moment: &Moment, stored: &[KeyHypothesisId]) {
+    with_keys(|keys| keys.store(stored));
     with_record(|record| {
         let flags = std::mem::take(&mut record.pending_carriers);
         let lefts = std::mem::take(&mut record.pending_left);
@@ -386,64 +433,46 @@ fn follows_opening_in(record: &Record, moment: &Moment, reading: &Label) -> bool
     index >= target.from && index <= target.at && target.holds_chord(reading)
 }
 
-/// Returns the keys that the history ending in `hypothesis`, stored at the slice before `index`, holds once its last
-/// segment closes (`play`), with the first slice since which it has held each, as its own history shows: the keys in
-/// play stored at each slice of it (`KeyMemories::keys_now`).
-pub fn keys_held(moment: &Moment, hypothesis: KeyHypothesisId, play: KeyPlay) -> KeysHeld {
-    let layers = moment.layers;
-    let chain = std::iter::successors((hypothesis != KeyHypothesisId::NONE).then_some(hypothesis), |&h| {
-        Some(layers.key.get(h).parent).filter(|&p| p != KeyHypothesisId::NONE)
-    });
-    let plays: Vec<KeyPlay> =
-        chain.map_while(|h| layers.key_memory.keys_now(h).map(|now| now.play)).collect();
-    let slice_of = |steps: usize| (moment.index - 1).saturating_sub(steps);
-    let same = |p: &KeyPlay| p.established == play.established && p.opening == play.opening;
-    let run = plays.iter().take_while(|p| same(p)).count().max(1);
-    let since = slice_of(run - 1);
-    let settled_at_since = !play.opening && plays.get(run).is_some_and(|p| p.opening);
-    let local_since = |key: Key| {
-        let run = plays.iter().take_while(|p| p.locals.has_tonic(key.tonic)).count().max(1);
-        (key, slice_of(run - 1))
+/// Returns the keys that `hypothesis`, stored at the slice before, holds once its last segment closes (`play`), each with
+/// how it came to stand so.
+pub fn keys_held(hypothesis: KeyHypothesisId, play: KeyPlay) -> KeysHeld {
+    let stood = KEYS.with(|keys| keys.borrow().stored(hypothesis).to_vec());
+    let of = |(key, stands): (Key, Stands)| {
+        let found = stood.iter().find(|s| s.key == key && s.stands == stands).copied();
+        found.unwrap_or(KeyStands { key, stands, came: None })
     };
-    let locals = play.locals.keys().map(local_since).collect();
-    KeysHeld { established: play.established, opening: play.opening, since, settled_at_since, locals }
+    let all = keys_came::standing(&play).filter(|(_, stands)| *stands != Stands::AtCadence).map(of);
+    KeysHeld { established: play.established, opening: play.opening, keys: all.collect() }
 }
 
-/// Records a sign that brings `key` into play at slice `at`, heard in `chord`, which began at slice `start`.
-pub fn sign((start, at): (usize, usize), key: Key, sign: Sign, chord: Chord) {
-    with_record(|record| {
-        let heard = SignHeard { slice: at, start, key, sign, chord };
-        if !record.signs.contains(&heard) {
-            record.signs.push(heard);
-        }
-    });
+/// Forgets what was told of the keys before, as the state of an interpretation proposed is to be formed.
+pub fn listen() {
+    with_keys(KeysCame::listen);
 }
 
-/// Records how a sign settles an interpretation's opening reading on `key` at slice `at`.
-pub fn settle_way(at: usize, key: Key, way: Settle) {
-    with_record(|record| {
-        if !record.settle_ways.contains(&(at, key, way)) {
-            record.settle_ways.push((at, key, way));
-        }
-    });
+/// Keeps what was told of the keys since `listen` as heard by the interpretation proposed.
+pub fn keys_heard(pending: &Pending, moment: &Moment, h: &PendingKeyHypothesis) {
+    with_keys(|keys| keys.heard_by(pending, moment, h));
 }
 
-/// Records the keys that signs settled the opening reading on, as of slice `at`.
+/// Tells what the chord heard now does to `key` for a listener who holds the key `held`.
+pub fn key_event(event: KeyEvent, key: Key, held: Key) {
+    with_keys(|keys| keys.tell(event, key, held));
+}
+
+/// Records that the opening reading on `key` is settled at slice `at` with that of the key a sign settled.
+pub fn settled_beside(at: usize, key: Key) {
+    with_keys(|keys| keys.settle(at, key, Settle::OpeningTonic, None));
+}
+
+/// Records the keys that signs settled the opening reading on, as of slice `at`, each with how.
 pub fn opening_settled(at: usize, keys: &[Key]) {
     with_record(|record| {
         for &key in keys {
-            if !record.settled.iter().any(|s| s.1 == key) {
-                record.settled.push((at, key));
+            if !record.settled.iter().any(|(_, settled, _)| *settled == key) {
+                let came = KEYS.with(|came| came.borrow().settled(at, key));
+                record.settled.push((at, key, came));
             }
-        }
-    });
-}
-
-/// Records a cadence in `key` confirmed as a new group begins at slice `at`.
-pub fn confirmed(at: usize, key: Key) {
-    with_record(|record| {
-        if !record.confirmed.contains(&(at, key)) {
-            record.confirmed.push((at, key));
         }
     });
 }
@@ -451,6 +480,7 @@ pub fn confirmed(at: usize, key: Key) {
 /// Records the keys that every history gives up at slice `at`, for the key in which the music goes on.
 pub fn given_up(at: usize, left: &KeysLeft) {
     let given_up = || left.keys().iter().map(|key| GivenUp { at, key, to: left.to(), why: left.why() });
+    with_keys(|keys| keys.give_up(given_up()));
     with_record(|record| record.given_up.extend(given_up()));
 }
 
@@ -467,7 +497,7 @@ pub fn offer_entry(
             let decided = outcome.err().map(|why| why.rule());
             let also = failed.iter().filter(|why| Some(why.rule()) != decided).copied().collect();
             let outcome = outcome.map(LetIn::Held).map_err(NotOffered::Pool);
-            record.offer_entries.push(OfferEntry { hypothesis, label, outcome, also });
+            record.offer_entries.push(OfferEntry { hypothesis, label, outcome, answers: None, also });
         }
     });
 }
@@ -494,13 +524,18 @@ pub fn offer_lacks<'a>(
 
 /// Records why the offering left out a reading of the moment `now`, offered from `hypothesis` first, beside the others of the
 /// list.
-pub fn offer_not_listed(now: usize, (hypothesis, label): (KeyHypothesisId, Label), why: &NotOffered) {
+pub fn offer_not_listed(now: usize, given: &Given, why: &NotOffered) {
+    let (hypothesis, label) = (given.first(), given.label());
+    let answers = match given.why() {
+        LetIn::Answer { reading, .. } => Some(reading),
+        LetIn::Held(_) => None,
+    };
     with_record(|record| {
         if now != record.target.at || !record.target.holds_chord(&label) {
             return;
         }
         let outcome = Err(why.clone());
         record.offer_entries.retain(|entry| entry.label != label || entry.outcome.is_err());
-        record.offer_entries.push(OfferEntry { hypothesis, label, outcome, also: Vec::new() });
+        record.offer_entries.push(OfferEntry { hypothesis, label, outcome, answers, also: Vec::new() });
     });
 }
