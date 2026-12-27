@@ -1411,7 +1411,7 @@ fn held_clause(
 ) -> String {
     let notes = listed(&identifying_notes(label));
     let because = match offered {
-        Offered::LeftOpen => format!(
+        Offered::LeftOpen(_) => format!(
             "although its chord's bass and identifying notes, {notes}, have not all sounded, it holds every note sounding \
              at {at}, while every chord that the notes bear out there leaves out one that does not go on by step to a note \
              of that chord"
@@ -1434,17 +1434,17 @@ fn held_clause(
             "although its chord's bass and identifying notes, {notes}, have not all sounded, the notes bear out no \
              reading of {at}, so they leave none out, and every reading whose key is in force is offered"
         ),
-        Offered::GoesOnAs(let_go) => format!(
+        Offered::GoesOnAs(let_go, _) => format!(
             "{}, so the seventh chord held there goes on as this triad, {notes}",
             let_go_of(let_go, music)
         ),
-        Offered::InKeyHeld(stray) => {
+        Offered::InKeyHeld(stray, _) => {
             return format!(
                 "an interpretation still followed at {until} hears {} at {at}; the {}, struck at {}, keeps that \
                  interpretation's own chord from being offered, and this names the chord that the notes state there in its key",
                 words::key(label.key),
-                words::pitch(stray.note.tpc),
-                music.place(stray.onset)
+                words::pitch(stray.note.tpc()),
+                music.place(stray.note.slice())
             );
         }
     };
@@ -1735,7 +1735,7 @@ fn offered_reading(
     let at = until.map_or(String::new(), |until| format!(" at {until}"));
 
     match why {
-        LetIn::Held(Offered::InKeyHeld(_)) => {
+        LetIn::Held(Offered::InKeyHeld(..)) => {
             quiet.push(c::of_let_in(why));
             clauses.push(format!(
                 "offered{at}, where an interpretation still followed hears {}, as the name in that key of the chord that \
@@ -1850,7 +1850,7 @@ pub fn not_borne_out(label: &Label, lacking: Lacking, (start, end): (usize, usiz
         true => format!("at {}", music.place(start)),
         false => format!("from {} to {}", music.place(start), music.place(end)),
     };
-    if lacking == Lacking::Bass {
+    if matches!(lacking, Lacking::Bass { .. }) {
         return format!(
             "{}, the bass it names, is not heard as the bass at the moment",
             words::pitch(label.bass())
@@ -1878,8 +1878,8 @@ pub fn silent_notes(label: &Label, lacking: Lacking, (start, end): (usize, usize
     let sounding = classes_of(music.slices, (start, end));
     let sounds = |tpc: Tpc| sounding & 1 << pitch_class(tpc) != 0;
     match lacking {
-        Lacking::Bass => Some(label.bass()).filter(|&bass| !sounds(bass)).into_iter().collect(),
-        Lacking::Members => identifying_members(label).filter(|&member| !sounds(member)).collect(),
+        Lacking::Bass { .. } => Some(label.bass()).filter(|&bass| !sounds(bass)).into_iter().collect(),
+        Lacking::Members(_) => identifying_members(label).filter(|&member| !sounds(member)).collect(),
     }
 }
 
@@ -1893,12 +1893,12 @@ fn identifying_members(label: &Label) -> impl Iterator<Item = Tpc> {
 
 /// Says how a note sounding at the moment keeps a chord from being offered there.
 pub fn kept_from_moment(stray: &Stray, music: Music) -> String {
-    let note = words::pitch(stray.note.tpc);
+    let note = words::pitch(stray.note.tpc());
     let struck = format!(
         "the {note}, struck at {} and still sounding, is outside its chord",
-        music.place(stray.onset)
+        music.place(stray.note.slice())
     );
-    match stray.why {
+    match stray.why() {
         Why::ChordNotSuggested => format!(
             "{struck}; it falls on a beat and stays, where fewer than two notes of the chord sound, and it does not \
                      resolve by step within the chord"
@@ -1906,7 +1906,7 @@ pub fn kept_from_moment(stray: &Stray, music: Music) -> String {
         Why::FigureNote => format!(
             "its bass, the {note} struck at {}, is only a note of a broken chord, struck alone and off the beat, and the \
                      same chord is offered over the lowest bass it has had",
-            music.place(stray.onset)
+            music.place(stray.note.slice())
         ),
     }
 }
@@ -1914,12 +1914,11 @@ pub fn kept_from_moment(stray: &Stray, music: Music) -> String {
 /// Says how the root or seventh of a chord moved on: "its E moved by step to F♯ at m. 25, beat 1".
 pub fn let_go_of(let_go: &LetGo, music: Music) -> String {
     let steps = let_go.steps().map(|step| {
-        let ((_, from), (at, to)) = (step.from, step.to);
         format!(
             "its {} moved by step to {} at {}",
-            words::pitch(from.tpc),
-            words::pitch(to.tpc),
-            music.place(at)
+            words::pitch(step.from.tpc()),
+            words::pitch(step.to.tpc()),
+            music.place(step.to.slice())
         )
     });
     steps.collect::<Vec<_>>().join(" and ")

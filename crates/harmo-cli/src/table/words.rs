@@ -20,9 +20,10 @@ use harmo::offers::offered::reasons::{LetIn, NotOffered};
 use harmo::pitch::Tpc;
 use harmo::rules::chord::condition::stated::Missing;
 use harmo::rules::chord::condition::stray::Why;
-use harmo::rules::chord::condition::unresolved::NoteOutside;
+use harmo::rules::chord::condition::unresolved::NoKind;
 use harmo::rules::chord::condition::{Ruled, RuledBy};
 use harmo::rules::chord::proposal::Unproposed;
+use harmo::rules::grounds::{HeardNote, NoteInLine};
 use harmo::rules::key::sign::Sign;
 use harmo::theory::label::Label;
 
@@ -59,8 +60,8 @@ impl Told {
 fn sounding(music: Music, slices: std::ops::RangeInclusive<usize>) -> Vec<(usize, usize)> {
     let mut found: Vec<(usize, usize)> = Vec::new();
     for slice in slices {
-        for note in &music.slices[slice].notes {
-            let at = struck_at(music, slice, note);
+        for place in 0..music.slices[slice].notes.len() {
+            let at = struck_at(music, HeardNote::at(music.slices, (slice, place)));
             if !found.contains(&at) {
                 found.push(at);
             }
@@ -70,7 +71,8 @@ fn sounding(music: Music, slices: std::ops::RangeInclusive<usize>) -> Vec<(usize
 }
 
 /// Where a note sounding at a slice was struck: the slice, and its place among the notes there.
-fn struck_at(music: Music, slice: usize, note: &harmo::score::slicing::SliceNote) -> (usize, usize) {
+fn struck_at(music: Music, heard: HeardNote) -> (usize, usize) {
+    let (slice, note) = (heard.slice(), heard.note(music.slices));
     let is_it = |other: &harmo::score::slicing::SliceNote| {
         (other.midi, other.tpc, other.part, other.voice) == (note.midi, note.tpc, note.part, note.voice)
     };
@@ -144,13 +146,13 @@ pub fn passed(passed: &Passed, reading: &Label, (at, until): (usize, usize), mus
                 Offered::BorneOut { bass: BassHeard::LedChord, .. } => "over the bass that led it",
                 Offered::BorneOut { bass: BassHeard::TonicPedal, .. } => "above a pedal point",
                 Offered::BorneOut { .. } => "yes",
-                Offered::LeftOpen => "left open",
+                Offered::LeftOpen(_) => "left open",
                 Offered::NoneBorneOut => "as none is",
-                Offered::InKeyHeld(_) => "names the chord stated",
-                Offered::GoesOnAs(_) => "what is left of the seventh chord",
+                Offered::InKeyHeld(..) => "names the chord stated",
+                Offered::GoesOnAs(..) => "what is left of the seventh chord",
             };
             let condition = c::of_let_in(&LetIn::Held(*why));
-            let Offered::BorneOut { bass: BassHeard::AtMoment | BassHeard::UnderLine, over } = why else {
+            let Offered::BorneOut { bass: BassHeard::AtMoment | BassHeard::UnderLine, over, .. } = why else {
                 return Told::new(short, condition.says, condition);
             };
             let notes = identifying_notes(reading);
@@ -273,8 +275,7 @@ fn kept_out(why: KeptOut, key: &str, at: usize, music: Music) -> Told {
     match why {
         KeptOut::NotAdmitted => plain(format!("no way into {key}")),
         KeptOut::OutsideFirstScale(note) => {
-            let name = pitch(music.slices[at].notes[note as usize].tpc);
-            plain(format!("{name} is outside {key}")).naming([(at, note as usize)])
+            plain(format!("{} is outside {key}", pitch(note.tpc()))).naming([place_of(note)])
         }
         KeptOut::NoSign => Told::new(
             format!("no sign of {key}"),
@@ -283,14 +284,15 @@ fn kept_out(why: KeptOut, key: &str, at: usize, music: Music) -> Told {
         ),
         KeptOut::BeginsAgain => plain("its chord goes on already".to_string()),
         KeptOut::PedalLeft(note) => {
-            about(note, at, condition, music, |name| format!("the pedal point {name} moves on"))
+            let short = |name| format!("the pedal point {name} moves on");
+            about((note, NoKind::PedalLeft), at, condition, music, short)
         }
     }
 }
 
 /// Tells of a note outside a chord, and how its line moves.
 fn about(
-    outside: NoteOutside,
+    outside: (NoteInLine, NoKind),
     at: usize,
     condition: Condition,
     music: Music,
@@ -298,8 +300,12 @@ fn about(
 ) -> Told {
     let culprit = Culprit::of(outside, (music.slices, at));
     let says = format!("{}; {}", condition.says, music.culprit(&culprit));
-    let note = (outside.onset as usize, outside.note as usize);
-    Told::new(short(pitch(culprit.note.tpc)), says, condition).naming([note])
+    Told::new(short(pitch(culprit.note.tpc)), says, condition).naming([place_of(outside.0.note)])
+}
+
+/// The slice of a note heard, and its place there.
+fn place_of(note: HeardNote) -> (usize, usize) {
+    (note.slice(), note.place())
 }
 
 fn dropped(why: DropReason, reading: &Label, at: usize, music: Music) -> Told {
@@ -309,13 +315,15 @@ fn dropped(why: DropReason, reading: &Label, at: usize, music: Music) -> Told {
     match why {
         DropReason::Chord(by) => ruled(by, reading, at, music),
         DropReason::Opening(OutOfOpening::OutsideScale(note)) => {
-            let name = words::pitch_against(music.slices[at].notes[note as usize].tpc, reading.key);
-            plain(format!("{name} is outside {key}")).naming([(at, note as usize)])
+            let name = words::pitch_against(note.tpc(), reading.key);
+            plain(format!("{name} is outside {key}")).naming([place_of(note)])
         }
-        DropReason::Opening(OutOfOpening::SettledElsewhere) => plain("another key is confirmed".to_string()),
-        DropReason::Key(OutOfPlay::OpeningKeyLacks) => plain(format!("{key} lacks a note heard")),
-        DropReason::Key(OutOfPlay::NotInPlay) => plain(format!("{key} is not in force")),
-        DropReason::Key(OutOfPlay::PivotUnborne) => plain("no sign of its key followed".to_string()),
+        DropReason::Opening(OutOfOpening::SettledElsewhere(_)) => {
+            plain("another key is confirmed".to_string())
+        }
+        DropReason::Key(OutOfPlay::OpeningKeyLacks(_)) => plain(format!("{key} lacks a note heard")),
+        DropReason::Key(OutOfPlay::NotInPlay(_)) => plain(format!("{key} is not in force")),
+        DropReason::Key(OutOfPlay::PivotUnborne(_)) => plain("no sign of its key followed".to_string()),
     }
 }
 
@@ -329,9 +337,9 @@ fn fate_of(why: DropReason) -> Fate {
 
 /// Tells why the notes rule a chord out.
 fn ruled(by: RuledBy, reading: &Label, at: usize, music: Music) -> Told {
-    let condition = c::of_fate(Fate::Ruled(by.ruled));
-    if let Some(note) = by.note {
-        return about(note, at, condition, music, |name| match by.ruled {
+    let condition = c::of_fate(Fate::Ruled(by.ruled()));
+    if let Some(note) = by.note() {
+        return about((note.line, note.why), at, condition, music, |name| match by.ruled() {
             Ruled::UnansweredAnticipation => format!("{name} anticipates no chord"),
             _ => format!("{name} does not fit it"),
         });
@@ -341,7 +349,7 @@ fn ruled(by: RuledBy, reading: &Label, at: usize, music: Music) -> Told {
         let short = format!("its {name}, {}, does not sound", pitch(member));
         Told::new(short.clone(), format!("{short}: {}", condition.says), condition).lacking(vec![member])
     };
-    let told = match by.ruled {
+    let told = match by.ruled() {
         Ruled::Unstated(Missing::Root) => member(0, "root"),
         Ruled::Unstated(Missing::Fifth) => member(2, "fifth"),
         Ruled::Unstated(Missing::Seventh) => member(3, "seventh"),
@@ -364,8 +372,10 @@ fn not_offered(why: &NotOffered, reading: &Label, at: usize, music: Music) -> To
             Told::new(short, words::left_behind(why), condition)
         }
         NotOffered::LacksMember(member) => {
-            let (place, name) = if *member == Unheard::Root { (0, "root") } else { (3, "seventh") };
-            let tpc = reading.chord().members().nth(place).unwrap_or(reading.root);
+            let (name, tpc) = match *member {
+                Unheard::Root(tpc) => ("root", tpc),
+                Unheard::Seventh(tpc) => ("seventh", tpc),
+            };
             let short = format!("its {name}, {}, does not sound", pitch(tpc));
             Told::new(short.clone(), format!("{short}: {}", condition.says), condition)
                 .naming(sounding(music, at..=at))
@@ -379,7 +389,9 @@ fn not_offered(why: &NotOffered, reading: &Label, at: usize, music: Music) -> To
             let silent = silent_notes(reading, *lacking, *over, music);
             let missing: Vec<String> = silent.iter().copied().map(pitch).collect();
             let short = match missing.as_slice() {
-                _ if *lacking == Lacking::Bass => format!("{} is not the bass", pitch(reading.bass())),
+                _ if matches!(lacking, Lacking::Bass { .. }) => {
+                    format!("{} is not the bass", pitch(reading.bass()))
+                }
                 [] => "its notes do not sound together".to_string(),
                 [one] => format!("{one} does not sound"),
                 notes => format!("{} do not sound", listed(notes)),
@@ -388,23 +400,19 @@ fn not_offered(why: &NotOffered, reading: &Label, at: usize, music: Music) -> To
             Told::new(short, says, condition).naming(sounding(music, over.0..=over.1)).lacking(silent)
         }
         NotOffered::Pool(LeftOut::LetGo(let_go)) => {
-            let gone: Vec<String> = let_go.steps().map(|step| pitch(step.from.1.tpc)).collect();
+            let gone: Vec<String> = let_go.steps().map(|step| pitch(step.from.tpc())).collect();
             let short = format!("{} has moved on", listed(&gone));
             let left = let_go.steps().flat_map(|step| [step.from, step.to]);
             Told::new(short, let_go_of(let_go, music), condition)
-                .naming(left.map(|(slice, note)| struck_at(music, slice, &note)))
+                .naming(left.map(|note| struck_at(music, note)))
         }
         NotOffered::Pool(LeftOut::KeptOut(stray)) => {
-            let name = pitch(stray.note.tpc);
-            let short = match stray.why {
+            let name = pitch(stray.note.tpc());
+            let short = match stray.why() {
                 Why::FigureNote => format!("{name} is no bass of its own"),
                 Why::ChordNotSuggested => format!("{name} belongs to another chord"),
             };
-            Told::new(short, kept_from_moment(stray, music), condition).naming([struck_at(
-                music,
-                stray.onset,
-                &stray.note,
-            )])
+            Told::new(short, kept_from_moment(stray, music), condition).naming([struck_at(music, stray.note)])
         }
     }
 }

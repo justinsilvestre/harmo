@@ -22,7 +22,7 @@ const F_SHARP_A: [Spec; 2] = [("F#", 66, 3, true), ("A", 69, 4, true)];
 fn a_note_struck_on_a_beat_with_no_note_of_the_chord_keeps_it_from_being_offered_while_it_sounds() {
     let slices = d_in_the_bass(2, &F_SHARP_A, 2.0, ("G", 43, 1, true));
     let c_major = chord("C", Quality::Major);
-    let why = |now| stray_note(&slices, c_major, (1, 2), now).map(|stray| (stray.onset, stray.why));
+    let why = |now| stray_note(&slices, c_major, (1, 2), now).map(|stray| (stray.note.slice(), stray.why()));
     assert_eq!((why(1), why(2)), (Some((1, Why::ChordNotSuggested)), None));
 }
 
@@ -31,7 +31,7 @@ fn a_bass_struck_with_one_note_of_the_chord_keeps_it_from_being_offered_only_on_
     let over = [("E", 64, 3, true), ("A", 69, 4, true)];
     let stray = |level| {
         let slices = d_in_the_bass(level, &over, 2.0, ("G", 43, 1, true));
-        stray_note(&slices, chord("C", Quality::Major), (1, 2), 1).map(|stray| stray.note.midi)
+        stray_note(&slices, chord("C", Quality::Major), (1, 2), 1).map(|stray| stray.note.note(&slices).midi)
     };
     assert_eq!((stray(4), stray(2)), (Some(50), None));
 }

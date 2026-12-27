@@ -22,7 +22,7 @@
 //! the chord is judged as any other.
 
 use super::record::{self, Why};
-use super::{Ruled, RuledBy, is_ninth};
+use super::{RuledBy, is_ninth};
 use crate::engine::chord::hooks::ChordSliceContext;
 use crate::engine::chord::listening::{ChordListening, Unresolved};
 use crate::engine::decision::fails;
@@ -34,6 +34,7 @@ use crate::rules::chord::nonchord_tone::{
     Motion, NonchordKind, NoteLine, crosses_long_rest, motion, pedal_onset,
 };
 use crate::rules::chord::ornament_figure::LOOK_AHEAD;
+use crate::rules::grounds::{HeardNote, HeardNotes, NoteInLine};
 use crate::score::lines::sounds_to_end;
 use crate::score::slicing::{Slice, SliceNote};
 use crate::theory::chord::Chord;
@@ -44,7 +45,8 @@ enum Verdict {
     Explained,
     NotYetShown,
     AwaitsNextChord,
-    NoKind(NoKind),
+    /// It fits no kind, with the triad in which it began as a pedal point (`NoteOutside::began_in`).
+    NoKind(NoKind, Option<HeardNotes>),
     /// A held bass pedal point, not yet ended in agreement with a chord (`pedal_end`).
     PedalPending,
 }
@@ -53,7 +55,7 @@ impl Verdict {
     /// Returns the note judged, marked with what it is held as, where its kind is not yet shown.
     fn left_pending(self, note: Unresolved) -> Option<Unresolved> {
         match self {
-            Verdict::Explained | Verdict::NoKind(_) => None,
+            Verdict::Explained | Verdict::NoKind(..) => None,
             Verdict::NotYetShown => Some(Unresolved { pedal: false, ..note }),
             Verdict::PedalPending => Some(Unresolved { pedal: true, ..note }),
             Verdict::AwaitsNextChord => Some(Unresolved { awaits_next_chord: true, ..note }),
@@ -76,23 +78,21 @@ pub enum NoKind {
     PedalLeft,
 }
 
-/// A note outside a chord, struck at slice `onset` as the note at `note` there, and why it fits no kind of nonchord tone.
+/// A note outside a chord, with the notes before and after it in its line, and why it fits no kind of nonchord tone. For
+/// `NoKind::EntersFromRest` the line is not read, and only the note is given.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct NoteOutside {
-    pub onset: u32,
-    pub note: u32,
+    pub line: NoteInLine,
     pub why: NoKind,
+    /// For `NoKind::PedalLeft`, the triad heard earlier in the line in which its pitch class began as a chord tone. `None`
+    /// where it is the bass held from the chord before, whose tone it was.
+    pub began_in: Option<HeardNotes>,
 }
 
 impl NoteOutside {
-    fn of(pending: &Unresolved, why: NoKind) -> NoteOutside {
-        NoteOutside { onset: pending.onset as u32, note: pending.note as u32, why }
+    pub fn notes(&self) -> Vec<HeardNote> {
+        self.line.notes().chain(self.began_in.iter().flat_map(HeardNotes::iter)).collect()
     }
-}
-
-/// Rules the chord out by a note outside it.
-fn ruled_by<T>(ruled: Ruled, pending: &Unresolved, why: NoKind) -> Result<Option<T>, RuledBy> {
-    fails(true, || RuledBy { ruled, note: Some(NoteOutside::of(pending, why)) }).map(|()| None)
 }
 
 /// Judges a note outside the context's chord whose kind was not yet shown before its slice, and returns it where it
@@ -110,20 +110,27 @@ pub fn carried(context: &ChordSliceContext, unresolved: Unresolved) -> Result<Op
             if fires::is_on() && line.departure() == Motion::Same {
                 fires::print_chord("anticipation_unanswered", context.slice.start, context.chord);
             }
-            Verdict::NoKind(NoKind::AnticipationMovedOn)
+            Verdict::NoKind(NoKind::AnticipationMovedOn, None)
         }
         true => Verdict::AwaitsNextChord,
         false => verdict(context, (unresolved.onset, &line), unresolved.held_into_chord),
     };
-    let anticipated = Ruled::UnansweredAnticipation;
-    match verdict {
-        Verdict::NoKind(why) if unresolved.awaits_next_chord => ruled_by(anticipated, &unresolved, why),
-        Verdict::NoKind(why) => ruled_by(Ruled::NoKind, &unresolved, why),
-        Verdict::AwaitsNextChord if moved_on => {
-            ruled_by(anticipated, &unresolved, NoKind::AnticipationMovedOn)
-        }
-        verdict => Ok(verdict.left_pending(unresolved)),
-    }
+    let line = || line.heard(context.slices, (unresolved.onset, unresolved.note));
+    let (why, began_in) = match verdict {
+        Verdict::NoKind(why, began_in) => (why, began_in),
+        Verdict::AwaitsNextChord if moved_on => (NoKind::AnticipationMovedOn, None),
+        verdict => return Ok(verdict.left_pending(unresolved)),
+    };
+    let ruled = NoteOutside { line: line(), why, began_in };
+    rules_out(match why {
+        NoKind::AnticipationMovedOn => RuledBy::UnansweredAnticipation(ruled),
+        _ => RuledBy::NoKind(ruled),
+    })
+}
+
+/// Rules the chord out by a note outside it, so that none is held as not yet shown.
+fn rules_out<T>(by: RuledBy) -> Result<Option<T>, RuledBy> {
+    fails(true, || by).map(|()| None)
 }
 
 /// Reports whether a note outside a chord begun at slice `start`, struck at slice `onset` and approached and left by leap,
@@ -195,11 +202,11 @@ pub fn pedal_left(
     (slices, index, lines): (&[Slice], usize, &PendingLines),
     before: &ChordListening,
     chord: Chord,
-) -> Option<NoteOutside> {
-    let left = before.unresolved().filter(|unresolved| unresolved.pedal).find(|pending| {
+) -> Option<NoteInLine> {
+    let left = before.unresolved().filter(|unresolved| unresolved.pedal).find_map(|pending| {
         let note = slices[pending.onset].notes[pending.note];
-        let line = lines.line(slices, index, pending);
-        let Some((slice, next)) = line.next_at else { return false };
+        let line = lines.line(slices, index, &pending);
+        let (slice, next) = line.next_at?;
         let class = note.midi.rem_euclid(12);
         let agrees = chord.members().any(|tpc| i32::from(pitch_class(tpc)) == class);
         let other_kind = line.kind(pending.held_into_chord, false).is_some()
@@ -207,12 +214,13 @@ pub fn pedal_left(
                 (line.approach(), line.departure()),
                 (Motion::Silence, Motion::Step(_)) | (_, Motion::Silence)
             );
-        slice <= index && slices[slice].notes[next].midi.rem_euclid(12) != class && !other_kind && !agrees
+        let leaves = slice <= index && slices[slice].notes[next].midi.rem_euclid(12) != class;
+        (leaves && !other_kind && !agrees).then(|| line.heard(slices, (pending.onset, pending.note)))
     });
     if left.is_some() && fires::is_on() {
         fires::print("upper_pedal_change", slices[index].start, slices[index].start, None);
     }
-    left.map(|pending| NoteOutside::of(&pending, NoKind::PedalLeft))
+    left
 }
 
 /// Returns the notes outside the context's chord that its slice brings, by their places among the slice's notes:
@@ -237,12 +245,17 @@ pub fn struck(context: &ChordSliceContext, index: usize) -> Result<Option<Unreso
     };
     if !context.is_opening && enters_from_general_rest(context.slices, context.index) {
         fired_at_rest(context);
-        return ruled_by(Ruled::NoKind, &unresolved, NoKind::EntersFromRest);
+        let note = HeardNote::at(context.slices, (context.index, index));
+        let line = NoteInLine { note, before: None, next: None };
+        return rules_out(RuledBy::NoKind(NoteOutside { line, why: NoKind::EntersFromRest, began_in: None }));
     }
     let line = heard(context, note);
     unresolved.held_into_chord = context.is_opening && line.held;
     match verdict(context, (context.index, &line), unresolved.held_into_chord) {
-        Verdict::NoKind(why) => ruled_by(Ruled::NoKind, &unresolved, why),
+        Verdict::NoKind(why, began_in) => {
+            let line = line.heard(context.slices, (context.index, index));
+            rules_out(RuledBy::NoKind(NoteOutside { line, why, began_in }))
+        }
         verdict => Ok(verdict.left_pending(unresolved)),
     }
 }
@@ -262,7 +275,7 @@ fn verdict(context: &ChordSliceContext, (onset, line): (usize, &NoteLine), held_
     let (verdict, why) = judged(context, (onset, line), held_into_chord);
     let note = line.note();
     let at = context.index;
-    if fires::is_on() && matches!(verdict, Verdict::NoKind(_)) {
+    if fires::is_on() && matches!(verdict, Verdict::NoKind(..)) {
         fired_at_pedal_or_ninth(context, onset, &note);
     }
     record::note(|| record::Event::Note { at, onset, midi: note.midi, line: (note.part, note.voice), why });
@@ -286,8 +299,8 @@ fn judged(
     {
         return (verdict, Why::Ninth);
     }
-    let is_upper = is_upper_pedal(context.slices, onset, &line.note());
-    let began_as_chord_tone = is_upper || is_pedal_bass;
+    let began_in = upper_pedal(context.slices, onset, &line.note());
+    let began_as_chord_tone = began_in.is_some() || is_pedal_bass;
     let mut pedal_left = false;
     if began_as_chord_tone && is_bass {
         if fires::is_on() && crosses_long_rest(context.slices, onset, &line.note()) {
@@ -296,7 +309,7 @@ fn judged(
         let why = if is_pedal_bass { Why::PedalBass } else { Why::UpperPedal };
         // A bass pedal left before it ends in agreement is no pedal; the note is judged as any other below.
         match pedal_end(context, line) {
-            Verdict::NoKind(_) => pedal_left = true,
+            Verdict::NoKind(..) => pedal_left = true,
             verdict => return (verdict, why),
         }
     }
@@ -328,7 +341,7 @@ fn judged(
         }
         (_, Motion::Silence) if stops_at_general_rest(context.slices, onset, &line.note()) => {
             fired_at_rest(context);
-            (Verdict::NoKind(NoKind::StopsAtRest), Why::NoKind)
+            (Verdict::NoKind(NoKind::StopsAtRest, None), Why::NoKind)
         }
         (_, Motion::Silence) => (Verdict::Explained, Why::LineStops),
         (_, Motion::Beyond) => (Verdict::NotYetShown, Why::NotShown),
@@ -336,9 +349,9 @@ fn judged(
             if fires::is_on() {
                 fires::print("upper_pedal", context.slice.start, context.slice.start, None);
             }
-            (Verdict::NoKind(NoKind::PedalLeft), Why::NoKind)
+            (Verdict::NoKind(NoKind::PedalLeft, began_in), Why::NoKind)
         }
-        _ => (Verdict::NoKind(NoKind::Leaving), Why::NoKind),
+        _ => (Verdict::NoKind(NoKind::Leaving, None), Why::NoKind),
     }
 }
 
@@ -358,7 +371,7 @@ fn pedal_end(context: &ChordSliceContext, line: &NoteLine) -> Verdict {
             Verdict::Explained
         }
         Some((slice, _)) if slice > context.index => Verdict::PedalPending,
-        Some(_) => Verdict::NoKind(NoKind::PedalLeft),
+        Some(_) => Verdict::NoKind(NoKind::PedalLeft, None),
     }
 }
 
@@ -400,27 +413,33 @@ fn of_kind(is_pending: bool) -> Verdict {
 
 /// Reports whether a note struck at slice `onset` goes on a pitch class that its line has sounded since an earlier
 /// slice, where it was a member of a major or minor triad whose three notes sounded: a pedal point that "begins as
-/// a chord tone" (Kostka, Payne and Almén 2023, p. 210), above the bass.
-pub(super) fn is_upper_pedal(slices: &[Slice], onset: usize, note: &SliceNote) -> bool {
+/// a chord tone" (Kostka, Payne and Almén 2023, p. 210), above the bass. Returns the notes of that triad.
+pub(super) fn upper_pedal(slices: &[Slice], onset: usize, note: &SliceNote) -> Option<HeardNotes> {
     let start = pedal_onset(slices, onset, note);
     let pitch_class = note.midi.rem_euclid(12);
-    (start..onset).any(|index| is_triad_member(&slices[index], pitch_class))
-}
-
-/// Reports whether a pitch class is a member of a major or minor triad whose three notes sound in the slice.
-fn is_triad_member(slice: &Slice, pitch_class: i32) -> bool {
-    is_in_whole_triad(&slice.notes, pitch_class)
+    (start..onset).find_map(|index| {
+        let triad = whole_triad_with(&slices[index].notes, pitch_class)?;
+        let of_class = |class| HeardNote::find(slices, index, |note| note.midi.rem_euclid(12) == class);
+        Some(HeardNotes::found(triad.into_iter().filter_map(of_class)))
+    })
 }
 
 /// Reports whether a pitch class is a member of a major or minor triad whose three notes are among those given.
 fn is_in_whole_triad<'a>(notes: impl IntoIterator<Item = &'a SliceNote>, pitch_class: i32) -> bool {
+    whole_triad_with(notes, pitch_class).is_some()
+}
+
+/// Returns the pitch classes of a major or minor triad that has a pitch class as a member and whose three notes are among
+/// those given, if there is one.
+fn whole_triad_with<'a>(
+    notes: impl IntoIterator<Item = &'a SliceNote>,
+    pitch_class: i32,
+) -> Option<[i32; 3]> {
     let classes = notes.into_iter().fold(0u16, |set, n| set | 1 << n.midi.rem_euclid(12));
     let sounds = |pc: i32| classes & 1 << pc.rem_euclid(12) != 0;
-    let holds = |root: i32, triad: &[i32; 3]| {
-        triad.iter().all(|&interval| sounds(root + interval))
-            && triad.iter().any(|&interval| (root + interval).rem_euclid(12) == pitch_class)
-    };
-    (0..12).any(|root| [[0, 4, 7], [0, 3, 7]].iter().any(|triad| holds(root, triad)))
+    let on = |root: i32| [[0, 4, 7], [0, 3, 7]].map(|triad| triad.map(|interval| (root + interval) % 12));
+    let holds = |triad: &[i32; 3]| triad.iter().all(|&pc| sounds(pc)) && triad.contains(&pitch_class);
+    (0..12).flat_map(on).find(holds)
 }
 
 /// Prints where a note that rules the chord out is a ninth its line does not leave as a member, the held bass left

@@ -13,11 +13,12 @@ use crate::memory::key::play::KeyPlay;
 use crate::offers::offer::pool::reasons::LeftOut;
 use crate::offers::offered::reasons::{LetIn, NotOffered};
 use crate::pitch::Tpc;
-use crate::rules::chord::condition::unresolved::{NoKind, NoteOutside};
+use crate::rules::chord::condition::unresolved::NoKind;
 use crate::rules::chord::condition::{Ruled, RuledBy};
 use crate::rules::chord::nonchord_tone::{Motion, NoteLine};
 use crate::rules::chord::ornament_figure::LOOK_AHEAD;
 use crate::rules::grounds::ChordHeld;
+use crate::rules::grounds::NoteInLine;
 use crate::rules::key::given_up::Left;
 use crate::rules::key::in_play::Signed;
 use crate::rules::key::sign::SignTest;
@@ -74,7 +75,7 @@ pub enum Fate {
 
 impl From<RuledBy> for Fate {
     fn from(why: RuledBy) -> Fate {
-        Fate::Ruled(why.ruled)
+        Fate::Ruled(why.ruled())
     }
 }
 
@@ -82,7 +83,7 @@ impl From<OutOfOpening> for Fate {
     fn from(why: OutOfOpening) -> Fate {
         match why {
             OutOfOpening::OutsideScale(_) => Fate::OpeningScale,
-            OutOfOpening::SettledElsewhere => Fate::OpeningSettled,
+            OutOfOpening::SettledElsewhere(_) => Fate::OpeningSettled,
         }
     }
 }
@@ -90,9 +91,9 @@ impl From<OutOfOpening> for Fate {
 impl From<OutOfPlay> for Fate {
     fn from(why: OutOfPlay) -> Fate {
         match why {
-            OutOfPlay::OpeningKeyLacks => Fate::OpeningKeyLacks,
-            OutOfPlay::NotInPlay => Fate::KeyOutOfPlay,
-            OutOfPlay::PivotUnborne => Fate::PivotUnborne,
+            OutOfPlay::OpeningKeyLacks(_) => Fate::OpeningKeyLacks,
+            OutOfPlay::NotInPlay(_) => Fate::KeyOutOfPlay,
+            OutOfPlay::PivotUnborne(_) => Fate::PivotUnborne,
         }
     }
 }
@@ -142,11 +143,10 @@ pub struct Culprit {
 impl Culprit {
     /// Returns a note that keeps a chord from giving way or rules it out at slice `index`, with its line as the
     /// listener heard it there.
-    pub fn of(outside: NoteOutside, (slices, index): (&[Slice], usize)) -> Culprit {
-        let onset = outside.onset as usize;
-        let note = slices[onset].notes[outside.note as usize];
+    pub fn of((outside, why): (NoteInLine, NoKind), (slices, index): (&[Slice], usize)) -> Culprit {
+        let (onset, note) = (outside.note.slice(), *outside.note.note(slices));
         let line = NoteLine::heard_by_listener(slices, onset, &note, slices[index].start + LOOK_AHEAD);
-        Culprit { onset, note, approach: line.approach(), departure: line.departure(), why: outside.why }
+        Culprit { onset, note, approach: line.approach(), departure: line.departure(), why }
     }
 }
 

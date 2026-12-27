@@ -229,7 +229,7 @@ pub fn bear_out_parts(heard: &Heard, futures: Option<&Futures>, h: KeyHypothesis
     let notes = MomentNotes::of(heard);
     let bass = if notes.is_bass_heard(heard, label) {
         "bass"
-    } else if member_bass::of(heard, h, *label) == Some(label.bass()) {
+    } else if member_bass::of(heard, h, *label).is_some_and(|bass| bass.member == label.bass()) {
         "member"
     } else {
         "-"

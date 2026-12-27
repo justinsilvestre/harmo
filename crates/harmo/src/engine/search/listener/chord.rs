@@ -54,7 +54,8 @@ pub(crate) fn all_ruling_segment(moment: &Moment, segment: &ChordSegment) -> Vec
     all_ruling(&context_of(moment, segment), before)
 }
 
-fn context_of<'a>(moment: &Moment<'a>, segment: &ChordSegment) -> ChordSliceContext<'a> {
+/// Returns the context in which the chord conditions judge a segment at the moment's slice.
+pub fn context_of<'a>(moment: &Moment<'a>, segment: &ChordSegment) -> ChordSliceContext<'a> {
     let is_opening = segment.start as usize == moment.index;
     let context =
         ChordSliceContext::at(moment.slices, moment.index, segment.chord, is_opening).over(segment.held_bass);

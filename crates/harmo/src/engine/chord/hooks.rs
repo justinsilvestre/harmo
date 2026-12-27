@@ -3,11 +3,13 @@
 
 use crate::engine::bass::{Bass, BassNote};
 use crate::engine::model::HeldBass;
+use crate::rules::chord::proposal::SuggestedBy;
 use crate::score::slicing::Slice;
 use crate::theory::chord::Chord;
 
-/// Proposers receive every slice of the score and the index of the slice where a segment would open.
-pub type ProposeChordsFn = fn(&[Slice], usize, &[f64]) -> Vec<Chord>;
+/// Proposers receive every slice of the score and the index of the slice where a segment would open, and return each chord
+/// once, with the notes that suggest it.
+pub type ProposeChordsFn = fn(&[Slice], usize, &[f64]) -> Vec<(Chord, SuggestedBy)>;
 /// Returns a segment's bass evidence after it hears one more chord tone of its first slice.
 pub type BassFn = fn(Bass, &BassNote, &[f64]) -> Bass;
 

@@ -194,7 +194,7 @@ pub fn key(key: Key) -> String {
 }
 
 /// Says why a reading in a key left behind is withheld.
-pub fn left_behind(LeftBehind { key: left, cadence }: &LeftBehind) -> String {
+pub fn left_behind(LeftBehind { key: left, cadence, .. }: &LeftBehind) -> String {
     let (left, cadence) = (key(*left), key(*cadence));
     format!(
         "the music has gone on in {cadence} since its cadence, and neither {left}'s own dominant nor its tonic shows {left} again"

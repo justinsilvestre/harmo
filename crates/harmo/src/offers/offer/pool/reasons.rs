@@ -1,9 +1,10 @@
 //! Why a hypothesis of the pool offers a reading of the moment, or does not (`OfferPool::for_offers`).
 
 use crate::engine::decision::Reason;
-use crate::offers::evidence::notes::{BassHeard, Lacking};
+use crate::offers::evidence::notes::{BassHeard, Lacking, NotesFound};
 use crate::rules::chord::condition::stray::{Stray, Why};
 use crate::rules::chord::let_go::LetGo;
+use crate::rules::grounds::HeardNotes;
 
 /// The first and last slice of a chord, as one history hears it along one way the music goes on.
 pub type ChordSpan = (usize, usize);
@@ -11,18 +12,19 @@ pub type ChordSpan = (usize, usize);
 /// Why a reading is offered from a hypothesis.
 #[derive(Clone, Copy, Debug)]
 pub enum Offered {
-    /// The notes bear it out over the span of its chord, over the bass given.
-    BorneOut { bass: BassHeard, over: ChordSpan },
-    /// The notes of the moment leave its chord open, and no reading borne out accounts for all of them.
-    LeftOpen,
+    /// The notes given bear it out over the span of its chord, over the bass given.
+    BorneOut { bass: BassHeard, over: ChordSpan, notes: NotesFound },
+    /// The notes of the moment leave its chord open, and no reading borne out accounts for all of them. The notes are the
+    /// bass that bears it out and those of its members that sound at the moment.
+    LeftOpen(NotesFound),
     /// The notes bear out no reading of the moment, so they tell none apart.
     NoneBorneOut,
     /// The note given keeps out the hypothesis's own chord. The hypothesis goes on in its key, in which this names the chord
-    /// that the notes state.
-    InKeyHeld(Stray),
+    /// that the notes state: a note is given for each member sounding.
+    InKeyHeld(Stray, HeardNotes),
     /// The hypothesis's own seventh chord has let go of its root or seventh, and this names the triad it goes on as, which the
-    /// notes bear out.
-    GoesOnAs(LetGo),
+    /// notes given bear out.
+    GoesOnAs(LetGo, NotesFound),
 }
 
 /// Why a reading is not offered from a hypothesis.
@@ -80,10 +82,10 @@ impl Reason for Offered {
             Offered::BorneOut { bass: BassHeard::LedChord, .. } => "pool.borne_out.led_by_bass",
             Offered::BorneOut { bass: BassHeard::UnderLine, .. } => "pool.borne_out.under_a_line",
             Offered::BorneOut { bass: BassHeard::TonicPedal, .. } => "pool.borne_out.tonic_pedal",
-            Offered::LeftOpen => "pool.left_open",
+            Offered::LeftOpen(_) => "pool.left_open",
             Offered::NoneBorneOut => "pool.none_borne_out",
-            Offered::InKeyHeld(_) => "pool.in_key_held",
-            Offered::GoesOnAs(_) => "pool.goes_on_as",
+            Offered::InKeyHeld(..) => "pool.in_key_held",
+            Offered::GoesOnAs(..) => "pool.goes_on_as",
         }
     }
 }
@@ -94,7 +96,7 @@ impl Reason for LeftOut {
             LeftOut::KeyNotInPlay => "pool.key_not_in_play",
             LeftOut::NotBorneOut { .. } => "pool.not_borne_out",
             LeftOut::LetGo(_) => "pool.let_go",
-            LeftOut::KeptOut(stray) => match stray.why {
+            LeftOut::KeptOut(stray) => match stray.why() {
                 Why::ChordNotSuggested => "pool.kept_out.chord_not_suggested",
                 Why::FigureNote => "pool.kept_out.figure_note",
             },

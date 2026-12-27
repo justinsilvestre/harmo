@@ -18,6 +18,7 @@ use crate::engine::search::proposals::{Opening, Proposals, propose, propose_chor
 use crate::engine::search::segment_extension::held_bass_after;
 use crate::engine::search::slice::Observer;
 use crate::engine::search::timing::{SearchPart, Stopwatch};
+use crate::rules::chord::condition::unresolved::NoKind;
 use crate::theory::label::Label;
 use std::collections::HashMap;
 use std::ops::Range;
@@ -126,7 +127,9 @@ impl Search<'_> {
             _ => Vec::new(),
         };
         let pedal = match decision {
-            Err(KeptOut::PedalLeft(note)) => Some(trace::Culprit::of(note, (moment.slices, moment.index))),
+            Err(KeptOut::PedalLeft(note)) => {
+                Some(trace::Culprit::of((note, NoKind::PedalLeft), (moment.slices, moment.index)))
+            }
             _ => None,
         };
         trace::Tried {

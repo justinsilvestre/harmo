@@ -22,7 +22,7 @@ pub struct HeardByAll {
 }
 
 /// A key that a sign settled the opening reading on for every history.
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct SettledForAll {
     pub key: Key,
     /// The slice of the sign.
@@ -31,7 +31,7 @@ pub struct SettledForAll {
 }
 
 /// How a key was settled for every history.
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum SettledWith {
     /// By a sign that a history heard which held the key: the hypothesis that it grew from, and its chord.
     Sign { by: SettledBy, after: KeyHypothesisId, chord: ChordHeld },

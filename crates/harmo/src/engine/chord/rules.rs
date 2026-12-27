@@ -2,7 +2,7 @@
 
 use crate::engine::bass::{Bass, BassNote};
 use crate::engine::chord::hooks::{BassFn, ChordHook, ProposeChordsFn};
-use crate::rules::chord::proposal::Unproposed;
+use crate::rules::chord::proposal::{SuggestedBy, Unproposed};
 use crate::score::slicing::Slice;
 use crate::theory::chord::Chord;
 
@@ -49,7 +49,7 @@ impl ChordRules {
     /// offer it, in order and without repeats.
     pub fn propose(&self, slices: &[Slice], index: usize) -> Vec<(Chord, Proposers)> {
         let offered = |(place, (propose, params)): (usize, &(ProposeChordsFn, Box<[f64]>))| {
-            propose(slices, index, params).into_iter().map(move |chord| (chord, Proposers::one(place)))
+            propose(slices, index, params).into_iter().map(move |(chord, _)| (chord, Proposers::one(place)))
         };
         let mut chords: Vec<(Chord, Proposers)> =
             self.proposers.iter().enumerate().flat_map(offered).collect();
@@ -62,6 +62,21 @@ impl ChordRules {
             is_same
         });
         chords
+    }
+
+    /// Returns the notes that suggest a chord for a segment opening on slice `index`, for each proposer that offers it, with the
+    /// id of its rule. The search keeps only which proposers offer a chord (`propose`); this has them propose again.
+    pub fn suggested_by(
+        &self,
+        slices: &[Slice],
+        index: usize,
+        chord: Chord,
+    ) -> Vec<(&'static str, SuggestedBy)> {
+        let by = |((propose, params), &id): (&(ProposeChordsFn, Box<[f64]>), &&'static str)| {
+            let mut proposed = propose(slices, index, params).into_iter();
+            Some((id, proposed.find(|(other, _)| *other == chord)?.1))
+        };
+        self.proposers.iter().zip(&self.proposer_ids).filter_map(by).collect()
     }
 
     /// Returns the ids of the rules of the proposers given, in rule order.
@@ -94,7 +109,7 @@ impl ChordRules {
             }
             _ => propose(slices, index, params),
         };
-        let mut before: Vec<Chord> = proposers.flat_map(loose).collect();
+        let mut before: Vec<Chord> = proposers.flat_map(loose).map(|(chord, _)| chord).collect();
         before.sort();
         before.dedup();
         for chord in before.into_iter().filter(|chord| !chords.iter().any(|(proposed, _)| proposed == chord))

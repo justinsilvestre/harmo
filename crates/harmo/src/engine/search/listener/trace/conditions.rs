@@ -757,10 +757,10 @@ fn of_offered(offered: &Offered) -> Condition {
         Offered::BorneOut { bass: BassHeard::TonicPedal, .. } => TONIC_PEDAL,
         Offered::BorneOut { bass: BassHeard::LedChord, .. } => LED_BY_BASS,
         Offered::BorneOut { .. } => BORNE_OUT,
-        Offered::LeftOpen => LEFT_OPEN,
+        Offered::LeftOpen(_) => LEFT_OPEN,
         Offered::NoneBorneOut => NONE_BORNE_OUT,
-        Offered::InKeyHeld(_) => NAMED_IN_KEY_HELD,
-        Offered::GoesOnAs(_) => LET_GO,
+        Offered::InKeyHeld(..) => NAMED_IN_KEY_HELD,
+        Offered::GoesOnAs(..) => LET_GO,
     }
 }
 
@@ -770,7 +770,7 @@ pub fn of_not_offered(why: &NotOffered) -> Condition {
         NotOffered::Pool(LeftOut::KeyNotInPlay) => KEY_HEARD,
         NotOffered::Pool(LeftOut::NotBorneOut { .. }) => BORNE_OUT,
         NotOffered::Pool(LeftOut::LetGo(_)) => LET_GO,
-        NotOffered::Pool(LeftOut::KeptOut(stray)) => match stray.why {
+        NotOffered::Pool(LeftOut::KeptOut(stray)) => match stray.why() {
             Why::ChordNotSuggested => CHORD_NOT_SUGGESTED,
             Why::FigureNote => FIGURE_NOTE,
         },

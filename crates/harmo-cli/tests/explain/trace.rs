@@ -354,7 +354,7 @@ fn the_rules_a_trace_names_as_proposing_a_chord_propose_it_there() {
                     let (propose, params) = proposer(id).expect("a proposing rule");
                     let chords = propose(&search.slices, proposal.slice, &params);
                     assert!(
-                        chords.contains(&label.chord()),
+                        chords.iter().any(|(chord, _)| *chord == label.chord()),
                         "{id} does not propose it at slice {}",
                         proposal.slice
                     );

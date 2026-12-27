@@ -9,10 +9,11 @@
 //! chord, unless it resolves within the chord that lacks it.
 
 use super::is_ninth;
-use super::unresolved::is_upper_pedal;
+use super::unresolved::upper_pedal;
 use crate::pitch::pitch_class;
-use crate::rules::chord::contradiction::states_no_chord;
+use crate::rules::chord::contradiction::chord_stated_near;
 use crate::rules::chord::nonchord_tone::{Motion, motion};
+use crate::rules::grounds::{HeardNote, HeardNotes};
 use crate::score::lines::{Adjacent, is_same_line, next_in_line};
 use crate::score::slicing::{Slice, SliceNote};
 use crate::theory::chord::{Chord, Quality};
@@ -26,12 +27,54 @@ const STRONG_BEAT: u8 = 3;
 const STAYS: f64 = 1.0;
 
 /// A note that keeps a chord from being offered while it sounds.
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Stray {
-    /// The slice where it was struck.
-    pub onset: usize,
-    pub note: SliceNote,
-    pub why: Why,
+    /// The note, where it was struck.
+    pub note: HeardNote,
+    pub by: StrayBy,
+}
+
+/// The rule by which a note keeps a chord from being offered (`Why`), with what it found.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum StrayBy {
+    ChordNotSuggested(Unsuggested),
+    /// The lowest bass that the chord has had, over which it stands in the same key.
+    FigureNote {
+        lowest: HeardNote,
+    },
+}
+
+/// What tells that a note outside a chord speaks for another.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Unsuggested {
+    /// The one note of the chord sounding where the note is struck in the bass, if one does.
+    pub member: Option<HeardNote>,
+    /// Another note sounding there, so that the note is no line alone: that member, where there is one.
+    pub with: HeardNote,
+    /// The notes within a quarter note that state a chord, so that the texture is no bare line.
+    pub texture: HeardNotes,
+    /// The note after it in its line, if it does not stop there.
+    pub next: Option<HeardNote>,
+}
+
+impl Stray {
+    pub fn why(&self) -> Why {
+        match self.by {
+            StrayBy::ChordNotSuggested(_) => Why::ChordNotSuggested,
+            StrayBy::FigureNote { .. } => Why::FigureNote,
+        }
+    }
+
+    /// The notes heard that the rule reads.
+    pub fn notes(&self) -> Vec<HeardNote> {
+        let others: Vec<HeardNote> = match self.by {
+            StrayBy::ChordNotSuggested(Unsuggested { member, with, texture, next }) => {
+                member.into_iter().chain([with]).chain(texture.iter()).chain(next).collect()
+            }
+            StrayBy::FigureNote { lowest } => vec![lowest],
+        };
+        [self.note].into_iter().chain(others).collect()
+    }
 }
 
 /// Why a note keeps a chord from being offered.
@@ -47,28 +90,33 @@ pub enum Why {
 /// being offered there, if one does. `slices` are those heard by the report point, so that a note whose line has not been
 /// heard to leave it keeps no chord from being offered.
 pub fn stray_note(slices: &[Slice], chord: Chord, (start, end): (usize, usize), now: usize) -> Option<Stray> {
-    let is_stray = |onset: usize, note: &SliceNote| {
+    let stray = |onset: usize, place: usize| {
+        let note = &slices[onset].notes[place];
         let is_outside = note.attacked && !is_member(chord, note) && !is_ninth(chord, note.tpc);
-        is_outside
-            && slices[onset + 1..=now].iter().all(|slice| holds(slice, note))
-            && !is_own_seventh(chord, note)
-            && stays_unresolved(slices, chord, (onset, note), end)
+        let is_held = || slices[onset + 1..=now].iter().all(|slice| holds(slice, note));
+        if !is_outside || !is_held() || is_own_seventh(chord, note) {
+            return None;
+        }
+        let by = StrayBy::ChordNotSuggested(stays_unresolved(slices, chord, (onset, note), end)?);
+        Some(Stray { note: HeardNote::at(slices, (onset, place)), by })
     };
-    (start..=now).find_map(|onset| {
-        let note = slices[onset].notes.iter().find(|note| is_stray(onset, note))?;
-        Some(Stray { onset, note: *note, why: Why::ChordNotSuggested })
-    })
+    (start..=now).find_map(|onset| (0..slices[onset].notes.len()).find_map(|place| stray(onset, place)))
 }
 
-/// Reports whether a note outside a chord that lasts to slice `end`, struck at slice `onset`, speaks for another chord
-/// there. It is struck on a beat with no note of the chord, or in the bass on a strong beat with one: "the I chord begins
+/// Returns what tells that a note outside a chord that lasts to slice `end`, struck at slice `onset`, speaks for another chord
+/// there, if it does. It is struck on a beat with no note of the chord, or in the bass on a strong beat with one: "the I chord begins
 /// as soon as the tonic note is reached in the bass", and the notes over it are heard as suspensions and retardations
 /// (Kostka, Payne and Almén 2023, pp. 198, 211). Its line stays on it for `STAYS` or stops there, where an escape tone is
 /// "shorter than a beat, unaccented" (p. 207), and does not then resolve by step to a member of the chord: where the note
 /// embellishes the chord, "the complete harmony might appear only when the embellishment resolves to the chord tone"
 /// (Burstein and Straus 2016, p. 285). A pedal point is none such, nor is a note struck where the notes state no chord,
 /// since there "NCT analyses based on melodies alone are arbitrary" (KPA p. 213).
-fn stays_unresolved(slices: &[Slice], chord: Chord, (onset, note): (usize, &SliceNote), end: usize) -> bool {
+fn stays_unresolved(
+    slices: &[Slice],
+    chord: Chord,
+    (onset, note): (usize, &SliceNote),
+    end: usize,
+) -> Option<Unsuggested> {
     let slice = &slices[onset];
     let is_bass = slice.bass().is_some_and(|bass| bass.midi == note.midi);
     let lacks_chord = match slice.notes.iter().filter(|other| is_member(chord, other)).count() {
@@ -76,21 +124,25 @@ fn stays_unresolved(slices: &[Slice], chord: Chord, (onset, note): (usize, &Slic
         1 => is_bass && slice.metric_level >= STRONG_BEAT,
         _ => false,
     };
-    if !lacks_chord
-        || slice.is_single_line()
-        || states_no_chord(slices, onset)
-        || is_upper_pedal(slices, onset, note)
-    {
-        return false;
+    if !lacks_chord {
+        return None;
     }
-    match next_in_line(slices, onset, note, heard_until(slices)) {
+    let member = HeardNote::find(slices, onset, |other| is_member(chord, other));
+    let with = member.or_else(|| HeardNote::find(slices, onset, |other| other.tpc != note.tpc))?;
+    let texture = chord_stated_near(slices, onset)?;
+    if upper_pedal(slices, onset, note).is_some() {
+        return None;
+    }
+    let next = match next_in_line(slices, onset, note, heard_until(slices)) {
         Adjacent::Note { slice: next, index } => {
             let resolves = is_step_to_member(slices, chord, note, (next, index), end);
-            slices[next].start - slice.start >= STAYS - 1e-6 && !resolves
+            let stays = slices[next].start - slice.start >= STAYS - 1e-6 && !resolves;
+            Some(stays.then(|| HeardNote::at(slices, (next, index)))?)
         }
-        Adjacent::Silence => true,
-        Adjacent::Beyond => false,
-    }
+        Adjacent::Silence => None,
+        Adjacent::Beyond => return None,
+    };
+    Some(Unsuggested { member, with, texture, next })
 }
 
 /// Returns the notes sounding at slice `now` outside a chord that lasts to slice `end` and that do not resolve within it:

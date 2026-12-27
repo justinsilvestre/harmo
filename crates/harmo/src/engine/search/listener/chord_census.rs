@@ -47,7 +47,7 @@ pub fn note_ruled(pending: &Pending, ruled: &[Option<RuledBy>]) {
         for (hypothesis, ruled) in pending.chord.hypotheses.iter().zip(ruled) {
             if let Some(ruled) = ruled {
                 let lineage = (hypothesis.unit.chord, hypothesis.unit.start);
-                memo.ruled.entry(lineage).or_default().insert(ruled.ruled);
+                memo.ruled.entry(lineage).or_default().insert(ruled.ruled());
             }
         }
     });

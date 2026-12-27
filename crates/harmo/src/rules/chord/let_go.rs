@@ -15,6 +15,7 @@
 
 use crate::pitch::{Tpc, pitch_class};
 use crate::rules::function::vocabulary::interpret;
+use crate::rules::grounds::HeardNote;
 use crate::score::lines::{Adjacent, next_in_line};
 use crate::score::slicing::{Slice, SliceNote};
 use crate::theory::chord::{Chord, Quality};
@@ -31,16 +32,16 @@ const PASSING_TONES: usize = 2;
 const ROOT: usize = 0;
 const SEVENTH: usize = 3;
 
-/// The step by which a line left a member of a chord: the note that sounded it last and the one that took its place, each
-/// with its slice.
-#[derive(Clone, Copy, Debug)]
+/// The step by which a line left a member of a chord: the note that sounded it last, where it last sounds, and the one
+/// that took its place, where it is struck.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct LeftByStep {
-    pub from: (usize, SliceNote),
-    pub to: (usize, SliceNote),
+    pub from: HeardNote,
+    pub to: HeardNote,
 }
 
 /// What a seventh chord has let go of. At least one is given.
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct LetGo {
     pub root: Option<LeftByStep>,
     pub seventh: Option<LeftByStep>,
@@ -108,18 +109,20 @@ fn left_by_step(
     (chord, member): (Chord, Tpc),
 ) -> Option<LeftByStep> {
     let sounding = |slice: usize| {
-        slices[slice].notes.iter().filter(move |note| pitch_class(note.tpc) == pitch_class(member))
+        let notes = slices[slice].notes.iter().enumerate();
+        notes.filter(move |(_, note)| pitch_class(note.tpc) == pitch_class(member))
     };
     let sounds = |slice: &usize| sounding(*slice).next().is_some();
     if (now..=last).any(|slice| sounds(&slice)) {
         return None;
     }
     let from = (first..now).rev().find(sounds)?;
-    let step = |note: &SliceNote| match next_in_line(slices, from, note, f64::INFINITY) {
+    let step = |(place, note): (usize, &SliceNote)| match next_in_line(slices, from, note, f64::INFINITY) {
         Adjacent::Note { slice, index } => {
             let next = slices[slice].notes[index];
             let is_left = is_step(note, &next) && !is_ornament(slices, chord, note, (slice, &next));
-            is_left.then_some(LeftByStep { from: (from, *note), to: (slice, next) })
+            let heard = |at| HeardNote::at(slices, at);
+            is_left.then(|| LeftByStep { from: heard((from, place)), to: heard((slice, index)) })
         }
         Adjacent::Silence | Adjacent::Beyond => None,
     };

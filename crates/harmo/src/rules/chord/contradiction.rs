@@ -17,6 +17,7 @@ use crate::engine::chord::hooks::ChordSliceContext;
 use crate::pitch::{Tpc, letter_index, pitch_class};
 use crate::rules::chord::nonchord_tone::{Motion, NonchordKind, NoteLine};
 use crate::rules::chord::ornament_figure::LOOK_AHEAD;
+use crate::rules::grounds::{HeardNote, HeardNotes};
 use crate::score::lines::{Adjacent, onset_index, previous_in_line};
 use crate::score::slicing::{Slice, SliceNote};
 
@@ -86,18 +87,54 @@ pub fn contradiction(
 /// chord. Analyses of nonchord tones in "melodies alone are arbitrary", and with two lines "the chords are
 /// necessarily incomplete" (Kostka, Payne and Almén 2023, pp. 213, 153), so there the notes contradict no chord.
 pub fn states_no_chord(slices: &[Slice], index: usize) -> bool {
+    let near = classes_near(slices, index);
+    near.all != 0 && near.chord().is_none()
+}
+
+/// Returns the notes within a quarter note of the slice that state a chord, as `states_no_chord` asks: three that sound
+/// together, or those of a chord that they hold together. `None` where they state none.
+pub fn chord_stated_near(slices: &[Slice], index: usize) -> Option<HeardNotes> {
+    let near = classes_near(slices, index);
+    let (classes, among) = near.chord()?;
+    let note = |class: u8| {
+        among.clone().find_map(|at| HeardNote::find(slices, at, |note| pitch_class(note.tpc) == class))
+    };
+    Some(HeardNotes::found(classes.into_iter().filter_map(note)))
+}
+
+/// The pitch classes sounding within a quarter note of a slice.
+struct ClassesNear {
+    /// The first and last slice there.
+    slices: (usize, usize),
+    /// Those of all of its slices, one bit each.
+    all: u16,
+    /// A slice that sounds more at once than a thin texture does (`thin_texture`), with its pitch classes.
+    dense: Option<(usize, u16)>,
+}
+
+fn classes_near(slices: &[Slice], index: usize) -> ClassesNear {
     let at = slices[index].start;
-    let is_near = |slice: &&Slice| slice.start < at + 1.0 && slice.start + slice.duration > at - 1.0;
-    let (before, from) = slices.split_at(index);
-    let near = before.iter().rev().take_while(is_near).chain(from.iter().take_while(is_near));
-    let (mut union, mut is_sparse, mut sounds) = (0u16, true, false);
-    for slice in near {
-        let classes = pitch_classes(slice, |_| true);
-        union |= classes;
-        is_sparse &= classes.count_ones() <= crate::score::thin_texture::MOST_SOUNDING_TOGETHER;
-        sounds |= classes != 0;
+    let is_near = |&i: &usize| slices[i].start < at + 1.0 && slices[i].start + slices[i].duration > at - 1.0;
+    let mut near = ClassesNear { slices: (index, index), all: 0, dense: None };
+    for i in (0..index).rev().take_while(is_near).chain((index..slices.len()).take_while(is_near)) {
+        let classes = pitch_classes(&slices[i], |_| true);
+        let is_dense = classes.count_ones() > crate::score::thin_texture::MOST_SOUNDING_TOGETHER;
+        near.all |= classes;
+        near.dense = near.dense.or(is_dense.then_some((i, classes)));
+        near.slices = (near.slices.0.min(i), near.slices.1.max(i));
     }
-    sounds && is_sparse && !crate::score::thin_texture::states_chord(union)
+    near
+}
+
+impl ClassesNear {
+    /// Returns three pitch classes that state a chord, with the slices to look for them in, if any do.
+    fn chord(&self) -> Option<([u8; 3], std::ops::RangeInclusive<usize>)> {
+        if let Some((at, classes)) = self.dense {
+            let mut sounding = (0..12u8).filter(|class| classes & 1 << class != 0);
+            return Some((std::array::from_fn(|_| sounding.next().expect("three sound there")), at..=at));
+        }
+        Some((crate::score::thin_texture::stated_chord(self.all)?, self.slices.0..=self.slices.1))
+    }
 }
 
 /// Returns whether a note struck at the context's slice leaves, within the chord's segment, a note outside the

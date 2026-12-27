@@ -3,9 +3,12 @@
 use crate::engine::chord::hooks::ChordHook;
 use crate::engine::rule::{Citation, Hook, Rule, Topic};
 use crate::pitch::Tpc;
+use crate::rules::chord::proposal::SuggestedBy;
+use crate::rules::grounds::{HeardNote, HeardNotes};
 use crate::rules::sources::KOSTKA_PAYNE_ALMEN_2023;
 use crate::score::slicing::Slice;
 use crate::theory::chord::{Chord, Quality};
+use std::sync::Arc;
 
 pub(crate) const CADENTIAL_SIX_FOUR: Citation = Citation {
     source: KOSTKA_PAYNE_ALMEN_2023,
@@ -36,17 +39,26 @@ const SIXTHS: [Tpc; 2] = [3, -4];
 /// Returns the slice's bass if the slice sounds only that bass, a perfect fourth above it,
 /// and perhaps a sixth above it.
 pub fn six_four_bass(slice: &Slice) -> Option<Tpc> {
-    let bass = slice.bass()?.tpc;
-    let fits = |tpc: Tpc| tpc == bass || tpc == bass + FOURTH || SIXTHS.iter().any(|&s| tpc == bass + s);
-    let has_fourth = slice.notes.iter().any(|note| note.tpc == bass + FOURTH);
-    (has_fourth && slice.notes.iter().all(|note| fits(note.tpc))).then_some(bass)
+    six_four(std::slice::from_ref(slice), 0)?.iter().next().map(HeardNote::tpc)
 }
 
-fn propose_cadential_dominant(slices: &[Slice], index: usize, _: &[f64]) -> Vec<Chord> {
-    let Some(bass) = six_four_bass(&slices[index]) else {
-        return vec![];
-    };
-    vec![Chord::new(bass, Quality::Major), Chord::new(bass, Quality::DominantSeventh)]
+/// Returns the notes by which `six_four_bass` finds a six-four in slice `index`, the bass first.
+fn six_four(slices: &[Slice], index: usize) -> Option<HeardNotes> {
+    let slice = &slices[index];
+    let lowest = HeardNote::lowest(slices, index)?;
+    let bass = lowest.tpc();
+    let fits = |tpc: Tpc| tpc == bass || tpc == bass + FOURTH || SIXTHS.iter().any(|&s| tpc == bass + s);
+    let fourth = HeardNote::first(slices, [index], bass + FOURTH)?;
+    let sixths = SIXTHS.iter().filter_map(|sixth| HeardNote::first(slices, [index], bass + sixth));
+    let notes = || HeardNotes::found([lowest, fourth].into_iter().chain(sixths));
+    slice.notes.iter().all(|note| fits(note.tpc)).then(notes)
+}
+
+fn propose_cadential_dominant(slices: &[Slice], index: usize, _: &[f64]) -> Vec<(Chord, SuggestedBy)> {
+    let Some(notes) = six_four(slices, index) else { return vec![] };
+    let bass = slices[index].bass().map_or(0, |bass| bass.tpc);
+    let on_bass = |quality| (Chord::new(bass, quality), SuggestedBy { notes, moves: Arc::new([]) });
+    [Quality::Major, Quality::DominantSeventh].map(on_bass).into()
 }
 
 #[cfg(test)]
@@ -80,16 +92,19 @@ mod tests {
         }
     }
 
+    fn proposes_g_major(names: &[&str]) -> bool {
+        let g_major = Chord::new(tpc_from_name("G").unwrap(), Quality::Major);
+        propose_cadential_dominant(&[slice(names)], 0, &[]).iter().any(|(chord, _)| *chord == g_major)
+    }
+
     #[test]
     fn a_six_four_proposes_the_dominant_on_its_bass() {
-        let proposed = propose_cadential_dominant(&[slice(&["G", "C", "E", "G"])], 0, &[]);
-        assert!(proposed.contains(&Chord::new(tpc_from_name("G").unwrap(), Quality::Major)));
+        assert!(proposes_g_major(&["G", "C", "E", "G"]));
     }
 
     #[test]
     fn a_minor_six_four_proposes_the_dominant_on_its_bass() {
-        let proposed = propose_cadential_dominant(&[slice(&["G", "C", "Eb"])], 0, &[]);
-        assert!(proposed.contains(&Chord::new(tpc_from_name("G").unwrap(), Quality::Major)));
+        assert!(proposes_g_major(&["G", "C", "Eb"]));
     }
 
     #[test]

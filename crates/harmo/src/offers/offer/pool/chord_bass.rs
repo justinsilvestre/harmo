@@ -5,11 +5,12 @@
 //! lasts it is offered over the note that led it, though that note no longer sounds, and a note that its figure only touches
 //! makes no inversion.
 
-use crate::offers::evidence::notes::{classes_of, identifying_members_sound};
+use crate::offers::evidence::notes::{NotesFound, identifying_members, members_sounding};
 use crate::pitch::{Tpc, pitch_class};
 use crate::rules::chord::condition::stray::unresolved_notes;
 use crate::rules::chord::sounding;
-use crate::score::slicing::{Slice, SliceNote};
+use crate::rules::grounds::HeardNote;
+use crate::score::slicing::Slice;
 use crate::theory::chord::Chord;
 
 /// The metric level of a beat (`score::meter`).
@@ -17,8 +18,8 @@ const BEAT: u8 = 2;
 
 /// A member of a chord sounding lowest in a slice.
 struct Lowest {
-    slice: usize,
-    note: SliceNote,
+    note: HeardNote,
+    midi: i32,
     /// The metric level at which it was struck, if it was struck there.
     struck_at: Option<u8>,
     /// Whether it was struck there with no other pitch, while the notes sounding did not state the whole chord.
@@ -41,60 +42,78 @@ impl Basses {
                     || !unresolved_notes(slices, chord, slices.len() - 1, at).is_empty())
         };
         let from = (start..=now).rev().find(leaves).map_or(start, |at| at + 1);
-        Basses((from..=now).filter_map(|at| lowest(&slices[at], at, chord)).collect())
+        Basses((from..=now).filter_map(|at| lowest(slices, at, chord)).collect())
     }
 
-    /// Reports whether the chord is still heard at the moment over `bass`, a note that need not sound there any more. It is
+    /// Returns the notes by which the chord is still heard at the moment over `bass`, a note that need not sound there any more,
+    /// if it is: that note where it last sounded lowest, and where it was struck on the strongest beat (`NotesFound::also`). It is
     /// the lowest bass the chord has had, struck on as strong a beat as any other. The root, third and any seventh have sounded
     /// since it last sounded lowest, every note of the moment belongs to the chord, and those notes state no whole chord,
     /// which would be heard over its own lowest note.
-    pub fn is_still_heard(&self, slices: &[Slice], now: usize, chord: Chord, bass: Tpc) -> bool {
+    pub fn still_heard(&self, slices: &[Slice], now: usize, chord: Chord, bass: Tpc) -> Option<NotesFound> {
         let notes = &slices[now].notes;
-        let last = self.over(bass).map(|lowest| lowest.slice).next_back();
-        self.is_lowest(bass)
-            && self.level(bass) == self.0.iter().map(|lowest| lowest.struck_at).max()
+        let last = self.over(bass).next_back()?.note;
+        let strongest = self.over(bass).max_by_key(|lowest| lowest.struck_at)?;
+        let is_heard = self.is_lowest(bass)
+            && Some(strongest.struck_at) == self.0.iter().map(|lowest| lowest.struck_at).max()
             && sounding::holds_every_note(notes, chord)
-            && !sounding::state_a_whole_chord(notes)
-            && last.is_some_and(|last| identifying_members_sound(chord, classes_of(slices, (last, now))))
+            && !sounding::state_a_whole_chord(notes);
+        if !is_heard {
+            return None;
+        }
+        let members = identifying_members(slices, (last.slice(), now), chord).ok()?;
+        Some(NotesFound { bass: last, members, also: Some(strongest.note) })
     }
 
-    /// Reports whether the chord is still heard over `bass` under a line that goes on alone, in one part or in octaves: the
+    /// Returns the notes by which the chord is still heard over `bass` under a line that goes on alone, in one part or in octaves, if
+    /// it is, with the line's note at the moment (`NotesFound::also`): the
     /// last notes that sounded together stated the whole chord over that bass, the line has gone on from them without a rest
     /// and not gone below that bass, and the music has not left the chord since.
-    pub fn is_heard_under_a_line(&self, slices: &[Slice], now: usize, chord: Chord, bass: Tpc) -> bool {
-        let Some(last) = (0..now).rev().find(|&at| !slices[at].is_single_line()) else { return false };
+    pub fn heard_under_a_line(
+        &self,
+        slices: &[Slice],
+        now: usize,
+        chord: Chord,
+        bass: Tpc,
+    ) -> Option<NotesFound> {
+        let last = (0..now).rev().find(|&at| !slices[at].is_single_line())?;
+        let lowest = self.over(bass).find(|lowest| lowest.note.slice() == last)?;
         let notes = &slices[last].notes;
         let mut line = slices[last + 1..=now].iter().filter_map(Slice::bass);
-        slices[now].is_single_line()
-            && self.over(bass).any(|lowest| lowest.slice == last)
+        let is_heard = slices[now].is_single_line()
             && line.all(|note| note.midi >= notes[0].midi)
             && sounding::holds_every_note(notes, chord)
-            && sounding::state_a_whole_chord(notes)
-            && identifying_members_sound(chord, classes_of(slices, (last, last)))
+            && sounding::state_a_whole_chord(notes);
+        if !is_heard {
+            return None;
+        }
+        identifying_members(slices, (last, last), chord).ok()?;
+        let members = members_sounding(slices, (last, last), chord);
+        Some(NotesFound { bass: lowest.note, members, also: HeardNote::lowest(slices, now) })
     }
 
-    /// Returns the note of a figure that gives the chord the bass `bass`, if that is all it is: it has only been struck alone,
+    /// Returns the note of a figure that gives the chord the bass `bass`, if that is all it is, with the lowest bass that the chord
+    /// has had: it has only been struck alone,
     /// off the beat, and the chord has had a lower bass.
-    pub fn figure_note(&self, bass: Tpc) -> Option<(usize, SliceNote)> {
+    pub fn figure_note(&self, bass: Tpc) -> Option<(HeardNote, HeardNote)> {
         let is_touched =
             |lowest: &Lowest| lowest.struck_at.is_none_or(|level| level < BEAT && lowest.is_alone);
         let struck = self.over(bass).rfind(|lowest| lowest.struck_at.is_some())?;
-        (!self.is_lowest(bass) && self.over(bass).all(is_touched)).then_some((struck.slice, struck.note))
+        let lowest = self.lowest()?.note;
+        (!self.is_lowest(bass) && self.over(bass).all(is_touched)).then_some((struck.note, lowest))
     }
 
     /// Reports whether the lowest bass the chord has had is a note of the pitch class of `bass`.
     pub fn is_lowest(&self, bass: Tpc) -> bool {
-        let lowest = self.0.iter().min_by_key(|lowest| lowest.note.midi);
-        lowest.is_some_and(|lowest| pitch_class(lowest.note.tpc) == pitch_class(bass))
+        self.lowest().is_some_and(|lowest| pitch_class(lowest.note.tpc()) == pitch_class(bass))
     }
 
-    /// The strongest metric level at which `bass` was struck.
-    fn level(&self, bass: Tpc) -> Option<Option<u8>> {
-        self.over(bass).map(|lowest| lowest.struck_at).max()
+    fn lowest(&self) -> Option<&Lowest> {
+        self.0.iter().min_by_key(|lowest| lowest.midi)
     }
 
     fn over(&self, bass: Tpc) -> impl DoubleEndedIterator<Item = &Lowest> {
-        self.0.iter().filter(move |lowest| pitch_class(lowest.note.tpc) == pitch_class(bass))
+        self.0.iter().filter(move |lowest| pitch_class(lowest.note.tpc()) == pitch_class(bass))
     }
 }
 
@@ -103,18 +122,21 @@ fn is_member(chord: Chord, tpc: Tpc) -> bool {
 }
 
 /// Returns the lowest note of slice `at`, where it is a member of the chord.
-fn lowest(slice: &Slice, at: usize, chord: Chord) -> Option<Lowest> {
+fn lowest(slices: &[Slice], at: usize, chord: Chord) -> Option<Lowest> {
+    let slice = &slices[at];
     let note = *slice.bass().filter(|note| is_member(chord, note.tpc))?;
     let mut struck = slice.notes.iter().filter(|other| other.attacked);
     let is_alone = struck.all(|other| pitch_class(other.tpc) == pitch_class(note.tpc))
         && !sounding::state(&slice.notes, chord);
-    Some(Lowest { slice: at, note, struck_at: note.attacked.then_some(slice.metric_level), is_alone })
+    let struck_at = note.attacked.then_some(slice.metric_level);
+    Some(Lowest { note: HeardNote::lowest(slices, at)?, midi: note.midi, struck_at, is_alone })
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
     use crate::pitch::tpc_from_name;
+    use crate::score::slicing::SliceNote;
     use crate::theory::chord::Quality;
 
     /// Returns slices an eighth note long from a downbeat of 4/4, each with the notes struck there, lowest first, as names
@@ -149,7 +171,7 @@ mod tests {
         let (chord, bass) =
             (Chord::new(tpc_from_name("C").unwrap(), Quality::Major), tpc_from_name(bass).unwrap());
         let basses = Basses::of(&slices, now, chord, 0);
-        (basses.is_still_heard(&slices, now, chord, bass), basses.figure_note(bass).is_some())
+        (basses.still_heard(&slices, now, chord, bass).is_some(), basses.figure_note(bass).is_some())
     }
 
     #[test]
@@ -189,7 +211,7 @@ mod tests {
         let (slices, now) = (slices(specs), specs.len() - 1);
         let (chord, bass) =
             (Chord::new(tpc_from_name("C").unwrap(), Quality::Major), tpc_from_name("E").unwrap());
-        Basses::of(&slices, now, chord, 0).is_heard_under_a_line(&slices, now, chord, bass)
+        Basses::of(&slices, now, chord, 0).heard_under_a_line(&slices, now, chord, bass).is_some()
     }
 
     #[test]

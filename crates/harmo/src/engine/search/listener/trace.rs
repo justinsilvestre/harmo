@@ -157,7 +157,8 @@ pub fn contradicted(pending: &Pending, moment: &Moment, decided: &ByEvidence) {
             let every = all_contradicting(pending, moment, h);
             debug_assert_eq!(every.first(), Some(why));
             let also = every.into_iter().skip(1).map(Fate::from).collect();
-            let culprit = why.note.map(|note| Culprit::of(note, (moment.slices, moment.index)));
+            let culprit =
+                why.note().map(|note| Culprit::of((note.line, note.why), (moment.slices, moment.index)));
             record.count(moment.index, ((*why).into(), reading, now), culprit, also);
         }
     });
