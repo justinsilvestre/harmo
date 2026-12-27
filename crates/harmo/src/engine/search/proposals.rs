@@ -1,8 +1,8 @@
 //! The new readings that the search proposes for a segment opening on a slice.
 
 use crate::engine::chord::rules::Proposers;
-use crate::engine::decision::{Decided, Reason, found};
-use crate::engine::key::hooks::Admitted;
+use crate::engine::decision::{Decided, Reason, found_or};
+use crate::engine::key::hooks::{Admitted, NotAdmitted};
 use crate::engine::model::{ChordSegment, Reading};
 use crate::engine::moment::Moment;
 use crate::engine::parents::opens::KeptOut;
@@ -46,8 +46,8 @@ pub struct Proposals {
     pub chords: Vec<ProposedChord>,
     /// The new readings considered, in the order proposed.
     pub openings: Vec<Opening>,
-    /// The readings that no interpretation held lets the music enter (`Unentered`).
-    pub unentered: Vec<Reading>,
+    /// The readings that no interpretation held lets the music enter, each with why.
+    pub unentered: Vec<(Reading, NotAdmitted)>,
 }
 
 /// Proposes chords for a segment opening on the moment's slice, in order and without repeats.
@@ -62,11 +62,11 @@ pub fn propose_chords(moment: &Moment, rules: &RuleSet) -> Vec<ProposedChord> {
 
 /// Why a reading of a chord proposed is not considered: no interpretation holds a key from which it is admitted.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub struct Unentered;
+pub struct Unentered(NotAdmitted);
 
 impl Reason for Unentered {
     fn rule(&self) -> &'static str {
-        KeptOut::NotAdmitted.rule()
+        KeptOut::NotAdmitted(self.0).rule()
     }
 }
 
@@ -81,12 +81,28 @@ pub fn propose(
     rules: &RuleSet,
     held: &[Option<Key>],
 ) -> Proposals {
-    let admits = |reading: &Reading| held.iter().find_map(|&key| rules.key.admits(key, reading));
+    let admits = |reading: &Reading| first_admitted(held.iter().copied(), reading, rules).map_err(Unentered);
     let all = readings(&chords, moment.slice(), rules);
-    let decided = Decided::each(all, |reading| found(admits(reading), || Unentered));
+    let decided = Decided::each(all, |reading| found_or(admits(reading)));
     let openings = decided.kept.iter().map(|(reading, _)| opening(*reading, &chords)).collect();
-    let unentered = decided.left_out.into_iter().map(|(reading, _)| reading).collect();
+    let unentered = decided.left_out.into_iter().map(|(reading, Unentered(why))| (reading, why)).collect();
     Proposals { chords, openings, unentered }
+}
+
+/// Returns why a reading may be entered from the first of the keys held that admits it, or why it may not from the last.
+pub fn first_admitted(
+    mut held: impl Iterator<Item = Option<Key>>,
+    reading: &Reading,
+    rules: &RuleSet,
+) -> Result<Admitted, NotAdmitted> {
+    let mut admitted = rules.key.admits(held.next().expect("a key is held, or none"), reading);
+    for key in held {
+        if admitted.is_ok() {
+            break;
+        }
+        admitted = rules.key.admits(key, reading);
+    }
+    admitted
 }
 
 /// Returns every reading of a proposed chord in a proposed key that the interpreters allow,

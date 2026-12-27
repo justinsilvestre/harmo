@@ -4,8 +4,10 @@
 
 use super::{Standing, chord_window};
 use crate::offers::beat::unit;
-use crate::pitch::{pitch_class, tpc_from_name};
-use crate::score::slicing::Slice;
+use crate::pitch::{Tpc, pitch_class, tpc_from_name};
+use crate::rules::grounds::HeardNote;
+use crate::score::slicing::{Slice, SliceNote};
+use crate::theory::chord::Chord;
 use crate::theory::label::Label;
 
 /// The metrical units over which a chord is judged, by level: the part of the beat, the beat, the half bar and the bar.
@@ -30,6 +32,8 @@ struct Sounding {
     all: u16,
     /// Those struck in it, or all where the unit begins with it.
     entering: u16,
+    /// Its place among the slices.
+    at: usize,
     /// Whether it belongs to the notes on which the moment's readings are compared (`chord_window`).
     is_compared: bool,
 }
@@ -49,6 +53,7 @@ impl Spans {
             let sounding = |at: usize| Sounding {
                 all: pitch_classes(&slices[at], false),
                 entering: pitch_classes(&slices[at], at > window.0),
+                at,
                 is_compared: (compared.0..compared.1).contains(&at),
             };
             Span { name, slices: (window.0..window.1).map(sounding).collect() }
@@ -139,14 +144,42 @@ impl Judged {
     }
 
     fn outside_and_missing(&self, span: &Span) -> (usize, usize) {
-        let (mut heard, mut outside) = (0u16, 0);
+        let mut outside = 0;
+        let missing = self.each_outside(span, |_, notes| outside += notes.count_ones());
+        (outside as usize, missing.count_ones() as usize)
+    }
+
+    /// Returns the notes that `unexplained` counts, each where it is counted, and the members of `chord`, the reading's, that it
+    /// counts as missing.
+    pub fn left_unexplained(
+        &self,
+        span: &Span,
+        chord: Chord,
+        slices: &[Slice],
+    ) -> (Vec<HeardNote>, Vec<Tpc>) {
+        let mut outside = Vec::new();
+        let missing = self.each_outside(span, |at, notes| {
+            let is_entering = |note: &SliceNote| note.attacked || at == span.slices[0].at;
+            let of_class = |class: u8| {
+                HeardNote::find(slices, at, |note| pitch_class(note.tpc) == class && is_entering(note))
+            };
+            outside.extend((0..12).filter(|class| notes & 1 << class != 0).filter_map(of_class));
+        });
+        let is_missing = |member: &Tpc| missing & 1 << pitch_class(*member) != 0;
+        (outside, chord.members().filter(is_missing).collect())
+    }
+
+    /// Gives `count` the notes outside the chord that sound as the span begins or are struck later, slice by slice, and returns
+    /// the members that never sound.
+    fn each_outside(&self, span: &Span, mut count: impl FnMut(usize, u16)) -> u16 {
+        let mut heard = 0u16;
         for slice in &span.slices {
             let (stand_ins, stood_for) =
                 if slice.is_compared { (self.stand_ins, self.stood_for) } else { (0, 0) };
             heard |= slice.all | stood_for;
-            outside += (slice.entering & !(self.chord | stand_ins)).count_ones();
+            count(slice.at, slice.entering & !(self.chord | stand_ins));
         }
-        (outside as usize, (self.chord & !heard).count_ones() as usize)
+        self.chord & !heard
     }
 }
 

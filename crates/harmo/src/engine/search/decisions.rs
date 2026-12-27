@@ -5,6 +5,7 @@
 
 use crate::engine::chord::rules::Proposers;
 use crate::engine::decision::Reason;
+use crate::engine::key::hooks::NotAdmitted;
 use crate::engine::model::{KeyHypothesisId, Reading};
 use crate::engine::parents::opens::{KeptOut, Opens, OpensAfter};
 use crate::engine::search::again::HeardAgain;
@@ -26,7 +27,7 @@ pub struct SliceDecisions {
     /// The chords that the notes suggest, each with the rules that proposed it.
     pub suggested: Vec<(Chord, Proposers)>,
     /// The readings of those chords in a key that no interpretation held lets the music enter.
-    pub unentered: Vec<Reading>,
+    pub unentered: Vec<(Reading, NotAdmitted)>,
     pub openings: Vec<OpeningDecided>,
     /// The interpretations proposed that were dropped at the slice.
     pub dropped: Vec<Dropped>,

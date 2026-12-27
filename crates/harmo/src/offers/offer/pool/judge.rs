@@ -1,5 +1,6 @@
 //! What the notes heard and the keys in play say of each reading of the moment that the hypotheses of a pool give.
 
+use super::futures::InPlay;
 use super::reasons::{LeftOut, Offered, Outcome, telling};
 use super::{Basses, key_in_play, tonic_pedal};
 use crate::engine::decision::fails;
@@ -43,7 +44,7 @@ pub struct Span {
     pub latest_start: usize,
     pub end: usize,
     pub members: u8,
-    pub key_in_play: Option<bool>,
+    pub key_in_play: Option<InPlay>,
 }
 
 impl Judged {
@@ -112,7 +113,9 @@ pub fn judge(heard: &Heard, mut entries: Vec<Reading>) -> Vec<Judged> {
         Ok(Offered::BorneOut { bass, over, notes })
     };
     let key_heard = |reading: &Reading, span: &Span| {
-        fails(!is_key_in_play(heard, reading, span), || LeftOut::KeyNotInPlay)
+        let until = heard.last();
+        let left_out = |in_play| fails(true, || LeftOut::KeyNotInPlay { in_play, until });
+        key_in_play(heard, reading, span).or_else(left_out)
     };
     let has_let_go = |let_go: Option<LetGo>| let_go.map_or(Ok(()), |go| fails(true, || LeftOut::LetGo(go)));
     let mut of_span = |reading: &Reading, (span, let_go): (&Span, Option<LetGo>)| {
@@ -140,8 +143,9 @@ pub fn judge(heard: &Heard, mut entries: Vec<Reading>) -> Vec<Judged> {
     if outcomes.iter().any(|outcomes| any_stands(outcomes)) {
         offer_left_open((heard, &notes), (&entries, &unresolved), &strays, &mut outcomes);
     } else {
-        let in_play =
-            |outcome: &&mut Outcome| !matches!(outcome, Err(LeftOut::KeyNotInPlay | LeftOut::LetGo(_)));
+        let in_play = |outcome: &&mut Outcome| {
+            !matches!(outcome, Err(LeftOut::KeyNotInPlay { .. } | LeftOut::LetGo(_)))
+        };
         outcomes.iter_mut().flatten().filter(in_play).for_each(|out| *out = Ok(Offered::NoneBorneOut));
     }
     let judged = entries.into_iter().zip(outcomes);
@@ -376,9 +380,10 @@ fn offer_left_open(
     }
 }
 
-/// Whether the key of a reading is in play by the report point, along the future on which `span` ends.
-fn is_key_in_play(heard: &Heard, reading: &Reading, span: &Span) -> bool {
-    span.key_in_play.unwrap_or_else(|| key_in_play::is_heard(heard, reading.hypothesis, reading.label.key))
+/// Whether the key of a reading is in play by the report point, along the future on which `span` ends, or which are.
+fn key_in_play(heard: &Heard, reading: &Reading, span: &Span) -> InPlay {
+    span.key_in_play
+        .unwrap_or_else(|| key_in_play::heard_in_play(heard, reading.hypothesis, reading.label.key))
 }
 
 #[cfg(test)]

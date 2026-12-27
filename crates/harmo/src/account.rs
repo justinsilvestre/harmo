@@ -8,16 +8,20 @@ use crate::considered::follow::{Followed, at_moment, same_chord};
 use crate::engine::chord::change;
 use crate::engine::fast_hash::FastHashSet;
 use crate::engine::key::account::KeyAccounts;
+use crate::engine::key::hooks::NotAdmitted;
 use crate::engine::layers::Layers;
 use crate::engine::model::KeyHypothesisId;
-use crate::engine::parents::opens::{KeptOut, Opens};
+use crate::engine::parents::opens::{KeptOut, KeyLetIn, Opens, OpensAfter};
 use crate::engine::search::again::Differs;
 use crate::engine::search::decisions::DropReason;
+use crate::engine::search::exits::KeyExit;
 use crate::engine::search::listener::keys::NamedIn;
 use crate::engine::search::taken::{Gone, SlicesAgain};
 use crate::heard::Heard;
 use crate::offers::config::OfferConfig;
 use crate::offers::offer::pool::OfferPool;
+use crate::offers::offer::pool::futures::Tonics;
+use crate::offers::offer::pool::reasons::LeftOut;
 use crate::offers::offered::by_states::Given;
 use crate::offers::offered::holders::{Offering, offering};
 use crate::offers::offered::reasons::NotOffered;
@@ -25,7 +29,8 @@ use crate::offers::order::cost::Affordable;
 use crate::rules::chord::condition::RuledBy;
 use crate::rules::chord::condition::change::ChordStated;
 use crate::rules::chord::proposal::{SuggestedBy, Unproposed};
-use crate::rules::key::sign::SignTest;
+use crate::rules::grounds::ChordHeld;
+use crate::rules::key::sign::{NoSign, Sign, SignFound};
 use crate::theory::key::Key;
 use crate::theory::label::Label;
 
@@ -55,9 +60,26 @@ pub struct Beginning {
     /// The notes by which each rule suggested the chord there.
     pub by: Suggested,
     /// Why it opened after the interpretations before, each reason with how many.
-    pub opens: Vec<(Opens, usize)>,
+    pub opens: Vec<(OpensBy, usize)>,
     /// Why the first of them may name it in its key.
     pub named: NamedIn,
+}
+
+/// Why a chord opened after an interpretation, with what the sign that brought its key in was made from, where one did.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct OpensBy {
+    pub opens: Opens,
+    pub sign: Option<SignHeard>,
+}
+
+/// A sign of a key in the notes of a new chord.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct SignHeard {
+    /// The key held, from which the sign points to the new one.
+    pub from: Option<Key>,
+    pub found: SignFound,
+    /// The dominant that the interpretation held before the chord, where the sign is a tonic after its dominant.
+    pub dominant: Option<ChordHeld>,
 }
 
 /// The last step of a reading. Each covers every way to it.
@@ -123,7 +145,7 @@ pub enum RefusedBy {
     /// The chord is suggested, but the key has no name for it.
     Unnamed(Suggested),
     /// The chord is suggested, and none of the keys that interpretations hold, those given, lets the music enter the key.
-    Unentered(Suggested, Vec<Key>),
+    Unentered(Suggested, Vec<Key>, NotAdmitted),
     /// The reading was tried after every interpretation held.
     Tried { by: Suggested, kept_out: Vec<KeptOutAfter>, opens: usize, dropped: Vec<Lost> },
 }
@@ -136,8 +158,8 @@ pub struct KeptOutAfter {
     pub count: usize,
     /// The keys that they hold or have in play.
     pub keys: Vec<Key>,
-    /// Where no sign brings the key in: the tests for one made from each key held, each with whether it passed.
-    pub signs: Vec<(Key, Vec<(SignTest, bool)>)>,
+    /// Where no sign brings the key in: why there is none from each key held.
+    pub signs: Vec<(Key, NoSign)>,
 }
 
 /// The accounts of the readings of one moment.
@@ -227,7 +249,20 @@ impl<'a> ChordAccounts<'a> {
         let mut reasons: Vec<(NotOffered, Vec<KeyHypothesisId>)> = Vec::new();
         let not_listed = offering.not_listed.iter().filter(|(given, _)| given.label() == *reading);
         reasons.extend(not_listed.map(|(given, why)| (why.clone(), given.givers())));
+        // Of the keys in play, the account tells those of every way.
+        let in_play =
+            self.left_out.iter().filter(|(label, ..)| label == reading).filter_map(|(_, why, _)| match why {
+                NotOffered::Pool(LeftOut::KeyNotInPlay { in_play, .. }) => Some(*in_play),
+                _ => None,
+            });
+        let every = in_play.fold(Tonics::default(), Tonics::with);
         for (_, why, from) in self.left_out.iter().filter(|(label, ..)| label == reading) {
+            let why = match *why {
+                NotOffered::Pool(LeftOut::KeyNotInPlay { until, .. }) => {
+                    &NotOffered::Pool(LeftOut::KeyNotInPlay { in_play: every, until })
+                }
+                _ => why,
+            };
             match reasons.iter_mut().find(|(other, _)| format!("{other:?}") == format!("{why:?}")) {
                 Some((_, all)) => all.push(*from),
                 None => reasons.push((why.clone(), vec![*from])),
@@ -282,11 +317,14 @@ impl<'a> ChordAccounts<'a> {
         }
         let is_its = |label: &Label| same_chord(label, &beginning.reading);
         let openings = self.again.openings(beginning.at, |id| before.contains(&id), is_its)?;
-        for (_, opens) in &openings.decided {
-            for (_, why) in opens.kept.iter() {
-                match beginning.opens.iter_mut().find(|(other, _)| other == why) {
+        for (opening, opens) in &openings.decided {
+            for (position, why) in opens.kept.iter() {
+                let exit = &openings.exits.keys[*position];
+                let sign = sign_after(exit, opening.reading.function.key, opens, why);
+                let why = OpensBy { opens: *why, sign };
+                match beginning.opens.iter_mut().find(|(other, _)| *other == why) {
                     Some((_, count)) => *count += 1,
-                    None => beginning.opens.push((*why, 1)),
+                    None => beginning.opens.push((why, 1)),
                 }
             }
         }
@@ -370,19 +408,19 @@ impl<'a> ChordAccounts<'a> {
                 (r.chord, r.function.key, r.function.tonicized)
                     == (reading.chord(), reading.key, reading.tonicized)
             };
-            let by = match taken.unentered.iter().any(is_it) {
-                true => RefusedBy::Unentered(by, openings.exits.held_keys().into_iter().flatten().collect()),
-                false => RefusedBy::Unnamed(by),
+            let by = match taken.unentered.iter().find(|(reading, _)| is_it(reading)) {
+                Some((_, why)) => {
+                    let held = openings.exits.held_keys().into_iter().flatten().collect();
+                    RefusedBy::Unentered(by, held, *why)
+                }
+                None => RefusedBy::Unnamed(by),
             };
             return Ok(Refused { at, by });
         }
-        let moment = self.again.moment(at);
         let mut kept_out: Vec<KeptOutAfter> = Vec::new();
         let mut opens = 0;
         for (opening, decided) in &openings.decided {
             opens += decided.kept.len();
-            // The signs depend only on the keys held and the last reading.
-            let mut asked = Vec::new();
             for &(position, why) in &decided.left_out {
                 let place = kept_out.iter().position(|other| other.why == why).unwrap_or_else(|| {
                     kept_out.push(KeptOutAfter { why, count: 0, keys: vec![], signs: vec![] });
@@ -396,18 +434,12 @@ impl<'a> ChordAccounts<'a> {
                         after.keys.push(key);
                     }
                 }
-                let asks = (exit.keys_read().collect::<Vec<_>>(), exit.segment.map(|s| s.reading()));
-                if why != KeptOut::NoSign || asked.contains(&asks) {
+                if why != KeptOut::NoSign {
                     continue;
                 }
-                asked.push(asks);
-                let tests = crate::engine::listened::unrecorded(|| {
-                    openings.exits.sign_tests(position, opening, &moment)
-                });
-                for test in tests {
-                    if !after.signs.contains(&test) {
-                        after.signs.push(test);
-                    }
+                for (held, found) in decided.signs.after(exit, opening.reading.function.key) {
+                    let none = held.zip(found.err());
+                    after.signs.extend(none.filter(|none| !after.signs.contains(none)));
                 }
             }
         }
@@ -444,4 +476,12 @@ impl<'a> ChordAccounts<'a> {
         let held = self.layers.key.get(gone.before[0]).reads;
         change::stated((self.layers, self.keys.slices()), held).pop()
     }
+}
+
+/// Returns what brought in the key of a reading that opens after an exit for the reason `why`, where a sign did.
+fn sign_after(exit: &KeyExit, key: Key, opens: &OpensAfter, why: &Opens) -> Option<SignHeard> {
+    let KeyLetIn::Sign(_) = why.key else { return None };
+    let (from, found) = opens.signs.after(exit, key).find_map(|(from, found)| Some((from, found.ok()?)))?;
+    let dominant = exit.segment.filter(|_| found.sign == Sign::TonicAfterDominant);
+    Some(SignHeard { from, found, dominant: dominant.map(|segment| ChordHeld::of(&segment.heard)) })
 }

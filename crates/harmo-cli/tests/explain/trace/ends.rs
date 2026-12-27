@@ -38,7 +38,13 @@ fn a_reading_left_out_is_told_with_what_left_it_out() {
     let told = told("cadence.musicxml", 0, "VII in d");
     assert_told(
         &told,
-        &["go on give the moment this reading, but it is not offered:", "10.7 more to believe"],
+        &[
+            "go on give the moment this reading, but it is not offered:",
+            "it has 10.7 points more against it than I in C major, which has the least",
+            "9.3 or more behind is not offered, as much as a change of key counts",
+            "D minor suits the music just around the moment less well than F major (8.5)",
+            "its chord lies 2 steps from the tonic of D minor, where the dominant lies 1 (2.2)",
+        ],
     );
 }
 
@@ -78,7 +84,14 @@ fn a_chord_that_the_key_has_no_name_for_is_told_so() {
 #[test]
 fn a_key_that_the_music_cannot_enter_is_told_with_the_keys_held() {
     let told = told("modulation.musicxml", 2, "bIII43 in E");
-    assert_told(&told, &["the music cannot enter E major with it from", "C major", "(KPA pp. 302–304)"]);
+    assert_told(
+        &told,
+        &[
+            "the music cannot enter E major with it from",
+            "its G♮ and D♮ lie outside E major's scale",
+            "(KPA pp. 302–304)",
+        ],
+    );
 }
 
 #[test]
@@ -107,4 +120,18 @@ fn a_reading_that_ended_before_the_moment_is_told_with_where() {
             "state the F major triad",
         ],
     );
+}
+
+#[test]
+fn a_sign_of_a_key_is_told_with_its_notes() {
+    let (score, search) = searched("modulation.musicxml");
+    let default = search.analysis.layers.segment(search.analysis.settled[0]).label();
+    let names = ["viio in G", "I64 in G", "ii in G"].map(String::from);
+    let told = Trace::of((&score, &search), 5, (&names, default)).lines.join("\n");
+    let parts = [
+        "belongs to G major rather than to C major; F♯ at m. 3, beat 3 lies outside C major",
+        "tonic six-four, going to its dominant: over its bass, D, comes F♯ at m. 3, beat 3",
+        "common to G major and C major, and F♯, which only G major has, sounds at m. 3, beat 3",
+    ];
+    assert_told(&told, &parts);
 }

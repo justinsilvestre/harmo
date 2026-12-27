@@ -10,6 +10,7 @@ use super::exits::Exits;
 use super::proposals::{Opening, Proposals};
 use super::slice::{Observer, SliceHeard};
 use crate::engine::fast_hash::FastHashMap;
+use crate::engine::key::hooks::NotAdmitted;
 use crate::engine::layers::Layers;
 use crate::engine::listened::unrecorded;
 use crate::engine::model::{KeyHypothesisId, Reading};
@@ -34,8 +35,8 @@ pub struct SlicesAgain<'a> {
 pub struct Taken {
     /// The new readings proposed, in order.
     openings: Box<[Opening]>,
-    /// The readings that no interpretation held lets the music enter.
-    pub unentered: Box<[Reading]>,
+    /// The readings that no interpretation held lets the music enter, each with the reason.
+    pub unentered: Box<[(Reading, NotAdmitted)]>,
     /// For each interpretation held before the slice, whether the notes rule its chord out (`Exits::rehearing`).
     rehearing: Box<[bool]>,
     dropped: DroppedAll,

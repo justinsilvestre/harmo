@@ -52,7 +52,7 @@ pub const LOOK_AHEAD: f64 = 2.0;
 const STRONG_BEAT: u8 = 3;
 
 /// Why a key is in play for a reading opening on a slice, or `None` where nothing points to it.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Sign {
     /// The key is the one held.
     Held,
@@ -70,47 +70,43 @@ pub enum Sign {
     AugmentedSixth,
 }
 
-/// A test that `sign_of` makes for a sign of a new key, in the order it makes them.
+/// A sign with what its test found.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
-pub enum SignTest {
-    /// No key is held yet: whether the chord is the key's tonic or dominant.
-    Opening,
-    /// Whether the chord's notes foreign to the key held all sound by the look-ahead.
-    ForeignSounds,
-    /// Whether the chord functions as a diatonic chord in the new key and not in the key held.
-    PointOfModulation,
-    /// Whether the chord is the new key's tonic six-four, resolving over its bass to the dominant.
-    TonicSixFour,
-    /// Whether the chord is the new key's tonic after a dominant of it.
-    TonicAfterDominant,
-    /// Whether the chord is common to both keys, with a note of the new key foreign to the old within the
-    /// look-ahead.
-    CommonChordBeforeAccidental,
-    /// Whether the chord is an augmented sixth leading to the new key's dominant.
-    AugmentedSixth,
+pub struct SignFound {
+    pub sign: Sign,
+    /// A note for each member of the chord foreign to the key held.
+    pub foreign: HeardNotes,
+    /// What else the test read: for a tonic six-four, its bass, as first and last heard, and the leading tone that comes over it; for a common chord, the
+    /// note of the new key foreign to the old that follows.
+    pub also: HeardNotes,
 }
 
-/// What hears the tests `sign_found` makes, each with whether it passed. `ON` is false where nothing hears them,
-/// so that `sign_of` makes no call.
-pub trait SignChecks {
-    const ON: bool;
-    fn checked(&mut self, test: SignTest, passed: bool);
-}
-
-/// Hears nothing: the tests of `sign_of`.
-pub struct Unheard;
-
-impl SignChecks for Unheard {
-    const ON: bool = false;
-    fn checked(&mut self, _: SignTest, _: bool) {}
-}
-
-/// Collects the tests made, in order, for the trace of `harmo explain --trace`.
-impl SignChecks for Vec<(SignTest, bool)> {
-    const ON: bool = true;
-    fn checked(&mut self, test: SignTest, passed: bool) {
-        self.push((test, passed));
+impl SignFound {
+    pub fn notes(&self) -> impl Iterator<Item = HeardNote> + '_ {
+        self.foreign.iter().chain(self.also.iter())
     }
+}
+
+/// Why no sign brings in a key.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum NoSign {
+    /// No key is held yet, and the chord is neither the key's tonic nor its dominant.
+    NotOpening,
+    /// The member of the chord given is foreign to the key held and does not sound by the look-ahead, which every sign needs.
+    ForeignSilent(Tpc),
+    /// The chord's notes foreign to the key held sound, but it is none of `Sign::AFTER_A_KEY`.
+    NoneOf,
+}
+
+impl Sign {
+    /// The signs looked for once a key is held, in order.
+    pub const AFTER_A_KEY: [Sign; 5] = [
+        Sign::PointOfModulation,
+        Sign::TonicSixFour,
+        Sign::TonicAfterDominant,
+        Sign::CommonChordBeforeAccidental,
+        Sign::AugmentedSixth,
+    ];
 }
 
 /// Returns the sign that brings `next`'s key into play after a history holding `held` (none at the start of
@@ -121,76 +117,59 @@ pub fn sign_of(
     next: (&Reading, Tpc),
     (slices, index): (&[Slice], usize),
 ) -> Option<Sign> {
-    sign_of_heard(held, previous, next, (slices, index, &NotesAhead::default()))
+    sign_of_heard(held, previous, next, (slices, index, &NotesAhead::default())).ok().map(|found| found.sign)
 }
 
-/// Returns what `sign_of` returns, reading the notes ahead of the slice from `ahead`, which must have been read at
-/// this slice only, so that the tests made at one slice read them once.
+/// Returns the sign that `sign_of` returns with what its test found, or why there is none, reading the notes ahead of the
+/// slice from `ahead`, which must have been read at this slice only, so that the tests made at one slice read them once.
 pub fn sign_of_heard(
-    held: Option<Key>,
-    previous: Option<Reading>,
-    next: (&Reading, Tpc),
-    heard: (&[Slice], usize, &NotesAhead),
-) -> Option<Sign> {
-    sign_tested(held, previous, next, heard, &mut Unheard)
-}
-
-/// Returns what `sign_of` returns, telling `checks` each test it makes and whether it passed.
-pub fn sign_found<R: SignChecks>(
-    held: Option<Key>,
-    previous: Option<Reading>,
-    next: (&Reading, Tpc),
-    (slices, index): (&[Slice], usize),
-    checks: &mut R,
-) -> Option<Sign> {
-    sign_tested(held, previous, next, (slices, index, &NotesAhead::default()), checks)
-}
-
-fn sign_tested<R: SignChecks>(
     held: Option<Key>,
     previous: Option<Reading>,
     (next, bass): (&Reading, Tpc),
     (slices, index, ahead): (&[Slice], usize, &NotesAhead),
-    checks: &mut R,
-) -> Option<Sign> {
-    let mut check = |test: SignTest, passed: bool| {
-        if R::ON {
-            checks.checked(test, passed);
-        }
-        passed
-    };
+) -> Result<SignFound, NoSign> {
     let (chord, key) = (next.chord, next.function.key);
+    let nothing = HeardNotes::default();
+    let by_chord_alone = |sign| Ok(SignFound { sign, foreign: nothing, also: nothing });
     let Some(held) = held else {
-        return check(SignTest::Opening, is_opening_chord(chord, key)).then_some(Sign::Opening);
+        return match is_opening_chord(chord, key) {
+            true => by_chord_alone(Sign::Opening),
+            false => Err(NoSign::NotOpening),
+        };
     };
     if key == held {
-        return Some(Sign::Held);
+        return by_chord_alone(Sign::Held);
     }
-    if !check(SignTest::ForeignSounds, sounds_foreign_members_ahead(chord, held, (slices, index), ahead)) {
-        return None;
-    }
+    let foreign = foreign_members(chord, held, |member| ahead.first(slices, index, member))
+        .map_err(NoSign::ForeignSilent)?;
+    let found = |sign, also| Ok(SignFound { sign, foreign, also });
     let diatonic_new = is_diatonic_chord(chord, key);
-    let diatonic_old = is_diatonic_chord(chord, held);
-    if check(SignTest::PointOfModulation, diatonic_new && points_from(chord, held, key)) {
-        return Some(Sign::PointOfModulation);
+    if diatonic_new && points_from(chord, held, key) {
+        return found(Sign::PointOfModulation, nothing);
     }
     let is_tonic = chord.root == key.tonic && next.function.tonicized.is_none() && diatonic_new;
     let is_triad = matches!(chord.quality, Quality::Major | Quality::Minor);
-    let six_four =
-        || is_tonic && is_triad && bass == key.tonic + 1 && resolves_to_dominant(key, slices, index);
-    if check(SignTest::TonicSixFour, six_four()) {
-        return Some(Sign::TonicSixFour);
+    if is_tonic
+        && is_triad
+        && bass == key.tonic + 1
+        && let Some(leading_tone) = leading_tone_over_bass(key, slices, index)
+    {
+        let under = bass_under(bass, slices, index, leading_tone);
+        return found(Sign::TonicSixFour, HeardNotes::found(under.chain([leading_tone])));
     }
-    let after_dominant = is_tonic && previous.is_some_and(|p| is_dominant_of(p.chord, key));
-    if check(SignTest::TonicAfterDominant, after_dominant) {
-        return Some(Sign::TonicAfterDominant);
+    if is_tonic && previous.is_some_and(|p| is_dominant_of(p.chord, key)) {
+        return found(Sign::TonicAfterDominant, nothing);
     }
-    let common = diatonic_new && diatonic_old && has_accidental_ahead(held, key, slices, index);
-    if check(SignTest::CommonChordBeforeAccidental, common) {
-        return Some(Sign::CommonChordBeforeAccidental);
+    if diatonic_new
+        && is_diatonic_chord(chord, held)
+        && let Some(accidental) = accidental_ahead(held, key, slices, index)
+    {
+        return found(Sign::CommonChordBeforeAccidental, HeardNotes::found([accidental].into_iter()));
     }
-    let augmented_sixth = key_of_augmented_sixth(chord) == Some(key);
-    check(SignTest::AugmentedSixth, augmented_sixth).then_some(Sign::AugmentedSixth)
+    match key_of_augmented_sixth(chord) == Some(key) {
+        true => found(Sign::AugmentedSixth, nothing),
+        false => Err(NoSign::NoneOf),
+    }
 }
 
 /// Reports whether a chord diatonic in the new key functions more naturally there than in the key held: the key
@@ -237,44 +216,42 @@ pub fn sounds_foreign_members(chord: Chord, held: Key, slices: &[Slice], index: 
 /// named by a chord.
 pub fn foreign_members_heard(chord: Chord, held: Key, slices: &[Slice], index: usize) -> Option<HeardNotes> {
     let end = slices.get(index).map(|slice| slice.start + LOOK_AHEAD)?;
-    let foreign = chord.members().filter(|&member| !held.is_scale_tone(member));
-    HeardNotes::all(foreign, |member| {
+    let heard = |member| {
         let ahead = (index..slices.len()).take_while(|&at| slices[at].start < end);
         HeardNote::first(slices, ahead, member)
-    })
+    };
+    foreign_members(chord, held, heard).ok()
 }
 
-/// Returns what `sounds_foreign_members` returns, reading the notes ahead of the slice from `ahead`.
-fn sounds_foreign_members_ahead(
+/// Returns the note that `heard` finds for every member of the chord outside the key held's scale, or the first member for
+/// which it finds none.
+fn foreign_members(
     chord: Chord,
     held: Key,
-    (slices, index): (&[Slice], usize),
-    ahead: &NotesAhead,
-) -> bool {
-    if slices.get(index).is_none() {
-        return false;
-    }
-    let mut foreign = chord.members().filter(|&member| !held.is_scale_tone(member));
-    foreign.all(|member| ahead.heard(slices, index).contains(&member))
+    heard: impl Fn(Tpc) -> Option<HeardNote>,
+) -> Result<HeardNotes, Tpc> {
+    HeardNotes::all(chord.members().filter(|&member| !held.is_scale_tone(member)), heard)
 }
 
-/// The spellings of the notes that sound from a slice up to the look-ahead, found once when first needed.
+/// The notes that sound from a slice up to the look-ahead, the first of each spelling, found once when first needed.
 #[derive(Default)]
 pub struct NotesAhead {
-    heard: OnceLock<Vec<Tpc>>,
+    heard: OnceLock<Vec<HeardNote>>,
 }
 
 impl NotesAhead {
-    /// Returns the spellings heard from slice `index` up to the look-ahead, each once.
-    fn heard(&self, slices: &[Slice], index: usize) -> &[Tpc] {
-        self.heard.get_or_init(|| {
-            let end = slices[index].start + LOOK_AHEAD;
-            let ahead = slices[index..].iter().take_while(|slice| slice.start < end);
-            let mut heard: Vec<Tpc> = ahead.flat_map(|slice| &slice.notes).map(|note| note.tpc).collect();
-            heard.sort();
-            heard.dedup();
+    /// Returns the first note of the spelling heard from slice `index` up to the look-ahead.
+    fn first(&self, slices: &[Slice], index: usize, tpc: Tpc) -> Option<HeardNote> {
+        let heard = self.heard.get_or_init(|| {
+            let end = slices.get(index).map_or(0.0, |slice| slice.start + LOOK_AHEAD);
+            let ahead = (index..slices.len()).take_while(|&at| slices[at].start < end);
+            let places = ahead.flat_map(|at| (0..slices[at].notes.len()).map(move |place| (at, place)));
+            let mut heard: Vec<HeardNote> = places.map(|place| HeardNote::at(slices, place)).collect();
+            heard.sort_by_key(|note| note.tpc());
+            heard.dedup_by_key(|note| note.tpc());
             heard
-        })
+        });
+        heard.iter().copied().find(|note| note.tpc() == tpc)
     }
 }
 
@@ -287,6 +264,20 @@ pub fn resolves_to_dominant(key: Key, slices: &[Slice], index: usize) -> bool {
 /// Returns the leading tone by which the key's six-four resolves (`resolves_to_dominant`), where it is first heard.
 pub fn leading_tone_over_bass(key: Key, slices: &[Slice], index: usize) -> Option<HeardNote> {
     HeardNote::first(slices, slices_over_bass(key.tonic + 1, slices, index), key.tonic + 5)
+}
+
+/// Returns the notes by which the bass of a six-four heard at slice `index` stays under it: the last with that bass by then, and
+/// the one beside the leading tone by which it resolves, where that is another.
+pub fn bass_under(
+    bass: Tpc,
+    slices: &[Slice],
+    index: usize,
+    leading_tone: HeardNote,
+) -> impl Iterator<Item = HeardNote> + '_ {
+    let is_bass = move |at: &usize| slices[*at].bass().is_some_and(|low| low.tpc == bass);
+    let last = (0..=index).rev().find(is_bass);
+    let beside = Some(leading_tone.slice()).filter(|at| is_bass(at) && Some(*at) != last);
+    [last, beside].into_iter().flatten().filter_map(move |at| HeardNote::lowest(slices, at))
 }
 
 /// Returns the slices from `index` on over the bass `bass`, held or struck again, across rests: up to the first whose

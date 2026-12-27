@@ -3,18 +3,18 @@
 //! one, and whether the chord before gives way. The first two read only the keys held and the last reading, so they
 //! are made once for each class of exits (`KeyClasses`).
 
-use crate::engine::decision::{Decided, Kept, Passed, Reason, fails, found, stops};
-use crate::engine::key::hooks::Admitted;
+use crate::engine::decision::{Decided, Kept, Passed, Reason, fails, found, found_or, stops};
+use crate::engine::key::hooks::{Admitted, NotAdmitted};
 use crate::engine::model::KeySegment;
 use crate::engine::moment::Moment;
 use crate::engine::ruleset::RuleSet;
-use crate::engine::search::exits::{Exits, begins_again, restates};
+use crate::engine::search::exits::{Exits, KeyExit, begins_again, restates};
 use crate::engine::search::listener::fires;
-use crate::engine::search::proposals::Opening;
+use crate::engine::search::proposals::{Opening, first_admitted};
 use crate::rules::chord::condition::unresolved::pedal_left;
 use crate::rules::grounds::{HeardNote, NoteInLine};
 use crate::rules::key::opening::note_outside;
-use crate::rules::key::sign::{Sign, SignTest, is_dominant_of, sign_found, sign_of_heard};
+use crate::rules::key::sign::{NoSign, Sign, SignFound, is_dominant_of, sign_of_heard};
 use crate::theory::chord::Chord;
 use crate::theory::key::Key;
 use std::collections::HashMap;
@@ -65,10 +65,10 @@ pub enum GivesWay {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum KeptOut {
     /// No admission hook lets the reading's key be entered from the keys held.
-    NotAdmitted,
+    NotAdmitted(NotAdmitted),
     /// It would be the first chord, and the note given, sounding there, lies outside the key's scale.
     OutsideFirstScale(HeardNote),
-    /// No sign in the notes brings the key into play.
+    /// No sign in the notes brings the key into play. What the search for one found from each key held is `OpensAfter::signs`.
     NoSign,
     /// It would begin again the chord that goes on.
     BeginsAgain,
@@ -80,7 +80,7 @@ pub enum KeptOut {
 impl Reason for KeptOut {
     fn rule(&self) -> &'static str {
         match self {
-            KeptOut::NotAdmitted => "key.admits",
+            KeptOut::NotAdmitted(_) => "key.admits",
             KeptOut::OutsideFirstScale(_) => "key.opening_scale",
             KeptOut::NoSign => "key.sign",
             KeptOut::BeginsAgain => "chord.begins_again",
@@ -90,7 +90,14 @@ impl Reason for KeptOut {
 }
 
 /// After which exits, by their positions in `Exits::keys`, a new reading opens.
-pub type OpensAfter = Decided<usize, Opens, KeptOut>;
+#[derive(Debug)]
+pub struct OpensAfter {
+    pub kept: OpenExits,
+    pub left_out: Vec<(usize, KeptOut)>,
+    /// What the searches for a sign of the reading's key found, which `KeyLetIn::Sign` and `KeptOut::NoSign` go by.
+    pub signs: SignsFound,
+}
+
 /// The exits after which a new reading opens.
 pub type OpenExits = Kept<usize, Opens>;
 
@@ -151,9 +158,43 @@ impl KeyClasses {
 /// sign.
 type Settled = Option<Result<KeyLetIn, KeptOut>>;
 
-/// The signs that bring in the key of one opening, as found so far.
-#[derive(Default)]
-struct SignsFound(Vec<(SignAsked, Option<Sign>)>);
+/// Whether the key of an opening is let in after a class of exits, and why.
+type LetIn = Result<(Admitted, KeyLetIn), KeptOut>;
+
+/// The signs that bring in the key of one opening, or why there is none, as found so far.
+#[derive(Debug, Default)]
+pub struct SignsFound {
+    signs: Vec<(SignAsked, Option<Sign>)>,
+    /// For each of `signs`, what the search found or missed. It is kept apart, since the search reads the signs often and this
+    /// never.
+    why: Vec<Result<SignFound, NoSign>>,
+}
+
+impl SignsFound {
+    /// Returns what was found from each key that the history of one exit holds or reads as held, up to the first sign. An exit
+    /// whose history alone settles whether the key is let in has none.
+    pub fn after<'a>(
+        &'a self,
+        exit: &'a KeyExit,
+        key: Key,
+    ) -> impl Iterator<Item = (Option<Key>, Result<SignFound, NoSign>)> + 'a {
+        let mut is_found = false;
+        exit.keys_read().map_while(move |held| {
+            let found = self.get((held, comes_after_dominant(exit, key))).filter(|_| !is_found)?;
+            is_found = found.is_ok();
+            Some((held, found))
+        })
+    }
+
+    fn get(&self, asked: SignAsked) -> Option<Result<SignFound, NoSign>> {
+        self.signs.iter().position(|(other, _)| *other == asked).map(|place| self.why[place])
+    }
+}
+
+/// Whether the last chord of an exit is a dominant of the key.
+fn comes_after_dominant(exit: &KeyExit, key: Key) -> bool {
+    exit.segment.is_some_and(|segment| is_dominant_of(segment.heard.chord, key))
+}
 
 /// All that a sign of an opening's key asks of the history: the key read as held, and whether the chord before is a dominant of
 /// the opening's key.
@@ -185,13 +226,14 @@ impl Exits {
     /// Decides after which exits a new reading opens. This assumes that one `Exits` is read at one moment only.
     pub fn opens_after(&self, opening: &Opening, moment: &Moment, rules: &RuleSet) -> OpensAfter {
         let classes = self.key_classes.get_or_init(|| KeyClasses::of(self));
-        let keys = self.keys_let_in(classes, opening, moment, rules);
-        Decided::each(0..self.keys.len(), |&position| {
+        let (keys, signs) = self.keys_let_in(classes, opening, moment, rules);
+        let Decided { kept, left_out } = Decided::each(0..self.keys.len(), |&position| {
             let (admitted, key) = keys[classes.of[position] as usize]?;
             self.begins_anew(position, opening, moment)?;
             let before = self.gives_way(position, opening, moment)?;
             Ok(Opens { admitted, key, before })
-        })
+        });
+        OpensAfter { kept, left_out, signs }
     }
 
     /// Returns every reason that keeps a new reading from opening after an exit, in the order in which `opens_after`
@@ -219,14 +261,14 @@ impl Exits {
         key.into_iter().flatten().chain(before).collect()
     }
 
-    /// Returns what the tests of the opening's key find for each class of exits.
+    /// Returns what the tests of the opening's key find for each class of exits, with the signs found.
     fn keys_let_in(
         &self,
         classes: &KeyClasses,
         opening: &Opening,
         moment: &Moment,
         rules: &RuleSet,
-    ) -> Vec<Result<(Admitted, KeyLetIn), KeptOut>> {
+    ) -> (Vec<LetIn>, SignsFound) {
         let admission: Vec<Result<Admitted, KeptOut>> =
             classes.key_sets.iter().map(|&exit| self.admission(exit, opening, rules)).collect();
         let key = opening.reading.function.key;
@@ -244,13 +286,13 @@ impl Exits {
             };
             keys.extend(group.exits.iter().zip(settled).map(let_in));
         }
-        keys
+        (keys, signs)
     }
 
     /// Tests whether the admission hooks let the reading open after the key, or another key, that an exit holds.
     fn admission(&self, position: usize, opening: &Opening, rules: &RuleSet) -> Result<Admitted, KeptOut> {
-        let admits = |held| rules.key.admits(held, &opening.reading);
-        found(self.keys[position].keys_read().find_map(admits), || KeptOut::NotAdmitted)
+        let admitted = first_admitted(self.keys[position].keys_read(), &opening.reading, rules);
+        found_or(admitted.map_err(KeptOut::NotAdmitted))
     }
 
     /// Tests whether the opening's key is let in after an exit: at the first chord, by a key whose scale holds the
@@ -300,39 +342,18 @@ impl Exits {
         let previous = exit.segment.map(|s| s.reading());
         let heard = (moment.slices, moment.index, &self.notes_ahead);
         let next = (&opening.reading, opening.bass);
-        let after_dominant = previous.is_some_and(|p| is_dominant_of(p.chord, opening.reading.function.key));
+        let after_dominant = comes_after_dominant(exit, opening.reading.function.key);
         exit.keys_read().find_map(|held| {
             let asked = (held, after_dominant);
-            if let Some((_, found)) = signs.0.iter().find(|(other, _)| *other == asked) {
-                return *found;
+            if let Some((_, sign)) = signs.signs.iter().find(|(other, _)| *other == asked) {
+                return *sign;
             }
             let found = sign_of_heard(held, previous, next, heard);
-            signs.0.push((asked, found));
-            found
+            let sign = found.ok().map(|found| found.sign);
+            signs.signs.push((asked, sign));
+            signs.why.push(found);
+            sign
         })
-    }
-
-    /// Returns, for each key that the history of one exit holds or reads as held, the tests that `sign_in_notes` makes
-    /// for a sign of the opening's key from it, each with whether it passed, for the trace of `harmo explain`.
-    pub(crate) fn sign_tests(
-        &self,
-        position: usize,
-        opening: &Opening,
-        moment: &Moment,
-    ) -> Vec<(Key, Vec<(SignTest, bool)>)> {
-        let exit = &self.keys[position];
-        let previous = exit.segment.map(|s| s.reading());
-        let mut tests: Vec<(Key, Vec<(SignTest, bool)>)> = Vec::new();
-        for held in exit.keys_read().flatten() {
-            if tests.iter().any(|(key, _)| *key == held) {
-                continue;
-            }
-            let mut checks = Vec::new();
-            let next = (&opening.reading, opening.bass);
-            sign_found(Some(held), previous, next, (moment.slices, moment.index), &mut checks);
-            tests.push((held, checks));
-        }
-        tests
     }
 
     /// Tests whether the opening begins a new chord after an exit rather than the chord it holds again

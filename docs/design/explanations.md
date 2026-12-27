@@ -163,6 +163,14 @@ Each rule that rules a chord out, keeps a reading from opening, suggests a chord
 - **A chord still heard over the bass that led it** was reported without the place where that bass lay lowest.
 - **A chord suggested by a resolution** was reported without the other pitch that makes the slice more than a single line.
 
+**More of the reasons have been completed since:**
+
+- **A sign of a key** is reported with the notes it was found by. Where no sign points to a key, the reason is what the search for one missed: the note of the chord that is silent, or that the chord is none of the signs. Both are kept by the search for each new reading (`OpensAfter::signs`), and the account reads them there. The search takes about 2–3% longer than when it returned the sign alone and the account made the tests a second time.
+- **A key that a chord can't enter** (`KeptOut::NotAdmitted`) is told with the notes of the chord outside its scale.
+- **A key that isn't in force** (`LeftOut::KeyNotInPlay`) is told with the tonics of the keys that are, on every way the chord goes on, and the stretch over which they were looked for. The rule compares tonics only, so the mode isn't named.
+- **A reading that costs too much** (`NotOffered::TooCostly`) is told with the cheapest reading and all that each of the two costs, item by item, with the notes. The amounts add up to the difference that decided. What counts on the beat comes from the list that puts the readings in order, but the two totals differ: the order prices a note that steps on, the notes round the moment and the key otherwise ([listener-state.md](listener-state.md), "The readings too costly to offer"). So the order's amounts can't stand in the reason.
+- **A key left behind** (`NotOffered::LeftBehind`) is told with the cadence after which it was left, and the dominant and tonic that then followed in the cadence's key. They are found again from what was remembered after each slice, only where they are told. The dominant of the cadence is the one that most interpretations hold.
+
 **Some rules compare a note with all others,** such as "the lowest bass the chord has had" or "every note since goes on to one of the chord". Their reasons name the note chosen, not all the notes it was compared with. The comments at each type say which, and the test lets the rule hear them.
 
 **The search keeps no notes for what suggested a chord or for a change of chord in play.** `ChordRules::suggested_by` and `engine::chord::change::stated` ask the same rules again.
@@ -174,7 +182,7 @@ Each rule that rules a chord out, keeps a reading from opening, suggests a chord
 - **The way a reading ended is said of all ways,** so another reading's refusal can't be told. Where more than three reasons ended it at one step, the trace says how many more there are.
 - **The trace now costs next to nothing.** A second search and its record took between a seventh and a quarter of the time of `harmo explain --trace`. What remains is nearly all the learner's text.
 - **The notes named are those in the score.** At 183 random places, a program that shares no code with harmo checked about 7,500 statements in the traces against the MusicXML. It found one untrue form, which said that a member doesn't sound where the rule asks only about one place. No statement was untrue once that was mended. The check can't tell whether a chord is well named, or whether a reason is the one a musician would want.
-- **Some reasons still name less than the rule read.** A key that isn't in play at the end is refused without the keys it was compared with. The sentence on what a reading costs is written in the engine as finished text. The signs of a key that were tried and not found are listed by a function that asks the rule again.
+- **Some reasons still name less than the rule read.** A key less likely than another is told with that key, but not with the notes that make it so. Where a sign is missing because the chord is none of the signs, the trace lists them all without saying how near the chord comes to each.
 
 ## Explaining every moment of a piece
 

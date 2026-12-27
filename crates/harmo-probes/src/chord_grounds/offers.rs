@@ -5,16 +5,21 @@ use super::only::{Only, add};
 use harmo::engine::model::KeyHypothesisId;
 use harmo::engine::search::Analysis;
 use harmo::heard::Heard;
+use harmo::memory::key::key_set::KeySet;
+use harmo::memory::key::left_behind::{Established, KeysBehind};
 use harmo::offers::beat::{BEAT_LEVEL, unit};
 use harmo::offers::config::OfferConfig;
 use harmo::offers::evidence::notes::{BassHeard, Lacking, MomentNotes, NotesFound, identifying_members};
 use harmo::offers::offer::filter::{OfferFilter, Unheard, lacks_identifying_member_heard};
-use harmo::offers::offer::pool::OfferPool;
 use harmo::offers::offer::pool::chord_bass::Basses;
 use harmo::offers::offer::pool::reasons::{ChordSpan, LeftOut, Offered};
 use harmo::offers::offer::pool::tonic_pedal;
+use harmo::offers::offer::pool::{OfferPool, states_at_moment};
 use harmo::offers::offered::holders::offering;
+use harmo::offers::offered::left_behind::{HowLeft, LeftBehind};
 use harmo::offers::offered::reasons::NotOffered;
+use harmo::offers::order::against::Reason;
+use harmo::offers::order::cost::{CostsMore, Item, What, margin, unexplained_over};
 use harmo::pitch::{Tpc, pitch_class};
 use harmo::rules::chord::condition::stray::{Stray, StrayBy, stray_note};
 use harmo::rules::chord::let_go::let_go;
@@ -39,8 +44,18 @@ pub fn check(
     for ((_, label), why) in pool.readings() {
         moment.check_offered(label, why, checked);
     }
-    for ((_, label), why) in pool.left_out() {
-        moment.check_left_out(label, why, checked);
+    let futures = states_at_moment(&heard).map(|(_, futures)| futures);
+    for ((hypothesis, label), why) in pool.left_out() {
+        match (why, &futures) {
+            (LeftOut::KeyNotInPlay { in_play, until }, Some(futures)) => {
+                let through = futures.tonics_through(*hypothesis);
+                let is_all =
+                    in_play.iter().next().is_some() && in_play.iter().all(|tonic| through.holds(tonic));
+                let stands = is_all && !in_play.holds(label.key.tonic) && *until == heard.last();
+                checked.count("KeyNotInPlay", stands, || describe(now, label, why));
+            }
+            _ => moment.check_left_out(label, why, checked),
+        }
     }
     let offering = offering(&heard, &pool, config);
     for ((hypothesis, label), unheard) in &offering.lacking {
@@ -48,11 +63,36 @@ pub fn check(
         debug_assert_ne!(*hypothesis, KeyHypothesisId::NONE);
     }
     for (given, why) in &offering.not_listed {
-        let NotOffered::LeftBehind(why) = why else { continue };
-        let is_left = |at: usize| heard.keys_behind(at).is_some_and(|behind| behind.has_left(why.key));
-        let stands = (why.since..=now).all(is_left) && (why.since == 0 || !is_left(why.since - 1));
-        checked.count("LeftBehind", stands, || describe(now, &given.label(), why));
+        let label = given.label();
+        match why {
+            NotOffered::LeftBehind(left, how) => {
+                let is_left =
+                    |at: usize| heard.keys_behind(at).is_some_and(|behind| behind.has_left(left.key));
+                let stands = (left.since..=now).all(is_left) && (left.since == 0 || !is_left(left.since - 1));
+                checked.count("LeftBehind", stands, || describe(now, &label, left));
+                let is_gone = how.as_ref().is_some_and(|how| goes_on_in_cadence(moment.only, left, how));
+                checked.count("LeftBehind, its chords", is_gone, || describe(now, &label, how));
+                let has_dominant = how.as_ref().is_some_and(|how| how.cadence.dominant.is_some());
+                checked
+                    .count("LeftBehind, the cadence's dominant", has_dominant, || describe(now, &label, how));
+            }
+            NotOffered::TooCostly(costs) => moment.check_costs(&label, costs, checked),
+            _ => {}
+        }
     }
+}
+
+/// Whether the chords named leave a key behind where only their notes sound after a cadence.
+fn goes_on_in_cadence(only: &mut Only, left: &LeftBehind, how: &HowLeft) -> bool {
+    let key = how.cadence.key;
+    let arriving = Established { keys: [left.key, key].into_iter().collect(), cadence: Some(key) };
+    let mut behind = KeysBehind::default().after(&only.all[how.cadence.tonic.at], &arriving);
+    let again = Established { keys: KeySet::default(), cadence: how.is_cadence.then_some(key) };
+    for (chord, arriving) in [(how.dominant, Established::default()), (how.tonic, again)] {
+        let slice = &only.hears(chord.notes.iter()).slices()[chord.at];
+        behind = behind.after(slice, &arriving);
+    }
+    behind.is_gone(left.key)
 }
 
 fn sounding_at(slices: &[Slice], at: usize) -> Vec<HeardNote> {
@@ -82,6 +122,53 @@ struct Moment<'a, 'b> {
 }
 
 impl Moment<'_, '_> {
+    /// Checks that what speaks against a reading and the cheapest makes the difference between them, and that the notes named
+    /// lie outside the chord or belong to it as said, and are those left unexplained.
+    fn check_costs(&mut self, label: &Label, costs: &CostsMore, checked: &mut Checked) {
+        let sum = |items: &[Item]| items.iter().map(|item| item.amount).sum::<f64>();
+        let more = sum(&costs.against) - sum(&costs.against_cheapest);
+        let adds_up = (more - costs.more).abs() < 1e-6 && more >= margin();
+        checked.count("TooCostly, sum", adds_up, || describe(self.now, label, costs));
+        for (label, item) in costs
+            .against
+            .iter()
+            .map(|item| (label, item))
+            .chain(costs.against_cheapest.iter().map(|item| (&costs.cheapest, item)))
+        {
+            let chord = label.chord();
+            let is_outside = |note: &HeardNote| chord.member_index_enharmonic(note.tpc()).is_none();
+            let (kind, stands) = match &item.what {
+                What::OnBeat { about: Reason::Outside | Reason::StepsOn, notes, .. } => {
+                    ("TooCostly, outside", !notes.is_empty() && notes.iter().all(is_outside))
+                }
+                What::OnBeat { about: Reason::Incomplete, missing, .. } => {
+                    let sounds = |tpc: &Tpc| {
+                        sounding_at(self.only.all, self.now).iter().any(|note| note.tpc() == *tpc)
+                    };
+                    ("TooCostly, incomplete", !missing.is_empty() && !missing.iter().any(sounds))
+                }
+                What::OnBeat { notes, .. } => {
+                    ("TooCostly, no member", !notes.is_empty() && !notes.iter().any(is_outside))
+                }
+                What::OverSpan { span, outside, missing, .. } => {
+                    let now = self.now;
+                    let count =
+                        |slices: &[Slice]| unexplained_over(span, label, (&slices[..=self.last], now));
+                    let alone = count(self.only.hears(outside.iter().copied()).slices());
+                    let whole = count(self.only.all);
+                    let mut with = self.only.all.to_vec();
+                    missing.iter().for_each(|&member| add(&mut with[now], member, false));
+                    let stands = alone == outside.len() + chord.members().count()
+                        && count(&with) + missing.len() == whole;
+                    ("TooCostly, over a span", stands)
+                }
+                What::Key { likeliest, .. } => ("TooCostly, key", *likeliest != label.key),
+                What::Steps(steps) => ("TooCostly, steps", *steps > 0),
+            };
+            checked.count(kind, stands, || describe(self.now, label, item));
+        }
+    }
+
     fn check_offered(&mut self, label: &Label, why: &Offered, checked: &mut Checked) {
         let (now, chord) = (self.now, label.chord());
         let (kind, stands) = match why {
@@ -172,7 +259,7 @@ impl Moment<'_, '_> {
     fn check_left_out(&mut self, label: &Label, why: &LeftOut, checked: &mut Checked) {
         let now = self.now;
         let (kind, stands) = match why {
-            LeftOut::KeyNotInPlay => return,
+            LeftOut::KeyNotInPlay { .. } => return,
             LeftOut::NotBorneOut { lacking: Lacking::Bass { needed, .. }, over } => {
                 let slices = self.only.with(now, (*needed, true));
                 let lacking = self.bears_out(&slices, label, *over);

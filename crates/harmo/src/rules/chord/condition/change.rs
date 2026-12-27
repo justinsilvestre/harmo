@@ -313,7 +313,7 @@ impl<'a> At<'a> {
 
     /// Returns the triad if each of its notes sounds, as spelled.
     fn whole(self, triad: Chord) -> Option<HeardNotes> {
-        HeardNotes::all(triad.members(), |tpc| self.find(|note| note.tpc == tpc))
+        HeardNotes::all(triad.members(), |tpc| self.find(|note| note.tpc == tpc)).ok()
     }
 }
 

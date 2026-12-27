@@ -5,14 +5,19 @@
 //! shows itself again.
 
 use crate::engine::decision::{Decided, Kept, Reason, fails};
+use crate::engine::model::KeyHypothesisId;
 use crate::engine::rule::Citation;
 use crate::heard::Heard;
 use crate::offers::beat::BEAT_LEVEL;
 use crate::offers::offered::by_states::Given;
 use crate::offers::order::cost::Removal;
+use crate::rules::grounds::{ChordHeld, HeardNote, HeardNotes};
 use crate::rules::key::left_behind::ChordsStated;
+use crate::rules::key::sign::is_dominant_of;
 use crate::rules::sources::{ALDWELL_SCHACHTER_CADWALLADER_2019, KOSTKA_PAYNE_ALMEN_2023};
-use crate::theory::key::Key;
+use crate::score::slicing::Slice;
+use crate::theory::chord::{Chord, Quality};
+use crate::theory::key::{Key, Mode};
 
 /// The test that withholds a reading, with its sources.
 pub const LEFT_BEHIND: Removal = Removal {
@@ -54,6 +59,105 @@ impl Reason for LeftBehind {
     fn rule(&self) -> &'static str {
         LEFT_BEHIND.id
     }
+}
+
+/// How the music left a key behind.
+#[derive(Clone, Debug, PartialEq)]
+pub struct HowLeft {
+    /// The cadence after which it did.
+    pub cadence: CadenceHeard,
+    /// The dominant of the cadence's key that sounded after it and tells that key from the one left behind, and then the tonic.
+    pub dominant: ChordSounding,
+    pub tonic: ChordSounding,
+    /// Whether that tonic arrives as a cadence in the key again.
+    pub is_cadence: bool,
+    /// A later cadence in another key and the slice where it arrived, where there is one: the last such.
+    pub later: Option<(Key, usize)>,
+}
+
+/// A cadence as the search heard it for all interpretations at once.
+#[derive(Clone, Debug, PartialEq)]
+pub struct CadenceHeard {
+    pub key: Key,
+    /// The tonic with which it arrives.
+    pub tonic: ChordSounding,
+    /// The dominant before it, as most of the interpretations that hear the cadence hold it.
+    pub dominant: Option<ChordHeld>,
+}
+
+/// A chord that the notes of a slice state, with those of its notes that sound there.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct ChordSounding {
+    pub chord: Chord,
+    pub at: usize,
+    pub notes: HeardNotes,
+}
+
+impl ChordSounding {
+    fn at(slices: &[Slice], at: usize, chord: Chord) -> ChordSounding {
+        let sounding = |member| HeardNote::find(slices, at, |note| note.tpc == member);
+        ChordSounding { chord, at, notes: HeardNotes::found(chord.members().filter_map(sounding)) }
+    }
+}
+
+/// Finds the chords by which the music left a key behind, from what was remembered after each slice: back from the slice where
+/// the key was gone, the tonic there, the dominant that told the keys apart before it, and the cadence before both.
+pub fn how_left(heard: &Heard, why: &LeftBehind) -> Option<HowLeft> {
+    let (slices, left) = (heard.slices(), why.key.tonic);
+    let is_gone = |&at: &usize| heard.keys_behind(at).is_some_and(|behind| behind.is_gone(why.key));
+    let gone = (0..=why.since).rev().take_while(is_gone).last()?;
+    let cadence_before =
+        |end: usize| (0..end).rev().find_map(|at| heard.cadence_arriving(at).map(|key| (key, at)));
+    let (key, arrived) = cadence_before(gone)?;
+    let stated = |at: usize| ChordsStated::by(&slices[at].notes);
+    let triad = Chord::new(key.tonic, if key.mode == Mode::Major { Quality::Major } else { Quality::Minor });
+    // Where a cadence arrives, its tonic may sound with notes that state no chord.
+    let is_cadence = heard.cadence_arriving(gone).is_some();
+    let tonic = stated(gone).tonic_triad(key.tonic).or(is_cadence.then_some(triad))?;
+    let tonic = ChordSounding::at(slices, gone, tonic);
+    // The tonic itself tells nothing apart, though its notes may also be heard as another chord.
+    let dominant = (arrived..gone).rev().find_map(|at| {
+        let chords = stated(at);
+        let chord = chords.approaching(key, left).filter(|_| !chords.have_tonic(key.tonic));
+        chord.map(|chord| ChordSounding::at(slices, at, chord))
+    })?;
+    let last = cadence_before(heard.now() + 1).filter(|(last, _)| last.tonic != key.tonic);
+    let cadence = CadenceHeard {
+        key,
+        tonic: ChordSounding::at(slices, arrived, triad),
+        dominant: dominant_before(heard, (key, arrived)),
+    };
+    Some(HowLeft { cadence, dominant, tonic, is_cadence, later: last })
+}
+
+/// The dominant that most of the interpretations which hear a cadence arrive at a slice hold before its tonic, or where the search
+/// kept none of them, most of those that hear the tonic there with the key in play.
+fn dominant_before(heard: &Heard, (key, at): (Key, usize)) -> Option<ChordHeld> {
+    let first = at.checked_sub(1).map_or(0, |before| heard.first_stored_after(before));
+    let is_open = |id: KeyHypothesisId| {
+        let keys = heard.keys_in_play(id).filter(|_| id != KeyHypothesisId::NONE);
+        keys.is_some_and(|keys| keys.play.cadence_open && keys.play.in_play() == Some(key))
+    };
+    let mut held: Vec<(ChordHeld, (usize, usize))> = Vec::new();
+    for id in (first..heard.first_stored_after(at)).map(KeyHypothesisId::new) {
+        let previous = heard.previous_of(id);
+        let is_in_play = heard.keys_in_play(id).is_some_and(|keys| keys.play.holds(key));
+        let hears_tonic = heard.segment(id).heard.chord.root == key.tonic && is_in_play;
+        if !hears_tonic || previous == KeyHypothesisId::NONE {
+            continue;
+        }
+        let arrives = usize::from(is_open(id) && !is_open(heard.parent_of(id)));
+        let before = ChordHeld::of(&heard.segment(previous).heard);
+        match held.iter_mut().find(|(other, _)| *other == before) {
+            Some((_, (arriving, all))) => {
+                *arriving += arrives;
+                *all += 1;
+            }
+            None => held.push((before, (arrives, 1))),
+        }
+    }
+    held.retain(|(before, _)| is_dominant_of(before.chord, key));
+    held.into_iter().rev().max_by_key(|(_, count)| *count).map(|(before, _)| before)
 }
 
 /// Withholds the readings whose key has been left behind, where a reading in the key of the cadence is offered beside them.

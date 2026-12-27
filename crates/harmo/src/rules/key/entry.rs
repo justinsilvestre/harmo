@@ -1,14 +1,13 @@
 //! A rule about the keys in which a chord may be heard, given the key the music holds before it.
 
 use crate::engine::finding::{Bears, Explainer, Finding, Recorder, Silent};
-use crate::engine::key::hooks::{Admitted, KeyAdmitContext, KeyHook};
+use crate::engine::key::hooks::{Admitted, KeyAdmitContext, KeyHook, NotAdmitted};
 use crate::engine::rule::{Citation, Hook, Principle, Rule, Topic};
 use crate::pitch::{pitch_class, tpc_name};
 use crate::rules::function::vocabulary::interpret;
 use crate::rules::key::in_play::key_of_augmented_sixth;
 use crate::rules::sources::{BURSTEIN_STRAUS_2016, CAPLIN_2024, KOSTKA_PAYNE_ALMEN_2023, TEMPERLEY_2007};
 use crate::theory::chord::{Chord, QUALITIES};
-use crate::theory::diatonic::is_diatonic;
 use crate::theory::key::{Key, Mode};
 use std::sync::OnceLock;
 
@@ -63,26 +62,28 @@ pub const RULES: &[Rule] = &[Rule {
     hooks: &[Hook::Key(KeyHook::Admit(admits))],
 }];
 
-fn admits(context: &KeyAdmitContext, params: &[f64]) -> Option<Admitted> {
+fn admits(context: &KeyAdmitContext, params: &[f64]) -> Result<Admitted, NotAdmitted> {
     assess(context, params, &mut Silent)
 }
 
 /// Admits a reading in the key held, or a reading in another key whose chord lies in that key's scale or is a
 /// chord of the key held, or an augmented sixth of the other key. Records a reading it does not admit, with the two keys and the chord.
-pub fn assess<R: Recorder>(context: &KeyAdmitContext, _: &[f64], recorder: &mut R) -> Option<Admitted> {
-    let Some(held) = context.held else { return Some(Admitted::FirstChord) };
+pub fn assess<R: Recorder>(
+    context: &KeyAdmitContext,
+    _: &[f64],
+    recorder: &mut R,
+) -> Result<Admitted, NotAdmitted> {
+    let Some(held) = context.held else { return Ok(Admitted::FirstChord) };
     let (chord, key) = (context.next.chord, context.next.function.key);
     if key == held {
-        return Some(Admitted::KeyHeld);
+        return Ok(Admitted::KeyHeld);
     }
-    if is_diatonic(chord, key) {
-        return Some(Admitted::InScale);
-    }
+    let Some(outside) = NotAdmitted::of(context.next) else { return Ok(Admitted::InScale) };
     if is_chord_of(chord, held) {
-        return Some(Admitted::CommonChord);
+        return Ok(Admitted::CommonChord);
     }
     if key_of_augmented_sixth(chord) == Some(key) {
-        return Some(Admitted::AugmentedSixth);
+        return Ok(Admitted::AugmentedSixth);
     }
     if R::ON {
         let finding = Finding::new("not_entered")
@@ -94,7 +95,7 @@ pub fn assess<R: Recorder>(context: &KeyAdmitContext, _: &[f64], recorder: &mut 
             .condition("not_a_chord_of_key_held", Bears::Against);
         recorder.record(finding);
     }
-    None
+    Err(outside)
 }
 
 /// Reports whether the chord's pitch classes are those of a chord that the vocabulary reads in the key,
@@ -157,7 +158,7 @@ mod tests {
     }
 
     fn admitted(held: Key, reading: Reading) -> bool {
-        admits(&KeyAdmitContext { held: Some(held), next: &reading }, &[]).is_some()
+        admits(&KeyAdmitContext { held: Some(held), next: &reading }, &[]).is_ok()
     }
 
     fn applied(chord: Chord, key: Key, tonicized: Key) -> Reading {
@@ -207,7 +208,7 @@ mod tests {
     fn the_first_chord_may_be_heard_in_any_key() {
         let f_sharp7 = chord("F#", Quality::DominantSeventh);
         let reading = applied(f_sharp7, key("E", "major"), key("F#", "minor"));
-        assert_eq!(admits(&KeyAdmitContext { held: None, next: &reading }, &[]), Some(Admitted::FirstChord));
+        assert_eq!(admits(&KeyAdmitContext { held: None, next: &reading }, &[]), Ok(Admitted::FirstChord));
     }
 
     #[test]

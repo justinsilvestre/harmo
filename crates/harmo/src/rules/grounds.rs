@@ -109,16 +109,16 @@ impl NoteInLine {
 pub struct HeardNotes([Option<HeardNote>; 4]);
 
 impl HeardNotes {
-    /// Collects one note for each of the spellings, or `None` where `find` finds none for one of them.
+    /// Collects one note for each of the spellings, or gives the first for which `find` finds none.
     pub fn all(
         spellings: impl Iterator<Item = Tpc>,
         find: impl Fn(Tpc) -> Option<HeardNote>,
-    ) -> Option<HeardNotes> {
+    ) -> Result<HeardNotes, Tpc> {
         let mut notes = HeardNotes::default();
         for (at, tpc) in spellings.enumerate() {
-            notes.0[at] = Some(find(tpc)?);
+            notes.0[at] = Some(find(tpc).ok_or(tpc)?);
         }
-        Some(notes)
+        Ok(notes)
     }
 
     /// Collects the notes given, up to four.

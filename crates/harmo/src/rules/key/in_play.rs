@@ -25,7 +25,7 @@ use crate::pitch::Tpc;
 use crate::rules::function::vocabulary::interpret;
 use crate::rules::grounds::{HeardNote, HeardNotes};
 use crate::rules::key::mode::{major_third_pending, third_raised};
-use crate::rules::key::sign::{foreign_members_heard, leading_tone_over_bass};
+use crate::rules::key::sign::{bass_under, foreign_members_heard, leading_tone_over_bass};
 use crate::score::slicing::Slice;
 use crate::theory::chord::{Chord, Quality};
 use crate::theory::diatonic::is_diatonic;
@@ -273,11 +273,7 @@ fn tonic_six_four(held: Key, heard: &Heard) -> Option<(Key, Signed)> {
         return None;
     }
     let leading_tone = leading_tone_over_bass(key, heard.slices, heard.index)?;
-    let is_bass = |at: &usize| heard.slices[*at].bass().is_some_and(|low| low.tpc == heard.bass);
-    let last = (0..=heard.index).rev().find(is_bass);
-    let beside = Some(leading_tone.slice()).filter(|at| is_bass(at) && Some(*at) != last);
-    let places = [last, beside].into_iter().flatten();
-    let bass = HeardNotes::found(places.filter_map(|at| HeardNote::lowest(heard.slices, at)));
+    let bass = HeardNotes::found(bass_under(heard.bass, heard.slices, heard.index, leading_tone));
     Some((key, Signed::TonicSixFour { bass, leading_tone }))
 }
 

@@ -2,15 +2,36 @@
 //! and decided the same of everything that the search let go; and how long it takes.
 
 use harmo::engine::model::KeyHypothesisId;
-use harmo::engine::parents::opens::OpensAfter;
+use harmo::engine::parents::opens::{KeptOut, KeyLetIn, Opens, OpensAfter};
 use harmo::engine::ruleset::RuleSet;
 use harmo::engine::search::again::HeardAgain;
 use harmo::engine::search::decisions::SliceDecisions;
+use harmo::engine::search::exits::{Exits, KeyExit};
 use harmo::engine::search::taken::SlicesAgain;
 use harmo::engine::search::{Config, analyze};
+use harmo::rules::key::sign::{NoSign, SignFound};
 use harmo::score::slicing::Slice;
+use harmo::theory::key::Key;
 use serde::Serialize;
 use std::time::Instant;
+
+/// Why a new reading in `key` opens after each interpretation that `after` takes, or why not, with what the search for a sign
+/// of the key found where it made one.
+fn decided(
+    opens: &OpensAfter,
+    (exits, key): (&Exits, Key),
+    after: &dyn Fn(KeyHypothesisId) -> bool,
+) -> Vec<(KeyHypothesisId, Result<Opens, KeptOut>, Vec<SignAfter>)> {
+    let kept = opens.kept.iter().map(|&(position, why)| (position, Ok(why)));
+    let left_out = opens.left_out.iter().map(|&(position, why)| (position, Err(why)));
+    let one = |(position, why): (usize, Result<Opens, KeptOut>)| {
+        let exit: &KeyExit = &exits.keys[position];
+        let has_searched = matches!(why, Ok(Opens { key: KeyLetIn::Sign(_), .. }) | Err(KeptOut::NoSign));
+        let signs = if has_searched { opens.signs.after(exit, key).collect() } else { vec![] };
+        after(exit.hypothesis).then_some((exit.hypothesis, why, signs))
+    };
+    kept.chain(left_out).filter_map(one).collect()
+}
 
 /// Whether what an explanation keeps of a slice gives the same of every reading proposed there and of every interpretation
 /// dropped, also where it is asked only about some of the interpretations held before.
@@ -25,25 +46,21 @@ fn keeps(kept: &SlicesAgain, index: usize, again: &HeardAgain) -> bool {
     let of_some = |id: KeyHypothesisId| id == KeyHypothesisId::NONE || id.0.is_multiple_of(3);
     let same = |after: &dyn Fn(KeyHypothesisId) -> bool| {
         let Ok(openings) = kept.openings(index, after, |_| true) else { return false };
-        let asked = |position: usize| after(again.exits.keys[position].hypothesis);
-        let hypothesis = |position: usize| openings.exits.keys[position].hypothesis;
         let all = again.proposals.openings.iter().zip(&again.opens);
         all.len() == openings.decided.len()
             && all.zip(&openings.decided).all(|((opening, all), (other, some))| {
-                let kept = all.kept.iter().filter(|(p, _)| asked(*p));
-                let left_out = all.left_out.iter().filter(|(p, _)| asked(*p));
+                let key = opening.reading.function.key;
                 opening.label() == other.label()
-                    && kept
-                        .map(|(p, why)| (again.exits.keys[*p].hypothesis, *why))
-                        .eq(some.kept.iter().map(|(p, why)| (hypothesis(*p), *why)))
-                    && left_out
-                        .map(|(p, why)| (again.exits.keys[*p].hypothesis, *why))
-                        .eq(some.left_out.iter().map(|(p, why)| (hypothesis(*p), *why)))
+                    && decided(all, (&again.exits, key), after)
+                        == decided(some, (&openings.exits, key), after)
             })
     };
     let has_some = again.exits.keys.iter().any(|exit| of_some(exit.hypothesis));
     same_dropped && same(&|_| true) && (!has_some || same(&of_some))
 }
+
+/// What the search for a sign from a key held found.
+type SignAfter = (Option<Key>, Result<SignFound, NoSign>);
 
 /// What the check found in one piece.
 #[derive(Debug, Default, Serialize)]
