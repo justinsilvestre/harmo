@@ -33,7 +33,7 @@ impl<T: Eq + Hash> Shared<T> {
     }
 }
 
-/// How a place, or several of one slice, came to be held, over all the ways there.
+/// How a place, or several, came to be held, over all the ways there.
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
 pub(super) enum Came {
     By(Events),
@@ -46,8 +46,8 @@ pub(super) enum Came {
 /// The latest events by which places came to be held.
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
 pub(super) struct Events {
-    /// The slice at which the ways were followed no further. The events are heard there, or earlier where they are kept for
-    /// every interpretation or from the start.
+    /// The slice of the events, where the ways are followed no further, or 0 where the key was possible from the start. The
+    /// answers for places of different slices are put together by it.
     at: usize,
     /// The numbers of the events, in order.
     events: Vec<u32>,
@@ -128,16 +128,25 @@ impl Found {
         events.sort_unstable();
         events.dedup();
         confirmed.sort_unstable_by_key(|(what, _)| what.order());
-        Came::By(Events { at, events, confirmed, stood_before: !before.is_empty() })
+        let heard = events
+            .iter()
+            .map(|&event| self.events.get(event).at)
+            .chain(confirmed.iter().map(|(what, _)| what.at));
+        let heard = heard.max().unwrap_or(at);
+        debug_assert!(
+            heard == at || (heard, before.len()) == (0, 0),
+            "an event is told at the slice that decides it"
+        );
+        Came::By(Events { at: heard, events, confirmed, stood_before: !before.is_empty() })
     }
 
-    /// How several places of one slice, all found, came to be held.
+    /// How several places, all found, came to be held.
     pub(super) fn of_all(&mut self, places: &[Held]) -> Came {
         let mut numbers: Vec<u32> = places.iter().map(|held| self.of[held]).collect();
         self.joined(&mut numbers)
     }
 
-    /// The answer for several places together: the events of those followed back to the latest slice. On the ways of the
+    /// The answer for several places together: the latest events. On the ways of the
     /// others the key stood so before.
     fn joined(&mut self, numbers: &mut Vec<u32>) -> Came {
         numbers.sort_unstable();
@@ -188,28 +197,10 @@ impl Found {
         told
     }
 
-    /// Tells the latest events by which the places asked about came to be held, given how those of each slice did. The events
-    /// are those that are the fewest slices back from the places they led to.
-    pub(super) fn told(&self, came: &[(usize, Came)]) -> Latest {
-        let back = |(slice, came): &(usize, Came)| match came {
-            Came::By(by) => Some(slice - by.at),
-            Came::Lost { .. } => None,
-        };
-        let Some(fewest) = came.iter().filter_map(back).min() else { return Latest::default() };
-        let mut events: Vec<KeyEvent> = Vec::new();
-        let mut stood_before = false;
-        for of_slice in came {
-            let (slice, came) = of_slice;
-            stood_before |= match came {
-                Came::By(by) => by.stood_before || slice - by.at > fewest,
-                Came::Lost { at } => slice - at > fewest,
-            };
-            if back(of_slice) == Some(fewest) {
-                events.extend(self.events_of(came));
-            }
-        }
+    pub(super) fn told(&self, came: &Came) -> Latest {
+        let mut events = self.events_of(came);
         events.sort_by_cached_key(KeyEvent::place);
-        events.dedup();
+        let stood_before = matches!(came, Came::By(Events { stood_before: true, .. }));
         Latest { events: Arc::new(events), stood_before }
     }
 }
@@ -221,13 +212,20 @@ mod tests {
     use crate::engine::model::KeyHypothesisId;
     use crate::engine::search::fixture::at_each_slice;
     use crate::theory::key::{Key, Mode};
+    use std::cmp::Ordering;
 
-    /// The latest events by which places came to be held, found by following all of them back together.
+    /// The latest events by which places came to be held, found by following all of them back together, those of the latest
+    /// slice first.
     fn followed_together(accounts: &KeyAccounts, mut places: Vec<Held>) -> (Vec<KeyEvent>, bool) {
-        while !places.is_empty() {
+        // A key possible from the start came in before any that an event brought in.
+        let mut from_start: Vec<KeyEvent> = Vec::new();
+        while let Some(slice) = places.iter().map(|held| accounts.slice_of(held.0)).max() {
+            let (now, before): (Vec<Held>, Vec<Held>) =
+                places.into_iter().partition(|held| accounts.slice_of(held.0) == slice);
+            places = before;
             let mut found = Found::default();
             let mut all = Step::default();
-            for &held in &places {
+            for held in now {
                 let ways = accounts.ways(held.0, &mut Steps::default()).unwrap();
                 let step = accounts.step(held, &ways, &mut found);
                 all.before.extend(step.before);
@@ -236,7 +234,11 @@ mod tests {
             }
             all.events.sort_unstable();
             all.events.dedup();
-            let mut events: Vec<KeyEvent> = all.events.iter().map(|&n| found.events.get(n).clone()).collect();
+            let events = all.events.iter().map(|&number| found.events.get(number).clone());
+            let (start, mut events): (Vec<KeyEvent>, Vec<KeyEvent>) =
+                events.partition(|event| event.by == By::Start);
+            from_start
+                .extend(start.into_iter().filter(|event| !from_start.contains(event)).collect::<Vec<_>>());
             let mut told: Vec<Confirmation> = Vec::new();
             for &(what, _) in &all.confirmed {
                 if told.contains(&what) {
@@ -251,15 +253,16 @@ mod tests {
                     KeyEvent { at, key, held, heard: None, by }
                 }));
             }
-            places = all.before;
+            places.extend(all.before);
             places.sort_unstable_by_key(|&(id, place)| (id.0, place));
             places.dedup();
             if !events.is_empty() {
                 events.sort_by_cached_key(KeyEvent::place);
-                return (events, !places.is_empty());
+                return (events, !places.is_empty() || !from_start.is_empty());
             }
         }
-        (Vec::new(), false)
+        from_start.sort_by_cached_key(KeyEvent::place);
+        (from_start, false)
     }
 
     #[test]
@@ -305,11 +308,47 @@ mod tests {
         };
         let mut numbers = vec![confirmed_after(4), confirmed_after(7), confirmed_after(7)];
         let joined = found.joined(&mut numbers);
-        let told = found.told(&[(9, joined)]);
+        let told = found.told(&joined);
         let [KeyEvent { at: 9, by: By::Confirmed { cadence }, .. }] = &told.events[..] else {
             panic!("{:?}", told.events)
         };
         assert_eq!((cadence.at, told.stood_before), (7, false));
+    }
+
+    #[test]
+    fn a_key_that_came_in_earlier_on_another_way_stood_before_wherever_the_interpretations_are_stored() {
+        let mut earlier_told = 0;
+        at_each_slice(|moment, held, _| {
+            let accounts = KeyAccounts::new(moment.layers, moment.slices);
+            let earlier = moment.index.checked_sub(3).and_then(|slice| moment.layers.key.ranking(slice));
+            let earlier: Vec<KeyHypothesisId> = earlier.map(|held| held.iter().collect()).unwrap_or_default();
+            for (&id, tonic) in held.iter().take(20).flat_map(|id| (-6..=6).map(move |tonic| (id, tonic))) {
+                let places = accounts.stands(id, tonic).1;
+                let alone = accounts.latest(&places).unwrap();
+                for &other in earlier.iter().take(20) {
+                    let others = accounts.stands(other, tonic).1;
+                    let of_other = accounts.latest(&others).unwrap();
+                    let (Some(a), Some(b)) = (alone.events.first(), of_other.events.first()) else {
+                        continue;
+                    };
+                    let both = accounts.latest(&[&places[..], &others[..]].concat()).unwrap();
+                    assert!(both.events.iter().all(|event| event.at == a.at.max(b.at)));
+                    match a.at.cmp(&b.at) {
+                        Ordering::Greater => {
+                            assert_eq!((&both.events, both.stood_before), (&alone.events, true))
+                        }
+                        Ordering::Less => {
+                            assert_eq!((&both.events, both.stood_before), (&of_other.events, true))
+                        }
+                        Ordering::Equal => {
+                            assert_eq!(both.stood_before, alone.stood_before || of_other.stood_before)
+                        }
+                    }
+                    earlier_told += usize::from(a.at != b.at);
+                }
+            }
+        });
+        assert!(earlier_told > 0);
     }
 
     #[test]

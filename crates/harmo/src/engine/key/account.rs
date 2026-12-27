@@ -27,7 +27,7 @@ use crate::rules::key::in_play::{Lead, RaisedSixth, Signed, lead_of};
 use crate::score::slicing::Slice;
 use crate::theory::chord::Chord;
 use crate::theory::key::Key;
-use came::{Came, Found, Step};
+use came::{Found, Step};
 use std::sync::{Arc, Mutex, PoisonError};
 
 /// An event that brought a key in or established it.
@@ -98,8 +98,7 @@ pub struct KeyStanding {
 /// The latest events by which a key came to stand as it does, over all the ways that lead to some interpretations.
 #[derive(Clone, Debug, Default)]
 pub struct Latest {
-    /// The events, in the chords in which interpretations heard them. For interpretations stored at one slice they were all
-    /// heard at one slice; for others, see `KeyAccounts::latest`.
+    /// The events, all heard at one slice, in the chords in which interpretations heard them.
     pub events: Arc<Vec<KeyEvent>>,
     /// Whether on some other way the key stood so before them.
     pub stood_before: bool,
@@ -350,17 +349,15 @@ impl<'a> KeyAccounts<'a> {
         }
     }
 
-    /// Returns the latest events by which places came to be held. Those of different slices are followed back together, each
-    /// from its own slice, by as many slices as it takes to come to an event from one of them.
+    /// Returns the latest events by which places came to be held. The places may be of different slices.
     fn latest(&self, places: &[Held]) -> Result<Latest, Differs> {
         let mut found = self.found.lock().unwrap_or_else(PoisonError::into_inner);
         let mut places = places.to_vec();
         places.sort_unstable_by_key(|&(id, _)| id.0);
-        let mut came: Vec<(usize, Came)> = Vec::new();
         for of_slice in places.chunk_by(|a, b| self.slice_of(a.0) == self.slice_of(b.0)) {
             self.find(of_slice, &mut found)?;
-            came.push((self.slice_of(of_slice[0].0), found.of_all(of_slice)));
         }
+        let came = found.of_all(&places);
         Ok(found.told(&came))
     }
 
