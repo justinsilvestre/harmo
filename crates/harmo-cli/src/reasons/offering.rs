@@ -390,7 +390,7 @@ fn speaks_against(Item { what, amount }: &Item, reading: &Label, music: Music) -
         }
         What::OverSpan { span, within, outside, missing, fewest, best } => {
             let count = outside.len() + missing.len();
-            let mut left = Vec::new();
+            let (mut left, mut is_repeated) = (Vec::new(), false);
             if !outside.is_empty() {
                 let mut names: Vec<String> = Vec::new();
                 for name in outside.iter().map(|note| pitch(note.tpc())) {
@@ -398,14 +398,9 @@ fn speaks_against(Item { what, amount }: &Item, reading: &Label, music: Music) -
                         names.push(name);
                     }
                 }
-                let times = match outside.len() > names.len() {
-                    true => {
-                        format!(", {} notes when each is counted as often as it is struck", outside.len())
-                    }
-                    false => String::new(),
-                };
+                is_repeated = outside.len() > names.len();
                 left.push(format!(
-                    "{} {} outside its chord{times}",
+                    "{} {} outside its chord",
                     listed(&names),
                     does(names.len(), "lies", "lie")
                 ));
@@ -416,11 +411,15 @@ fn speaks_against(Item { what, amount }: &Item, reading: &Label, music: Music) -
             }
             let notes =
                 |count: usize| if count == 1 { "one note".to_string() } else { format!("{count} notes") };
+            let total = match is_repeated {
+                _ if !is_repeated && *fewest == 0 => String::new(),
+                true => format!(". That makes {}, as each is counted wherever it is struck", notes(count)),
+                false => format!(". That makes {}", notes(count)),
+            };
             let best = match fewest {
                 0 => String::new(),
                 fewest => format!(
-                    ". That makes {}. But even {}, which does best there, has {} against it, so only {} {}",
-                    notes(count),
+                    ". But even {}, which does best there, has {} against it, so only {} {}",
                     words::chord(best.chord()),
                     notes(*fewest),
                     if count - fewest == 1 { "one".to_string() } else { (count - fewest).to_string() },
@@ -430,9 +429,10 @@ fn speaks_against(Item { what, amount }: &Item, reading: &Label, music: Music) -
             let stretch = match (within.0 == within.1, *span) {
                 (true, _) => format!("on {} by itself", music.place(within.0)),
                 (false, "part of the beat") => format!("on part of the beat, {}", music.stretch(*within)),
+                (false, "half bar") => format!("on the half bar, {}", music.stretch(*within)),
                 (false, span) => format!("on the whole {span}, {}", music.stretch(*within)),
             };
-            format!("its chord is also judged {stretch}: there {}{best}", left.join(" and "))
+            format!("its chord is also judged {stretch}: there {}{total}{best}", left.join(" and "))
         }
         What::Key { likeliest, over } => {
             let heard = match over {

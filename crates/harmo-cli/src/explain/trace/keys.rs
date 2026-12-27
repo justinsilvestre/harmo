@@ -452,21 +452,20 @@ fn then_possible(minor: Key, held: Key) -> &'static str {
 fn took_over(event: &KeyEvent, (why, by): (Left, &StatedChord), music: Music) -> String {
     let (name, before) = (words::key(event.key), words::key(event.held));
     let sound: Vec<String> = by.notes.iter().map(|note| pitch_against(note.tpc(), event.held)).collect();
-    // The rule asks for no fifth, though it is the fifth that tells an augmented triad from a major one.
-    let silent: Vec<String> = by
-        .chord
-        .members()
-        .filter(|&member| by.notes.iter().all(|note| note.tpc() != member))
-        .map(words::pitch)
-        .collect();
+    // The rule asks for no fifth. A perfect one may be left out, but one that is not tells the chord from the plain triad.
+    let is_silent = |member: &Tpc| by.notes.iter().all(|note| note.tpc() != *member);
+    let silent: Vec<Tpc> = by.chord.members().filter(is_silent).collect();
     let (place, chord) = (music.place(event.at), words::chord(by.chord));
-    let state = match silent.is_empty() {
-        true => format!("at {place}, {} sound, {chord}", listed(&sound)),
-        false => format!(
-            "at {place}, {} sound and are taken for {chord}, though its {} is silent",
-            listed(&sound),
-            listed(&silent)
-        ),
+    let sound = format!("at {place}, {} sound", listed(&sound));
+    let state = match silent.as_slice() {
+        [] => format!("{sound}, {chord}"),
+        [fifth] if *fifth == by.chord.root + 1 => {
+            format!("{sound}, {chord} without its fifth, {}", words::pitch(*fifth))
+        }
+        silent => {
+            let silent: Vec<String> = silent.iter().copied().map(words::pitch).collect();
+            format!("{sound} and are taken for {chord}, though its {} is silent", listed(&silent))
+        }
     };
     match why {
         Left::Cadence(arrived) => format!(
