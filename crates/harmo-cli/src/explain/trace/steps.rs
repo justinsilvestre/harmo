@@ -9,10 +9,10 @@ use harmo::engine::search::listener::trace::conditions::{self as c, Condition};
 use harmo::engine::search::listener::trace::{
     Fate, FateCount, KeyAtEntry, KeysHeld, LocalLeft, Opening, Record, SignHeard, Tried,
 };
-use harmo::offers::evidence::notes::{BassHeard, Lacking};
+use harmo::offers::evidence::notes::{BassHeard, Lacking, classes_of};
 use harmo::offers::offer::pool::reasons::{LeftOut, Offered};
 use harmo::offers::offered::reasons::{LetIn, NotOffered};
-use harmo::pitch::Tpc;
+use harmo::pitch::{Tpc, pitch_class};
 use harmo::rules::chord::condition::Ruled;
 use harmo::rules::chord::condition::stated::Missing;
 use harmo::rules::chord::condition::stray::{Stray, Why};
@@ -2051,45 +2051,51 @@ fn not_given(record: &Record, until: &str) -> (String, Condition) {
     (sentence, c::BASS_HEARD)
 }
 
-/// Says which notes a reading would need that do not sound over the span of its chord.
+/// Says what the notes lack to bear out a reading: its bass, or else the notes that identify its chord, over the span judged.
 pub fn not_borne_out(label: &Label, lacking: Lacking, (start, end): (usize, usize), music: Music) -> String {
     let over = match start == end {
         true => format!("at {}", music.place(start)),
         false => format!("from {} to {}", music.place(start), music.place(end)),
     };
-    match words_of_missing(label, (start, end), music).1.as_slice() {
-        [] if lacking == Lacking::Bass => format!(
+    if lacking == Lacking::Bass {
+        return format!(
             "{}, the bass it names, is not heard as the bass at the moment",
             words::pitch(label.bass())
-        ),
+        );
+    }
+    let silent: Vec<String> =
+        silent_notes(label, lacking, (start, end), music).into_iter().map(words::pitch).collect();
+    match silent.as_slice() {
         [] => format!(
-            "the notes that identify its chord, {}, do not all sound together with its bass, neither in its beat nor over \
-             the chord, {over}",
-            listed(&identifying_notes(label))
+            "the notes that identify its chord, {}, do not all sound within its beat, nor over the chord, {over}",
+            listed(&identifying_members(label).map(words::pitch).collect::<Vec<_>>())
         ),
         notes => format!(
-            "{} of its chord {} not sound over the chord, {over}, and its beat does not hold its bass and \
-             identifying notes either",
+            "{} of its chord {} not sound over the chord, {over}, and its beat does not hold all the notes that \
+             identify the chord either",
             listed(notes),
             if notes.len() == 1 { "does" } else { "do" }
         ),
     }
 }
 
-/// The notes that a reading needs and that do not sound over the slices of its chord, and their names.
-pub fn words_of_missing(
-    label: &Label,
-    (start, end): (usize, usize),
-    music: Music,
-) -> (Vec<Tpc>, Vec<String>) {
-    let sounding: Vec<String> =
-        (start..=end).flat_map(|i| music.slices[i].notes.iter().map(|n| n.tpc)).map(words::pitch).collect();
-    let missing: Vec<String> =
-        identifying_notes(label).into_iter().filter(|note| !sounding.contains(note)).collect();
-    let needed = std::iter::once(label.bass()).chain(label.chord().members());
-    let mut silent: Vec<Tpc> = needed.filter(|&tpc| missing.contains(&words::pitch(tpc))).collect();
-    silent.dedup();
-    (silent, missing)
+/// The notes whose lack the offering found that do not sound over the slices of the chord: the bass, or else the members that
+/// identify the chord.
+pub fn silent_notes(label: &Label, lacking: Lacking, (start, end): (usize, usize), music: Music) -> Vec<Tpc> {
+    let sounding = classes_of(music.slices, (start, end));
+    let sounds = |tpc: Tpc| sounding & 1 << pitch_class(tpc) != 0;
+    match lacking {
+        Lacking::Bass => Some(label.bass()).filter(|&bass| !sounds(bass)).into_iter().collect(),
+        Lacking::Members => identifying_members(label).filter(|&member| !sounds(member)).collect(),
+    }
+}
+
+/// The members that identify a reading's chord: its root, third and any seventh, and its fifth unless that is a perfect fifth
+/// (as `offers::evidence::notes` tests).
+fn identifying_members(label: &Label) -> impl Iterator<Item = Tpc> {
+    let root = label.chord().root;
+    let members: Vec<Tpc> = label.chord().members().collect();
+    members.into_iter().enumerate().filter(move |&(i, member)| i != 2 || member - root != 1).map(|(_, m)| m)
 }
 
 /// Says how a note sounding at the moment keeps a chord from being offered there.

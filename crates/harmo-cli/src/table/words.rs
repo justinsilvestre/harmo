@@ -2,8 +2,7 @@
 //! its source, and the notes it names. A reading that a step stopped is told as its trace tells it (`explain::trace`).
 
 use crate::explain::trace::steps::{
-    identifying_notes, kept_from_moment, let_go_of, not_borne_out, unproposed_says, where_borne,
-    words_of_missing,
+    identifying_notes, kept_from_moment, let_go_of, not_borne_out, silent_notes, unproposed_says, where_borne,
 };
 use crate::explain::trace::words::{self, Music, listed, listed_or, pitch};
 use harmo::considered::{Passed, Stop, Stopped};
@@ -377,9 +376,10 @@ fn not_offered(why: &NotOffered, reading: &Label, at: usize, music: Music) -> To
             Told::new(short.clone(), format!("{short}: {}", condition.says), condition)
         }
         NotOffered::Pool(LeftOut::NotBorneOut { lacking, over }) => {
-            let (silent, missing) = words_of_missing(reading, *over, music);
+            let silent = silent_notes(reading, *lacking, *over, music);
+            let missing: Vec<String> = silent.iter().copied().map(pitch).collect();
             let short = match missing.as_slice() {
-                [] if *lacking == Lacking::Bass => format!("{} is not the bass", pitch(reading.bass())),
+                _ if *lacking == Lacking::Bass => format!("{} is not the bass", pitch(reading.bass())),
                 [] => "its notes do not sound together".to_string(),
                 [one] => format!("{one} does not sound"),
                 notes => format!("{} do not sound", listed(notes)),
