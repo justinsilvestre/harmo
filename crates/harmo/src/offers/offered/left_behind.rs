@@ -75,7 +75,7 @@ pub struct HowLeft {
     pub later: Option<(Key, usize)>,
 }
 
-/// A cadence that every interpretation heard.
+/// A cadence as the search heard it for all interpretations at once.
 #[derive(Clone, Debug, PartialEq)]
 pub struct CadenceHeard {
     pub key: Key,

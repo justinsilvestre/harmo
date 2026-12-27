@@ -5,8 +5,8 @@ use crate::engine::model::KeyHypothesisId;
 use crate::heard::Heard;
 use crate::theory::key::Key;
 
-/// Reports whether the history of a state heard `key` in play, or which keys it heard in play instead, at some slice from the moment to the report point, on
-/// its own path from the moment to its last slice. A chord is named only
+/// Reports whether the history of a state heard `key` in play at some slice from the moment to the report point, on its own path
+/// from the moment to its last slice, or which keys it heard in play instead. A chord is named only
 /// in a key in play (decision 22); a common chord named in a key before its sign is offered at the time only where
 /// the sign has brought that key into play by the report point (decision 6). Before any key is held, every opening
 /// key is in play.
