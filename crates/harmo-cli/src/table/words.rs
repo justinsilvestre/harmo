@@ -74,16 +74,16 @@ pub fn passed(
             Told::new(format!("rank {rank}"), says, c::TOO_COSTLY)
         }
         Passed::Offered { rank, why: why @ LetIn::Answer { .. }, .. } => {
-            Told { short: format!("rank {rank}"), ..offered(why, reading, music) }
+            Told { short: format!("rank {rank}"), ..offered(why, (reading, None), at, music) }
         }
     }
 }
 
 /// Tells why a chord may begin in its key and, where it `began` before, at what place.
 fn opened(opens: &Opens, reading: &Label, began: Option<String>, music: Music) -> Told {
-    let told = let_in(opens.key, reading.key, (None, music));
+    let told = let_in(opens.key, reading, (None, music));
     let begins = began.map(|place| format!("its chord begins at {place}"));
-    let before = gives_way(opens.before).map(|before| before.says);
+    let before = gives_way(opens.before, (&[], 0), music).map(|before| before.says);
     let says = std::iter::once(told.says.clone()).chain(begins).chain(before);
     Told { says: says.collect::<Vec<_>>().join("; "), condition: None, ..told }
 }
@@ -96,7 +96,7 @@ pub fn stopped(stop: &Stop, reading: &Label, at: usize, music: Music) -> Told {
         Stopped::Unnamed => Told::new(format!("no such chord in {key}"), c::VOCABULARY.says, c::VOCABULARY),
         Stopped::KeptOut(why) => kept_out(*why, reading, music),
         Stopped::Dropped(why, last) => {
-            let told = dropped(*why, (last, None), stop.slice, music);
+            let told = dropped(*why, (last, None, None), stop.slice, music);
             match last.chord() == reading.chord() {
                 true => told,
                 // The words are about the chord that followed.
@@ -118,7 +118,7 @@ pub fn stopped(stop: &Stop, reading: &Label, at: usize, music: Music) -> Told {
             Told::new(short, says, c::BASS_HEARD).naming(HeardNote::lowest(music.slices, at), music)
         }
         Stopped::NotGiven => Told::new("not carried on", c::OFFERED_FROM_STATES.says, c::OFFERED_FROM_STATES),
-        Stopped::NotOffered(why) => not_offered(why, reading, at, music),
+        Stopped::NotOffered(why) => not_offered(why, (reading, None), at, music),
     };
     match stop.slice == at {
         true => told,

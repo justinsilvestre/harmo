@@ -1,15 +1,79 @@
 use crate::common::fixture_path;
-use harmo::account::{ChordAccounts, End, RefusedBy};
+use harmo::account::{ChordAccount, ChordAccounts, End, Lost, RefusedBy};
 use harmo::considered::{Step, Stopped, considered};
 use harmo::engine::decision::Reason;
-use harmo::engine::key::account::KeyAccounts;
+use harmo::engine::key::account::{KeyAccounts, Stands};
+use harmo::engine::parents::opens::GivesWay;
 use harmo::engine::ruleset::{Overrides, RuleSet};
 use harmo::engine::search::analyze;
+use harmo::engine::search::decisions::DropReason;
 use harmo::heard::Heard;
 use harmo::offers::config::OfferConfig;
+use harmo::offers::evidence::notes::Lacking;
+use harmo::offers::offer::common_chord::TurnsBy;
+use harmo::offers::offer::filter::Unheard;
+use harmo::offers::offer::pool::reasons::LeftOut;
+use harmo::offers::offered::reasons::{LetIn, NotOffered, Question};
+use harmo::pitch::Tpc;
+use harmo::rules::chord::condition::RuledBy;
+use harmo::rules::chord::condition::stated::{Unstated, heard_ahead_to};
 use harmo::rules::default_rules;
 use harmo::score::musicxml::read_score;
-use harmo::score::slicing::slice_score;
+use harmo::score::slicing::{Slice, slice_score};
+
+/// Checks the facts that an account of a reading of slice `at` gives beside its reasons: a note told as silent is silent over the
+/// stretch told, a chord that takes another's place says which, and a key is told with what turned to it.
+fn facts_hold(account: &ChordAccount, at: usize, (keys, slices): (&KeyAccounts, &[Slice]), place: &str) {
+    let is_silent = |tpc: Tpc, (from, to): (usize, usize)| {
+        slices[from..=to].iter().all(|slice| slice.notes.iter().all(|note| note.tpc != tpc))
+    };
+    let silent_since = |lost: &Lost, at: usize| match lost.why {
+        DropReason::Chord(RuledBy::Unstated(Unstated::Silent { member, .. })) => {
+            is_silent(member, (lost.start, heard_ahead_to(slices, at)))
+        }
+        _ => true,
+    };
+    match &account.end {
+        End::LeftOut(reasons) => {
+            for left in reasons {
+                match left.why {
+                    NotOffered::LacksMember(Unheard::Root(tpc) | Unheard::Seventh(tpc)) => {
+                        assert!(is_silent(tpc, (left.since, at)), "{place}: {tpc}")
+                    }
+                    NotOffered::Pool(LeftOut::NotBorneOut { lacking: Lacking::Members(silent), over }) => {
+                        assert!((over.0..=over.1).contains(&at), "{place}: {over:?}");
+                        assert!(silent.iter().all(|tpc| is_silent(tpc, over)), "{place}: {silent:?}");
+                    }
+                    _ => {}
+                }
+            }
+        }
+        End::Lost(loss) => assert!(loss.dropped.iter().all(|lost| silent_since(lost, loss.at)), "{place}"),
+        End::Offered { given, turns, .. } => {
+            let is_common = matches!(given.why(), LetIn::Answer { question: Question::CommonChord, .. });
+            assert_eq!(turns.is_some(), is_common, "{place}");
+            if let Some(TurnsBy { chord, at: turned }) = turns {
+                let key = account.reading.key;
+                assert!(
+                    *turned > at && (chord.key == key || chord.tonicized == Some(key)),
+                    "{place}: {chord:?}"
+                );
+            }
+        }
+        End::GivenAs(_) | End::NeverBegun(_) => {}
+    }
+    for beginning in &account.begun {
+        let takes_place = beginning.opens.iter().any(|(by, _)| by.opens.before == GivesWay::Reheard);
+        assert_eq!(!beginning.in_place_of.is_empty(), takes_place, "{place}");
+        assert!(beginning.in_place_of.iter().all(|lost| silent_since(lost, beginning.at)), "{place}");
+    }
+    for standing in keys.of(&account.given, account.reading.key.tonic).unwrap() {
+        let Some((key, Stands::Local)) = standing.stands else { continue };
+        let came_in_other_mode =
+            standing.latest.events.last().is_some_and(|event| event.key.mode != key.mode);
+        assert_eq!(standing.turned.map(|turn| turn.to), came_in_other_mode.then_some(key), "{place}");
+    }
+}
 
 /// Tells the account of every reading considered at every moment of a score, and checks that each ends at the step and the
 /// slice where the record made during the search has it end. Returns how many ended in each way: offered, left out by the
@@ -39,7 +103,7 @@ fn ends(name: &str) -> [usize; 4] {
                     let Some(Stopped::NotOffered(why)) = stopped.map(|stop| &stop.why) else {
                         panic!("{place}: left out by the offering, but {stopped:?}");
                     };
-                    assert!(reasons.iter().any(|(other, _)| other.rule() == why.rule()), "{place}");
+                    assert!(reasons.iter().any(|left| left.why.rule() == why.rule()), "{place}");
                     counts[1] += 1;
                 }
                 End::GivenAs(_) => {
@@ -60,6 +124,7 @@ fn ends(name: &str) -> [usize; 4] {
                     counts[3] += 1;
                 }
             }
+            facts_hold(&account, at, (&keys, &slices), &place);
             // A chord began on every way for a reason that its slice, heard again, gives.
             for beginning in &account.begun {
                 assert!(!beginning.by.is_empty() && !beginning.opens.is_empty(), "{place}");

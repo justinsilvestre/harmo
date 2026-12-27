@@ -5,6 +5,7 @@ use harmo::engine::model::Category;
 use harmo::output::analysis::reading_output;
 use harmo::pitch::{Tpc, tpc_name};
 use harmo::rules::chord::nonchord_tone::Motion;
+use harmo::rules::key::in_play::raised_fourth;
 use harmo::score::model::Score;
 use harmo::score::slicing::{Slice, SliceNote};
 use harmo::theory::chord::{Chord, Quality};
@@ -19,6 +20,14 @@ pub struct Music<'a> {
 }
 
 impl Music<'_> {
+    /// Names a stretch of slices by its first and last: "at m. 8, beat 1", or "from m. 7, beat 4 to m. 8, beat 1".
+    pub fn stretch(&self, (from, to): (usize, usize)) -> String {
+        match to <= from {
+            true => format!("at {}", self.place(from)),
+            false => format!("from {} to {}", self.place(from), self.place(to)),
+        }
+    }
+
     /// Names the place of a slice in the beats of the measure's time signature, counted from 1: "m. 15, beat 2", or
     /// within a beat "the second half of beat 1 in m. 18".
     pub fn place(&self, slice: usize) -> String {
@@ -157,6 +166,21 @@ pub fn listed_to(names: &[String], most: usize) -> String {
     }
 }
 
+/// The most places listed one by one.
+const PLACES_NAMED: usize = 6;
+
+/// Names the places of slices, one of which is meant: "m. 1, beat 1 or m. 2, beat 1", or of many, how many there are and the
+/// first and the last.
+pub fn one_of_places(at: &[usize], music: Music) -> String {
+    let places: Vec<String> = at.iter().map(|&at| music.place(at)).collect();
+    match places.as_slice() {
+        [first, .., last] if places.len() > PLACES_NAMED => {
+            format!("one of {} places from {first} to {last}", places.len())
+        }
+        places => listed_or(places),
+    }
+}
+
 /// Joins names as "A", "A or B" or "A, B or C".
 pub fn listed_or(names: &[String]) -> String {
     match names {
@@ -207,7 +231,8 @@ pub fn chord(chord: Chord) -> String {
         Quality::GermanSixth => "German sixth chord",
         Quality::Other => "chord",
     };
-    format!("the {} {kind}", pitch(chord.root))
+    // An augmented sixth is named by its raised note, whatever note the engine counts as its root.
+    format!("the {} {kind}", pitch(raised_fourth(chord).unwrap_or(chord.root)))
 }
 
 /// Names the notes of a chord from its root: "G–B–D–F".
@@ -302,8 +327,8 @@ pub fn motion(motion: Motion, approach: bool) -> String {
 }
 
 impl Music<'_> {
-    /// Names where a note sounds in the texture of its slice: "in the bass", "in the top voice", or "in an inner
-    /// voice (the second part from the top)".
+    /// Names where a note sounds among those of its slice, and its part: "the lowest note, in the lowest part", or "neither the
+    /// lowest nor the highest note, in the top part".
     pub fn voice(&self, slice: usize, note: &SliceNote) -> String {
         let notes = &self.slices[slice].notes;
         let same = |n: &SliceNote| n.midi == note.midi && n.part == note.part && n.voice == note.voice;
@@ -317,9 +342,9 @@ impl Music<'_> {
             None => format!("part {} from the top", note.part + 1),
         };
         match place {
-            Some(0) if notes.len() > 1 => format!("in the bass ({part})"),
-            Some(i) if i + 1 == notes.len() && notes.len() > 1 => format!("in the top voice ({part})"),
-            Some(_) if notes.len() > 1 => format!("in an inner voice ({part})"),
+            Some(0) if notes.len() > 1 => format!("the lowest note, in {part}"),
+            Some(i) if i + 1 == notes.len() && notes.len() > 1 => format!("the highest note, in {part}"),
+            Some(_) if notes.len() > 1 => format!("neither the lowest nor the highest note, in {part}"),
             _ => format!("in {part}"),
         }
     }

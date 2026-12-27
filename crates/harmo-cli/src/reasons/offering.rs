@@ -4,7 +4,9 @@ use super::{Told, placed};
 use crate::explain::trace::keys::chord_from;
 use crate::explain::trace::words::{self, Music, listed, pitch};
 use harmo::conditions as c;
-use harmo::offers::evidence::notes::{BassHeard, Lacking, NotesFound};
+use harmo::offers::added::rootless::dominant_root;
+use harmo::offers::evidence::notes::{BassHeard, Lacking, NotesFound, lowest_before};
+use harmo::offers::offer::common_chord::TurnsBy;
 use harmo::offers::offer::filter::Unheard;
 use harmo::offers::offer::pool::reasons::{LeftOut, Offered};
 use harmo::offers::offered::left_behind::{ChordSounding, HowLeft, LeftBehind};
@@ -16,11 +18,14 @@ use harmo::rules::chord::let_go::LetGo;
 use harmo::rules::grounds::HeardNote;
 use harmo::theory::label::Label;
 
-/// Why a reading is offered.
-pub fn offered(why: &LetIn, reading: &Label, music: Music) -> Told {
+/// Why a reading of slice `at` is offered. Where it names a common chord in the key that the music turns to next, the chord by
+/// which it turns is given if it is known.
+pub fn offered(why: &LetIn, (reading, turns): (&Label, Option<TurnsBy>), at: usize, music: Music) -> Told {
     match why {
         LetIn::Held(held) => borne_out(held, reading, music),
-        LetIn::Answer { question, reading: other, .. } => answers(*question, other, c::of_let_in(why)),
+        LetIn::Answer { question, reading: other, .. } => {
+            answers((*question, turns), (reading, other), c::of_let_in(why), (at, music))
+        }
     }
 }
 
@@ -42,7 +47,7 @@ pub fn borne_out(why: &Offered, reading: &Label, music: Music) -> Told {
         .naming(notes.notes(), music),
         Offered::NoneBorneOut => told(
             "as none is",
-            "the notes bear out no reading of this moment, so every one whose key is in force is offered".to_string(),
+            "the notes bear out no reading of this moment, so every one is offered that has a key in force on its tonic, in either mode".to_string(),
         ),
         Offered::InKeyHeld(stray, notes) => told(
             "names the chord stated",
@@ -111,27 +116,52 @@ fn by_bass(bass: BassHeard, notes: &NotesFound, reading: &Label, music: Music) -
 }
 
 /// Why the other answer to a question that a reading leaves open is offered beside it.
-fn answers(question: Question, other: &Label, condition: c::Condition) -> Told {
-    let other = words::reading(other);
+fn answers(
+    (question, turns): (Question, Option<TurnsBy>),
+    (reading, answered): (&Label, &Label),
+    condition: c::Condition,
+    (at, music): (usize, Music),
+) -> Told {
+    let other = words::reading(answered);
     let says = match question {
         Question::LocalTonic => {
             format!("the chord of {other} is named both in the current key and in the local key beside it")
         }
         Question::Dominant => {
-            format!("it is the other name of {other}: a dominant whose root is silent is both V and vii°")
+            let root = dominant_root(answered).map_or(String::new(), |root| format!(", {},", pitch(root)));
+            format!(
+                "it is the other name of {other}: at {} the dominant's root{root} is silent, and a dominant heard without its root is both \
+                 V and vii°",
+                music.place(at)
+            )
         }
         Question::ParallelMode => format!("it names the chord of {other} in the parallel key"),
         Question::CommonChord => {
-            format!(
-                "it names the chord of {other}, common to both keys, in the key that the music turns to next"
-            )
+            let key = words::key(reading.key);
+            let turns = turns.map_or(
+                format!("{key}, to which an interpretation of the music goes on"),
+                |TurnsBy { chord, at }| {
+                    format!(
+                        "{key}, to which an interpretation of the music goes on: from {} it hears {}{}",
+                        music.place(at),
+                        words::reading(&chord),
+                        if chord.key == reading.key { "" } else { ", a chord applied to its tonic" }
+                    )
+                },
+            );
+            format!("it names the chord of {other}, which both keys have, in {turns}")
         }
     };
     Told::new("another name", says, condition)
 }
 
-/// Why a reading of slice `at` is not offered.
-pub fn not_offered(why: &NotOffered, reading: &Label, at: usize, music: Music) -> Told {
+/// Why a reading of slice `at` is not offered, with the first slice where its chord began, if that is known.
+pub fn not_offered(
+    why: &NotOffered,
+    (reading, since): (&Label, Option<usize>),
+    at: usize,
+    music: Music,
+) -> Told {
     let condition = c::of_not_offered(why);
     let told = |short: String, says: String| Told::new(short, says, condition);
     match why {
@@ -147,14 +177,15 @@ pub fn not_offered(why: &NotOffered, reading: &Label, at: usize, music: Music) -
             told(format!("{} has been left behind", words::key(left.key)), left_behind(left, how, music))
                 .naming(notes, music)
         }
-        NotOffered::LeftBehind(LeftBehind { key, cadence, since }, None) => {
+        NotOffered::LeftBehind(LeftBehind { key, cadence, since, until }, None) => {
             let (key, cadence) = (words::key(*key), words::key(*cadence));
             told(
                 format!("{key} has been left behind"),
                 format!(
-                    "the music has gone on in {cadence}, the key of a cadence, since {}, and neither {key}'s own dominant nor its \
-                     tonic shows {key} again",
-                    music.place(*since)
+                    "the music has gone on in {cadence}, the key of a cadence, since {}, and up to {} neither {key}'s own \
+                     dominant nor its tonic shows {key} again",
+                    music.place(*since),
+                    music.place(*until)
                 ),
             )
         }
@@ -164,10 +195,12 @@ pub fn not_offered(why: &NotOffered, reading: &Label, at: usize, music: Music) -
                 Unheard::Seventh(tpc) => ("seventh", tpc),
             };
             let its = pitch(tpc);
+            let since = since
+                .map_or(String::new(), |since| format!(" since the chord began, at {}", music.place(since)));
             told(
                 format!("its {name}, {its}, does not sound"),
                 format!(
-                    "its {name}, {its}, has not sounded, and a seventh chord is offered only once it has"
+                    "its {name}, {its}, has not sounded{since}, and a seventh chord is offered only once it has"
                 ),
             )
             .naming_all(at, music)
@@ -191,18 +224,23 @@ pub fn not_offered(why: &NotOffered, reading: &Label, at: usize, music: Music) -
                 ),
             )
         }
-        NotOffered::Pool(LeftOut::NotBorneOut { lacking: Lacking::Bass { needed, heard }, .. }) => {
+        NotOffered::Pool(LeftOut::NotBorneOut { lacking: Lacking::Bass { needed, heard }, over }) => {
+            let before = lowest_before(music.slices, *needed, (over.0, at));
             let needed = pitch(*needed);
             let heard_as = heard.map_or(String::new(), |heard| {
                 format!(": the lowest note is {} at {}", pitch(heard.tpc()), music.place(heard.slice()))
             });
+            let before = before.map_or(String::new(), |before| {
+                format!(", though {needed} was the lowest at {}", music.place(before.slice()))
+            });
             told(
                 format!("{needed} is not the bass"),
-                format!("{needed}, the bass it names, is not heard as the bass{heard_as}"),
+                format!("{needed}, the bass it names, is not the bass heard at the moment{heard_as}{before}"),
             )
             .naming(*heard, music)
         }
-        NotOffered::Pool(LeftOut::NotBorneOut { lacking: Lacking::Members(silent), .. }) => {
+        NotOffered::Pool(LeftOut::NotBorneOut { lacking: Lacking::Members(silent), over }) => {
+            let lasts = format!("{}, as long as the chord lasts", music.stretch(*over));
             let silent: Vec<_> = silent.iter().collect();
             let names: Vec<String> = silent.iter().copied().map(pitch).collect();
             let (short, says) = match names.as_slice() {
@@ -212,13 +250,13 @@ pub fn not_offered(why: &NotOffered, reading: &Label, at: usize, music: Music) -
                 ),
                 [one] => (
                     format!("{one} does not sound"),
-                    format!("{one}, by which its chord is known, does not sound while it lasts"),
+                    format!("{one}, by which its chord is known, does not sound {lasts}"),
                 ),
                 several => {
                     let several = listed(several);
                     (
                         format!("{several} do not sound"),
-                        format!("{several}, by which its chord is known, do not sound while it lasts"),
+                        format!("{several}, by which its chord is known, do not sound {lasts}"),
                     )
                 }
             };
@@ -237,7 +275,7 @@ pub fn not_offered(why: &NotOffered, reading: &Label, at: usize, music: Music) -
 }
 
 /// Says by which chords the music left a key behind: a cadence in another key, and that key's dominant and tonic after it.
-fn left_behind(LeftBehind { key, .. }: &LeftBehind, how: &HowLeft, music: Music) -> String {
+fn left_behind(LeftBehind { key, until, .. }: &LeftBehind, how: &HowLeft, music: Music) -> String {
     let (key, other) = (words::key(*key), words::key(how.cadence.key));
     let HowLeft { cadence, dominant, tonic, is_cadence, later } = how;
 
@@ -254,10 +292,11 @@ fn left_behind(LeftBehind { key, .. }: &LeftBehind, how: &HowLeft, music: Music)
     });
     format!(
         "a cadence in {other} arrives with {}{before}, and then the music goes on in {other}: {} state its dominant, {}, and \
-         {tonic}{later}; since then neither {key}'s own dominant nor its tonic shows {key} again",
+         {tonic}{later}; since then, up to {}, neither {key}'s own dominant nor its tonic shows {key} again",
         sounding(&cadence.tonic),
         sounding(dominant),
         words::chord(dominant.chord),
+        music.place(*until),
     )
 }
 

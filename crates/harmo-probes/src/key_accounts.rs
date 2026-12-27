@@ -181,7 +181,7 @@ fn fails(event: &KeyEvent, slices: &[Slice]) -> Option<String> {
     let mut notes: Vec<HeardNote> = Vec::new();
     let mut dominant: Option<Option<ChordHeld>> = None;
     match &event.by {
-        By::Start | By::SettledAsOpeningTonic => {}
+        By::Start | By::SettledAsOpeningTonic { .. } => {}
         By::Sign(signed, before) => {
             notes = signed.notes();
             dominant = signed.dominant().map(|_| *before);

@@ -80,7 +80,7 @@ fn traced(
         music.place(at),
         music.place(heard.given_through())
     )];
-    let offered = offered::offered_lines((&accounts, &keys), music)?;
+    let offered = offered::offered_lines((&accounts, &keys), at, music)?;
     lines.extend(if offered.is_empty() { vec!["- none.".to_string()] } else { offered });
     let weighed = readings_weighed(search, at);
     let default_name = [String::new()];

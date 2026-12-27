@@ -258,9 +258,13 @@ fn augmented_sixth_members(chord: Chord) -> Option<(usize, usize)> {
 /// Returns the minor key whose dominant an augmented sixth chord leads to, whether or not its notes sound
 /// (`augmented_sixth`).
 pub fn key_of_augmented_sixth(chord: Chord) -> Option<Key> {
+    Some(Key::new(raised_fourth(chord)? - 6, Mode::Minor))
+}
+
+/// Returns the raised fourth of an augmented sixth chord, the note that it is named by; `None` for another chord.
+pub fn raised_fourth(chord: Chord) -> Option<Tpc> {
     let (raised_fourth, _) = augmented_sixth_members(chord)?;
-    let raised_fourth = chord.members().nth(raised_fourth)?;
-    Some(Key::new(raised_fourth - 6, Mode::Minor))
+    chord.members().nth(raised_fourth)
 }
 
 /// Returns the key whose tonic triad the chord is, with its fifth in the bass, where the key's dominant follows

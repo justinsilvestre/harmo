@@ -82,9 +82,13 @@ impl Key {
     /// Reports whether a spelled pitch belongs to the natural scale of the key (plus raised 6
     /// and 7 in minor).
     pub fn is_scale_tone(self, tpc: Tpc) -> bool {
+        self.degree_of(tpc).alteration == 0 || self.is_raised_degree(tpc)
+    }
+
+    /// Reports whether the note is a minor key's raised sixth or seventh degree, which its scale holds beside the lowered one.
+    pub fn is_raised_degree(self, tpc: Tpc) -> bool {
         let degree = self.degree_of(tpc);
-        degree.alteration == 0
-            || (self.mode == Mode::Minor && degree.alteration == 1 && matches!(degree.number, 6 | 7))
+        self.mode == Mode::Minor && degree.alteration == 1 && matches!(degree.number, 6 | 7)
     }
 }
 

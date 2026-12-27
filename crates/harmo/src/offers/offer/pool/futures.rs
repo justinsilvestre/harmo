@@ -11,6 +11,7 @@ use crate::engine::fast_hash::{FastHashMap, FastHashSet};
 use crate::engine::model::KeyHypothesisId;
 use crate::heard::Heard;
 use crate::memory::key::play::Tonicized;
+use crate::offers::offer::common_chord::TurnsBy;
 use crate::pitch::Tpc;
 use crate::theory::diatonic::is_diatonic;
 use crate::theory::key::{Key, Mode};
@@ -419,6 +420,38 @@ impl Futures {
             kept.len() - 1
         });
         self.turns_from(at, until, &mut kept[place]).keys().collect()
+    }
+
+    /// Returns the chord by which a future of a hypothesis turns to a key that `turns` gives, taking at each step a way on which
+    /// that finds the key, one that begins a new chord first.
+    pub fn turns_by(
+        &self,
+        heard: &Heard,
+        ((hypothesis, key), to): ((KeyHypothesisId, Key), Key),
+        until: f64,
+        kept: &Turns,
+    ) -> Option<TurnsBy> {
+        self.turns(heard, (hypothesis, key), until, kept).contains(&to).then_some(())?;
+        let until = heard.slices().partition_point(|slice| slice.start < until);
+        let mut kept = lock(&kept.0);
+        let kept = kept.iter_mut().find(|turns| turns.key == key)?;
+        let mut at = self.index(hypothesis)?;
+        loop {
+            let index = self.first + at;
+            let mut opened =
+                self.links.opens(index).into_iter().flat_map(|list| self.ahead(self.links.opened(list)));
+            if let Some(next) = opened.find(|&next| self.turns_into(next, until, kept).holds(to)) {
+                let chord = self.links.named(self.links.label_of(self.hypothesis(next)));
+                if other_key(chord, key) == Some(to) {
+                    return Some(TurnsBy { chord: *chord, at: self.links.slice(self.first + next) });
+                }
+                at = next;
+                continue;
+            }
+            at = self
+                .ahead(self.links.goes_on(index))
+                .find(|&next| self.turns_from(next, until, kept).holds(to))?;
+        }
     }
 
     /// Finds the keys that the futures of the hypothesis at a place turn to before the slice `until`.

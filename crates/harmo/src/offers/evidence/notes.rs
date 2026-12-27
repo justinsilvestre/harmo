@@ -325,6 +325,12 @@ impl MomentNotes {
     }
 }
 
+/// Returns the note by which the bass that a reading names was last lowest from slice `start` to before slice `now`, if it was.
+pub fn lowest_before(slices: &[Slice], needed: Tpc, (start, now): (usize, usize)) -> Option<HeardNote> {
+    let lowest = (start..now).rev().filter_map(|at| HeardNote::lowest(slices, at));
+    lowest.into_iter().find(|note| class_of(note) == pitch_class(needed))
+}
+
 /// Returns the last slice of a segment heard by the report point, at most `LOOK_AHEAD` after the moment.
 fn segment_end(heard: &Heard, segment: &KeySegment, now: usize) -> usize {
     let slices = heard.slices();

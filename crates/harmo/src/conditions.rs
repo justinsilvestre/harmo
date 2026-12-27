@@ -423,7 +423,7 @@ pub fn of_key_event(event: &KeyEvent) -> Condition {
         By::Start => OPENING_READING,
         By::Sign(signed, _) => of_sign(signed.sign()),
         By::Settled { by, .. } => of_settled(*by),
-        By::SettledAsOpeningTonic => OPENING_TONIC,
+        By::SettledAsOpeningTonic { .. } => OPENING_TONIC,
         By::Cadence(_) | By::Confirmed { .. } => CONFIRMED,
         By::TookOver { why, .. } => of_given_up(*why),
     }

@@ -31,7 +31,7 @@ use crate::pitch::{Tpc, letter_index, pitch_class};
 use crate::rules::chord::nonchord_tone::{NonchordKind, NoteLine};
 use crate::rules::chord::ornament_figure::LOOK_AHEAD;
 use crate::rules::grounds::{HeardNote, NoteInLine};
-use crate::score::slicing::SliceNote;
+use crate::score::slicing::{Slice, SliceNote};
 use crate::theory::chord::Quality;
 
 /// What the notes leave out of a chord that it can't do without.
@@ -132,9 +132,15 @@ fn identifying_missing(context: &ChordSliceContext, members: &[Tpc]) -> Option<U
 
 /// Reports whether a note spelled `tpc` sounds from the context's slice up to the look-ahead past it.
 fn sounds_ahead(context: &ChordSliceContext, tpc: Tpc) -> bool {
-    let until = context.slice.start + LOOK_AHEAD;
-    let mut ahead = context.slices[context.index..].iter().take_while(|slice| slice.start <= until);
-    ahead.any(|slice| slice.notes.iter().any(|note| note.tpc == tpc))
+    let ahead = &context.slices[context.index..=heard_ahead_to(context.slices, context.index)];
+    ahead.iter().any(|slice| slice.notes.iter().any(|note| note.tpc == tpc))
+}
+
+/// Returns the last slice up to which a member that identifies a chord is looked for from slice `index`.
+pub fn heard_ahead_to(slices: &[Slice], index: usize) -> usize {
+    let until = slices[index].start + LOOK_AHEAD;
+    let ahead = slices[index..].iter().take_while(|slice| slice.start <= until);
+    index + ahead.count().saturating_sub(1)
 }
 
 /// Reports whether a member's letter sounded altered as the test read it before notes were judged by pitch and

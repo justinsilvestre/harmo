@@ -43,6 +43,18 @@ pub fn note_outside_so_far(key: Key, slices: &[Slice], last: usize) -> Option<He
     (0..slices.len().min(last + 1)).find_map(|index| note_outside(key, slices, index))
 }
 
+/// Returns the notes heard up to slice `last` that a minor key's scale holds only as its raised sixth or seventh degree, the
+/// first of each.
+pub fn raised_degrees_so_far(key: Key, slices: &[Slice], last: usize) -> Vec<HeardNote> {
+    let mut raised: Vec<HeardNote> = Vec::new();
+    for at in 0..slices.len().min(last + 1) {
+        let is_new = |tpc| key.is_raised_degree(tpc) && !raised.iter().any(|note| note.tpc() == tpc);
+        let found = HeardNote::find(slices, at, |note| is_new(note.tpc));
+        raised.extend(found);
+    }
+    raised
+}
+
 /// Returns the key on whose tonic the music opens, given the slices heard: its tonic triad is the first chord, over its
 /// root and with its third, or is heard note by note from its root on, whole before any other note sounds.
 /// "With only a few exceptions, a tonal work starts with tonic of the home key" (Caplin 2024, p. 7), and such an
@@ -214,5 +226,14 @@ mod tests {
     fn a_cadence_tonic_over_its_fifth_is_not_in_root_position() {
         let slice = slice_of(0.0, &[("G", 43), ("C", 60), ("Eb", 63)]);
         assert!(!states_tonic(triad("C", Quality::Minor), &slice, true));
+    }
+
+    #[test]
+    fn a_minor_scale_holds_its_raised_sixth_and_names_it() {
+        let heard = [slice_of(0.0, &[("G", 55), ("Bb", 58)]), slice_of(1.0, &[("C", 60), ("E", 64)])];
+        let (minor, major) = (key("G", Mode::Minor), key("F", Mode::Major));
+        assert!(holds_notes_so_far(minor, &heard, 1) && holds_notes_so_far(major, &heard, 1));
+        let names = |key| raised_degrees_so_far(key, &heard, 1).iter().map(|n| n.tpc()).collect::<Vec<_>>();
+        assert_eq!((names(minor), names(major)), (vec![tpc_from_name("E").unwrap()], vec![]));
     }
 }

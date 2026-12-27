@@ -54,7 +54,8 @@ pub enum By {
     /// A sign settled the opening reading on it, in this interpretation or, where `for_all`, in another, for every one.
     Settled { by: SettledBy, dominant: Option<ChordHeld>, for_all: bool },
     /// It was settled with the keys that signs settled there, as the key on whose tonic the music opened.
-    SettledAsOpeningTonic,
+    /// The sign that settled the first of those keys is given.
+    SettledAsOpeningTonic { beside: Box<KeyEvent> },
     /// A cadence in it arrived.
     Cadence(Option<ChordHeld>),
     /// A new group began after a cadence in it, the event given, which confirmed it.
@@ -86,13 +87,25 @@ pub struct KeyStanding {
     pub stands: Option<(Key, Stands)>,
     /// Why the first of them may name its chord in the key it does, and the slice at which that was decided.
     pub named: (NamedIn, usize),
+    /// That key.
+    pub names: Key,
     pub latest: Latest,
+    /// Where the latest events brought a local key in in the other mode: the chord at which it turned to this one.
+    pub turned: Option<KeyTurn>,
+}
+
+/// A chord at which a local key turned to its other mode.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct KeyTurn {
+    pub at: usize,
+    pub to: Key,
+    pub heard: ChordHeld,
 }
 
 /// The latest events by which a key came to stand as it does, over all the ways that lead to some interpretations.
 #[derive(Clone, Debug, Default)]
 pub struct Latest {
-    /// The events, all heard at one slice, in the chords in which interpretations heard them.
+    /// The events, all heard at one slice, in the chords in which interpretations heard them. The one told is the last.
     pub events: Rc<Vec<KeyEvent>>,
     /// Whether on some other way the key stood so before them.
     pub stood_before: bool,
@@ -193,14 +206,29 @@ impl<'a> KeyAccounts<'a> {
                     let named = (named, self.slice_of(hypothesis));
                     let established = play.established;
                     found.push((
-                        KeyStanding { count: 1, established, stands, named, latest: Latest::default() },
+                        KeyStanding {
+                            count: 1,
+                            established,
+                            stands,
+                            named,
+                            names: self.layers.segment(hypothesis).function.key,
+                            latest: Latest::default(),
+                            turned: None,
+                        },
                         places,
                     ));
                 }
             }
         }
         let tell = |(standing, held): (KeyStanding, Vec<Held>)| {
-            Ok(KeyStanding { latest: self.latest(held)?, ..standing })
+            let latest = self.latest(held.clone())?;
+            let turned = match (standing.stands, latest.events.last()) {
+                (Some((key, Stands::Local)), Some(event)) if event.key.mode != key.mode => {
+                    self.turned(held, event)?
+                }
+                _ => None,
+            };
+            Ok(KeyStanding { latest, turned, ..standing })
         };
         found.into_iter().map(tell).collect()
     }
@@ -216,8 +244,42 @@ impl<'a> KeyAccounts<'a> {
         let locals: Vec<(Key, Tonicized)> = locals.filter(|(key, _)| key.tonic == tonic).collect();
         let named = self.layers.segment(hypothesis).function.key;
         let local = locals.iter().find(|(key, _)| *key == named).or(locals.first());
-        let places = locals.iter().map(|&(key, stage)| (hypothesis, Place::Local(key, stage)));
-        (local.map(|&(key, _)| (key, Stands::Local)), places.collect())
+        let Some(&(key, _)) = local else { return (None, vec![]) };
+        // The key may be possible in both modes. Only what brought it in in this one is its own.
+        let own = locals.iter().filter(|(other, _)| *other == key);
+        let places = own.map(|&(key, stage)| (hypothesis, Place::Local(key, stage)));
+        (Some((key, Stands::Local)), places.collect())
+    }
+
+    /// Returns the latest chord at which the local key in some places of one slice turned to the mode it is held in there, on the
+    /// ways back to the event given, one of their latest.
+    fn turned(&self, mut places: Vec<Held>, event: &KeyEvent) -> Result<Option<KeyTurn>, Differs> {
+        while !places.is_empty() {
+            places.sort_unstable_by_key(|&(id, place)| (id.0, place));
+            places.dedup();
+            let mut before: Vec<Held> = Vec::new();
+            for (id, place) in std::mem::take(&mut places) {
+                let Place::Local(to, stage) = place else { continue };
+                let at = self.slice_of(id);
+                for way in &self.ways(id)? {
+                    let turn = Some(KeyTurn { at, to, heard: way.chord });
+                    for from in self.local_by(way, at, (to, stage)) {
+                        match from {
+                            From::By(found) if found == *event => return Ok(turn),
+                            From::Before(held) if self.latest(vec![held])?.events.contains(event) => {
+                                if matches!(held.1, Place::Local(key, _) if key.mode != to.mode) {
+                                    return Ok(turn);
+                                }
+                                before.push(held);
+                            }
+                            _ => {}
+                        }
+                    }
+                }
+            }
+            places = before;
+        }
+        Ok(None)
     }
 
     /// Returns the hypotheses with which the last chord of those given began, on every way to them.
@@ -438,20 +500,25 @@ impl<'a> KeyAccounts<'a> {
         if !own.opening {
             return None;
         }
-        settled.iter().find(|settled| settled.key == own.established).map(|settled| self.settling(settled))
+        let own = settled.iter().find(|settled| settled.key == own.established)?;
+        self.settling(own, settled)
     }
 
-    /// The event by which a sign settled a key for every history.
-    fn settling(&self, settled: &SettledForAll) -> KeyEvent {
+    /// The event by which a sign settled a key for every history, one of those settled up to a slice.
+    fn settling(&self, settled: &SettledForAll, all: &[SettledForAll]) -> Option<KeyEvent> {
         let (key, at) = (settled.key, settled.at as usize);
         let (heard, by) = match settled.with {
             SettledWith::Sign { by, after, chord } => {
                 let dominant = self.dominant((after, chord), by.dominant());
                 (Some(chord), By::Settled { by, dominant, for_all: true })
             }
-            SettledWith::OpeningTonic => (None, By::SettledAsOpeningTonic),
+            SettledWith::OpeningTonic => {
+                let by_sign = |other: &&SettledForAll| matches!(other.with, SettledWith::Sign { .. });
+                let beside = all.iter().find(by_sign).and_then(|other| self.settling(other, all))?;
+                (None, By::SettledAsOpeningTonic { beside: Box::new(beside) })
+            }
         };
-        KeyEvent { at, key, held: key, heard, by }
+        Some(KeyEvent { at, key, held: key, heard, by })
     }
 
     fn is_settled(&self, at: usize, key: Key) -> bool {

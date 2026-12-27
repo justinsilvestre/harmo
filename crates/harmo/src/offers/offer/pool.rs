@@ -6,7 +6,7 @@ use crate::engine::model::KeyHypothesisId;
 use crate::heard::Heard;
 use crate::offers::config::OfferConfig;
 use crate::offers::evidence::notes::chord_span;
-use crate::offers::offer::common_chord::PIVOT_WINDOW;
+use crate::offers::offer::common_chord::{PIVOT_WINDOW, TurnsBy};
 use crate::theory::key::Key;
 use crate::theory::label::Label;
 use chord_bass::Basses;
@@ -252,5 +252,16 @@ impl OfferPool {
         let until = heard.slices()[heard.now()].start + PIVOT_WINDOW;
         let futures = self.futures.as_ref();
         futures.map_or(vec![], |futures| futures.turns(heard, (hypothesis, key), until, &self.turns))
+    }
+
+    /// With futures, the chord by which one of them turns to a key that `turns` gives.
+    pub fn turns_by(
+        &self,
+        heard: &Heard,
+        (hypothesis, key): (KeyHypothesisId, Key),
+        to: Key,
+    ) -> Option<TurnsBy> {
+        let until = heard.slices()[heard.now()].start + PIVOT_WINDOW;
+        self.futures.as_ref()?.turns_by(heard, ((hypothesis, key), to), until, &self.turns)
     }
 }

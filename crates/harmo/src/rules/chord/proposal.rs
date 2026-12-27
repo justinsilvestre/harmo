@@ -176,7 +176,7 @@ fn once_resolved(resolved: &[Resolution], bass: HeardNote) -> Vec<HeardNote> {
 }
 
 /// A test by which a proposer did not propose a chord at a slice, for the trace.
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq)]
 pub enum Unproposed {
     /// `chord.propose_templates`: fewer of the slice's pitches belong to the chord than it needs (`needed`).
     TooFewPitches { matched: usize, needed: usize },
@@ -189,8 +189,9 @@ pub enum Unproposed {
     /// `chord.propose_resolution`: no upper note moves by step within the look-ahead. `at_edge` where one does at a
     /// slice that starts at the look-ahead's end as written but falls just past it as reckoned.
     NothingResolves { at_edge: bool },
-    /// `chord.propose_resolution`: the notes once resolved, with the bass, do not make the chord.
-    ResolvesElsewhere,
+    /// `chord.propose_resolution`: the notes once resolved do not make the chord with the bass: those given, the bass first, one
+    /// for each pitch. The chord lacks the bass, or it has fewer than two of them.
+    ResolvesElsewhere { notes: Vec<HeardNote> },
 }
 
 impl Reason for Unproposed {
@@ -200,7 +201,7 @@ impl Reason for Unproposed {
             Unproposed::NotOnBeat { .. } => "propose.beat",
             Unproposed::SingleLine => "propose.several_lines",
             Unproposed::Silent | Unproposed::NothingResolves { .. } => "propose.resolves",
-            Unproposed::ResolvesElsewhere => "propose.resolves_into",
+            Unproposed::ResolvesElsewhere { .. } => "propose.resolves_into",
         }
     }
 }
@@ -218,7 +219,11 @@ pub fn unproposed(
     let slice = &slices[index];
     let into_chord = moves(slices, index).and_then(|(bass, resolved)| {
         let makes = resolved_into(&resolved, (bass, None), params).iter().any(|(other, _)| *other == chord);
-        fails(!makes, || Unproposed::ResolvesElsewhere)
+        fails(!makes, || {
+            let mut notes = distinct(once_resolved(&resolved, bass));
+            notes.sort_by_key(|note| note.tpc() != bass.tpc());
+            Unproposed::ResolvesElsewhere { notes }
+        })
     });
     let resolution = [is_on_beat(slice), has_several_lines(slices, index).map(|_| ()), into_chord];
     let templates = has_two_pitches(chord, &distinct(sounding(slices, index)));

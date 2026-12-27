@@ -4,7 +4,7 @@
 //! It acts on the finished list and ends no history, so a history that holds the key may still be offered from once the key
 //! shows itself again.
 
-use crate::engine::decision::{Decided, Kept, Reason, fails};
+use crate::engine::decision::{Decided, Kept, Reason, stops};
 use crate::engine::model::KeyHypothesisId;
 use crate::engine::rule::Citation;
 use crate::heard::Heard;
@@ -53,6 +53,8 @@ pub struct LeftBehind {
     pub cadence: Key,
     /// The slice since which the key is left behind: the chord there told that the music goes on in the key of the cadence.
     pub since: usize,
+    /// The slice up to which the key was looked for again: the report point, or a chord on a beat before it that the key lacks.
+    pub until: usize,
 }
 
 impl Reason for LeftBehind {
@@ -166,11 +168,14 @@ pub fn withhold<K>(heard: &Heard, listed: Kept<Given, K>) -> Decided<Given, (K, 
     let is_heard_on =
         |cadence: &Key| listed.iter().any(|(given, _)| given.label().key.tonic == cadence.tonic);
     let cadence = behind.cadence.filter(is_heard_on);
-    let left = |key: Key| behind.has_left(key) && !shows_itself_again(heard, key);
+    let left = |key: Key| if behind.has_left(key) { stays_left_until(heard, key) } else { None };
     let decide = |given: &Given| {
         let key = given.label().key;
         match cadence {
-            Some(cadence) => fails(left(key), || LeftBehind { key, cadence, since: left_since(heard, key) }),
+            Some(cadence) => {
+                let left = left(key);
+                stops(left.map(|until| LeftBehind { key, cadence, since: left_since(heard, key), until }))
+            }
             None => Ok(()),
         }
     };
@@ -183,19 +188,20 @@ fn left_since(heard: &Heard, key: Key) -> usize {
     (0..=heard.now()).rev().take_while(is_left).last().unwrap_or(heard.now())
 }
 
-/// Whether the key left behind shows itself again by the report point, with no chord on a beat from the moment up to there that it lacks.
+/// Returns the slice up to which the key left behind does not show itself again: the report point, or the first chord on a beat
+/// that it lacks. `None` where it shows itself again by then, with no chord on a beat from the moment up to there that it lacks.
 /// Off the beat, passing notes often make a chord by chance.
 /// The chords before its sign are then common chords, and the change is placed by backing up from the sign (Kostka, Payne
 /// and Almén 2023, p. 304).
-fn shows_itself_again(heard: &Heard, key: Key) -> bool {
+fn stays_left_until(heard: &Heard, key: Key) -> Option<usize> {
     for at in heard.now()..=heard.last() {
         if at > heard.now() && heard.keys_behind(at).is_some_and(|behind| behind.is_back(key)) {
-            return true;
+            return None;
         }
         let slice = &heard.slices()[at];
         if slice.metric_level >= BEAT_LEVEL && ChordsStated::by(&slice.notes).contradict(key.tonic) {
-            return false;
+            return Some(at);
         }
     }
-    false
+    Some(heard.last())
 }

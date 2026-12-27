@@ -6,7 +6,7 @@
 use super::words::{self, Music, listed, pitch_against};
 use harmo::account::ChordAccount;
 use harmo::conditions::{self as c, Condition};
-use harmo::engine::key::account::{By, Differs, KeyAccounts, KeyEvent, KeyStanding, Stands};
+use harmo::engine::key::account::{By, Differs, KeyAccounts, KeyEvent, KeyStanding, KeyTurn, Stands};
 use harmo::engine::model::KeyHypothesisId;
 use harmo::engine::search::listener::keys::NamedIn;
 use harmo::memory::key::play::change::SettledBy;
@@ -14,7 +14,8 @@ use harmo::pitch::Tpc;
 use harmo::rules::grounds::{ChordHeld, HeardNote};
 use harmo::rules::key::given_up::{Left, StatedChord};
 use harmo::rules::key::in_play::{GoesOn, RaisedSixth, Signed};
-use harmo::rules::key::mode::mode_heard_last;
+use harmo::rules::key::mode::{mode_taken_over, third_heard_last};
+use harmo::rules::key::opening::{note_outside_so_far, opening_tonic, raised_degrees_so_far};
 use harmo::rules::key::sign::accidental_ahead;
 use harmo::theory::chord::{Chord, Quality};
 use harmo::theory::key::{Key, Mode};
@@ -36,15 +37,16 @@ pub fn key_told(
     if standings.iter().all(|standing| standing.stands.is_none()) && !account.given.iter().any(names_it) {
         return Ok(None);
     }
-    Ok(key_stands(key, &standings, (what, slice), music))
+    Ok(key_stands(&account.reading, &standings, (what, slice), music))
 }
 
 fn key_stands(
-    key: Key,
+    reading: &Label,
     standings: &[KeyStanding],
     (what, slice): (&str, usize),
     music: Music,
 ) -> Option<(String, Condition)> {
+    let key = reading.key;
     let kind = |standing: &KeyStanding| standing.stands.map(|(_, stands)| stands);
     let count = |of: Option<Stands>| {
         standings.iter().filter(|s| kind(s) == of).map(|standing| standing.count).sum::<usize>()
@@ -54,19 +56,42 @@ fn key_stands(
     let of_most: Vec<&KeyStanding> = standings.iter().filter(|standing| kind(standing) == most).collect();
     let is_own = |standing: &&&KeyStanding| standing.stands.is_some_and(|(stands, _)| stands == key);
     let standing = of_most.iter().find(is_own).or(of_most.first())?;
-    let same_held: Vec<&KeyStanding> =
-        of_most.iter().copied().filter(|other| other.established == standing.established).collect();
+    let is_told =
+        |other: &KeyStanding| (other.established, other.stands) == (standing.established, standing.stands);
     let (clause, condition) = match standing.stands {
         Some((in_force, stands)) => {
-            let ways = Ways::of(&same_held)?;
-            let mode = other_mode(key, (in_force, slice), music);
-            stands_clause((key, in_force), (stands, standing.established), &ways, (mode, music))
+            let ways = Ways::of(standing)?;
+            let mode = other_mode(key, (in_force, slice), standing, music);
+            stands_clause(in_force, (stands, standing.established), &ways, (mode, slice, music))
         }
-        None => not_in_force(key, standing, music),
+        None => not_in_force(reading, standing, music),
     };
-    let all = standings.iter().map(|standing| standing.count).sum::<usize>();
-    let whose = if count(most) == all { "In" } else { "In some of" };
-    Some((format!("{whose} the interpretations that give {what}, {clause}"), condition))
+    let mut others: Vec<String> = Vec::new();
+    for other in standings.iter().filter(|other| !is_told(other)).map(|other| stands_briefly(key, other)) {
+        if !others.contains(&other) {
+            others.push(other);
+        }
+    }
+    let (whose, others) = match others.is_empty() {
+        true => ("In", String::new()),
+        false => ("In some of", format!("; in the others, {}", words::listed_or(&others))),
+    };
+    Some((format!("{whose} the interpretations that give {what}, {clause}{others}"), condition))
+}
+
+/// Says in a few words how the key on the tonic of `key` stands: "E major is a local key beside A major".
+fn stands_briefly(key: Key, standing: &KeyStanding) -> String {
+    let held = words::key(standing.established);
+    match standing.stands {
+        Some((in_force, Stands::Established)) => format!("{} is the key", words::key(in_force)),
+        Some((in_force, Stands::Opening)) => {
+            format!("{} is one of the possible keys from the start", words::key(in_force))
+        }
+        Some((in_force, Stands::Local)) => {
+            format!("{} is a local key beside {held}", words::key(in_force))
+        }
+        None => format!("{held} is the key and {} is not in force", words::key(key)),
+    }
 }
 
 /// The latest events by which a key came to stand as it does, over the ways to some interpretations: the one told, and what
@@ -77,12 +102,14 @@ struct Ways<'a> {
     other_chords: Vec<Chord>,
     /// Whether another event was heard at the same place, or the key stood so before on another way.
     has_others: bool,
+    /// Where the event brought the key in in the other mode: the chord at which it turned to this one.
+    turned: Option<KeyTurn>,
 }
 
 impl<'a> Ways<'a> {
-    fn of(standings: &[&'a KeyStanding]) -> Option<Ways<'a>> {
-        let events = || standings.iter().flat_map(|standing| standing.latest.events.iter());
-        let told = events().max_by_key(|event| (event.at, event.heard.map(|heard| heard.start)))?;
+    fn of(standing: &'a KeyStanding) -> Option<Ways<'a>> {
+        let events = || standing.latest.events.iter();
+        let told = events().last()?;
         let is_same = |event: &&KeyEvent| {
             (event.at, event.key, event.held) == (told.at, told.key, told.held)
                 && std::mem::discriminant(&event.by) == std::mem::discriminant(&told.by)
@@ -95,13 +122,12 @@ impl<'a> Ways<'a> {
                 other_chords.push(heard.chord);
             }
         }
-        let stood_before = standings.iter().any(|standing| standing.latest.stood_before);
-        let has_others = stood_before || events().any(|event| !is_same(&event));
-        Some(Ways { told, other_chords, has_others })
+        let has_others = standing.latest.stood_before || events().any(|event| !is_same(&event));
+        Some(Ways { told, other_chords, has_others, turned: standing.turned })
     }
 
-    /// Says in which other chords the event was heard, and that the key was in play before on other ways: "; other
-    /// interpretations that lead to this reading hear the A major triad there, and some had the key in play before".
+    /// Says in which other chords the event was heard, and that the key was in play before on other ways: "; some
+    /// interpretations hear the A major triad there instead, and in some the key was in play before that".
     fn rest(&self) -> String {
         let mut said = Vec::new();
         if !self.other_chords.is_empty() {
@@ -110,28 +136,41 @@ impl<'a> Ways<'a> {
             match self.other_chords.len().saturating_sub(3) {
                 0 => {}
                 1 => names.push("another chord".to_string()),
-                more => names.push(format!("{more} other chords")),
+                more => names.push(format!("one of {more} other chords")),
             }
-            said.push(format!("others hear {} there", words::listed_or(&names)));
+            said.push(format!("some interpretations hear {} there instead", words::listed_or(&names)));
         }
         if self.has_others {
             said.push(match self.told.by {
-                By::Sign(..) => "some had the key in play already".to_string(),
-                _ => "some held the key already".to_string(),
+                By::Sign(..) => "in some the key was in play before that".to_string(),
+                _ => "in some it was the key before that".to_string(),
             });
         }
         match said.is_empty() {
             true => String::new(),
-            false => format!("; of these interpretations, {}", listed(&said)),
+            false => format!("; {}", listed(&said)),
         }
     }
-}
 
-/// Says that the key which an event brought in is held in the other mode now: "; since then the key is held as D minor".
-fn turned(event: &KeyEvent, in_force: Key) -> String {
-    match event.key.mode == in_force.mode {
-        true => String::new(),
-        false => format!("; since then the key is held as {}", words::key(in_force)),
+    /// Says at which chord the key turned to the mode it is held in: "; then the A major triad heard at m. 2, beat 1, its tonic,
+    /// turned it to A major".
+    fn turn(&self, music: Music) -> String {
+        let Some(KeyTurn { at, to, heard }) = self.turned else { return String::new() };
+        let (chord, to_key) = (chord_from(heard, at, music), words::key(to));
+        if heard.chord.root == to.tonic {
+            return format!("; then {chord}, its tonic, turned it to {to_key}");
+        }
+        let minor = Key::new(to.tonic, Mode::Minor);
+        let third = third_heard_last(to.tonic, music.slices, at).map_or(String::new(), |third| {
+            let note = pitch_against(third.note.tpc(), minor);
+            let place = music.place(third.note.slice());
+            format!(", since {note}, the major third, sounded at {place}, and neither the minor third nor the minor sixth after it")
+        });
+        let when = match at == self.told.at {
+            true => "at once".to_string(),
+            false => format!("as the music went on to {chord},"),
+        };
+        format!("; {when} it turned to {to_key}{third}")
     }
 }
 
@@ -141,89 +180,133 @@ fn notes_of(event: &KeyEvent) -> Vec<HeardNote> {
         By::Sign(signed, _) => signed.notes(),
         By::TookOver { stated, .. } => stated.notes.iter().collect(),
         By::Confirmed { cadence } => notes_of(cadence),
-        By::Start | By::Settled { .. } | By::SettledAsOpeningTonic | By::Cadence(_) => Vec::new(),
+        By::Start | By::Settled { .. } | By::SettledAsOpeningTonic { .. } | By::Cadence(_) => Vec::new(),
     }
 }
 
-/// How `key` stands where the key on its tonic is in force, by the event told.
+/// How a key in force stands, by the event told, and with `mode` why a chord may be named in its other mode too.
 fn stands_clause(
-    (key, in_force): (Key, Key),
+    in_force: Key,
     (stands, established): (Stands, Key),
     ways: &Ways,
-    (mode, music): (String, Music),
+    (mode, slice, music): (String, usize, Music),
 ) -> (String, Condition) {
-    let name = words::key(key);
+    let name = words::key(in_force);
     let (how, condition) = came(ways.told, music);
-    let rest = format!("{}{}", turned(ways.told, in_force), ways.rest());
+    let rest = format!("{}{}{mode}", ways.turn(music), ways.rest());
     match stands {
-        Stands::Opening if in_force != key => {
-            let clause = format!(
-                "{name} is the other mode of {}, one of the possible keys from the start",
-                words::key(in_force)
-            );
-            (clause, c::PARALLEL_MODE)
-        }
         Stands::Opening => {
-            let clause = format!(
-                "{name} is one of the possible keys from the start, those whose scale holds every note so far, or \
-                 whose tonic opened the music"
-            );
+            let holds = opening_holds(in_force, slice, music);
+            let clause =
+                format!("no sign has settled the key yet, and {name} is still possible, as {holds}{mode}");
             (clause, c::OPENING_READING)
         }
         Stands::Established => {
-            let settled = matches!(ways.told.by, By::Settled { .. } | By::SettledAsOpeningTonic);
+            let settled = matches!(ways.told.by, By::Settled { .. } | By::SettledAsOpeningTonic { .. });
             let the = if settled { "the key" } else { "the current key" };
-            (format!("{name} is {the}: {how}{mode}{rest}"), condition)
+            (format!("{name} is {the}: {how}{rest}"), condition)
         }
         Stands::Local => {
             let held = words::key(established);
-            (
-                format!("{name} is also possible here, as a local key beside {held}: {how}{mode}{rest}"),
-                condition,
-            )
+            (format!("{name} is also possible here, as a local key beside {held}: {how}{rest}"), condition)
         }
     }
 }
 
+/// Why a key is still one of those possible at the opening, by the notes up to a slice.
+fn opening_holds(key: Key, slice: usize, music: Music) -> String {
+    let Some(outside) = note_outside_so_far(key, music.slices, slice) else {
+        return scale_holds(key, slice, music);
+    };
+    let note = pitch_against(outside.tpc(), key);
+    let lies = format!("though {note} at {} lies outside its scale", music.place(outside.slice()));
+    match opening_tonic(&music.slices[..=slice]) == Some(key) {
+        true => format!("the music opened on its tonic, {lies}"),
+        false => format!("the notes would leave no key possible, and so rule none out, {lies}"),
+    }
+}
+
+/// Says that a key's scale holds every note up to a slice, with those that a minor key's holds only as raised degrees.
+fn scale_holds(key: Key, slice: usize, music: Music) -> String {
+    let raised = raised_degrees_so_far(key, music.slices, slice);
+    let raised = as_raised(raised.into_iter().map(HeardNote::tpc), key);
+    let raised = raised.map_or(String::new(), |raised| format!(", {raised}"));
+    format!("its scale holds every note so far{raised}")
+}
+
+/// Says which notes are raised degrees of a minor key: "E♮ as its raised sixth degree".
+pub fn as_raised(notes: impl Iterator<Item = Tpc>, key: Key) -> Option<String> {
+    let mut said: Vec<String> = Vec::new();
+    for note in notes.filter(|&note| key.is_raised_degree(note)) {
+        let degree = if key.degree_of(note).number == 6 { "sixth" } else { "seventh" };
+        let one = format!("{} as its raised {degree} degree", pitch_against(note, key));
+        if !said.contains(&one) {
+            said.push(one);
+        }
+    }
+    (!said.is_empty()).then(|| listed(&said))
+}
+
+/// Says of a chord common to two keys which of its notes are raised degrees of a minor one: " (F minor has it with D♮ as its
+/// raised sixth degree)".
+pub fn raised_in(chord: Chord, keys: [Key; 2]) -> String {
+    let said = keys.map(|key| {
+        let raised = as_raised(chord.members(), key)?;
+        Some(format!("{} has it with {raised}", words::key(key)))
+    });
+    let said: Vec<String> = said.into_iter().flatten().collect();
+    if said.is_empty() { String::new() } else { format!(" ({})", listed(&said)) }
+}
+
 /// Why a chord is named in a key that is not in force, as the search decided it.
-fn not_in_force(key: Key, named: &KeyStanding, music: Music) -> (String, Condition) {
-    let (name, held) = (words::key(key), words::key(named.established));
-    let (why, slice) = named.named;
+fn not_in_force(reading: &Label, standing: &KeyStanding, music: Music) -> (String, Condition) {
+    let key = reading.key;
+    let (name, held) = (words::key(key), words::key(standing.established));
+    let (why, slice) = standing.named;
     match why {
         NamedIn::OpeningScale | NamedIn::Opening => {
-            let clause = format!(
-                "no sign has settled the key yet, and {name}'s scale holds every note so far, so the chord may be named in it"
-            );
+            let holds = opening_holds(key, slice, music);
+            let clause =
+                format!("no sign has settled the key yet, and the chord may be named in {name}, as {holds}");
             (clause, c::OPENING_READING)
         }
         NamedIn::SignAhead => {
-            let ahead =
-                accidental_ahead(named.established, key, music.slices, slice).map_or(String::new(), |note| {
+            let ahead = accidental_ahead(standing.established, key, music.slices, slice).map_or(
+                String::new(),
+                |note| {
                     format!(
                         ", but {}, a note of {name} foreign to {held}, sounds at {}",
-                        pitch_against(note.tpc(), named.established),
+                        pitch_against(note.tpc(), standing.established),
                         music.place(note.slice())
                     )
-                });
+                },
+            );
+            let raised = raised_in(reading.chord(), [key, standing.established]);
             let clause = format!(
-                "{name} has not been brought in yet beside {held}{ahead}, so the chord, which both keys have, may \
+                "{name} has not been brought in yet beside {held}{ahead}, so the chord, which both keys have{raised}, may \
                  be named in it before its sign"
             );
             (clause, c::PIVOT_UNBORNE)
         }
         NamedIn::NoneInPlay => {
             let clause = format!(
-                "{name} is not in force, but neither is any key in which an interpretation names its chord here, so \
-                 none is ruled out for that"
+                "{held} is the key and {name} is not in force; a chord must be named in a key in force, but at {} no interpretation \
+                 names its chord in one, so that rules none of them out",
+                music.place(slice)
             );
             (clause, c::KEY_NOT_IN_PLAY)
         }
         NamedIn::InPlayBefore => {
-            let clause = format!("{name} was in force until this chord began");
+            let clause = format!(
+                "{name} was in force until this chord began, and a chord may be named in a key in force up to it; now {held} is the \
+                 key"
+            );
             (clause, c::KEY_NOT_IN_PLAY)
         }
         NamedIn::InPlay | NamedIn::BroughtIn => {
-            let clause = format!("{name} was in force as the chord was named in it, and is not any longer");
+            let clause = format!(
+                "{name} was in force as the chord was named in it, and is not any longer; {held} is the key"
+            );
             (clause, c::KEY_NOT_IN_PLAY)
         }
     }
@@ -231,21 +314,31 @@ fn not_in_force(key: Key, named: &KeyStanding, music: Music) -> (String, Conditi
 
 /// Says why a chord may be named in `key` where the key in force on its tonic, `in_force`, is in the other mode; nothing where
 /// it is in the same one.
-fn other_mode(key: Key, (in_force, slice): (Key, usize), music: Music) -> String {
+fn other_mode(key: Key, (in_force, slice): (Key, usize), standing: &KeyStanding, music: Music) -> String {
     if in_force.mode == key.mode {
         return String::new();
     }
-    let third = if key.mode == Mode::Major { key.tonic + 4 } else { key.tonic - 3 };
-    let heard = mode_heard_last(key.tonic, music.slices, slice) == Some(key.mode);
-    let because = match heard {
-        true => format!(", since {}, the third of that mode, was heard last", pitch_against(third, in_force)),
-        false => String::new(),
-    };
-    format!(
-        "; while {} is in force, a chord may be named in {} too{because}",
-        words::key(in_force),
-        words::key(key)
-    )
+    let name = words::key(key);
+    let taken_over = mode_taken_over(key, in_force, music.slices, slice).is_ok();
+    let third = third_heard_last(key.tonic, music.slices, slice).filter(|_| taken_over);
+    match (third, standing.named.0) {
+        (Some(third), _) => format!(
+            "; its chords may be named in {name} too, since {}, the third of that mode, was the last third heard, at {}",
+            pitch_against(third.note.tpc(), in_force),
+            music.place(third.note.slice())
+        ),
+        (None, NamedIn::NoneInPlay) if standing.names == key => format!(
+            "; the chord is named in {name}, though its third was not the last heard, since no interpretation names its chord \
+             here in a key in force, so that rules none of them out"
+        ),
+        (None, NamedIn::InPlayBefore) if standing.names == key => {
+            format!("; the chord is named in {name}, the mode in which the key was held until it began")
+        }
+        (None, NamedIn::SignAhead) if standing.names == key => {
+            format!("; the chord is named in {name} ahead of a sign of it")
+        }
+        (None, _) => format!("; the reading names its chord in {name}, the other mode"),
+    }
 }
 
 /// Says how a key came to stand as it does, by one event, with the condition behind it: "the C minor triad heard at m. 8, beat 2
@@ -255,17 +348,26 @@ pub fn came(event: &KeyEvent, music: Music) -> (String, Condition) {
     let clause = match &event.by {
         By::Start => "it is possible from the start".to_string(),
         By::Sign(signed, dominant) => signs(event, (signed, *dominant), music),
-        By::Settled { by, dominant, .. } => {
+        By::Settled { by, dominant, for_all } => {
             let cadence = match by {
                 SettledBy::TonicAfterDominant(_) => "",
                 SettledBy::CadenceInLocal(_) | SettledBy::Cadence(_) => ", heard as a cadence",
             };
-            format!("{}{cadence}, which settled the key", follows(event, *dominant, music))
+            let settled = format!("{}{cadence}, which settled the key", follows(event, *dominant, music));
+            match for_all {
+                true => format!("in another interpretation, {settled} for them all"),
+                false => settled,
+            }
         }
-        By::SettledAsOpeningTonic => format!(
-            "a dominant and its goal, both also chords of this key, on whose tonic the music opened, settled it at {}",
-            music.place(event.at)
-        ),
+        By::SettledAsOpeningTonic { beside } => {
+            let (key, other) = (words::key(event.key), words::key(beside.key));
+            let dominant = if let By::Settled { dominant, .. } = beside.by { dominant } else { None };
+            format!(
+                "the music opened on its tonic; in another interpretation, {}, which settled that one on {other}, and {key} stays the \
+                 key beside it, since {other}'s tonic triad is also a chord of {key}",
+                follows(beside, dominant, music)
+            )
+        }
         By::Cadence(dominant) => format!("{}, heard as a cadence", follows(event, *dominant, music)),
         By::Confirmed { cadence } => format!(
             "{}, and a new group begins at {}, which confirmed the key in place of {}",

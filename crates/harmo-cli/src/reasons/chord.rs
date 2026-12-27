@@ -1,18 +1,20 @@
 //! Why the notes suggest a chord or don't, why it begins after the chord before or doesn't, and why the notes rule it out.
 
 use super::{Told, placed, struck_at};
+use crate::explain::trace::keys::chord_from;
 use crate::explain::trace::words::{self, Music, listed, pitch, pitch_against};
-use harmo::account::Suggested;
+use harmo::account::{Lost, Suggested};
 use harmo::conditions::{self as c, Condition};
 use harmo::engine::parents::opens::{GivesWay, KeptOut};
 use harmo::engine::search::decisions::DropReason;
 use harmo::engine::search::listener::opening::OutOfOpening;
 use harmo::rules::chord::condition::RuledBy;
 use harmo::rules::chord::condition::change::{Away, ChordStated};
-use harmo::rules::chord::condition::stated::{Missing, Unstated};
+use harmo::rules::chord::condition::stated::{Missing, Unstated, heard_ahead_to};
 use harmo::rules::chord::condition::unresolved::{NoKind, NoteOutside};
 use harmo::rules::chord::proposal::Unproposed;
-use harmo::rules::grounds::NoteInLine;
+use harmo::rules::grounds::{ChordHeld, HeardNote, NoteInLine};
+use harmo::theory::chord::Chord;
 use harmo::theory::label::Label;
 
 /// Why the notes of slice `at` suggest a chord: the notes by which each rule does, with the rule's id.
@@ -32,7 +34,13 @@ pub fn suggested(by: &Suggested, at: usize, music: Music) -> Told {
     let mut moves: Vec<String> = Vec::new();
     for step in by.moves.iter() {
         let (from, to) = (pitch(step.from.tpc()), pitch(step.to.tpc()));
-        let moved = format!("{from} moves by step to {to} at {}", music.place(step.to.slice()));
+        let line = |note: HeardNote| (note.note(music.slices).part, note.note(music.slices).voice);
+        let place = music.place(step.to.slice());
+        // The rule takes the nearest note struck as this one stops, in whichever voice it is.
+        let moved = match line(step.from) == line(step.to) {
+            true => format!("{from} moves by step to {to} at {place}"),
+            false => format!("{from} gives way to {to}, a step from it in another voice, at {place}"),
+        };
         if !moves.contains(&moved) {
             moves.push(moved);
         }
@@ -71,7 +79,9 @@ pub fn unsuggested(
     };
     let mut reasons: Vec<String> = Vec::new();
     // The first test that a rule's proposal fails decides.
-    for reason in missed.iter().filter_map(|(_, tests)| tests.first()).map(|test| unproposed(*test, &heard)) {
+    for reason in
+        missed.iter().filter_map(|(_, tests)| tests.first()).map(|test| unproposed(test, (chord, &heard)))
+    {
         if !reasons.contains(&reason) {
             reasons.push(reason);
         }
@@ -82,10 +92,10 @@ pub fn unsuggested(
     Told::new(short, says, c::CHORD_PROPOSED).naming_all(at, music).lacking(silent.collect())
 }
 
-fn unproposed(test: Unproposed, heard: &[String]) -> String {
+fn unproposed(test: &Unproposed, (chord, heard): (Chord, &[String])) -> String {
     match test {
         Unproposed::TooFewPitches { needed, .. } => {
-            let must = if needed == 1 { "one must" } else { "two must" };
+            let must = if *needed == 1 { "one must" } else { "two must" };
             match heard {
                 [] => "none of its notes sounds".to_string(),
                 [one] => format!("of its notes only {one} sounds, where {must}"),
@@ -106,21 +116,56 @@ fn unproposed(test: Unproposed, heard: &[String]) -> String {
             "the upper voices move by step only as a half note has passed, too late to suggest a chord here"
                 .to_string()
         }
-        Unproposed::ResolvesElsewhere => {
-            "the notes that the upper voices move into do not make it over the bass".to_string()
+        Unproposed::ResolvesElsewhere { notes } => {
+            let [bass, above @ ..] = &notes[..] else { return "nothing sounds".to_string() };
+            let names =
+                |notes: &[HeardNote]| listed(&notes.iter().map(|n| pitch(n.tpc())).collect::<Vec<_>>());
+            let is_its = |note: &HeardNote| chord.member_index(note.tpc()).is_some();
+            let bass_name = pitch(bass.tpc());
+            let moved = format!(
+                "once the upper voices have moved by step, {} sound above the bass, {bass_name}",
+                if above.is_empty() { "no other notes".to_string() } else { names(above) }
+            );
+            let its: Vec<HeardNote> = notes.iter().copied().filter(is_its).collect();
+            match is_its(bass) {
+                false => format!("{moved}, and that bass is none of its notes"),
+                true => format!("{moved}, and only {} of these belongs to it, where two must", names(&its)),
+            }
         }
     }
 }
 
-/// How the chord before a new one gives way, where there is something to tell.
-pub fn gives_way(before: GivesWay) -> Option<Told> {
+/// How the chord before a new one gives way at slice `at`, where there is something to tell: the chords that the notes rule out
+/// there, where they are known, those of the most interpretations first.
+pub fn gives_way(before: GivesWay, (ruled_out, at): (&[Lost], usize), music: Music) -> Option<Told> {
     match before {
         GivesWay::FirstChord | GivesWay::Ends => None,
-        GivesWay::Reheard => Some(Told::new(
-            "in place of a chord ruled out",
-            "the notes rule out the chord heard before",
-            c::REHEARD,
-        )),
+        GivesWay::Reheard => {
+            let short = "in place of a chord ruled out";
+            let Some(first) = ruled_out.first() else {
+                let says = "an interpretation held another chord before, which the notes rule out here";
+                return Some(Told::new(short, says, c::REHEARD));
+            };
+            let held = |lost: &Lost| ChordHeld { chord: lost.reading.chord(), start: lost.start };
+            let mut others: Vec<ChordHeld> = Vec::new();
+            for other in ruled_out.iter().map(held).filter(|other| *other != held(first)) {
+                if !others.contains(&other) {
+                    others.push(other);
+                }
+            }
+            let others = match others.len() {
+                0 => String::new(),
+                1 => "; in other interpretations it replaces another chord".to_string(),
+                more => format!("; in other interpretations it replaces one of {more} other chords"),
+            };
+            let why = dropped(first.why, (&first.reading, Some(first.start), first.change), at, music);
+            let says = format!(
+                "it replaces {}, which the notes rule out here, as {}{others}",
+                chord_from(held(first), at.saturating_sub(1), music),
+                why.says
+            );
+            Some(Told { notes: why.notes, ..Told::new(short, says, c::REHEARD) })
+        }
     }
 }
 
@@ -165,18 +210,18 @@ pub fn kept_out(why: KeptOut, reading: &Label, music: Music) -> Told {
     }
 }
 
-/// Why an interpretation whose last chord is `reading` is dropped at slice `at`. `change` is the other chord that rules it out
-/// by a change begun before, where that is known.
+/// Why an interpretation whose last chord is `reading` is dropped at slice `at`, with the slice where that chord began, and the
+/// other chord that rules it out by a change begun before, where these are known.
 pub fn dropped(
     why: DropReason,
-    (reading, change): (&Label, Option<ChordStated>),
+    (reading, start, change): (&Label, Option<usize>, Option<ChordStated>),
     at: usize,
     music: Music,
 ) -> Told {
     let key = words::key(reading.key);
     let condition = c::of_dropped(why);
     match why {
-        DropReason::Chord(by) => ruled((by, change), at, condition, music),
+        DropReason::Chord(by) => ruled((by, start, change), at, condition, music),
         DropReason::Opening(OutOfOpening::OutsideScale(note)) => {
             let name = pitch_against(note.tpc(), reading.key);
             let says =
@@ -197,7 +242,7 @@ pub fn dropped(
 
 /// Why the notes rule a chord out at slice `at`.
 fn ruled(
-    (by, before): (RuledBy, Option<ChordStated>),
+    (by, start, before): (RuledBy, Option<usize>, Option<ChordStated>),
     at: usize,
     condition: Condition,
     music: Music,
@@ -213,9 +258,13 @@ fn ruled(
                 Missing::Fifth => ("raised fifth", "an augmented triad"),
                 Missing::Altered => ("member", "a chord"),
             };
+            // The rule reads the notes a half note ahead too.
+            let until = heard_ahead_to(music.slices, at);
+            let when =
+                start.map_or(format!("by {}", music.place(until)), |start| music.stretch((start, until)));
             Told::new(
                 format!("its {name}, {its}, does not sound"),
-                format!("its {name}, {its}, has not sounded, and {chord} is not heard until it has"),
+                format!("its {name}, {its}, does not sound {when}, and {chord} is not heard without it"),
                 condition,
             )
             .naming_all(at, music)
@@ -276,9 +325,9 @@ fn stated(other: &ChordStated, music: Music) -> String {
 fn outside(NoteOutside { line, why, began_in, .. }: NoteOutside, music: Music) -> String {
     // The rule may find it held on as the chord begins.
     let (slice, note) = (struck_at(music, line.note).0, line.note.note(music.slices));
-    let comes = line
-        .before
-        .map_or("comes after silence".to_string(), |before| format!("comes from {}", pitch(before.tpc())));
+    let comes = line.before.map_or("begins after a rest in its own voice".to_string(), |before| {
+        format!("comes from {}", pitch(before.tpc()))
+    });
     let why = match why {
         NoKind::Leaving => {
             format!("lies outside it, {comes} and {}, as no nonchord tone does", goes_on(line, music))

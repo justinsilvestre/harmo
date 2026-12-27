@@ -1,7 +1,7 @@
 //! Why a chord may be heard in a key, and why not.
 
 use super::Told;
-use crate::explain::trace::keys::outside;
+use crate::explain::trace::keys::{outside, raised_in};
 use crate::explain::trace::words::{self, Music, listed, listed_or, none_of, pitch, pitch_against};
 use harmo::account::SignHeard;
 use harmo::conditions::{self as c};
@@ -10,10 +10,11 @@ use harmo::engine::search::listener::keys::{NotCommon, NotInPlay, OtherMode, Out
 use harmo::rules::grounds::HeardNote;
 use harmo::rules::key::sign::{NoSign, Sign};
 use harmo::theory::key::Key;
+use harmo::theory::label::Label;
 
 /// What lets the key of a new reading in, with what a sign of it was made from, where one did and that is known.
-pub fn let_in(why: KeyLetIn, of: Key, by: (Option<&SignHeard>, Music)) -> Told {
-    let key = words::key(of);
+pub fn let_in(why: KeyLetIn, of: &Label, by: (Option<&SignHeard>, Music)) -> Told {
+    let key = words::key(of.key);
     match why {
         KeyLetIn::FirstChord => Told::new(
             "first chord",
@@ -28,7 +29,8 @@ pub fn let_in(why: KeyLetIn, of: Key, by: (Option<&SignHeard>, Music)) -> Told {
     }
 }
 
-fn by_sign(sign: Sign, key: Key, (heard, music): (Option<&SignHeard>, Music)) -> Told {
+fn by_sign(sign: Sign, reading: &Label, (heard, music): (Option<&SignHeard>, Music)) -> Told {
+    let key = reading.key;
     let name = words::key(key);
     let from = heard.and_then(|heard| heard.from);
     let held = from.map_or("the key held".to_string(), words::key);
@@ -69,7 +71,8 @@ fn by_sign(sign: Sign, key: Key, (heard, music): (Option<&SignHeard>, Music)) ->
                     (pitch_against(note.tpc(), from.unwrap_or(key)), music.place(note.slice()));
                 format!("{note}, which only {name} has, sounds at {place}")
             });
-            format!("the chord is common to {name} and {held}, and {note}")
+            let raised = from.map_or(String::new(), |from| raised_in(reading.chord(), [key, from]));
+            format!("the chord is common to {name} and {held}{raised}, and {note}")
         }
         (Sign::AugmentedSixth, _) => {
             format!("the chord is an augmented sixth, leading to the dominant of {name}{}", outside())

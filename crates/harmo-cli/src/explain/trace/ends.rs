@@ -34,18 +34,22 @@ pub struct Ending {
 pub fn ending(account: &ChordAccount, at: usize, music: Music) -> Ending {
     let reading = &account.reading;
     match &account.end {
-        End::Offered { place, given, .. } => {
-            let why = offered(&given.why(), reading, music).cited();
+        End::Offered { place, given, turns, .. } => {
+            let why = offered(&given.why(), (reading, *turns), at, music).cited();
             Ending { summary: format!("It is offered, in place {}: {why}.", place + 1), more: vec![] }
         }
         End::LeftOut(reasons) => {
             let mut each: Vec<String> = Vec::new();
-            for why in reasons.iter().map(|(why, _)| not_offered(why, reading, at, music).cited()) {
+            for why in reasons
+                .iter()
+                .map(|left| not_offered(&left.why, (reading, Some(left.since)), at, music).cited())
+            {
                 if !each.contains(&why) {
                     each.push(why);
                 }
             }
-            let untold = shorten(&mut each);
+            let untold =
+                shorten(&mut each, |more| format!("Others leave it out for {more}, not listed here."));
             let summary = format!(
                 "Interpretations that go on give the moment this reading, but it is not offered: {}.",
                 each.remove(0)
@@ -67,9 +71,13 @@ pub fn ending(account: &ChordAccount, at: usize, music: Music) -> Ending {
         }
         End::Lost(loss) => {
             let mut each = lost(loss, at, music);
-            let untold = shorten(&mut each);
-            let mut each = each.into_iter();
             let place = music.place(loss.at);
+            let untold = shorten(&mut each, |more| {
+                format!(
+                    "Other interpretations end at {place} for {more}, each of another chord or key, not listed here."
+                )
+            });
+            let mut each = each.into_iter();
             let first = each.next().unwrap_or_default();
             let summary = match loss.at == at {
                 true => format!("Every interpretation with this reading ends at the moment itself: {first}."),
@@ -102,7 +110,7 @@ fn lost(loss: &Loss, moment: usize, music: Music) -> Vec<String> {
         rules.push(rule);
         let held = chord_from(ChordHeld { chord: reading.chord(), start: *start }, loss.at, music);
         let named = of_key.map_or(String::new(), |reading| format!(", as {},", words::reading(&reading)));
-        let why = dropped(*why, (reading, *change), loss.at, music).cited();
+        let why = dropped(*why, (reading, Some(*start), *change), loss.at, music).cited();
         told.push(match *start > moment {
             true => format!("they had gone on to {held}, which{named} is ruled out, as {why}"),
             false => format!("{held}{named} is ruled out, as {why}"),
@@ -111,14 +119,14 @@ fn lost(loss: &Loss, moment: usize, music: Music) -> Vec<String> {
     told
 }
 
-/// Leaves the first few of the reasons given at one step, and says how many more there were.
-fn shorten(each: &mut Vec<String>) -> Option<String> {
+/// Leaves the first few of the reasons given at one step, and says with `tell` that there were "one more reason" or so many.
+fn shorten(each: &mut Vec<String>, tell: impl Fn(String) -> String) -> Option<String> {
     let untold = each.len().saturating_sub(REASONS_TOLD);
     each.truncate(REASONS_TOLD);
     match untold {
         0 => None,
-        1 => Some("One more reason at this step is not told here.".to_string()),
-        _ => Some(format!("{untold} more reasons at this step are not told here.")),
+        1 => Some(tell("one more reason".to_string())),
+        _ => Some(tell(format!("{untold} more reasons"))),
     }
 }
 
@@ -203,7 +211,12 @@ fn refusal(
                 let loss = Loss { at: *at, dropped: dropped.clone() };
                 lines.insert(0, format!("it ends as it begins{}", mostly_lost(&loss, music)));
             }
-            let untold = shorten(&mut lines);
+            let untold = shorten(&mut lines, |more| {
+                let place = music.place(*at);
+                format!(
+                    "At {place}, it does not begin in {key} after other interpretations for {more}, not listed here."
+                )
+            });
             let Some((first, others)) = lines.split_first() else { return vec![] };
             let mut said = vec![format!("{}; but in {key} {first}.", suggests(by))];
             said.extend(others.iter().map(|other| format!("At {}, in {key}, {other}.", music.place(*at))));

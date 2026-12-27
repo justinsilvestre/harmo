@@ -1,11 +1,11 @@
 //! What the trace says of the places where the chord of a reading began, on the ways to the interpretations that give it.
 
-use super::words::{self, Music, listed_or};
+use super::words::{self, Music, one_of_places};
 use crate::reasons::Told;
 use crate::reasons::chord::{gives_way, suggested};
 use crate::reasons::key::let_in;
 use harmo::account::Beginning;
-use harmo::account::OpensBy;
+use harmo::account::{Lost, OpensBy};
 use harmo::engine::parents::opens::KeyLetIn;
 use harmo::rules::key::sign::Sign;
 use harmo::theory::label::Label;
@@ -16,19 +16,16 @@ const PLACES_TOLD: usize = 3;
 /// Says where the chord of a reading began on every way to it, the earliest first, and by which notes.
 pub fn begun(reading: &Label, begun: &[Beginning], music: Music) -> Vec<String> {
     let (told, others) = begun.split_at(begun.len().min(PLACES_TOLD));
-    let mut lines: Vec<String> = told.iter().map(|beginning| began(reading, beginning, music)).collect();
+    let line = |(i, beginning): (usize, &Beginning)| match (i, began(reading, beginning, music)) {
+        (0, line) => format!("At {line}"),
+        (_, line) => format!("In other interpretations instead, at {line}"),
+    };
+    let mut lines: Vec<String> = told.iter().enumerate().map(line).collect();
     let mut others: Vec<usize> = others.iter().map(|beginning| beginning.at).collect();
     others.dedup();
     others.retain(|at| told.iter().all(|beginning| beginning.at != *at));
-    let others: Vec<String> = others.into_iter().map(|at| music.place(at)).collect();
     if !others.is_empty() {
-        let others = match others.as_slice() {
-            [first, .., last] if others.len() > PLACES_TOLD => {
-                format!("one of {} later places from {first} to {last}", others.len())
-            }
-            others => listed_or(others),
-        };
-        lines.push(format!("On other ways, the chord begins only at {others}."));
+        lines.push(format!("In others again, the chord begins only at {}.", one_of_places(&others, music)));
     }
     lines
 }
@@ -43,22 +40,25 @@ fn began(reading: &Label, beginning: &Beginning, music: Music) -> String {
     };
     let why = suggested(&beginning.by, *at, music).cited();
     let lead =
-        format!("At {}, {} begins{renamed}: {why}", music.where_sounding(*at), words::chord(first.chord()));
+        format!("{}, {} begins{renamed}: {why}", music.where_sounding(*at), words::chord(first.chord()));
     let mut told: Vec<String> = Vec::new();
     // The reason for which it began on the most ways.
     if let Some((opens, _)) = beginning.opens.first() {
-        told.extend(opened(opens, first, music).iter().map(Told::cited));
+        told.extend(opened(opens, first, (&beginning.in_place_of, *at), music).iter().map(Told::cited));
     }
     std::iter::once(lead).chain(told).collect::<Vec<_>>().join("; ") + "."
 }
 
 /// Why a chord may begin in its key, where that takes more than the key held.
-fn opened(OpensBy { opens, sign }: &OpensBy, reading: &Label, music: Music) -> Vec<Told> {
+fn opened(
+    OpensBy { opens, sign }: &OpensBy,
+    reading: &Label,
+    (in_place_of, at): (&[Lost], usize),
+    music: Music,
+) -> Vec<Told> {
     let key = match opens.key {
         KeyLetIn::Held | KeyLetIn::InPlay | KeyLetIn::Sign(Sign::Held) => None,
-        KeyLetIn::FirstChord | KeyLetIn::Sign(_) => {
-            Some(let_in(opens.key, reading.key, (sign.as_ref(), music)))
-        }
+        KeyLetIn::FirstChord | KeyLetIn::Sign(_) => Some(let_in(opens.key, reading, (sign.as_ref(), music))),
     };
-    gives_way(opens.before).into_iter().chain(key).collect()
+    gives_way(opens.before, (in_place_of, at), music).into_iter().chain(key).collect()
 }

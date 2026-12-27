@@ -10,7 +10,7 @@ use crate::engine::key::account::KeyAccounts;
 use crate::engine::key::hooks::NotAdmitted;
 use crate::engine::layers::Layers;
 use crate::engine::model::KeyHypothesisId;
-use crate::engine::parents::opens::{KeptOut, KeyLetIn, Opens, OpensAfter};
+use crate::engine::parents::opens::{GivesWay, KeptOut, KeyLetIn, Opens, OpensAfter};
 use crate::engine::ruleset::RuleSet;
 use crate::engine::search::Config;
 use crate::engine::search::again::{Differs, HeardAgain};
@@ -19,12 +19,14 @@ use crate::engine::search::exits::KeyExit;
 use crate::engine::search::listener::keys::NamedIn;
 use crate::heard::Heard;
 use crate::offers::config::OfferConfig;
+use crate::offers::evidence::notes::Lacking;
+use crate::offers::offer::common_chord::{TurnsBy, turns_by};
 use crate::offers::offer::pool::OfferPool;
 use crate::offers::offer::pool::futures::Tonics;
 use crate::offers::offer::pool::reasons::LeftOut;
 use crate::offers::offered::by_states::Given;
 use crate::offers::offered::holders::{Offering, offering};
-use crate::offers::offered::reasons::NotOffered;
+use crate::offers::offered::reasons::{LetIn, NotOffered, Question};
 use crate::offers::order::cost::Affordable;
 use crate::rules::chord::condition::RuledBy;
 use crate::rules::chord::condition::change::ChordStated;
@@ -33,6 +35,7 @@ use crate::rules::grounds::ChordHeld;
 use crate::rules::key::sign::{NoSign, Sign, SignFound};
 use crate::theory::key::Key;
 use crate::theory::label::Label;
+use std::sync::Arc;
 
 /// The notes by which each rule that suggests a chord does, with the rule's id.
 pub type Suggested = Vec<(&'static str, SuggestedBy)>;
@@ -48,6 +51,14 @@ pub struct ChordAccount {
     pub end: End,
 }
 
+/// Interpretations from which the offering leaves a reading out for one reason.
+pub struct LeftOutFrom {
+    pub why: NotOffered,
+    pub from: Vec<KeyHypothesisId>,
+    /// The first slice at which the chord began on a way to them. What they have not heard of it has not sounded since.
+    pub since: usize,
+}
+
 /// A slice at which the chord of a reading began on some of the ways to it.
 pub struct Beginning {
     pub at: usize,
@@ -59,6 +70,9 @@ pub struct Beginning {
     pub by: Suggested,
     /// Why it opened after the interpretations before, each reason with how many.
     pub opens: Vec<(OpensBy, usize)>,
+    /// Why the notes rule out the chords in whose place it opened, where they do (`GivesWay::Reheard`), those that ended the
+    /// most interpretations first.
+    pub in_place_of: Vec<Lost>,
     /// Why the first of them may name it in its key.
     pub named: NamedIn,
 }
@@ -83,10 +97,11 @@ pub struct SignHeard {
 /// The last step of a reading. Each covers every way to it.
 pub enum End {
     /// It is offered, at the place given in the list, from 0.
-    Offered { place: usize, given: Given, cost: Affordable },
+    /// Where it names a common chord in the key that the music turns to next, `turns` is the chord by which it does.
+    Offered { place: usize, given: Given, cost: Affordable, turns: Option<TurnsBy> },
     /// Interpretations give it, and the offering leaves it out from each of them: the reasons, those that came furthest
-    /// first, each with the interpretations.
-    LeftOut(Vec<(NotOffered, Vec<KeyHypothesisId>)>),
+    /// first.
+    LeftOut(Vec<LeftOutFrom>),
     /// Interpretations with its chord go on, but give the moment only these readings.
     GivenAs(Vec<Label>),
     /// Every interpretation that gave the moment its chord was dropped.
@@ -161,6 +176,7 @@ pub struct ChordAccounts<'a> {
     search: (&'a RuleSet, &'a Config),
     keys: &'a KeyAccounts<'a>,
     followed: Followed,
+    pool: Option<Arc<OfferPool>>,
     offering: Option<Offering>,
     /// The interpretations from which the pool gives or leaves out each reading.
     left_out: Vec<(Label, NotOffered, KeyHypothesisId)>,
@@ -189,6 +205,7 @@ impl<'a> ChordAccounts<'a> {
             search: (rules, &config.engine),
             keys,
             followed: Followed::of(heard),
+            pool,
             offering,
             left_out,
             given,
@@ -244,12 +261,21 @@ impl<'a> ChordAccounts<'a> {
         let offering = self.offering.as_ref()?;
         let mut offered = offering.offered.iter().enumerate();
         if let Some((place, (given, cost))) = offered.find(|(_, (given, _))| given.label() == *reading) {
-            let end = End::Offered { place, given: given.clone(), cost: *cost };
+            let turns = self.turns_by(given);
+            let end = End::Offered { place, given: given.clone(), cost: *cost, turns };
             return Some((given.givers(), end));
         }
         let mut reasons: Vec<(NotOffered, Vec<KeyHypothesisId>)> = Vec::new();
         let not_listed = offering.not_listed.iter().filter(|(given, _)| given.label() == *reading);
         reasons.extend(not_listed.map(|(given, why)| (why.clone(), given.givers())));
+        // A member silent while the chord lasts on several ways is silent from the first slice of any to the last, since the
+        // chord sounds at the moment on each.
+        let silent = |why: &NotOffered| match why {
+            NotOffered::Pool(LeftOut::NotBorneOut { lacking: Lacking::Members(silent), over }) => {
+                Some((*silent, *over))
+            }
+            _ => None,
+        };
         // Of the keys in play, the account tells those of every way.
         let in_play =
             self.left_out.iter().filter(|(label, ..)| label == reading).filter_map(|(_, why, _)| match why {
@@ -264,14 +290,48 @@ impl<'a> ChordAccounts<'a> {
                 }
                 _ => why,
             };
-            match reasons.iter_mut().find(|(other, _)| format!("{other:?}") == format!("{why:?}")) {
-                Some((_, all)) => all.push(*from),
+            let is_alike = |other: &NotOffered| match (silent(other), silent(why)) {
+                (Some((one, _)), Some((other, _))) => one == other,
+                _ => format!("{other:?}") == format!("{why:?}"),
+            };
+            match reasons.iter_mut().find(|(other, _)| is_alike(other)) {
+                Some((other, all)) => {
+                    all.push(*from);
+                    if let (Some((lacking, one)), Some((_, other_span))) = (silent(other), silent(why)) {
+                        let over = (one.0.min(other_span.0), one.1.max(other_span.1));
+                        let lacking = Lacking::Members(lacking);
+                        *other = NotOffered::Pool(LeftOut::NotBorneOut { lacking, over });
+                    }
+                }
                 None => reasons.push((why.clone(), vec![*from])),
             }
         }
         reasons.sort_by_key(|(why, from)| std::cmp::Reverse((why.tests_passed(), from.len())));
-        let from = reasons.iter().flat_map(|(_, from)| from.iter().copied()).collect();
-        (!reasons.is_empty()).then_some((from, End::LeftOut(reasons)))
+        let all = reasons.iter().flat_map(|(_, from)| from.iter().copied()).collect();
+        let since = |from: &[KeyHypothesisId]| {
+            let held: Vec<KeyHypothesisId> =
+                from.iter().filter_map(|&from| at_moment(self.heard, from)).collect();
+            let begun = self.keys.beginnings(&held).into_iter().map(|id| self.keys.slice_of(id));
+            begun.min().unwrap_or(self.heard.now())
+        };
+        let left_out = |(why, from): (NotOffered, Vec<KeyHypothesisId>)| {
+            let since = since(&from);
+            LeftOutFrom { why, from, since }
+        };
+        let reasons: Vec<LeftOutFrom> = reasons.into_iter().map(left_out).collect();
+        (!reasons.is_empty()).then_some((all, End::LeftOut(reasons)))
+    }
+
+    /// The chord by which the music turns to the key of a common chord offered in it, on a way from the interpretation that
+    /// `Given::why` tells of.
+    fn turns_by(&self, given: &Given) -> Option<TurnsBy> {
+        let is_common = |why: &LetIn| matches!(why, LetIn::Answer { question: Question::CommonChord, .. });
+        let mut from = given.from().iter().filter(|(_, why)| is_common(why));
+        is_common(&given.why()).then_some(())?;
+        from.find_map(|(holder, why)| {
+            let LetIn::Answer { reading, .. } = why else { return None };
+            turns_by(self.heard, self.pool.as_deref()?, (*holder, reading), given.label().key)
+        })
     }
 
     /// The account of a reading that the interpretations `from` give the moment.
@@ -299,6 +359,7 @@ impl<'a> ChordAccounts<'a> {
                         hypotheses: vec![id],
                         by: vec![],
                         opens: vec![],
+                        in_place_of: vec![],
                         named,
                     });
                 }
@@ -334,6 +395,16 @@ impl<'a> ChordAccounts<'a> {
                     None => beginning.opens.push((why, 1)),
                 }
             }
+        }
+        let reheard = beginning.opens.iter().any(|(by, _)| by.opens.before == GivesWay::Reheard);
+        if reheard {
+            let dropped = again.heard.dropped();
+            let gave_way = |dropped: &&Dropped| {
+                dropped.start < beginning.at
+                    && before.contains(&dropped.parent)
+                    && matches!(dropped.why, DropReason::Chord(_))
+            };
+            beginning.in_place_of = self.loss(beginning.at, dropped.iter().filter(gave_way)).dropped;
         }
         let (rules, slices) = (self.search.0, self.keys.slices());
         beginning.by = rules.chord.suggested_by(slices, beginning.at, beginning.reading.chord());
