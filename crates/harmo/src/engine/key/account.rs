@@ -190,6 +190,14 @@ struct Way {
     heard: Arc<HeardAgain>,
 }
 
+/// Where the local key in a place turned to the mode it is held in there.
+enum Turning {
+    /// At the slice of the place.
+    Here(KeyTurn),
+    /// Before it, if at all, on the way to these places.
+    Before(Vec<Held>),
+}
+
 /// All that the keys after a slice follow from, besides the notes.
 type MadeOf = (KeysNow, u32, Chord, Tpc, u8);
 /// The steps heard again at one slice, each once for all the hypotheses that it is the same for.
@@ -282,35 +290,71 @@ impl<'a> KeyAccounts<'a> {
     }
 
     /// Returns the latest chord at which the local key in some places turned to the mode it is held in there, on the ways back
-    /// to the event given, one of their latest.
-    fn turned(&self, mut places: Vec<Held>, event: &KeyEvent) -> Result<Option<KeyTurn>, Differs> {
-        while let Some(at) = places.iter().map(|&(id, _)| self.slice_of(id)).max() {
-            places.sort_unstable_by_key(|&(id, place)| (id.0, place));
-            places.dedup();
-            let (now, mut before): (Vec<Held>, Vec<Held>) =
-                places.into_iter().partition(|&(id, _)| self.slice_of(id) == at);
+    /// to the event given, one of their latest. What is found for each place is kept, so that each way is followed once.
+    fn turned(&self, places: Vec<Held>, event: &KeyEvent) -> Result<Option<KeyTurn>, Differs> {
+        let mut found = self.found.lock().unwrap_or_else(PoisonError::into_inner);
+        let event = found.number_of(event);
+        let mut followed: Vec<(Held, Turning)> = Vec::new();
+        let mut now = places.clone();
+        while let Some(at) = now.iter().map(|&(id, _)| self.slice_of(id)).max() {
+            now.sort_unstable_by_key(|&(id, place)| (id.0, place));
+            now.dedup();
+            let (of_slice, mut before): (Vec<Held>, Vec<Held>) =
+                now.into_iter().partition(|&(id, _)| self.slice_of(id) == at);
             let mut steps = Steps::default();
-            for (id, place) in now {
-                let Place::Local(to, stage) = place else { continue };
-                for way in &self.ways(id, &mut steps)? {
-                    let turn = Some(KeyTurn { at, to, heard: way.chord });
-                    for from in self.local_by(way, at, (to, stage)) {
-                        match from {
-                            From::By(found) if found == *event => return Ok(turn),
-                            From::Before(held) if self.latest(&[held])?.events.contains(event) => {
-                                if matches!(held.1, Place::Local(key, _) if key.mode != to.mode) {
-                                    return Ok(turn);
-                                }
-                                before.push(held);
-                            }
-                            _ => {}
+            for held in of_slice {
+                if found.turn_of(held, event).is_some() {
+                    continue;
+                }
+                let turning = self.turning(held, event, (&mut steps, &mut found))?;
+                if let Turning::Before(places) = &turning {
+                    before.extend(places);
+                }
+                followed.push((held, turning));
+            }
+            now = before;
+        }
+        for (held, turning) in followed.into_iter().rev() {
+            let turn = match turning {
+                Turning::Here(turn) => Some((turn, held)),
+                Turning::Before(places) => found.last_turn(&places, event),
+            };
+            found.keep_turn(held, event, turn);
+        }
+        Ok(found.last_turn(&places, event).map(|(turn, _)| turn))
+    }
+
+    /// Returns whether the local key in a place turned to its mode at the place's own slice, on a way back to the event of the
+    /// number given, or the places before it from which such ways come.
+    fn turning(
+        &self,
+        (id, place): Held,
+        event: u32,
+        (steps, found): (&mut Steps, &mut Found),
+    ) -> Result<Turning, Differs> {
+        let mut before = Vec::new();
+        let Place::Local(to, stage) = place else { return Ok(Turning::Before(before)) };
+        let at = self.slice_of(id);
+        for way in &self.ways(id, steps)? {
+            let turn = KeyTurn { at, to, heard: way.chord };
+            for from in self.local_by(way, at, (to, stage)) {
+                match from {
+                    From::By(heard) if found.number_of(&heard) == event => return Ok(Turning::Here(turn)),
+                    From::Before(held) => {
+                        self.find(&[held], found)?;
+                        if !found.came_by(held, event) {
+                            continue;
                         }
+                        if matches!(held.1, Place::Local(key, _) if key.mode != to.mode) {
+                            return Ok(Turning::Here(turn));
+                        }
+                        before.push(held);
                     }
+                    _ => {}
                 }
             }
-            places = before;
         }
-        Ok(None)
+        Ok(Turning::Before(before))
     }
 
     /// Returns the hypotheses with which the last chord of those given began, on every way to them.

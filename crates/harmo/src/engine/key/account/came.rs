@@ -1,6 +1,6 @@
 //! How the places of keys came to be held, found once for each and shared where it is the same.
 
-use super::{By, Confirmation, From, Held, KeyEvent, Latest};
+use super::{By, Confirmation, From, Held, KeyEvent, KeyTurn, Latest};
 use crate::engine::fast_hash::FastHashMap;
 use std::hash::Hash;
 use std::sync::Arc;
@@ -90,11 +90,39 @@ pub(super) struct Found {
     events: Shared<KeyEvent>,
     came: Shared<Came>,
     of: FastHashMap<Held, u32>,
+    /// The latest turn of the local key in a place to its mode, on the ways back to an event, given by its number.
+    turns: FastHashMap<(Held, u32), Option<Turn>>,
 }
+
+/// A turn of a local key, with the place at which it was found.
+type Turn = (KeyTurn, Held);
 
 impl Found {
     pub(super) fn has(&self, held: &Held) -> bool {
         self.of.contains_key(held)
+    }
+
+    pub(super) fn number_of(&mut self, event: &KeyEvent) -> u32 {
+        self.events.numbers.get(event).copied().unwrap_or_else(|| self.events.number(event.clone()))
+    }
+
+    /// Whether an event, given by its number, is one of the latest by which a place already found came to be held.
+    pub(super) fn came_by(&self, held: Held, event: u32) -> bool {
+        matches!(self.came.get(self.of[&held]), Came::By(by) if by.events.contains(&event))
+    }
+
+    pub(super) fn turn_of(&self, held: Held, event: u32) -> Option<Option<Turn>> {
+        self.turns.get(&(held, event)).copied()
+    }
+
+    pub(super) fn keep_turn(&mut self, held: Held, event: u32, turn: Option<Turn>) {
+        self.turns.insert((held, event), turn);
+    }
+
+    /// The latest of the turns kept for several places, and of those at one slice the one found at the first place.
+    pub(super) fn last_turn(&self, places: &[Held], event: u32) -> Option<Turn> {
+        let turns = places.iter().filter_map(|&held| self.turn_of(held, event)?);
+        turns.min_by_key(|(turn, (id, place))| (std::cmp::Reverse(turn.at), id.0, *place))
     }
 
     pub(super) fn keep(&mut self, held: Held, came: Came) {
