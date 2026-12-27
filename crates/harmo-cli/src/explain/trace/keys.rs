@@ -75,8 +75,10 @@ struct Ways<'a> {
     told: &'a KeyEvent,
     /// The other chords in which the same event was heard, by the same notes.
     other_chords: Vec<Chord>,
-    /// Whether another event was heard at the same place, or the key stood so before on another way.
+    /// Whether another event brought the key to stand so at the same place, by other notes or beside another key.
     has_others: bool,
+    /// Whether on another way the key stood so before the event.
+    stood_before: bool,
 }
 
 impl<'a> Ways<'a> {
@@ -95,9 +97,10 @@ impl<'a> Ways<'a> {
                 other_chords.push(heard.chord);
             }
         }
-        let stood_before = standings.iter().any(|standing| standing.latest.stood_before);
-        let has_others = stood_before || events().any(|event| !is_same(&event));
-        Some(Ways { told, other_chords, has_others })
+        let has_others = events().any(|event| event.at == told.at && !is_same(&event));
+        let stood_before = standings.iter().any(|standing| standing.latest.stood_before)
+            || events().any(|event| event.at < told.at);
+        Some(Ways { told, other_chords, has_others, stood_before })
     }
 
     /// Says in which other chords the event was heard, and that the key was in play before on other ways: "; other
@@ -115,6 +118,9 @@ impl<'a> Ways<'a> {
             said.push(format!("others hear {} there", words::listed_or(&names)));
         }
         if self.has_others {
+            said.push("some come to the key there in another way".to_string());
+        }
+        if self.stood_before {
             said.push(match self.told.by {
                 By::Sign(..) => "some had the key in play already".to_string(),
                 _ => "some held the key already".to_string(),
