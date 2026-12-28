@@ -11,6 +11,7 @@ pub mod key_signs;
 pub mod layer_offers;
 pub mod nonchord_tones;
 pub mod slices_again;
+pub mod stretches;
 pub mod texture;
 
 use crate::args::Args;

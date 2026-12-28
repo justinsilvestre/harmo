@@ -18,6 +18,7 @@ mod chords;
 mod closes;
 pub mod cost;
 pub mod least_cost;
+pub mod look_back;
 mod resolution;
 mod six_fours;
 mod spans;
@@ -1602,6 +1603,8 @@ pub struct KeyFits {
     chords: Vec<HeardChord>,
     /// The pitch class of the tonic whose minor tonic triad sounds at the moment with the third raised, if any.
     raised: Option<u8>,
+    /// The keys of the cadences to which the moment leads (`look_back`).
+    pub cadence_ahead: Vec<look_back::LookBack>,
 }
 
 impl KeyFits {
@@ -1619,7 +1622,14 @@ impl KeyFits {
 
     /// The fits given the slices heard and their segments, the moment's slice being `now` and the last of its phrase `end`.
     fn at(slices: &[Slice], heard: &SegmentsHeard, (now, end): (usize, usize)) -> KeyFits {
-        let SegmentsHeard { chords, firsts, segments, likelihoods } = heard;
+        let mut keys = KeyFits::before_look_back(slices, heard, (now, end));
+        keys.cadence_ahead = look_back::stretches(slices, heard, now);
+        keys
+    }
+
+    /// `at`, before the listener goes back from the cadences heard after the moment (`look_back`).
+    fn before_look_back(slices: &[Slice], heard: &SegmentsHeard, (now, end): (usize, usize)) -> KeyFits {
+        let SegmentsHeard { chords, firsts, segments, likelihoods, .. } = heard;
         let at = firsts.partition_point(|first| *first <= now) - 1;
         let mut keys = KeyFits::at_segment(segments, likelihoods, at);
         if keys.chords.is_empty() {
@@ -1651,14 +1661,23 @@ impl KeyFits {
             segments: (at + 1, segments.len()),
             chords: segments[at].chords.clone(),
             raised: None,
+            cadence_ahead: Vec::new(),
         }
     }
 
     /// Which of two keys comes first: the likelier, but a key into which the music is resolving, or else in which it last
     /// closed, just before the key it displaces.
     fn compare(&self, a: usize, b: usize) -> std::cmp::Ordering {
+        let reopened = self.is_reopened_in(b).cmp(&self.is_reopened_in(a));
+        if reopened.is_ne() {
+            return reopened;
+        }
         let (a, b) = (self.place(a), self.place(b));
         b.0.total_cmp(&a.0).then((a.1, a.2).cmp(&(b.1, b.2)))
+    }
+
+    fn is_reopened_in(&self, key: usize) -> bool {
+        self.cadence_ahead.iter().any(|stretch| stretch.key == key)
     }
 
     /// Where a key comes: at the place of the key it displaces, whose fit this gives, and there before it.
@@ -1673,9 +1692,23 @@ impl KeyFits {
     /// short by more than one change of key is one that the music goes to and comes back from. Hearing the moment in it asks the
     /// listener to accept the change into it, and the change back, which comes later, isn't counted.
     fn shortfall(&self, key: usize) -> f64 {
+        if self.is_reopened_in(key) {
+            return 0.0;
+        }
         let short = self.fits.iter().copied().fold(f64::NEG_INFINITY, f64::max) - self.place(key).0;
         let change = -KeyTerms::change();
         if short > change { (short - change).max(change) } else { short }
+    }
+
+    /// For each key, how much less likely it makes the music heard than the likeliest key does, before anything is waived.
+    pub fn short_of_first(&self) -> [f64; KEYS] {
+        let best = self.fits.iter().copied().fold(f64::NEG_INFINITY, f64::max);
+        self.fits.map(|fit| best - fit)
+    }
+
+    /// The keys against which nothing speaks (`shortfall`), as a bit set.
+    fn level_with_first(&self) -> u32 {
+        (0..KEYS).filter(|&key| self.shortfall(key) == 0.0).fold(0, |set, key| set | 1 << key)
     }
 
     /// The key that comes before every other (`compare`).
@@ -1714,18 +1747,27 @@ impl KeyFits {
 /// the piece share one.
 pub struct SegmentsHeard {
     chords: Vec<HeardChord>,
+    /// The same with a triad and its seventh chord told apart.
+    apart: Vec<HeardChord>,
     /// The first slice of each segment.
     firsts: Vec<usize>,
     segments: Vec<Segment>,
     likelihoods: Likelihoods,
+    /// By chord, the stretch that leads to it as the tonic of a cadence, found once it is asked for.
+    looked_back: Vec<std::sync::OnceLock<Option<look_back::LookBack>>>,
+    /// By chord, the key that comes first where it begins, before the listener goes back.
+    first_keys: Vec<std::sync::OnceLock<u32>>,
 }
 
 impl SegmentsHeard {
     fn of(slices: &[Slice]) -> SegmentsHeard {
         let chords = chords::heard(slices);
+        let apart = chords::heard_apart(slices);
         let (firsts, segments): (Vec<usize>, Vec<Segment>) = segments_of(slices, &chords).into_iter().unzip();
         let likelihoods = Likelihoods::of(&segments);
-        SegmentsHeard { chords, firsts, segments, likelihoods }
+        let first_keys = apart.iter().map(|_| std::sync::OnceLock::new()).collect();
+        let looked_back = apart.iter().map(|_| std::sync::OnceLock::new()).collect();
+        SegmentsHeard { chords, apart, firsts, segments, likelihoods, looked_back, first_keys }
     }
 }
 

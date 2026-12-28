@@ -39,5 +39,6 @@ pub mod settings;
 pub mod shared_reading;
 pub mod slice_offers;
 pub mod stability;
+pub mod stretch_probe;
 pub mod surface;
 pub mod sweep;
