@@ -166,8 +166,8 @@ fn a_key_is_said_to_have_stood_already_only_where_an_interpretation_came_to_it_e
             let events = || standings.iter().flat_map(|standing| standing.latest.events.iter().map(|e| e.at));
             let is_earlier = standings.iter().any(|standing| standing.latest.stood_before)
                 || events().min() < events().max();
-            let says_so = told.to_lowercase().contains("in some the key was possible before")
-                || told.to_lowercase().contains("in some it was the key before");
+            let says_so = told.to_lowercase().contains("for others the key was possible before")
+                || told.to_lowercase().contains("for others it was the key before");
             assert!(is_earlier || !says_so, "{fixture} at slice {at}: {told}");
             said[usize::from(says_so)] += 1;
         }

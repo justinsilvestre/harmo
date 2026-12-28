@@ -16,6 +16,7 @@ use harmo::rules::chord::condition::unresolved::{NoKind, NoteOutside};
 use harmo::rules::chord::proposal::Unproposed;
 use harmo::rules::grounds::{ChordHeld, HeardNote, NoteInLine};
 use harmo::theory::chord::Chord;
+use harmo::theory::key::Key;
 use harmo::theory::label::Label;
 
 /// Why the notes suggest a chord: the notes by which each rule does, with the rule's id.
@@ -226,18 +227,25 @@ pub fn dropped(
     music: Music,
 ) -> Told {
     let condition = c::of_dropped(why);
+    // At the opening a chord may be named in another key than the one the interpretation began with.
+    let as_named = |held: Key| match held == reading.key {
+        true => String::new(),
+        false => format!(", though it named this chord in {}", words::key(reading.key)),
+    };
     match why {
         DropReason::Chord(by) => ruled((by, reading, start, change), at, condition, music),
         DropReason::Opening(OutOfOpening::OutsideScale(note, held)) => {
             let name = pitch_against(note.tpc(), held);
+            let named = as_named(held);
             let held = words::key(held);
             let says = format!(
-                "the interpretation takes the key to be {held}, which nothing has settled yet, and {name}, sounding here, lies \
-                 outside that key"
+                "this interpretation began with {held} as its key, and nothing has settled that yet. {name}, sounding here, lies outside \
+                 {held}, so the interpretation ends{named}"
             );
             Told::new(format!("{name} is outside {held}"), says, condition).naming([note], music)
         }
         DropReason::Opening(OutOfOpening::SettledElsewhere(settled, held)) => {
+            let settled_from = held;
             let (now, held) = (words::key(settled.key), words::key(held));
             let sign = match settled.with {
                 SettledWith::Sign { chord, .. } => format!(
@@ -250,7 +258,10 @@ pub fn dropped(
             };
             Told::new(
                 "another key is confirmed",
-                format!("{sign}. The interpretation took the key to be {held}, so it ends"),
+                format!(
+                    "{sign}. This interpretation had begun with {held} as its key, so it ends{}",
+                    as_named(settled_from)
+                ),
                 condition,
             )
         }
@@ -299,11 +310,11 @@ fn ruled(
         }
         RuledBy::NoKind(note) => {
             let name = pitch(note.line.note.tpc());
-            told(format!("{name} does not fit it"), outside(note, music))
+            told(format!("{name} does not fit it"), outside(note, &this, music))
         }
         RuledBy::UnansweredAnticipation(note) => {
             let name = pitch(note.line.note.tpc());
-            told(format!("{name} anticipates no chord"), outside(note, music))
+            told(format!("{name} anticipates no chord"), outside(note, &this, music))
         }
         RuledBy::ChangeByLeap(change) => states_another(format!(
             "{}. The bass comes there by leap{}, so that chord is no passing or neighbor chord within {this}",
@@ -318,7 +329,17 @@ fn ruled(
             let away = match change.away {
                 Away::Stated(other) => {
                     let names: Vec<String> = other.notes.iter().map(|note| pitch(note.tpc())).collect();
-                    format!("{} sound there instead", listed(&names))
+                    let is_member =
+                        |note: HeardNote| reading.chord().member_index_enharmonic(note.tpc()).is_some();
+                    // The notes of a seventh chord without its root state another chord.
+                    match other.notes.iter().all(is_member) {
+                        true => format!(
+                            "{} sound there without its root, {}",
+                            listed(&names),
+                            pitch(reading.chord().root)
+                        ),
+                        false => format!("{} sound there instead", listed(&names)),
+                    }
                 }
                 Away::Lingers(note) => {
                     format!(
@@ -333,6 +354,14 @@ fn ruled(
                     stated(&other, music)
                 });
             let which = before.map_or("the other chord".to_string(), |other| words::chord(other.chord));
+            if change.change.from_start {
+                return states_another(format!(
+                    "{other}, just where {this} would begin. When the bass moves on, to {} at {}, {this} has still not been heard \
+                     without that chord: {away}. So it never arrives over its bass",
+                    pitch(change.bass.tpc()),
+                    music.place(change.bass.slice())
+                ));
+            }
             states_another(format!(
                 "{other}. When the bass moves on, to {} at {}, {this} has not come back: {away}. So {which} is no passing or neighbor \
                  chord within it",
@@ -349,7 +378,7 @@ fn stated(other: &ChordStated, music: Music) -> String {
 }
 
 /// Tells of a note outside a chord by how its line moves, and why that fits no kind of nonchord tone.
-fn outside(NoteOutside { line, why, began_in, .. }: NoteOutside, music: Music) -> String {
+fn outside(NoteOutside { line, why, began_in, .. }: NoteOutside, this: &str, music: Music) -> String {
     // The rule may find it held on as the chord begins.
     let (slice, note) = (struck_at(music, line.note).0, line.note.note(music.slices));
     let comes = line.before.map_or("begins after a rest in its own voice".to_string(), |before| {
@@ -358,8 +387,12 @@ fn outside(NoteOutside { line, why, began_in, .. }: NoteOutside, music: Music) -
     let why = match why {
         NoKind::Leaving => {
             format!(
-                "lies outside it. The note {comes} and {}, as no nonchord tone does",
-                goes_on(line, music)
+                "lies outside it. The note {comes} and {}. No kind of nonchord tone that harmo knows does both{}",
+                goes_on(line, music),
+                match line.before.is_none() && line.next.is_some_and(|next| next.tpc() == line.note.tpc()) {
+                    true => ", since it takes an anticipation to be reached from another note",
+                    false => "",
+                }
             )
         }
         NoKind::StopsAtRest => {
@@ -374,8 +407,9 @@ fn outside(NoteOutside { line, why, began_in, .. }: NoteOutside, music: Music) -
                 format!(", to {} at {}", pitch(next.tpc()), music.place(next.slice()))
             });
             format!(
-                "lies outside it. A leap leads to that note and another away from it, so it could only anticipate the next chord. \
-                 So once the voice has moved on{to}, this chord cannot go on"
+                "lies outside it. A leap leads to that note and another away from it, so the only nonchord tone it can be is \
+                 a note of the next chord that comes early. Then the next chord must have come by the time the voice moves on{to}, and \
+                 {this} cannot last beyond that"
             )
         }
         NoKind::PedalLeft => format!(

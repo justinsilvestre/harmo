@@ -151,18 +151,23 @@ impl Moment<'_, '_> {
                 What::OnBeat { notes, .. } => {
                     ("TooCostly, no member", !notes.is_empty() && !notes.iter().any(is_outside))
                 }
-                What::OverSpan { span, outside, missing, fewest, best, .. } => {
+                What::OverSpan { span, left, best, .. } => {
                     let now = self.now;
                     let count =
                         |slices: &[Slice]| unexplained_over(span, label, (&slices[..=self.last], now));
-                    let alone = count(self.only.hears(outside.iter().copied()).slices());
+                    let alone = count(self.only.hears(left.outside.iter().copied()).slices());
                     let whole = count(self.only.all);
                     let mut with = self.only.all.to_vec();
-                    missing.iter().for_each(|&member| add(&mut with[now], member, false));
-                    let stands = alone == outside.len() + chord.members().count()
-                        && count(&with) + missing.len() == whole
-                        && (*fewest == 0
-                            || unexplained_over(span, best, (&self.only.all[..=self.last], now)) >= *fewest);
+                    left.missing.iter().for_each(|&member| add(&mut with[now], member, false));
+                    let is_best = best.as_ref().is_none_or(|(best, its)| {
+                        its.count() < left.count() && {
+                            let chord = best.chord();
+                            its.outside.iter().all(|note| chord.member_index_enharmonic(note.tpc()).is_none())
+                        }
+                    });
+                    let stands = alone == left.outside.len() + chord.members().count()
+                        && count(&with) + left.missing.len() == whole
+                        && is_best;
                     ("TooCostly, over a span", stands)
                 }
                 What::Key { likeliest, .. } => ("TooCostly, key", *likeliest != label.key),

@@ -18,7 +18,12 @@ pub fn begun(reading: &Label, begun: &[Beginning], music: Music) -> Vec<String> 
     let (told, others) = begun.split_at(begun.len().min(PLACES_TOLD));
     let line = |(i, beginning): (usize, &Beginning)| {
         let line = began(reading, beginning, music);
+        let names_alike = |other: &Beginning| other.reading.chord() == beginning.reading.chord();
+        let is_same_chord = i.checked_sub(1).is_none_or(|before| names_alike(&told[before]));
         match i.checked_sub(1).map(|before| told[before].at == beginning.at) {
+            Some(true) if !is_same_chord => {
+                format!("In other interpretations another chord begins there: at {line}")
+            }
             None => format!("At {line}"),
             Some(true) => format!("In other interpretations it begins there under another name: at {line}"),
             Some(false) => format!("In other interpretations the chord begins at another place: at {line}"),
@@ -40,6 +45,9 @@ fn began(reading: &Label, beginning: &Beginning, music: Music) -> String {
         (first.key, first.tonicized, first.chord()) == (reading.key, reading.tonicized, reading.chord());
     let renamed = match is_same {
         true => String::new(),
+        false if first.chord() != reading.chord() => {
+            format!(", as {}, from which this reading is taken", words::reading(first))
+        }
         false => format!(", named {} at first", words::reading(first)),
     };
     let why = suggested(&beginning.by, music).cited();

@@ -168,7 +168,7 @@ Each rule that rules a chord out, keeps a reading from opening, suggests a chord
 - **A sign of a key** is reported with the notes it was found by. Where no sign points to a key, the reason is what the search for one missed: the note of the chord that is silent, or that the chord is none of the signs. Both are kept by the search for each new reading (`OpensAfter::signs`), and the account reads them there. The search takes about 2–3% longer than when it returned the sign alone and the account made the tests a second time.
 - **A key that a chord can't enter** (`KeptOut::NotAdmitted`) is told with the notes of the chord outside its scale.
 - **A key that isn't in force** (`LeftOut::KeyNotInPlay`) is told with the tonics of the keys that are, on every way the chord goes on, and the stretch over which they were looked for. The rule compares tonics only, so the mode isn't named.
-- **A reading that costs too much** (`NotOffered::TooCostly`) is told with the cheapest reading and all that each of the two costs, item by item, with the notes. What it leaves unexplained over a stretch is told with that stretch and with the chord that does best there, and its distance from the tonic with what makes it: whether its chord holds the leading tone, is applied to another chord or has a note outside the key (`Distance`). The amounts add up to the difference that decided. What counts on the beat comes from the list that puts the readings in order, but the two totals differ: the order prices a note that steps on, the notes round the moment and the key otherwise ([listener-state.md](listener-state.md), "The readings too costly to offer"). So the order's amounts can't stand in the reason.
+- **A reading that costs too much** (`NotOffered::TooCostly`) is told with the cheapest reading and all that each of the two costs, item by item, with the notes. What it leaves unexplained over a stretch is told with that stretch, and with the chord that does best there and what that one leaves, so that a reader can count the notes again. A note of the beat that counts as the member it moves to is named with it (`LeftOver`). Where the cheapest reading's key isn't counted against it, the reason is told (`KeyCost::waived`). Its distance from the tonic is told with what makes it: whether its chord holds the leading tone, is applied to another chord or has a note outside the key (`Distance`). The amounts add up to the difference that decided. What counts on the beat comes from the list that puts the readings in order, but the two totals differ: the order prices a note that steps on, the notes round the moment and the key otherwise ([listener-state.md](listener-state.md), "The readings too costly to offer"). So the order's amounts can't stand in the reason.
 - **A key left behind** (`NotOffered::LeftBehind`) is told with the cadence after which it was left, and the dominant and tonic that then followed in the cadence's key. They are found again from what was remembered after each slice, only where they are told. The dominant of the cadence is the one that most interpretations hold.
 
 - **A chord named in another key before it ends** has an end of its own (`End::NamedAs`), with the readings that it is then given as. It isn't the same as a chord heard over another bass (`End::GivenAs`).
@@ -212,7 +212,13 @@ Blind judges read 699 statements at 24 moments and marked 33 as untrue and 53 as
 - **Only what bears on the reading.** Voices that move to notes outside the chord suggested were told as a reason for it.
 - **Why a reading in a key may stand at all.** Where the key is held in none of some interpretations, the trace says why each of them still names the chord in it.
 
-The corrected forms haven't been judged again.
+**A third sample** of 1,478 statements had 14 marked as untrue, besides one form that was repeated 20 times in one piece, and 50 as unclear. Three lessons came from it:
+
+- **An event on some ways only must be told so.** The account tells the latest event by which a key came in. Where the key stood already on other ways, the trace now says first that only some interpretations came to it so.
+- **The order and the refusal go by different sums.** `least_cost` prices every reading alike to put the list in order: the notes round the moment on average, and the chord's distance from the tonic of the key that suits the music best. `cost` decides what is offered, and takes for each reading the stretch, the music for the key and the key's own tonic that suit it best. So the reading that is cheapest to offer need not stand first. The trace says that the list goes by another count.
+- **A rule that goes by the spelling must say so.** G♯–B–D♯ isn't taken as A♭–C♭–E♭, so it is named in no key with flats.
+
+The forms corrected since haven't been judged again.
 
 **Some statements are true of the engine and still odd to a musician.** They are faults of its rules, to be mended there:
 
@@ -223,6 +229,9 @@ The corrected forms haven't been judged again.
 - Where no interpretation names its chord in a key that it holds possible, a reading in any key they name is let through.
 - Two notes are taken for an augmented triad, or for a diminished one, though the fifth that would tell it from the plain triad is silent (`sounding::state`). E♭ and G alone so make C minor's E♭ augmented triad, for which F minor is given up.
 - An octave doubling of the bass counts as an upper voice that may move by step.
+- A note reached and left by leap is taken for a note of the next chord that comes early, but whether the next chord has that note isn't asked.
+- An upbeat after a rest that is struck again on the next beat is no kind of nonchord tone, since an anticipation must be reached from another note.
+- The notes of an applied chord are looked for up to a half note ahead, though another chord may have begun by then.
 
 ## Explaining every moment of a piece
 

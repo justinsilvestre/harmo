@@ -12,7 +12,7 @@
 use super::against::{Against, Reason as AgainstBy};
 pub use super::chords::Distance;
 use super::chords::{self, STEP};
-use super::spans::{Judged, Spans};
+use super::spans::{Judged, Span, Spans};
 use super::{KEYS, KeyFits, KeyTerms, Moment, Standing, chord_tones, chord_window, key_index};
 use crate::engine::decision::{Decided, Reason, fails};
 use crate::engine::rule::Citation;
@@ -131,6 +131,8 @@ pub struct KeyCost {
     pub likeliest: Key,
     /// The music over which it suits the key better to be compared.
     pub over: Stretch,
+    /// Why the key counts nothing against the reading, though it suits the music less well (`name_in_open_keys`).
+    pub waived: Option<StaysOpen>,
 }
 
 /// The music over which keys are compared.
@@ -189,8 +191,9 @@ fn name_in_open_keys(keys: &KeyFits, labels: &[Label], costs: &mut [Cost]) {
         .collect();
     let passage = best_over_passage(keys, labels);
     for (label, cost) in labels.iter().zip(costs) {
-        let is_open = stays_open(keys, label, passage).is_some();
-        if is_open && cheapest.contains(&chords::identity(label.chord())) {
+        let open = stays_open(keys, label, passage);
+        if open.is_some() && cheapest.contains(&chords::identity(label.chord())) {
+            cost.key.waived = open.filter(|_| cost.key.amount > 0.0);
             cost.key.amount = 0.0;
         }
     }
@@ -266,8 +269,12 @@ fn key_costs(keys: &KeyFits, labels: &[Label]) -> Vec<KeyCost> {
     let cost = |key: usize| {
         let (over_passage, over_around) = (passage.1 - keys.fits[key], around.1 - keys.around[key]);
         match over_passage <= over_around {
-            true => KeyCost { amount: over_passage, likeliest: passage.0, over: Stretch::Passage },
-            false => KeyCost { amount: over_around, likeliest: around.0, over: Stretch::Around },
+            true => {
+                KeyCost { amount: over_passage, likeliest: passage.0, over: Stretch::Passage, waived: None }
+            }
+            false => {
+                KeyCost { amount: over_around, likeliest: around.0, over: Stretch::Around, waived: None }
+            }
         }
     };
     labels.iter().map(|label| cost(index(label))).collect()
@@ -344,6 +351,25 @@ pub struct CostsMore {
     pub against: Vec<Item>,
     /// What the cheapest costs, likewise.
     pub against_cheapest: Vec<Item>,
+    /// Why the cheapest one's key counts nothing against it, though it suits the music less well than another.
+    pub cheapest_waived: Option<StaysOpen>,
+}
+
+/// What a chord leaves unexplained over a stretch.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct LeftOver {
+    /// The notes outside it that sound as the stretch begins or are struck later, one of each pitch class for every slice.
+    pub outside: Vec<HeardNote>,
+    /// Its members that do not sound.
+    pub missing: Vec<Tpc>,
+    /// The notes of the beat that count as the member given, which they move on to.
+    pub stand_ins: Vec<(Tpc, Tpc)>,
+}
+
+impl LeftOver {
+    pub fn count(&self) -> usize {
+        self.outside.len() + self.missing.len()
+    }
 }
 
 /// One thing that a reading costs.
@@ -361,15 +387,8 @@ pub enum What {
     OnBeat { about: AgainstBy, notes: Vec<HeardNote>, missing: Vec<Tpc>, within: (usize, usize) },
     /// More notes left unexplained over a span than by the chord that leaves the fewest: the notes outside the chord, each time
     /// one is struck, and its members that do not sound. `within` gives the first and last slice of the span, and `best` the
-    /// reading whose chord leaves the fewest.
-    OverSpan {
-        span: &'static str,
-        within: (usize, usize),
-        outside: Vec<HeardNote>,
-        missing: Vec<Tpc>,
-        fewest: usize,
-        best: Label,
-    },
+    /// reading whose chord leaves the fewest, with those, unless it leaves none.
+    OverSpan { span: &'static str, within: (usize, usize), left: LeftOver, best: Option<(Label, LeftOver)> },
     /// A key less likely than the likeliest of the readings compared.
     Key { likeliest: Key, over: Stretch },
     /// How far the chord lies from the tonic of its key, in steps, and by what.
@@ -390,7 +409,9 @@ pub fn reasons<'d, T>(
     let against_cheapest = items(&cheapest, least);
     let reason = |((reading, cost), TooCostly { more }): &'d ((T, Cost), TooCostly)| {
         let against = items(&label(reading), cost);
-        (reading, CostsMore { more: *more, cheapest, against, against_cheapest: against_cheapest.clone() })
+        let against_cheapest = against_cheapest.clone();
+        let cheapest_waived = least.key.waived;
+        (reading, CostsMore { more: *more, cheapest, against, against_cheapest, cheapest_waived })
     };
     decided.left_out.iter().map(reason).collect()
 }
@@ -416,16 +437,24 @@ fn items((heard, moment): (&Heard, &Moment), label: &Label, cost: &Cost) -> Vec<
         }
     };
     let mut items: Vec<Item> = cost.on_beat.iter().map(on_beat).collect();
-    let judged = Judged::of(label, &chord_tones(&moment.notes, label));
+    let left_over = |label: &Label, span: &Span| {
+        let standing = chord_tones(&moment.notes, label);
+        let (outside, missing) = Judged::of(label, &standing).left_unexplained(span, label.chord(), slices);
+        let named = |name: &String| tpc_from_name(name);
+        let stand_ins = standing.stands_for.iter();
+        let stand_ins = stand_ins.filter_map(|by| Some((named(&by.note)?, named(&by.member)?))).collect();
+        LeftOver { outside, missing, stand_ins }
+    };
     if let Some(span) = moment.spans.iter().find(|span| span.name == cost.over_span.span) {
-        let (outside, missing) = judged.left_unexplained(span, chord, slices);
+        let left = left_over(label, span);
         let Unexplained { more, fewest, best, span: name } = cost.over_span;
-        debug_assert_eq!(outside.len() + missing.len(), more + fewest);
+        debug_assert_eq!(left.count(), more + fewest);
+        let best = (fewest > 0).then(|| (best, left_over(&best, span)));
         let within = span.within();
-        let what = What::OverSpan { span: name, within, outside, missing, fewest, best };
+        let what = What::OverSpan { span: name, within, left, best };
         items.push(Item { what, amount: NOTE.ln() * more as f64 });
     }
-    let KeyCost { amount, likeliest, over } = cost.key;
+    let KeyCost { amount, likeliest, over, .. } = cost.key;
     items.push(Item { what: What::Key { likeliest, over }, amount });
     let steps = What::Steps(cost.steps, chords::distance(label));
     items.push(Item { what: steps, amount: STEP.ln() * f64::from(cost.steps) });
@@ -497,7 +526,7 @@ mod tests {
         let on_beat = vec![Against::counted(AgainstBy::Outside, on_beat as f64, NOTE)];
         let best = reading(C, None, C_MAJOR);
         let over_span = Unexplained { more: over_span, fewest: 0, best, span: "beat" };
-        let key = KeyCost { amount: key, likeliest: best.key, over: Stretch::Passage };
+        let key = KeyCost { amount: key, likeliest: best.key, over: Stretch::Passage, waived: None };
         Cost { on_beat, over_span, key, steps }
     }
 
@@ -564,6 +593,10 @@ mod tests {
             reading(D, None, five),
             reading(C, None, ("C", Quality::Major)),
         ];
+        let mut whole: Vec<Cost> =
+            key_costs(&keys, &labels).into_iter().map(|key| Cost { key, ..cost(0, 0, 0.0, 0) }).collect();
+        name_in_open_keys(&keys, &labels, &mut whole);
+        assert_eq!((whole[0].key.waived, whole[1].key.waived), (None, Some(StaysOpen::MainKey)));
         let costs = key_costs_in(&keys, &labels);
         assert_eq!(costs[..2], [0.0, 0.0]);
         assert!(costs[2] > 0.0 && costs[3] > 0.0);

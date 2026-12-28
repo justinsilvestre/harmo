@@ -55,9 +55,7 @@ pub fn ending(account: &ChordAccount, at: usize, music: Music) -> Ending {
                 each.remove(0)
             );
             let more = each.iter().map(|why| {
-                format!(
-                    "Other interpretations give it too, and theirs is not offered for another reason: {why}."
-                )
+                format!("Other interpretations give it too, and theirs is not offered either: {why}.")
             });
             let more = more.chain(untold).collect();
             Ending { summary, more }

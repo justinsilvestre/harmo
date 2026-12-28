@@ -40,8 +40,8 @@ fn a_reading_left_out_is_told_with_what_left_it_out() {
         &told,
         &[
             "go on give the moment this reading, but it is not offered:",
-            "it has 10.7 points more against it than I in C major, the reading with the least",
-            "9.3 or more behind is not offered, which is as much as a change of key counts",
+            "in the count that decides what is offered, it has 10.7 points more against it than I in C major",
+            "From 9.3 points on, as much as a change of key counts, a reading is not offered.",
             "D minor suits the music just around the moment less well than F major (8.5)",
             "the C major triad is in D minor, but lacks the leading tone and so points to the tonic less than the dominant does (2.2)",
         ],
