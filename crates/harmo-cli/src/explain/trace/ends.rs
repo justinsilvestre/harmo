@@ -93,10 +93,8 @@ pub fn ending(account: &ChordAccount, at: usize, music: Music) -> Ending {
         End::Lost(loss) => {
             let mut each = lost(loss, at, music);
             let place = music.place(loss.at);
-            let untold = shorten(&mut each, |more| {
-                format!(
-                    "Other interpretations end at {place} for {more}, which concern other chords or keys."
-                )
+            let untold = shorten(&mut each, |_| {
+                format!("Still other interpretations end at {place}, because of other chords or keys.")
             });
             let mut each = each.into_iter();
             let first = each.next().unwrap_or_default();

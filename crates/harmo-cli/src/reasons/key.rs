@@ -18,7 +18,7 @@ pub fn let_in(why: KeyLetIn, of: &Label, by: (Option<&SignHeard>, Music)) -> Tol
     match why {
         KeyLetIn::FirstChord => Told::new(
             "first chord",
-            format!("{key}'s scale holds the notes of the first chord"),
+            format!("this is the first chord of the music, and {key}'s scale holds its notes"),
             c::OPENING_READING,
         ),
         KeyLetIn::Held => Told::new("yes", format!("{key} is the key held"), c::KEY_HELD),

@@ -168,7 +168,7 @@ pub fn gives_way(before: GivesWay, (ruled_out, at): (&[Lost], usize), music: Mus
             };
             let why = dropped(first.why, (&first.reading, Some(first.start), first.change), at, music);
             let says = format!(
-                "it replaces {}, which the notes rule out here. {}{others}",
+                "it replaces {}. That chord cannot go on here, whatever chord comes next. {}{others}",
                 chord_from(held(first), at.saturating_sub(1), music),
                 words::capitalized(&why.says)
             );
@@ -326,6 +326,12 @@ fn ruled(
             stated(&change.other, music)
         )),
         RuledBy::ChangeNotReturned(change) => {
+            // Its own notes may sound with one of the other chord, which the rule doesn't take for its return.
+            let is_partly_back = matches!(change.away, Away::Lingers(_))
+                && music.slices[change.bass.slice()]
+                    .notes
+                    .iter()
+                    .any(|note| reading.chord().member_index_enharmonic(note.tpc).is_some());
             let away = match change.away {
                 Away::Stated(other) => {
                     let names: Vec<String> = other.notes.iter().map(|note| pitch(note.tpc())).collect();
@@ -343,8 +349,9 @@ fn ruled(
                 }
                 Away::Lingers(note) => {
                     format!(
-                        "{} sounds there, a note of the other chord and not of this one",
-                        pitch(note.tpc())
+                        "{} sounds there{}, a note of the other chord and not of this one",
+                        pitch(note.tpc()),
+                        if is_partly_back { " with it" } else { "" }
                     )
                 }
                 Away::NothingReturns => "no note sounds there that only this chord has".to_string(),
@@ -353,17 +360,18 @@ fn ruled(
                 .map_or("the notes stated another chord while it went on".to_string(), |other| {
                     stated(&other, music)
                 });
+            let alone = if is_partly_back { " by itself" } else { "" };
             let which = before.map_or("the other chord".to_string(), |other| words::chord(other.chord));
             if change.change.from_start {
                 return states_another(format!(
-                    "{other}, just where {this} would begin. When the bass moves on, to {} at {}, {this} has still not been heard \
-                     without that chord: {away}. So it never arrives over its bass",
+                    "{other}, just where {this} would begin. The bass then moves on, to {} at {}, before {this} has been heard by \
+                     itself",
                     pitch(change.bass.tpc()),
                     music.place(change.bass.slice())
                 ));
             }
             states_another(format!(
-                "{other}. When the bass moves on, to {} at {}, {this} has not come back: {away}. So {which} is no passing or neighbor \
+                "{other}. When the bass moves on, to {} at {}, {this} has not come back{alone}: {away}. So {which} is no passing or neighbor \
                  chord within it",
                 pitch(change.bass.tpc()),
                 music.place(change.bass.slice())

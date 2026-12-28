@@ -248,11 +248,7 @@ pub fn not_offered(
                      there are on {}",
                     match *until == at {
                         true => format!("at {}", music.place(at)),
-                        false => format!(
-                            "anywhere from {} to {}, the stretch over which this is asked",
-                            music.place(at),
-                            music.place(*until)
-                        ),
+                        false => format!("anywhere from {} to {}", music.place(at), music.place(*until)),
                     },
                     listed(&in_play.iter().map(pitch).collect::<Vec<_>>())
                 ),
@@ -337,39 +333,40 @@ fn left_behind(LeftBehind { key, until, .. }: &LeftBehind, how: &HowLeft, music:
     )
 }
 
-/// Says how much more speaks against a reading than against the cheapest, and what it is, leaving out what speaks against both
-/// alike.
+/// Says how much more speaks against a reading than against the cheapest, and all that speaks against each.
 fn costs_more(costs: &CostsMore, reading: &Label, music: Music) -> String {
-    let CostsMore { more, cheapest, against, against_cheapest, cheapest_waived } = costs;
-    let list = |of: &[Item], others: &[Item], label: &Label| {
-        let of_these = |item: &&Item| !others.contains(item);
-        of.iter().filter(of_these).map(|item| speaks_against(item, label, music)).collect::<Vec<_>>()
+    let CostsMore { against, against_cheapest, cheapest_waived, cheapest, .. } = costs;
+    let list = |of: &[Item], label: &Label| match of {
+        [] => "nothing".to_string(),
+        of => of.iter().map(|item| speaks_against(item, label, music)).collect::<Vec<_>>().join("; "),
     };
-    let other = words::reading(cheapest);
+    // The points are told rounded, and so is their difference, so that a reader can add them up.
+    let points = |of: &[Item]| of.iter().map(|item| (item.amount * 10.0).round() / 10.0).sum::<f64>();
+    let (all, others) = (points(against), points(against_cheapest));
+    let (this, other) = (words::reading(reading), words::reading(cheapest));
+    let on_beat = against.iter().chain(against_cheapest).find_map(|item| match item.what {
+        What::OnBeat { within, .. } => Some(within),
+        _ => None,
+    });
     let is_spanned = |item: &Item| matches!(item.what, What::OverSpan { .. });
-    let twice = match against.iter().chain(against_cheapest).any(is_spanned) {
-        true => {
-            " Each chord is judged on the beat and again over the stretch that suits it best, from part of a beat to a bar, so a \
-             note may count in both. Over the stretch it counts each time it is struck, and once if it is held as the stretch begins."
-        }
-        false => "",
+    let twice = match (on_beat, against.iter().chain(against_cheapest).any(is_spanned)) {
+        (Some(within), true) => format!(
+            " A chord is judged {}, and again over the stretch that suits it best, from part of a beat to a bar, so a note may count \
+             in both. Over the stretch it counts each time it is struck, and once if it is held as the stretch begins.",
+            up_to(within, music)
+        ),
+        _ => String::new(),
     };
     let mut says = format!(
-        "in the count that decides what is offered, it has {more:.1} points more against it than {other}, which has the fewest. From \
-         {:.1} points on, as much as a change of key counts, a reading is not offered. (The order of the list goes by another count.) \
-         A note left unexplained counts {:.1}.{twice} Against {}: {}",
+        "in the count that decides what is offered, it has {all:.1} points against it, {:.1} more than {other}, which has the fewest. \
+         From {:.1} more on, as much as a change of key counts, a reading is not offered. (The order of the list goes by another \
+         count.) A note left unexplained counts {:.1}.{twice} Against {this}: {}. Against {other}: {}",
+        all - others,
         margin(),
         NOTE.ln(),
-        words::reading(reading),
-        list(against, against_cheapest, reading).join("; ")
+        list(against, reading),
+        list(against_cheapest, cheapest),
     );
-    let against_other = list(against_cheapest, against, cheapest);
-    if !against_other.is_empty() {
-        says += &format!(". Against {other}: {}", against_other.join("; "));
-    }
-    if against.iter().any(|item| against_cheapest.contains(item)) {
-        says += ". What counts against both alike is left out here";
-    }
     if let Some(open) = cheapest_waived.filter(|_| cheapest.key == reading.key) {
         let key = words::key(cheapest.key);
         let why = match open {
@@ -378,11 +375,19 @@ fn costs_more(costs: &CostsMore, reading: &Label, music: Music) -> String {
             StaysOpen::ParallelMajor => "it is the parallel major of the key that suits the music best",
         };
         says += &format!(
-            ". {key} does not count against {other}: {why}, and such a key stays possible for the chord with the fewest points against \
-             it"
+            ". {key} does not count against {other}, since {why}. Such a key counts only against other chords"
         );
     }
     says
+}
+
+/// Names a stretch up to where the music next changes, so that what comes within a beat after it is not taken for part of it:
+/// "from m. 11, beat 3 up to the second half of beat 3 in m. 11".
+fn up_to((from, to): (usize, usize), music: Music) -> String {
+    match to + 1 < music.slices.len() {
+        true => format!("from {} up to {}", music.place(from), music.place(to + 1)),
+        false => format!("from {} to the end", music.place(from)),
+    }
 }
 
 /// The notes named by one thing that speaks against a reading.
@@ -422,7 +427,7 @@ fn speaks_against(Item { what, amount }: &Item, reading: &Label, music: Music) -
                 _ => format!("{notes}, a note of its chord, only decorates another chord"),
             }
         }
-        What::OverSpan { span, within, left, best } => {
+        What::OverSpan { within, left, best, .. } => {
             let notes =
                 |count: usize| if count == 1 { "one note".to_string() } else { format!("{count} notes") };
             let total = match best {
@@ -440,13 +445,11 @@ fn speaks_against(Item { what, amount }: &Item, reading: &Label, music: Music) -
                     )
                 }
             };
-            let stretch = match (within.0 == within.1, *span) {
-                (true, _) => format!("{} alone", music.place(within.0)),
-                (false, "part of the beat") => format!("part of the beat, {}", music.stretch(*within)),
-                (false, "half bar") => format!("the half bar, {}", music.stretch(*within)),
-                (false, span) => format!("the whole {span}, {}", music.stretch(*within)),
-            };
-            format!("over the stretch that suits its chord best, {stretch}, {}{total}", left_over(left))
+            format!(
+                "over the stretch that suits its chord best, {}, {}{total}",
+                up_to(*within, music),
+                left_over(left)
+            )
         }
         What::Key { likeliest, over } => {
             let heard = match over {
@@ -487,7 +490,7 @@ fn left_over(LeftOver { outside, missing, stand_ins }: &LeftOver) -> String {
     }
     let mut counted: Vec<String> = Vec::new();
     for (note, member) in stand_ins {
-        let one = format!("on the beat, {} counts as the {} that it moves to", pitch(*note), pitch(*member));
+        let one = format!("{} counts as the {} that it moves to", pitch(*note), pitch(*member));
         if !counted.contains(&one) {
             counted.push(one);
         }

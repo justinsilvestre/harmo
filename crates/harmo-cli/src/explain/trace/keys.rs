@@ -151,7 +151,7 @@ fn stands_briefly(key: Key, standing: &KeyStanding, said: bool, (slice, music): 
             format!(" is the key, and {name} is let through for the same reason")
         }
         (None, NamedIn::NoneInPlay) => {
-            format!(" is the key, and {name} is let through only because {}", none_named(&place))
+            format!(" is the key, and {name} is let through only because {}", test_waived(&place))
         }
         (None, NamedIn::InPlayBefore) => {
             format!(
@@ -165,10 +165,10 @@ fn stands_briefly(key: Key, standing: &KeyStanding, said: bool, (slice, music): 
     Brief { before: String::new(), held, after: why }
 }
 
-/// Says that every chord heard at a place was named in a key that the music was not in: the rule goes by how they are written.
-fn none_named(place: &str) -> String {
+/// Says that a chord may be named in any key at a place: every chord there was named in a key that the music was not in before.
+fn test_waived(place: &str) -> String {
     format!(
-        "none of the chords heard at {place} could be named, as it is written, in a key that the music was in by then"
+        "no reading at all would be left at {place} if a chord had to be named, as it is written, in a key already possible before it"
     )
 }
 
@@ -209,7 +209,7 @@ impl<'a> Ways<'a> {
 
     /// Leads to the event told: only some interpretations came to the key by it, where on another way the key stood so before.
     fn led(&self) -> &'static str {
-        if self.stood_before { ". Some of them come to it in this way" } else { "" }
+        if self.stood_before || self.has_others { ". Some of them come to it in this way" } else { "" }
     }
 
     /// Says in which other chords the event was heard, and that the key was in play before on other ways: "Some
@@ -226,9 +226,7 @@ impl<'a> Ways<'a> {
             }
             said.push(format!("some interpretations hear {} there instead", words::listed_or(&names)));
         }
-        if self.has_others {
-            said.push("some come to the key at the same place by other notes".to_string());
-        }
+
         if self.stood_before {
             said.push(match self.told.by {
                 By::Sign(..) => "for others the key was possible before that".to_string(),
@@ -251,7 +249,8 @@ impl<'a> Ways<'a> {
             let note = pitch_against(third.note.tpc(), minor);
             let place = music.place(third.note.slice());
             format!(
-                ". {note}, the major third, had sounded at {place}, and neither the minor third nor the minor sixth came after it"
+                ". By then the last third to sound above {} was {note}, the major one, at {place}",
+                words::pitch(to.tonic)
             )
         });
         let when = match at == self.told.at {
@@ -311,7 +310,10 @@ fn opening_holds(key: Key, slice: usize, music: Music) -> String {
     let lies = format!("though {note} at {} lies outside its scale", music.place(outside.slice()));
     match opening_tonic(&music.slices[..=slice]) == Some(key) {
         true => format!("the music opened on its tonic, {lies}"),
-        false => format!("the notes would leave no key possible, and so rule none out, {lies}"),
+        false => format!(
+            "none of the keys thought possible holds every note heard, and so {note} at {}, outside its own scale, does not rule it out",
+            music.place(outside.slice())
+        ),
     }
 }
 
@@ -370,9 +372,8 @@ fn not_in_force(reading: &Label, standing: &KeyStanding, music: Music) -> (Strin
         }
         NamedIn::NoneInPlay => {
             let clause = format!(
-                "{held} is the key, and {name} is not possible beside it. A chord is normally named only in a key that the music \
-                 may be in. But {}, so other keys are let through",
-                none_named(&music.place(slice))
+                "{held} is the key, and {name} is not possible beside it. It is let through only because {}",
+                test_waived(&music.place(slice))
             );
             (clause, c::KEY_NOT_IN_PLAY)
         }
@@ -408,14 +409,14 @@ fn other_mode(
     let third = third_heard_last(key.tonic, music.slices, slice).filter(|_| taken_over);
     Some(match (third, standing.named.0) {
         (Some(third), _) => format!(
-            "the chord may be named in {name} too: of the two thirds above {}, that of {name}, {}, was the last to sound, at {}",
+            "the chord may be named in {name} too: the last third to sound above {} was {}, that of {name}, at {}",
             words::pitch(key.tonic),
             pitch_against(third.note.tpc(), in_force),
             music.place(third.note.slice())
         ),
         (None, NamedIn::NoneInPlay) if standing.names == key => format!(
             "the chord is named in {name}, not {other}. That is let through only because {}",
-            none_named(&music.place(standing.named.1))
+            test_waived(&music.place(standing.named.1))
         ),
         (None, NamedIn::InPlayBefore) if standing.names == key => {
             format!("the chord is named in {name}, since the key was in that mode until the chord began")
@@ -455,10 +456,9 @@ pub fn came(event: &KeyEvent, music: Music) -> (String, Condition) {
             };
             let settled = format!("{}{cadence}, which settles the key", follows(event, *dominant, music));
             match for_all {
-                true => format!(
-                    "{settled}. Once one interpretation hears it so, that is the key for every one whose key was still open, also where it \
-                     hears other chords there"
-                ),
+                true => {
+                    format!("{settled}. That holds also for interpretations that hear other chords there")
+                }
                 false => settled,
             }
         }
@@ -566,10 +566,9 @@ fn signs(event: &KeyEvent, (signed, dominant): (&Signed, Option<ChordHeld>), mus
             // The rule reads the notes up to a half note ahead, so it may find some after the time told.
             let (later, by_then): (Vec<HeardNote>, Vec<HeardNote>) =
                 notes.iter().partition(|note| note.slice() > event.at);
-            let later = outside(&later, event.held, music)
-                .map_or(String::new(), |later| {
-                    format!(". The notes of that chord are looked for up to a half note ahead, whatever chord follows, and {later}")
-                });
+            let later = outside(&later, event.held, music).map_or(String::new(), |later| {
+                format!(". More of that chord comes within a half note: {later}")
+            });
             match outside(&by_then, event.held, music) {
                 Some(outside) => {
                     format!("{outside}, heard as part of {figure}, which points to {name}{later}")

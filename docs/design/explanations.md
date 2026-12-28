@@ -218,6 +218,12 @@ Blind judges read 699 statements at 24 moments and marked 33 as untrue and 53 as
 - **The order and the refusal go by different sums.** `least_cost` prices every reading alike to put the list in order: the notes round the moment on average, and the chord's distance from the tonic of the key that suits the music best. `cost` decides what is offered, and takes for each reading the stretch, the music for the key and the key's own tonic that suit it best. So the reading that is cheapest to offer need not stand first. The trace says that the list goes by another count.
 - **A rule that goes by the spelling must say so.** G♯–B–D♯ isn't taken as A♭–C♭–E♭, so it is named in no key with flats.
 
+**A fourth sample** of 1,383 statements had 16 marked as untrue, five of them since the engine hears wrongly. What the rest showed:
+
+- **A stretch is told up to the place where the music next changes.** "Beat 3 alone" was read as the whole beat, though the stretch ended at its second half.
+- **All that counts against both readings is listed,** and the difference told is that of the rounded points, so that a reader can add them up.
+- **What a form can't say clearly in two tries is left out.** So the trace no longer says why a chord that was never heard by itself is ruled out, only that it wasn't, and it leaves out which other notes brought a key in at the same place.
+
 The forms corrected since haven't been judged again.
 
 **Some statements are true of the engine and still odd to a musician.** They are faults of its rules, to be mended there:

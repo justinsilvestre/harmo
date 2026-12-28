@@ -9,8 +9,8 @@ use harmo::theory::label::Label;
 use std::error::Error;
 
 /// The heading of the readings in keys that the interpretations they are offered from don't hold.
-const IN_NO_KEY_HELD: &str = "- The interpretations from which the readings below are offered are in other keys. Each reading is another name for a chord \
-                              that one of them hears.";
+const IN_NO_KEY_HELD: &str = "- The readings below are in keys that the interpretations giving them do not take the music to be in. Each is another name \
+                              for a chord that one of them hears.";
 
 /// Lists the readings offered of slice `at`, those of one key together, each with its place in the order.
 pub fn offered_lines(
