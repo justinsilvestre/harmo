@@ -6,9 +6,13 @@
 //! count by rank: whether an acceptable reading is within the first k ranks, and how many readings those ranks hold.
 //! Beside them, a summary at equal numbers of readings: each figure's expected value over every order of the readings
 //! within each rank, all equally likely, computed exactly.
+//!
+//! For the chord alone, a chord named in several keys counts once (`by_layer`).
 
 use crate::offered::lists::{ListRun, Offer, OfferedLists};
 use crate::practical::Category;
+use harmo::pitch::Tpc;
+use harmo::theory::chord::Quality;
 use harmo::theory::label::Label;
 use harmo::theory::label::matching::is_exact_match;
 use serde::{Deserialize, Serialize};
@@ -46,8 +50,8 @@ pub struct OrderCounts {
     pub rank_first: [[u64; FIRST_K]; 3],
     /// For each k from 1 to `FIRST_K`, the readings within the first k ranks, summed over the frames.
     pub rank_readings: [u64; FIRST_K],
-    /// For each layer, the readings in the ranks before the first rank that holds an acceptable one, all doubtful,
-    /// summed over the frames at which some reading offered is acceptable.
+    /// For each layer, the readings (for the chord alone, the different chords) in the ranks before the first rank that
+    /// holds an acceptable one, all doubtful, summed over the frames at which some reading offered is acceptable.
     pub rank_doubtful_before: [u64; 3],
     /// For each layer and each k from 1 to `FIRST_K`, the frames at which a reading among the first k offered is
     /// acceptable, in expectation over the orders within each rank.
@@ -192,7 +196,8 @@ pub struct EqualCounts {
     /// The frames counted.
     pub frames: u64,
     /// For each layer and each k, the frames at which a reading among the first n is acceptable, n being the number
-    /// of readings within the other run's first k ranks at the frame, or the whole list where it is shorter; in
+    /// of readings (for the chord alone, of different chords) within the other run's first k ranks at the frame, or the
+    /// whole list where it is shorter; in
     /// expectation over the orders within each of this run's ranks.
     pub first: [[f64; FIRST_K]; 3],
     /// For each k, the readings so counted, summed over the frames.
@@ -293,8 +298,38 @@ impl ExpertRanks {
     }
 }
 
-/// For each k from 1 to `FIRST_K`, the number of readings within the first k ranks.
-fn in_ranks(readings: &[([Category; 3], usize)]) -> [usize; FIRST_K] {
+/// The verdicts of the whole readings, the keys alone and the chords alone of one list, in order: each whether it is
+/// acceptable and its group of tied readings.
+///
+/// The whole readings and the keys are one for each reading. A chord, with its bass, that several readings name in
+/// different keys counts once, in the group of the first of them, and is acceptable where it is in any of those keys,
+/// as for the chords offered by layer (`layer::judged`).
+fn by_layer(readings: &[(Offer, usize)]) -> [Vec<(bool, usize)>; 3] {
+    let of_each = |layer: usize| {
+        readings.iter().map(|(o, group)| (o.verdicts[layer].is_acceptable(), *group)).collect()
+    };
+    [of_each(0), of_each(1), different_chords(readings)]
+}
+
+/// A chord with its bass: its root, quality and inversion.
+type ChordOverBass = (Tpc, Quality, u8);
+
+/// The different chords of a list, as `by_layer` counts them.
+fn different_chords(readings: &[(Offer, usize)]) -> Vec<(bool, usize)> {
+    let mut chords: Vec<(ChordOverBass, (bool, usize))> = vec![];
+    for (offer, group) in readings {
+        let name = (offer.label.root, offer.label.quality, offer.label.inversion);
+        let is_acceptable = offer.verdicts[2].is_acceptable();
+        match chords.iter_mut().find(|(seen, _)| *seen == name) {
+            Some((_, chord)) => chord.0 |= is_acceptable,
+            None => chords.push((name, (is_acceptable, *group))),
+        }
+    }
+    chords.into_iter().map(|(_, chord)| chord).collect()
+}
+
+/// For each k from 1 to `FIRST_K`, the number of readings, or of chords, within the first k ranks.
+fn in_ranks(readings: &[(bool, usize)]) -> [usize; FIRST_K] {
     let mut counts = [readings.len(); FIRST_K];
     let mut rank = 0;
     for index in 1..readings.len() {
@@ -315,7 +350,7 @@ impl OrderCounts {
     /// groups of tied readings are read. Returns `None` where the lists are malformed.
     pub fn of_lists(lists: &OfferedLists, thin: &[bool], untied: Untied) -> Option<OrderCounts> {
         let mut counts = OrderCounts::default();
-        for (first, length, readings) in list_readings(lists, untied)? {
+        for (first, length, readings) in chosen_readings(lists, untied)? {
             let frames = (first..first + length).filter(|&f| !thin.get(f).copied().unwrap_or(false)).count();
             if frames > 0 {
                 counts.add(&readings, frames as u64);
@@ -332,15 +367,15 @@ impl OrderCounts {
         other: &OfferedLists,
         thin: &[bool],
     ) -> Option<EqualCounts> {
-        let mine = list_readings(this, untied)?;
+        let mine = chosen_readings(this, untied)?;
         let at_frame: std::collections::HashMap<usize, usize> = mine
             .iter()
             .enumerate()
             .flat_map(|(index, (first, length, _))| (*first..first + length).map(move |f| (f, index)))
             .collect();
         let mut equal = EqualCounts::default();
-        for (first, length, theirs) in list_readings(other, Untied::Unordered)? {
-            let numbers = in_ranks(&theirs);
+        for (first, length, theirs) in chosen_readings(other, Untied::Unordered)? {
+            let numbers = by_layer(&theirs).map(|layer| in_ranks(&layer));
             for frame in (first..first + length).filter(|&f| !thin.get(f).copied().unwrap_or(false)) {
                 let readings = at_frame.get(&frame).map_or(&[][..], |&index| mine[index].2.as_slice());
                 equal.add(readings, numbers);
@@ -349,18 +384,26 @@ impl OrderCounts {
         Some(equal)
     }
 
-    /// Adds `frames` frames offered the readings given, in order, each as its verdicts on the three layers and its
-    /// group of tied readings.
-    fn add(&mut self, readings: &[([Category; 3], usize)], frames: u64) {
+    /// Adds `frames` frames offered the readings given, in order, each as the offer that stands for it and its group of
+    /// tied readings.
+    fn add(&mut self, offered: &[(Offer, usize)], frames: u64) {
         self.frames += frames;
-        let first_group = readings.iter().take_while(|(_, group)| *group == readings[0].1).count();
-        if first_group > 1 {
-            self.tied_first += frames;
-        }
-        let numbers = in_ranks(readings);
-        for (sum, &n) in self.rank_readings.iter_mut().zip(&numbers) {
+        let layers = by_layer(offered);
+        self.tied_first += u64::from(first_group(&layers[0]).len() > 1) * frames;
+        for (sum, n) in self.rank_readings.iter_mut().zip(in_ranks(&layers[0])) {
             *sum += n as u64 * frames;
         }
+        self.add_standings(
+            &offered.iter().map(|(o, group)| (o.verdicts, *group)).collect::<Vec<_>>(),
+            frames,
+        );
+        for (layer, readings) in layers.iter().enumerate() {
+            self.add_layer(layer, readings, frames);
+        }
+    }
+
+    /// Adds where the doubtful whole readings of a list stand among the acceptable ones.
+    fn add_standings(&mut self, readings: &[([Category; 3], usize)], frames: u64) {
         for standing in standings(readings).into_iter().flatten() {
             self.standing[standing.index()] += frames;
         }
@@ -372,30 +415,31 @@ impl OrderCounts {
         if let Some(further_down) = first_rank_doubtful(readings) {
             self.first_doubtful[usize::from(!further_down)] += frames;
         }
-        for layer in 0..3 {
-            let acceptable: Vec<bool> = readings.iter().map(|(r, _)| r[layer].is_acceptable()).collect();
-            let firsts = acceptable[..first_group].iter().filter(|&&a| a).count();
-            if firsts > 0 && firsts < first_group {
-                self.chance_first[layer] += frames;
-            }
-            let Some(expected) =
-                expected_order(&acceptable, &readings.iter().map(|r| r.1).collect::<Vec<_>>())
-            else {
-                continue;
-            };
-            let frames_f = frames as f64;
-            let before = expected.rank_doubtful_before;
-            self.rank_doubtful_before[layer] += before as u64 * frames;
-            for (count, &n) in self.rank_first[layer].iter_mut().zip(&numbers) {
-                *count += u64::from(before < n) * frames;
-            }
-            self.acceptable[layer] += frames;
-            self.doubtful_before[layer] += expected.doubtful_before * frames_f;
-            for (count, share) in self.first[layer].iter_mut().zip(expected.first) {
-                *count += share * frames_f;
-            }
+    }
+
+    /// Adds the figures of one layer of a list, `readings` as `by_layer` gives them.
+    fn add_layer(&mut self, layer: usize, readings: &[(bool, usize)], frames: u64) {
+        let tied = first_group(readings);
+        let firsts = tied.iter().filter(|r| r.0).count();
+        self.chance_first[layer] += u64::from(firsts > 0 && firsts < tied.len()) * frames;
+        let (acceptable, groups): (Vec<bool>, Vec<usize>) = readings.iter().copied().unzip();
+        let Some(expected) = expected_order(&acceptable, &groups) else { return };
+        let before = expected.rank_doubtful_before;
+        self.rank_doubtful_before[layer] += before as u64 * frames;
+        for (count, n) in self.rank_first[layer].iter_mut().zip(in_ranks(readings)) {
+            *count += u64::from(before < n) * frames;
+        }
+        self.acceptable[layer] += frames;
+        self.doubtful_before[layer] += expected.doubtful_before * frames as f64;
+        for (count, share) in self.first[layer].iter_mut().zip(expected.first) {
+            *count += share * frames as f64;
         }
     }
+}
+
+/// The first group of tied readings of a list.
+fn first_group(readings: &[(bool, usize)]) -> &[(bool, usize)] {
+    readings.chunk_by(|a, b| a.1 == b.1).next().unwrap_or(&[])
 }
 
 /// The order figures of one list, each its expected value over every order within the groups of tied readings.
@@ -410,16 +454,15 @@ struct Expected {
 }
 
 impl EqualCounts {
-    /// Adds a frame offered `readings`, counted at the numbers of readings `numbers`, one for each k.
-    fn add(&mut self, readings: &[([Category; 3], usize)], numbers: [usize; FIRST_K]) {
-        let groups: Vec<usize> = readings.iter().map(|r| r.1).collect();
+    /// Adds a frame offered `offered`, counted for each layer at the numbers `numbers` gives it, one for each k.
+    fn add(&mut self, offered: &[(Offer, usize)], numbers: [[usize; FIRST_K]; 3]) {
         self.frames += 1;
-        for (sum, &n) in self.readings.iter_mut().zip(&numbers) {
-            *sum += n.min(readings.len()) as u64;
+        for (sum, n) in self.readings.iter_mut().zip(numbers[0]) {
+            *sum += n.min(offered.len()) as u64;
         }
-        for layer in 0..3 {
-            let acceptable: Vec<bool> = readings.iter().map(|(r, _)| r[layer].is_acceptable()).collect();
-            for (count, &n) in self.first[layer].iter_mut().zip(&numbers) {
+        for (layer, readings) in by_layer(offered).iter().enumerate() {
+            let (acceptable, groups): (Vec<bool>, Vec<usize>) = readings.iter().copied().unzip();
+            for (count, n) in self.first[layer].iter_mut().zip(numbers[layer]) {
                 *count += chance_within(&acceptable, &groups, n);
             }
         }
@@ -512,15 +555,64 @@ fn chosen(offers: &[Offer], numbers: Option<&[usize]>, groups: &[usize]) -> Vec<
 #[cfg(test)]
 mod tests {
     use super::*;
+    use harmo::pitch::tpc_from_name;
+    use harmo::theory::chord::Chord;
+    use harmo::theory::key::Key;
 
     const R: Category = Category::Right;
     const D: Category = Category::Defensible;
     const T: Category = Category::Tendency;
     const U: Category = Category::Unexplained;
 
-    /// Each reading in a group of its own.
-    fn ordered(verdicts: &[[Category; 3]]) -> Vec<([Category; 3], usize)> {
-        verdicts.iter().enumerate().map(|(group, &v)| (v, group)).collect()
+    /// The reading of a major triad on `root` in the major key of `key`.
+    fn offer_in(key: &str, root: &str, verdicts: [Category; 3]) -> Offer {
+        let root = tpc_from_name(root).unwrap();
+        let key = Key::parse(key, "major").unwrap();
+        Offer { label: Label::new(key, None, Chord::new(root, Quality::Major), root), verdicts }
+    }
+
+    /// Readings in C of different chords, with their verdicts and groups.
+    fn listed(readings: &[([Category; 3], usize)]) -> Vec<(Offer, usize)> {
+        let roots = ["C", "D", "E", "F", "G", "A", "B"];
+        readings.iter().zip(roots).map(|(&(v, group), root)| (offer_in("C", root, v), group)).collect()
+    }
+
+    /// Readings of different chords, each in a group of its own.
+    fn ordered(verdicts: &[[Category; 3]]) -> Vec<(Offer, usize)> {
+        listed(&verdicts.iter().enumerate().map(|(group, &v)| (v, group)).collect::<Vec<_>>())
+    }
+
+    #[test]
+    fn a_chord_named_in_several_keys_counts_once() {
+        let list = [
+            (offer_in("C", "G", [U, U, U]), 0),
+            (offer_in("G", "G", [U, U, U]), 1),
+            (offer_in("C", "F", [R, R, R]), 2),
+        ];
+        let mut counts = OrderCounts::default();
+        counts.add(&list, 1);
+        assert_eq!(counts.first, [[0.0, 0.0, 1.0], [0.0, 0.0, 1.0], [0.0, 1.0, 1.0]]);
+        assert_eq!(counts.rank_first, [[0, 0, 1], [0, 0, 1], [0, 1, 1]]);
+        assert_eq!(counts.doubtful_before, [2.0, 2.0, 1.0]);
+        assert_eq!(counts.rank_doubtful_before, [2, 2, 1]);
+    }
+
+    #[test]
+    fn a_chord_acceptable_in_one_key_is_acceptable_where_it_first_comes() {
+        let list = [
+            (offer_in("C", "G", [U, U, U]), 0),
+            (offer_in("C", "F", [U, U, U]), 1),
+            (offer_in("G", "G", [R, R, R]), 2),
+        ];
+        assert_eq!(by_layer(&list)[2], [(true, 0), (false, 1)]);
+    }
+
+    #[test]
+    fn a_chord_over_another_bass_is_another_chord() {
+        let mut inverted = offer_in("G", "G", [U, U, U]);
+        inverted.label.inversion = 1;
+        let list = [(offer_in("C", "G", [U, U, U]), 0), (inverted, 0)];
+        assert_eq!(by_layer(&list)[2], [(false, 0), (false, 0)]);
     }
 
     #[test]
@@ -560,7 +652,7 @@ mod tests {
         assert_eq!(first_rank_doubtful(&[([U, R, U], 0), ([R, R, R], 0)]), None);
         assert_eq!(first_rank_doubtful(&[]), None);
         let mut counts = OrderCounts::default();
-        counts.add(&[([U, R, U], 0), ([R, R, R], 1), ([U, R, U], 1)], 3);
+        counts.add(&listed(&[([U, R, U], 0), ([R, R, R], 1), ([U, R, U], 1)]), 3);
         assert_eq!((counts.standing, counts.first_doubtful), ([3, 3, 0, 0], [3, 0]));
     }
 
@@ -587,7 +679,7 @@ mod tests {
     #[test]
     fn a_tied_first_group_counts_where_chance_decides_the_first() {
         let mut counts = OrderCounts::default();
-        counts.add(&[([U, R, U], 0), ([R, R, U], 0), ([U, U, R], 1)], 3);
+        counts.add(&listed(&[([U, R, U], 0), ([R, R, U], 0), ([U, U, R], 1)]), 3);
         assert_eq!((counts.tied_first, counts.chance_first), (3, [3, 0, 0]));
         assert_eq!(counts.first[0], [1.5, 3.0, 3.0]);
         assert_eq!(counts.doubtful_before[0], 1.5);
@@ -596,7 +688,10 @@ mod tests {
     #[test]
     fn ranks_count_the_readings_that_tie_together() {
         let mut counts = OrderCounts::default();
-        counts.add(&[([U, R, U], 0), ([U, R, U], 0), ([R, R, R], 1), ([U, U, U], 2), ([R, R, R], 3)], 2);
+        counts.add(
+            &listed(&[([U, R, U], 0), ([U, R, U], 0), ([R, R, R], 1), ([U, U, U], 2), ([R, R, R], 3)]),
+            2,
+        );
         assert_eq!(counts.rank_readings, [4, 6, 8]);
         assert_eq!(counts.rank_first, [[0, 2, 2], [2, 2, 2], [0, 2, 2]]);
         assert_eq!(counts.rank_doubtful_before, [4, 0, 4]);
@@ -605,7 +700,7 @@ mod tests {
     #[test]
     fn another_run_counts_as_many_readings_as_these_ranks_hold() {
         let mut equal = EqualCounts::default();
-        equal.add(&ordered(&[[U, U, U], [U, R, U], [R, R, R]]), [2, 3, 5]);
+        equal.add(&ordered(&[[U, U, U], [U, R, U], [R, R, R]]), [[2, 3, 5]; 3]);
         assert_eq!(equal.first[0], [0.0, 1.0, 1.0]);
         assert_eq!(equal.first[1], [1.0, 1.0, 1.0]);
         assert_eq!((equal.frames, equal.readings), (1, [2, 3, 3]));
@@ -691,8 +786,6 @@ mod tests {
 
     #[test]
     fn a_reading_stands_in_the_group_of_its_first_option() {
-        use harmo::pitch::tpc_from_name;
-        use harmo::theory::{chord::Chord, chord::Quality, key::Key, label::Label};
         let c = tpc_from_name("C").unwrap();
         let label = Label::new(Key::parse("C", "major").unwrap(), None, Chord::new(c, Quality::Major), c);
         let offer = |verdicts| Offer { label, verdicts };
@@ -720,8 +813,6 @@ mod tests {
 
     #[test]
     fn options_of_one_reading_count_once_with_the_best_verdict() {
-        use harmo::pitch::tpc_from_name;
-        use harmo::theory::{chord::Chord, chord::Quality, key::Key, label::Label};
         let c = tpc_from_name("C").unwrap();
         let label = Label::new(Key::parse("C", "major").unwrap(), None, Chord::new(c, Quality::Major), c);
         let offer = |verdicts| Offer { label, verdicts };

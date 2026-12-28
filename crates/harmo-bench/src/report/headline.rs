@@ -72,7 +72,8 @@ const RANKS: &str = "R1. Acceptable within the first k ranks: readings that no c
 share a rank. The share of the music where a reading within the first k ranks, for k = 1, 2 and 3, is right, written \
 differently or defensible, judging the whole reading, the key alone and the chord alone, with the moments whose notes \
 state no chord left out as in 1; beside it, the mean number of readings within those ranks. The options of one \
-reading not yet settled count as one reading.";
+reading not yet settled count as one reading. In this and the other order figures, a chord named in several keys counts \
+once for the chord alone.";
 const RANK_DOUBTFUL: &str = "R2. Doubtful readings in the ranks before the first rank that holds an acceptable one, per \
 moment at which an acceptable reading is offered.";
 const SUMMARY: &str = "Summary at equal numbers of readings. A rank figure can rise just because ranks grow larger, \
