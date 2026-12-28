@@ -20,12 +20,13 @@ function standing(figure: string, outside: string[]): JointOffer {
   });
 }
 
-function textsOf(offers: JointOffer[]): string[] {
+function textsOf(offers: JointOffer[], places: Partial<ExplanationInput> = {}): string[] {
   const input: ExplanationInput = {
     offers,
     inspected: 0,
     beatOf: () => undefined,
     measureOf: () => undefined,
+    ...places,
   };
   return orderSection(input)?.sentences.map((sentence) => sentence.text) ?? [];
 }
@@ -408,3 +409,39 @@ test.each([
     expect(textsOf([keyed("C", -14, found), keyed("G", -10)])).toContain(text);
   },
 );
+
+const CADENCE =
+  "The music comes to a cadence in C major at m. 1, beat 3, its dominant moving to its tonic, both in root position.";
+const COUNTS = "So nothing counts against C major there.";
+const OTHERS =
+  "Other keys can name the chord here too, and which of them to hear stays a matter of hearing.";
+
+test.each([
+  [
+    "a chord of its own",
+    { arrival: 2, from: 1, begins: "chord" as const, chord: ["F", "A", "C"], before: "G" },
+    `${CADENCE} That lets the chords before it be heard in C major from m. 1, beat 2 on, where F–A–C is the first that belongs to C major and not to G major. ${COUNTS} G major can name the chord here too: whether the music moves to C major or only touches on it stays a matter of hearing.`,
+  ],
+  [
+    "the piece",
+    { arrival: 2, from: 0, begins: "phrase" } as const,
+    `${CADENCE} That lets the chords before it be heard in C major from the start of the piece on. ${COUNTS} ${OTHERS}`,
+  ],
+  [
+    "the cadence",
+    { arrival: 2, from: 2, begins: "cadence" } as const,
+    `${CADENCE} That lets its tonic be heard in C major. ${COUNTS} ${OTHERS}`,
+  ],
+])("says that the key of a cadence begins with %s", (_, leads_to, text) => {
+  const places = {
+    timeOf: (slice: number) => slice,
+    beatOf: (time: number) => ({ measure: "1", beat: time + 1 }),
+  };
+  expect(textsOf([keyed("C", -14, { leads_to }), keyed("G", -10)], places)).toContain(text);
+});
+
+test("says nothing of other keys where the key of a cadence is the only one offered", () => {
+  const leads_to = { arrival: 2, from: 0, begins: "phrase" } as const;
+  const texts = textsOf([keyed("C", -14, { leads_to }), keyed("C", -14, { leads_to })]);
+  expect(texts.join(" ")).not.toContain("matter of hearing");
+});

@@ -277,6 +277,21 @@ export interface WholeCost {
   decided_by?: "chord" | "key" | "both" | "stated_chord";
 }
 
+/** The cadence that makes a key clear, and where the key begins because of it (`offers::order::look_back`). */
+export interface CadenceAhead {
+  /** The slice at which the tonic of the cadence arrives. */
+  arrival: number;
+  /** The slice at which the key begins. */
+  from: number;
+  /** Whether the key begins with the first chord that belongs to it and not to the key before, with the phrase or the piece, or
+   * only with the tonic of the cadence. */
+  begins: "chord" | "phrase" | "cadence";
+  /** The notes, from the root, of the chord with which it begins. */
+  chord?: string[];
+  /** The key before, to which that chord doesn't belong. */
+  before?: string;
+}
+
 /**
  * What a comparison that orders the readings offered found in one reading (`offers::order`). For
  * `order.chord_tones`, the notes it looked at, sounding on the moment's beat, and those the reading hears outside its
@@ -288,7 +303,8 @@ export interface WholeCost {
  * likeliest analysis of the music heard, its notes and its chords, that puts the reading's key at the moment's segment,
  * those segments (the moment's, counted from 1, and the number heard), what the chords around the moment are in the key, and
  * how many keys come before it; the likelier comes first, and a key in which the music last closed, or into which it is
- * resolving, comes just before the closely related key it displaces. For
+ * resolving, comes just before the closely related key it displaces. The key of a cadence to which the moment leads comes
+ * before every other (`leads_to`). For
  * `order.nonchord_tones`, the notes outside its chord that sound at the beat's onset and do not each time move on by step
  * (`outside`); the reading that has fewer comes first. For `order.complete`, the members of the reading's
  * chord that no note of the beat sounds; the reading that lacks fewer comes first. For `order.essential_notes`, the notes of
@@ -362,6 +378,8 @@ export interface Standing {
   /** `order.key_fit`: the closely related key just before which the reading's key comes, since the music is resolving into
    * the reading's key. */
   resolves_before?: string;
+  /** `order.key_fit`: the cadence in the reading's key to which the moment leads, where the key owes its place to it. */
+  leads_to?: CadenceAhead;
   segments?: [number, number];
   /** `order.key_fit`: what the chords that come in around the moment are in the reading's key, in the order heard. */
   chords?: ChordInKey[];

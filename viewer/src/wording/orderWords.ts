@@ -1,4 +1,4 @@
-import type { ChordInKey, Standing, WholeCost } from "../analysisDocument";
+import type { CadenceAhead, ChordInKey, Standing, WholeCost } from "../analysisDocument";
 import { againstWords, decimal } from "./againstWords";
 import type { ExplanationInput, ExplanationSection, Sentence } from "./explanationTypes";
 import { capitalized, listWords } from "./grammar";
@@ -352,8 +352,8 @@ function namedAndCounted(names: string[]): string[] {
  * Where the readings are in different keys, names the keys from the best fit to the music heard down: "Taking the notes of
  * each half bar heard so far (each bar where the bar has two or three beats) and the chords that come in on its
  * beats, and letting the key change only where these give strong reason, G major fits best, then E minor." Then says
- * what the chords around the moment are in those keys (`chordsSentence`). A key in which the music last closed, or into which
- * it is resolving, is left to `displacingSentences`, since it does not count as its fit would have it.
+ * what the chords around the moment are in those keys (`chordsSentence`). The key of a cadence to which the moment leads, and one in
+ * which the music last closed or into which it is resolving, is left to `displacingSentences`, since it does not count as its fit would have it.
  */
 function keySentences(input: ExplanationInput): Sentence[] {
   if (new Set(input.offers.map((offer) => offer.reading.key)).size < 2) return [];
@@ -467,43 +467,98 @@ function keyStanding(offer: ExplanationInput["offers"][number]): Standing | unde
   return offer.order?.find((s) => s.comparison === KEY_FIT);
 }
 
-/** Whether an offer's key comes just before a closely related key rather than where its fit would put it. */
+/** Whether an offer's key comes before another for a reason of its own rather than where its fit would put it. */
 function isDisplacing(offer: ExplanationInput["offers"][number]): boolean {
+  return displacing(offer) !== undefined;
+}
+
+/** Why the key of a reading comes before others that fit the music better: the `about` of the principle, and the words. */
+interface Displacing {
+  about: string;
+  words: (input: ExplanationInput) => string;
+}
+
+function displacing(offer: ExplanationInput["offers"][number]): Displacing | undefined {
   const standing = keyStanding(offer);
-  return standing?.displaces !== undefined || standing?.resolves_before !== undefined;
+  const { leads_to, resolves_before, displaces } = standing ?? {};
+  const key = keyWords(offer.reading.key);
+  if (leads_to !== undefined)
+    return { about: "cadence", words: (input) => leadingWords(input, key, leads_to) };
+  if (resolves_before !== undefined)
+    return { about: "resolving", words: () => resolvingWords(key, keyWords(resolves_before)) };
+  if (displaces !== undefined)
+    return { about: "closed", words: () => closedWords(key, keyWords(displaces)) };
+  return undefined;
 }
 
 /**
- * Where the key of a reading offered comes just before a closely related key that fits the music as a whole better, says
+ * Where the key of a reading offered comes before a key that fits the music as a whole better, says
  * why: "The music is resolving into C major: of C major and G major, C major is the one whose dominant is next heard to go
  * to its tonic, and the last note that belongs to only one of them belongs to it. So C major counts as fitting no less well
  * than G major, though G major fits the music heard so far better."
  */
 function displacingSentences(input: ExplanationInput): Sentence[] {
-  const said = new Map<string, { text: string; about: string; offers: number[] }>();
+  const said = new Map<string, { reason: Displacing; offers: number[] }>();
   input.offers.forEach((offer, index) => {
-    const standing = keyStanding(offer);
-    const other = standing?.resolves_before ?? standing?.displaces;
-    if (other === undefined) return;
-    const isResolving = standing?.resolves_before !== undefined;
-    const reason = isResolving ? resolvingWords : closedWords;
-    const found = said.get(offer.reading.key) ?? {
-      text: reason(keyWords(offer.reading.key), keyWords(other)),
-      about: isResolving ? "resolving" : "closed",
-      offers: [],
-    };
+    const reason = displacing(offer);
+    if (reason === undefined) return;
+    const found = said.get(offer.reading.key) ?? { reason, offers: [] };
     found.offers.push(index);
     said.set(offer.reading.key, found);
   });
-  return [...said.values()].map(({ text, about, offers }) => {
-    const principle = input.principle?.(KEY_FIT, about);
+  return [...said.values()].map(({ reason, offers }) => {
+    const principle = input.principle?.(KEY_FIT, reason.about);
     return {
-      text,
+      text: reason.words(input),
       sources: offers.map((offer) => ({ kind: "order" as const, offer, comparison: KEY_FIT })),
       notes: [],
       why: principle ? { ...principle, rule: KEY_FIT } : undefined,
     };
   });
+}
+
+/**
+ * Says that the music comes to a cadence in the key, from where on that lets the chords before it be heard in the key, and that the
+ * other keys that name the chord remain open: "The music comes to a cadence in B♭ major at m. 5, beat 1, its dominant moving to its
+ * tonic, both in root position. That lets the chords before it be heard in B♭ major from m. 4, beat 1 on, where F–A–C–E♭ is
+ * the first that belongs to B♭ major and not to E♭ major. So nothing counts against B♭ major there. E♭ major can name the chord
+ * here too: whether the music moves to B♭ major or only touches on it stays a matter of hearing."
+ */
+function leadingWords(input: ExplanationInput, key: string, cadence: CadenceAhead): string {
+  const place = (slice: number) => {
+    const time = input.timeOf?.(slice);
+    return time === undefined ? "" : onsetsWords(input, [time], true);
+  };
+  const arrival = place(cadence.arrival);
+  const comes = `The music comes to a cadence in ${key}${arrival && ` at ${arrival}`}, its dominant moving to its tonic, both in root position.`;
+  return `${comes} ${beginsWords(key, cadence, place(cadence.from))} So nothing counts against ${key} there.${openWords(input, key, cadence)}`;
+}
+
+/** From where on the chords before a cadence can be heard in its key. */
+function beginsWords(key: string, cadence: CadenceAhead, from: string): string {
+  const lets = `That lets the chords before it be heard in ${key}`;
+  switch (cadence.begins) {
+    case "chord": {
+      const chord = (cadence.chord ?? []).map(noteWords).join("–");
+      const where = from ? `from ${from} on, where ${chord}` : `from ${chord} on, which`;
+      return `${lets} ${where} is the first that belongs to ${key} and not to ${keyWords(cadence.before ?? "")}.`;
+    }
+    case "phrase":
+      return `${lets} from the start of the ${cadence.from === 0 ? "piece" : "phrase"} on.`;
+    case "cadence":
+      return `That lets its tonic be heard in ${key}.`;
+  }
+}
+
+/** Says that another key offered can name the chord too, the key before where it is one of them; nothing where none is. */
+function openWords(input: ExplanationInput, key: string, cadence: CadenceAhead): string {
+  const others = new Set(input.offers.map((offer) => keyWords(offer.reading.key)));
+  others.delete(key);
+  if (others.size === 0) return "";
+  const before = cadence.before && keyWords(cadence.before);
+  if (before && others.has(before))
+    return ` ${before} can name the chord here too: whether the music moves to ${key} or only touches on it stays a matter of hearing.`;
+  return ` Other keys can name the chord here too, and which of them to hear stays a matter of hearing.`;
 }
 
 function closedWords(key: string, other: string): string {

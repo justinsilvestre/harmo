@@ -38,6 +38,13 @@ fn every_reason_says_something() {
 }
 
 #[test]
+fn a_reading_in_the_key_of_a_cadence_ahead_is_told_with_the_cadence() {
+    let (_, _, table) = tabled("modulation", &[]);
+    let says = "the music comes to a cadence in C major at m. 4, beat 3, which lets the chords from the start of the piece on be heard in C major, so nothing counts against that key";
+    assert!(table.reasons.iter().any(|reason| reason.says.ends_with(says)));
+}
+
+#[test]
 fn a_reading_has_a_rank_where_no_step_stops_it() {
     let (_, _, table) = tabled("modulation", &[]);
     let rows = table.moments.iter().flat_map(|moment| &moment.rows);
