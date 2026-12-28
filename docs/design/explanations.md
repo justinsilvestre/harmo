@@ -236,13 +236,13 @@ The viewer has to explain every moment of a piece, in one process. Neighbouring 
 
 | Piece | Moments | Readings | Search | Accounts | Memory after the search | Most memory |
 |---|---|---|---|---|---|---|
-| Mozart K. 284 i | 1,579 | 20,105 | 3 s | 11 s | 0.10 GB | 0.22 GB |
-| Beethoven op. 18 no. 5 iv | 1,796 | 19,452 | 6 s | 15 s | 0.17 GB | 0.34 GB |
-| Mozart K. 284 iii | 2,794 | 40,305 | 9 s | 25 s | 0.27 GB | 0.48 GB |
-| Mozart K. 354 | 3,067 | 24,480 | 5 s | 16 s | 0.16 GB | 0.32 GB |
-| Mozart K. 576 ii | 928 | 18,439 | 6 s | 43 s | 0.17 GB | 0.52 GB |
+| Mozart K. 284 i | 1,579 | 20,105 | 2 s | 9 s | 0.10 GB | 0.22 GB |
+| Beethoven op. 18 no. 5 iv | 1,796 | 19,452 | 5 s | 14 s | 0.17 GB | 0.34 GB |
+| Mozart K. 284 iii | 2,794 | 40,305 | 7 s | 21 s | 0.27 GB | 0.48 GB |
+| Mozart K. 354 | 3,067 | 24,480 | 4 s | 14 s | 0.16 GB | 0.32 GB |
+| Mozart K. 576 ii | 928 | 18,439 | 5 s | 38 s | 0.17 GB | 0.52 GB |
 
-A chord that begins after thousands of interpretations costs the most: in K. 576 ii one moment takes up to 0.9 s, in the others up to 0.2 s. With every reading that `harmo table` shows, offered or refused, the first two pieces have 147,067 and 177,743 readings, and their accounts take 37 s and 47 s. They add 0.13 GB and 0.19 GB to the search, whose own memory is larger there because it records its decisions to list the readings refused.
+A chord that begins after thousands of interpretations costs the most: in K. 576 ii one moment takes up to 0.8 s, in the others up to 0.2 s. With every reading that `harmo table` shows, offered or refused, the first two pieces have 147,067 and 177,743 readings, and their accounts take 32 s and 48 s. They add 0.13 GB and 0.19 GB to the search, whose own memory is larger there because it records its decisions to list the readings refused.
 
 ## What it costs
 
