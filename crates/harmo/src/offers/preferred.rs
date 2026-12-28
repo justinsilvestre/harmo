@@ -31,7 +31,7 @@ const STRONG_BEAT: u8 = 3;
 /// is only possible.
 pub fn preferred(heard: &Heard, offered: &[Given], config: &OfferConfig) -> Vec<Option<Because>> {
     let labels: Vec<Label> = offered.iter().map(Given::label).collect();
-    let ranks = tied_groups(heard, &labels);
+    let ranks = tied_groups(heard, &labels, config);
     let mut chosen: Vec<Option<Because>> =
         ranks.iter().map(|&rank| (rank == 0).then_some(Because::RankedFirst)).collect();
     if chosen.iter().all(Option::is_some) {
@@ -68,7 +68,7 @@ struct Compared {
 
 impl Compared {
     fn of(heard: &Heard, offered: &[Given], (labels, ranks): (Vec<Label>, Vec<usize>)) -> Compared {
-        let moment = Moment::of(heard);
+        let moment = Moment::alone(heard);
         let is_stated = |given: &Given| {
             let chord = given.label().chord();
             holds_every_note(&heard.slices()[heard.now()], chord)
@@ -162,7 +162,7 @@ fn ranked_first_at(heard: &Heard, at: usize, config: &OfferConfig) -> Vec<Label>
     let heard = heard.when(at, f64::INFINITY);
     let Some(pool) = OfferPool::for_offers(&heard, config) else { return vec![] };
     let labels: Vec<Label> = offered_given(&heard, &pool, config).iter().map(Given::label).collect();
-    let ranks = tied_groups(&heard, &labels);
+    let ranks = tied_groups(&heard, &labels, config);
     labels.into_iter().zip(ranks).take_while(|(_, rank)| *rank == 0).map(|(label, _)| label).collect()
 }
 

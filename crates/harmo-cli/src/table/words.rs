@@ -12,8 +12,11 @@ use harmo::engine::parents::opens::{KeptOut, Opens};
 use harmo::engine::ruleset::RuleSet;
 use harmo::engine::search::listener::keys::NamedIn;
 use harmo::offers::offered::reasons::LetIn;
+use harmo::offers::order::look_back::CadenceAhead;
+use harmo::pitch::tpc_from_name;
 use harmo::rules::grounds::HeardNote;
 use harmo::theory::label::Label;
+use harmo_bench::offered::lists::parse_key;
 
 /// Tells why a reading of slice `at` passed a step, where the readings were offered at slice `until`.
 pub fn passed(
@@ -64,6 +67,12 @@ pub fn passed(
             silent: vec![],
         },
         Passed::BorneOut(why) => borne_out(why, (reading, None), music),
+        Passed::Offered { leads_to: Some(cadence), rank, why, more, preferred } => {
+            let (rank, why, more, preferred) = (*rank, *why, *more, *preferred);
+            let offered = Passed::Offered { leads_to: None, rank, why, more, preferred };
+            let told = self::passed(&offered, reading, (at, until), (music, rules));
+            Told { says: format!("{}; {}", told.says, leading(cadence, reading, music)), ..told }
+        }
         Passed::Offered { rank, why: LetIn::Held(_), more, .. } => {
             let says = match *more < 0.05 {
                 true => "it is offered, and none costs less to believe".to_string(),
@@ -77,6 +86,29 @@ pub fn passed(
             Told { short: format!("rank {rank}"), ..offered(why, (reading, None, None), at, music) }
         }
     }
+}
+
+/// Tells to which cadence the key of a reading owes its place in the order, and from where on it is heard because of it.
+fn leading(cadence: &CadenceAhead, reading: &Label, music: Music) -> String {
+    let key = words::key(reading.key);
+    let arrival = music.place(cadence.arrival);
+    let from = match (cadence.begins, &cadence.before) {
+        ("chord", Some(before)) => {
+            let notes = cadence.chord.iter().filter_map(|name| tpc_from_name(name)).map(words::pitch);
+            let notes = notes.collect::<Vec<_>>().join("–");
+            let before = parse_key(before).map_or(before.clone(), words::key);
+            let from = music.place(cadence.from);
+            format!(
+                "the chords from {from} on, where {notes} is the first that belongs to {key} and not to {before}"
+            )
+        }
+        ("phrase", _) if cadence.from == 0 => "the chords from the start of the piece on".to_string(),
+        ("phrase", _) => "the chords from the start of the phrase on".to_string(),
+        _ => "its tonic".to_string(),
+    };
+    format!(
+        "the music comes to a cadence in {key} at {arrival}, which lets {from} be heard in {key}, so nothing counts against that key"
+    )
 }
 
 /// Tells why a chord may begin in its key and, where it `began` before, at what place.

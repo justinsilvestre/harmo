@@ -29,6 +29,7 @@ fn main() {
         Some("probe-accounts") => probe::accounts::run(&args),
         Some("probe-chord-grounds") => probe::chord_grounds::run(&args),
         Some("probe-key-accounts") => probe::key_accounts::run(&args),
+        Some("probe-stretches") => probe::stretches::run(&args),
         Some("probe-key-play") => probe::key_play::run(&args),
         Some("probe-slices-again") => probe::slices_again::run(&args),
         Some("probe-texture") => probe::texture::run(&args),

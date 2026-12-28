@@ -141,7 +141,8 @@ impl Choice {
         let given = offered_given(heard, &pool, config);
         let mut going_on: Vec<Label> = given.iter().map(Given::label).collect();
         if config.offer_lag > 0.0 {
-            going_on.truncate(tied_groups(heard, &going_on).iter().filter(|&&rank| rank == 0).count());
+            going_on
+                .truncate(tied_groups(heard, &going_on, config).iter().filter(|&&rank| rank == 0).count());
         }
         Choice { first: given.first().map(|given| First::of(heard, given)), going_on }
     }

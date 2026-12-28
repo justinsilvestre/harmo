@@ -53,7 +53,7 @@ pub fn offered_moments(context: &CadenceContext) -> Vec<OfferedMoment> {
 pub fn offered_moment(context: &CadenceContext, heard: &Heard) -> OfferedMoment {
     let hearings = hear_offered(std::iter::once(*heard), context.config).remove(0);
     let labels: Vec<Label> = hearings.iter().map(|hearing| hearing.label).collect();
-    let ranks = tied_groups(heard, &labels);
+    let ranks = tied_groups(heard, &labels, context.config);
     let shared = |rank: usize| ranks.iter().filter(|&&r| r == rank).count() > 1;
     let readings = hearings
         .iter()

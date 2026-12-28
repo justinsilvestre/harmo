@@ -8,7 +8,9 @@
 use super::futures::Links;
 use super::{Futures, OfferPool};
 use crate::heard::Heard;
+use crate::offers::config::OffersBy;
 use crate::offers::keys_since_opening::KeysSinceOpening;
+use crate::offers::order::look_back::LookBacks;
 use crate::offers::order::{Moment, SegmentsHeard};
 use crate::offers::told::LikeliestHistories;
 use std::collections::VecDeque;
@@ -18,11 +20,14 @@ use std::sync::{Arc, Mutex, OnceLock};
 /// kept, and the order its hypotheses are put in (`OfferConfig::pool_order`).
 type PoolKey = (usize, usize, usize, bool, Option<u64>);
 
-/// How many of those read last are kept.
+/// How many of those read last are kept, unless said otherwise.
 const KEPT: usize = 8;
 
 /// What decides the music heard: the slices read (by address) and the last slice heard.
-type Music = (usize, usize);
+pub type Music = (usize, usize);
+
+/// What decides what is read of a moment: the slices read (by address), the moment and the last slice heard (`Heard::identity`).
+pub type At = (usize, usize, usize);
 
 /// What the moments read at the end of the piece all need and none changes, found once and kept with the music it is of.
 pub struct AtTheEnd<T>(Mutex<Option<(Music, Arc<T>)>>);
@@ -54,15 +59,15 @@ impl<T> AtTheEnd<T> {
 }
 
 /// What was read last, each under what decides it, latest last.
-pub struct ReadLast<K, T>(Mutex<VecDeque<(K, T)>>);
+pub struct ReadLast<K, T, const N: usize = KEPT>(Mutex<VecDeque<(K, T)>>);
 
-impl<K, T> Default for ReadLast<K, T> {
-    fn default() -> ReadLast<K, T> {
+impl<K, T, const N: usize> Default for ReadLast<K, T, N> {
+    fn default() -> ReadLast<K, T, N> {
         ReadLast(Mutex::default())
     }
 }
 
-impl<K: PartialEq, T: Clone> ReadLast<K, T> {
+impl<K: PartialEq, T: Clone, const N: usize> ReadLast<K, T, N> {
     /// Returns what is kept under `key`, or builds it with `build` and keeps it in place of what was read longest ago. The lock
     /// is not held while it is built, so two threads may build the same; they build it alike.
     pub fn get_or_build(&self, key: K, build: impl FnOnce() -> T) -> T {
@@ -74,11 +79,16 @@ impl<K: PartialEq, T: Clone> ReadLast<K, T> {
         let built = build();
         self.take(&key);
         let mut kept = self.lock();
-        if kept.len() == KEPT {
+        if kept.len() == N {
             kept.pop_front();
         }
         kept.push_back((key, built.clone()));
         built
+    }
+
+    /// Returns what is kept under `key`, if anything is.
+    pub fn get(&self, key: &K) -> Option<T> {
+        self.lock().iter().find(|(other, _)| other == key).map(|(_, found)| found.clone())
     }
 
     fn take(&self, key: &K) -> Option<T> {
@@ -97,11 +107,15 @@ impl<K: PartialEq, T: Clone> ReadLast<K, T> {
 pub struct SharedPools {
     pub(super) pools: ReadLast<PoolKey, Option<Arc<OfferPool>>>,
     /// What the readings of a moment are compared on, by `Heard::identity`.
-    pub moments: ReadLast<(usize, usize, usize), Arc<Moment>>,
+    pub moments: ReadLast<At, Arc<Moment>, 32>,
+    /// The same once the listener has gone back from the cadences heard (`Moment::of`).
+    pub moments_looked_back: ReadLast<(At, OffersBy), Arc<Moment>>,
+    /// The stretches that lead to the cadences heard (`offers::offered::before_look_back`).
+    pub look_backs: ReadLast<(Music, OffersBy), Arc<LookBacks>>,
     /// The futures of the hypotheses (`Futures::of`).
     pub(super) futures: AtTheEnd<Futures>,
     /// The segments of the music, with how likely each key is there (`offers::order::KeyFits`).
-    pub segments: AtTheEnd<SegmentsHeard>,
+    pub segments: ReadLast<Music, Arc<SegmentsHeard>>,
     /// The links between the hypotheses, found once for the analysis.
     links: OnceLock<Arc<Links>>,
     /// The likeliest history of each hypothesis, found once for the analysis: it depends on nothing heard after the

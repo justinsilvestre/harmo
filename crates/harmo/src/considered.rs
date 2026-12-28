@@ -19,7 +19,8 @@ use crate::offers::offered::by_states::Given;
 use crate::offers::offered::holders::{Offering, offering};
 use crate::offers::offered::reasons::{LetIn, NotOffered};
 use crate::offers::order::cost::Affordable;
-use crate::offers::order::tied_groups;
+use crate::offers::order::look_back::CadenceAhead;
+use crate::offers::order::{Moment, tied_groups};
 use crate::offers::preferred::preferred;
 use crate::offers::preferred::reasons::Because;
 use crate::rules::chord::proposal::Unproposed;
@@ -69,13 +70,14 @@ pub enum Passed {
         of: usize,
     },
     BorneOut(Offered),
-    /// Its rank among the readings offered, from 1, why it is offered, how much more than the cheapest it costs, and why it is
-    /// preferred, if it is.
+    /// Its rank among the readings offered, from 1, why it is offered, how much more than the cheapest it costs, why it is
+    /// preferred, if it is, and the cadence to which its key owes its place in the order, if it does.
     Offered {
         rank: usize,
         why: LetIn,
         more: f64,
         preferred: Option<Because>,
+        leads_to: Option<CadenceAhead>,
     },
 }
 
@@ -201,12 +203,16 @@ fn row_of(path: &Path, reading: Label, after: Vec<Passed>, stopped: Option<Stop>
 fn offered((heard, config): (&Heard, &OfferConfig), offering: &Offering, paths: &[Path]) -> Vec<Considered> {
     let given: Vec<Given> = offering.offered.iter().map(|(given, _)| given.clone()).collect();
     let labels: Vec<Label> = given.iter().map(Given::label).collect();
+    let _ordering = crate::engine::unscored::ordering();
+    let moment = Moment::of(heard, config);
     let row =
         |(((given, affordable), group), preferred): ((&(Given, Affordable), usize), Option<Because>)| {
             let (rank, why, more) = (group + 1, given.why(), affordable.more);
-            given_row(heard, given, paths, (Some(Passed::Offered { rank, why, more, preferred }), None))
+            let leads_to = moment.keys.cadence_ahead(&given.label());
+            let passed = Passed::Offered { rank, why, more, preferred, leads_to };
+            given_row(heard, given, paths, (Some(passed), None))
         };
-    let ranked = offering.offered.iter().zip(tied_groups(heard, &labels));
+    let ranked = offering.offered.iter().zip(tied_groups(heard, &labels, config));
     ranked.zip(preferred(heard, &given, config)).map(row).collect()
 }
 

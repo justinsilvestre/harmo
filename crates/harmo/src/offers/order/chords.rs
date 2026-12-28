@@ -38,6 +38,10 @@ const FOREIGN: u32 = 5;
 const DOMINANT: usize = 4;
 const LEADING_TONE: usize = 6;
 
+/// The raised degrees of a minor key, in semitones above the tonic.
+const RAISED_SIXTH: usize = 9;
+const RAISED_SEVENTH: usize = 11;
+
 /// The fifths from the root of a chord's goal up to the root of its dominant, and to that of its leading-tone chord.
 const DOMINANT_FIFTHS: i32 = 1;
 const LEADING_TONE_FIFTHS: i32 = 5;
@@ -371,6 +375,18 @@ fn leads_to(chord: Chord, key: usize) -> bool {
     }
 }
 
+/// Whether the chord belongs to the key with index `key`: a chord of its scale. In minor that is the natural scale, with the raised
+/// seventh degree in the dominant and the leading-tone chord. The chords on the unraised one don't belong, though they are of the
+/// scale: VII sounds "like the V in the key of the relative major", and the minor v "does not have a dominant function" (Kostka,
+/// Payne and Almén 2023, p. 63).
+pub(super) fn belongs(chord: Chord, key: usize) -> bool {
+    let Some(degree) = own_degree(pitch_class(chord.root), chord.quality, key) else { return false };
+    let has =
+        |step: usize| chord.members().any(|note| usize::from(pitch_class(note)) == (key / 2 + step) % 12);
+    key.is_multiple_of(2)
+        || !has(RAISED_SIXTH) && has(RAISED_SEVENTH) == matches!(degree, DOMINANT | LEADING_TONE)
+}
+
 /// What the chord heard is in `key`.
 pub fn in_key(heard: &HeardChord, key: Key) -> ChordInKey {
     let chord = heard.chord;
@@ -626,6 +642,21 @@ mod tests {
     fn any_other_chord_lies_a_step_beyond_the_farthest() {
         assert_eq!(steps_in("F# A# C#", C_MAJOR).round(), 5.0);
         assert_eq!(found_in("F# A# C#", "C", Mode::Major).figure, None);
+    }
+
+    #[test]
+    fn a_minor_key_s_chords_have_the_raised_seventh_only_where_they_lead_to_the_tonic() {
+        let belongs = |names: &str| belongs(spelled(names).expect("a chord"), C_MINOR);
+        let own = ["C Eb G", "D F Ab", "Eb G Bb", "F Ab C", "G B D F", "Ab C Eb", "B D F Ab"];
+        assert_eq!(own.map(belongs), [true; 7]);
+        assert_eq!(["G Bb D", "Bb D F", "F A C", "B D F A", "C E G"].map(belongs), [false; 5]);
+    }
+
+    #[test]
+    fn a_major_key_s_chords_are_those_of_its_scale() {
+        let belongs = |names: &str| belongs(spelled(names).expect("a chord"), C_MAJOR);
+        assert_eq!(["C E G", "G B D F", "B D F A", "E G B"].map(belongs), [true; 4]);
+        assert_eq!(["D F# A", "F Ab C", "C E G Bb"].map(belongs), [false; 3]);
     }
 
     #[test]

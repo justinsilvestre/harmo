@@ -18,10 +18,11 @@ const LEVELS: [u8; 4] = [1, 2, 3, 4];
 const NEAR: usize = 3;
 
 /// The notes heard in each of the units round a moment, the shortest first.
-#[derive(Default)]
+#[derive(Clone, Default)]
 pub struct Spans(Vec<Span>);
 
 /// The notes heard in one unit.
+#[derive(Clone)]
 pub struct Span {
     pub name: &'static str,
     slices: Vec<Sounding>,
@@ -36,6 +37,7 @@ impl Span {
 }
 
 /// The pitch classes heard in a slice, as bit sets.
+#[derive(Clone)]
 struct Sounding {
     all: u16,
     /// Those struck in it, or all where the unit begins with it.
