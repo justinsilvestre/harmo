@@ -238,5 +238,13 @@ pub fn arrivals(slices: &[Slice]) -> Vec<serde_json::Value> {
             ])
         })
         .collect();
-    vec![json!(rows), json!(per_slice)]
+    let segments: Vec<_> = heard
+        .firsts
+        .iter()
+        .zip(&heard.likelihoods.heard)
+        .map(|(first, by_key)| {
+            json!([slices[*first].start, by_key.map(|p| (p * 1000.0).round() / 1000.0).to_vec()])
+        })
+        .collect();
+    vec![json!(rows), json!(per_slice), json!(segments)]
 }
