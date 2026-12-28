@@ -65,6 +65,8 @@ pub struct HeardBass {
     pub tpc: Tpc,
     /// When the note last stopped sounding, in quarter notes from the start of the piece.
     pub ended: f64,
+    /// The last slice where it sounded.
+    pub slice: u32,
     /// The metric level at the note's onset.
     pub onset_level: u8,
 }
@@ -91,7 +93,8 @@ impl BassMemory {
             return BassMemory { held, remembered: held };
         };
         let ended = slice.start + slice.duration;
-        let sounding = HeardBass { midi: low.midi, tpc: low.tpc, ended, onset_level: low.onset_level };
+        let (midi, tpc, onset_level) = (low.midi, low.tpc, low.onset_level);
+        let sounding = HeardBass { midi, tpc, ended, slice: index as u32, onset_level };
         match held {
             Some(held) if low.midi - held.midi > leap => {
                 BassMemory { held: Some(held), remembered: Some(held) }

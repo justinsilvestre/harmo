@@ -14,7 +14,7 @@ pub fn is_arrival_figure(slices: &[Slice], index: usize, note: &SliceNote, chord
     let is_member = |tpc| chord.member_index_enharmonic(tpc).is_some();
     let Some(arrival) = strong_onset_under(slices, index, note, level) else { return false };
     let is_recent = slices[index].start - slices[arrival].start < LOOK_AHEAD;
-    let resolves = resolution(slices, index, note).is_some_and(|(_, to)| is_member(to.tpc));
+    let resolves = resolution(slices, index, note).is_some_and(|to| is_member(to.tpc()));
     !is_member(note.tpc) && is_recent && resolves && is_arriving_bass(slices, arrival, note, is_member)
 }
 

@@ -83,6 +83,13 @@ impl Exits {
         }
     }
 
+    /// Returns the exits as the search reads them, with the keys in play in each history's state.
+    pub fn held(moment: &Moment, held: &[KeyHypothesisId]) -> Exits {
+        let mut exits = Exits::of(moment, held);
+        exits.read_keys_in_play();
+        exits
+    }
+
     /// Marks the exits whose chord hypothesis the notes at the slice rule out (`listener::rehear::ruled_out`).
     pub fn set_rehearing(&mut self, ruled_out: &std::collections::HashSet<ChordHypothesisId>) {
         self.rehearing = self.keys.iter().map(|exit| ruled_out.contains(&exit.chord_hypothesis)).collect();

@@ -10,6 +10,7 @@
 //! A hypothesis is held unless the notes rule out its chord (see `evidence`); hypotheses that leave the same
 //! listener state are held as one, the others kept as its pasts (see `merged`).
 
+pub mod again;
 pub mod audit;
 pub mod continuations;
 pub mod decisions;
@@ -21,7 +22,9 @@ pub mod listener;
 pub mod pending;
 pub mod proposals;
 pub mod segment_extension;
+pub mod slice;
 pub mod step;
+pub mod taken;
 pub mod timing;
 
 use super::layers::Layers;
@@ -29,10 +32,10 @@ use super::model::KeyHypothesisId;
 use super::moment::Moment;
 use super::ruleset::RuleSet;
 use crate::engine::search::pending::commit;
-use crate::memory::bass::{BASS_HELD, BassMemory};
 use crate::offers::offer::pool::SharedPools;
 use crate::score::slicing::Slice;
 use crate::score::texture::TextureAnalysis;
+use slice::{SliceHeard, bass_at};
 use std::sync::Arc;
 use step::Search;
 use timing::{SearchPart, SearchTiming, Stopwatch};
@@ -108,65 +111,41 @@ pub fn analyze(slices: &[Slice], rules: &RuleSet, config: &Config) -> Analysis {
     let _unscored = crate::engine::unscored::forbid(true);
     crate::rules::key::mode::begin_search();
     let stopwatch = Stopwatch::start();
-    let mut search = Search { rules, config, stopwatch, audit: None, decisions: None };
+    let mut search = Search { rules, config, stopwatch, audit: None };
     let mut holding = Vec::new();
     let mut decisions = Vec::new();
     let mut layers = Layers::default();
     let mut beam: Vec<KeyHypothesisId> = Vec::new();
-    let mut keys_heard = listener::given_up::KeysHeard::default();
-    let mut states_held = 0;
-    let bass_params = rules.memory.of(&BASS_HELD);
     layers.listened.take_examined();
     for index in 0..slices.len() {
         layers.listened.begin_slice();
         for look_ahead in crate::rules::LOOK_AHEADS {
             layers.listened.extend_by(slices, look_ahead);
         }
-        layers.bass.push(BassMemory::after(layers.bass.last(), slices, index, bass_params));
-        let (held, carried) = beam.split_at(states_held);
-        let moment = Moment { slices, index, layers: &layers };
-        let mut pending = search.step(&moment, (held, carried));
-        let ruled = listener::chord::hear_all(&mut pending, &moment);
-        let mut decided = evidence::hold_by_evidence(&mut pending, &moment, &ruled);
-        let left_out = decided.left_out.iter().map(|(h, by)| (h, format!("ruled: {}", by.ruled.name())));
-        listener::watch::dropped(&pending, &moment, left_out);
-        listener::trace::contradicted(&pending, &moment, &decided);
-        let record = search.audit.as_mut().map(|audit| audit.listener.insert(Default::default()));
-        config.listener_order.apply(decided.kept.as_mut_slice(), index);
-        let held = listener::hold(
-            &pending,
-            &moment,
-            (decided.kept, &mut keys_heard),
-            (record, config.listener_order),
-        );
+        layers.bass.push(bass_at(&layers, (slices, index), rules));
+        let mut record = config.record_decisions.then(decisions::SliceDecisions::default);
+        let heard = search.hear(&Moment { slices, index, layers: &layers }, &mut record);
+        if let Some(mut record) = record {
+            record.dropped = heard.dropped();
+            decisions.push(record);
+        }
+        let SliceHeard { pending, by_chord, holding: held, keys_heard, keys_behind } = heard;
         assert!(
             config.safety_stop == 0 || held.states <= config.safety_stop,
             "the search aborts: {} states held after slice {index}, above the safety stop of {}",
             held.states,
             config.safety_stop
         );
-        states_held = held.states;
-        let behind = layers.keys_behind.last().copied().unwrap_or_default();
-        layers.keys_behind.push(behind.after(&slices[index], &keys_heard.established));
+        layers.keys_behind.push(keys_behind);
+        layers.keys_heard.push(keys_heard);
         if let Some(mut audit) = search.audit.take() {
-            audit::record_held(&mut audit, &pending, &decided.left_out, held.kept.len());
+            audit::record_held(&mut audit, &pending, &by_chord, held.kept.len());
             holding.push(audit);
         }
-        if let Some(mut record) = search.decisions.take() {
-            record.record_dropped(&pending, decided.left_out.iter().map(|(h, why)| (h, *why)));
-            record.record_dropped(&pending, held.by_opening.iter().map(|((h, _), why)| (h, *why)));
-            record.record_dropped(&pending, held.by_key.iter().map(|((h, _), why)| (h, *why)));
-            decisions.push(record);
-        }
         beam = commit(&mut layers, &pending.chord, held.kept);
-        if listener::trace::is_on() {
-            listener::trace::committed(&Moment { slices, index, layers: &layers }, &beam);
-        }
         if let Some(&first) = beam.first().filter(|_| !held.keys.is_empty()) {
             layers.key_memory.record_keys_now(first, held.keys);
         }
-        let Layers { key, chord, merged, .. } = &mut layers;
-        merged.record((key, chord), &pending.merged, &beam);
         if let Some(record) = holding
             .last_mut()
             .filter(|a: &&mut audit::SliceAudit| a.slice == index)

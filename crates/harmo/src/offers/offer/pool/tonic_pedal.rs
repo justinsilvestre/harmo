@@ -6,52 +6,68 @@
 
 use crate::engine::model::KeyHypothesisId;
 use crate::heard::Heard;
-use crate::offers::evidence::notes::{chord_span, identifying_members_sound};
+use crate::offers::evidence::notes::{NotesFound, chord_span, identifying_members_among, members_sounding};
 use crate::pitch::{Tpc, pitch_class};
 use crate::rules::chord::sounding;
+use crate::rules::grounds::{HeardNote, HeardNotes};
 use crate::score::slicing::{Slice, SliceNote};
-use crate::theory::chord::Quality;
+use crate::theory::chord::{Chord, Quality};
 use crate::theory::label::Label;
 
 /// The semitones from the tonic up to the root of the dominant seventh and of the leading-tone chords.
 const DOMINANT: u8 = 7;
 const LEADING_TONE: u8 = 11;
 
-/// Reports whether the chord of a reading, which lasts from slice `start` to slice `end`, is heard at slice `now` above a tonic
-/// pedal. It is the dominant seventh or a leading-tone chord of the reading's key, the notes above the bass state it whole, at
+/// Returns the notes by which the chord of a reading, which lasts from slice `start` to slice `end`, is heard at slice `now`
+/// above a tonic pedal, if it is: the pedal at `now` as the bass, and before the chord began, and the notes above it that state
+/// the chord. It is the dominant seventh or a leading-tone chord of the reading's key, the notes above the bass state it whole, at
 /// once by `now` or in succession by `end`, and the bass has stayed on the tonic, held or struck again, since before the chord
 /// began. It is not so heard where the notes at `now` state a chord together with the bass.
-pub fn is_under(slices: &[Slice], (start, now, end): (usize, usize, usize), label: &Label) -> bool {
-    let Some(bass) = slices[now].bass().filter(|bass| above_tonic(label, bass.tpc) == 0) else {
-        return false;
-    };
+pub fn under(
+    slices: &[Slice],
+    (start, now, end): (usize, usize, usize),
+    label: &Label,
+) -> Option<NotesFound> {
+    let bass = slices[now].bass().filter(|bass| above_tonic(label, bass.tpc) == 0)?;
     let stays = |at: usize| slices[at].bass().is_some_and(|other| other.midi == bass.midi);
-    let is_stated = |at: usize| {
+    let stated = |at: usize| {
         let is_above = |note: &&SliceNote| pitch_class(note.tpc) != pitch_class(bass.tpc);
         let above: Vec<SliceNote> = slices[at].notes.iter().filter(is_above).copied().collect();
-        sounding::state_a_whole_chord(&above) && sounding::state(&above, label.chord())
+        let is_stated = sounding::state_a_whole_chord(&above) && sounding::state(&above, label.chord());
+        is_stated.then(|| members_sounding(slices, (at, at), label.chord()))
     };
-    is_leading_chord(label)
+    let is_heard = is_leading_chord(label)
         && start > 0
         && (start - 1..=now).all(stays)
-        && !sounding::state_a_whole_chord(&slices[now].notes)
-        && ((start..=now).any(is_stated) || is_stated_in_succession(&slices[start..=end], label, bass.tpc))
+        && !sounding::state_a_whole_chord(&slices[now].notes);
+    if !is_heard {
+        return None;
+    }
+    let in_succession = || stated_in_succession(slices, (start, end), (label.chord(), bass.tpc));
+    Some(NotesFound {
+        bass: HeardNote::lowest(slices, now)?,
+        members: (start..=now).find_map(stated).or_else(in_succession)?,
+        also: HeardNotes::found(HeardNote::lowest(slices, start - 1).into_iter()),
+    })
 }
 
 /// Reports whether the chord of a reading that a history gives the moment, begun where that history's chord began, is heard
 /// there above a tonic pedal.
 pub fn is_under_reading(heard: &Heard, hypothesis: KeyHypothesisId, label: &Label) -> bool {
     let span = heard.segment_at(hypothesis, heard.now()).map(|s| chord_span(heard, (hypothesis, None), &s));
-    span.is_some_and(|(start, end)| is_under(heard.slices(), (start, heard.now(), end), label))
+    span.is_some_and(|(start, end)| under(heard.slices(), (start, heard.now(), end), label).is_some())
 }
 
-/// Reports whether the notes above a bass on the pitch class of `pedal` state the chord of a reading over the slices of its
-/// chord, though they may never sound together: "some (or all) of the chord tones may appear in succession", and to find the
+/// Returns the notes above a bass on the pitch class of `pedal` that state a chord over the slices from its first to its last,
+/// if they do, though they may never sound together: "some (or all) of the chord tones may appear in succession", and to find the
 /// harmony one is to "imagine the notes as if they were played at the same time" (Burstein and Straus 2016, p. 125).
-fn is_stated_in_succession(chord_slices: &[Slice], label: &Label, pedal: Tpc) -> bool {
-    let notes = chord_slices.iter().flat_map(|slice| slice.notes.iter()).map(|note| pitch_class(note.tpc));
-    let above = notes.filter(|&class| class != pitch_class(pedal)).fold(0, |set, class| set | 1 << class);
-    identifying_members_sound(label.chord(), above)
+fn stated_in_succession(
+    slices: &[Slice],
+    over: (usize, usize),
+    (chord, pedal): (Chord, Tpc),
+) -> Option<HeardNotes> {
+    let is_above = |note: &SliceNote| pitch_class(note.tpc) != pitch_class(pedal);
+    identifying_members_among(slices, over, chord, is_above).ok()
 }
 
 /// Reports whether a reading names the dominant seventh or a leading-tone chord of its key.
@@ -75,7 +91,6 @@ fn above_tonic(label: &Label, tpc: Tpc) -> u8 {
 mod tests {
     use super::*;
     use crate::pitch::tpc_from_name;
-    use crate::theory::chord::Chord;
     use crate::theory::key::{Key, Mode};
 
     /// Returns slices a quarter note long, each with its notes, lowest first, as names and MIDI numbers.
@@ -108,7 +123,7 @@ mod tests {
         let key = Key { tonic: tpc_from_name("A").unwrap(), mode: Mode::Major };
         let chord = Chord::new(tpc_from_name(root).unwrap(), quality);
         let label = Label::new(key, None, chord, chord.root);
-        is_under(&slices(specs), (1, 1, specs.len() - 1), &label)
+        under(&slices(specs), (1, 1, specs.len() - 1), &label).is_some()
     }
 
     const TONIC: &[(&str, i32)] = &[("A", 57), ("C#", 61), ("E", 64)];

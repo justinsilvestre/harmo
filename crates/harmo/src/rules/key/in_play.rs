@@ -23,8 +23,9 @@
 use crate::engine::model::Category;
 use crate::pitch::Tpc;
 use crate::rules::function::vocabulary::interpret;
+use crate::rules::grounds::{HeardNote, HeardNotes};
 use crate::rules::key::mode::{major_third_pending, third_raised};
-use crate::rules::key::sign::{resolves_to_dominant, sounds_foreign_members};
+use crate::rules::key::sign::{bass_under, foreign_members_heard, leading_tone_over_bass};
 use crate::score::slicing::Slice;
 use crate::theory::chord::{Chord, Quality};
 use crate::theory::diatonic::is_diatonic;
@@ -112,39 +113,115 @@ pub enum Sign {
     Return,
 }
 
+/// The sign by which a key comes into play, with what its test found: notes heard, and a dominant heard before. Each test
+/// reads besides the chord held, and which of its members have sounded.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum Signed {
+    /// The chord is applied to the key's tonic, its notes foreign to the key held heard.
+    Applied(HeardNotes),
+    /// The chord is the key's tonic six-four, and the key's leading tone comes over its bass, the fifth degree: that bass
+    /// as last heard before the leading tone and beside it, where it was.
+    TonicSixFour {
+        bass: HeardNotes,
+        leading_tone: HeardNote,
+    },
+    /// The chord is the key's tonic triad, after this dominant.
+    TonicAfterDominant(Lead),
+    /// The chord is the key's tonic triad and begins a phrase, its notes foreign to the key held heard.
+    Direct(HeardNotes),
+    Subtonic(RaisedSixth),
+    /// The chord is an augmented sixth that leads to the key's dominant, its notes foreign to the key held heard.
+    AugmentedSixth(HeardNotes),
+    /// The key was held before, and the music goes on in it.
+    Return(GoesOn),
+}
+
+/// How a minor key's raised sixth is the leading tone of the key on its lowered seventh.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum RaisedSixth {
+    /// It moves up by step to the lowered seventh in one line.
+    Rises { raised: HeardNote, to: HeardNote },
+    /// The major chord on the minor key's fourth degree, which has it, goes to the triad on the lowered seventh.
+    InSubdominant(Lead),
+}
+
+/// How the music goes on in a key rather than another.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum GoesOn {
+    /// At a chord that the one key has and the other lacks, its notes foreign to the other heard.
+    OwnChord(HeardNotes),
+    /// At its tonic triad, after this dominant.
+    TonicAfterDominant(Lead),
+}
+
+impl Signed {
+    pub fn sign(&self) -> Sign {
+        match self {
+            Signed::Applied(_) => Sign::Applied,
+            Signed::TonicSixFour { .. } => Sign::TonicSixFour,
+            Signed::TonicAfterDominant(_) => Sign::TonicAfterDominant,
+            Signed::Direct(_) => Sign::Direct,
+            Signed::Subtonic(_) => Sign::Subtonic,
+            Signed::AugmentedSixth(_) => Sign::AugmentedSixth,
+            Signed::Return(_) => Sign::Return,
+        }
+    }
+
+    /// The dominant heard before the chord that the sign reads, where it reads one.
+    pub fn dominant(&self) -> Option<Lead> {
+        match *self {
+            Signed::TonicAfterDominant(lead)
+            | Signed::Subtonic(RaisedSixth::InSubdominant(lead))
+            | Signed::Return(GoesOn::TonicAfterDominant(lead)) => Some(lead),
+            _ => None,
+        }
+    }
+
+    /// The notes heard that the sign reads.
+    pub fn notes(&self) -> Vec<HeardNote> {
+        match *self {
+            Signed::Applied(notes)
+            | Signed::Direct(notes)
+            | Signed::AugmentedSixth(notes)
+            | Signed::Return(GoesOn::OwnChord(notes)) => notes.iter().collect(),
+            Signed::TonicSixFour { bass, leading_tone } => bass.iter().chain([leading_tone]).collect(),
+            Signed::Subtonic(RaisedSixth::Rises { raised, to }) => vec![raised, to],
+            _ => Vec::new(),
+        }
+    }
+}
+
 /// Returns the key that a sign brings into play beside `held` and `local`, with the sign, if one does.
 pub fn sign_of_new_key(
     held: Key,
     local: Option<Key>,
     lead: Option<Lead>,
     heard: &Heard,
-) -> Option<(Key, Sign)> {
+) -> Option<(Key, Signed)> {
     let is_new = |key: Key| key.tonic != held.tonic && local.is_none_or(|local| local.tonic != key.tonic);
-    let signs = [
-        (applied_goal(held, local, heard), Sign::Applied),
-        (tonic_six_four(held, heard), Sign::TonicSixFour),
-        (tonic_after_dominant(held, lead, heard), Sign::TonicAfterDominant),
-        (direct(held, heard), Sign::Direct),
-        (subtonic(held, local, lead, heard), Sign::Subtonic),
-        (augmented_sixth(held, heard), Sign::AugmentedSixth),
-    ];
-    signs.into_iter().find_map(|(key, sign)| key.filter(|&key| is_new(key)).map(|key| (key, sign)))
+    let new = |found: Option<(Key, Signed)>| found.filter(|(key, _)| is_new(*key));
+    new(applied_goal(held, local, heard))
+        .or_else(|| new(tonic_six_four(held, heard)))
+        .or_else(|| new(tonic_after_dominant(held, lead, heard)))
+        .or_else(|| new(direct(held, heard)))
+        .or_else(|| new(subtonic(held, local, lead, heard)))
+        .or_else(|| new(augmented_sixth(held, heard)))
 }
 
 /// Returns the key an applied chord tonicizes, where the key held reads the chord only as applied to that one key
 /// and its notes foreign to the key held sound. The mode is the key held's triad on that degree until the goal
 /// sounds (`settle_mode`).
-fn applied_goal(held: Key, local: Option<Key>, heard: &Heard) -> Option<Key> {
+fn applied_goal(held: Key, local: Option<Key>, heard: &Heard) -> Option<(Key, Signed)> {
     let chord = heard.chord;
     let of_local = local.is_some_and(|local| is_diatonic(chord, local));
-    if is_diatonic(chord, held) || of_local || !sounds_foreign_members(chord, held, heard.slices, heard.index)
-    {
+    if is_diatonic(chord, held) || of_local {
         return None;
     }
+    let foreign = foreign_members_heard(chord, held, heard.slices, heard.index)?;
     let readings = interpret(held, chord);
     let mut goals = readings.iter().filter(|f| f.category == Category::Applied).filter_map(|f| f.tonicized);
     let goal = goals.next()?;
-    goals.all(|other| other.tonic == goal.tonic).then_some(goal)
+    goals.all(|other| other.tonic == goal.tonic).then_some((goal, Signed::Applied(foreign)))
 }
 
 /// Returns the key whose dominant an augmented sixth chord leads to, where the augmented sixth itself, the raised
@@ -156,15 +233,16 @@ fn applied_goal(held: Key, local: Option<Key>, heard: &Heard) -> Option<Key> {
 /// French sixth "seems to suggest the key of A" (p. 451). Its key is taken as minor, where the sixth degree it
 /// holds belongs ("the +6 originated in the minor mode", p. 383), until the key's tonic triad settles its mode
 /// (`settle_mode`).
-pub fn augmented_sixth(held: Key, heard: &Heard) -> Option<Key> {
+fn augmented_sixth(held: Key, heard: &Heard) -> Option<(Key, Signed)> {
     let chord = heard.chord;
     let (raised_fourth, lowered_sixth) = augmented_sixth_members(chord)?;
     let interval_heard =
         heard.members & (1 << raised_fourth | 1 << lowered_sixth) == 1 << raised_fourth | 1 << lowered_sixth;
-    if !interval_heard || !sounds_foreign_members(chord, held, heard.slices, heard.index) {
+    if !interval_heard {
         return None;
     }
-    key_of_augmented_sixth(chord)
+    let foreign = foreign_members_heard(chord, held, heard.slices, heard.index)?;
+    Some((key_of_augmented_sixth(chord)?, Signed::AugmentedSixth(foreign)))
 }
 
 /// Returns the places, from the root, of the raised fourth and the lowered sixth of an augmented sixth chord, in the key
@@ -180,42 +258,51 @@ fn augmented_sixth_members(chord: Chord) -> Option<(usize, usize)> {
 /// Returns the minor key whose dominant an augmented sixth chord leads to, whether or not its notes sound
 /// (`augmented_sixth`).
 pub fn key_of_augmented_sixth(chord: Chord) -> Option<Key> {
+    Some(Key::new(raised_fourth(chord)? - 6, Mode::Minor))
+}
+
+/// Returns the raised fourth of an augmented sixth chord, the note that it is named by; `None` for another chord.
+pub fn raised_fourth(chord: Chord) -> Option<Tpc> {
     let (raised_fourth, _) = augmented_sixth_members(chord)?;
-    let raised_fourth = chord.members().nth(raised_fourth)?;
-    Some(Key::new(raised_fourth - 6, Mode::Minor))
+    chord.members().nth(raised_fourth)
 }
 
 /// Returns the key whose tonic triad the chord is, with its fifth in the bass, where the key's dominant follows
 /// before that bass moves and the key held lacks its leading tone (Kostka, Payne and Almén 2023,
 /// p. 304).
-fn tonic_six_four(held: Key, heard: &Heard) -> Option<Key> {
+fn tonic_six_four(held: Key, heard: &Heard) -> Option<(Key, Signed)> {
     let key = tonic_triad_key(heard)?;
     let foreign_leading_tone = !held.is_scale_tone(key.tonic + 5);
-    let is_sign = heard.bass == key.tonic + 1
-        && foreign_leading_tone
-        && resolves_to_dominant(key, heard.slices, heard.index);
-    is_sign.then_some(key)
+    if heard.bass != key.tonic + 1 || !foreign_leading_tone {
+        return None;
+    }
+    let leading_tone = leading_tone_over_bass(key, heard.slices, heard.index)?;
+    let bass = HeardNotes::found(bass_under(heard.bass, heard.slices, heard.index, leading_tone));
+    Some((key, Signed::TonicSixFour { bass, leading_tone }))
 }
 
 /// Returns the key whose tonic triad the chord is, after a dominant of it. A dominant diatonic in the key
 /// held is a sign only of the relative major of a minor key held, whose subtonic is its dominant (decision 8):
 /// otherwise a chord of the key held that is identical to an applied chord "would usually be analyzed" as that
 /// chord, as V/VI in minor is III (Kostka, Payne and Almén 2023, p. 257).
-fn tonic_after_dominant(held: Key, lead: Option<Lead>, heard: &Heard) -> Option<Key> {
+fn tonic_after_dominant(held: Key, lead: Option<Lead>, heard: &Heard) -> Option<(Key, Signed)> {
     let (key, lead) = (tonic_triad_key(heard)?, lead?);
     let relative = held.mode == Mode::Minor && key == Key::new(held.tonic - 3, Mode::Major);
-    (lead.goal == key.tonic && (relative || !lead.diatonic)).then_some(key)
+    (lead.goal == key.tonic && (relative || !lead.diatonic))
+        .then_some((key, Signed::TonicAfterDominant(lead)))
 }
 
 /// Returns the key of a direct modulation: at the first slice of a phrase, the tonic triad of a key, its notes
 /// foreign to the key held sounding, where the key held has no reading of the chord.
-fn direct(held: Key, heard: &Heard) -> Option<Key> {
+fn direct(held: Key, heard: &Heard) -> Option<(Key, Signed)> {
     let starts_phrase = heard.index > 0
         && heard.slices.get(heard.index).is_some_and(|s| s.phrase != heard.slices[heard.index - 1].phrase);
-    let foreign = sounds_foreign_members(heard.chord, held, heard.slices, heard.index)
-        && !is_diatonic(heard.chord, held);
+    if !starts_phrase || is_diatonic(heard.chord, held) {
+        return None;
+    }
+    let foreign = foreign_members_heard(heard.chord, held, heard.slices, heard.index)?;
     let key = tonic_triad_key(heard)?;
-    (starts_phrase && foreign && interpret(held, heard.chord).is_empty()).then_some(key)
+    interpret(held, heard.chord).is_empty().then_some((key, Signed::Direct(foreign)))
 }
 
 /// Returns the major key on the lowered seventh of the minor key held or in play, where the notes use the minor
@@ -224,48 +311,58 @@ fn direct(held: Key, heard: &Heard) -> Option<Key> {
 /// major chord on the fourth degree followed by the major triad on the lowered seventh. "In minor, use the natural
 /// minor scale in determining the closely related keys" (Kostka, Payne and Almén 2023, p. 300), and "the most
 /// graceful thing for ↑6̂ and ↑7̂ to do is to ascend by step" (p. 55).
-fn subtonic(held: Key, local: Option<Key>, lead: Option<Lead>, heard: &Heard) -> Option<Key> {
+fn subtonic(held: Key, local: Option<Key>, lead: Option<Lead>, heard: &Heard) -> Option<(Key, Signed)> {
     let minors = [Some(held), local].into_iter().flatten().filter(|key| key.mode == Mode::Minor);
     minors.map(|minor| (minor, Key::new(minor.tonic - 2, Mode::Major))).find_map(|(minor, key)| {
-        let from_subdominant = lead
-            .is_some_and(|lead| lead.root == minor.tonic - 1 && lead.goal == key.tonic)
-            && tonic_triad_key(heard) == Some(key);
-        (from_subdominant || raised_sixth_rises(minor, heard.slices, heard.index)).then_some(key)
+        let subdominant = lead
+            .filter(|lead| lead.root == minor.tonic - 1 && lead.goal == key.tonic)
+            .filter(|_| tonic_triad_key(heard) == Some(key))
+            .map(RaisedSixth::InSubdominant);
+        let used = subdominant.or_else(|| raised_sixth_rising(minor, heard.slices, heard.index))?;
+        Some((key, Signed::Subtonic(used)))
     })
 }
 
 /// Reports whether, at slice `index`, the minor key's raised sixth moves up by step to its lowered seventh in one
 /// line, the sign of the key on the lowered seventh that `subtonic` reads.
 pub fn raised_sixth_rises(minor: Key, slices: &[Slice], index: usize) -> bool {
-    minor.mode == Mode::Minor && raised_sixth_rises_to(minor.tonic + 3, minor.tonic - 2, slices, index)
+    raised_sixth_rising(minor, slices, index).is_some()
 }
 
-/// Reports whether a note `to` struck on slice `index` follows `from` a semitone below in its own line.
-fn raised_sixth_rises_to(from: Tpc, to: Tpc, slices: &[Slice], index: usize) -> bool {
-    let (Some(slice), Some(before)) = (slices.get(index), index.checked_sub(1).and_then(|i| slices.get(i)))
-    else {
-        return false;
-    };
-    slice.notes.iter().filter(|note| note.attacked && note.tpc == to).any(|note| {
-        before.notes.iter().any(|prior| {
+/// Returns the minor key's raised sixth and the lowered seventh struck at slice `index`, where the first moves up to the
+/// second by a semitone in one line.
+fn raised_sixth_rising(minor: Key, slices: &[Slice], index: usize) -> Option<RaisedSixth> {
+    if minor.mode != Mode::Minor {
+        return None;
+    }
+    let (from, to) = (minor.tonic + 3, minor.tonic - 2);
+    let (slice, before) = (slices.get(index)?, index.checked_sub(1)?);
+    let struck = slice.notes.iter().filter(|note| note.attacked && note.tpc == to);
+    struck.into_iter().find_map(|note| {
+        let raised = HeardNote::find(slices, before, |prior| {
             prior.part == note.part
                 && prior.voice == note.voice
                 && prior.tpc == from
                 && prior.midi + 1 == note.midi
-        })
+        })?;
+        let to = HeardNote::find(slices, index, |other| std::ptr::eq(other, note))?;
+        Some(RaisedSixth::Rises { raised, to })
     })
 }
 
-/// Reports whether the music goes on in the key held, ending the span of the key in play: a chord the key held has
+/// Returns how the music goes on in the key held, where it ends the span of the key in play so: a chord the key held has
 /// and the key in play lacks, its notes foreign to the key in play sounding, or the key held's tonic after a
 /// dominant of it whose root is not the tonic of the key in play.
-pub fn goes_on_in(held: Key, local: Key, lead: Option<Lead>, heard: &Heard) -> bool {
+pub fn goes_on_in(held: Key, local: Key, lead: Option<Lead>, heard: &Heard) -> Option<GoesOn> {
     let chord = heard.chord;
-    let heard_foreign = sounds_foreign_members(chord, local, heard.slices, heard.index);
-    let of_held_alone = is_diatonic(chord, held) && !is_diatonic(chord, local) && heard_foreign;
+    let of_held_alone = is_diatonic(chord, held) && !is_diatonic(chord, local);
+    let foreign = || foreign_members_heard(chord, local, heard.slices, heard.index);
+    if let Some(foreign) = of_held_alone.then(foreign).flatten() {
+        return Some(GoesOn::OwnChord(foreign));
+    }
     let is_tonic = tonic_triad_key(heard).is_some_and(|key| key.tonic == held.tonic);
-    let after_dominant = lead.is_some_and(|lead| lead.goal == held.tonic && lead.root != local.tonic);
-    of_held_alone || is_tonic && after_dominant
+    let after_dominant = lead.filter(|lead| lead.goal == held.tonic && lead.root != local.tonic);
+    after_dominant.filter(|_| is_tonic).map(GoesOn::TonicAfterDominant)
 }
 
 /// Reports whether the chord is one of the key's own: a chord of its scale, or one applied to a chord of it. A tonicized key
@@ -279,12 +376,12 @@ pub fn is_own_chord(chord: Chord, key: Key) -> bool {
     interpret(key, chord).iter().any(|function| is_own(function.category))
 }
 
-/// Returns the key of the authentic cadence that the chord completes: a root-position dominant, then its tonic
+/// Returns the key of the authentic cadence that the chord completes, with its dominant: a root-position dominant, then its tonic
 /// triad in root position on a strong beat.
-pub fn cadence(lead: Option<Lead>, heard: &Heard) -> Option<Key> {
+pub fn cadence(lead: Option<Lead>, heard: &Heard) -> Option<(Key, Lead)> {
     let (key, lead) = (tonic_triad_key(heard)?, lead.filter(|lead| lead.cadential)?);
     let level = heard.slices.get(heard.index).map_or(0, |slice| slice.metric_level);
-    (lead.goal == key.tonic && heard.bass == key.tonic && level >= STRONG_BEAT).then_some(key)
+    (lead.goal == key.tonic && heard.bass == key.tonic && level >= STRONG_BEAT).then_some((key, lead))
 }
 
 /// Returns the key in play with its mode as its tonic triad shows it, once that sounds: the goal heard settles an

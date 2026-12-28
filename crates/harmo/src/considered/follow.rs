@@ -91,50 +91,95 @@ impl Carried {
     }
 }
 
+/// The chords that the interpretations stored from the moment's slice to the last heard give the moment, each followed along
+/// every way on.
+pub struct Followed {
+    now: usize,
+    named: Vec<Named>,
+    /// For each slice from the moment's, the interpretations stored, each with the place in `named` of its own chord.
+    own: Vec<Vec<(KeyHypothesisId, Option<usize>)>>,
+    carried: Carried,
+}
+
+impl Followed {
+    pub fn of(heard: &Heard) -> Followed {
+        let (now, last) = (heard.now(), heard.last());
+        let mut named: Vec<Named> = Vec::new();
+        let mut place_of = |hypothesis: KeyHypothesisId| {
+            let first = at_moment(heard, hypothesis)?;
+            let reading = heard.segment(first).label();
+            let known = named.iter().position(|other| same_chord(&other.reading, &reading));
+            Some(known.unwrap_or_else(|| {
+                named.push(Named { reading, first });
+                named.len() - 1
+            }))
+        };
+        let own: Vec<Vec<(KeyHypothesisId, Option<usize>)>> =
+            (now..=last).map(|slice| stored(heard, slice).map(|h| (h, place_of(h))).collect()).collect();
+        let from = own[0].first().map_or(0, |(h, _)| h.0);
+        let mut carried = Carried { words: named.len().div_ceil(64), from, bits: Vec::new() };
+        for &(hypothesis, own) in own.iter().flatten() {
+            let before =
+                std::iter::once(heard.parent_of(hypothesis)).chain(heard.merged().pasts_of(hypothesis));
+            carried.push(own, before);
+        }
+        Followed { now, named, own, carried }
+    }
+
+    /// The place of a reading's chord in its key among those given, over whatever bass.
+    pub fn place(&self, reading: &Label) -> Option<usize> {
+        self.named.iter().position(|named| same_chord(&named.reading, reading))
+    }
+
+    /// The interpretations stored at a slice that carry a chord, on their own way or on one merged into it.
+    pub fn carrying(&self, slice: usize, chord: usize) -> impl Iterator<Item = KeyHypothesisId> + '_ {
+        let stored = self.own[slice - self.now].iter().map(|(h, _)| *h);
+        stored.filter(move |&h| self.carried.holds(h, chord))
+    }
+
+    /// The interpretations stored at a slice that give the moment a chord on their own way.
+    pub fn giving(&self, slice: usize, chord: usize) -> impl Iterator<Item = KeyHypothesisId> + '_ {
+        self.own[slice - self.now].iter().filter(move |(_, own)| *own == Some(chord)).map(|(h, _)| *h)
+    }
+
+    /// The slice at which the last interpretation carrying a chord was dropped, where none carries it on to the last heard.
+    pub fn lost(&self, chord: usize) -> Option<usize> {
+        let last = self.now + self.own.len() - 1;
+        let is_carried = |slice: usize| self.carrying(slice, chord).next().is_some();
+        let lost = || (self.now + 1..=last).rev().find(|&s| !is_carried(s) && is_carried(s - 1));
+        if is_carried(last) { None } else { lost() }
+    }
+
+    /// Whether an interpretation dropped, which grew from those given, would have carried a chord on.
+    pub fn ends(&self, mut before: impl Iterator<Item = KeyHypothesisId>, chord: usize) -> bool {
+        before.any(|h| self.carried.holds(h, chord))
+    }
+}
+
+/// The interpretation on the way to one given that ends in the chord it gives the moment.
+pub fn at_moment(heard: &Heard, hypothesis: KeyHypothesisId) -> Option<KeyHypothesisId> {
+    heard.path_back(hypothesis).find(|&h| heard.segment(h).heard.start as usize <= heard.now())
+}
+
 /// Returns the paths of the chords that an interpretation gives the moment, there or once a key brought in names it.
 fn followed(heard: &Heard, rules: &RuleSet) -> Vec<Path> {
     let (now, last) = (heard.now(), heard.last());
-    let mut named: Vec<Named> = Vec::new();
-    let mut place_of = |hypothesis: KeyHypothesisId| {
-        let mut path = heard.path_back(hypothesis);
-        let first = path.find(|&h| heard.segment(h).heard.start as usize <= now)?;
-        let reading = heard.segment(first).label();
-        let known = named.iter().position(|other| same_chord(&other.reading, &reading));
-        Some(known.unwrap_or_else(|| {
-            named.push(Named { reading, first });
-            named.len() - 1
-        }))
-    };
-    let own: Vec<Vec<(KeyHypothesisId, Option<usize>)>> =
-        (now..=last).map(|slice| stored(heard, slice).map(|h| (h, place_of(h))).collect()).collect();
-    let from = own[0].first().map_or(0, |(h, _)| h.0);
-    let mut carried = Carried { words: named.len().div_ceil(64), from, bits: Vec::new() };
-    for &(hypothesis, own) in own.iter().flatten() {
-        let before = std::iter::once(heard.parent_of(hypothesis)).chain(heard.merged().pasts_of(hypothesis));
-        carried.push(own, before);
-    }
-    let count = |slice: usize, chord: usize| {
-        own[slice - now].iter().filter(|(h, _)| carried.holds(*h, chord)).count()
-    };
+    let followed = Followed::of(heard);
     let path = |(chord, named): (usize, &Named)| {
         let first = first_with_chord(heard, &named.reading).unwrap_or(named.first);
         let since = Some(heard.segment(first).heard.start as usize).filter(|&start| start < now);
         let mut passed = vec![suggested(heard, rules, (named.reading, since)), let_in(heard, first)];
-        let lost = (now + 1..=last).rev().find(|&s| count(s, chord) == 0 && count(s - 1, chord) > 0);
-        let stopped = lost.filter(|_| count(last, chord) == 0).map(|slice| {
-            let carries = |dropped: &&Dropped| {
-                let mut before = std::iter::once(&dropped.parent).chain(dropped.merged.iter());
-                before.any(|&h| carried.holds(h, chord))
-            };
-            let dropped = heard.decisions(slice).dropped.iter().filter(carries);
-            stop(most(dropped.map(|dropped| dropped.why)), slice)
+        let stopped = followed.lost(chord).map(|slice| {
+            let dropped = heard.decisions(slice).dropped.iter().filter(|d| followed.ends(d.before(), chord));
+            stop(most(dropped), slice)
         });
         if stopped.is_none() {
-            passed.push(Passed::Survives { held: count(last, chord), of: own[last - now].len() });
+            let of = stored(heard, last).count();
+            passed.push(Passed::Survives { held: followed.carrying(last, chord).count(), of });
         }
         Path { reading: named.reading, passed, stopped }
     };
-    named.iter().enumerate().map(path).collect()
+    followed.named.iter().enumerate().map(path).collect()
 }
 
 /// Of the interpretations held after the moment's slice that give it the chord of a reading in its key, returns the one that
@@ -176,7 +221,7 @@ fn dropped_at_once(heard: &Heard, rules: &RuleSet, reading: Label) -> Path {
     let gone_on =
         dropped.clone().filter(|d| d.start < now).min_by_key(|d| d.start).map(|d| let_in(heard, d.parent));
     passed.extend(gone_on.or_else(|| opens(heard.decisions(now), &reading)));
-    let stopped = Some(stop(most(dropped.map(|dropped| dropped.why)), now));
+    let stopped = Some(stop(most(dropped), now));
     Path { reading, passed, stopped }
 }
 
@@ -198,20 +243,25 @@ fn never_begun(heard: &Heard, rules: &RuleSet, reading: Label) -> Option<Path> {
     Some(Path { reading, passed: vec![suggested(heard, rules, (reading, None))], stopped })
 }
 
-fn stop(why: Option<DropReason>, slice: usize) -> Stop {
-    Stop { step: Step::Survives, slice, why: why.map_or(Stopped::NotGiven, Stopped::Dropped) }
+fn stop(why: Option<(DropReason, Label)>, slice: usize) -> Stop {
+    Stop {
+        step: Step::Survives,
+        slice,
+        why: why.map_or(Stopped::NotGiven, |(why, reading)| Stopped::Dropped(why, reading)),
+    }
 }
 
-/// The reason given most often: of the rule that dropped the most, the reason that it gave most.
-fn most(reasons: impl Iterator<Item = DropReason>) -> Option<DropReason> {
-    let mut counts: Vec<(DropReason, usize)> = Vec::new();
-    for why in reasons {
-        match counts.iter_mut().find(|(other, _)| *other == why) {
+/// The reason given most often: of the rule that dropped the most, the reason that it gave most, with the last chord of the first
+/// interpretation that it dropped. Reasons told by the same note are one (`DropReason::told_by`), and the first is returned.
+fn most<'d>(dropped: impl Iterator<Item = &'d Dropped>) -> Option<(DropReason, Label)> {
+    let mut counts: Vec<((DropReason, Label), usize)> = Vec::new();
+    for &Dropped { why, reading, .. } in dropped {
+        match counts.iter_mut().find(|((other, _), _)| other.told_by() == why.told_by()) {
             Some((_, count)) => *count += 1,
-            None => counts.push((why, 1)),
+            None => counts.push(((why, reading), 1)),
         }
     }
     let of_rule =
-        |rule: &str| counts.iter().filter(|(why, _)| why.rule() == rule).map(|(_, n)| n).sum::<usize>();
-    counts.iter().max_by_key(|(why, count)| (of_rule(why.rule()), *count)).map(|(why, _)| *why)
+        |rule: &str| counts.iter().filter(|((why, _), _)| why.rule() == rule).map(|(_, n)| n).sum::<usize>();
+    counts.iter().max_by_key(|((why, _), count)| (of_rule(why.rule()), *count)).map(|(why, _)| *why)
 }

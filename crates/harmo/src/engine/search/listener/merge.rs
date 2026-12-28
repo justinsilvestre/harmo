@@ -12,11 +12,11 @@ use crate::engine::fast_hash::FastHashMap;
 use crate::engine::merged::merge_key;
 use crate::engine::model::KeyHypothesisId;
 use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
-use crate::memory::key::play::{KeyPlay, Locals};
+use crate::memory::key::play::Locals;
 
 /// Returns what tells the state apart from others: all of it but its local tonics, which are held as one set.
 pub fn identity(state: &ListenerState) -> ListenerState {
-    ListenerState { play: KeyPlay { locals: Locals::none(), ..state.play }, ..*state }
+    ListenerState { play: state.play.with_locals(Locals::none()), ..*state }
 }
 
 /// A hypothesis held for its state, with the pasts merged into it.
@@ -41,21 +41,17 @@ pub enum Stands {
 }
 
 /// Why a hypothesis stated is not held: another that leaves its state was proposed before it, and it is kept as a past of
-/// that one, at the position given among the hypotheses held in the order proposed.
+/// that one.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub struct MergedInto(pub usize);
+struct Merged;
 
 /// The hypotheses held after a slice, each with the reason.
 pub type HeldAfter = Kept<Held, Stands>;
 
 /// Groups the hypotheses by state and answer and returns one for each, in the order they were first proposed; the first
 /// proposed of each is held. A hypothesis merged away brings its own past and the histories merged into it where
-/// its segment opened. Also returns the hypotheses merged, by their positions among those stated.
-pub fn by_state(
-    pending: &Pending,
-    stated: &Named,
-    (order, slice): (Order, usize),
-) -> (HeldAfter, Vec<(usize, MergedInto)>) {
+/// its segment opened.
+pub fn by_state(pending: &Pending, stated: &Named, (order, slice): (Order, usize)) -> HeldAfter {
     let stated = stated.as_slice();
     let mut merged: Vec<(Locals, Vec<PendingKeyHypothesis>)> = Vec::new();
     let mut index: FastHashMap<ListenerState, usize> = FastHashMap::default();
@@ -66,7 +62,7 @@ pub fn by_state(
             let (locals, others) = &mut merged[at];
             *locals = locals.union(state.play.locals);
             others.push(*hypothesis);
-            return Err(MergedInto(at));
+            return Err(Merged);
         }
         index.insert(identity(state), merged.len());
         merged.push((state.play.locals, Vec::new()));
@@ -80,15 +76,14 @@ pub fn by_state(
         }
     });
     let mut merged = merged.into_iter();
-    let held = decided.kept.map(|position| {
+    decided.kept.map(|position| {
         let ((hypothesis, (state, _)), _) = stated[position];
         let (locals, others) = merged.next().expect("one for each hypothesis held");
-        let state = ListenerState { play: KeyPlay { locals, ..state.play }, ..state };
+        let state = ListenerState { play: state.play.with_locals(locals), ..state };
         let mut pasts = pasts_of(pending, &others);
         order.apply(&mut pasts, slice);
         Held { hypothesis, state, stated: position, pasts }
-    });
-    (held, decided.left_out)
+    })
 }
 
 /// Returns the pasts that the hypotheses merged into one bring to it: the history each grew from and those merged
@@ -112,4 +107,17 @@ pub fn opening_merged<'a>(pending: &'a Pending, hypothesis: &PendingKeyHypothesi
     let chord = pending.chord.get(hypothesis.reads).unit.chord;
     let key = merge_key(hypothesis.parent, &hypothesis.unit, &chord);
     pending.merged.get(&key).map_or(&[], Vec::as_slice)
+}
+
+/// Returns the pasts of a hypothesis held with those merged into it where its segment opens at the slice, each history
+/// once, in the order they were stored.
+pub fn with_opening(
+    pending: &Pending,
+    held: &PendingKeyHypothesis,
+    mut pasts: Vec<KeyHypothesisId>,
+) -> Vec<KeyHypothesisId> {
+    pasts.extend_from_slice(opening_merged(pending, held));
+    pasts.sort_unstable_by_key(|past| past.0);
+    pasts.dedup();
+    pasts
 }

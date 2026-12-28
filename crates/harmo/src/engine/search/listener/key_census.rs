@@ -87,8 +87,7 @@ fn print(moment: &Moment, held: &[&Held], entries: &[Entry]) {
         let mut s = *s;
         if is_applied(i) {
             let local = s.play.in_play().map(|k| k.tonic);
-            s.play.locals = Locals::none();
-            s.play.cadence_open = false;
+            s.play = s.play.with_locals(Locals::none()).without_open_cadence();
             if Some(s.function.key.tonic) == local {
                 s.function.key = s.play.established;
             }
@@ -226,7 +225,7 @@ fn sign_at(
     let play = before.play;
     sign_of_new_key(play.established, play.in_play(), now.awaited, &heard)
         .filter(|(key, _)| key.tonic == tonic)
-        .map(|(key, sign)| label(sign, key, play.established, now.awaited))
+        .map(|(key, by)| label(by.sign(), key, play.established, now.awaited))
 }
 
 fn hash(value: &impl Hash) -> u64 {
@@ -277,7 +276,7 @@ fn by_tonic(state: &ListenerState) -> u64 {
 /// kept. With it, the chord part of the state alone, for the count with the open answers held as a set too.
 fn local_set(state: &ListenerState) -> (u64, ListenerState) {
     let mut state = *state;
-    state.play.locals = Locals::none();
+    state.play = state.play.with_locals(Locals::none());
     let core = (state.chord, state.members_heard, state.bass, state.basses, state.held_bass, state.listening);
     (hash(&(core, state.expectations)), state)
 }

@@ -3,11 +3,13 @@
 //! key's tonic, and a sign of one key settles the opening reading on it, so that the other opening keys heard over the
 //! same chords leave play.
 
-use super::state::ListenerState;
-use super::trace;
-use crate::engine::decision::{Decided, Kept, Passed, Reason, fails, found};
-use crate::engine::search::pending::PendingKeyHypothesis;
+use super::state::{ListenerState, Memories};
+use crate::engine::decision::{Decided, Kept, Passed, Reason, found, stops};
+use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
 use crate::memory::key::play::KeyPlay;
+use crate::memory::key::play::by_all::{SettledForAll, SettledWith};
+use crate::memory::key::play::change::Change;
+use crate::rules::grounds::{ChordHeld, HeardNote};
 use crate::rules::key::opening::{has_as_degree, note_outside, opening_tonic, rules_out_at};
 use crate::score::slicing::Slice;
 use crate::theory::key::Key;
@@ -34,7 +36,7 @@ impl RuledOut {
     /// Counts what the opening key ruled out, given whether the scale test was set aside.
     pub fn by_opening(left_out: &[(Stated, OutOfOpening)], undone: bool) -> RuledOut {
         let by_scale =
-            left_out.iter().filter(|(_, why)| matches!(why, OutOfOpening::OutsideScale(_))).count();
+            left_out.iter().filter(|(_, why)| matches!(why, OutOfOpening::OutsideScale(..))).count();
         RuledOut { by_scale, by_sign: left_out.len() - by_scale, undone, ..RuledOut::default() }
     }
 }
@@ -60,20 +62,20 @@ impl Passed for InOpening {
     const SWITCHED_OFF: InOpening = InOpening::SwitchedOff;
 }
 
-/// Why a hypothesis is dropped by its opening key.
+/// Why a hypothesis is dropped by its opening key, which is given with the reason: the chord may be named in another key.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum OutOfOpening {
-    /// A note of the slice, at the place given among its notes, lies outside the key's scale.
-    OutsideScale(u32),
-    /// A sign settled the opening reading on another key.
-    SettledElsewhere,
+    /// The note given, of the slice, lies outside the key's scale.
+    OutsideScale(HeardNote, Key),
+    /// A sign settled the opening reading on other keys, of which this is the first.
+    SettledElsewhere(SettledForAll, Key),
 }
 
 impl Reason for OutOfOpening {
     fn rule(&self) -> &'static str {
         match self {
-            OutOfOpening::OutsideScale(_) => "opening.scale",
-            OutOfOpening::SettledElsewhere => "opening.settled",
+            OutOfOpening::OutsideScale(..) => "opening.scale",
+            OutOfOpening::SettledElsewhere(..) => "opening.settled",
         }
     }
 }
@@ -83,7 +85,7 @@ pub struct OpeningTests<'a> {
     slices: &'a [Slice],
     index: usize,
     /// The keys that signs have settled the opening reading on, up to the slice.
-    settled: &'a [Key],
+    settled: &'a [SettledForAll],
     /// Whether the notes would rule out the key of every hypothesis.
     pub set_aside: bool,
 }
@@ -95,24 +97,29 @@ impl<'a> OpeningTests<'a> {
     /// heard in the notes, not in one history: once a history's key is settled, every opening reading of that key is
     /// settled with it, and the opening readings of other keys leave play, but for that of the key on whose tonic the
     /// music opened, where it stays beside the keys settled (`stays_beside`): it is settled with them, as the last.
+    /// `sign_heard` gives the sign by which a hypothesis settled its key.
     pub fn at<K>(
         stated: &Kept<Stated, K>,
         (slices, index): (&'a [Slice], usize),
-        settled: &'a mut Vec<Key>,
+        settled: &'a mut Vec<SettledForAll>,
+        mut sign_heard: impl FnMut(&Stated) -> SettledWith,
     ) -> OpeningTests<'a> {
         let plays = || stated.iter().map(|((_, (state, before)), _)| (state.play, before));
         let fits = |play: KeyPlay| !play.opening || !rules_out_at(play.established, slices, index);
         let set_aside = !stated.is_empty() && !plays().any(|(play, _)| fits(play));
-        for (play, _) in plays().filter(|(play, before)| before.opening && !play.opening) {
-            if !settled.contains(&play.established) {
-                settled.push(play.established);
+        let at = index as u32;
+        for (stated, _) in stated.iter() {
+            let (_, (state, before)) = stated;
+            let key = state.play.established;
+            let settles = before.opening && !state.play.opening;
+            if settles && !settled.iter().any(|settled| settled.key == key) {
+                settled.push(SettledForAll { key, at, with: sign_heard(stated) });
             }
         }
         let is_open = |key: Key| plays().any(|(play, _)| play.opening && play.established == key);
         let opened = opening_tonic(&slices[..=index]).filter(|&key| is_open(key));
         if let Some(opened) = opened.filter(|&key| stays_beside(key, settled)) {
-            trace::settled_beside(index, opened);
-            settled.push(opened);
+            settled.push(SettledForAll { key: opened, at, with: SettledWith::OpeningTonic });
         }
         OpeningTests { slices, index, settled, set_aside }
     }
@@ -122,14 +129,17 @@ impl<'a> OpeningTests<'a> {
     pub fn rule_out<K>(&self, stated: Kept<Stated, K>) -> Decided<Stated, (K, InOpening), OutOfOpening> {
         let mut decided = stated.then(|s| self.test(&s.1.0.play), None);
         for ((_, (state, before)), _) in decided.kept.as_mut_slice() {
-            state.play.opening &= !self.is_settled(state.play.established);
-            before.opening &= !self.is_settled(before.established);
+            for play in [&mut state.play, before] {
+                if self.is_settled(play.established) {
+                    *play = play.settled_with_all();
+                }
+            }
         }
         decided
     }
 
-    /// Returns every reason that drops a hypothesis by its opening key, in the order in which `rule_out` tests for them,
-    /// for the trace.
+    /// Returns every reason that drops a hypothesis by its opening key, in the order in which `rule_out` tests for them.
+    #[cfg(test)]
     pub fn all_dropping(&self, (_, (state, _)): &Stated) -> Vec<OutOfOpening> {
         let play = &state.play;
         self.scale_holds(play).err().into_iter().chain(self.is_not_settled_elsewhere(play).err()).collect()
@@ -153,21 +163,42 @@ impl<'a> OpeningTests<'a> {
         };
         let opened = opening_tonic(&self.slices[..=self.index]) == Some(play.established);
         let opened = opened.then_some(InOpening::OpenedOnTonic);
-        found(opened, || OutOfOpening::OutsideScale(outside))
+        found(opened, || OutOfOpening::OutsideScale(outside, play.established))
     }
 
     fn is_not_settled_elsewhere(&self, play: &KeyPlay) -> Result<(), OutOfOpening> {
-        let elsewhere = play.opening && !self.settled.is_empty() && !self.is_settled(play.established);
-        fails(elsewhere, || OutOfOpening::SettledElsewhere)
+        let is_out = play.opening && !self.is_settled(play.established);
+        let elsewhere = self.settled.first().filter(|_| is_out);
+        stops(elsewhere.map(|&settled| OutOfOpening::SettledElsewhere(settled, play.established)))
     }
 
     fn is_settled(&self, key: Key) -> bool {
-        self.settled.contains(&key)
+        self.settled.iter().any(|settled| settled.key == key)
+    }
+}
+
+/// Returns the sign by which a hypothesis settled the opening reading at the slice, with the chord in which it heard it.
+pub fn sign_heard(
+    pending: &Pending,
+    memories: &mut Memories,
+    hypothesis: &PendingKeyHypothesis,
+) -> SettledWith {
+    let heeded = memories.heeded(pending, hypothesis);
+    let mut changes = heeded.each.iter().flat_map(|(_, _, changes)| changes);
+    let settled = changes.find_map(|change| match *change {
+        Change::Settled { by, .. } => Some(by),
+        _ => None,
+    });
+    let by = settled.expect("a key is settled only by a sign");
+    SettledWith::Sign {
+        by,
+        after: hypothesis.parent,
+        chord: ChordHeld::of(&pending.segment(hypothesis).heard),
     }
 }
 
 /// Reports whether the key on whose tonic the music opened stays beside the keys that signs settled: it has the tonic of
 /// each as one of its chords, so that the sign is as well heard as an applied chord and its goal within it.
-fn stays_beside(opened: Key, settled: &[Key]) -> bool {
-    !settled.is_empty() && settled.iter().all(|&key| has_as_degree(opened, key))
+fn stays_beside(opened: Key, settled: &[SettledForAll]) -> bool {
+    !settled.is_empty() && settled.iter().all(|settled| has_as_degree(opened, settled.key))
 }

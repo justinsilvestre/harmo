@@ -1,6 +1,7 @@
 //! Judges, from a note's melodic context and metre alone, whether it makes an ornamental figure.
 //! The judgement names no chord, so every chord reading of a slice hears the same figures.
 
+use crate::rules::grounds::HeardNote;
 use crate::score::slicing::{Slice, SliceNote};
 
 /// How far past the start of the slice the judgement may look for a note's resolution, in quarter notes.
@@ -39,25 +40,22 @@ pub fn ornament_figure(slices: &[Slice], index: usize, note: &SliceNote) -> Opti
 /// Returns the slice where this note is released and the signed step, in semitones, to a note attacked there,
 /// if the release falls within the look-ahead and such a note lies one or two semitones away.
 fn resolution_step<'a>(slices: &'a [Slice], index: usize, note: &SliceNote) -> Option<(&'a Slice, i32)> {
-    resolution(slices, index, note).map(|(release, to)| (release, to.midi - note.midi))
+    let to = resolution(slices, index, note)?;
+    Some((&slices[to.slice()], to.note(slices).midi - note.midi))
 }
 
-/// Returns the slice where this note is released and the nearest note attacked there one or two semitones away,
-/// if the release falls within the look-ahead and there is such a note.
-pub fn resolution<'a>(
-    slices: &'a [Slice],
-    index: usize,
-    note: &SliceNote,
-) -> Option<(&'a Slice, &'a SliceNote)> {
+/// Returns the nearest note one or two semitones away that is attacked in the slice where this note is released, if the
+/// release falls within the look-ahead and there is such a note.
+pub fn resolution(slices: &[Slice], index: usize, note: &SliceNote) -> Option<HeardNote> {
     let limit = slices[index].start + LOOK_AHEAD;
-    let release = slices[index + 1..]
-        .iter()
-        .take_while(|s| s.start <= limit)
-        .find(|s| !s.notes.iter().any(|n| n.midi == note.midi && !n.attacked))?;
-    let distance = |n: &&SliceNote| (n.midi - note.midi).abs();
-    let to =
-        release.notes.iter().filter(|n| n.attacked && (1..=2).contains(&distance(n))).min_by_key(distance)?;
-    Some((release, to))
+    let release = (index + 1..slices.len())
+        .take_while(|&at| slices[at].start <= limit)
+        .find(|&at| !slices[at].notes.iter().any(|n| n.midi == note.midi && !n.attacked))?;
+    let distance = |n: &SliceNote| (n.midi - note.midi).abs();
+    let struck = slices[release].notes.iter().enumerate().filter(|(_, n)| n.attacked);
+    let steps = struck.filter(|(_, n)| (1..=2).contains(&distance(n)));
+    let (place, _) = steps.min_by_key(|(_, n)| distance(n))?;
+    Some(HeardNote::at(slices, (release, place)))
 }
 
 /// Returns whether an upper note struck on a beat repeats a note struck on a weaker position just before,

@@ -1,12 +1,16 @@
 //! The `probe-*` commands: research measures that read the expert labels, each printing what it finds.
 
+pub mod accounts;
 pub mod added_keys;
 pub mod cadences;
+pub mod chord_grounds;
 pub mod drops;
+pub mod key_accounts;
 pub mod key_play;
 pub mod key_signs;
 pub mod layer_offers;
 pub mod nonchord_tones;
+pub mod slices_again;
 pub mod texture;
 
 use crate::args::Args;

@@ -5,7 +5,6 @@ use crate::engine::history::segment_at;
 use crate::engine::layers::ranking::Ranking;
 use crate::engine::model::{Function, KeyHypothesisId};
 use crate::engine::search::Analysis;
-use crate::engine::search::listener::trace;
 use crate::heard::{Heard, lagged_slice};
 use crate::offers::config::OfferConfig;
 use crate::offers::offer::filter::Unheard;
@@ -13,9 +12,11 @@ use crate::offers::offer::pool::OfferPool;
 use crate::offers::offer::pool::reasons::LeftOut;
 use crate::offers::offered::by_states::unsettled::unsettled_places;
 use crate::offers::offered::by_states::{ByStates, Given, given_by_states};
-use crate::offers::offered::left_behind::withhold;
+use crate::offers::offered::left_behind::{LeftBehind, how_left, withhold};
 use crate::offers::offered::reasons::NotOffered;
-use crate::offers::order::cost::{Affordable, ByCost, Cost, TooCostly, by_cost, costs, margin, reasons};
+use crate::offers::order::cost::{
+    Affordable, ByCost, Cost, CostsMore, TooCostly, by_cost, costs, margin, reasons,
+};
 use crate::offers::order::{Moment, put_in_order};
 use crate::score::slicing::Slice;
 use crate::theory::label::Label;
@@ -90,7 +91,7 @@ pub fn offered_given_at(
 /// The readings are put in order after they are chosen, and those too costly to believe left out (`listed`); no score has a
 /// part in choosing them.
 pub fn offered_given(heard: &Heard, pool: &OfferPool, config: &OfferConfig) -> Vec<Given> {
-    let (listed, _) = listed((heard, pool), chosen(heard, pool, config).given, trace::is_on());
+    let (listed, _) = listed((heard, pool), chosen(heard, pool, config).given, false);
     listed.into_items().into_iter().map(|(given, _)| given).collect()
 }
 
@@ -156,18 +157,16 @@ fn listed(
     let yardsticks = yardsticks(pool, &chosen);
     let readings = chosen.into_iter().map(Weighed::Chosen);
     let decided = decided_by_cost(&moment, readings.collect(), yardsticks);
-    let told = if tells { reasons(&decided, Weighed::label) } else { Vec::new() };
-    let of_chosen = |(weighed, reason): (&Weighed, String)| match weighed {
+    let told = if tells { reasons((heard, &moment), &decided, Weighed::label) } else { Vec::new() };
+    let of_chosen = |(weighed, reason): (&Weighed, CostsMore)| match weighed {
         Weighed::Chosen(given) => Some((given.clone(), NotOffered::TooCostly(reason))),
         Weighed::Yardstick(_) => None,
     };
     let mut not_listed: Vec<(Given, NotOffered)> = told.into_iter().filter_map(of_chosen).collect();
     let decided = withhold(heard, decided.kept.filter_map(|(weighed, _)| weighed.chosen()));
     let left_behind = decided.left_out.into_iter().filter(|_| tells);
-    not_listed.extend(left_behind.map(|(given, why)| (given, NotOffered::LeftBehind(why))));
-    for (given, why) in &not_listed {
-        trace::offer_not_listed(heard.now(), given, why);
-    }
+    let how = |why: LeftBehind| NotOffered::LeftBehind(why, how_left(heard, &why));
+    not_listed.extend(left_behind.map(|(given, why)| (given, how(why))));
     let mut kept = decided.kept.with_reasons(|_, (affordable, ())| affordable);
     put_in_order(&moment, kept.as_mut_slice(), |(given, _)| given.label());
     (kept, not_listed)

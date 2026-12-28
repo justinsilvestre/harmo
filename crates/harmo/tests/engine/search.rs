@@ -1,3 +1,4 @@
+mod again;
 mod audit;
 mod exits;
 
@@ -8,6 +9,7 @@ use harmo::engine::model::{
 };
 use harmo::engine::moment::Moment;
 use harmo::engine::ruleset::RuleSet;
+use harmo::engine::search::decisions::SliceDecisions;
 use harmo::engine::search::pending::{Pending, PendingChordHypothesisId, PendingKeyHypothesis};
 use harmo::engine::search::step::Search;
 use harmo::engine::search::*;
@@ -90,8 +92,8 @@ fn step_after(readings: &[Reading], rules: &RuleSet) -> Pending {
     let beam: Vec<KeyHypothesisId> = (0..readings.len() as u32).map(KeyHypothesisId::new).collect();
     let config = Config::default();
     let stopwatch = Stopwatch::start();
-    let mut search = Search { rules, config: &config, stopwatch, audit: None, decisions: None };
-    search.step(&Moment { slices: &slices, index: 1, layers: &layers }, (&beam, &[]))
+    let mut search = Search { rules, config: &config, stopwatch, audit: None };
+    search.step(&Moment { slices: &slices, index: 1, layers: &layers }, &beam, &mut None::<SliceDecisions>)
 }
 
 /// Returns the pending chord hypothesis of each hypothesis that opens a C major chord after `parent`.

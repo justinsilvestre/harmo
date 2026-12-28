@@ -3,9 +3,11 @@
 //! score.
 
 use super::beside::BesideMoment;
-use super::words::{self, Told};
+use super::words;
 use crate::explain::trace::words::{Music, cited_apart};
+use crate::reasons::Told;
 use harmo::considered::{Considered, Passed, Step};
+use harmo::engine::ruleset::RuleSet;
 use harmo::heard::Heard;
 use harmo::output::offers::PreferredOutput;
 use harmo::pitch::tpc_name;
@@ -161,6 +163,7 @@ pub const STEPS: [StepOutput; 5] = [
 /// Collects the tables of moments, listing each reading and reason once.
 pub struct Tables<'a> {
     music: Music<'a>,
+    rules: &'a RuleSet,
     output: TableOutput,
     reading_places: HashMap<ReadingOutput, usize>,
     reason_places: HashMap<String, usize>,
@@ -169,7 +172,7 @@ pub struct Tables<'a> {
 }
 
 impl<'a> Tables<'a> {
-    pub fn new(music: Music<'a>, lag: f64) -> Tables<'a> {
+    pub fn new((music, rules): (Music<'a>, &'a RuleSet), lag: f64) -> Tables<'a> {
         let output = TableOutput {
             steps: STEPS,
             lag,
@@ -182,7 +185,7 @@ impl<'a> Tables<'a> {
             moments: vec![],
         };
         let (reading_places, reason_places) = (HashMap::new(), HashMap::new());
-        Tables { music, output, reading_places, reason_places, note_places: HashMap::new() }
+        Tables { music, rules, output, reading_places, reason_places, note_places: HashMap::new() }
     }
 
     /// Adds the table of the moment heard, given the readings considered there and what is known of it. The readings `named`
@@ -225,7 +228,7 @@ impl<'a> Tables<'a> {
         let mut reasons = Vec::new();
         let (mut rank, mut preferred) = (None, None);
         for passed in &row.passed {
-            let told = words::passed(passed, &row.reading, (at, until), self.music);
+            let told = words::passed(passed, &row.reading, (at, until), (self.music, self.rules));
             if let Passed::Offered { rank: its, preferred: why, .. } = passed {
                 rank = Some(*its);
                 preferred = why.as_ref().map(|why| self.preference(PreferredOutput::of(why, &row.reading)));

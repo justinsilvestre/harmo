@@ -4,6 +4,7 @@ use crate::engine::model::KeyHypothesisId;
 use crate::engine::moment::Moment;
 use crate::engine::ruleset::{Overrides, RuleSet};
 use crate::engine::search::continuations::{continuations, extend_chord_hypotheses};
+use crate::engine::search::decisions::SliceDecisions;
 use crate::engine::search::exits::Exits;
 use crate::engine::search::listener::rehear::ruled_out;
 use crate::engine::search::pending::Pending;
@@ -33,8 +34,7 @@ pub fn at_each_slice(mut f: impl FnMut(&Moment, &[KeyHypothesisId], &RuleSet)) {
 
 /// The exits of the interpretations held, as the search reads them at the slice.
 pub fn exits(moment: &Moment, held: &[KeyHypothesisId], rules: &RuleSet) -> Exits {
-    let mut exits = Exits::of(moment, held);
-    exits.read_keys_in_play();
+    let mut exits = Exits::held(moment, held);
     exits.set_rehearing(&ruled_out(&extended(moment, held, rules), moment));
     exits
 }
@@ -52,5 +52,5 @@ pub fn proposals(moment: &Moment, exits: &Exits, rules: &RuleSet) -> Proposals {
 /// Every interpretation proposed at the slice, before the tests of evidence.
 pub fn proposed(moment: &Moment, held: &[KeyHypothesisId], rules: &RuleSet) -> Pending {
     let (config, stopwatch) = (Config::default(), Stopwatch::start());
-    Search { rules, config: &config, stopwatch, audit: None, decisions: None }.step(moment, (held, &[]))
+    Search { rules, config: &config, stopwatch, audit: None }.step(moment, held, &mut None::<SliceDecisions>)
 }

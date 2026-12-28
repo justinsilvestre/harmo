@@ -1,293 +1,163 @@
-//! `explain --trace`: the steps by which the engine came to hold and offer a reading of a moment, or where
-//! its path ended, each with the condition behind it, its decision in docs/design/listener-state.md and its source.
-//! The steps come from a record kept as the search runs (`harmo::engine::search::listener::trace`), in a search of its
-//! own made with the same settings.
+//! `explain --trace`: which readings the engine offers for a moment and why, and for each reading asked about, where its chord
+//! began and by which notes, how its key stands, and the step at which it ended. All of it is told from the account of each
+//! reading (`harmo::account`), which calls the steps of the search again on what the search stored.
 
+pub mod chord;
+pub mod ends;
 pub mod keys;
-pub mod steps;
+pub mod offered;
 pub mod words;
 
-use crate::analyze::{ScoreSearch, search_score};
-use crate::args::Args;
-use harmo::engine::search::listener::trace::{self, Record, Target};
-use harmo::heard::{Heard, lagged_slice};
+use crate::analyze::ScoreSearch;
+use ends::{Ending, ending};
+use harmo::account::{ChordAccount, ChordAccounts, End};
+use harmo::engine::key::account::KeyAccounts;
+use harmo::engine::search::taken::SlicesAgain;
+use harmo::heard::Heard;
 use harmo::offers::offer::pool::OfferPool;
-use harmo::offers::offered::holders::{Offering, offered_given, offering};
-use harmo::offers::offered::reasons::LetIn;
-use harmo::offers::told::{alike, chord_start};
+use harmo::offers::offered::holders::{Offering, offering};
 use harmo::score::model::Score;
 use harmo::theory::chord::QUALITIES;
 use harmo::theory::label::Label;
+use std::error::Error;
 use words::Music;
 
-/// What a trace found: the record of the reading asked about first, those of any others asked about, and the readings
-/// offered at the moment in the same search, each with why it is offered and its own record,
-/// where it has one.
-pub struct Traced {
-    pub record: Record,
-    pub others: Vec<Record>,
-    /// How many of these records, the first included, are of the chords that the first name asked about goes for.
-    pub of_first_name: usize,
-    pub offered: Vec<(Label, LetIn, Option<Record>)>,
-    /// The records of the first reading's chord in each other key that names it, to tell why its readings there are
-    /// not offered.
-    pub elsewhere: Vec<Record>,
-    /// The slice at which the explanation tells the chord of each reading offered to begin (`offers::told`).
-    pub starts: Vec<(Label, usize)>,
-    /// How many quarter notes after the moment its readings are taken.
-    pub lag: f64,
-    /// The last slice that must have been heard before they can be given.
-    pub given: usize,
+/// The trace of the readings asked about at one moment.
+pub struct Trace {
+    /// Why the first of them is not offered, or where it is, why it is.
+    pub summary: String,
+    /// The lines of the trace.
+    pub lines: Vec<String>,
 }
 
-impl Traced {
-    /// Puts first, of the records of the `count` chords that the first name goes for, the one whose reading came furthest:
-    /// offered, or else weighed by the offering, or else held the longest.
-    fn furthest_first(mut self, count: usize) -> Traced {
-        self.of_first_name = count.min(1 + self.others.len());
-        let furthest = |record: &Record| {
-            let is_offered = self.offered.iter().any(|(label, _, _)| *label == record.target.reading);
-            let last_held = record.onward.iter().rev().find(|o| o.states > 0).map(|o| o.slice);
-            let is_weighed = record.offer_entries.iter().any(|entry| entry.label == record.target.reading);
-            (is_offered, is_weighed, last_held, record.fates.iter().map(|fate| fate.slice).max())
-        };
-        let places = 0..self.of_first_name - 1;
-        let best = places.rev().max_by_key(|&place| furthest(&self.others[place]));
-        if let Some(best) = best.filter(|&best| furthest(&self.others[best]) > furthest(&self.record)) {
-            std::mem::swap(&mut self.record, &mut self.others[best]);
-        }
-        self
+impl Trace {
+    /// Traces each reading named, or `default` where none is, at the moment held by slice `at`. A name that goes for several
+    /// chords is traced as each.
+    pub fn of(music: (&Score, &ScoreSearch), at: usize, (names, default): (&[String], Label)) -> Trace {
+        traced(music, at, (names, default)).unwrap_or_else(|differs| {
+            let failed = format!("There is no trace: {differs}.");
+            Trace { summary: failed.clone(), lines: vec![failed] }
+        })
     }
 
-    /// The records of the chords that the first name asked about goes for.
-    pub fn of_first_name(&self) -> impl Iterator<Item = &Record> {
-        std::iter::once(&self.record).chain(&self.others[..self.of_first_name - 1])
-    }
-
-    /// Whether another reading traced bears the same name as this one, for another chord.
-    pub fn shares_name(&self, reading: &Label) -> bool {
-        let is_namesake = |other: &Label| {
-            other.key == reading.key && other.figure() == reading.figure() && other.chord() != reading.chord()
-        };
-        std::iter::once(&self.record).chain(&self.others).any(|record| is_namesake(&record.target.reading))
-    }
-}
-
-/// The trace of the readings asked about at one moment, or why there is none.
-pub struct Trace<'a> {
-    music: (&'a Score, &'a ScoreSearch),
-    /// The names of readings asked about that the vocabulary writes no reading for.
-    unnamed: Vec<String>,
-    /// Whether the first reading asked about is one of them.
-    is_first_unnamed: bool,
-    /// What the search with the trace on found, where the vocabulary names a reading asked about.
-    pub traced: Option<Result<Traced, String>>,
-}
-
-impl<'a> Trace<'a> {
-    /// Traces each reading named, or `default` where none is, at the moment held by slice `at`.
-    pub fn of(
-        args: &Args,
-        music: (&'a Score, &'a ScoreSearch),
-        at: usize,
-        (names, default): (&[String], Label),
-    ) -> Trace<'a> {
-        let weighed = readings_weighed(music.1, at);
-        let (mut readings, unnamed) = labels_named(names, default, (music.1, &weighed));
-        if names.is_empty() {
-            readings.push(default);
-        }
-        let is_first_unnamed = names.first().is_some_and(|name| unnamed.contains(name));
-        let first = names.first().map_or(1, |name| labels_bearing(name, default, (music.1, &weighed)).len());
-        let traced = (!readings.is_empty())
-            .then(|| traced(args, music, at, &readings).map(|traced| traced.furthest_first(first.max(1))));
-        Trace { music, unnamed, is_first_unnamed, traced }
-    }
-
-    /// Why the first reading asked about is not offered: the summary its trace begins with.
-    pub fn why_not_offered(&self, code: bool) -> String {
-        match &self.traced {
-            _ if self.is_first_unnamed => unnamed(&self.unnamed[0]),
-            Some(Ok(traced)) => {
-                let summary = |record: &Record| {
-                    let summary = steps::why_not_offered(record, self.words(traced));
-                    words::show_code(&summary, code).to_string()
-                };
-                let records: Vec<&Record> = traced.of_first_name().collect();
-                match records.as_slice() {
-                    [only] => summary(only),
-                    several => {
-                        let one = |record: &&Record| {
-                            format!("{}: {}", words::notes_of(record.target.reading.chord()), summary(record))
-                        };
-                        let each: Vec<String> = several.iter().map(one).collect();
-                        format!("The figure stands for {} chords. {}", several.len(), each.join(" "))
-                    }
-                }
-            }
-            Some(Err(error)) => failed(error),
-            None => String::new(),
-        }
-    }
-
-    /// Prints the readings offered at the moment, each with why, then the steps to each reading asked about, and with
-    /// `--all` to each reading offered as well.
-    pub fn print(&self, args: &Args) {
+    /// Prints the trace and the sources it cites, with the places in the code where `code` asks for them.
+    pub fn print(&self, code: bool) {
         println!("TRACE");
-        // A reading the vocabulary cannot name is reported and left out; the others are traced.
-        self.unnamed.iter().for_each(|name| println!("{}", unnamed(name)));
-        match &self.traced {
-            Some(Ok(traced)) => {
-                let lines = steps::lines(traced, self.words(traced), args.has("all"));
-                let shown: Vec<String> =
-                    (lines.iter().map(|line| words::show_code(line, args.has("code")).to_string()))
-                        .filter(|line| !line.trim().is_empty())
-                        .collect();
-                shown.iter().for_each(|line| println!("{line}"));
-                print_sources_of(&shown);
-            }
-            Some(Err(error)) => println!("{}", failed(error)),
-            None => {}
-        }
+        let lines: Vec<String> = self.lines.iter().map(|line| words::show_code(line, code)).collect();
+        lines.iter().for_each(|line| println!("{line}"));
+        print_sources(&lines);
     }
 
-    /// Prints the sources that the reason a reading is not offered cites.
+    /// The summary as printed.
+    pub fn why_not_offered(&self, code: bool) -> String {
+        words::show_code(&self.summary, code)
+    }
+
+    /// Prints the sources that the summary cites.
     pub fn print_sources(&self) {
-        print_sources_of(&[self.why_not_offered(false)]);
-    }
-
-    fn words<'b>(&'b self, traced: &'b Traced) -> Music<'b> {
-        let (score, search) = self.music;
-        Music { score, slices: &search.slices, offered: &[], elsewhere: &traced.elsewhere }
+        print_sources(&[self.why_not_offered(false)]);
     }
 }
 
-fn unnamed(name: &str) -> String {
-    format!("No reading the vocabulary writes is named {name:?}, so it is not traced.")
-}
-
-fn failed(error: &str) -> String {
-    format!("The search for the trace failed: {error}")
-}
-
-fn print_sources_of(lines: &[String]) {
+fn print_sources(lines: &[String]) {
     if let Some(sources) = words::sources_line(lines) {
         println!("{sources}");
     }
 }
 
-/// Searches the score again with the trace on, once for all the readings asked about and those offered at the moment,
-/// and returns their records with the readings offered.
-pub fn traced(
-    args: &Args,
+fn traced(
     (score, search): (&Score, &ScoreSearch),
     at: usize,
-    readings: &[Label],
-) -> Result<Traced, String> {
-    let slices = &search.slices;
+    (names, default): (&[String], Label),
+) -> Result<Trace, Box<dyn Error>> {
+    let music = Music { score, slices: &search.slices };
     let offers = &search.config.offers;
-    let until = lagged_slice(slices, at, offers.offer_lag);
-    let measure = slices[at].measure;
-    let from = slices.iter().position(|s| s.measure + 1 >= measure).unwrap_or(0).min(at);
-    let offered_in = |search: &ScoreSearch| -> Vec<(Label, LetIn)> {
-        let heard = Heard::at(&search.analysis, &search.slices, at, offers.offer_lag);
-        let pool = OfferPool::for_offers(&heard, offers);
-        let offered = pool.map(|pool| offered_given(&heard, &pool, offers)).unwrap_or_default();
-        offered.iter().map(|given| (given.label(), given.why())).collect()
-    };
-    let starts = || -> Vec<(Label, usize)> {
-        let heard = Heard::at(&search.analysis, slices, at, offers.offer_lag);
-        let pool = OfferPool::for_offers(&heard, offers);
-        let given = pool.map(|pool| offered_given(&heard, &pool, offers)).unwrap_or_default();
-        given
-            .iter()
-            .map(|given| (given.label(), chord_start(&heard, &alike(&heard, &given.givers()))))
-            .collect()
-    };
-    let target = |reading: Label| Target { reading, at, from, until };
-    // A reading offered is followed from the start of the piece, so that where its chord began and how its key stood
-    // there are on record however long the chord has sounded.
-    let whole = |reading: Label| Target { from: 0, ..target(reading) };
-    let first: Vec<Target> = offered_in(search).into_iter().map(|(label, _)| whole(label)).collect();
-    let asked: Vec<Target> = (readings.iter())
-        .map(|&reading| match first.iter().any(|t| t.reading == reading) {
-            true => whole(reading),
-            false => target(reading),
-        })
-        .collect();
-    let elsewhere: Vec<Target> = elsewhere(readings[0], search).into_iter().map(target).collect();
-    trace::start(&[asked.clone(), first.clone(), elsewhere.clone()].concat());
-    // The offering runs with the record still on, so that what it found of each reading traced is recorded.
-    let offered_again = search_score(args, score).map(|again| offered_in(&again));
-    let mut records = trace::finish().into_iter();
-    let mut asked: Vec<Record> = records.by_ref().take(asked.len()).collect();
-    let mut by_reading: Vec<(Label, Record)> =
-        first.iter().map(|t| t.reading).zip(records.by_ref().take(first.len())).collect();
-    let elsewhere: Vec<Record> = records.collect();
-    if asked.is_empty() {
-        return Err("the trace recorded nothing".to_string());
-    }
-    let record = asked.remove(0);
-    let offered = offered_again?.into_iter().map(|(label, why)| {
-        let at = by_reading.iter().position(|(l, _)| *l == label);
-        (label, why, at.map(|at| by_reading.remove(at).1))
-    });
-    Ok(Traced {
-        record,
-        others: asked,
-        of_first_name: 1,
-        offered: offered.collect(),
-        elsewhere,
-        starts: starts(),
-        lag: offers.offer_lag,
-        given: Heard::at(&search.analysis, slices, at, offers.offer_lag).given_through(),
-    })
-}
-
-/// The reading's chord, over its root, in each other key whose vocabulary names it there without a tonicization.
-fn elsewhere(reading: Label, search: &ScoreSearch) -> Vec<Label> {
-    use harmo::theory::key::{Key, Mode};
-    let chord = reading.chord();
-    let interpreters = &search.rules.key.interpreters;
-    let keys = (reading.key.tonic - 7..=reading.key.tonic + 7)
-        .flat_map(|tonic| [Key::new(tonic, Mode::Major), Key::new(tonic, Mode::Minor)])
-        .filter(|&key| key != reading.key);
-    keys.filter(|&key| {
-        interpreters
-            .iter()
-            .flat_map(|interpret| interpret(key, chord))
-            .any(|f| f.key == key && f.tonicized.is_none())
-    })
-    .map(|key| Label::new(key, None, chord, chord.root))
-    .collect()
-}
-
-/// Returns the readings named that the vocabulary writes, in order, each once, and the names it writes no reading for. A name
-/// that goes for several chords gives a reading for each.
-pub fn labels_named(
-    names: &[String],
-    default: Label,
-    (search, weighed): (&ScoreSearch, &[Label]),
-) -> (Vec<Label>, Vec<String>) {
-    let mut labels = Vec::new();
-    let mut unnamed = Vec::new();
+    let heard = Heard::at(&search.analysis, &search.slices, at, offers.offer_lag);
+    let keys = KeyAccounts::new(&search.analysis.layers, &search.slices);
+    let again = SlicesAgain::new(&search.analysis.layers, &search.slices, (&search.rules, &offers.engine));
+    let accounts = ChordAccounts::new(&heard, offers, (&keys, &again));
+    let mut lines = vec![format!(
+        "Readings offered for {}, once the music has been heard to {}, in their order. The engine follows several \
+         interpretations of the music at once, and offers the readings of those that go on:",
+        music.place(at),
+        music.place(heard.given_through())
+    )];
+    let offered = offered::offered_lines((&accounts, &keys), at, music)?;
+    lines.extend(if offered.is_empty() { vec!["- none.".to_string()] } else { offered });
+    let weighed = readings_weighed(search, at);
+    let default_name = [String::new()];
+    let names = if names.is_empty() { &default_name[..] } else { names };
+    let mut summary = None;
     for name in names {
-        let bearing = labels_bearing(name, default, (search, weighed));
+        let bearing = match name.is_empty() {
+            true => vec![default],
+            false => labels_bearing(name, default, (search, &weighed)),
+        };
         if bearing.is_empty() {
-            unnamed.push(name.clone());
+            let unnamed = format!("harmo knows no chord by the name {name:?}, so nothing is told of it.");
+            lines.push(unnamed.clone());
+            summary.get_or_insert(unnamed);
+            continue;
         }
-        for label in bearing {
-            if !labels.contains(&label) {
-                labels.push(label);
-            }
+        let mut told: Vec<ChordAccount> =
+            bearing.into_iter().map(|label| accounts.of(label)).collect::<Result<_, _>>()?;
+        told.sort_by_key(|account| std::cmp::Reverse(how_far(account)));
+        let endings: Vec<Ending> = told.iter().map(|account| ending(account, at, music)).collect();
+        for (account, ending) in told.iter().zip(&endings) {
+            lines.extend(reading_lines(account, ending, &keys, at, music)?);
         }
+        summary.get_or_insert_with(|| summed(&told, &endings));
     }
-    (labels, unnamed)
+    Ok(Trace { summary: summary.unwrap_or_default(), lines })
 }
 
-/// Returns the first reading named, as `labels_bearing` finds them.
-pub fn label_named(name: &str, default: Label, search: &ScoreSearch) -> Option<Label> {
-    labels_bearing(name, default, (search, &[])).into_iter().next()
+/// The lines about one reading asked about.
+fn reading_lines(
+    account: &ChordAccount,
+    ending: &Ending,
+    keys: &KeyAccounts,
+    at: usize,
+    music: Music,
+) -> Result<Vec<String>, Box<dyn Error>> {
+    let reading = &account.reading;
+    let mut lines = vec![format!(
+        "Reading: {} ({}), at {}:",
+        words::reading_over_bass(reading),
+        words::notes_of(reading.chord()),
+        music.place(at)
+    )];
+    let mut told = chord::begun(reading, &account.begun, music);
+    let key = keys::key_told(account, (keys, "this reading"), music)?;
+    told.extend(key);
+    told.push(ending.summary.clone());
+    told.extend(ending.more.iter().cloned());
+    lines.extend(told.into_iter().map(|line| format!("- {line}")));
+    Ok(lines)
+}
+
+/// The summary of the readings that one name goes for.
+fn summed(told: &[ChordAccount], endings: &[Ending]) -> String {
+    match endings {
+        [only] => only.summary.clone(),
+        several => {
+            let one = |(account, ending): (&ChordAccount, &Ending)| {
+                format!("{}: {}", words::notes_of(account.reading.chord()), ending.summary)
+            };
+            let each: Vec<String> = told.iter().zip(several).map(one).collect();
+            format!("The figure stands for {} chords. {}", several.len(), each.join(" "))
+        }
+    }
+}
+
+/// How far a reading came: to its last step, and for one that was dropped, to its last slice.
+fn how_far(account: &ChordAccount) -> (usize, usize) {
+    match &account.end {
+        End::Offered { .. } => (4, 0),
+        End::LeftOut(_) => (3, 0),
+        End::GivenAs(_) | End::NamedAs(_) => (2, 0),
+        End::Lost(loss) => (1, loss.at),
+        End::NeverBegun(_) => (0, 0),
+    }
 }
 
 /// The readings of the moment that the offering weighed, offered or left out beside the others.
@@ -299,6 +169,11 @@ fn readings_weighed(search: &ScoreSearch, at: usize) -> Vec<Label> {
     let Offering { offered, not_listed, .. } = offering(&heard, &pool, offers);
     let offered = offered.iter().map(|(given, _)| given.label());
     offered.chain(not_listed.iter().map(|(given, _)| given.label())).collect()
+}
+
+/// Returns the first reading named, as `labels_bearing` finds them.
+pub fn label_named(name: &str, default: Label, search: &ScoreSearch) -> Option<Label> {
+    labels_bearing(name, default, (search, &[])).into_iter().next()
 }
 
 /// Returns the readings that bear a name, `FIGURE in KEY` or a figure alone in the key of `default`, among those that the

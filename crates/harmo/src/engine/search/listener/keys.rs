@@ -20,17 +20,19 @@
 //! key is still out of play leaves play there, its sign not having come.
 
 use super::opening::{InOpening, Stated};
-use crate::engine::decision::{Decided, Kept, Passed, Reason, fails, found};
+use crate::engine::decision::{Decided, Kept, Passed, Reason, found, stops};
 use crate::engine::layers::Layers;
 use crate::engine::model::KeyHypothesisId;
 use crate::engine::moment::Moment;
 use crate::engine::search::evidence::Fits;
 use crate::engine::search::pending::{Pending, PendingKeyHypothesis};
-use crate::memory::key::play::KeyPlay;
-use crate::rules::key::mode::holds_mode;
-use crate::rules::key::opening::holds_notes_so_far;
+use crate::memory::key::play::{KeyPlay, Locals};
+use crate::rules::grounds::{ChordHeld, HeardNote};
+use crate::rules::key::mode::{ThirdHeard, mode_taken_over};
+use crate::rules::key::opening::note_outside_so_far;
 use crate::rules::key::sign::{has_accidental_ahead, is_diatonic_chord};
 use crate::score::slicing::Slice;
+use crate::theory::chord::Chord;
 use crate::theory::key::Key;
 
 /// While the opening reading is held, a chord is named only in a key whose scale holds the notes heard so far, the
@@ -62,7 +64,8 @@ pub fn rule_out<K>(
 }
 
 /// Returns every reason that drops a hypothesis by the key it names its chord in, in the order in which `rule_out`
-/// tests for them, for the trace.
+/// tests for them.
+#[cfg(test)]
 pub fn all_dropping(pending: &Pending, moment: &Moment, stated: &Stated) -> Vec<OutOfPlay> {
     let named = named_in_play(pending, stated, moment).err();
     named.into_iter().chain(bears_out_pivot(moment, stated).err()).collect()
@@ -106,20 +109,61 @@ impl Passed for NamedIn {
 /// Why a hypothesis is dropped by the key it names its chord in.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum OutOfPlay {
-    /// No sign has settled the opening reading, and the key's scale lacks a note heard so far.
-    OpeningKeyLacks,
+    /// No sign has settled the opening reading, and the key's scale lacks a note heard so far: the first such is given.
+    OpeningKeyLacks(HeardNote),
     /// The key is not in play.
-    NotInPlay,
+    NotInPlay(NotInPlay),
     /// The chord before was named in a key whose sign has not come, and this chord begins in another key.
-    PivotUnborne,
+    PivotUnborne(PivotUnborne),
+}
+
+/// The keys in play that a key was compared with, and by what it is none of them.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct NotInPlay {
+    /// The key held after the slice, and the local tonics possible beside it.
+    pub held: Key,
+    pub locals: Locals,
+    /// A key in play on the same tonic, in the other mode, where there is one.
+    pub other_mode: Option<OtherMode>,
+    /// Whether the key was in play before the slice, as a local tonic whose span the chord ends.
+    pub ended: bool,
+    /// Why the chord is no common chord named before the sign of the key. `None` where a sign settles the opening reading at
+    /// the slice, since the chord is then named in the key settled.
+    pub not_common: Option<NotCommon>,
+}
+
+/// A key in play whose other mode has not taken over.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct OtherMode {
+    pub in_play: Key,
+    /// The third heard last on its tonic, that of the mode in play; `None` where neither third has been heard alone.
+    pub third: Option<ThirdHeard>,
+}
+
+/// Why a chord is not heard as a common chord before the sign of a key.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum NotCommon {
+    /// The key doesn't have the chord.
+    NotInKey,
+    /// The key held doesn't have it.
+    NotInHeld,
+    /// No note that the key has and the key held lacks sounds within the look-ahead.
+    NothingAhead,
+}
+
+/// A chord named in a key that is still out of play as the next chord begins in another key.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct PivotUnborne {
+    pub named: Key,
+    pub chord: ChordHeld,
 }
 
 impl Reason for OutOfPlay {
     fn rule(&self) -> &'static str {
         match self {
-            OutOfPlay::OpeningKeyLacks => "key.opening_lacks",
-            OutOfPlay::NotInPlay => "key.in_play",
-            OutOfPlay::PivotUnborne => "key.pivot_unborne",
+            OutOfPlay::OpeningKeyLacks(_) => "key.opening_lacks",
+            OutOfPlay::NotInPlay(_) => "key.in_play",
+            OutOfPlay::PivotUnborne(_) => "key.pivot_unborne",
         }
     }
 }
@@ -134,33 +178,39 @@ fn named_in_play(
     let (key, after) = (state.function.key, state.play);
     let start = pending.segment(hypothesis).heard.start as usize;
     let opens = start == index;
-    let names = |play: &KeyPlay| names_in_mode(play, key, (slices, index));
+    let names = |play: &KeyPlay| named_in_mode((play.established, play.locals), key, (slices, index));
+    let not_in_play = |other_mode, ended, not_common| {
+        let (held, locals) = (after.established, after.locals);
+        OutOfPlay::NotInPlay(NotInPlay { held, locals, other_mode, ended, not_common })
+    };
     if before.opening && !after.opening {
-        return found(names(&after).then_some(NamedIn::InPlay), || OutOfPlay::NotInPlay);
+        return match names(&after) {
+            Ok(()) => Ok(NamedIn::InPlay),
+            Err(other_mode) => found(None, || not_in_play(other_mode, false, None)),
+        };
     }
     if before.opening && after.opening {
-        let holds = holds_notes_so_far(key, slices, index);
-        if !holds && super::fires::is_on() {
+        let outside = note_outside_so_far(key, slices, index);
+        if outside.is_some() && super::fires::is_on() {
             super::fires::print("opening_out_of_scale", slices[start].start, slices[index].start, Some(key));
         }
-        return found(holds.then_some(NamedIn::OpeningScale), || OutOfPlay::OpeningKeyLacks);
+        return match outside {
+            None => Ok(NamedIn::OpeningScale),
+            Some(note) => found(None, || OutOfPlay::OpeningKeyLacks(note)),
+        };
     }
     if after.opening {
         return Ok(NamedIn::Opening);
     }
-    if opens && names(before) && !ends_span(before, after, key) {
+    let ended = opens && names(before).is_ok() && ends_span(before, after, key);
+    if opens && names(before).is_ok() && !ended {
         return Ok(NamedIn::InPlayBefore);
     }
-    if names(&after) {
-        return Ok(NamedIn::InPlay);
-    }
-    let held = after.established;
-    let has_sign_ahead = is_diatonic_chord(state.chord, key)
-        && is_diatonic_chord(state.chord, held)
-        && has_accidental_ahead(held, key, slices, index);
-    if !has_sign_ahead && super::fires::is_on() {
+    let Err(other_mode) = names(&after) else { return Ok(NamedIn::InPlay) };
+    let not_common = common_before_sign((state.chord, key), after.established, (slices, index)).err();
+    if not_common.is_some() && super::fires::is_on() {
         let kind = match opens {
-            _ if before.holds(key) && !names(before) || after.holds(key) => Some("mode_not_in_play"),
+            _ if before.holds(key) && names(before).is_err() || after.holds(key) => Some("mode_not_in_play"),
             true if before.holds(key) => Some("name_in_key_ended"),
             false if before.holds(key) => Some("name_in_key_lapsed"),
             _ => None,
@@ -169,29 +219,49 @@ fn named_in_play(
             super::fires::print(kind, slices[start].start, slices[index].start, Some(key));
         }
     }
-    found(has_sign_ahead.then_some(NamedIn::SignAhead), || OutOfPlay::NotInPlay)
+    match not_common {
+        None => Ok(NamedIn::SignAhead),
+        why => found(None, || not_in_play(other_mode, ended, why)),
+    }
 }
 
-/// Tests that a hypothesis does not leave a pivot unborne (`leaves_pivot_unborne`).
+/// Tests whether a chord is common to a key and the key held, with a note of the key foreign to the key held within the
+/// look-ahead.
+fn common_before_sign(
+    (chord, key): (Chord, Key),
+    held: Key,
+    (slices, index): (&[Slice], usize),
+) -> Result<(), NotCommon> {
+    if !is_diatonic_chord(chord, key) {
+        return Err(NotCommon::NotInKey);
+    }
+    if !is_diatonic_chord(chord, held) {
+        return Err(NotCommon::NotInHeld);
+    }
+    has_accidental_ahead(held, key, slices, index).then_some(()).ok_or(NotCommon::NothingAhead)
+}
+
+/// Tests that a hypothesis does not leave a pivot unborne (`pivot_unborne`).
 fn bears_out_pivot(moment: &Moment, stated: &Stated) -> Result<(), OutOfPlay> {
-    fails(leaves_pivot_unborne(moment, stated), || OutOfPlay::PivotUnborne)
+    stops(pivot_unborne(moment, stated).map(OutOfPlay::PivotUnborne))
 }
 
-/// Reports whether a hypothesis begins a chord in another key than the chord before it, where that chord was named
+/// Returns the chord before that of a hypothesis, where the hypothesis begins a chord in another key than it, where it was named
 /// in a key out of play (`pivot_pending`) that is still out of play: the common chord named before the sign of a key
 /// that the sign has not brought in (decision 6).
-fn leaves_pivot_unborne(moment: &Moment, (hypothesis, (state, _)): &Stated) -> bool {
+fn pivot_unborne(moment: &Moment, (hypothesis, (state, _)): &Stated) -> Option<PivotUnborne> {
     if !opens_after(hypothesis) || state.play.opening {
-        return false;
+        return None;
     }
     let at = (moment.slices, moment.index);
-    let Some(named) = pivot_pending(moment.layers, hypothesis.parent, at) else { return false };
+    let named = pivot_pending(moment.layers, hypothesis.parent, at)?;
+    let chord = ChordHeld::of(&moment.layers.segment(hypothesis.parent).heard);
     let unborne = named != state.function.key && !names_in_mode(&state.play, named, at);
     if unborne && super::fires::is_on() {
-        let start = moment.slices[moment.layers.segment(hypothesis.parent).heard.start as usize].start;
+        let start = moment.slices[chord.start].start;
         super::fires::print("pivot_unborne", start, moment.slices[moment.index].start, Some(named));
     }
-    unborne
+    unborne.then_some(PivotUnborne { named, chord })
 }
 
 /// Returns the key that the chord of a hypothesis stored at the slice before `at` is named in, where that key is
@@ -221,9 +291,26 @@ fn opens_after(hypothesis: &PendingKeyHypothesis) -> bool {
 
 /// Reports whether a key in play names chords in `key`'s mode at slice `index`: its tonic is the tonic of a key in
 /// play, in that key's mode or in the other mode where that mode has taken over (`rules::key::mode`).
-fn names_in_mode(play: &KeyPlay, key: Key, (slices, index): (&[Slice], usize)) -> bool {
-    let mut keys = std::iter::once(play.established).chain(play.locals.keys());
-    keys.any(|in_play| in_play.tonic == key.tonic && holds_mode(key, in_play, slices, index))
+fn names_in_mode(play: &KeyPlay, key: Key, at: (&[Slice], usize)) -> bool {
+    named_in_mode((play.established, play.locals), key, at).is_ok()
+}
+
+/// Tests what `names_in_mode` reports, given the key held and the local tonics beside it. Where they don't name the chord, returns the key in play on the tonic of `key` whose other mode has
+/// not taken over, if there is one.
+pub fn named_in_mode(
+    (held, locals): (Key, Locals),
+    key: Key,
+    (slices, index): (&[Slice], usize),
+) -> Result<(), Option<OtherMode>> {
+    let mut other = None;
+    let keys = std::iter::once(held).chain(locals.keys());
+    for in_play in keys.filter(|in_play| in_play.tonic == key.tonic) {
+        match mode_taken_over(key, in_play, slices, index) {
+            Ok(()) => return Ok(()),
+            Err(third) => other = other.or(Some(OtherMode { in_play, third })),
+        }
+    }
+    Err(other)
 }
 
 /// Reports whether the chord ends the span of the local tonic `key` with the music going on in the key held: the

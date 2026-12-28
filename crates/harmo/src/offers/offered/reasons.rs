@@ -4,8 +4,8 @@ use crate::engine::decision::Reason;
 use crate::offers::offer::COMMON_CHORD_BEFORE_SIGN;
 use crate::offers::offer::filter::Unheard;
 use crate::offers::offer::pool::reasons::{LeftOut, Offered};
-use crate::offers::offered::left_behind::LeftBehind;
-use crate::offers::order::cost::TOO_COSTLY;
+use crate::offers::offered::left_behind::{HowLeft, LeftBehind};
+use crate::offers::order::cost::{CostsMore, TOO_COSTLY};
 use crate::theory::label::Label;
 
 /// Why a reading is offered from a hypothesis.
@@ -53,10 +53,10 @@ pub enum NotOffered {
     Pool(LeftOut),
     /// A member that identifies its seventh chord has not sounded.
     LacksMember(Unheard),
-    /// It costs too much to believe beside the cheapest (`offers::order::cost`), as the sentence says.
-    TooCostly(String),
-    /// Its key has been left behind (`offered::left_behind`).
-    LeftBehind(LeftBehind),
+    /// It costs too much to believe beside the cheapest (`offers::order::cost`).
+    TooCostly(CostsMore),
+    /// Its key has been left behind (`offered::left_behind`), and how.
+    LeftBehind(LeftBehind, Option<HowLeft>),
 }
 
 impl NotOffered {
@@ -66,7 +66,7 @@ impl NotOffered {
             NotOffered::Pool(left_out) => left_out.tests_passed(),
             NotOffered::LacksMember(_) => LeftOut::TESTS,
             NotOffered::TooCostly(_) => LeftOut::TESTS + 1,
-            NotOffered::LeftBehind(_) => LeftOut::TESTS + 2,
+            NotOffered::LeftBehind(..) => LeftOut::TESTS + 2,
         }
     }
 }
@@ -77,7 +77,7 @@ impl Reason for NotOffered {
             NotOffered::Pool(left_out) => left_out.rule(),
             NotOffered::LacksMember(member) => member.rule(),
             NotOffered::TooCostly(_) => TOO_COSTLY.id,
-            NotOffered::LeftBehind(why) => why.rule(),
+            NotOffered::LeftBehind(why, _) => why.rule(),
         }
     }
 }

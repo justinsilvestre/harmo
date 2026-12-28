@@ -3,11 +3,10 @@
 use crate::engine::decision::{Decided, Kept};
 use crate::engine::fast_hash::FastHashMap;
 use crate::engine::model::KeyHypothesisId;
-use crate::engine::search::listener::trace;
 use crate::heard::Heard;
 use crate::offers::config::OfferConfig;
 use crate::offers::evidence::notes::chord_span;
-use crate::offers::offer::common_chord::PIVOT_WINDOW;
+use crate::offers::offer::common_chord::{PIVOT_WINDOW, TurnsBy};
 use crate::theory::key::Key;
 use crate::theory::label::Label;
 use chord_bass::Basses;
@@ -69,7 +68,7 @@ fn own_readings(heard: &Heard, states: &[KeyHypothesisId]) -> Vec<Reading> {
         let (start, end) = chord_span(heard, (hypothesis, None), &segment);
         let members = segment.heard.members_heard;
         let span = Span { start, latest_start: start, end, members, key_in_play: None };
-        Some(Reading { hypothesis, label, spans: vec![span], is_over_pedal: false, goes_on_from: None })
+        Some(Reading { hypothesis, label, spans: vec![span], over_pedal: None, goes_on_from: None })
     };
     states.iter().filter_map(own).collect()
 }
@@ -88,7 +87,7 @@ fn readings_along(heard: &Heard, states: &[KeyHypothesisId], futures: &Futures) 
             false => {
                 let end = chord_span(heard, (hypothesis, None), &segment).1;
                 let members = segment.heard.members_heard;
-                let key_in_play = futures.tonics_through(hypothesis).holds(own.key.tonic);
+                let key_in_play = futures.tonics_through(hypothesis).hold(own.key.tonic);
                 vec![ChordEnd { end, members, label: own, key_in_play }]
             }
         };
@@ -109,7 +108,7 @@ fn readings_along(heard: &Heard, states: &[KeyHypothesisId], futures: &Futures) 
                 key_in_play: Some(end.key_in_play),
             };
             let spans = ends.map(span).collect();
-            readings.push(Reading { hypothesis, label, spans, is_over_pedal: false, goes_on_from: None });
+            readings.push(Reading { hypothesis, label, spans, over_pedal: None, goes_on_from: None });
         }
     }
     readings
@@ -193,10 +192,8 @@ impl OfferPool {
         if let Some(seed) = order {
             permute(&mut judged, seed ^ heard.now() as u64);
         }
-        let decided = Decided::each(judged, |Judged { reading, outcomes, failed }| {
-            let outcome = telling(outcomes).expect("a reading has a span over which its chord is heard");
-            trace::offer_entry(heard.now(), (reading.hypothesis, reading.label), failed, outcome);
-            outcome
+        let decided = Decided::each(judged, |Judged { outcomes, .. }| {
+            telling(outcomes).expect("a reading has a span over which its chord is heard")
         });
         Some(OfferPool::of(heard, decided, futures))
     }
@@ -255,5 +252,16 @@ impl OfferPool {
         let until = heard.slices()[heard.now()].start + PIVOT_WINDOW;
         let futures = self.futures.as_ref();
         futures.map_or(vec![], |futures| futures.turns(heard, (hypothesis, key), until, &self.turns))
+    }
+
+    /// With futures, the chord by which one of them turns to a key that `turns` gives.
+    pub fn turns_by(
+        &self,
+        heard: &Heard,
+        (hypothesis, key): (KeyHypothesisId, Key),
+        to: Key,
+    ) -> Option<TurnsBy> {
+        let until = heard.slices()[heard.now()].start + PIVOT_WINDOW;
+        self.futures.as_ref()?.turns_by(heard, ((hypothesis, key), to), until, &self.turns)
     }
 }

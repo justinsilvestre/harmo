@@ -3,7 +3,7 @@
 //! as it runs (`search::decisions`) and kept with each interpretation (`Layers::let_in`), and the offering returns its own
 //! (`holders::offering`). Nothing here tests the notes, but for a reading asked about that no step considered.
 
-mod follow;
+pub(crate) mod follow;
 mod rule;
 
 use crate::engine::decision::Reason;
@@ -88,8 +88,9 @@ pub enum Stopped {
     Unnamed,
     /// It does not begin after any interpretation, for this reason after most.
     KeptOut(KeptOut),
-    /// Every interpretation with it is dropped, most of the last for this reason.
-    Dropped(DropReason),
+    /// Every interpretation with it is dropped, most of the last for this reason, which speaks of the last chord of an
+    /// interpretation dropped: this reading, or one that followed it.
+    Dropped(DropReason, Label),
     /// The interpretations that go on name its chord only over other basses, as in these readings.
     OverAnotherBass(Vec<Label>),
     /// No interpretation of the moment that goes on gives it.
@@ -137,7 +138,7 @@ impl Stopped {
             Stopped::Unsuggested(_) => "chord.suggested",
             Stopped::Unnamed => "function.vocabulary",
             Stopped::KeptOut(why) => why.rule(),
-            Stopped::Dropped(why) => why.rule(),
+            Stopped::Dropped(why, _) => why.rule(),
             Stopped::OverAnotherBass(_) => "pool.another_bass",
             Stopped::NotGiven => "pool.not_given",
             Stopped::NotOffered(why) => why.rule(),
@@ -230,7 +231,7 @@ fn given_row(
     let reading = given.label();
     let through = match given.why() {
         LetIn::Answer { reading, .. } => Some(reading),
-        LetIn::Held(Offered::InKeyHeld(_) | Offered::GoesOnAs(_)) => {
+        LetIn::Held(Offered::InKeyHeld(..) | Offered::GoesOnAs(..)) => {
             heard.reading_at(given.first(), heard.now())
         }
         LetIn::Held(_) => None,
@@ -312,10 +313,9 @@ fn asked_about(
                 (r.chord, r.function.key, r.function.tonicized)
                     == (reading.chord(), reading.key, reading.tonicized)
             };
-            let why = match decisions.unentered.iter().any(is_it) {
-                true => Stopped::KeptOut(KeptOut::NotAdmitted),
-                false => Stopped::Unnamed,
-            };
+            let unentered = decisions.unentered.iter().find(|(reading, _)| is_it(reading));
+            let why =
+                unentered.map_or(Stopped::Unnamed, |(_, why)| Stopped::KeptOut(KeptOut::NotAdmitted(*why)));
             (vec![Passed::Suggested { by: rules.chord.ids_of(*by), since: None }], Step::LetIn, why)
         }
     };

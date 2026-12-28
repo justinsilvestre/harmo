@@ -226,7 +226,7 @@ From a sandbox, publish the port with `sbx ports claude-harmo --publish 8080:808
 Prints the explanation that the whole-piece inspector gives for a reading at a place.
 
 ```sh
-harmo explain SCORE MEASURE.BEAT [--reading TEXT]... [--sources] [--code] [--trace [--all]]
+harmo explain SCORE MEASURE.BEAT [--reading TEXT]... [--sources] [--code] [--trace]
 ```
 
 `MEASURE.BEAT` counts beats in quarter notes from 1; `15.2.5` is the half beat after beat 2. The text comes from the viewer's wording code (`viewer/src/explainCli.ts`, bundled into `viewer/dist/harmo-explain.cjs`), which runs with Node.js, so Node must be on the path. It takes the options and settings above.
@@ -235,7 +235,7 @@ harmo explain SCORE MEASURE.BEAT [--reading TEXT]... [--sources] [--code] [--tra
 harmo explain score.mxl 15.2                              # the first reading listed at m. 15, beat 2
 harmo explain score.mxl 15.2 --reading "V43/V in C"       # another reading, offered there or not
 harmo explain score.mxl 15.2 --sources --code             # with the rules, citations and code behind each sentence
-harmo explain score.mxl 15.2 --reading "V7 in C" --trace  # and the listener's steps to it
+harmo explain score.mxl 15.2 --reading "V7 in C" --trace  # and how the engine came to it
 ```
 
 | Option | Meaning |
@@ -243,15 +243,19 @@ harmo explain score.mxl 15.2 --reading "V7 in C" --trace  # and the listener's s
 | `--reading TEXT` | Explains another reading, written `FIGURE in KEY` or `KEY: FIGURE`. Repeatable: the first is explained, and `--trace` traces each. |
 | `--sources` | Adds under each sentence the rules it comes from, with citation numbers, and lists the citations under *References*. |
 | `--code` | Adds where each rule is registered in the source, and lists the search's decisions with where each is made. With `--texture-analysis 1` it also lists the notes found in implied voices at the moment. |
-| `--trace` | Adds the listener's steps to the reading (below). |
-| `--all` | With `--trace`, traces every reading offered. |
+| `--trace` | Adds how the engine came to the reading, or where it ended (below). |
 | `--offer-lag N` | Reads the states held N quarter notes after the slice in place of `settled_lag`. |
 
 The readings compared are those offered from the states `settled_lag` after the slice that holds the moment. To see those the bench's main figures judge, at the end of the piece, give a delay longer than the piece, such as `--offer-lag 100000`. The line under the heading lists them by rank, readings that share a rank together, then those offered from the states at `offer_lag`, each with how long after the moment they can be given. *Which readings are preferred* gives the reason for each that is, and names the others as also possible. *Why the readings come in this order* says what each comparison found, gives each reading's rank, and says that readings sharing a rank are equally likely by the comparisons. Where the readings offered are in different keys, *What comes later* tells the next authentic cadence in one of those keys that a reading offered hears, and where the main line changes between them.
 
 A reading that is not offered gets *Why this reading is not offered* first: where its path ended and by which rule, in the words of the summary that begins its `--trace`. For a reading left out by its cost, it gives the difference from the cheapest reading and what makes it up.
 
-`--trace` records the steps in a second search of the piece (`crates/harmo/src/engine/search/listener/trace.rs`). The output lists the readings offered for the moment, then the steps by which the listener came to hold the reading asked for, or the step at which its path ended: how the key came into play, where the notes suggested the chord and by which rule, where interpretations were confirmed or ruled out and by which condition. Each step has its measure and beat, the notes sounding, and the rule with source and page. Each reading's steps begin with `Reading: ...`; steps shared word for word are written once under `Shared by ...:`.
+`--trace` tells the account of each reading ([explanations.md](design/explanations.md)). Nothing is recorded during the search, and the piece isn't searched again: the engine calls the steps that decided again on what the search stored, and tells the reasons they return. Where they don't give what the search stored, the trace is an error. It tells, in this order:
+
+1. **The readings offered**, those of one key together under how that key came to stand, each with its place in the order, where its chord began and why it is offered.
+2. **For each reading asked about:** where its chord began on every way to it and by which notes; how its key stands; and whether it is offered or at which step it ended, with the notes and the source. A figure that stands for several chords is told as each.
+
+A chord is said to be *heard* where the engine hears it, followed by those of its notes that sound, if not all do. Only notes are said to sound. With `--code`, each source is followed by the decision of the design and the place in the code.
 
 ## table
 
@@ -278,7 +282,7 @@ Rank  Reading            Chord      Suggested  Let in  Survives  Borne out  Offe
 
 **The last column** says why a reading offered is [preferred](design/preferred-readings.md), by the first reason that holds, or that it is only possible. A possible reading may still be right. With `--reading`, the reason is given in full.
 
-The readings are those offered from the states held `settled_lag` quarter notes after the moment, as `explain` shows them, or `--offer-lag` after it. The heading says by which place the music that they rest on has been heard. Those offered come first, in their order, then the experts' readings where the score is a piece of the corpus, then the others, those that went furthest first. A reading offered as another name of a chord that an interpretation holds, such as V6 beside vii°, shows `·` for the steps that the other reading took. Each reason is the one that the step returned as it decided, so the table and `explain --trace` can't differ.
+The readings are those offered from the states held `settled_lag` quarter notes after the moment, as `explain` shows them, or `--offer-lag` after it. The heading says by which place the music that they rest on has been heard. Those offered come first, in their order, then the experts' readings where the score is a piece of the corpus, then the others, those that went furthest first. A reading offered as another name of a chord that an interpretation holds, such as V6 beside vii°, shows `·` for the steps that the other reading took. Each reason is the one that the step returned as it decided, and has one form of words, which `explain --trace` uses too (`crates/harmo-cli/src/reasons/`).
 
 **Past judgements.** Where blind judges of past rounds were asked about a reading at the moment, the table marks it, `(judged wrong by 2 of 2)`, adds a row for it if it has none, and gives each judge's verdict and reason below. They are read from the folders of the rounds, `tools/practical`, or the folder that `--judgements DIR` names, each time the command runs, so a new round's verdicts show as soon as they are saved. A verdict on a chord or a key is given as such.
 
@@ -581,12 +585,16 @@ None of the probes is part of the benchmark. Each loads `tune` unless `--set` na
 | Probe | Options | Output |
 | --- | --- | --- |
 | `probe-layer-offers` | | For each slice that covers a labelled frame: the place, the experts' labels, the first reading offered, and each key and chord offered by layer, with its verdict and the relation it rests on. |
+| `probe-accounts` | `--refused`, `--gigabytes N` | Explains every reading offered at every moment of whole pieces, one piece after another, and gives the time and memory it took beside those of the search, as a line of JSON for each piece. `--refused` explains also the readings that `harmo table` shows as refused. It stops explaining a piece once the process holds N gigabytes (default 12), and says how many moments it explained. `told` is a number made from all the accounts, the same in two runs that tell the same. |
 | `probe-added-keys` | | Each key offered that the readings offered without `offer.common_chord_before_sign` do not hold, over runs of frames with the same key, rule and verdict: how it was added (`pivot_alone`, `pivot_beside`, `parallel`, `tonicized`), its verdict and the experts' readings. |
 | `probe-cadences` | `--lone` | Every labeled cadence or phrase ending, and every cadence offered that matches no label, as `bench --cadences` scores them: the cadence detected, the rank of the reading that contains it, every cadence offered within the tolerance, the chords around the label, and where no reading has a cadence of the label's type, the condition that left out a perfect or imperfect one, or else what the detector finds on the first reading (`rejected`). `--lone` lists instead the cadences and phrase endings of the final reading and of the reading ranked first at the time, with the texture around each. |
+| `probe-chord-grounds` | | Gives each rule for chords and offers only the notes that it reported as its reason, at every fifth slice of whole pieces, and checks that it decides the same. For a reason that something is missing, adds it and checks that the reason no longer holds. For a reading that costs too much, checks that the items named add up to the difference. Prints how many reasons of each kind were checked and how many failed, as a line of JSON for each piece. |
 | `probe-drops` | `--targets FILE` (required) | For each moment in the file, what the search did with the wanted reading from the moment to when the readings are scored, and whether the offering draws on it. Each line of the file is `PIECE<TAB>FRAME<TAB>READING`, the reading written as in a run's `lists` (such as `D: I6\|- D M 1`), with an optional fourth field `key` to match any reading in that key. |
+| `probe-key-accounts` | | Calls each step of the search again on whole pieces and checks that it gives the keys that the search kept, checks each event told of a reading's key against the notes, and gives the time taken, as a line of JSON for each piece. |
 | `probe-key-play` | `--sample N` | Counts the labelled frames where the main expert's key is out of play in the listener's states, by reason, within 8 quarter notes of the expert's change of key or later in the area. `--sample N` lists N such places. |
 | `probe-key-signs` | `--sample N`, `--seed N` | Counts the main expert's changes of key that no sign of the new key marks where the expert places them, and the frames where the expert's key is out of play, by reason. `--sample N` lists N random places (`--seed`, default 1). |
 | `probe-nonchord-tones` | `--sample N`, `--seed N`, `--test figure\|listener` | Counts the labelled frames where a note outside an expert's chord is not explained as decoration of it (below). |
+| `probe-slices-again` | | Hears every slice of whole pieces again on what the search stored, checks that this gives what the search kept, with the reasons, and what it dropped, and that what an explanation keeps of each slice gives the same decisions, and gives the time taken, as a line of JSON for each piece. |
 | `probe-texture` | `--per-piece`, `--sample N`, `--offer-lag N` | Compares the texture analysis (`score::texture`, [the listener-state design](design/listener-state.md), "Texture") with the main expert's chords: how often the expert's triad is whole in the notes sounding and in the notes the texture adds, how often a triad outside the chord is whole, and how often the lowest note is the expert's bass, each with a 95% interval. `--per-piece` gives each piece's shares; `--sample N` lists up to N places per piece where the texture counts against it. `--offer-lag` defaults to 2. |
 
 **`probe-nonchord-tones`.** The test by kind takes a note outside the chord to contradict it unless it is a nonchord tone of a kind the sources name, and breaks the frames down by how the note's line approaches and leaves it and by voice. The test by figure checks the chord as its segment goes on. The probe also counts the frames whose expert chord would not enter where its label begins and the frames where the listener's chord conditions rule the expert's chord out. `--sample N` prints N contradicted places drawn at random, tab-separated: piece, MEASURE.BEAT, the expert's label, the note, how it is approached and left, and its neighbors in its line. `--test figure` or `--test listener` draws from that test.

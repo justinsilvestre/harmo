@@ -9,44 +9,52 @@
 //! holds it any longer; it may come back then without a new cadence, as may the key that left last.
 
 use super::opening::Stated;
-use super::trace;
 use crate::memory::key::key_set::KeySet;
 use crate::memory::key::left_behind::Established;
+use crate::memory::key::play::by_all::{HeardByAll, SettledForAll};
 use crate::rules::key::given_up::{KeysLeft, stays_in};
 use crate::rules::key::opening::{opening_tonic, states_tonic};
 use crate::score::slicing::Slice;
 use crate::theory::key::Key;
 
 /// The keys that what every history has heard bears on.
-#[derive(Debug, Default)]
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct KeysHeard {
     /// The keys that signs settled the opening reading on, the home key first.
-    pub settled: Vec<Key>,
-    /// The key of the last cadence, while the music has not shown whether it stays in a key held.
-    cadence: Option<Key>,
+    pub settled: Vec<SettledForAll>,
+    /// The key of the last cadence and the slice where it arrived, while the music has not shown whether it stays in a key held.
+    cadence: Option<(Key, u32)>,
     /// The keys that no history holds established any longer, as they left last.
     left: KeySet,
     /// The keys held established as the slice heard last began, and the cadence that arrived there.
     pub established: Established,
+    /// What every history heard at the slice heard last.
+    pub by_all: HeardByAll,
 }
 
 impl KeysHeard {
+    /// The bytes it takes, for a report.
+    pub fn size(&self) -> usize {
+        size_of::<KeysHeard>() - size_of::<HeardByAll>() + size_of_val(&self.settled[..]) + self.by_all.size()
+    }
+
     /// Has every history give up the keys that the music leaves at slice `index` for the key of the last cadence, then
     /// hears a cadence that arrives there.
     pub fn give_up<K>(&mut self, stated: &mut [(Stated, K)], (slices, index): (&[Slice], usize)) {
         let established = keys_established(stated).collect();
+        self.by_all = HeardByAll { settled: self.settled.clone(), ..HeardByAll::default() };
         self.return_to_opening_tonic(stated, (slices, index));
-        if let Some(cadence) = self.cadence {
+        if let Some((cadence, arrived)) = self.cadence {
             let others = keys_established(stated).filter(|key| key.tonic != cadence.tonic);
             let others: Vec<Key> = others.collect::<KeySet>().iter().collect();
             let stays = |&key: &Key| stays_in(key, cadence, (slices, index));
-            let is_home = |key: Key| self.settled.first().is_some_and(|home| home.tonic == key.tonic);
+            let is_home = |key: Key| self.settled.first().is_some_and(|home| home.key.tonic == key.tonic);
             let away: Vec<Key> = others.iter().copied().filter(|&key| !is_home(key)).collect();
-            if let Some(left) = KeysLeft::at(&away, cadence, (slices, index)) {
-                trace::given_up(index, &left);
+            if let Some(left) = KeysLeft::at(&away, (cadence, arrived), (slices, index)) {
                 for ((_, (state, _)), _) in stated.iter_mut() {
                     state.play = state.play.giving_up(&left);
                 }
+                self.by_all.left.push(left);
             }
             if others.iter().any(stays) {
                 self.cadence = None;
@@ -54,7 +62,7 @@ impl KeysHeard {
         }
         self.note_left(stated);
         let arriving = cadence_arriving(stated, &slices[index]);
-        self.cadence = arriving.or(self.cadence);
+        self.cadence = arriving.map(|key| (key, index as u32)).or(self.cadence);
         self.established = Established { keys: established, cadence: arriving };
     }
 
@@ -65,14 +73,16 @@ impl KeysHeard {
         if self.settled.len() < 2 {
             return;
         }
-        let opened = opening_tonic(&at.0[..=at.1]).filter(|key| self.settled.contains(key));
+        let opened = opening_tonic(&at.0[..=at.1])
+            .filter(|key| self.settled.iter().any(|settled| settled.key == *key));
         let Some(opened) = opened else { return };
+        let settled: Vec<Key> = self.settled.iter().map(|settled| settled.key).collect();
         if !keys_established(stated).any(|key| key.tonic == opened.tonic) {
-            self.settled.retain(|&key| key != opened);
-        } else if let Some(left) = KeysLeft::for_opening_tonic(&self.settled, opened, at) {
-            trace::given_up(at.1, &left);
+            self.settled.retain(|settled| settled.key != opened);
+        } else if let Some(left) = KeysLeft::for_opening_tonic(&settled, opened, at) {
             stated.iter_mut().for_each(|((_, (state, _)), _)| state.play = state.play.giving_up(&left));
-            self.settled.retain(|&key| !left.keys().iter().any(|given_up| given_up == key));
+            self.settled.retain(|settled| !left.keys().contains(settled.key));
+            self.by_all.left.push(left);
         }
     }
 
@@ -88,11 +98,12 @@ impl KeysHeard {
         if !left.is_empty() {
             self.left = left;
         }
-        let home = self.settled.first().copied().filter(|&home| !is_held(home));
+        let home = self.settled.first().map(|home| home.key).filter(|&home| !is_held(home));
         let given_up = home.map_or(self.left, |home| self.left.union(KeySet::one(home)));
         for ((_, (state, _)), _) in stated.iter_mut() {
-            state.play.given_up = given_up;
+            state.play = state.play.may_return_to(given_up);
         }
+        self.by_all.given_up = given_up;
     }
 }
 

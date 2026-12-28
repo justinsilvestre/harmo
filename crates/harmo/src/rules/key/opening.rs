@@ -9,6 +9,7 @@
 
 use crate::engine::model::Category;
 use crate::rules::function::vocabulary::interpret;
+use crate::rules::grounds::HeardNote;
 use crate::score::slicing::Slice;
 use crate::theory::chord::{Chord, Quality};
 use crate::theory::diatonic::is_diatonic;
@@ -22,7 +23,7 @@ pub fn holds_notes(key: Key, slice: &Slice) -> bool {
 /// Reports whether the notes heard up to slice `last` leave the key possible at the opening: no slice up to it
 /// rules the key out (`rules_out_at`).
 pub fn holds_notes_so_far(key: Key, slices: &[Slice], last: usize) -> bool {
-    slices.iter().take(last + 1).all(|slice| holds_notes(key, slice))
+    note_outside_so_far(key, slices, last).is_none()
 }
 
 /// Reports whether the notes heard at slice `index` rule the key out at the opening: a note outside its scale
@@ -31,9 +32,27 @@ pub fn rules_out_at(key: Key, slices: &[Slice], index: usize) -> bool {
     note_outside(key, slices, index).is_some()
 }
 
-/// Returns the place among the notes of slice `index` of the first that lies outside the key's scale, if one does.
-pub fn note_outside(key: Key, slices: &[Slice], index: usize) -> Option<u32> {
-    slices[index].notes.iter().position(|note| !key.is_scale_tone(note.tpc)).map(|place| place as u32)
+/// Returns the first note of slice `index` that lies outside the key's scale, if one does.
+pub fn note_outside(key: Key, slices: &[Slice], index: usize) -> Option<HeardNote> {
+    HeardNote::find(slices, index, |note| !key.is_scale_tone(note.tpc))
+}
+
+/// Returns the first note heard up to slice `last` that lies outside the key's scale, by which the key is no longer possible
+/// at the opening.
+pub fn note_outside_so_far(key: Key, slices: &[Slice], last: usize) -> Option<HeardNote> {
+    (0..slices.len().min(last + 1)).find_map(|index| note_outside(key, slices, index))
+}
+
+/// Returns the notes heard up to slice `last` that a minor key's scale holds only as its raised sixth or seventh degree, the
+/// first of each.
+pub fn raised_degrees_so_far(key: Key, slices: &[Slice], last: usize) -> Vec<HeardNote> {
+    let mut raised: Vec<HeardNote> = Vec::new();
+    for at in 0..slices.len().min(last + 1) {
+        let is_new = |tpc| key.is_raised_degree(tpc) && !raised.iter().any(|note| note.tpc() == tpc);
+        let found = HeardNote::find(slices, at, |note| is_new(note.tpc));
+        raised.extend(found);
+    }
+    raised
 }
 
 /// Returns the key on whose tonic the music opens, given the slices heard: its tonic triad is the first chord, over its
@@ -207,5 +226,14 @@ mod tests {
     fn a_cadence_tonic_over_its_fifth_is_not_in_root_position() {
         let slice = slice_of(0.0, &[("G", 43), ("C", 60), ("Eb", 63)]);
         assert!(!states_tonic(triad("C", Quality::Minor), &slice, true));
+    }
+
+    #[test]
+    fn a_minor_scale_holds_its_raised_sixth_and_names_it() {
+        let heard = [slice_of(0.0, &[("G", 55), ("Bb", 58)]), slice_of(1.0, &[("C", 60), ("E", 64)])];
+        let (minor, major) = (key("G", Mode::Minor), key("F", Mode::Major));
+        assert!(holds_notes_so_far(minor, &heard, 1) && holds_notes_so_far(major, &heard, 1));
+        let names = |key| raised_degrees_so_far(key, &heard, 1).iter().map(|n| n.tpc()).collect::<Vec<_>>();
+        assert_eq!((names(minor), names(major)), (vec![tpc_from_name("E").unwrap()], vec![]));
     }
 }

@@ -71,7 +71,7 @@ fn play_through(held: Key, steps: &[Step], last_level: u8) -> KeyPlay {
     let level = |i: usize| if i + 1 == steps.len() { last_level } else { 1 };
     let slices: Vec<Slice> = steps.iter().enumerate().map(|(i, s)| slice(s, i, level(i))).collect();
     let mut memory = KeyMemory::opening(&segment(&steps[0], 0));
-    memory.play = KeyPlay { opening: false, ..KeyPlay::opening(held) };
+    memory.play = KeyPlay::established(held);
     for (i, step) in steps.iter().enumerate() {
         let segment = segment(step, i);
         if i > 0 {
@@ -86,7 +86,7 @@ fn play_through(held: Key, steps: &[Step], last_level: u8) -> KeyPlay {
 /// awaiting its goal (`KeysNow::opening`).
 fn play_after_awaiting(held: Key, steps: [Step; 2]) -> KeyPlay {
     let slices: Vec<Slice> = steps.iter().enumerate().map(|(i, s)| slice(s, i, 1)).collect();
-    let before = KeyPlay { opening: false, ..KeyPlay::opening(held) }.after(&segment(&steps[0], 0), &slices);
+    let before = KeyPlay::established(held).after(&segment(&steps[0], 0), &slices);
     let next = segment(&steps[1], 1);
     KeysNow::opening(before, next.heard.chord).after(&next, &slices).play
 }
@@ -103,7 +103,7 @@ fn play_timed(held: Key, steps: &[Step], lengths: &[f64], levels: &[u8]) -> KeyP
     };
     let slices: Vec<Slice> = steps.iter().enumerate().map(timed).collect();
     let mut memory = KeyMemory::opening(&segment(&steps[0], 0));
-    memory.play = KeyPlay { opening: false, ..KeyPlay::opening(held) };
+    memory.play = KeyPlay::established(held);
     for (i, step) in steps.iter().enumerate() {
         let mut segment = segment(step, i);
         segment.heard.duration = lengths[i];

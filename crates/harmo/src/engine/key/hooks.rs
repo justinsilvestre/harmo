@@ -2,14 +2,15 @@
 
 use crate::engine::decision::Passed;
 use crate::engine::model::{Function, Reading};
+use crate::pitch::Tpc;
 use crate::score::slicing::Slice;
 use crate::theory::chord::Chord;
 use crate::theory::key::Key;
 
 pub type ProposeKeysFn = fn(&Slice) -> Vec<Key>;
 pub type InterpretFn = fn(Key, Chord) -> Vec<Function>;
-/// Returns why a reading may open a new segment after an interpretation, or `None` where it may not (a hard constraint).
-pub type AdmitFn = fn(&KeyAdmitContext, &[f64]) -> Option<Admitted>;
+/// Returns why a reading may open a new segment after an interpretation, or why it may not (a hard constraint).
+pub type AdmitFn = fn(&KeyAdmitContext, &[f64]) -> Result<Admitted, NotAdmitted>;
 
 /// Why a reading may open a new segment after an interpretation, by the key it holds.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -29,6 +30,30 @@ pub enum Admitted {
     /// A unit test switched off the rule that did not admit it.
     #[cfg(test)]
     SwitchedOff,
+}
+
+/// Why a reading may not open a new segment after an interpretation: its chord is no chord of the key held, nor an augmented sixth
+/// of its own key, and has members outside the scale of its own key.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct NotAdmitted {
+    /// Those members, one bit for each place in the chord from the root.
+    outside: u8,
+}
+
+impl NotAdmitted {
+    /// Returns the reason where some member of a reading's chord lies outside the scale of its key.
+    pub fn of(next: &Reading) -> Option<NotAdmitted> {
+        let is_outside = |(_, member): &(usize, Tpc)| !next.function.key.is_scale_tone(*member);
+        let outside = next.chord.members().enumerate().filter(is_outside);
+        let outside = outside.fold(0, |set, (place, _)| set | 1 << place);
+        (outside != 0).then_some(NotAdmitted { outside })
+    }
+
+    /// The members of `chord`, the reading's, that lie outside the scale.
+    pub fn outside(self, chord: Chord) -> impl Iterator<Item = Tpc> {
+        let members = chord.members().enumerate();
+        members.filter(move |(place, _)| self.outside & 1 << place != 0).map(|(_, member)| member)
+    }
 }
 
 impl Passed for Admitted {

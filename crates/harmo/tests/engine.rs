@@ -1,5 +1,6 @@
 //! End-to-end tests: MusicXML in, analysis out.
 
+mod account;
 mod layers;
 mod merged;
 mod path;

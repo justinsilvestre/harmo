@@ -1,7 +1,7 @@
 //! Decisions that carry their reasons. A step that lets readings go on or leaves them out gives, for each, a reason
 //! either way (`Decided::each`), and hands on what it kept as a `Kept`, which nothing else can make. So a step that
 //! takes a `Kept` can't be given a list from which something was left out without a reason, and the trace
-//! (`search::listener::trace`) can only repeat the reasons the decisions gave.
+//! (`account`) can only repeat the reasons the decisions gave.
 
 /// Why a step kept a reading or left it out.
 pub trait Reason {
@@ -170,6 +170,11 @@ pub fn found<K: Passed, D: Reason>(found: Option<K>, why: impl FnOnce() -> D) ->
         return Ok(K::SWITCHED_OFF);
     }
     Err(why)
+}
+
+/// Gives what a test found, as `found` does, where the test itself says why it found nothing.
+pub fn found_or<K: Passed, D: Reason>(tested: Result<K, D>) -> Result<K, D> {
+    tested.or_else(|why| found(None, || why))
 }
 
 /// Switches one rule off, for the unit tests of this crate only.

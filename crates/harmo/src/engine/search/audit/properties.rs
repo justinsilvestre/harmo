@@ -414,7 +414,7 @@ fn held_states(record: &ListenerRecord) -> Vec<ListenerState> {
     }
     let held = |state: &ListenerState| {
         let locals = locals[&identity(state)];
-        ListenerState { play: KeyPlay { locals, ..state.play }, ..*state }
+        ListenerState { play: state.play.with_locals(locals), ..*state }
     };
     record.stated.iter().map(|stated| held(&stated.state)).collect()
 }

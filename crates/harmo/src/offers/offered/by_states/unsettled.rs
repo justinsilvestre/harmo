@@ -89,8 +89,8 @@ pub fn unsettled_places(heard: &Heard, offered: &[Given]) -> Vec<usize> {
 /// has let go of.
 fn options_of(heard: &Heard, (holder, why): (KeyHypothesisId, LetIn), label: &Label) -> Option<Options> {
     let (kind, (mut members, _)) = kind_heard(heard, holder)?;
-    if let LetIn::Held(Offered::GoesOnAs(let_go)) = why {
-        members = let_go.steps().fold(members, |set, step| set & !(1 << pitch_class(step.from.1.tpc)));
+    if let LetIn::Held(Offered::GoesOnAs(let_go, _)) = why {
+        members = let_go.steps().fold(members, |set, step| set & !(1 << pitch_class(step.from.tpc())));
     }
     Some((label.key, (kind != ChordKind::Implied).then_some((members, pitch_class(label.bass())))))
 }

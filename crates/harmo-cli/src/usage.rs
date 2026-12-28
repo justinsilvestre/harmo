@@ -3,7 +3,7 @@
 pub const USAGE: &str = "usage:
   harmo analyze <score.mxl|musicxml> [--json]
   harmo view <score.mxl|musicxml> --out PAGE.html [--verovio PATH|URL] [--title TEXT] [--expert] [--bars N]
-  harmo explain <score.mxl|musicxml> MEASURE.BEAT [--reading TEXT]... [--sources] [--code] [--trace [--all]]
+  harmo explain <score.mxl|musicxml> MEASURE.BEAT [--reading TEXT]... [--sources] [--code] [--trace]
   harmo table <score.mxl|musicxml> [MEASURE.BEAT] [--reading TEXT]... [--all] [--json]
   harmo bench [--set NAME]... [--label TEXT] [--compare RUN.json] [--beside RUN.json] [--limit N] [--cadences] [--detail] [--judged] [--frames FILE.tsv]
   harmo compare-runs BEFORE.json [AFTER.json] [--two-bars] [--piece TEXT] [--effect NAME] [--limit N] [--json]
@@ -22,7 +22,11 @@ pub const USAGE: &str = "usage:
   harmo probe-layer-offers [--set NAME]...
   harmo probe-added-keys [--set NAME]...
   harmo probe-drops --targets FILE [--set NAME]...
+  harmo probe-accounts [--set NAME]... [--refused] [--gigabytes N]
+  harmo probe-chord-grounds [--set NAME]...
+  harmo probe-key-accounts [--set NAME]...
   harmo probe-key-play [--set NAME]... [--sample N]
+  harmo probe-slices-again [--set NAME]...
   harmo probe-texture [--set NAME]... [--per-piece] [--sample N] [--offer-lag QUARTERS]
   harmo probe-key-signs [--set NAME]... [--sample N [--seed N]]
   harmo probe-nonchord-tones [--set NAME]... [--sample N [--seed N] [--test figure|listener]]

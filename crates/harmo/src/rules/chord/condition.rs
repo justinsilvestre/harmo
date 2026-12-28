@@ -21,11 +21,13 @@ use crate::engine::chord::hooks::ChordSliceContext;
 use crate::engine::chord::listening::{ChangeInPlay, ChordListening};
 use crate::engine::decision::{Reason, stops};
 use crate::pitch::{Tpc, pitch_class};
+use crate::rules::grounds::HeardNote;
 use crate::theory::chord::{Chord, Quality};
-use stated::Missing;
+use change::{ChangeOver, NotReturned};
+use stated::{Missing, Unstated};
 use unresolved::NoteOutside;
 
-/// Why the notes rule a chord out.
+/// The rule by which the notes rule a chord out.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum Ruled {
     /// A member the chord needs has not sounded, or sounds altered.
@@ -60,22 +62,52 @@ impl Ruled {
     }
 }
 
-/// Why the notes rule a chord out, with the note outside it that does, where one does.
+/// Why the notes rule a chord out: the rule (`ruled`) with what it found. Each rule reads besides the chord, the members
+/// heard of it and the bass held under it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub struct RuledBy {
-    pub ruled: Ruled,
-    pub note: Option<NoteOutside>,
+pub enum RuledBy {
+    Unstated(Unstated),
+    NoKind(NoteOutside),
+    UnansweredAnticipation(NoteOutside),
+    ChangeByLeap(ChangeOver),
+    ChangeAfterRest(ChangeOver),
+    ChangeNotReturned(NotReturned),
 }
 
-impl From<Ruled> for RuledBy {
-    fn from(ruled: Ruled) -> RuledBy {
-        RuledBy { ruled, note: None }
+impl RuledBy {
+    pub fn ruled(&self) -> Ruled {
+        match self {
+            RuledBy::Unstated(unstated) => Ruled::Unstated(unstated.missing()),
+            RuledBy::NoKind(_) => Ruled::NoKind,
+            RuledBy::UnansweredAnticipation(_) => Ruled::UnansweredAnticipation,
+            RuledBy::ChangeByLeap(_) => Ruled::ChangeByLeap,
+            RuledBy::ChangeAfterRest(_) => Ruled::ChangeAfterRest,
+            RuledBy::ChangeNotReturned(_) => Ruled::ChangeNotReturned,
+        }
+    }
+
+    /// The note outside the chord that rules it out, where one does by its own line.
+    pub fn note(&self) -> Option<NoteOutside> {
+        match *self {
+            RuledBy::NoKind(note) | RuledBy::UnansweredAnticipation(note) => Some(note),
+            _ => None,
+        }
+    }
+
+    /// The notes heard that the rule reads.
+    pub fn notes(&self) -> Vec<HeardNote> {
+        match self {
+            RuledBy::Unstated(unstated) => unstated.notes(),
+            RuledBy::NoKind(note) | RuledBy::UnansweredAnticipation(note) => note.notes(),
+            RuledBy::ChangeByLeap(change) | RuledBy::ChangeAfterRest(change) => change.notes(),
+            RuledBy::ChangeNotReturned(change) => change.notes(),
+        }
     }
 }
 
 impl Reason for RuledBy {
     fn rule(&self) -> &'static str {
-        self.ruled.name()
+        self.ruled().name()
     }
 }
 
@@ -94,7 +126,7 @@ pub fn hear(context: &ChordSliceContext, before: ChordListening) -> Result<Chord
     }
     let change = match change {
         Ok(change) => change,
-        Err(ruled) => stops(Some(RuledBy::from(ruled))).map(|()| None)?,
+        Err(ruled) => stops(Some(ruled)).map(|()| None)?,
     };
     Ok(ChordListening { change, ..ChordListening::default() }.with_unresolved(&notes))
 }
@@ -105,14 +137,14 @@ pub fn all_ruling(context: &ChordSliceContext, before: ChordListening) -> Vec<Ru
     let carried = before.unresolved().filter_map(|n| unresolved::carried(context, n).err());
     let struck = unresolved::struck_outside(context).filter_map(|n| unresolved::struck(context, n).err());
     let members = states_members(context).err();
-    members.into_iter().chain(carried).chain(struck).chain(change.err().map(RuledBy::from)).collect()
+    members.into_iter().chain(carried).chain(struck).chain(change.err()).collect()
 }
 
 /// Returns the change in play after the context's slice, or why another chord that the notes state rules the chord out.
 fn change_in_play(
     context: &ChordSliceContext,
     before: ChordListening,
-) -> Result<Option<ChangeInPlay>, Ruled> {
+) -> Result<Option<ChangeInPlay>, RuledBy> {
     match context.is_opening {
         true => Ok(change::enter(context)),
         false => change::follow(context, before.change),
@@ -121,7 +153,7 @@ fn change_in_play(
 
 /// Tests whether the members that the context's chord needs have sounded (`stated::missing`).
 fn states_members(context: &ChordSliceContext) -> Result<(), RuledBy> {
-    stops(stated::missing(context).map(|missing| Ruled::Unstated(missing).into()))
+    stops(stated::missing(context).map(RuledBy::Unstated))
 }
 
 /// Reports whether a pitch lies a ninth above the root of a dominant seventh chord, major or minor, or a major

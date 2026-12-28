@@ -108,5 +108,7 @@ fn a_root_left_by_step_leaves_the_triad_above_it() {
     let label = in_c(("A", Quality::MinorSeventh), "A");
     let let_go = let_go(&slices, (0, 1), 1, &label).unwrap();
     assert!(let_go.root.is_some() && let_go.seventh.is_none());
+    let step = let_go.root.unwrap();
+    assert_eq!([step.from, step.to].map(|note| (note.slice(), note.note(&slices).midi)), [(0, 45), (1, 43)]);
     assert_eq!(goes_on_as(&label, &let_go, &slices[1]), Some(in_c(("C", Quality::Major), "G")));
 }

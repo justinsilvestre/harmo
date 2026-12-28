@@ -33,22 +33,8 @@ pub fn common_chord_reading(heard: &Heard, (holder, first): &(KeyHypothesisId, L
     if first.tonicized.is_some() {
         return None;
     }
-    let chord = with_seventh_sounding(Chord::new(first.root, first.quality), &heard.slices()[heard.now()]);
-    let moment = heard.slices()[heard.now()].start;
-    let mut between: Vec<Chord> = Vec::new();
-    for segment in heard.segments_ending_after(*holder, moment).iter().filter(|s| s.start > moment + 1e-6) {
-        if segment.start >= moment + PIVOT_WINDOW {
-            return None;
-        }
-        let label = segment.label;
-        if let Some(key) = [Some(label.key), label.tonicized].into_iter().flatten().find(|k| *k != first.key)
-        {
-            let is_common = |chord: &Chord| is_diatonic(*chord, key) && is_diatonic(*chord, first.key);
-            return (is_common(&chord) && between.iter().all(is_common)).then(|| named_in(first, key));
-        }
-        between.push(segment.reading.chord);
-    }
-    None
+    let Own::Turns(turn) = own_turn(heard, *holder, first) else { return None };
+    is_common(&turn.passed, first, turn.key).then(|| named_in(first, turn.key))
 }
 
 /// Returns the readings `common_chord_reading` gives along every future of the
@@ -70,32 +56,87 @@ pub fn common_chord_readings(
     if first.tonicized.is_some() {
         return Vec::new();
     }
-    let chord = with_seventh_sounding(Chord::new(first.root, first.quality), &heard.slices()[heard.now()]);
-    let moment = heard.slices()[heard.now()].start;
-    let until = moment + PIVOT_WINDOW;
-    let is_common = |chord: &Chord, key: Key| is_diatonic(*chord, key) && is_diatonic(*chord, first.key);
-    let mut between: Vec<Chord> = Vec::new();
-    for segment in heard.segments_ending_after(*holder, moment).iter().filter(|s| s.start > moment + 1e-6) {
-        if segment.start >= until {
-            return Vec::new();
+    let passed = match own_turn(heard, *holder, first) {
+        Own::Turns(turn) if is_common(&turn.passed, first, turn.key) => {
+            return vec![named_in(first, turn.key)];
         }
-        let label = segment.label;
-        if let Some(key) = [Some(label.key), label.tonicized].into_iter().flatten().find(|k| *k != first.key)
-        {
-            let common = is_common(&chord, key) && between.iter().all(|c| is_common(c, key));
-            return if common { vec![named_in(first, key)] } else { Vec::new() };
-        }
-        between.push(segment.reading.chord);
-    }
+        Own::Turns(_) | Own::Late => return Vec::new(),
+        Own::HeldOn(passed) => passed,
+    };
     let mut found: Vec<Label> = Vec::new();
-    for key in pool.turns(heard, *holder, first.key) {
-        let common = is_common(&chord, key) && between.iter().all(|c| is_common(c, key));
+    for key in pool.turns(heard, *holder, first.key).into_iter().filter(|&key| is_common(&passed, first, key))
+    {
         let reading = named_in(first, key);
-        if common && !found.contains(&reading) {
+        if !found.contains(&reading) {
             found.push(reading);
         }
     }
     found
+}
+
+/// The chord by which an interpretation turns to another key after the moment.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct TurnsBy {
+    pub chord: Label,
+    /// The slice where it begins.
+    pub at: usize,
+}
+
+/// Returns the chord by which the holder's interpretation, or a future of it, turns to `key`, for which
+/// `common_chord_readings` names the chord of `first` in that key.
+pub fn turns_by(
+    heard: &Heard,
+    pool: &OfferPool,
+    (holder, first): (KeyHypothesisId, &Label),
+    key: Key,
+) -> Option<TurnsBy> {
+    match own_turn(heard, holder, first) {
+        Own::Turns(turn) => (turn.key == key).then_some(turn.by),
+        Own::Late => None,
+        Own::HeldOn(_) => pool.turns_by(heard, (holder, first.key), key),
+    }
+}
+
+/// What the holder's own segments after the moment show of a turn to another key.
+enum Own {
+    /// They turn to one within `PIVOT_WINDOW`.
+    Turns(OwnTurn),
+    /// They stay in the key past the window.
+    Late,
+    /// They stay in the key, as far as they go: the chord of the moment and those after it.
+    HeldOn(Vec<Chord>),
+}
+
+struct OwnTurn {
+    key: Key,
+    by: TurnsBy,
+    /// The chord of the moment and those between it and the turn.
+    passed: Vec<Chord>,
+}
+
+fn own_turn(heard: &Heard, holder: KeyHypothesisId, first: &Label) -> Own {
+    let slices = heard.slices();
+    let chord = with_seventh_sounding(Chord::new(first.root, first.quality), &slices[heard.now()]);
+    let moment = slices[heard.now()].start;
+    let mut passed = vec![chord];
+    for segment in heard.segments_ending_after(holder, moment).iter().filter(|s| s.start > moment + 1e-6) {
+        if segment.start >= moment + PIVOT_WINDOW {
+            return Own::Late;
+        }
+        let label = segment.label;
+        if let Some(key) = [Some(label.key), label.tonicized].into_iter().flatten().find(|k| *k != first.key)
+        {
+            let at = slices.partition_point(|slice| slice.start < segment.start - 1e-6);
+            return Own::Turns(OwnTurn { key, by: TurnsBy { chord: label, at }, passed });
+        }
+        passed.push(segment.reading.chord);
+    }
+    Own::HeldOn(passed)
+}
+
+/// Reports whether chords are all diatonic both in a reading's key and in another.
+fn is_common(chords: &[Chord], first: &Label, key: Key) -> bool {
+    chords.iter().all(|&chord| is_diatonic(chord, key) && is_diatonic(chord, first.key))
 }
 
 /// Returns the seventh chord on a triad whose seventh sounds in the slice, spelled as the chord spells it, or the

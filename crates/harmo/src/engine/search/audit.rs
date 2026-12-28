@@ -65,7 +65,7 @@ pub enum Outcome {
 impl From<KeptOut> for Outcome {
     fn from(why: KeptOut) -> Outcome {
         match why {
-            KeptOut::NotAdmitted => Outcome::NotAdmitted,
+            KeptOut::NotAdmitted(_) => Outcome::NotAdmitted,
             KeptOut::OutsideFirstScale(_) => Outcome::OutsideOpeningScale,
             KeptOut::NoSign => Outcome::NoSign,
             KeptOut::BeginsAgain => Outcome::Restated,

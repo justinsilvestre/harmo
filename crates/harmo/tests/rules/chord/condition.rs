@@ -1,6 +1,7 @@
 //! Tests of `harmo::rules::chord::condition`, each hearing a chord from its first slice to a later one.
 
 mod change;
+mod grounds;
 mod stated;
 mod stray;
 mod unresolved;
@@ -8,7 +9,7 @@ mod unresolved;
 use harmo::engine::chord::hooks::{ChordSliceContext, members_sounding};
 use harmo::engine::chord::listening::ChordListening;
 use harmo::pitch::tpc_from_name;
-use harmo::rules::chord::condition::{Ruled, hear};
+use harmo::rules::chord::condition::{Ruled, RuledBy, hear};
 use harmo::score::slicing::{Slice, SliceNote};
 use harmo::theory::chord::{Chord, Quality};
 
@@ -55,12 +56,22 @@ pub fn hear_through(
     first: usize,
     last: usize,
 ) -> Result<ChordListening, Ruled> {
+    hear_with_grounds(slices, chord, first, last).map_err(|by| by.ruled())
+}
+
+/// Hears a chord as `hear_through` does, and returns what the rule that rules it out found.
+pub fn hear_with_grounds(
+    slices: &[Slice],
+    chord: Chord,
+    first: usize,
+    last: usize,
+) -> Result<ChordListening, RuledBy> {
     let (mut listening, mut members_heard) = (ChordListening::default(), 0);
     for index in first..=last {
         members_heard |= members_sounding(chord, &slices[index]);
         let mut context = ChordSliceContext::at(slices, index, chord, index == first).from(first);
         context.members_heard = members_heard;
-        listening = hear(&context, listening).map_err(|by| by.ruled)?;
+        listening = hear(&context, listening)?;
     }
     Ok(listening)
 }

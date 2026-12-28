@@ -2,6 +2,7 @@
 
 pub mod chord;
 pub mod function;
+pub mod grounds;
 pub mod key;
 pub mod sources;
 

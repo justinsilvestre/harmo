@@ -14,7 +14,8 @@ use crate::memory::key::play::KeysNow;
 /// play in its state.
 pub struct Holding {
     pub kept: Kept<PendingKeyHypothesis, WhyHeld>,
-    /// For each hypothesis kept, the pasts merged into it.
+    /// For each hypothesis kept, the pasts merged into it, here or where its chord begins at the slice, each once, in the
+    /// order they were stored.
     pub pasts: Vec<Vec<KeyHypothesisId>>,
     /// For each hypothesis kept, the keys in play in its state.
     pub keys: Vec<KeysNow>,

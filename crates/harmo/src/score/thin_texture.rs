@@ -31,8 +31,12 @@ const STATED_CHORDS: [[u8; 2]; 5] = [[4, 7], [3, 7], [3, 6], [4, 8], [4, 10]];
 
 /// Reports whether the pitch classes hold every note of a triad, or a dominant seventh without its fifth.
 pub fn states_chord(pitch_classes: u16) -> bool {
+    stated_chord(pitch_classes).is_some()
+}
+
+/// Returns the notes of the chord that `states_chord` finds, as pitch classes.
+pub fn stated_chord(pitch_classes: u16) -> Option<[u8; 3]> {
     let has = |pc: u8| pitch_classes & (1 << (pc % 12)) != 0;
-    (0..12u8).filter(|&root| has(root)).any(|root| {
-        STATED_CHORDS.iter().any(|intervals| intervals.iter().all(|&interval| has(root + interval)))
-    })
+    let on = |root: u8| STATED_CHORDS.map(|[a, b]| [root, (root + a) % 12, (root + b) % 12]);
+    (0..12u8).filter(|&root| has(root)).flat_map(on).find(|chord| chord.iter().all(|&class| has(class)))
 }
