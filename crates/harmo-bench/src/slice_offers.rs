@@ -164,7 +164,7 @@ impl PointOffers {
         self.verdicts.extend(verdicts);
         self.layers.push(layers);
         self.places.push(readings.iter().map(|&(_, place)| place).collect());
-        self.ties.push(tied_groups(&heard, &labels));
+        self.ties.push(tied_groups(&heard, &labels, &config.offers));
         self.preferred.push(preferred);
         self.offered.push(labels);
     }

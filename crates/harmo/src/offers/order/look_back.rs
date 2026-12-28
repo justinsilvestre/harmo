@@ -1,250 +1,363 @@
-//! Going back from a cadence: once a dominant has gone to its tonic, both in root position, and the listener hears the music in
-//! that key, the chords that led there are heard in it too, as far back as they make sense there. "The continuation makes us
-//! reinterpret in retrospect" (Aldwell, Schachter and Cadwallader 2019, p. 248). How far that is, textbooks tell by a test of each
-//! chord: "Find the point of modulation; that is, the first chord that seems to be functioning more naturally in the second key
-//! than in the first one", then "back up one chord", where "a diatonic common chord" should stand (Kostka, Payne and Almén 2023,
-//! p. 304).
+//! Going back from a cadence: where the music comes to a cadence in a key, the listener can hear in that key the chords that led to
+//! it too: "the continuation makes us reinterpret in retrospect" (Aldwell, Schachter and Cadwallader 2019, p. 248).
+//!
+//! How far back the key may reach is for the key finding to say (`KeyFits`): as far as its likeliest account of the music that has
+//! the key at the cadence stays in it. That is how the model captures "'revision': changing one's initial interpretation of a
+//! segment based on subsequent events" (Temperley 2007, p. 89). There the key begins at "the first chord that
+//! seems to be functioning more naturally in the second key than in the first one" (Kostka, Payne and Almén 2023, p. 304).
+//!
+//! This only decides which reading is listed first. Whether the music moves to the key or only tonicizes it stays open, and
+//! readings in both keys go on being offered.
+//!
+//! Everything is judged from the readings as they are ranked before the listener goes back from any cadence.
 
-use super::chords::{self, HeardChord};
-use super::{KEYS, KeyFits, SegmentsHeard, resolution};
+use super::chords;
+use super::least_cost::WholeCost;
+use super::{
+    KEYS, KeyFits, Moment, SegmentsHeard, Standing, compare, groups, key_index, key_name, standings,
+};
+use crate::offers::beat::BEAT_LEVEL;
+use crate::pitch::{Tpc, pitch_class, tpc_name};
 use crate::score::slicing::Slice;
+use crate::theory::chord::{Chord, Quality};
+use crate::theory::label::Label;
+use serde::Serialize;
+use std::sync::{Arc, OnceLock};
+
+/// Amounts closer than this are the same.
+const EVEN: f64 = 1e-6;
 
 /// A stretch of music heard in the key of the cadence it leads to.
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct LookBack {
-    /// The key of the cadence.
+    /// The key of the cadence, by its index.
     pub key: usize,
-    /// The key heard before, where the stretch doesn't begin its phrase.
-    pub before: Option<usize>,
-    /// The first slice of the stretch: of the first chord that belongs to the new key and not to the one before.
+    /// The slice at which the key begins.
     pub from: usize,
-    /// The slice at which the tonic of the cadence arrives, and the last of the stretch.
-    pub arrival: (usize, usize),
+    /// The slice at which the tonic of the cadence arrives, the last of the stretch.
+    pub arrival: usize,
+    pub begins: Begins,
 }
 
-static WAY: std::sync::LazyLock<Vec<String>> = std::sync::LazyLock::new(|| {
-    std::env::var("LB").unwrap_or_default().split(',').map(String::from).collect()
-});
-fn way(name: &str) -> bool {
-    WAY.iter().any(|w| w == name)
+/// Why the key of a cadence begins where it does.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum Begins {
+    /// With the first chord that belongs to it and not to the key the account has before, given by its index.
+    Chord { chord: Chord, before: usize },
+    /// With the phrase, or with the piece: the account has no other key there.
+    Phrase,
+    /// With the tonic of the cadence: no chord before it belongs to this key alone.
+    Cadence,
 }
 
-/// The stretch that leads to the cadence at which the chord with index `at` arrives, if one is heard there.
-pub fn look_back(slices: &[Slice], heard: &SegmentsHeard, at: usize) -> Option<LookBack> {
-    if !way("look") {
-        return None;
+/// The cadence that makes a key clear, and where the key begins because of it, as a finding tells them.
+#[derive(Clone, Debug, PartialEq, Serialize)]
+pub struct CadenceAhead {
+    /// The slice at which the tonic of the cadence arrives.
+    pub arrival: usize,
+    /// The slice at which the key begins.
+    pub from: usize,
+    /// `chord`, `phrase` or `cadence`, as `Begins` tells them.
+    pub begins: &'static str,
+    /// The notes, from the root, of the chord with which it begins.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub chord: Vec<String>,
+    /// The key before, to which that chord doesn't belong.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub before: Option<String>,
+}
+
+impl LookBack {
+    /// What a finding tells of the stretch, the key before spelled as close as can be to `near`.
+    pub(super) fn told(&self, near: Tpc) -> CadenceAhead {
+        let (begins, chord, before) = match self.begins {
+            Begins::Chord { chord, before } => ("chord", Some(chord), Some(key_name(before, near))),
+            Begins::Phrase => ("phrase", None, None),
+            Begins::Cadence => ("cadence", None, None),
+        };
+        let chord = chord.iter().flat_map(|chord| chord.members()).map(tpc_name).collect();
+        CadenceAhead { arrival: self.arrival, from: self.from, begins, chord, before }
     }
-    let chords = &if !way("split") { &heard.chords } else { &heard.apart };
-    let (dominant, tonic) = (chords.get(at.checked_sub(1)?)?, &chords[at]);
-    let key = (0..KEYS).find(|&key| {
-        chords::resolves(dominant, tonic, key) && (key % 2 == 1 || tonic.raised_until.is_none())
-    })?;
-    if !chords::is_cadence(slices, dominant, tonic) || !chords::is_dominant(dominant.chord, key) {
-        return None;
+}
+
+/// The readings offered at a slice, as they are ranked before the listener goes back from any cadence.
+pub struct Ranked(Vec<RankedReading>);
+
+struct RankedReading {
+    label: Label,
+    cost: WholeCost,
+    /// Whether it shares the first rank.
+    is_first: bool,
+}
+
+impl Ranked {
+    pub fn of(moment: &Moment, labels: &[Label]) -> Ranked {
+        let standings = standings(moment, labels);
+        let mut order: Vec<usize> = (0..labels.len()).collect();
+        order.sort_by(|&a, &b| compare(&standings[a], &standings[b]));
+        let sorted: Vec<Vec<Standing>> = order.iter().map(|&at| standings[at].clone()).collect();
+        let reading = |(&at, rank): (&usize, usize)| RankedReading {
+            label: labels[at],
+            cost: standings[at][0].cost.expect("the cost of a reading"),
+            is_first: rank == 0,
+        };
+        Ranked(order.iter().zip(groups(&sorted)).map(reading).collect())
     }
-    if first_at(slices, heard, tonic.slice) & 1 << key == 0
-        || way("alone")
-            && KeyFits::before_look_back(slices, heard, (tonic.slice, slices.len() - 1)).first() != key
-    {
-        return None;
+
+    fn first(&self) -> impl Iterator<Item = &RankedReading> {
+        self.0.iter().filter(|reading| reading.is_first)
     }
-    let begins = (1..=dominant.slice).rev().find(|&at| chords::begins_phrase(slices, at)).unwrap_or(0);
-    let begins = if way("fermata") {
-        (1..=dominant.slice).rev().find(|&at| slices[at].phrase != slices[at - 1].phrase).unwrap_or(0)
-    } else {
-        begins
-    };
-    let heard_in =
-        |index: usize| *heard.first_keys[index].get_or_init(|| first_at(slices, heard, chords[index].slice));
-    let is_natural_in_one = |index: usize| {
-        (0..KEYS).any(|other| {
-            other != key && heard_in(index) & 1 << other != 0 && chords::is_natural(&chords[index], other)
+
+    /// Whether the tonic triad of the key, in root position, has as little against it as the reading ranked first.
+    fn has_tonic_of(&self, key: usize) -> bool {
+        let least = self.first().map(|reading| reading.cost.place().0).fold(f64::INFINITY, f64::min);
+        self.0.iter().any(|reading| {
+            key_of(&reading.label) == key
+                && reading.cost.place().0 <= least + EVEN
+                && is_over(&reading.label, 0)
+                && matches!(reading.label.quality, Quality::Major | Quality::Minor)
         })
-    };
-    let mut first = at;
-    let mut already = false;
-    for index in (0..at).rev() {
-        let chord = &chords[index];
-        if chord.slice < begins {
-            break;
+    }
+
+    /// Whether V or V⁷ of the key, in root position, is offered, its chord as well heard as that of the reading ranked first. In
+    /// which key that chord is heard first doesn't matter.
+    fn has_dominant_of(&self, key: usize) -> bool {
+        let heard_first = self.first().map(|reading| reading.cost.chord).fold(f64::NEG_INFINITY, f64::max);
+        self.0.iter().any(|reading| {
+            key_of(&reading.label) == key
+                && reading.cost.chord <= heard_first + EVEN
+                && is_over(&reading.label, 7)
+                && matches!(reading.label.quality, Quality::Major | Quality::DominantSeventh)
+        })
+    }
+
+    /// The chord ranked first that belongs to `key` and not to `before`, if any.
+    fn turning(&self, key: usize, before: usize) -> Option<Chord> {
+        let is_turning = |chord: &Chord| chords::belongs(*chord, key) && !chords::belongs(*chord, before);
+        self.first().map(|reading| reading.label.chord()).find(is_turning)
+    }
+}
+
+fn key_of(label: &Label) -> usize {
+    key_index(pitch_class(label.key.tonic), label.key.mode)
+}
+
+/// Whether the reading's chord, not applied to another, is in root position over the note `steps` semitones above the tonic.
+fn is_over(label: &Label, steps: u8) -> bool {
+    label.tonicized.is_none()
+        && label.inversion == 0
+        && pitch_class(label.root) == (pitch_class(label.key.tonic) + steps) % 12
+}
+
+/// The stretches that lead to the cadences in the music heard, and the ranks from which they are found, each found once it is
+/// asked for.
+pub struct LookBacks {
+    segments: Arc<SegmentsHeard>,
+    /// The note held as the bass at each slice, if any, whether it sounds there or is remembered (`memory::bass`).
+    basses: Vec<Option<Tpc>>,
+    /// The readings at each slice, if any are offered there.
+    ranked: Vec<OnceLock<Option<Ranked>>>,
+    /// By the slice at which a cadence would arrive.
+    by_arrival: Vec<OnceLock<Vec<Possible>>>,
+}
+
+/// A cadence that would let its key reach back as far as the slice `reach`, if it is heard.
+struct Possible {
+    key: usize,
+    arrival: usize,
+    reach: usize,
+    /// The key that the account has before `reach`; none where `reach` begins the phrase.
+    before: Option<usize>,
+    heard: OnceLock<Option<LookBack>>,
+}
+
+impl LookBacks {
+    pub fn new(segments: Arc<SegmentsHeard>, basses: Vec<Option<Tpc>>) -> LookBacks {
+        LookBacks {
+            segments,
+            ranked: basses.iter().map(|_| OnceLock::new()).collect(),
+            by_arrival: basses.iter().map(|_| OnceLock::new()).collect(),
+            basses,
         }
-        let before = heard_in(index);
-        if before == 1 << key && !way("on") {
-            already = true;
-            break;
+    }
+
+    /// The stretches in which the slice `now` lies, in the order of their cadences, where `rank` ranks the readings at a slice, if
+    /// any are offered there. None are given where they would change nothing: where `keys`, the finding at that slice before
+    /// going back, puts first the key of each.
+    pub fn leading(
+        &self,
+        (slices, now): (&[Slice], usize),
+        keys: &KeyFits,
+        rank: &impl Fn(usize) -> Option<Ranked>,
+    ) -> Vec<LookBack> {
+        let ranked = |at: usize| self.ranked[at].get_or_init(|| rank(at)).as_ref();
+        let arrivals = (now..slices.len()).take_while(|&at| slices[at].phrase == slices[now].phrase);
+        let possible = arrivals.flat_map(|at| self.possible(slices, at));
+        let (first, later): (Vec<&Possible>, Vec<&Possible>) = possible
+            .filter(|one| one.reach <= now || one.arrival == now)
+            .partition(|one| keys.is_first_by_fit(one.key));
+        let heard = |possible: Vec<&Possible>| -> Vec<LookBack> {
+            let heard = possible.into_iter().filter_map(|one| one.look_back(&ranked));
+            heard.filter(|stretch| (stretch.from..=stretch.arrival).contains(&now)).collect()
+        };
+        let mut leading = heard(later);
+        if !leading.is_empty() {
+            leading.extend(heard(first));
+            leading.sort_by_key(|stretch| (stretch.arrival, stretch.key));
         }
-        let next = chords[index + 1].slice;
-        let is_foreign = !way("nonotes")
-            && (chord.slice..next).any(|slice| {
-                let notes = resolution::essential(slices, slice) & !of_key(key);
-                let members = if chords::is_applied(chord.chord, key) {
-                    chord.chord.members().fold(0, |set, note| set | 1 << crate::pitch::pitch_class(note))
-                } else {
-                    0
-                };
-                let strange = notes & !members;
-                strange != 0 && {
-                    let before = first_at(slices, heard, slice);
-                    (0..KEYS).any(|other| {
-                        other != key && before & 1 << other != 0 && strange & !of_key(other) == 0
-                    })
-                }
-            });
-        if is_foreign {
-            break;
-        }
-        let makes_sense = chords::is_natural(chord, key)
-            || chords::is_applied(chord.chord, key) && !is_natural_in_one(index);
-        if !makes_sense
-            || !way("past") && index + 1 < at && index > 0 && {
-                let (dominant, tonic) = (&chords[index - 1], chord);
-                chords::is_cadence(slices, dominant, tonic)
-                    && (0..KEYS).any(|other| {
-                        other != key
-                            && before & 1 << other != 0
-                            && chords::is_dominant(dominant.chord, other)
-                            && chords::resolves(dominant, tonic, other)
-                    })
+        leading
+    }
+
+    /// The cadences that could arrive at the slice `at`: at the start of a unit above the beat, in the phrase of the slice before,
+    /// where the tonic is heard, sounding or as the bass held, and just before it the root of its dominant.
+    fn possible(&self, slices: &[Slice], at: usize) -> &[Possible] {
+        self.by_arrival[at].get_or_init(|| {
+            if at == 0 || slices[at].metric_level <= BEAT_LEVEL || slices[at - 1].phrase != slices[at].phrase
+            {
+                return vec![];
             }
-        {
-            break;
-        }
-        first = index;
-    }
-    let own = |index: &usize| {
-        heard_in(*index) == 1 << key || chords::is_natural(&chords[*index], key) && !is_natural_in_one(*index)
-    };
-    let own = if already { (first < at).then_some(first)? } else { (first..at).find(own)? };
-    let own = if way("back1") { own.saturating_sub(1).max(first) } else { own };
-    let (from, before) = (chords[own].slice, heard_in(own));
-    let prepares = (0..at)
-        .rev()
-        .map(|index| &chords[index])
-        .find(|chord| !chords::is_dominant_or_six_four(chord.chord, key));
-    let is_prepared = prepares.is_some_and(|chord| {
-        chord.slice >= chords[first].slice.min(chords[own.saturating_sub(1)].slice)
-            && chords::is_predominant(chord.chord, key)
-    });
-    let until = chords.get(at + 1).map_or(slices.len() - 1, |next| next.slice);
-    let ends =
-        (tonic.slice + 1..=until).any(|at| chords::begins_phrase(slices, at)) || until == slices.len() - 1;
-    let ends_fermata = (tonic.slice + 1..=until).any(|at| slices[at].phrase != slices[at - 1].phrase)
-        || until == slices.len() - 1;
-    if way("pre") && !is_prepared
-        || way("end") && !ends
-        || way("either") && !(ends || is_prepared)
-        || way("eitherf") && !(ends_fermata || is_prepared)
-    {
-        return None;
-    }
-    if way("debug") {
-        let named = |k: usize| super::key_name(k, 0);
-        eprintln!(
-            "m{} {} -> {} in {}, before {}; from m{} t{} first chord m{}",
-            slices[tonic.slice].measure,
-            crate::pitch::tpc_name(dominant.chord.root),
-            crate::pitch::tpc_name(tonic.chord.root),
-            named(key),
-            (0..KEYS).filter(|k| before & 1 << k != 0).map(named).collect::<Vec<_>>().join("/"),
-            slices[from].measure,
-            slices[from].start,
-            slices[chords[first].slice].measure
-        );
-    }
-    let next = chords.get(at + 1).map_or(slices.len(), |next| next.slice);
-    let is_left =
-        |at: &usize| slices[*at].notes.iter().any(|note| tonic.chord.member_index(note.tpc).is_none());
-    let last = (tonic.slice + 1..next).find(is_left).unwrap_or(next) - 1;
-    Some(LookBack { key, before: None, from, arrival: (tonic.slice, last) })
-}
-
-fn of_key(key: usize) -> u16 {
-    let mode = if key % 2 == 1 { crate::theory::key::Mode::Minor } else { crate::theory::key::Mode::Major };
-    super::key_notes(mode).iter().fold(0, |set, step| set | 1 << ((key as u8 / 2 + step) % 12))
-}
-
-fn first_at(slices: &[Slice], heard: &SegmentsHeard, at: usize) -> u32 {
-    let end =
-        (at + 1..slices.len()).find(|&next| super::begins_group(slices, next)).unwrap_or(slices.len()) - 1;
-    KeyFits::before_look_back(slices, heard, (at, end)).level_with_first()
-}
-
-/// The stretches that hold slice `now`, by the cadences heard after it.
-pub fn stretches(slices: &[Slice], heard: &SegmentsHeard, now: usize) -> Vec<LookBack> {
-    let chords: &[HeardChord] = if !way("split") { &heard.chords } else { &heard.apart };
-    let next = chords.partition_point(|chord| chord.slice <= now).saturating_sub(1);
-    (next..chords.len())
-        .filter_map(|at| *heard.looked_back[at].get_or_init(|| look_back(slices, heard, at)))
-        .filter(|stretch| (stretch.from..=stretch.arrival.1).contains(&now))
-        .collect()
-}
-
-/// A trial's dump: every arrival of a dominant at its tonic with the chords before it, once the piece is over.
-pub fn arrivals(slices: &[Slice]) -> Vec<serde_json::Value> {
-    use serde_json::json;
-    let heard = SegmentsHeard::of(slices);
-    let chords = &heard.chords;
-    let naturals = |chord: &HeardChord| {
-        (0..KEYS).filter(|&k| chords::is_natural(chord, k)).fold(0u32, |set, k| set | 1 << k)
-    };
-    let rows: Vec<_> = (0..chords.len()).map(|i| {
-        let chord = &chords[i];
-        let next = chords.get(i + 1).map_or(slices.len(), |next| next.slice);
-        // Every essential note sounding, with the keys level first where each new set of notes sounds.
-        let mut notes: Vec<(u16, u32, f64)> = Vec::new();
-        for slice in chord.slice..next {
-            let now = resolution::essential(slices, slice);
-            if notes.iter().all(|(before, ..)| now & !before != 0) {
-                notes.push((now, first_at(slices, &heard, slice), slices[slice].start));
-            }
-        }
-        let cadence = if i > 0 { (0..KEYS).filter(|&k| {
-            let before = &chords[i - 1];
-            chords::resolves(before, chord, k) && chords::is_cadence(slices, before, chord) && chords::is_dominant(before.chord, k)
-                && (k % 2 == 1 || chord.raised_until.is_none())
-        }).collect::<Vec<_>>() } else { Default::default() };
-        let weak = if i > 0 { (0..KEYS).filter(|&k| {
-            let before = &chords[i - 1];
-            chords::resolves(before, chord, k) && (k % 2 == 1 || chord.raised_until.is_none())
-        }).collect::<Vec<_>>() } else { Default::default() };
-        let is_left = |at: &usize| slices[*at].notes.iter().any(|note| chord.chord.member_index(note.tpc).is_none());
-        let last = (chord.slice + 1..next).find(is_left).unwrap_or(next);
-        json!({"t": slices[chord.slice].start, "e": if last < slices.len() { slices[last].start } else { 1e9 },
-            "m": slices[chord.slice].measure, "c": format!("{}{:?}", chord.chord.root, chord.chord.quality), "l": slices[chord.slice].metric_level,
-            "k": first_at(slices, &heard, chord.slice), "nat": naturals(chord),
-            "app": (0..KEYS).filter(|&k| chords::is_applied(chord.chord, k)).fold(0u32, |set, k| set | 1 << k),
-            "pre": (0..KEYS).filter(|&k| chords::is_predominant(chord.chord, k)).fold(0u32, |set, k| set | 1 << k),
-            "dom": (0..KEYS).filter(|&k| chords::is_dominant_or_six_four(chord.chord, k)).fold(0u32, |set, k| set | 1 << k),
-            "n": notes, "cad": cadence, "res": weak,
-            "p": slices[chord.slice].phrase,
-            "g": (chord.slice + 1..next.min(slices.len() - 1) + 1).any(|at| at < slices.len() && chords::begins_phrase(slices, at)),
+            let is_phrase = |other: &usize| slices[*other].phrase == slices[at].phrase;
+            let phrase = (0..at).rev().take_while(is_phrase).last().unwrap_or(at);
+            let possible = |key: usize| {
+                let entered = self.segments.entered(at, key).filter(|(entered, _)| *entered > phrase);
+                let (reach, before) = entered.map_or((phrase, None), |(reach, before)| (reach, Some(before)));
+                Possible { key, arrival: at, reach, before, heard: OnceLock::new() }
+            };
+            let sounds = |slice: usize, class: usize| {
+                let sounding = slices[slice].notes.iter().map(|note| note.tpc);
+                sounding.chain(self.basses[slice]).any(|tpc| usize::from(pitch_class(tpc)) == class)
+            };
+            let could_close = |key: &usize| sounds(at, key / 2) && sounds(at - 1, (key / 2 + 7) % 12);
+            (0..KEYS).filter(could_close).map(possible).collect()
         })
-    }).collect();
-    let all = |at: usize| {
-        slices[at].notes.iter().fold(0u16, |set, note| set | 1 << crate::pitch::pitch_class(note.tpc))
-    };
-    let per_slice: Vec<_> = (0..slices.len())
-        .map(|at| {
-            json!([
-                slices[at].start,
-                slices[at].metric_level,
-                slices[at].phrase,
-                all(at),
-                resolution::essential(slices, at),
-                slices[at].bass().map(|bass| crate::pitch::pitch_class(bass.tpc)),
-                first_at(slices, &heard, at),
-                at > 0 && chords::begins_phrase(slices, at),
-                slices[at].measure
-            ])
+    }
+}
+
+impl Possible {
+    /// The stretch that leads to the cadence, if it is heard: if a dominant goes to its tonic there, both in root position.
+    fn look_back<'a>(&self, ranked: &impl Fn(usize) -> Option<&'a Ranked>) -> Option<LookBack> {
+        let find = || {
+            let is_heard = ranked(self.arrival)?.has_tonic_of(self.key)
+                && ranked(self.arrival - 1)?.has_dominant_of(self.key);
+            is_heard.then(|| self.found(ranked))
+        };
+        self.heard.get_or_init(find).clone()
+    }
+
+    fn found<'a>(&self, ranked: &impl Fn(usize) -> Option<&'a Ranked>) -> LookBack {
+        let Possible { key, arrival, reach, before, .. } = *self;
+        let turning =
+            |before: usize| (reach..arrival).find_map(|at| Some((at, ranked(at)?.turning(key, before)?)));
+        let (from, begins) = match before {
+            None => (reach, Begins::Phrase),
+            Some(before) => match turning(before) {
+                Some((at, chord)) => (at, Begins::Chord { chord, before }),
+                None => (arrival, Begins::Cadence),
+            },
+        };
+        LookBack { key, from, arrival, begins }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::offers::order::cost::testing::{C, beats, reading};
+    use crate::theory::key::Mode;
+
+    const G: (&str, Mode) = ("G", Mode::Major);
+    const G_MAJOR: usize = 14;
+    const C_MAJOR: usize = 0;
+
+    /// A reading with as much against its chord and against its key as given.
+    fn weighed(label: Label, chord: f64, key: f64) -> RankedReading {
+        let cost = WholeCost { chord, key, total: chord + key, behind: None, decided_by: None };
+        RankedReading { label, cost, is_first: chord + key == 0.0 }
+    }
+
+    fn triad(root: &str, key: (&str, Mode)) -> Label {
+        reading(key, None, (root, Quality::Major))
+    }
+
+    /// Two bars in C, then I in C, V of G for three beats, and G for a bar.
+    fn turning_to_g() -> Vec<Slice> {
+        let (c, f, g): (&[&str], &[&str], &[&str]) = (&["C", "E", "G"], &["F", "A", "C"], &["G", "B", "D"]);
+        let d: &[&str] = &["D", "F#", "A"];
+        beats(&[c, g, c, g, c, f, g, c, c, d, d, d, g, g, d, g])
+    }
+
+    /// The readings of that music, each heard first in C, though its last chord is as well heard as I in G.
+    fn readings(at: usize) -> Ranked {
+        let five_of_five = reading(C, Some(G), ("D", Quality::Major));
+        Ranked(match at {
+            9..=11 | 14 => vec![weighed(five_of_five, 0.0, 0.0), weighed(triad("D", G), 0.0, 5.0)],
+            1 | 3 | 6 => vec![weighed(triad("G", C), 0.0, 0.0)],
+            12.. => vec![weighed(triad("G", C), 0.0, 0.0), weighed(triad("G", G), 0.0, 0.0)],
+            5 => vec![weighed(triad("F", C), 0.0, 0.0)],
+            _ => vec![weighed(triad("C", C), 0.0, 0.0)],
         })
-        .collect();
-    let segments: Vec<_> = heard
-        .firsts
-        .iter()
-        .zip(&heard.likelihoods.heard)
-        .map(|(first, by_key)| {
-            json!([slices[*first].start, by_key.map(|p| (p * 1000.0).round() / 1000.0).to_vec()])
-        })
-        .collect();
-    vec![json!(rows), json!(per_slice), json!(segments)]
+    }
+
+    /// The stretches in which the slice `now` lies, where `change` alters the readings.
+    fn stretches(slices: &[Slice], now: usize, change: impl Fn(&mut Ranked)) -> Vec<LookBack> {
+        let ranked = |at: usize| {
+            let mut readings = readings(at);
+            change(&mut readings);
+            Some(readings)
+        };
+        let keys =
+            KeyFits { fits: std::array::from_fn(|key| -(key as f64)), ..KeyFits::of_slices(slices, 0, 0) };
+        LookBacks::new(Arc::new(SegmentsHeard::of(slices)), vec![None; slices.len()]).leading(
+            (slices, now),
+            &keys,
+            &ranked,
+        )
+    }
+
+    #[test]
+    fn a_key_begins_at_the_first_chord_that_belongs_to_it_alone() {
+        let chord = Chord::new(triad("D", G).root, Quality::Major);
+        let begins = Begins::Chord { chord, before: C_MAJOR };
+        let expected = LookBack { key: G_MAJOR, from: 9, arrival: 12, begins };
+        assert_eq!(stretches(&turning_to_g(), 10, |_| ()), [expected]);
+    }
+
+    #[test]
+    fn a_key_goes_back_no_further_than_its_phrase() {
+        let mut slices = turning_to_g();
+        slices[11..].iter_mut().for_each(|slice| slice.phrase = 1);
+        let found = stretches(&slices, 11, |_| ());
+        assert_eq!((found[0].from, found[0].begins), (11, Begins::Phrase));
+    }
+
+    #[test]
+    fn a_dominant_in_another_phrase_makes_no_cadence() {
+        let mut slices = turning_to_g();
+        slices[12..].iter_mut().for_each(|slice| slice.phrase = 1);
+        assert_eq!(stretches(&slices, 11, |_| ()), []);
+    }
+
+    #[test]
+    fn a_tonic_on_a_weak_beat_makes_no_cadence() {
+        assert_eq!(stretches(&turning_to_g(), 15, |_| ()), []);
+    }
+
+    #[test]
+    fn a_dominant_heard_less_well_than_the_chord_ranked_first_makes_no_cadence() {
+        let worse = |readings: &mut Ranked| {
+            let dominants = readings.0.iter_mut().filter(|one| one.label == triad("D", G));
+            dominants.for_each(|one| one.cost.chord += 1.0);
+        };
+        assert_eq!(stretches(&turning_to_g(), 11, worse), []);
+    }
+
+    #[test]
+    fn a_key_without_a_chord_of_its_own_begins_with_the_cadence() {
+        let common = |readings: &mut Ranked| {
+            let is_foreign = |one: &RankedReading| one.label == reading(C, Some(G), ("D", Quality::Major));
+            readings.0.iter_mut().filter(|one| is_foreign(one)).for_each(|one| one.label = triad("C", C));
+        };
+        let found = stretches(&turning_to_g(), 12, common);
+        assert_eq!((found[0].from, found[0].begins), (12, Begins::Cadence));
+    }
 }

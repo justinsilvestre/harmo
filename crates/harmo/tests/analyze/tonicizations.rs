@@ -1,9 +1,11 @@
 //! End-to-end tests of the tonicizations in the analysis document.
 //!
 //! The applied-dominant fixture is in C, with V65/V on the first half of measure 3: a tonicization of V within C.
-//! The tonicization fixture turns to G, which is confirmed and stays: its main line modulates there.
+//! The tonicization fixture turns to G, which is confirmed and stays: its main line modulates there, once the music has been heard
+//! as far as the cadence in G in measure 6. Two bars after the turn, the last cadence heard is the one in C in measure 4.
 
-use crate::common::fixture_document;
+use crate::common::{analyze_fixture_with, fixture_document};
+use harmo::offers::config::OfferConfig;
 use serde_json::{Value, json};
 
 fn top() -> Vec<Value> {
@@ -12,7 +14,9 @@ fn top() -> Vec<Value> {
 
 #[test]
 fn a_modulation_to_a_key_that_stays_is_not_a_tonicization() {
-    assert_eq!(fixture_document("tonicization")["tonicizations"]["top"], json!([]));
+    let to_the_end = OfferConfig { settled_lag: 100.0, ..OfferConfig::default() };
+    let document = serde_json::to_value(analyze_fixture_with("tonicization", to_the_end).output).unwrap();
+    assert_eq!(document["tonicizations"]["top"], json!([]));
 }
 
 #[test]

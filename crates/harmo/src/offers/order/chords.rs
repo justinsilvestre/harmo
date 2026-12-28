@@ -38,6 +38,10 @@ const FOREIGN: u32 = 5;
 const DOMINANT: usize = 4;
 const LEADING_TONE: usize = 6;
 
+/// The raised degrees of a minor key, in semitones above the tonic.
+const RAISED_SIXTH: usize = 9;
+const RAISED_SEVENTH: usize = 11;
+
 /// The fifths from the root of a chord's goal up to the root of its dominant, and to that of its leading-tone chord.
 const DOMINANT_FIFTHS: i32 = 1;
 const LEADING_TONE_FIFTHS: i32 = 5;
@@ -139,18 +143,9 @@ impl HeardChord {
 /// struck again, says nothing new: "the ear tends to hear the repeated chord as an extension of the preceding one" (Aldwell,
 /// Schachter and Cadwallader 2019, p. 127). A triad and its seventh chords are one chord.
 pub fn heard(slices: &[Slice]) -> Vec<HeardChord> {
-    heard_as(slices, |last, chord| identity(last) == identity(chord))
-}
-
-/// The chords heard as `heard` gives them, but that a seventh added to a triad or let go makes another chord.
-pub fn heard_apart(slices: &[Slice]) -> Vec<HeardChord> {
-    heard_as(slices, |last, chord| last == chord)
-}
-
-fn heard_as(slices: &[Slice], goes_on: impl Fn(Chord, Chord) -> bool) -> Vec<HeardChord> {
     let mut chords: Vec<HeardChord> = Vec::new();
     let mut hear = |at: usize, chord: Chord| {
-        if chords.last().is_none_or(|last| !goes_on(last.chord, chord)) {
+        if chords.last().is_none_or(|last| identity(last.chord) != identity(chord)) {
             chords.push(HeardChord { slice: at, chord, raised_until: None });
         }
     };
@@ -234,7 +229,7 @@ fn sounds_plainly(slices: &[Slice], at: usize, notes: &[Tpc]) -> bool {
 
 /// Whether a new phrase is heard to begin at slice `at`: a new group, after a fermata or on a beat. One that begins within a
 /// beat without a fermata is a figure's.
-pub(super) fn begins_phrase(slices: &[Slice], at: usize) -> bool {
+fn begins_phrase(slices: &[Slice], at: usize) -> bool {
     let is_after_fermata = slices[at].phrase != slices[at - 1].phrase;
     (is_after_fermata || slices[at].metric_level >= BEAT_LEVEL) && begins_group(slices, at)
 }
@@ -246,7 +241,7 @@ fn is_over_root(slice: &Slice, chord: Chord) -> bool {
 /// Whether the dominant chord reaches its tonic, heard over its root, as an authentic cadence does, "with both the V and I in
 /// root position" (Kostka, Payne and Almén 2023, p. 145), the tonic arriving at the start of a unit above the beat, as in
 /// `closes`.
-pub(super) fn is_cadence(slices: &[Slice], dominant: &HeardChord, tonic: &HeardChord) -> bool {
+fn is_cadence(slices: &[Slice], dominant: &HeardChord, tonic: &HeardChord) -> bool {
     let is_dominant_over_root = |at: usize| is_over_root(&slices[at], dominant.chord);
     slices[tonic.slice].metric_level > BEAT_LEVEL
         && (is_dominant_over_root(dominant.slice) || is_dominant_over_root(tonic.slice - 1))
@@ -380,51 +375,16 @@ fn leads_to(chord: Chord, key: usize) -> bool {
     }
 }
 
-/// Whether `chord` is the dominant, a triad or a seventh chord, of the key with index `key`.
-pub(super) fn is_dominant(chord: Chord, key: usize) -> bool {
-    matches!(chord.quality, Quality::Major | Quality::DominantSeventh) && leads_to(chord, key)
-}
-
-/// Whether `chord` is the dominant of the key with index `key`, or its tonic triad, which leads to it as a cadential six-four.
-pub(super) fn is_dominant_or_six_four(chord: Chord, key: usize) -> bool {
-    is_dominant(chord, key) || own_degree(pitch_class(chord.root), chord.quality, key) == Some(0)
-}
-
-/// Whether `chord` prepares the dominant of the key with index `key`: a chord on ii, IV or VI, or one applied to V.
-pub(super) fn is_predominant(chord: Chord, key: usize) -> bool {
-    let root = pitch_class(chord.root);
-    match place(root, chord.quality, key) {
-        Place::Applied { goal, .. } => goal == DOMINANT,
-        Place::Foreign => false,
-        _ => matches!(own_degree(root, chord.quality, key), Some(1 | 3 | 5)),
-    }
-}
-
-/// Whether `chord` is the dominant or the leading-tone chord of another triad of the key with index `key`.
-pub(super) fn is_applied(chord: Chord, key: usize) -> bool {
-    matches!(place(pitch_class(chord.root), chord.quality, key), Place::Applied { .. })
-}
-
-/// Whether the chord heard belongs to the key with index `key` as naturally as to any other: its tonic, or a chord of its
-/// scale, and in minor none on the subtonic, which sounds "like the V in the key of the relative major", nor the minor v, which
-/// "does not have a dominant function" (Kostka, Payne and Almén 2023, p. 63).
-pub(super) fn is_natural(heard: &HeardChord, key: usize) -> bool {
-    let HeardChord { chord, .. } = heard;
-    if heard.is_tonic_of(key) {
-        return true;
-    }
-    let root = pitch_class(chord.root);
-    let Some(degree) = own_degree(root, chord.quality, key) else { return false };
-    if key.is_multiple_of(2) {
-        return true;
-    }
-    let has = |step: u8| chord.members().any(|note| (pitch_class(note) + 12 - (key / 2) as u8) % 12 == step);
-    match degree {
-        4 => has(11),
-        6 => root == ((key / 2 + 11) % 12) as u8,
-        3 | 1 => has(8),
-        _ => !has(9),
-    }
+/// Whether the chord belongs to the key with index `key`: a chord of its scale. In minor that is the natural scale, with the raised
+/// seventh degree in the dominant and the leading-tone chord. The chords on the unraised one don't belong, though they are of the
+/// scale: VII sounds "like the V in the key of the relative major", and the minor v "does not have a dominant function" (Kostka,
+/// Payne and Almén 2023, p. 63).
+pub(super) fn belongs(chord: Chord, key: usize) -> bool {
+    let Some(degree) = own_degree(pitch_class(chord.root), chord.quality, key) else { return false };
+    let has =
+        |step: usize| chord.members().any(|note| usize::from(pitch_class(note)) == (key / 2 + step) % 12);
+    key.is_multiple_of(2)
+        || !has(RAISED_SIXTH) && has(RAISED_SEVENTH) == matches!(degree, DOMINANT | LEADING_TONE)
 }
 
 /// What the chord heard is in `key`.
@@ -575,16 +535,16 @@ mod tests {
         complete_chord(names.split(' ').map(|name| tpc_from_name(name).expect("a note name")))
     }
 
-    fn heard_of(names: &str) -> HeardChord {
+    fn heard_as(names: &str) -> HeardChord {
         HeardChord { slice: 0, chord: spelled(names).expect("a chord"), raised_until: None }
     }
 
     fn found_in(names: &str, tonic: &str, mode: Mode) -> ChordInKey {
-        in_key(&heard_of(names), Key::new(tpc_from_name(tonic).expect("a note name"), mode))
+        in_key(&heard_as(names), Key::new(tpc_from_name(tonic).expect("a note name"), mode))
     }
 
     fn steps_in(names: &str, key: usize) -> f64 {
-        -log_weight(&heard_of(names), key) / STEP.ln()
+        -log_weight(&heard_as(names), key) / STEP.ln()
     }
 
     const C_MAJOR: usize = 0;
@@ -685,8 +645,23 @@ mod tests {
     }
 
     #[test]
+    fn a_minor_key_s_chords_have_the_raised_seventh_only_where_they_lead_to_the_tonic() {
+        let belongs = |names: &str| belongs(spelled(names).expect("a chord"), C_MINOR);
+        let own = ["C Eb G", "D F Ab", "Eb G Bb", "F Ab C", "G B D F", "Ab C Eb", "B D F Ab"];
+        assert_eq!(own.map(belongs), [true; 7]);
+        assert_eq!(["G Bb D", "Bb D F", "F A C", "B D F A", "C E G"].map(belongs), [false; 5]);
+    }
+
+    #[test]
+    fn a_major_key_s_chords_are_those_of_its_scale() {
+        let belongs = |names: &str| belongs(spelled(names).expect("a chord"), C_MAJOR);
+        assert_eq!(["C E G", "G B D F", "B D F A", "E G B"].map(belongs), [true; 4]);
+        assert_eq!(["D F# A", "F Ab C", "C E G Bb"].map(belongs), [false; 3]);
+    }
+
+    #[test]
     fn a_key_s_dominant_or_leading_tone_chord_resolves_to_its_tonic() {
-        let resolves = |before, after, key| resolves(&heard_of(before), &heard_of(after), key);
+        let resolves = |before, after, key| resolves(&heard_as(before), &heard_as(after), key);
         assert!(resolves("G B D F", "C E G", C_MAJOR));
         assert!(resolves("B D F", "C Eb G", C_MINOR));
         assert!(!resolves("G Bb D", "C Eb G", C_MINOR), "the minor chord on V has no leading tone");

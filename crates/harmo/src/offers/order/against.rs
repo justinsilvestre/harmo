@@ -148,7 +148,7 @@ pub(super) fn against_chord(
     found: &[Standing],
     around: &Unexplained,
 ) -> Vec<Against> {
-    let key = moment.keys.first();
+    let key = moment.keys.likeliest();
     let steps = f64::from(moment.keys.steps_in(label, key));
     let in_key = Some((key_name(key, label.key.tonic), chords::place_name(label.chord(), key)));
     let mut listed: Vec<Against> = found.iter().flat_map(Standing::against).collect();

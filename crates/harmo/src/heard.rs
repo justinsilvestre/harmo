@@ -116,6 +116,11 @@ impl<'a> Heard<'a> {
         (self.searched.as_ptr() as usize, self.now, self.last())
     }
 
+    /// What decides the music heard, whichever the moment: the slices read (by address) and the last slice heard.
+    pub fn music(&self) -> (usize, usize) {
+        (self.searched.as_ptr() as usize, self.last())
+    }
+
     /// The slice of the moment.
     pub fn now(&self) -> usize {
         self.now

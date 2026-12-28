@@ -10,7 +10,7 @@ use crate::score::slicing::Slice;
 use crate::theory::chord::Quality;
 
 /// The major and minor triads that are six-fours in a recognised use at a moment, each by the pitch class of its root.
-#[derive(Default)]
+#[derive(Clone, Default)]
 pub struct SixFours {
     pub pedal: Vec<(u8, Quality)>,
     pub cadential: Vec<(u8, Quality)>,

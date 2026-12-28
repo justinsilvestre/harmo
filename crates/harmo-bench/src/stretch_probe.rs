@@ -50,10 +50,9 @@ fn one(piece: &BenchPiece, rules: &RuleSet, config: &EvalConfig) -> Value {
             } else {
                 vec![]
             };
-            let moment = Moment::of(&heard);
+            let moment = Moment::of(&heard, &config.offers);
             let (stand, cost) = (standings(&moment, &labels), costs(&moment, &labels));
             row["o"] = json!(listed);
-            row["k"] = moment.keys.short_of_first().iter().map(|k| (k * 100.0).round() / 100.0).collect();
             row["r"] = labels
                 .iter()
                 .enumerate()
@@ -79,11 +78,4 @@ fn one(piece: &BenchPiece, rules: &RuleSet, config: &EvalConfig) -> Value {
 
 fn name(label: &Label) -> String {
     format!("{}: {}", label.key.name(), label.figure())
-}
-
-pub fn arrivals(pieces: &[BenchPiece]) -> Vec<Value> {
-    pieces
-        .par_iter()
-        .map(|piece| json!({"id": piece.id, "c": harmo::offers::order::look_back::arrivals(&piece.slices)}))
-        .collect()
 }

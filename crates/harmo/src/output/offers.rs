@@ -239,7 +239,7 @@ fn joint_offers(context: &OfferContext) -> Vec<JointOfferOutput> {
     let Some(pool) = OfferPool::for_offers(context.heard, context.config) else {
         return vec![];
     };
-    let moment = Moment::of(context.heard);
+    let moment = Moment::of(context.heard, context.config);
     let offered = offered_given(context.heard, &pool, context.config);
     let labels: Vec<Label> = offered.iter().map(Given::label).collect();
     let standings = standings(&moment, &labels);

@@ -91,7 +91,7 @@ pub fn offered_given_at(
 /// The readings are put in order after they are chosen, and those too costly to believe left out (`listed`); no score has a
 /// part in choosing them.
 pub fn offered_given(heard: &Heard, pool: &OfferPool, config: &OfferConfig) -> Vec<Given> {
-    let (listed, _) = listed((heard, pool), chosen(heard, pool, config).given, false);
+    let (listed, _) = listed((heard, pool), chosen(heard, pool, config).given, false, config);
     listed.into_items().into_iter().map(|(given, _)| given).collect()
 }
 
@@ -108,7 +108,7 @@ pub struct Offering {
 /// Decides which readings to offer, as `offered_given` does, and returns those left out as well, each with why.
 pub fn offering(heard: &Heard, pool: &OfferPool, config: &OfferConfig) -> Offering {
     let ByStates { given, lacking } = chosen(heard, pool, config);
-    let (offered, not_listed) = listed((heard, pool), given, true);
+    let (offered, not_listed) = listed((heard, pool), given, true, config);
     Offering { offered, lacking, not_listed }
 }
 
@@ -147,13 +147,33 @@ fn listed(
     (heard, pool): (&Heard, &OfferPool),
     chosen: Vec<Given>,
     tells: bool,
+    config: &OfferConfig,
+) -> (Kept<Given, Affordable>, Vec<(Given, NotOffered)>) {
+    let _ordering = crate::engine::unscored::ordering();
+    let (mut kept, not_listed) = affordable((heard, pool), chosen, tells);
+    if kept.len() > 1 {
+        put_in_order(&Moment::of(heard, config), kept.as_mut_slice(), |(given, _)| given.label());
+    }
+    (kept, not_listed)
+}
+
+/// The readings that `listed` lists, before they are put in order.
+pub fn affordable_labels(heard: &Heard, pool: &OfferPool, config: &OfferConfig) -> Vec<Label> {
+    let (kept, _) = affordable((heard, pool), chosen(heard, pool, config).given, false);
+    kept.iter().map(|(given, _)| given.label()).collect()
+}
+
+/// Leaves out the readings that `listed` leaves out.
+fn affordable(
+    (heard, pool): (&Heard, &OfferPool),
+    chosen: Vec<Given>,
+    tells: bool,
 ) -> (Kept<Given, Affordable>, Vec<(Given, NotOffered)>) {
     if chosen.len() < 2 {
         let kept = Decided::each(chosen, |_| Ok::<_, TooCostly>(Affordable { more: 0.0 })).kept;
         return (kept, Vec::new());
     }
-    let _ordering = crate::engine::unscored::ordering();
-    let moment = Moment::of(heard);
+    let moment = Moment::alone(heard);
     let yardsticks = yardsticks(pool, &chosen);
     let readings = chosen.into_iter().map(Weighed::Chosen);
     let decided = decided_by_cost(&moment, readings.collect(), yardsticks);
@@ -167,9 +187,7 @@ fn listed(
     let left_behind = decided.left_out.into_iter().filter(|_| tells);
     let how = |why: LeftBehind| NotOffered::LeftBehind(why, how_left(heard, &why));
     not_listed.extend(left_behind.map(|(given, why)| (given, how(why))));
-    let mut kept = decided.kept.with_reasons(|_, (affordable, ())| affordable);
-    put_in_order(&moment, kept.as_mut_slice(), |(given, _)| given.label());
-    (kept, not_listed)
+    (decided.kept.with_reasons(|_, (affordable, ())| affordable), not_listed)
 }
 
 /// The readings that the pool leaves out only since their chord has let go of its root or seventh, each once, besides those

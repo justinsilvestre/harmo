@@ -172,6 +172,14 @@ impl OfferPool {
         OfferPool::shared(heard, true, config.pool_order)
     }
 
+    /// Returns what `for_offers` returns, but does not keep it: the readers of the moment ask for another's.
+    pub fn for_offers_once(heard: &Heard, config: &OfferConfig) -> Option<Arc<OfferPool>> {
+        let _unscored = crate::engine::unscored::forbid(true);
+        let (slices, now, last) = heard.identity();
+        let kept = heard.shared_pools().pools.get(&(slices, now, last, true, config.pool_order));
+        kept.unwrap_or_else(|| OfferPool::gathered(heard, true, config.pool_order).map(Arc::new))
+    }
+
     /// Returns the pool gathered for the music heard, built once for the readers of a moment that ask for it together.
     fn shared(heard: &Heard, along_futures: bool, order: Option<u64>) -> Option<Arc<OfferPool>> {
         let (slices, now, last) = heard.identity();
