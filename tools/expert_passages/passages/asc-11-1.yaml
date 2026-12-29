@@ -1,0 +1,63 @@
+id: asc-11-1
+source: Aldwell, Schachter and Cadwallader 2019
+page: 181-185
+example: 11-1
+piece: Beethoven, String Quartet Op. 18 No. 3, I
+bars: 1-10
+score:
+  corpus: quartets-beethoven-ludwig-van-op018-no3-1
+bar_note: null
+kinds:
+- six-four
+- cadence
+account: The bass climbs by step to A in bar 7, where the upper parts sound D and F sharp instead of a dominant
+  chord. Though the notes are those of the tonic triad, the chord does not extend or replace the tonic; it decorates
+  the dominant to which it moves in bar 8. The authors write the six-four as V with the figures 6-5 over 4-3; it
+  stands here as I64. They turn down the label I64 only as far as it makes the chord a tonic.
+moments:
+- at: '7.1'
+  to: '8.1'
+  asks: reading
+  accepts:
+  - reading: I64 in D
+    stands: chosen
+  argued_against:
+  - I in D
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: the upper voices move on to a cadential dominant while the bass only leaps an octave
+    page: '181'
+    points_to: '8.1'
+  - kind: bass
+    says: the bass has reached its goal tone A; with D in the bass the chord would sound quite different
+    page: '181'
+    points_to: '7.1'
+  - kind: strong or weak beat
+    says: the six-four falls on a strong bar and resolves on a weak one
+    page: '185'
+    points_to: '7.1'
+  decorates: null
+- at: '8.1'
+  to: '9.1'
+  asks: reading
+  accepts:
+  - reading: V in D
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: the cadential dominant that the six-four has delayed
+    page: '181'
+    points_to: '8.1'
+  decorates: null
+reconsiders: []
+quote: The chord does not act as an inversion of I
+seen_before: true
+pattern: cadential-six-four
+also_shows: []

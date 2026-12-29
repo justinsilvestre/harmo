@@ -1,0 +1,124 @@
+id: gol-24
+source: Goldenberg 2018
+page: 55-56
+example: '24'
+piece: Reger, Wenn alle Welt so einig wär, op. 76, no. 17
+bars: 2-6
+score:
+  file: gol-24.musicxml
+bar_note: only the printed fragment is in the file; bar 2 of the article is measure 1; bar 6 is printed only to
+  its third eighth
+kinds:
+- common chord
+- change of key
+- tonicization or modulation
+account: For a moment the music implies g, the ii of F, which is never reached, and then goes on to a, the iii.
+  The pivot from F to g is the Bb triad, IV and III. The Eb chord before it might be taken as pivot instead (bVII
+  = VI), but it works as a secondary subdominant. Had the Bb chord gone on to a cadence in F, the phrase would have
+  stayed in one key.
+moments:
+- at: '3.1'
+  to: '3.2'
+  asks: reading
+  accepts:
+  - reading: IV/IV in F
+    stands: chosen
+  - reading: bVII in F
+    stands: also possible
+  - reading: VI in g
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: it resolves to IV and so works as a secondary subdominant
+    page: '56'
+    points_to: '3.2'
+  decorates: null
+- at: '3.2'
+  to: 3.2.5
+  asks: reading
+  accepts:
+  - reading: IV6 in F
+    stands: equal
+  - reading: III6 in g
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: in both keys
+    says: the Bb triad is diatonic in F and in g
+    page: '56'
+    points_to: '3.2'
+  - kind: no cadence
+    says: no cadence in F follows; with one the phrase would be in a single key
+    page: '56'
+    points_to: '4.1'
+  decorates: null
+- at: '4.1'
+  to: '4.2'
+  asks: reading
+  accepts:
+  - reading: V in g
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: the numeral is a label
+  reasons: []
+  decorates: null
+- at: 3.2.5
+  to: '4.2'
+  asks: key
+  accepts:
+  - reading: g
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: other
+    says: the key of ii is implied for a moment, though it is never realized
+    page: '56'
+    points_to: '4.1'
+  decorates: null
+- at: '4.2'
+  to: '5.1'
+  asks: reading
+  accepts:
+  - reading: viio43/iv in g
+    stands: equal
+  - reading: viio42 in a
+    stands: equal
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons: []
+  decorates: null
+- at: '5.1'
+  to: 5.2.5
+  asks: key
+  accepts:
+  - reading: a
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: goal
+    says: the music goes on to the key of iii
+    page: '56'
+    points_to: '5.1'
+  decorates: null
+reconsiders: []
+quote: that chord functions as a secondary subdominant.
+seen_before: false
+pattern: key-implied-but-never-reached
+also_shows: []

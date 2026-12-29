@@ -1,0 +1,123 @@
+id: rot-7-7
+source: Rothstein 1989, Phrase Rhythm in Tonal Music
+page: "224-226"
+example: "7.7-7.10"
+piece: Chopin, Étude in E, op. 10 no. 3
+bars: "14-21"
+score:
+  file: rot-7-7.musicxml
+bar_note: only bars 14-21, written from the printed notes; the example stops at the first beat of bar 21; measures have the same numbers
+kinds:
+- six-four
+- sequence
+- cadence
+account: 'The six-four at the climax in bar 17 is approached as a dominant: a dominant of B and then an augmented
+  sixth on C, both aimed at the dominant of E, come before it. But no plain dominant follows. Bar 18 begins with
+  a B chord, but it stands inside a falling sequence and does not sound like the resolution. The sequence spreads
+  out the tonic from bar 17 to 21, so the six-four turns from dominant to tonic. The two functions have almost equal
+  claims.'
+moments:
+- at: "16.1"
+  to: "16.2"
+  asks: reading
+  accepts:
+  - reading: V43/V in E
+    stands: equal
+  - reading: V43 in B
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: the author calls it "V of B major"; the inversion is read from the notes
+  reasons:
+  - kind: goal
+    says: the chord is dominant of B major and is directed toward the dominant of E
+    page: "224"
+    points_to: "16.1"
+  decorates: null
+- at: "16.2"
+  to: "17.1"
+  asks: reading
+  accepts:
+  - reading: Fr43 in E
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: the author says only "augmented sixth chord on C"; the kind is read from the notes
+  reasons:
+  - kind: goal
+    says: the augmented sixth on C is directed toward the dominant of E
+    page: "224"
+    points_to: "17.1"
+  decorates: null
+- at: "17.1"
+  to: "18.1"
+  asks: reading
+  accepts:
+  - reading: V in E
+    stands: equal
+  - reading: I64 in E
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: V stands for the cadential six-four, which belongs to the dominant, I64 for the six-four that belongs to
+    the tonic
+  reasons:
+  - kind: usual progression
+    says: what comes before leads one to expect a cadential six-four, standing for the dominant
+    page: "224"
+    points_to: "16.2"
+  - kind: sequence
+    says: what follows is a sequence that prolongs the tonic, with the six-four as its start
+    page: "225"
+    points_to: "18.1"
+  decorates: null
+- at: "18.1"
+  to: "18.2"
+  asks: chord
+  accepts:
+  - reading: B maj / B
+    stands: chosen
+  argued_against:
+  - V in E
+  stated: words
+  sure: false
+  doubt: the author names no root for the chord; it is read from the notes. V in E is the resolution of the six-four,
+    for which one might take it
+  reasons:
+  - kind: sequence
+    says: the chord is in the middle of a sequence, and such chords lack the standing of real harmonies
+    page: "225"
+    points_to: "18.1"
+  decorates: null
+- at: "21.1"
+  to: "21.2"
+  asks: reading
+  accepts:
+  - reading: I in E
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: sequence
+    says: the sequence ends on the tonic it began with, an octave lower
+    page: "225"
+    points_to: "21.1"
+  decorates: null
+reconsiders:
+- at: "17.1"
+  first: V in E
+  then: I64 in E
+  once: "18.2"
+  because:
+    kind: sequence
+    says: the expected dominant never follows, and the sequence makes the chord the start of a prolonged tonic
+    page: "225"
+quote: two harmonic functions, V and I, stake virtually an equal claim
+seen_before: true
+pattern: climax-six-four-turns-tonic-by-sequence
+also_shows: []

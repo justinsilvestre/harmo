@@ -1,0 +1,61 @@
+id: asc-24-4
+source: Aldwell, Schachter and Cadwallader 2019
+page: 430-431
+example: 24-4
+piece: Schubert, Winterreise, Im Dorfe
+bars: 14-18
+score:
+  corpus: openscore-liedercorpus-schubert-franz-winterreise-d-911-17-im-dorfe
+bar_note: null
+kinds:
+- six-four
+- change of mode
+- nonchord tones
+account: One cadential six-four holds while its major third gives way to the minor third. The minor third is a large-scale
+  chromatic passing tone on the way to the second degree. The B flat of bar 17, upper neighbor to the fifth degree,
+  keeps up the minor color.
+moments:
+- at: '15.1'
+  to: '16.1'
+  asks: reading
+  accepts:
+  - reading: I64 in D
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: the third degree stands over a cadential six-four
+    page: '430'
+    points_to: '15.1'
+  decorates: null
+- at: '16.1'
+  to: '17.1'
+  asks: reading
+  accepts:
+  - reading: I64 in D
+    stands: chosen
+  - reading: i64 in D
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: the authors speak of one cadential six-four whose third is lowered in passing, and give the chord with the
+    minor third no name of its own
+  reasons:
+  - kind: cadential role
+    says: the minor third too stands over the cadential six-four
+    page: '430'
+    points_to: '16.1'
+  - kind: by step
+    says: F natural is a chromatic passing tone from the major third to the second degree
+    page: '430'
+    points_to: '17.1'
+  decorates: null
+reconsiders: []
+quote: functions as a large-scale chromatic passing tone on the way to
+seen_before: false
+pattern: chord-turns-minor-by-passing-tone
+also_shows: []

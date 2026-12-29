@@ -1,0 +1,106 @@
+id: asc-15-5
+source: Aldwell, Schachter and Cadwallader 2019
+page: 248-252
+example: 15-5
+piece: Bach, Chorale 298, Weg, mein Herz, mit den Gedanken
+bars: 1-9
+score:
+  corpus: early-choral-bach-johann-sebastian-chorales-298
+bar_note: The corpus gives the tune the title Freu dich sehr, o meine Seele.
+kinds:
+- change of key
+- common chord
+account: We first hear the C chord of bar 2 as I in the home key, but what follows makes us take it in
+  retrospect as IV in G. F sharps then keep pointing to G, and an authentic cadence in bars 4-5 confirms
+  it. The C chord that opens the second phrase is again both IV6 in G and I6 in C, and the end of that
+  phrase settles C once more.
+moments:
+- at: '2.1'
+  to: '2.3'
+  asks: reading
+  accepts:
+  - reading: I in C
+    stands: equal
+  - reading: IV in G
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: in both keys
+    says: the chord belongs to both keys and carries the change
+    page: '249'
+    points_to: '2.1'
+  decorates: null
+- at: '2.3'
+  to: '6.1'
+  asks: key
+  accepts:
+  - reading: G
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: notes of the scale
+    says: many F sharps signal the change of key
+    page: '249'
+    points_to: '2.3'
+  - kind: cadence confirms
+    says: an authentic cadence in G in bars 4-5
+    page: '249'
+    points_to: '5.1'
+  decorates: null
+- at: '6.1'
+  to: '6.3'
+  asks: reading
+  accepts:
+  - reading: I6 in C
+    stands: equal
+  - reading: IV6 in G
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: in both keys
+    says: the first chord of the new phrase is the pivot back
+    page: '249'
+    points_to: '6.1'
+  - kind: starts or ends the phrase
+    says: a return after a short stay needs no preparation; the tonic comes at a prominent place
+    page: '252'
+    points_to: '6.1'
+  decorates: null
+- at: '9.1'
+  to: '10.1'
+  asks: key
+  accepts:
+  - reading: C
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: old key returns
+    says: C is established again by the end of the second phrase
+    page: '249'
+    points_to: '9.1'
+  decorates: null
+reconsiders:
+- at: '2.1'
+  first: I in C
+  then: IV in G
+  once: '2.3'
+  because:
+    kind: notes of the scale
+    says: the F sharps that follow point to G, so the chord is taken anew as IV
+    page: 248-249
+quote: the continuation makes us reinterpret in retrospect the meaning
+seen_before: true
+pattern: common-chord-before-first-signal
+also_shows: ['cadence-heard-back-as-half-cadence']

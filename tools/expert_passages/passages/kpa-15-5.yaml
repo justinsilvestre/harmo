@@ -1,0 +1,44 @@
+id: kpa-15-5
+source: Kostka, Payne and Almén 2023
+page: '240'
+example: 15-5
+piece: Dvořák, Symphony no. 9, i
+bars: 1-4
+score:
+  file: kpa-15-5.musicxml
+bar_note: The file holds the notes printed; the double bass is written where it sounds, an octave below the page.
+kinds:
+- altered chord
+- cadence
+- other
+account: The phrase ends with a half-diminished chord on the supertonic, in first inversion, going to the tonic
+  as a plagal cadence. It is perhaps better explained as iv with an added sixth, because then the E, which would
+  be an unresolved seventh, is accounted for.
+moments:
+- at: 3.2.5
+  to: '4.1'
+  asks: reading
+  accepts:
+  - reading: ivadd6 in e
+    stands: chosen
+  - reading: iiø65 in e
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: as a seventh the E would stay unresolved; as the fifth of iv it needs no resolution
+    page: '240'
+    points_to: 3.2.5
+  - kind: cadential role
+    says: the chord takes the place of iv in a plagal cadence
+    page: '240'
+    points_to: '4.1'
+  decorates: null
+reconsiders: []
+quote: This is especially convincing in that it accounts for the E3, which is otherwise an unresolved 7th
+seen_before: false
+pattern: subdominant-with-added-tone
+also_shows: []

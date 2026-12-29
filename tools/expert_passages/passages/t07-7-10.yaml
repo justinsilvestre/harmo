@@ -1,0 +1,74 @@
+id: t07-7-10
+source: Temperley 2007, Music and Probability
+page: "122"
+example: 7.10A
+piece: Caldara, Sebben, crudele
+bars: "1-2"
+score:
+  file: t07-7-10.musicxml
+bar_note: only the printed fragment; measures have the same numbers
+kinds:
+- tonicization or modulation
+account: The aria is in C minor. Its second bar is an E flat major chord. That chord holds B flat, a note outside
+  the main form of the C minor scale, and so it suggests its own key for a moment even though no dominant of E flat
+  comes before it. In a major-key rewriting of the bars the same place hardly sounds like a new tonic.
+moments:
+- at: "1.1"
+  to: "1.3"
+  asks: reading
+  accepts:
+  - reading: i in c
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: starts or ends the phrase
+    says: the piece is in C minor
+    page: "122"
+    points_to: "1.1"
+  decorates: null
+- at: "1.3"
+  to: "2.1"
+  asks: reading
+  accepts:
+  - reading: VI in c
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: notes of the scale
+    says: the chord is counted in C minor
+    page: "122"
+    points_to: "1.3"
+  decorates: null
+- at: "2.1"
+  to: null
+  asks: reading
+  accepts:
+  - reading: III6 in c
+    stands: chosen
+  - reading: I6 in Eb
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: the author writes III without a figure; the 6 is taken from the bass G
+  reasons:
+  - kind: notes of the scale
+    says: B flat lies outside the harmonic minor scale of C and points to E flat
+    page: "122"
+    points_to: "2.1"
+  - kind: other
+    says: a III chord in minor can sound like a tonic without its dominant before it
+    page: "122"
+    points_to: "2.1"
+  decorates: null
+reconsiders: []
+quote: the mere presence of this III chord suggests a brief “tonicization” of the relative major key
+seen_before: false
+pattern: third-degree-suggests-relative-major
+also_shows: []

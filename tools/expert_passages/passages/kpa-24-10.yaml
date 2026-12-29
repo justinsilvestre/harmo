@@ -1,0 +1,78 @@
+id: kpa-24-10
+source: Kostka, Payne and Almén 2023
+page: "424"
+example: "24-10"
+piece: Chopin, Nocturne, op. 48, no. 2
+bars: "55-57"
+score:
+  file: kpa-24-10.musicxml
+bar_note: only the printed fragment is in the file; bar 55 of the book is measure 1; bar 57 is printed only to its
+  second beat
+kinds:
+- altered chord
+- enharmonic
+account: In bar 56 the E looks like a sixth put in place of the fifth of V, but played it is heard as D double sharp,
+  so the chord is a dominant seventh with raised fifth. Chopin wrote E for ease of reading, and the V resolves to
+  a tonic written as Db.
+moments:
+- at: "1.1"
+  to: "2.3"
+  asks: reading
+  accepts:
+  - reading: V in C#
+    stands: chosen
+  - reading: V in Db
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: the V eventually resolves to I, spelled as Db
+    page: "424"
+    points_to: "3.1"
+  decorates: null
+- at: "2.3"
+  to: "3.1"
+  asks: reading
+  accepts:
+  - reading: V+7 in C#
+    stands: chosen
+  - reading: V+7 in Db
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: 'V+7: dominant seventh with raised fifth. The authors turn down a V7 with a sixth in place of its fifth, for which FORMAT.md has no figure. The label under the notes gives the key as C#/Db, and the reduction writes all of it in Db'
+  reasons:
+  - kind: resolution
+    says: the E is heard as D double sharp, which goes up to the third of the tonic
+    page: "424"
+    points_to: "3.1"
+  - kind: spelling
+    says: the written E is only a convenience for the player and does not show the chord
+    page: "424"
+    points_to: "2.3"
+  decorates: null
+- at: "3.1"
+  to: "3.2"
+  asks: reading
+  accepts:
+  - reading: I in Db
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: spelling
+    says: the same tonic as C#, written in flats
+    page: "424"
+    points_to: "1.1"
+  decorates: null
+reconsiders: []
+quote: you will hear that the E4 is really a D𝄪4, and the chord is a G♯+7
+seen_before: false
+pattern: altered-note-written-for-ease
+also_shows: []

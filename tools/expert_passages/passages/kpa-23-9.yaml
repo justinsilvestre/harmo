@@ -1,0 +1,93 @@
+id: kpa-23-9
+source: Kostka, Payne and Almén 2023
+page: '408'
+example: 23-9
+piece: Haydn, String Quartet, op. 20, no. 5, i
+bars: 46-48 (first ending)
+score:
+  corpus: quartets-haydn-franz-joseph-op20-no5-1
+bar_note: the first ending is measure 48 of the file
+kinds:
+- enharmonic
+- change of key
+- common chord
+account: Haydn has to get from Ab back to f for the repeat. The diminished seventh on G is heard twice as the leading-tone
+  chord of Ab. In the first ending it is respelled as a leading-tone chord of f; the C in the second violin then
+  turns it into a dominant of f, and this is what signals the modulation, so the chord just before is the common
+  chord.
+moments:
+- at: '46.4'
+  to: '47.1'
+  asks: reading
+  accepts:
+  - reading: viio7 in Ab
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: notes make the chord
+    says: the notes are a diminished seventh chord on G
+    page: '408'
+    points_to: '46.4'
+  decorates: null
+- at: '48.3'
+  to: '48.4'
+  asks: reading
+  accepts:
+  - reading: viio7 in Ab
+    stands: equal
+  - reading: viio65 in f
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: in both keys
+    says: the same sonority serves both keys; common chord because it precedes the V43
+    page: '408'
+    points_to: '48.4'
+  - kind: spelling
+    says: respelled as the leading-tone chord of f
+    page: '408'
+    points_to: '48.3'
+  decorates: null
+- at: '48.4'
+  to: '49.1'
+  asks: reading
+  accepts:
+  - reading: V43 in f
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: notes make the chord
+    says: the C of the second violin turns the diminished seventh into the dominant
+    page: '408'
+    points_to: '48.4'
+  decorates: null
+- at: '48.4'
+  to: null
+  asks: key
+  accepts:
+  - reading: f
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: dominant of the new key
+    says: the dominant seventh of f signals the modulation
+    page: '408'
+    points_to: '48.4'
+  decorates: null
+reconsiders: []
+quote: so the common chord is the one that precedes the V43.
+seen_before: true
+pattern: diminished-seventh-changes-key
+also_shows: []

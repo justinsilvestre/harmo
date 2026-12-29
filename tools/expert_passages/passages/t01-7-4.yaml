@@ -1,0 +1,136 @@
+id: t01-7-4
+source: Temperley 2001, The Cognition of Basic Musical Structures
+page: "177-182, 188"
+example: "7.4"
+piece: Bach, Suite no. 3 for cello, Courante
+bars: "1-40"
+score:
+  file: t01-7-4.musicxml
+bar_note: the upbeat is measure 0; only the printed bars 1-40, written from the printed notes; measures have the
+  same numbers
+kinds:
+- unaccompanied melody
+- change of key
+- incomplete or broken chord
+account: Taken alone, bar 3 sounds like G major, but after two bars of C it clearly spells out the dominant of C,
+  because a key goes on until there is strong and lasting evidence against it. F natural in bar 4 rules out G. Once
+  several bars point to G the key really changes.
+moments:
+- at: "1.1"
+  to: "2.1"
+  asks: key
+  accepts:
+  - reading: C
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: notes make the chord
+    says: the bar is a broken C chord; the author calls the choice clearly right
+    page: "177"
+    points_to: "1.1"
+  decorates: null
+- at: "3.1"
+  to: "4.1"
+  asks: reading
+  accepts:
+  - reading: V in C
+    stands: chosen
+  argued_against:
+  - I in G
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: key held so far
+    says: one stays in the key one is in unless there is strong and persistent evidence against it
+    page: "188"
+    points_to: "3.1"
+  decorates: null
+- at: "4.1"
+  to: "5.1"
+  asks: key
+  accepts:
+  - reading: C
+    stands: chosen
+  argued_against:
+  - G
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: notes of the scale
+    says: the bar has an F natural, which is not in G major, and all its notes are in C
+    page: "177"
+    points_to: "4.1"
+  decorates: null
+- at: "17.1"
+  to: "18.1"
+  asks: key
+  accepts:
+  - reading: G
+    stands: chosen
+  - reading: e
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: notes of the scale
+    says: the notes suit G, and taken alone they would suit E minor as well
+    page: "177"
+    points_to: "17.1"
+  decorates: null
+- at: "29.1"
+  to: "30.1"
+  asks: chord
+  accepts:
+  - reading: D dom7 / D
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: broken chord
+    says: the notes D, C, A, C, F sharp, C spell out one dominant seventh
+    page: "181"
+    points_to: "29.1"
+  decorates: null
+- at: "29.1"
+  to: "30.1"
+  asks: key
+  accepts:
+  - reading: G
+    stands: equal
+  - reading: g
+    stands: equal
+  argued_against:
+  - a
+  - C
+  stated: words
+  sure: false
+  doubt: the author judges the bar alone; A minor and C are marked as wrong answers, and G major and minor are named
+    as the keys whose scales hold all its notes
+  reasons:
+  - kind: notes of the scale
+    says: all four notes are in the scales of G major and G harmonic minor and in no others
+    page: "181-182"
+    points_to: "29.1"
+  - kind: dominant of the new key
+    says: the bar is a dominant seventh on D, which points to G major or minor alike
+    page: "181"
+    points_to: "29.1"
+  - kind: other
+    says: repeating C several times does not turn the bar toward A minor
+    page: "181"
+    points_to: "29.1.5"
+  decorates: null
+reconsiders: []
+quote: heard in context, however, it is clearly outlining a V chord, part of a C major section
+seen_before: false
+pattern: key-goes-on-until-strong-evidence
+also_shows: ['foreign-notes-move-the-key']

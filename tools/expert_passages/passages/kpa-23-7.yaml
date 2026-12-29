@@ -1,0 +1,112 @@
+id: kpa-23-7
+source: Kostka, Payne and Almén 2023
+page: 406-407
+example: 23-7
+piece: Schubert, Der Neugierige, op. 25, no. 6
+bars: 40-43
+score:
+  data: sources/When-in-Rome/Corpus/OpenScore-LiederCorpus/Schubert,_Franz/Die_schöne_Müllerin,_D.795/06_Der_Neugierige/score.mxl
+bar_note: null
+kinds:
+- enharmonic
+- change of key
+- common chord
+account: The last chord of bar 41 sounds like a G7 and, being in G, leads us to expect C. It is written and treated
+  instead as a German sixth in B. What tells us of the modulation is the cadential six-four of bar 42, not the chord
+  before it. The G triad that opens bar 41 is not counted as the common chord, since one goes back only one step
+  from the chord that gives the signal.
+moments:
+- at: '41.1'
+  to: '41.3'
+  asks: reading
+  accepts:
+  - reading: I in G
+    stands: chosen
+  argued_against:
+  - bVI in B
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: key held so far
+    says: the tonality at this point is G
+    page: '406'
+    points_to: '41.1'
+  - kind: other
+    says: the common chord is the one just before the chord that signals the new key, so this earlier one is not
+      read in B
+    page: '406'
+    points_to: '42.1'
+  decorates: null
+- at: '41.3'
+  to: '42.1'
+  asks: reading
+  accepts:
+  - reading: V7/IV in G
+    stands: equal
+  - reading: Ger65 in B
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: in both keys
+    says: common chord, one step before the chord that signals the new key
+    page: '406'
+    points_to: '42.1'
+  - kind: spelling
+    says: written as an augmented sixth in B
+    page: '406'
+    points_to: '41.3'
+  - kind: resolution
+    says: it goes to the cadential six-four of B and not to C
+    page: '406'
+    points_to: '42.1'
+  decorates: null
+- at: '42.1'
+  to: '42.3'
+  asks: reading
+  accepts:
+  - reading: I64 in B
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: the cadential six-four tells us that a modulation is taking place
+    page: '406'
+    points_to: '42.1'
+  decorates: null
+- at: '42.1'
+  to: null
+  asks: key
+  accepts:
+  - reading: B
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadence confirms
+    says: the cadential six-four signals the new key
+    page: '406'
+    points_to: '42.1'
+  decorates: null
+reconsiders:
+- at: '41.3'
+  first: V7/IV in G
+  then: Ger65 in B
+  once: '42.1'
+  because:
+    kind: resolution
+    says: a G7 in G makes us expect C, but the cadential six-four of B follows
+    page: '406'
+quote: it is the cadential six-four chord in m. 42, not the V7/IV = Ger+6, that tells us that a modulation is taking
+  place.
+seen_before: true
+pattern: dominant-seventh-turns-augmented-sixth
+also_shows: []

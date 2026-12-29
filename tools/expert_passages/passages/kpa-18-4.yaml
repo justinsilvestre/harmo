@@ -1,0 +1,104 @@
+id: kpa-18-4
+source: Kostka, Payne and Almén 2023
+page: '304'
+example: 18-4
+piece: Mozart, Viennese Sonatina no. 6, ii
+bars: 1-8
+score:
+  corpus: textbooks-kostka-stefan-tonal-harmony-ex18-4
+bar_note: the upbeat is measure 1 of the file, so bar n of the book is measure n+1
+kinds:
+- change of key
+- common chord
+account: 'The diminished chord on F# in the middle of bar 5 is the leading-tone chord of G but only a secondary
+  chord in C, so it works more naturally in G and is the chord that signals the modulation. One chord back lies
+  the common chord, the C triad. That triad gives no signal itself: in a rewritten version the same chord goes on
+  to a cadence in C.'
+moments:
+- at: '6.1'
+  to: '6.2'
+  asks: reading
+  accepts:
+  - reading: I in C
+    stands: equal
+  - reading: IV in G
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: in both keys
+    says: the triad belongs to both keys and stands one chord before the chord that signals the new key
+    page: '304'
+    points_to: '6.2'
+  decorates: null
+- at: '6.2'
+  to: '6.3'
+  asks: reading
+  accepts:
+  - reading: viio6 in G
+    stands: chosen
+  argued_against:
+  - viio6/V in C
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: fits one key better
+    says: in G it is the plain leading-tone chord, in C only a secondary leading-tone chord
+    page: '304'
+    points_to: '6.2'
+  decorates: null
+- at: '6.2'
+  to: null
+  asks: key
+  accepts:
+  - reading: G
+    stands: chosen
+  argued_against:
+  - C
+  stated: words
+  sure: true
+  doubt: Page 305 adds that some examples of the chapter may be heard as tonicizations and are called modulations
+    for practice.
+  reasons:
+  - kind: dominant of the new key
+    says: the leading-tone chord of G is the point where the new key is signalled
+    page: '304'
+    points_to: '6.2'
+  - kind: fits one key better
+    says: the chord works more naturally in G than in C
+    page: '304'
+    points_to: '6.2'
+  decorates: null
+- at: '9.1'
+  to: null
+  asks: reading
+  accepts:
+  - reading: I in G
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: goal
+    says: the modulation ends on the tonic of the new key
+    page: '304'
+    points_to: '9.1'
+  decorates: null
+reconsiders:
+- at: '6.1'
+  first: I in C
+  then: IV in G
+  once: '6.2'
+  because:
+    kind: fits one key better
+    says: the C triad alone does not announce a change; it is taken as the common chord by going back one chord
+      from the F# chord
+    page: '304'
+quote: This is the chord that signals the modulation.
+seen_before: true
+pattern: common-chord-before-first-signal
+also_shows: []

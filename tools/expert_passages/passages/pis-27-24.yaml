@@ -1,0 +1,55 @@
+id: pis-27-24
+source: Piston 1987, Harmony, 5th ed. (DeVoto)
+page: '429'
+example: 27-24
+piece: Schubert, Symphony no. 9, iii
+bars: eight bars
+score:
+  file: pis-27-24.musicxml
+bar_note: only the fragment the book prints; a piano reduction as in the book
+kinds:
+- change of key
+- enharmonic
+account: The analysis shows a common chord, the German sixth of C flat, which is also the dominant seventh of C.
+  But the change is more likely heard as a shift without a common chord, because the new dominant is perceived more
+  strongly than the augmented sixth of the old key.
+moments:
+- at: '5.1'
+  to: '6.1'
+  asks: reading
+  accepts:
+  - reading: V42 in C
+    stands: chosen
+  - reading: Ger in Cb
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: dominant of the new key
+    says: the new dominant is perceived more strongly than the augmented sixth of the old key
+    page: '429'
+    points_to: '5.1'
+  decorates: null
+- at: '6.1'
+  to: '7.1'
+  asks: key
+  accepts:
+  - reading: C
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: dominant of the new key
+    says: the modulation is abrupt because the new key begins with its dominant
+    page: '429'
+    points_to: '5.1'
+  decorates: null
+reconsiders: []
+quote: but is more likely to be heard as a shift, without a pivot chord
+seen_before: true
+pattern: possible-common-chord-not-heard
+also_shows: []

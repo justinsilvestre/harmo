@@ -1,0 +1,96 @@
+id: cad-5-11
+source: 'Caplin 2024, Cadence: A Study of Closure in Tonal Music'
+page: 229-230
+example: '5.11'
+piece: Mozart, Rondo in F, K. 494 (iii of the Sonata K. 533)
+bars: 63-67
+score:
+  corpus: piano-sonatas-mozart-wolfgang-amadeus-k533-3
+bar_note: null
+kinds:
+- incomplete or broken chord
+- altered chord
+- bass and inversion
+account: The inverted tonic rocks with a Neapolitan and a leading-tone seventh. On the second quarter of bar
+  63 only B-flat, G and C-sharp sound with the E-flat before them. The author hears a diminished seventh with
+  an understood E-natural and not an augmented sixth, because the next bar has the E-natural.
+moments:
+- at: '63.1'
+  to: '63.2'
+  asks: reading
+  accepts:
+  - reading: bII6 in d
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: the example is labelled D:, but the notes have F natural up to the cadence, so the key is written
+    as D minor here
+  reasons:
+  - kind: notes make the chord
+    says: a Neapolitan sixth
+    page: '230'
+    points_to: '63.1'
+  decorates: null
+- at: '63.2'
+  to: '63.3'
+  asks: reading
+  accepts:
+  - reading: viio43 in d
+    stands: chosen
+  - reading: viio42 in d
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: The key is written as minor from the notes; the author prints D:. What is turned down is only called
+    "some kind of augmented-sixth harmony with E-flat", without a figure. The more literal reading with B-flat
+    in the bass is VII42.
+  reasons:
+  - kind: like passage
+    says: the embellished version in the next bar has an explicit E-natural
+    page: '229'
+    points_to: '64.2'
+  - kind: implied note
+    says: the E-natural is understood in bar 63
+    page: '229'
+    points_to: 63.2.5
+  - kind: bass
+    says: G is taken as the bass for the first two quarters, though B-flat sounds
+    page: '229'
+    points_to: '63.1'
+  decorates: null
+- at: '63.3'
+  to: '64.1'
+  asks: reading
+  accepts:
+  - reading: i6 in d
+    stands: chosen
+  argued_against:
+  - i64 in d
+  stated: words
+  sure: false
+  doubt: 'the key is written as minor from the notes; the author prints D:'
+  reasons:
+  - kind: bass
+    says: no change to a six-four is read on the last quarter
+    page: '229'
+    points_to: '63.4'
+  decorates: null
+- at: '65.1'
+  to: '65.3'
+  asks: reading
+  accepts:
+  - reading: iio6 in d
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: false
+  doubt: the example prints II6 in D; quality and mode are taken from the notes
+  reasons: []
+  decorates: null
+quote: should be understood as a diminished seventh VII⁴₃ with an implied E♮ and not as some kind of augmented-sixth
+  harmony with E♭
+seen_before: true
+pattern: missing-note-in-next-bar
+also_shows: []

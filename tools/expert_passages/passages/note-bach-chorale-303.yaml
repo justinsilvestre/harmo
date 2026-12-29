@@ -1,0 +1,39 @@
+id: note-bach-chorale-303
+source: Dmitri Tymoczko, sources/When-in-Rome/Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/303/analysis.txt
+page: null
+example: null
+piece: Bach, Chorale 303 (Riemenschneider)
+bars: 5-6
+score:
+  corpus: early-choral-bach-johann-sebastian-chorales-303
+bar_note: the analyst's bar 5 is measure 6 of the file
+kinds:
+- tonicization or modulation
+- change of key
+account: The bar could stay in F with its second degree tonicized. The bass, however, stresses G strongly, so the
+  analyst writes G minor, and describes a change of key that sets out and then turns back.
+moments:
+- at: '6.2'
+  to: '7.1'
+  asks: key
+  accepts:
+  - reading: g
+    stands: chosen
+  - reading: F
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: bass
+    says: the bass puts strong weight on G
+    page: null
+    points_to: '6.4'
+  decorates: null
+reconsiders: []
+quote: the bass creates a pretty strong emphasis on G however.  It feels like the key starts changing but turns
+  back.
+seen_before: true
+pattern: stressed-bass-note-makes-key
+also_shows: []

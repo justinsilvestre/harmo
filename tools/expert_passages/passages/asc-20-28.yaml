@@ -1,0 +1,213 @@
+id: asc-20-28
+source: Aldwell, Schachter and Cadwallader 2019
+page: '357'
+example: 20-28
+piece: Haydn, Piano Sonata in D, Hob. XVI:37, i
+bars: 1-4
+score:
+  file: asc-20-28.musicxml
+bar_note: The file holds the bars printed in the book, numbered as there. Grace notes and ornaments are left out.
+kinds:
+- main and decorating chords
+- six-four
+account: In bars 1 and 2 the sixth chords on G are neighbors that prolong the tonic; they are not ii6. In bar 3 two
+  voices exchange their notes inside one long IV, so the six-four and the sixth chord on the tonic there are only
+  passing. IV then goes through an apparent tonic to the V of the cadence.
+moments:
+- at: '1.1'
+  to: '3.1'
+  asks: reading
+  accepts:
+  - reading: I in D
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: same chord on both sides
+    says: the neighboring sixth chords decorate and prolong the tonic
+    page: '357'
+    points_to: '1.3'
+  decorates: null
+- at: '1.3'
+  to: 1.3.5
+  asks: reading
+  accepts:
+  - reading: I in D
+    stands: chosen
+  argued_against:
+  - ii6 in D
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: by step
+    says: it is a neighboring chord that decorates the tonic
+    page: '357'
+    points_to: '1.3'
+  - kind: same chord on both sides
+    says: the tonic is prolonged around it
+    page: '357'
+    points_to: 1.3.5
+  decorates:
+    reading: I in D
+    how: neighbor
+- at: '1.4'
+  to: 1.4.5
+  asks: reading
+  accepts:
+  - reading: I in D
+    stands: chosen
+  argued_against:
+  - ii6 in D
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: by step
+    says: it is a neighboring chord that decorates the tonic
+    page: '357'
+    points_to: '1.4'
+  - kind: same chord on both sides
+    says: the tonic is prolonged around it
+    page: '357'
+    points_to: 1.4.5
+  decorates:
+    reading: I in D
+    how: neighbor
+- at: '2.3'
+  to: 2.3.5
+  asks: reading
+  accepts:
+  - reading: I in D
+    stands: chosen
+  argued_against:
+  - ii6 in D
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: by step
+    says: it is a neighboring chord that decorates the tonic
+    page: '357'
+    points_to: '2.3'
+  - kind: same chord on both sides
+    says: the tonic is prolonged around it
+    page: '357'
+    points_to: 2.3.5
+  decorates:
+    reading: I in D
+    how: neighbor
+- at: '2.4'
+  to: 2.4.5
+  asks: reading
+  accepts:
+  - reading: I in D
+    stands: chosen
+  argued_against:
+  - ii6 in D
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: by step
+    says: it is a neighboring chord that decorates the tonic
+    page: '357'
+    points_to: '2.4'
+  - kind: same chord on both sides
+    says: the tonic is prolonged around it
+    page: '357'
+    points_to: 2.4.5
+  decorates:
+    reading: I in D
+    how: neighbor
+- at: '3.1'
+  to: '4.2'
+  asks: reading
+  accepts:
+  - reading: IV in D
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: A line from IV runs through bar 3 and into bar 4, up to the bracketed I.
+  reasons:
+  - kind: other
+    says: two voices exchange the notes G-F sharp and B-A inside this chord
+    page: '357'
+    points_to: '3.3'
+  decorates: null
+- at: '3.2'
+  to: '3.3'
+  asks: reading
+  accepts:
+  - reading: IV in D
+    stands: chosen
+  - reading: I64 in D
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: The book gives the chord only by its figure; its name is taken from the notes.
+  reasons:
+  - kind: by step
+    says: the six-four is passing within the extended IV
+    page: '357'
+    points_to: '3.2'
+  decorates:
+    reading: IV in D
+    how: passing
+- at: '3.4'
+  to: '4.1'
+  asks: reading
+  accepts:
+  - reading: IV in D
+    stands: chosen
+  - reading: I6 in D
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: The book gives the chord only by its figure; its name is taken from the notes.
+  reasons:
+  - kind: by step
+    says: the sixth chord is passing within the extended IV
+    page: '357'
+    points_to: '3.4'
+  decorates:
+    reading: IV in D
+    how: passing
+- at: '4.2'
+  to: '4.3'
+  asks: reading
+  accepts:
+  - reading: I in D
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: The numeral is in brackets and the text calls the chord an apparent tonic.
+  reasons: []
+  decorates: null
+- at: '4.3'
+  to: null
+  asks: reading
+  accepts:
+  - reading: V in D
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: it is the dominant of the cadence
+    page: '357'
+    points_to: '4.3'
+  decorates: null
+reconsiders: []
+quote: the IV moves to an apparent tonic before leading to the cadential V
+seen_before: false
+pattern: neighbor-chord-returning
+also_shows: ['passing-chord-inside-one-chord']

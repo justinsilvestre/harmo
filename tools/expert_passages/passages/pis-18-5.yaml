@@ -1,0 +1,55 @@
+id: pis-18-5
+source: Piston 1987, Harmony, 5th ed. (DeVoto)
+page: 287-288
+example: 18-5
+piece: Schubert, Schwanengesang, no. 4, Ständchen
+bars: first four vocal bars
+score:
+  corpus: openscore-liedercorpus-schubert-franz-schwanengesang-d-957-04-standchen
+bar_note: bars 1-4 of the example are measures 5-8 of the file
+kinds:
+- nonchord tones
+account: In the second bar the E of the accompaniment is really a neighbor to D, and the G prepares the seventh
+  of the dominant in the next bar.
+moments:
+- at: '6.2'
+  to: 6.2.5
+  asks: reading
+  accepts:
+  - reading: iv6 in d
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: the author names no chord; with E as a neighbor to D the notes left are G, B flat and D over B flat
+  reasons:
+  - kind: by step
+    says: the E is a neighbor note to D
+    page: '288'
+    points_to: '6.2'
+  - kind: resolution
+    says: the G prepares the seventh of the following dominant
+    page: '288'
+    points_to: '7.1'
+  decorates: null
+- at: '7.1'
+  to: '8.1'
+  asks: reading
+  accepts:
+  - reading: V7 in d
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: notes make the chord
+    says: the author calls it the dominant and G its seventh
+    page: '288'
+    points_to: '7.1'
+  decorates: null
+reconsiders: []
+quote: The E in the second measure is really a neighbor note to the D
+seen_before: true
+pattern: accented-melody-notes-foreign
+also_shows: []

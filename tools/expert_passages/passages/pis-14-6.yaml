@@ -1,0 +1,86 @@
+id: pis-14-6
+source: Piston 1987, Harmony, 5th ed. (DeVoto)
+page: '226'
+example: 14-6
+piece: Beethoven, String Quartet op. 18 no. 3, iii
+bars: 1-8 and upbeat
+score:
+  corpus: quartets-beethoven-ludwig-van-op018-no3-3
+bar_note: null
+kinds:
+- change of key
+- common chord
+account: The progression IV-V-I settles D major. Then VI of D is taken as IV of F sharp minor, and a strong IV-V-I
+  follows in the new key.
+moments:
+- at: '0.1'
+  to: '6.1'
+  asks: key
+  accepts:
+  - reading: D
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: usual progression
+    says: IV-V-I confirms D
+    page: '226'
+    points_to: '2.1'
+  decorates: null
+- at: '6.1'
+  to: '6.3'
+  asks: reading
+  accepts:
+  - reading: vi in D
+    stands: equal
+  - reading: iv in f#
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: in both keys
+    says: VI of D is the same chord as IV of F sharp minor
+    page: '226'
+    points_to: '6.1'
+  decorates: null
+- at: '6.3'
+  to: '8.2'
+  asks: key
+  accepts:
+  - reading: f#
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: usual progression
+    says: the strong progression IV-V-I follows in the new key
+    page: '226'
+    points_to: '6.1'
+  decorates: null
+- at: '7.1'
+  to: '7.3'
+  asks: reading
+  accepts:
+  - reading: i in f#
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: the label is I; A is in the bass on the first beat and F sharp on the second
+  reasons:
+  - kind: usual progression
+    says: the strong progression IV-V-I follows in the new key
+    page: '226'
+    points_to: '7.1'
+  decorates: null
+reconsiders: []
+quote: The pivot chord is VI of the major mode, taken to be the equivalent of IV in F♯, minor mode.
+seen_before: true
+pattern: common-chord-before-first-signal
+also_shows: ['full-progression-sets-key']

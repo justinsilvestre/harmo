@@ -1,0 +1,47 @@
+id: t07-7-15
+source: Temperley 2007, Music and Probability
+page: "130"
+example: "7.15"
+piece: Schoenberg, Verklärte Nacht, op. 4
+bars: "1-4"
+score:
+  file: t07-7-15.musicxml
+bar_note: only the printed fragment, in the two-staff form of the book; measures have the same numbers
+kinds:
+- opening key
+- pedal
+account: A scale falls from B flat to D over a held D. Its notes are all in both D minor and F major, but D minor
+  prevails, since the notes include the whole chord of D minor and not that of F. The held D helps, but the author
+  hears D minor even without it. The low D, not followed by a neighboring note, sounds like a chord note.
+moments:
+- at: "1.1"
+  to: "4.4.75"
+  asks: key
+  accepts:
+  - reading: d
+    stands: chosen
+  argued_against:
+  - F
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: notes make the chord
+    says: the six notes hold the whole D minor chord but not the whole F major chord
+    page: "130"
+    points_to: "3.1"
+  - kind: pedal
+    says: the held D strengthens it
+    page: "130"
+    points_to: "1.1"
+  - kind: by step
+    says: the D at the end of the scale is not followed closely by a step, so it counts as a chord note
+    page: "130"
+    points_to: "3.4"
+  decorates: null
+reconsiders: []
+quote: even disregarding this, the D minor implication seems to prevail
+seen_before: false
+test_piece: true
+pattern: whole-tonic-chord-among-notes-decides
+also_shows: []

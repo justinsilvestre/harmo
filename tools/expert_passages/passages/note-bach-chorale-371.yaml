@@ -1,0 +1,49 @@
+id: note-bach-chorale-371
+source: Dmitri Tymoczko, sources/When-in-Rome/Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/371/analysis.txt
+page: null
+example: null
+piece: Bach, Chorale 371 (Riemenschneider)
+bars: '7'
+score:
+  corpus: early-choral-bach-johann-sebastian-chorales-371
+bar_note: the analyst's bar 7 is measure 8 of the file
+kinds:
+- change of key
+- chord named by its resolution
+account: Two sixth chords, on D and E, strongly suggest subdominant and dominant of A minor. But the rising sixth
+  chords go on to F sharp, and the music is on its way to B minor.
+moments:
+- at: '8.3'
+  to: 8.3.5
+  asks: reading
+  accepts:
+  - reading: IV6 in b
+    stands: chosen
+  argued_against:
+  - V6 in a
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: goal
+    says: the music is heading for B minor
+    page: null
+    points_to: '8.4'
+  - kind: resolution
+    says: the sixth chords go on up to the one on F sharp
+    page: null
+    points_to: '8.4'
+  decorates: null
+reconsiders:
+- at: '8.3'
+  first: V6 in a
+  then: IV6 in b
+  once: '8.4'
+  because:
+    kind: goal
+    says: the next sixth chord, on F sharp, shows that B minor is the aim
+    page: null
+quote: D6-E6 strongly suggests IV6-V6 in A minor, but really we're going to B minor.
+seen_before: true
+pattern: later-goal-renames-chord
+also_shows: []

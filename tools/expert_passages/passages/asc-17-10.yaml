@@ -1,0 +1,62 @@
+id: asc-17-10
+source: Aldwell, Schachter and Cadwallader 2019
+page: 289-290
+example: 17-10
+piece: Schubert, Piano Sonata D. 958, I
+bars: 39-44
+score:
+  file: asc-17-10.musicxml
+bar_note: The file holds only the printed fragment, with the book's bar numbers. Only the downbeat of
+  bar 44 is printed.
+kinds:
+- main and decorating chords
+- nonchord tones
+account: In E flat. The E flat chord on beat 3 of bar 42 stands between IV and V only to support the passing
+  tone G in the soprano line 4-3-2. It is a tonic in name but not in function.
+moments:
+- at: '42.1'
+  to: '42.3'
+  asks: reading
+  accepts:
+  - reading: IV in Eb
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: usual progression
+    says: start of the progression IV-(I)-V
+    page: '289'
+    points_to: '42.1'
+  decorates: null
+- at: '42.3'
+  to: '43.1'
+  asks: reading
+  accepts:
+  - reading: IV in Eb
+    stands: chosen
+  - reading: I in Eb
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: the author says the chord is no functional tonic and lies between IV and V, but does not say
+    to which of the two it belongs
+  reasons:
+  - kind: by step
+    says: the soprano G is a passing tone between A flat and F, and the chord supports it
+    page: '289'
+    points_to: '42.3'
+  - kind: strong or weak beat
+    says: the 3 is on a weak beat; on a strong one it could be a cadential six-four
+    page: '289'
+    points_to: '42.3'
+  decorates:
+    reading: IV in Eb
+    how: support for a passing tone
+reconsiders: []
+quote: a tonic in name but not in function
+seen_before: true
+pattern: chord-under-passing-melody-note
+also_shows: []

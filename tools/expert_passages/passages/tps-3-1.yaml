@@ -1,0 +1,189 @@
+id: tps-3-1
+source: Lerdahl 2001, Tonal Pitch Space
+page: "89-101"
+example: "3.1-3.8"
+piece: Chopin, Prelude in E, op. 28 no. 9
+bars: "1-12"
+score:
+  file: tps-3-1.musicxml
+bar_note: written from the printed score; trills are left out, the small notes are kept as grace notes; measures have the same numbers
+kinds:
+- change of key
+- enharmonic
+- common chord
+account: The second and third phrases travel far. In bar 5 a G major chord is no key of its own but dominant of
+  C, by way of E minor. C arrives in bar 6 with B flat already in an inner voice, so it is at once dominant of F.
+  F major and F minor pass without their tonics. The dominant seventh turns by voice crossing into a diminished
+  seventh that leads to a six-four on A flat, which in Romantic usage counts as a tonic. G sharp minor leads home.
+  The last phrase passes A minor, F and G before it returns to E.
+moments:
+- at: "5.3"
+  to: "6.1"
+  asks: reading
+  accepts:
+  - reading: V in C
+    stands: chosen
+  - reading: III in e
+    stands: also possible
+  argued_against:
+  - I in G
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: goal
+    says: the chord leads to C and is hardly a key
+    page: "97"
+    points_to: "6.3"
+  - kind: usual progression
+    says: as III of E minor it is a step on the way from E to C
+    page: "97"
+    points_to: "5.3"
+  decorates: null
+- at: "6.3"
+  to: "7.1"
+  asks: reading
+  accepts:
+  - reading: V7 in F
+    stands: equal
+  - reading: I in C
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: notes make the chord
+    says: B flat has arrived in an inner voice and turns the C chord into a dominant seventh
+    page: "97"
+    points_to: "6.3"
+  - kind: goal
+    says: C is the goal of the falling bass, just beneath the surface
+    page: "97"
+    points_to: "6.3"
+  decorates: null
+- at: "7.1"
+  to: "7.2"
+  asks: chord
+  accepts:
+  - reading: A maj / A
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: the author names the chord but not the one it passes between
+  reasons:
+  - kind: by step
+    says: the chord only results from voices crossing as they pass
+    page: "97"
+    points_to: "7.1"
+  - kind: unusual progression
+    says: it doesn't fit the path of the phrase, and is startling for that reason
+    page: "97"
+    points_to: "7.1"
+  decorates: null
+- at: "7.4"
+  to: "8.1"
+  asks: reading
+  accepts:
+  - reading: viio42 in Ab
+    stands: equal
+  - reading: viio7 in f
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: the author says "enharmonically pivoting" diminished seventh; the two keys are read from the diagram, and
+    the inversions from the bass, F flat or E
+  reasons:
+  - kind: resolution
+    says: the chord turns enharmonically toward the six-four on A flat
+    page: "97"
+    points_to: "8.1"
+  decorates: null
+- at: "8.1"
+  to: "8.2"
+  asks: reading
+  accepts:
+  - reading: I64 in Ab
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: it is a cadential six-four, the climax of the phrase
+    page: "97"
+    points_to: "8.1"
+  - kind: dominant of the new key
+    says: a chord with dominant function comes just before it
+    page: "97"
+    points_to: "7.4"
+  - kind: other
+    says: in much music of the nineteenth century such a six-four has the standing of a tonic
+    page: "97"
+    points_to: "8.1"
+  decorates: null
+- at: "8.4"
+  to: "8.4.667"
+  asks: reading
+  accepts:
+  - reading: iii6 in E
+    stands: equal
+  - reading: i6 in g#
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: the author gives no inversion and shows the double meaning in a diagram
+  reasons:
+  - kind: goal
+    says: G sharp minor brings the music back toward E
+    page: "97"
+    points_to: "9.1"
+  decorates: null
+- at: "9.4"
+  to: "10.1"
+  asks: reading
+  accepts:
+  - reading: iii in F
+    stands: equal
+  - reading: iv in e
+    stands: equal
+  - reading: i in a
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: the first two readings are taken from the diagram
+  reasons:
+  - kind: usual progression
+    says: A minor is a step on the way from E minor to F
+    page: "97"
+    points_to: "9.4"
+  decorates: null
+- at: "11.3"
+  to: "11.4"
+  asks: reading
+  accepts:
+  - reading: I in G
+    stands: chosen
+  - reading: III in e
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: usual progression
+    says: as III of E minor the G chord is a step on the way back to E
+    page: "97"
+    points_to: "11.3"
+  decorates: null
+reconsiders: []
+quote: This triad is startling precisely because it does not fit within the pitch-space trajectory of the phrase
+  as a whole
+seen_before: true
+pattern: chain-of-far-keys-by-double-meanings
+also_shows: ['seeming-new-tonic-is-a-dominant']

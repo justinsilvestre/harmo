@@ -1,0 +1,91 @@
+id: cad-3-145
+source: 'Caplin 2024, Cadence: A Study of Closure in Tonal Music'
+page: 122-123
+example: '3.145'
+piece: Beethoven, Piano Sonata in A, Op. 2 no. 2, i
+bars: 15-22
+score:
+  corpus: piano-sonatas-beethoven-ludwig-van-op002-no2-1
+bar_note: null
+kinds:
+- cadence
+- change of key
+- common chord
+account: The scale down to scale degree 3 over a bass that puts in the fifth makes a cadence in E, held for some
+  bars. When the opening idea returns in A, the cadence in E is heard again as a half cadence in A. The author reads
+  the same bars in the same way in Classical Form, p. 201 (Ex. 13.6).
+moments:
+- at: '16.1'
+  to: 16.1.5
+  asks: reading
+  accepts:
+  - reading: I in A
+    stands: equal
+  - reading: IV in E
+    stands: equal
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: in both keys
+    says: the chord is bracketed in both keys
+    page: '123'
+    points_to: '16.1'
+  decorates: null
+- at: 16.2.5
+  to: '17.1'
+  asks: reading
+  accepts:
+  - reading: V in E
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: bass
+    says: the bass puts in the fifth degree to make a root-position dominant
+    page: '122'
+    points_to: 16.2.5
+  - kind: cadential role
+    says: the dominant of a cadence in E
+    page: '122'
+    points_to: 16.2.5
+  decorates: null
+- at: '17.1'
+  to: '18.1'
+  asks: reading
+  accepts:
+  - reading: I in E
+    stands: equal
+  - reading: V in A
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadence confirms
+    says: an imperfect cadence in E arrives, prolonged for some bars after
+    page: '122'
+    points_to: '17.1'
+  - kind: old key returns
+    says: the opening idea returns in A
+    page: '123'
+    points_to: '21.1'
+  decorates: null
+reconsiders:
+- at: '17.1'
+  first: I in E
+  then: V in A
+  once: '21.1'
+  because:
+    kind: old key returns
+    says: the second half of the theme begins in the home key, so the cadence belongs to a wider phrase in A
+    page: '122'
+    points_to: '21.1'
+quote: the initially heard PrC in the dominant key becomes a reinterpreted HC in the home key
+seen_before: true
+pattern: cadence-heard-back-as-half-cadence
+also_shows: []

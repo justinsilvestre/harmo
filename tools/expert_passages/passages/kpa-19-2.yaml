@@ -1,0 +1,86 @@
+id: kpa-19-2
+source: Kostka, Payne and Almén 2023
+page: 314-315
+example: 19-2
+piece: Schubert, Five Piano Pieces, D. 459, no. 3
+bars: 1-8
+score:
+  corpus: textbooks-kostka-stefan-tonal-harmony-ex19-2
+bar_note: null
+kinds:
+- change of key
+- sequence
+- tonicization or modulation
+account: The first phrase in C is repeated a step higher in d with little change, so the key changes by sequence,
+  abruptly. The d triad could also be ii in C, so the modulation is by common chord as well. It is short and the
+  music goes straight back to C after the sequence, so tonicization might be the better word.
+moments:
+- at: '1.1'
+  to: '5.1'
+  asks: key
+  accepts:
+  - reading: C
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: starts or ends the phrase
+    says: the first phrase is in C major
+    page: '314'
+    points_to: '1.1'
+  decorates: null
+- at: '5.1'
+  to: '6.1'
+  asks: reading
+  accepts:
+  - reading: i in d
+    stands: chosen
+  - reading: ii in C
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: sequence
+    says: the whole phrase is moved up a step
+    page: '314'
+    points_to: '1.1'
+  - kind: in both keys
+    says: the chord could also have worked as ii in C
+    page: '314'
+    points_to: '5.1'
+  decorates: null
+- at: '5.1'
+  to: 8.2.5
+  asks: key
+  accepts:
+  - reading: d
+    stands: chosen
+  - reading: C
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: '"C" stands for the author''s remark that this might rather be called a tonicization'
+  reasons:
+  - kind: sequence
+    says: the second phrase is the first one transposed to d minor
+    page: '314'
+    points_to: '1.1'
+  - kind: too brief
+    says: many such modulations are short and might rather be called tonicizations
+    page: '315'
+    points_to: '5.1'
+  - kind: old key returns
+    says: the first key comes back immediately after the sequence
+    page: '315'
+    points_to: null
+  decorates: null
+reconsiders: []
+quote: this modulation is both sequential and by common chord.
+seen_before: false
+pattern: phrase-repeated-on-another-step
+also_shows: []

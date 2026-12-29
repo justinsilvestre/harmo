@@ -1,0 +1,70 @@
+id: tps-5-45
+source: Lerdahl 2001, Tonal Pitch Space
+page: "242-247"
+example: "5.45-5.49"
+piece: Mendelssohn, Song without Words op. 30 no. 6 (Venetian Gondola Song)
+bars: "31-43"
+score:
+  file: tps-5-45.musicxml
+bar_note: only bars 31-43 are written out, from the printed score; measures have the same numbers
+kinds:
+- six-four
+- cadence
+account: Bars 33-36, set between the middle phrase and the return, supply the subdominant that the form has lacked.
+  The melody returns in bar 37 over a tonic six-four, still on the way to a cadence, which is reached in bar 39
+  in the middle of the phrase. The rest of the phrase spins on as if nothing had happened, and melody and harmony
+  come together again only in the coda.
+moments:
+- at: "35.1"
+  to: "37.1"
+  asks: reading
+  accepts:
+  - reading: iv in f#
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: the author names the function, not the bar in which it falls
+  reasons:
+  - kind: cadential role
+    says: the inserted bars supply the missing subdominant of the large cadence
+    page: "245"
+    points_to: "35.1"
+  decorates: null
+- at: "37.1"
+  to: "38.1"
+  asks: reading
+  accepts:
+  - reading: i64 in f#
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: the six-four proceeds to resolve in the middle of the phrase
+    page: "245"
+    points_to: "38.1"
+  decorates: null
+- at: "39.1"
+  to: "40.1"
+  asks: reading
+  accepts:
+  - reading: i in f#
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: the harmony closes here, too early for the melody
+    page: "245"
+    points_to: "39.1"
+  decorates: null
+reconsiders: []
+quote: the melodic reprise then slips in over a tonic
+seen_before: false
+pattern: theme-returns-over-cadence
+also_shows: []

@@ -1,0 +1,86 @@
+id: lj-10-7
+source: Lerdahl and Jackendoff 1983, A Generative Theory of Tonal Music
+page: "255-257"
+example: "10.7"
+piece: Beethoven, Piano Sonata op. 31 no. 2 (Tempest), i
+bars: "1-21"
+score:
+  corpus: piano-sonatas-beethoven-ludwig-van-op031-no2-1
+bar_note: measures have the same numbers
+kinds:
+- main and decorating chords
+- bass and inversion
+account: The opening dominant in first inversion, not the tonic chord of bar 3, rules the passage. The tonic is
+  more stable in itself, but one hears it inside a dominant that lasts through bar 6. The low C sharp of bar 1 is
+  answered in its own register only by the D of bar 21, where the tonic really arrives. This is the time-span
+  reduction; the prolongational reduction would put the tonic of bar 21 above the opening chord.
+moments:
+- at: "1.1"
+  to: "2.4"
+  asks: reading
+  accepts:
+  - reading: V6 in d
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: starts or ends the phrase
+    says: the chord is the structural beginning
+    page: "257"
+    points_to: "1.1"
+  - kind: bass
+    says: its low bass note strengthens it
+    page: "257"
+    points_to: "1.1"
+  - kind: like passage
+    says: the decisive factor against the tonic of bar 21, which has no counterpart in the recapitulation
+    page: "257"
+    points_to: "21.1"
+  decorates: null
+- at: "3.1"
+  to: "3.2"
+  asks: reading
+  accepts:
+  - reading: V6 in d
+    stands: chosen
+  - reading: i in d
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: the authors do call the chord a tonic, more stable in itself; it ranks below the V6 that is prolonged
+  reasons:
+  - kind: same chord on both sides
+    says: the tonic stands within a dominant prolonged through bars 1-6
+    page: "257"
+    points_to: "3.1"
+  decorates:
+    reading: V6 in d
+    how: inside its prolongation
+- at: "21.1"
+  to: "22.1"
+  asks: reading
+  accepts:
+  - reading: i in d
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: goal
+    says: the large arrival of the tonic, where bar, group and harmony meet
+    page: "257"
+    points_to: "21.1"
+  - kind: bass
+    says: the low D answers the low C sharp of bar 1
+    page: "257"
+    points_to: "21.1"
+  decorates: null
+reconsiders: []
+quote: This tonic, however, is heard within the context of a dominant prolongation
+seen_before: true
+pattern: opening-dominant-outranks-tonic
+also_shows: []

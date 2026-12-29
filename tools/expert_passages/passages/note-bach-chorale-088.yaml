@@ -1,0 +1,42 @@
+id: note-bach-chorale-088
+source: Dmitri Tymoczko, sources/When-in-Rome/Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/088/analysis.txt
+page: null
+example: null
+piece: Bach, Chorale 88 (Riemenschneider)
+bars: '2'
+score:
+  corpus: early-choral-bach-johann-sebastian-chorales-088
+bar_note: null
+kinds:
+- pedal
+- cadence
+account: Over the held G the upper voices form the chord of the leading tone. The analyst writes it as a chord over
+  a pedal so as to show the effect of a cadence, but allows that one could call the whole a G chord.
+moments:
+- at: 2.2.5
+  to: '2.3'
+  asks: reading
+  accepts:
+  - reading: viio in G
+    stands: chosen
+  - reading: I in G
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: the upper voices give the effect of a cadence
+    page: null
+    points_to: '2.3'
+  - kind: pedal
+    says: the bass G is held and is no part of the chord
+    page: null
+    points_to: '2.2'
+  decorates: null
+reconsiders: []
+quote: reading a pedal in m2 to capture the cadential effect; one could read this as simply a G chord
+seen_before: true
+pattern: chords-over-tonic-pedal
+also_shows: []

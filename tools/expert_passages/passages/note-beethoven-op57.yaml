@@ -1,0 +1,42 @@
+id: note-beethoven-op57
+source: BeckerHanne (annotator), DCML corpus, public review discussion, https://github.com/DCMLab/beethoven_piano_sonatas/pull/4#issuecomment-913791689
+page: null
+example: null
+piece: Beethoven, Piano Sonata op. 57, i
+bars: 139-143
+score:
+  corpus: piano-sonatas-beethoven-ludwig-van-op057-appassionata-1
+bar_note: null
+kinds:
+- pedal
+- chord named by its resolution
+account: Over the held D flat the annotator first wanted the submediant of F minor. After some thought the dominant
+  of the Neapolitan seemed the best reading, because of the pedal and of what comes after.
+moments:
+- at: '142.1'
+  to: '142.4'
+  asks: reading
+  accepts:
+  - reading: V/bII in f
+    stands: chosen
+  argued_against:
+  - VI in f
+  stated: words
+  sure: false
+  doubt: the comment gives no bar; the only place in the published labels with this chord over a pedal is bars 139-143
+  reasons:
+  - kind: pedal
+    says: the bass is a pedal on this note
+    page: null
+    points_to: 139.4.5
+  - kind: resolution
+    says: what follows supports it
+    page: null
+    points_to: '143.1'
+  decorates: null
+reconsiders: []
+quote: V/bII is probably the best interpretation here, both because of the organ point, and in terms of what follows.
+seen_before: true
+test_piece: true
+pattern: pedal-and-sequel-choose-applied-dominant
+also_shows: []

@@ -1,0 +1,95 @@
+id: rot-6-5
+source: Rothstein 1989, Phrase Rhythm in Tonal Music
+page: "193-195, 226"
+example: "6.5"
+piece: Mendelssohn, Song without Words op. 30 no. 6 (Venetian Gondola Song)
+bars: "31-43"
+score:
+  file: rot-6-5.musicxml
+bar_note: only bars 31-43 are written out, from the printed score; measures have the same numbers
+kinds:
+- six-four
+- cadence
+- tonicization or modulation
+account: The main theme comes back in bar 37, but not on the tonic. A strong subdominant, itself tonicized, has
+  come just before, and the theme enters over a cadential six-four, so the return sounds like part of a cadence.
+  The tonic of bar 39 is treated as nothing special, only as the third bar of the theme. The perfect cadence comes
+  in bar 43.
+moments:
+- at: "35.1"
+  to: "37.1"
+  asks: reading
+  accepts:
+  - reading: iv in f#
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: the author gives no bar for the chord
+  reasons:
+  - kind: emphasis
+    says: the subdominant is emphatic and is tonicized by the chords before it
+    page: "194"
+    points_to: "33.1"
+  decorates: null
+- at: "37.1"
+  to: "38.1"
+  asks: reading
+  accepts:
+  - reading: V in f#
+    stands: chosen
+  - reading: i64 in f#
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: the six-four after a strong subdominant is part of an authentic cadence
+    page: "194"
+    points_to: "37.1"
+  - kind: cadential role
+    says: the author says later that the six-four here clearly stands for a dominant
+    page: "226"
+    points_to: "37.1"
+  decorates:
+    reading: V in f#
+    how: cadential
+- at: "39.1"
+  to: "40.1"
+  asks: reading
+  accepts:
+  - reading: i in f#
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: like passage
+    says: the tonic is passed over as the third bar of the theme and is no goal
+    page: "194"
+    points_to: "39.1"
+  decorates: null
+- at: "43.1"
+  to: "43.3.5"
+  asks: reading
+  accepts:
+  - reading: i in f#
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadence confirms
+    says: the perfect cadence comes only here
+    page: "194"
+    points_to: "43.1"
+  decorates: null
+reconsiders: []
+quote: the point of thematic return sounds, harmonically, like part of an authentic cadence
+seen_before: false
+pattern: theme-returns-over-cadence
+also_shows: []

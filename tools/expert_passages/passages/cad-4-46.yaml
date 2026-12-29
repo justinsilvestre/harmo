@@ -1,0 +1,88 @@
+id: cad-4-46
+source: 'Caplin 2024, Cadence: A Study of Closure in Tonal Music'
+page: 182-183, 187
+example: '4.46'
+piece: Beethoven, Piano Trio in B flat, Op. 11, ii
+bars: 4-8
+score:
+  file: cad-4-46.musicxml
+bar_note: the file holds only what the book prints; measure 1 is bar 4, after the upbeat in measure 0
+kinds:
+- cadence
+- main and decorating chords
+account: The first-inversion tonic on the last beat of bar 5 and the supertonic six-five after it set out for a cadence. The
+  bass then stays on the fourth degree and the dominant comes in third inversion, so that attempt is abandoned and a second
+  one closes. One could take the two chords as neighbors of one long tonic, but the author finds that too reductive. The slow
+  tempo lets each chord be heard.
+moments:
+- at: '2.3'
+  to: '3.1'
+  asks: reading
+  accepts:
+  - reading: I6 in Eb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: it starts a possible cadential progression
+    page: '182'
+    points_to: '3.1'
+  decorates: null
+- at: '3.1'
+  to: '3.2'
+  asks: reading
+  accepts:
+  - reading: ii65 in Eb
+    stands: chosen
+  argued_against:
+  - I6 in Eb
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: with the tonic six-chord before it, it is taken at first as the way to a cadence
+    page: '182'
+    points_to: '2.3'
+  - kind: length
+    says: one tonic over the whole stretch would mean a marked slowing of the chord changes
+    page: '187'
+    points_to: '2.3'
+  - kind: tempo
+    says: the slow tempo lets one hear each of the chords for itself
+    page: '187'
+    points_to: '2.3'
+  decorates: null
+- at: '3.2'
+  to: '4.1'
+  asks: reading
+  accepts:
+  - reading: V42 in Eb
+    stands: chosen
+  argued_against:
+  - I6 in Eb
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: bass
+    says: the bass holds the fourth degree and does not reach the fifth, so the cadence is abandoned
+    page: '182'
+    points_to: '3.2'
+  - kind: resolution
+    says: it has to go back to the first-inversion tonic, which starts the cadence again
+    page: '182'
+    points_to: '4.1'
+  - kind: tempo
+    says: the slow tempo lets one hear each of the chords for itself
+    page: '187'
+    points_to: '3.2'
+  decorates: null
+reconsiders: []
+quote: with the bass holding steady on ④, the progression is abandoned
+seen_before: true
+pattern: subdominant-starts-abandoned-cadence
+also_shows: []

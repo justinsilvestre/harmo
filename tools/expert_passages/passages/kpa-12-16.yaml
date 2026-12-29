@@ -1,0 +1,64 @@
+id: kpa-12-16
+source: Kostka, Payne and Almén 2023
+page: '197'
+example: 12-16
+piece: Composed for the book
+bars: 1-2
+score:
+  file: kpa-12-16.musicxml
+bar_note: The example has no metre; the file uses 2/4.
+kinds:
+- nonchord tones
+account: The A held over the barline makes no dissonance with C and E, but it is still a suspension that goes down
+  to G. The second bar is the tonic from its start, not vi6 and then I.
+moments:
+- at: '1.1'
+  to: '2.1'
+  asks: reading
+  accepts:
+  - reading: viiø65 in C
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons: []
+  decorates: null
+- at: '2.1'
+  to: '2.2'
+  asks: reading
+  accepts:
+  - reading: I in C
+    stands: chosen
+  argued_against:
+  - vi6 in C
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: the A is held over and steps down to G, a suspension although it is consonant
+    page: '197'
+    points_to: '2.1'
+  decorates: null
+- at: '2.2'
+  to: null
+  asks: reading
+  accepts:
+  - reading: I in C
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: the suspension has resolved
+    page: '197'
+    points_to: '2.2'
+  decorates: null
+reconsiders: []
+quote: contains a suspension in the second measure, even though no dissonance is present
+seen_before: false
+pattern: sixth-moves-to-fifth
+also_shows: ['suspension-chord-named-by-resolution']

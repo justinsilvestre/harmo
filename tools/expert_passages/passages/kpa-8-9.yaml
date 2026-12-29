@@ -1,0 +1,154 @@
+id: kpa-8-9
+source: Kostka, Payne and Almén 2023
+page: 118-120
+example: 8-9
+piece: Haydn, Symphony no. 104, i
+bars: 17-24
+score:
+  corpus: orchestral-haydn-franz-joseph-symphony-104-1
+bar_note: The numbers printed in the example (17, 21) agree with the file. The text counts bars from the start of
+  the example, so its “m. 4” and “m. 7” are measures 20 and 23.
+kinds:
+- main and decorating chords
+- bass and inversion
+account: A row of parallel sixth chords joins the root-position tonic of measure 20 to the root-position tonic at
+  the end of measure 23. The chords inside the row are passing chords and do not work in their usual way, so their
+  numerals stand in parentheses.
+moments:
+- at: '20.1'
+  to: '20.4'
+  asks: reading
+  accepts:
+  - reading: I in D
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: other
+    says: it is the point from which the parallel motion sets out
+    page: '119'
+    points_to: '20.1'
+  decorates: null
+- at: '20.4'
+  to: '21.1'
+  asks: reading
+  accepts:
+  - reading: I in D
+    stands: chosen
+  - reading: V6 in D
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: by step
+    says: parallel first-inversion chords that only connect one tonic with the next
+    page: '119'
+    points_to: '20.4'
+  decorates:
+    reading: I in D
+    how: passing
+- at: '21.1'
+  to: '21.3'
+  asks: reading
+  accepts:
+  - reading: I in D
+    stands: chosen
+  - reading: IV6 in D
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: by step
+    says: parallel first-inversion chords that only connect one tonic with the next
+    page: '119'
+    points_to: '21.1'
+  decorates:
+    reading: I in D
+    how: passing
+- at: '21.3'
+  to: '22.1'
+  asks: reading
+  accepts:
+  - reading: I in D
+    stands: chosen
+  - reading: iii6 in D
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: by step
+    says: parallel first-inversion chords that only connect one tonic with the next
+    page: '119'
+    points_to: '21.3'
+  decorates:
+    reading: I in D
+    how: passing
+- at: '22.1'
+  to: '22.3'
+  asks: reading
+  accepts:
+  - reading: I in D
+    stands: chosen
+  - reading: ii6 in D
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: by step
+    says: parallel first-inversion chords that only connect one tonic with the next
+    page: '119'
+    points_to: '22.1'
+  decorates:
+    reading: I in D
+    how: passing
+- at: '22.3'
+  to: '23.1'
+  asks: reading
+  accepts:
+  - reading: I in D
+    stands: chosen
+  - reading: I6 in D
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: by step
+    says: parallel first-inversion chords that only connect one tonic with the next
+    page: '119'
+    points_to: '22.3'
+  decorates:
+    reading: I in D
+    how: passing
+- at: '23.4'
+  to: '24.1'
+  asks: reading
+  accepts:
+  - reading: I in D
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: goal
+    says: it is the root-position tonic to which the parallel motion leads
+    page: '119'
+    points_to: '23.4'
+  decorates: null
+reconsiders: []
+quote: the parallel motion connects the root-position I chord in m. 4 with another root-position I chord in m. 7
+seen_before: true
+pattern: parallel-chords-as-a-line
+also_shows: []

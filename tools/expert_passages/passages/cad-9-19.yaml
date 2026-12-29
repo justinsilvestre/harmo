@@ -1,0 +1,141 @@
+id: cad-9-19
+source: 'Caplin 2024, Cadence: A Study of Closure in Tonal Music'
+page: 516-517
+example: '9.19'
+piece: Hensel, Wonne der Wehmut
+bars: 20-32
+score:
+  file: cad-9-19.musicxml
+bar_note: the file holds only the bars that the book prints; bar numbers are the same
+kinds:
+- six-four
+- main and decorating chords
+- cadence
+account: A rising bass leads to a six-four at a strong place and at the top of the melody, so it sounds like
+  the start of a cadence. When a subdominant follows and not the dominant, the cadence is given up and the
+  six-four is heard afterwards as passing inside a prolonged subdominant.
+moments:
+- at: '22.1'
+  to: '23.1'
+  asks: reading
+  accepts:
+  - reading: i6 in g
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: bass
+    says: the bass rises by step from here
+    page: '516'
+    points_to: '22.1'
+  decorates: null
+- at: '24.1'
+  to: '25.1'
+  asks: reading
+  accepts:
+  - reading: iiø65 in g
+    stands: chosen
+  - reading: i64 in g
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: The numeral stands in brackets between II65 and II43; the quality of II is taken from the notes.
+  reasons:
+  - kind: by step
+    says: a passing six-four in the rising bass
+    page: '516'
+    points_to: '24.1'
+  decorates:
+    reading: iiø65 in g
+    how: passing
+- at: '25.1'
+  to: '26.1'
+  asks: reading
+  accepts:
+  - reading: iiø43 in g
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: the quality is taken from the notes; the book prints II43
+  reasons:
+  - kind: bass
+    says: the rising bass reaches the sixth degree
+    page: '516'
+    points_to: '25.1'
+  decorates: null
+- at: '26.1'
+  to: '28.1'
+  asks: reading
+  accepts:
+  - reading: i64 in g
+    stands: chosen
+  - reading: V in g
+    stands: also possible
+  - reading: iv in g
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: 'The author prints V(6/4) and below it "becomes (I6/4)": first cadential, with the function of a dominant,
+    then a tonic six-four that passes within the subdominant.'
+  reasons:
+  - kind: emphasis
+    says: it falls on a strong bar and at the climax of the melody
+    page: '516'
+    points_to: '26.1'
+  - kind: resolution
+    says: no dominant follows, so in hindsight it only passes within the subdominant
+    page: '517'
+    points_to: '28.1'
+  decorates: null
+- at: '28.1'
+  to: '30.1'
+  asks: reading
+  accepts:
+  - reading: iv in g
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: unusual progression
+    says: it takes the place of the expected dominant
+    page: '517'
+    points_to: '28.1'
+  decorates: null
+- at: '30.1'
+  to: '31.1'
+  asks: reading
+  accepts:
+  - reading: i in g
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: starts or ends the phrase
+    says: the song closes on the tonic from the subdominant
+    page: '517'
+    points_to: '30.1'
+  decorates: null
+reconsiders:
+- at: '26.1'
+  first: V in g
+  then: i64 in g
+  once: '28.1'
+  because:
+    kind: resolution
+    says: the subdominant replaces the dominant that the six-four promised
+    page: '517'
+    points_to: '28.1'
+quote: the second-inversion tonic now seems to function as a cadential six-four, one that could have resolved
+  to a dominant proper
+seen_before: true
+pattern: expected-cadential-six-four-gives-way
+also_shows: []

@@ -1,0 +1,37 @@
+id: note-bach-chorale-147
+source: Dmitri Tymoczko, sources/When-in-Rome/Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/147/analysis.txt
+page: null
+example: null
+piece: Bach, Chorale 147 (Riemenschneider)
+bars: '5'
+score:
+  corpus: early-choral-bach-johann-sebastian-chorales-147
+bar_note: null
+kinds:
+- sequence
+- nonchord tones
+account: The second beat has the notes of a dominant seventh. The analyst hears the chain of suspensions over parallel
+  sixth chords instead, so that the apparent seventh is a suspension and the chord a mediant in first inversion.
+moments:
+- at: '5.2'
+  to: '5.3'
+  asks: reading
+  accepts:
+  - reading: iii6 in Eb
+    stands: chosen
+  argued_against:
+  - V7 in Eb
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: sequence
+    says: the chain of suspensions goes on through this beat
+    page: null
+    points_to: '5.1'
+  decorates: null
+reconsiders: []
+quote: m5 b2 looks like V7, but the logic of the suspension chain suggests iii6 and fauxbourdon
+seen_before: true
+pattern: suspensions-over-parallel-sixth-chords
+also_shows: []

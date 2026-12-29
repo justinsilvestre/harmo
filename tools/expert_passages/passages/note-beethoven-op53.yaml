@@ -1,0 +1,40 @@
+id: note-beethoven-op53
+source: Dmitri Tymoczko (by the name of the file; the file names no analyst), sources/When-in-Rome/Corpus/Piano_Sonatas/Beethoven,_Ludwig_van/Op053/1/analysis_DT.txt
+page: null
+example: null
+piece: Beethoven, Piano Sonata op. 53, i
+bars: 142-151
+score:
+  corpus: piano-sonatas-beethoven-ludwig-van-op053-1
+bar_note: null
+kinds:
+- tonicization or modulation
+- pedal
+account: Over the long G the F sharps give a sense of G major. To write a change of key seems too much to the analyst,
+  and to leave it out too little; the figures do write G.
+moments:
+- at: '143.1'
+  to: '152.1'
+  asks: key
+  accepts:
+  - reading: G
+    stands: equal
+  - reading: C
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: the note leaves the matter open, though the figures below it are written in G; that the other key is C
+    follows from the figures around
+  reasons:
+  - kind: notes of the scale
+    says: the F sharps create a sense of G major
+    page: null
+    points_to: 143.1.75
+  decorates: null
+reconsiders: []
+quote: with the F#s creating a sense of G major; the key change feels like too much, but leaving it out altogether
+  feels like too little.
+seen_before: true
+pattern: tonicization-or-modulation-both-right
+also_shows: []

@@ -1,0 +1,38 @@
+id: note-schubert-d280
+source: Mark Gotham, with colleagues and students, sources/When-in-Rome/Corpus/OpenScore-LiederCorpus/Schubert,_Franz/_/Das_Rosenband,_D.280/analysis.txt
+page: null
+example: null
+piece: Schubert, Das Rosenband, D. 280
+bars: 7-8
+score:
+  corpus: openscore-liedercorpus-schubert-franz-das-rosenband-d-280
+bar_note: the analyst's bar 7 is measure 8 of the file, and his beats are half notes
+kinds:
+- tonicization or modulation
+- chord named by its resolution
+account: The E flat minor chord could be the minor dominant of A flat. With the wider phrase in view the analyst
+  relates it to the second degree instead, as that degree's subdominant.
+moments:
+- at: '8.2'
+  to: '8.3'
+  asks: reading
+  accepts:
+  - reading: iv/ii in Ab
+    stands: chosen
+  argued_against:
+  - v in Ab
+  stated: words
+  sure: false
+  doubt: the note only says that the wider phrase decides; that this means the way to the second degree is inferred
+    from the figures
+  reasons:
+  - kind: goal
+    says: the wider phrase moves toward the second degree
+    page: null
+    points_to: '9.1'
+  decorates: null
+reconsiders: []
+quote: prefer iv/ii for wider phrase and over v
+seen_before: true
+pattern: chords-grouped-around-a-degree
+also_shows: []

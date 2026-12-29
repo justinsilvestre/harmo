@@ -1,0 +1,55 @@
+id: t01-6-13
+source: Temperley 2001, The Cognition of Basic Musical Structures
+page: "163"
+example: "6.13"
+piece: Haydn, Piano Sonata "op. 30" (so the book) in A, i
+bars: "85-89"
+score:
+  file: t01-6-13.musicxml
+bar_note: only the printed fragment, bars 85-89; measures have the same numbers
+kinds:
+- nonchord tones
+- sequence
+account: In bars 88 and 89 the right hand holds a fourth or fifth over a bass that starts on A and then on D. The
+  top note of bar 88, G sharp, can't easily be a decoration, so the chord is an A major seventh and not C sharp
+  minor with A as a decoration. Bar 89 is a D major seventh for the same reason, not F sharp minor.
+moments:
+- at: "88.1"
+  to: "89.1"
+  asks: chord
+  accepts:
+  - reading: A maj7 / A
+    stands: chosen
+  argued_against:
+  - C# min / A
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: notes make the chord
+    says: G sharp is the seventh of the chord and can't easily be treated as a decoration, while A is the root
+    page: "163"
+    points_to: "88.1"
+  decorates: null
+- at: "89.1"
+  to: "89.2.75"
+  asks: chord
+  accepts:
+  - reading: D maj7 / D
+    stands: chosen
+  argued_against:
+  - F# min / D
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: like passage
+    says: the same problem and the same answer as in the bar before, one step along the sequence
+    page: "163"
+    points_to: "89.1"
+  decorates: null
+reconsiders: []
+quote: The seventh degree of the chord, G#, cannot easily be treated as ornamental
+seen_before: false
+pattern: leap-speaks-for-chord
+also_shows: []

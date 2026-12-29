@@ -1,0 +1,64 @@
+id: pis-10-22
+source: Piston 1987, Harmony, 5th ed. (DeVoto)
+page: 165-166
+example: 10-22
+piece: Beethoven, Piano Sonata op. 13 (Pathétique), i
+bars: '1'
+score:
+  corpus: piano-sonatas-beethoven-ludwig-van-op013-pathetique-1
+bar_note: null
+kinds:
+- main and decorating chords
+- six-four
+account: The dominant six-four between two tonic chords is a passing chord. It has some rhythmic stress, but hardly
+  disturbs the tonic of the bar when compared with the much stronger dominant after it.
+moments:
+- at: 1.2.5
+  to: 1.2.875
+  asks: reading
+  accepts:
+  - reading: i in c
+    stands: chosen
+  - reading: V64 in c
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: same chord on both sides
+    says: a passing six-four has the bass between two notes of the same chord
+    page: '165'
+    points_to: 1.2.875
+  - kind: by step
+    says: its voices enter and leave by step
+    page: '165'
+    points_to: 1.2.5
+  - kind: other
+    says: it is weak beside the much stronger dominant that follows
+    page: '165'
+    points_to: '1.4'
+  decorates:
+    reading: i in c
+    how: passing
+- at: '1.4'
+  to: 1.4.5
+  asks: reading
+  accepts:
+  - reading: V in c
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: the text puts the stronger dominant in the following bar, while the one bar printed has it on beat 4
+  reasons:
+  - kind: other
+    says: this dominant is much stronger than the passing one
+    page: '165'
+    points_to: '1.4'
+  decorates: null
+reconsiders: []
+quote: despite its rhythmic stress, has little harmonic effect on the tonic function
+seen_before: true
+pattern: passing-chord-inside-one-chord
+also_shows: []

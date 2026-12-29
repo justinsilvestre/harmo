@@ -1,0 +1,98 @@
+id: kpa-23-11
+source: Kostka, Payne and Almén 2023
+page: 410-411
+example: 23-11
+piece: Schubert, Impromptu, op. 90, no. 3 (in G)
+bars: 157-165
+score:
+  file: kpa-23-11.musicxml
+bar_note: only the printed fragment is in the file; bar 157 of the book is measure 1; trill left out; the published
+  transposition to G, as printed
+kinds:
+- enharmonic
+- tonicization or modulation
+- chord named by its resolution
+account: Bars 160-161 tonicize ab, the minor Neapolitan, which comes about through a sequence G7-c-Eb7-ab; this
+  is far too brief to be a modulation. Bar 162 sounds like the dominant seventh of ab again but works as a German
+  sixth in G.
+moments:
+- at: '4.1'
+  to: '5.1'
+  asks: reading
+  accepts:
+  - reading: V42/bii in G
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: the author writes V42/N
+  reasons:
+  - kind: resolution
+    says: dominant of the ab chord that follows
+    page: '410'
+    points_to: '5.1'
+  - kind: sequence
+    says: third link of G7-c-Eb7-ab
+    page: '410'
+    points_to: '2.1'
+  decorates: null
+- at: '5.1'
+  to: '6.1'
+  asks: reading
+  accepts:
+  - reading: bii6 in G
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: sequence
+    says: the unusual minor Neapolitan comes about through the sequence
+    page: '410'
+    points_to: '3.1'
+  decorates: null
+- at: '4.1'
+  to: '6.1'
+  asks: key
+  accepts:
+  - reading: G
+    stands: chosen
+  argued_against:
+  - ab
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: too brief
+    says: much too brief to be a modulation
+    page: '410'
+    points_to: '4.1'
+  decorates: null
+- at: '6.1'
+  to: '7.1'
+  asks: reading
+  accepts:
+  - reading: Ger65 in G
+    stands: chosen
+  - reading: V7/bii in G
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: the author gives no reason; the text only says that it functions so here
+  reasons: []
+  decorates: null
+reconsiders:
+- at: '6.1'
+  first: V7/bii in G
+  then: Ger65 in G
+  once: '7.1'
+  because:
+    kind: like passage
+    says: it sounds like the chord of bar 160, a V7 of ab, but here has another function
+    page: '410'
+quote: much too brief to be a modulation.
+seen_before: true
+pattern: dominant-seventh-turns-augmented-sixth
+also_shows: ['neapolitan-as-brief-key']

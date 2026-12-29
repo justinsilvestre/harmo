@@ -1,0 +1,37 @@
+id: note-haydn-op20-4-iv
+source: Néstor Nápoles López, sources/AugmentedNet/rawdata/haydn_op20_harm/op20/4/iv/op20n4-04.hrm
+page: null
+example: null
+piece: Haydn, String Quartet op. 20 no. 4, iv
+bars: 55-56
+score:
+  corpus: quartets-haydn-franz-joseph-op20-no4-4
+bar_note: null
+kinds:
+- altered chord
+- bass and inversion
+account: The chord on the last beat is an odd form of the Italian augmented sixth. Because it is spelled with its
+  root in the bass, the analyst finds it easier to take it as an incomplete diminished seventh of the dominant.
+moments:
+- at: '55.4'
+  to: '56.1'
+  asks: reading
+  accepts:
+  - reading: viio7/V in b
+    stands: chosen
+  argued_against:
+  - It6 in b
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: spelling
+    says: it is written in root position, E sharp in the bass
+    page: null
+    points_to: '55.4'
+  decorates: null
+reconsiders: []
+quote: it is spelled in root position, making it easier to analyze it as an incomplete diminished seventh
+seen_before: true
+pattern: spelling-tells-altered-chord
+also_shows: []

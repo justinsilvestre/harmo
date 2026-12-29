@@ -1,0 +1,94 @@
+id: asc-8-1b
+source: Aldwell, Schachter and Cadwallader 2019
+page: 132-139
+example: 8-1b
+piece: Bach, Chorale 178, Das neugeborne Kindelein
+bars: 1-4
+score:
+  corpus: early-choral-bach-johann-sebastian-chorales-178
+bar_note: null
+kinds:
+- main and decorating chords
+- bass and inversion
+- nonchord tones
+account: In bar 1 the bass moves from G to B flat and back, which only spreads out the tonic; the eighth-note
+  As are passing tones. V6 in bar 2 is a neighboring chord to the tonic, and viio6 in bar 3 a passing
+  chord that leads from i6 to i.
+moments:
+- at: 1.1.5
+  to: '1.2'
+  asks: reading
+  accepts:
+  - reading: i in g
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: by step
+    says: the A is a passing tone and does not affect the harmony
+    page: '133'
+    points_to: 1.1.5
+  decorates: null
+- at: '1.3'
+  to: '2.1'
+  asks: reading
+  accepts:
+  - reading: i in g
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: by step
+    says: the A on beat 3 is a passing tone from B flat down to G
+    page: '133'
+    points_to: '1.3'
+  - kind: same chord on both sides
+    says: the bass goes from 1 to 3 and back, so the tonic is only expanded
+    page: '133'
+    points_to: '1.1'
+  decorates: null
+- at: '2.1'
+  to: '2.3'
+  asks: reading
+  accepts:
+  - reading: V6 in g
+    stands: chosen
+  - reading: i in g
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: by step
+    says: the leading tone in the bass is a neighbor between two tonics, so the chord expands the tonic
+    page: '137'
+    points_to: '2.1'
+  decorates: null
+- at: '3.2'
+  to: '3.3'
+  asks: reading
+  accepts:
+  - reading: viio6 in g
+    stands: chosen
+  - reading: i in g
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: by step
+    says: the bass passes on 2 between i6 and i, while 7 goes to 1 and 4 to 3
+    page: '139'
+    points_to: '3.2'
+  decorates: null
+reconsiders: []
+quote: the initial tonic is expanded by a motion in the bass
+seen_before: false
+pattern: inverted-dominants-around-tonic-notes
+also_shows: ['passing-chord-inside-one-chord']

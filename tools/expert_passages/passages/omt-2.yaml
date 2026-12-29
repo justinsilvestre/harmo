@@ -1,0 +1,89 @@
+id: omt-2
+source: Open Music Theory (Gotham et al. 2023)
+page: Pivot chord modulations
+example: '2'
+piece: Josephine Lang, Der Winter
+bars: 1-8 (of 1-12)
+score:
+  file: omt-2.musicxml
+bar_note: upbeat before measure 1; bar 4 is cut off on the page and stands empty in the file; bars 9-12 left out,
+  also cut off
+kinds:
+- change of key
+- common chord
+- cadence
+account: 'The chord of bar 6 is the pivot: iv7 of the home key becomes ii7 of the relative major. The best pivots
+  prepare the dominant in both keys, since V usually follows soon; here V7 and a perfect cadence in the new key
+  do follow.'
+moments:
+- at: '1.1'
+  to: '6.1'
+  asks: key
+  accepts:
+  - reading: f
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons: []
+  decorates: null
+- at: '6.1'
+  to: '7.1'
+  asks: reading
+  accepts:
+  - reading: iv7 in f
+    stands: equal
+  - reading: ii7 in Ab
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: the second reason is given as a rule after the example, not for this bar by name
+  reasons:
+  - kind: in both keys
+    says: the pivot is diatonic in both keys
+    page: Pivot chord modulations
+    points_to: '6.1'
+  - kind: usual progression
+    says: it prepares the dominant in both keys, the best kind of pivot
+    page: Pivot chord modulations
+    points_to: '7.1'
+  decorates: null
+- at: '8.1'
+  to: null
+  asks: reading
+  accepts:
+  - reading: I in Ab
+    stands: chosen
+  argued_against: []
+  stated: diagram
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadence confirms
+    says: a perfect cadence in III is marked here
+    page: Pivot chord modulations
+    points_to: '8.1'
+  decorates: null
+- at: '7.1'
+  to: null
+  asks: key
+  accepts:
+  - reading: Ab
+    stands: chosen
+  argued_against: []
+  stated: diagram
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadence confirms
+    says: V7 and a perfect cadence in the new key
+    page: Pivot chord modulations
+    points_to: '8.1'
+  decorates: null
+reconsiders: []
+quote: In measure 6 of Example 2, we would say “iv7 becomes ii7.”
+seen_before: false
+pattern: common-chord-before-first-signal
+also_shows: []

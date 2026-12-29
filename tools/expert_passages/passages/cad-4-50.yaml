@@ -1,0 +1,159 @@
+id: cad-4-50
+source: 'Caplin 2024, Cadence: A Study of Closure in Tonal Music'
+page: 186-187
+example: 4.50a
+piece: Mozart, Piano Sonata in B-flat, K. 333, ii
+bars: 14-21
+score:
+  corpus: piano-sonatas-mozart-wolfgang-amadeus-k333-2
+bar_note: null
+kinds:
+- main and decorating chords
+- six-four
+- cadence
+account: Cutler reads the whole of bar 19 as a subdominant and the whole of bar 20 as a dominant, so that the
+  inverted tonic on the downbeat of 20 only stands for a cadential six-four. Caplin finds this convincing in
+  its own terms but too reductive. The seventh chord at the end of bar 19 and the slow tempo make him hear
+  each chord for itself. The author prints V(6/4 7) for the six-four.
+moments:
+- at: '18.1'
+  to: '19.1'
+  asks: reading
+  accepts:
+  - reading: V65/IV in Bb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: a chromatic substitute for the inverted tonic, which prepares the subdominant
+    page: '186'
+    points_to: '18.1'
+  decorates: null
+- at: '19.1'
+  to: '19.3'
+  asks: reading
+  accepts:
+  - reading: IV in Bb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: the secondary dominant before it leads here
+    page: '186'
+    points_to: '19.1'
+  decorates: null
+- at: '19.3'
+  to: 19.3.5
+  asks: reading
+  accepts:
+  - reading: ii6 in Bb
+    stands: chosen
+  - reading: IV in Bb
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: length
+    says: the harmony quickens here, with a new chord on each eighth, rather than one to a bar
+    page: '187'
+    points_to: '19.3'
+  decorates: null
+- at: 19.3.5
+  to: '20.1'
+  asks: reading
+  accepts:
+  - reading: V42 in Bb
+    stands: chosen
+  argued_against:
+  - IV in Bb
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: unusual progression
+    says: a dominant seventh is hard to understand inside a prolonged subdominant
+    page: '187'
+    points_to: 19.3.5
+  - kind: resolution
+    says: it resolves to the inverted tonic and breaks off the expected cadence
+    page: '186'
+    points_to: '20.1'
+  decorates: null
+- at: '20.1'
+  to: 20.1.5
+  asks: reading
+  accepts:
+  - reading: I6 in Bb
+    stands: chosen
+  - reading: I64 in Bb
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: tempo
+    says: at the slow tempo each eighth can be heard as a chord of its own
+    page: '187'
+    points_to: '20.1'
+  - kind: length
+    says: one harmony to a bar would be too uniform; the harmony quickens here
+    page: '187'
+    points_to: '20.1'
+  - kind: resolution
+    says: the dominant seventh before it resolves here
+    page: '186'
+    points_to: '20.1'
+  decorates: null
+- at: 20.1.5
+  to: '20.2'
+  asks: reading
+  accepts:
+  - reading: IV in Bb
+    stands: chosen
+  - reading: I64 in Bb
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: it is part of a compact cadence of its own over a usual bass line
+    page: '187'
+    points_to: 20.1.5
+  - kind: by step
+    says: in the other reading it is a passing chord inside a six-four
+    page: '187'
+    points_to: 20.1.5
+  decorates: null
+- at: '20.2'
+  to: '20.3'
+  asks: reading
+  accepts:
+  - reading: I64 in Bb
+    stands: chosen
+  - reading: V in Bb
+    stands: also possible
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: it is the dominant of the cadence
+    page: '186'
+    points_to: '20.2'
+  decorates: null
+quote: we can easily hear each of these beats as containing individual harmonic entities in their own right
+seen_before: true
+pattern: slow-tempo-gives-chords-weight
+also_shows: []

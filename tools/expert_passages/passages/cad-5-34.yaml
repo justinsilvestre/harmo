@@ -1,0 +1,117 @@
+id: cad-5-34
+source: 'Caplin 2024, Cadence: A Study of Closure in Tonal Music'
+page: 249-250
+example: '5.34'
+piece: Beethoven, Piano Sonata in E-flat, Op. 31 no. 3, i
+bars: 69-82
+score:
+  corpus: piano-sonatas-beethoven-ludwig-van-op031-no3-1
+bar_note: null
+kinds:
+- six-four
+- cadence
+- incomplete or broken chord
+account: The bass B-flat is still imagined under a long broken tonic, which turns into a cadential six-four without
+  any chord between. Where it turns is hard to say. Either bar 75 or bar 76 is possible, the first for its new melody
+  and the second for its low F. The author prints the cadential six-four as V with 6/4.
+moments:
+- at: '72.1'
+  to: '75.1'
+  asks: reading
+  accepts:
+  - reading: I in Bb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: implied note
+    says: the B-flat of the bass stays in our imagination and carries the music of these bars
+    page: '249'
+    points_to: '72.1'
+  - kind: broken chord
+    says: the right hand has nothing but arpeggios of the tonic
+    page: '249'
+    points_to: '72.1'
+  decorates: null
+- at: 75.1.5
+  to: '76.1'
+  asks: reading
+  accepts:
+  - reading: I64 in Bb
+    stands: equal
+  - reading: I in Bb
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: emphasis
+    says: the melodic material changes
+    page: '250'
+    points_to: '75.1'
+  - kind: bass
+    says: the lowest note of the arpeggios is now F
+    page: '249'
+    points_to: 75.1.5
+  decorates: null
+- at: 76.2.5
+  to: '77.1'
+  asks: reading
+  accepts:
+  - reading: I64 in Bb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: bass
+    says: the low F finally takes the place of the B-flat
+    page: '250'
+    points_to: 76.2.5
+  decorates: null
+- at: '78.2'
+  to: '82.1'
+  asks: reading
+  accepts:
+  - reading: V7 in Bb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: the dominant seventh of the cadence
+    page: '250'
+    points_to: '78.1'
+  - kind: notes make the chord
+    says: the C in the melody forces a change away from the tonic, and the left hand arpeggiates the dominant over
+      F
+    page: '249'
+    points_to: '78.1'
+  decorates: null
+- at: '82.1'
+  to: '83.1'
+  asks: reading
+  accepts:
+  - reading: I in Bb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadence confirms
+    says: the cadence ends here
+    page: '249'
+    points_to: '82.1'
+  decorates: null
+reconsiders: []
+quote: Beethoven has subtly shifted the tonic from root position to second inversion somewhere along the way
+seen_before: true
+pattern: bass-note-goes-on-in-mind
+also_shows: []

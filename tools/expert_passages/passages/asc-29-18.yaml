@@ -1,0 +1,82 @@
+id: asc-29-18
+source: Aldwell, Schachter and Cadwallader 2019
+page: 536-537
+example: 29-18
+piece: Beethoven, Piano Sonata op. 57, i
+bars: 1-9
+score:
+  corpus: piano-sonatas-beethoven-ludwig-van-op057-appassionata-1
+bar_note: the upbeat is not in the file; bar 1 of the book is measure 1
+kinds:
+- tonicization or modulation
+- sequence
+- altered chord
+account: The theme on i in bars 1-4 is repeated a half step higher on the lowered II in bars 5-8. That
+  chord is briefly tonicized, but the large progression is i-lowered II-V. With the diatonic diminished
+  ii the repetition would be impossible, as playing G natural for G flat shows.
+moments:
+- at: '1.1'
+  to: '5.1'
+  asks: reading
+  accepts:
+  - reading: i in f
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: 'A reading of the framework: bar 3 has the chord of C, which the authors do not mention.'
+  reasons:
+  - kind: lasts
+    says: the framework of bars 1-4 is one i
+    page: '536'
+    points_to: '1.1'
+  decorates: null
+- at: '5.1'
+  to: '7.1'
+  asks: reading
+  accepts:
+  - reading: bII in f
+    stands: chosen
+  - reading: I in Gb
+    stands: also possible
+  argued_against:
+  - iio in f
+  stated: words
+  sure: true
+  doubt: That it can be called I of G flat is inferred from "briefly tonicized".
+  reasons:
+  - kind: like passage
+    says: the opening idea on i is repeated a half step higher
+    page: '536'
+    points_to: '1.1'
+  - kind: too brief
+    says: the chord is only briefly tonicized within the progression i-lowered II-V
+    page: '536'
+    points_to: '9.1'
+  - kind: notes make the chord
+    says: the diminished chord on the diatonic second degree would not do
+    page: '537'
+    points_to: '5.1'
+  decorates: null
+- at: '9.1'
+  to: '9.4'
+  asks: reading
+  accepts:
+  - reading: V in f
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: 'A reading of the framework, which leaves out the inversion: the lowest note here is E.'
+  reasons:
+  - kind: goal
+    says: last step of the large progression, from bar 9 on
+    page: '536'
+    points_to: '9.1'
+  decorates: null
+reconsiders: []
+quote: the large-scale progression is i
+seen_before: true
+test_piece: true
+pattern: neapolitan-as-brief-key
+also_shows: []

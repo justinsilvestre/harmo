@@ -1,0 +1,37 @@
+id: t01-7-7
+source: Temperley 2001, The Cognition of Basic Musical Structures
+page: "184"
+example: "7.7"
+piece: Bach, Suite no. 3 for cello, Courante
+bars: "65-66"
+score:
+  file: t01-7-7.musicxml
+bar_note: only the printed fragment, bar 65 and the first note of bar 66; measures have the same numbers
+kinds:
+- unaccompanied melody
+- opening key
+account: Taken alone, the bar could be heard in F minor if its first note were A flat. But the note leads to the A
+  that follows, so it is G sharp, and the bar is in A minor.
+moments:
+- at: "65.1"
+  to: "66.1"
+  asks: key
+  accepts:
+  - reading: a
+    stands: chosen
+  argued_against:
+  - f
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: spelling
+    says: the first note must be G sharp, not A flat, because it leads to the A at the start of the next bar
+    page: "184"
+    points_to: "65.1"
+  decorates: null
+reconsiders: []
+quote: F minor is quite out of the question; A minor is much more likely
+seen_before: false
+pattern: foreign-notes-move-the-key
+also_shows: []

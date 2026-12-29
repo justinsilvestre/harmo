@@ -1,0 +1,37 @@
+id: note-haydn-op20-2-ii-m58
+source: Néstor Nápoles López, sources/AugmentedNet/rawdata/haydn_op20_harm/op20/2/ii/op20n2-02.hrm
+page: null
+example: null
+piece: Haydn, String Quartet op. 20 no. 2, ii
+bars: 57-59
+score:
+  corpus: quartets-haydn-franz-joseph-op20-no2-2
+bar_note: null
+kinds:
+- tonicization or modulation
+- change of key
+account: A turn to A flat seems on its way. When the music goes to the dominant of F minor in the middle of bar
+  58, the analyst takes this as proof that the key is still F minor.
+moments:
+- at: '58.3'
+  to: '59.2'
+  asks: reading
+  accepts:
+  - reading: V7 in f
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: dominant of the new key
+    says: the music goes to the dominant of F minor and not to A flat
+    page: null
+    points_to: '58.3'
+  decorates: null
+reconsiders: []
+quote: This confirms we are still in F minor, going to the dominant instead of Ab Major
+seen_before: true
+test_piece: true
+pattern: old-dominant-disproves-new-key
+also_shows: []

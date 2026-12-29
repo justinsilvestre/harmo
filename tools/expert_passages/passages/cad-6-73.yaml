@@ -1,0 +1,122 @@
+id: cad-6-73
+source: 'Caplin 2024, Cadence: A Study of Closure in Tonal Music'
+page: 343-344
+example: '6.73'
+piece: Bach, Prelude in F minor, Well-Tempered Clavier I
+bars: 15-22
+score:
+  corpus: keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-12
+bar_note: null
+kinds:
+- main and decorating chords
+- pedal
+- cadence
+account: The dominant of bar 16 goes to VI, which stands for the tonic and doesn't prepare a new dominant. The last
+  beat of the bar already is a dominant chord, inverted, because the leading tone belongs to the main melody. The
+  bass C then holds the dominant until bar 21, where a short diminished seventh begins the real cadence.
+moments:
+- at: '16.1'
+  to: '16.3'
+  asks: reading
+  accepts:
+  - reading: V7 in f
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: it resolves deceptively in the middle of the bar
+    page: '343'
+    points_to: '16.3'
+  decorates: null
+- at: '16.3'
+  to: '16.4'
+  asks: reading
+  accepts:
+  - reading: VI in f
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: it stands for the tonic of a deceptive cadence and is no chord before a dominant
+    page: '343'
+    points_to: '16.3'
+  decorates: null
+- at: '16.4'
+  to: '17.1'
+  asks: reading
+  accepts:
+  - reading: viio42 in f
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: the author names the whole fourth beat; the leading tone itself comes on its second half
+  reasons:
+  - kind: notes make the chord
+    says: the leading tone is part of the main melody
+    page: '343'
+    points_to: '16.4'
+  - kind: like passage
+    says: the same moment at the opening of the piece also suggests the dominant
+    page: '343'
+    points_to: '1.2'
+  decorates: null
+- at: '17.1'
+  to: '17.2'
+  asks: reading
+  accepts:
+  - reading: V in f
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: the notes over the pedal make other chords; the author names only the dominant that is held
+  reasons:
+  - kind: pedal
+    says: the bass note C is held from here to bar 21
+    page: '343'
+    points_to: '17.1'
+  decorates: null
+- at: '21.2'
+  to: 21.2.5
+  asks: reading
+  accepts:
+  - reading: i in f
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: the long dominant resolves here
+    page: '344'
+    points_to: '21.2'
+  decorates: null
+- at: 21.2.5
+  to: '21.3'
+  asks: reading
+  accepts:
+  - reading: viio7/V in f
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: though short, it begins the real cadence
+    page: '344'
+    points_to: 21.2.5
+  decorates: null
+quote: the expanded dominant first appears “inverted” on the last beat of measure 16 and is then prolonged
+seen_before: false
+test_piece: true
+pattern: inverted-dominant-carried-by-main-melody
+also_shows: []

@@ -1,0 +1,69 @@
+id: note-brahms-op51-1-i
+source: Dmitri Tymoczko (and his computer), sources/When-in-Rome/Corpus/Quartets/Brahms,_Johannes/Op51_No1/1/analysis.txt
+page: null
+example: null
+piece: Brahms, String Quartet op. 51 no. 1, i
+bars: 42-44
+score:
+  file: note-brahms-op51-1-i.musicxml
+bar_note: bars have the same numbers; the file holds the first 53 bars; the metre is 3/2, so beat 2 in quarters is half a
+  beat of the analyst
+kinds:
+- other
+- nonchord tones
+account: From bar 42 each chord comes half a beat after the bar line. The analyst takes this as a rhythmic displacement and
+  writes the chords as if they came on the downbeat.
+moments:
+- at: '42.1'
+  to: '43.1'
+  asks: reading
+  accepts:
+  - reading: i in eb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: other
+    says: it arrives half a beat late because the rhythm is displaced, so it is counted from the downbeat
+    page: null
+    points_to: '42.2'
+  decorates: null
+- at: '43.1'
+  to: '44.1'
+  asks: reading
+  accepts:
+  - reading: viio43/iv in eb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: other
+    says: it arrives half a beat late because the rhythm is displaced, so it is counted from the downbeat
+    page: null
+    points_to: '43.2'
+  decorates: null
+- at: '44.1'
+  to: '45.1'
+  asks: reading
+  accepts:
+  - reading: iv6 in eb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: other
+    says: it arrives half a beat late because the rhythm is displaced, so it is counted from the downbeat
+    page: null
+    points_to: '44.2'
+  decorates: null
+reconsiders: []
+quote: chords arrive half a beat late in the next measures because of rhythmic displacement; normalizing
+seen_before: false
+pattern: late-chords-counted-from-the-beat
+also_shows: []

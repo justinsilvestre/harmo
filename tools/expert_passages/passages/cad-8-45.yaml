@@ -1,0 +1,210 @@
+id: cad-8-45
+source: 'Caplin 2024, Cadence: A Study of Closure in Tonal Music'
+page: 489-490
+example: '8.45'
+piece: Chopin, Prelude in C minor, Op. 28 no. 20
+bars: 1-13
+score:
+  corpus: keyboard-other-chopin-frederic-preludes-op-28-20
+bar_note: null
+kinds:
+- tonicization or modulation
+- sequence
+- change of key
+account: Every chord is in root position, so the author finds several ways to group them. Bar 3 may be a cadence
+  in F minor, but the return of the C minor chord suggests a longer stay on the home tonic. Bar 4 is either
+  a turn to G major or a half cadence in C minor, and the author says it is hard to decide.
+moments:
+- at: '1.1'
+  to: '1.2'
+  asks: reading
+  accepts:
+  - reading: i in c
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: starts or ends the phrase
+    says: the piece begins with a cadence-like progression in C minor
+    page: '489'
+    points_to: '1.1'
+  decorates: null
+- at: '2.1'
+  to: '2.2'
+  asks: reading
+  accepts:
+  - reading: I in Ab
+    stands: equal
+  - reading: VI in c
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: sequence
+    says: the first bar is moved down a third
+    page: '489'
+    points_to: '2.1'
+  - kind: other
+    says: if the sequence is not taken further, the chord keeps up the sense of the tonic
+    page: '490'
+    points_to: '2.1'
+  decorates: null
+- at: '3.1'
+  to: '3.2'
+  asks: reading
+  accepts:
+  - reading: V/V in f
+    stands: equal
+  - reading: V in c
+    stands: equal
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: the first three chords seem to make a cadence in F minor
+    page: '490'
+    points_to: '3.1'
+  - kind: same chord on both sides
+    says: a prolonged tonic in C minor is suggested by its return at the end of the bar
+    page: '490'
+    points_to: '3.4'
+  decorates: null
+- at: '3.2'
+  to: '3.3'
+  asks: reading
+  accepts:
+  - reading: V7 in f
+    stands: equal
+  - reading: V7/iv in c
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: dominant of the seeming cadence in F minor
+    page: '490'
+    points_to: '3.2'
+  - kind: old key returns
+    says: the C minor chord comes back at the end of the bar
+    page: '490'
+    points_to: '3.4'
+  decorates: null
+- at: '3.3'
+  to: '3.4'
+  asks: reading
+  accepts:
+  - reading: i in f
+    stands: equal
+  - reading: iv in c
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: the first three chords of the bar seem to make a cadence in F minor
+    page: '490'
+    points_to: '3.3'
+  - kind: old key returns
+    says: the C minor chord comes back at the end of the bar, so that F minor is only tonicized as iv
+    page: '490'
+    points_to: '3.4'
+  decorates: null
+- at: '3.4'
+  to: '4.1'
+  asks: reading
+  accepts:
+  - reading: i in c
+    stands: equal
+  - reading: iv in G
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: A note of the author reports sources with C major here.
+  reasons:
+  - kind: old key returns
+    says: the return of the chord suggests that the tonic is prolonged
+    page: '490'
+    points_to: '3.4'
+  decorates: null
+- at: '4.1'
+  to: '4.2'
+  asks: reading
+  accepts:
+  - reading: V7 in G
+    stands: equal
+  - reading: V7/V in c
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: dominant of the new key
+    says: the bar briefly shifts to G major
+    page: '490'
+    points_to: '4.1'
+  decorates: null
+- at: '4.4'
+  to: '5.1'
+  asks: reading
+  accepts:
+  - reading: I in G
+    stands: equal
+  - reading: V in c
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: it ends either a perfect cadence in G or a half cadence in C minor
+    page: '490'
+    points_to: '4.4'
+  decorates: null
+- at: '8.2'
+  to: '8.3'
+  asks: reading
+  accepts:
+  - reading: bII in c
+    stands: chosen
+  - reading: IV/VI in c
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: the text has only a short formula for the change of meaning; what the two sides rest on is inferred
+  reasons:
+  - kind: cadential role
+    says: the chord turns from the subdominant of VI into the chord before the dominant of the closing cadence
+    page: '490'
+    points_to: '8.3'
+  - kind: sequence
+    says: the bar is also a chain of fifths
+    page: '490'
+    points_to: '8.1'
+  decorates: null
+reconsiders:
+- at: '8.2'
+  first: IV/VI in c
+  then: bII in c
+  once: '8.3'
+  because:
+    kind: cadential role
+    says: the bar contains the closing cadence, in which the chord comes before the dominant
+    page: '490'
+quote: What is difficult to say is whether this is a modulation to G (line 1)
+seen_before: false
+pattern: root-position-chords-grouped-two-ways
+also_shows: []

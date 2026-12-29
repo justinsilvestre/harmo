@@ -1,0 +1,82 @@
+id: asc-15-6b
+source: Aldwell, Schachter and Cadwallader 2019
+page: 249-250
+example: 15-6b
+piece: Mozart, Piano Sonata K. 333, I
+bars: 10-14
+score:
+  corpus: piano-sonatas-mozart-wolfgang-amadeus-k333-1
+bar_note: null
+kinds:
+- change of key
+- common chord
+account: The passage starts like the opening, but where ii stood there comes the V7 of F, and V begins to be tonicized.
+  The pivot is the original tonic and not the G minor sixth chord at the end of bar 11, because the tonic gets so
+  much more emphasis.
+moments:
+- at: '11.1'
+  to: '12.1'
+  asks: reading
+  accepts:
+  - reading: I in Bb
+    stands: equal
+  - reading: IV in F
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: in both keys
+    says: the old tonic serves as the pivot
+    page: '249'
+    points_to: '11.1'
+  - kind: emphasis
+    says: it receives far more emphasis than the G minor sixth chord
+    page: '249'
+    points_to: '11.1'
+  decorates: null
+- at: 11.4.5
+  to: '12.1'
+  asks: reading
+  accepts:
+  - reading: I in Bb
+    stands: equal
+  - reading: IV in F
+    stands: equal
+  argued_against:
+  - vi6 in Bb
+  stated: words
+  sure: true
+  doubt: The sixth chord as vi6 is turned down for the opening (15-6a); the text says that this passage begins similarly.
+  reasons:
+  - kind: by step
+    says: a 5-6 motion makes the tonic less stable and pushes it toward the dominant of F
+    page: '250'
+    points_to: 11.4.5
+  - kind: emphasis
+    says: the tonic is so strong that one hears it go on, changed only by the melody
+    page: '249'
+    points_to: '11.1'
+  decorates: null
+- at: '12.1'
+  to: '14.1'
+  asks: reading
+  accepts:
+  - reading: V7 in F
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: dominant of the new key
+    says: it takes the place that ii had in the opening and starts the tonicization
+    page: '249'
+    points_to: '12.1'
+  decorates: null
+reconsiders: []
+quote: the original tonic functions as the pivot chord because it receives so much
+seen_before: true
+pattern: strongest-tonic-is-the-hinge
+also_shows: []

@@ -1,0 +1,98 @@
+id: kpa-19-6
+source: Kostka, Payne and Almén 2023
+page: 317-320
+example: 19-6
+piece: Beethoven, Symphony no. 4, op. 60, i
+bars: 32-43
+score:
+  corpus: textbooks-kostka-stefan-tonal-harmony-ex19-6
+bar_note: bar 32 of the book is measure 1 of the file
+kinds:
+- change of key
+- unaccompanied melody
+account: A single A links the soft dominant of d minor with the loud dominant seventh of Bb major. It is the fifth
+  degree of d and turns into the leading tone of Bb.
+moments:
+- at: '3.1'
+  to: '4.2'
+  asks: reading
+  accepts:
+  - reading: V in d
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: key held so far
+    says: a pianissimo dominant of d minor
+    page: '317'
+    points_to: '3.1'
+  decorates: null
+- at: '4.2'
+  to: '5.1'
+  asks: key
+  accepts:
+  - reading: d
+    stands: equal
+  - reading: Bb
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: in both keys
+    says: 'the lone A is the link: fifth degree of d, seventh of Bb'
+    page: '317'
+    points_to: '4.2'
+  decorates: null
+- at: '5.1'
+  to: '12.1'
+  asks: reading
+  accepts:
+  - reading: V7 in Bb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: dominant of the new key
+    says: the fortissimo dominant seventh of Bb
+    page: '317'
+    points_to: '5.1'
+  - kind: emphasis
+    says: the sudden change of loudness makes the arrival dramatic
+    page: '317'
+    points_to: '5.1'
+  decorates: null
+- at: '12.1'
+  to: null
+  asks: reading
+  accepts:
+  - reading: I in Bb
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: the dominant resolves at the end of the introduction
+    page: '320'
+    points_to: '12.1'
+  decorates: null
+reconsiders:
+- at: '4.2'
+  first: d
+  then: Bb
+  once: '5.1'
+  because:
+    kind: dominant of the new key
+    says: the A held over from d minor is taken into the dominant seventh of Bb
+    page: '317'
+quote: an A links a pianissimo V in d minor with a fortissimo V7 in B♭ major.
+seen_before: false
+pattern: single-note-links-two-keys
+also_shows: []

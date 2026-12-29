@@ -1,0 +1,149 @@
+id: kpa-13-16
+source: Kostka, Payne and Almén 2023
+page: '213'
+example: 13-16
+piece: Bach, Well-Tempered Clavier II, Fugue 14, subject
+bars: 1-4
+score:
+  file: kpa-13-16.musicxml
+bar_note: The file holds the subject alone, as printed; the last bar is filled with rests.
+kinds:
+- unaccompanied melody
+- incomplete or broken chord
+- nonchord tones
+account: A tune alone does not fix its nonchord tones, but an experienced musician can sometimes tell them from
+  the harmonies it implies. The page gives one interpretation of this subject and says that others are possible.
+  A reduction shows the subject as an ornamented line that goes down by step.
+moments:
+- at: 1.2.5
+  to: '1.4'
+  asks: reading
+  accepts:
+  - reading: i in f#
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: broken chord
+    says: the notes of the single line one after another imply this harmony
+    page: '213'
+    points_to: 1.2.5
+  decorates: null
+- at: '1.4'
+  to: '2.1'
+  asks: reading
+  accepts:
+  - reading: iv in f#
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: broken chord
+    says: the notes of the single line one after another imply this harmony
+    page: '213'
+    points_to: '1.4'
+  decorates: null
+- at: '2.1'
+  to: '2.3'
+  asks: reading
+  accepts:
+  - reading: i in f#
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: broken chord
+    says: the notes of the single line one after another imply this harmony
+    page: '213'
+    points_to: '2.1'
+  - kind: by step
+    says: the tied note at the start is marked as a nonchord tone; the reduction shows the subject as an ornamented
+      line in steps
+    page: '213'
+    points_to: '2.1'
+  decorates: null
+- at: '2.3'
+  to: '3.1'
+  asks: reading
+  accepts:
+  - reading: iv in f#
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: The numeral stands under the held note; no note begins here.
+  reasons:
+  - kind: broken chord
+    says: the notes of the single line one after another imply this harmony
+    page: '213'
+    points_to: '2.3'
+  - kind: by step
+    says: the tied note at the start is marked as a nonchord tone; the reduction shows the subject as an ornamented
+      line in steps
+    page: '213'
+    points_to: '2.3'
+  decorates: null
+- at: '3.1'
+  to: '3.3'
+  asks: reading
+  accepts:
+  - reading: i in f#
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: broken chord
+    says: the notes of the single line one after another imply this harmony
+    page: '213'
+    points_to: '3.1'
+  - kind: by step
+    says: the tied note at the start is marked as a nonchord tone; the reduction shows the subject as an ornamented
+      line in steps
+    page: '213'
+    points_to: '3.1'
+  decorates: null
+- at: '3.3'
+  to: '4.1'
+  asks: reading
+  accepts:
+  - reading: V in f#
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: broken chord
+    says: the notes of the single line one after another imply this harmony
+    page: '213'
+    points_to: '3.3'
+  decorates: null
+- at: '4.1'
+  to: 4.1.5
+  asks: reading
+  accepts:
+  - reading: i in f#
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: broken chord
+    says: the notes of the single line one after another imply this harmony
+    page: '213'
+    points_to: '4.1'
+  decorates: null
+reconsiders: []
+quote: one interpretation (others are possible) of the harmonies implied by a Bach fugue subject
+seen_before: false
+pattern: harmony-implied-by-thin-texture
+also_shows: []

@@ -1,0 +1,109 @@
+id: asc-30-42
+source: Aldwell, Schachter and Cadwallader 2019
+page: 572-573
+example: 30-42
+piece: Schubert, Winterreise, "Einsamkeit"
+bars: 40-48
+score:
+  corpus: openscore-liedercorpus-schubert-franz-winterreise-d-911-12-einsamkeit-urspruengliche-fassung
+bar_note: null
+kinds:
+- enharmonic
+- six-four
+- altered chord
+account: 'The six-four of C over G is used as if it were a cadential six-four, and its chord of resolution is written
+  as a dominant seventh, as though the piece were going to C major. The second time the same sound is written with
+  E sharp, as a German sixth, and it goes to V of B minor: only then is it clear that C major is an impossible hope.'
+moments:
+- at: '43.1'
+  to: 43.2.5
+  asks: reading
+  accepts:
+  - reading: bII64 in b
+    stands: chosen
+  - reading: I64 in C
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: I64 in C is not named; it is inferred from the comparison with a cadential six-four and from the V7 written
+    after it.
+  reasons:
+  - kind: cadential role
+    says: used as if it were a cadential six-four resolving to V7
+    page: '572'
+    points_to: 43.2.5
+  decorates: null
+- at: 43.2.5
+  to: '44.1'
+  asks: reading
+  accepts:
+  - reading: V7 in C
+    stands: chosen
+  - reading: Ger65 in b
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: The text speaks of what the notation suggests at this moment. It calls the dominant only supposed, and
+    names the German sixth at the second statement.
+  reasons:
+  - kind: spelling
+    says: written with F natural as V7, as if the piece were going to C major
+    page: '572'
+    points_to: 43.2.5
+  decorates: null
+- at: 44.2.5
+  to: '45.1'
+  asks: reading
+  accepts:
+  - reading: Ger65 in b
+    stands: chosen
+  argued_against:
+  - V7 in C
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: spelling
+    says: now written with E sharp, which makes the return to B minor clear
+    page: '572'
+    points_to: 44.2.5
+  - kind: resolution
+    says: the piece subsides into B minor
+    page: '572'
+    points_to: '45.1'
+  decorates: null
+- at: '45.1'
+  to: 45.2.5
+  asks: reading
+  accepts:
+  - reading: V in b
+    stands: chosen
+  - reading: i64 in b
+    stands: also possible
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: goal of the German sixth
+    page: '573'
+    points_to: 44.2.5
+  decorates:
+    reading: V in b
+    how: cadential six-four
+reconsiders:
+- at: 43.2.5
+  first: V7 in C
+  then: Ger65 in b
+  once: 44.2.5
+  because:
+    kind: spelling
+    says: the second statement writes the same sound as a German sixth
+    page: '572'
+quote: the chord of resolution is first notated as a V7 (bar 43), as if the piece were going to gravitate to C major.
+seen_before: true
+pattern: dominant-seventh-turns-augmented-sixth
+also_shows: []

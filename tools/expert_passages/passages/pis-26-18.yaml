@@ -1,0 +1,95 @@
+id: pis-26-18
+source: Piston 1987, Harmony, 5th ed. (DeVoto)
+page: 414-415
+example: 26-18
+piece: Beethoven, Piano Sonata op. 106, iii
+bars: three and a half bars
+score:
+  file: pis-26-18.musicxml
+bar_note: only the fragment the book prints; the last bar is only half printed
+kinds:
+- change of key
+- altered chord
+account: The Neapolitan triad G is a tonal center for a moment because of the chords with it. The last chord of
+  bar 1 is the raised supertonic seventh of G and goes to the tonic six-four, and the subdominant of G confirms
+  the impression. Still, we know that G is only the Neapolitan of F sharp minor, so this is an intermediate modulation.
+moments:
+- at: 1.3.5
+  to: '2.1'
+  asks: reading
+  accepts:
+  - reading: '#iio65 in G'
+    stands: chosen
+  - reading: V/VI in f#
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: '“raised supertonic” is written here as #iio65; the reading in F sharp minor is only a label'
+  reasons:
+  - kind: resolution
+    says: it is followed by the tonic six-four of G
+    page: '415'
+    points_to: '2.1'
+  decorates: null
+- at: '2.1'
+  to: 2.2.5
+  asks: reading
+  accepts:
+  - reading: I64 in G
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: usual progression
+    says: the raised supertonic goes to the tonic six-four
+    page: '415'
+    points_to: '2.1'
+  decorates: null
+- at: '2.1'
+  to: 3.2.5
+  asks: key
+  accepts:
+  - reading: G
+    stands: chosen
+  - reading: f#
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: usual progression
+    says: the subdominant of G confirms the impression
+    page: '415'
+    points_to: '3.1'
+  - kind: key held so far
+    says: we know that G is only the Neapolitan of F sharp minor
+    page: '415'
+    points_to: '2.1'
+  decorates: null
+- at: 3.2.5
+  to: 3.3.5
+  asks: reading
+  accepts:
+  - reading: I6 in G
+    stands: equal
+  - reading: bII6 in f#
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: in both keys
+    says: it is the tonic of G and the Neapolitan sixth of F sharp minor
+    page: '415'
+    points_to: 3.2.5
+  decorates: null
+reconsiders: []
+quote: we know that the G triad is only the Neapolitan sixth chord of the key of F♯
+seen_before: false
+pattern: neapolitan-as-brief-key
+also_shows: []

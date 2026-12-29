@@ -1,0 +1,58 @@
+id: asc-15-6a
+source: Aldwell, Schachter and Cadwallader 2019
+page: 249-250
+example: 15-6a
+piece: Mozart, Piano Sonata K. 333, I
+bars: 1-4
+score:
+  corpus: piano-sonatas-mozart-wolfgang-amadeus-k333-1
+bar_note: The upbeat is measure 0.
+kinds:
+- main and decorating chords
+- nonchord tones
+account: The frame is I-ii-V7-I. At the end of bar 1 the melody moves from 5 to 6 over the tonic. One
+  might call the G minor chord this gives vi6, but the tonic is so strong that one hears a single sustained
+  I changed by melodic motion, which gives it a push toward ii.
+moments:
+- at: '1.4'
+  to: '2.1'
+  asks: reading
+  accepts:
+  - reading: I in Bb
+    stands: chosen
+  argued_against:
+  - vi6 in Bb
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: emphasis
+    says: the force of the tonic harmony is so great that it goes on sounding
+    page: '249'
+    points_to: '1.1'
+  - kind: by step
+    says: the G is a melodic 5-6 motion over the tonic, which smooths the way to ii
+    page: '249'
+    points_to: '1.4'
+  decorates: null
+- at: '2.1'
+  to: '3.1'
+  asks: reading
+  accepts:
+  - reading: ii in Bb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: usual progression
+    says: second chord of the frame I-ii-V7-I
+    page: '249'
+    points_to: '2.1'
+  decorates: null
+reconsiders: []
+quote: one tends instead to hear simply a sustained I modified by melodic motion
+seen_before: true
+pattern: five-six-motion
+also_shows: []

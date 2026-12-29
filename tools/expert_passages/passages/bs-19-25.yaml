@@ -1,0 +1,41 @@
+id: bs-19-25
+source: Burstein and Straus 2014
+page: '279'
+example: '19.25'
+piece: Schubert, Piano Sonata D. 664, ii
+bars: 1-4 of the excerpt
+score:
+  file: bs-19-25.musicxml
+bar_note: the bar numbers are those of the excerpt; measure 1 of the file begins with rests, as the book prints
+  only its last three eighths
+kinds:
+- nonchord tones
+- main and decorating chords
+account: The accented B at the start of bar 2 makes what is literally a vi6, D-F sharp-B. It is an embellishing
+  tone, and the chord is in essence a decorated tonic.
+moments:
+- at: '2.1'
+  to: '2.2'
+  asks: reading
+  accepts:
+  - reading: I in D
+    stands: chosen
+  - reading: vi6 in D
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: other
+    says: B is an embellishing tone that goes to A
+    page: '279'
+    points_to: '2.2'
+  decorates:
+    reading: I in D
+    how: embellishing tone
+reconsiders: []
+quote: the chord nonetheless is essentially a decorated I
+seen_before: false
+pattern: sixth-moves-to-fifth
+also_shows: []

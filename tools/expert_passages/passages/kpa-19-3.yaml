@@ -1,0 +1,158 @@
+id: kpa-19-3
+source: Kostka, Payne and Almén 2023
+page: "315"
+example: "19-3"
+piece: Beethoven, Piano Sonata, op. 53, i
+bars: "1-8"
+score:
+  corpus: piano-sonatas-beethoven-ludwig-van-op053-1
+bar_note: null
+kinds:
+- sequence
+- tonicization or modulation
+- opening key
+account: Bars 1-4 are repeated a step lower, so a sequence leads from C to Bb. Some would rather read IV-V42-I6
+  in G and then the same in F. The key does not last and the first key returns right after the sequence, so tonicization
+  may be the better name.
+moments:
+- at: "1.1"
+  to: "2.4"
+  asks: reading
+  accepts:
+  - reading: I in C
+    stands: chosen
+  - reading: IV in G
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: sequence
+    says: the pattern begins in C and is repeated a step lower
+    page: "315"
+    points_to: "5.1"
+  decorates: null
+- at: "2.4"
+  to: "3.1"
+  asks: reading
+  accepts:
+  - reading: V42/V in C
+    stands: chosen
+  - reading: V42 in G
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: sequence
+    says: same chord in the pattern as in bar 6
+    page: "315"
+    points_to: "6.4"
+  decorates: null
+- at: "3.1"
+  to: "5.1"
+  asks: reading
+  accepts:
+  - reading: V6 in C
+    stands: chosen
+  - reading: I6 in G
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: sequence
+    says: same chord in the pattern as in bar 7
+    page: "315"
+    points_to: "7.1"
+  decorates: null
+- at: "5.1"
+  to: "6.4"
+  asks: reading
+  accepts:
+  - reading: I in Bb
+    stands: chosen
+  - reading: IV in F
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: sequence
+    says: bars 1-4 are repeated a step lower
+    page: "315"
+    points_to: "1.1"
+  decorates: null
+- at: "6.4"
+  to: "7.1"
+  asks: reading
+  accepts:
+  - reading: V42/V in Bb
+    stands: chosen
+  - reading: V42 in F
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: sequence
+    says: as in bar 2, a step lower
+    page: "315"
+    points_to: "2.4"
+  decorates: null
+- at: "7.1"
+  to: "8.1"
+  asks: reading
+  accepts:
+  - reading: V6 in Bb
+    stands: chosen
+  - reading: I6 in F
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: sequence
+    says: as in bar 3, a step lower
+    page: "315"
+    points_to: "3.1"
+  decorates: null
+- at: "5.1"
+  to: "8.1"
+  asks: key
+  accepts:
+  - reading: Bb
+    stands: chosen
+  - reading: F
+    stands: also possible
+  - reading: C
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: '"C" stands for the remark that this might rather be called a tonicization'
+  reasons:
+  - kind: sequence
+    says: the pattern moves from C major to Bb major
+    page: "315"
+    points_to: "1.1"
+  - kind: too brief
+    says: might more properly be called a tonicization
+    page: "315"
+    points_to: null
+  - kind: old key returns
+    says: the first key returns immediately after the sequence
+    page: "315"
+    points_to: null
+  decorates: null
+reconsiders: []
+quote: '(Some would analyze these measures as G: IV–V42–I6 followed by the same progression in F.)'
+seen_before: true
+pattern: phrase-repeated-on-another-step
+also_shows: []

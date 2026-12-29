@@ -1,0 +1,116 @@
+id: kpa-7-7
+source: Kostka, Payne and Almén 2023
+page: 98-99
+example: 7-7
+piece: Mozart, Symphony K. 114, iii, trio
+bars: 27-34
+score:
+  file: kpa-7-7.musicxml
+bar_note: Only the printed fragment is in the file. Bar 27 of the book is measure 1 of the file. The double bass,
+  which doubles the cello an octave lower, is left out.
+kinds:
+- main and decorating chords
+- bass and inversion
+account: The eight bars hold only tonic and dominant, but not all dominants weigh the same. In the first four bars
+  the tonic is prolonged by a weak V65 and the root-position V of the fourth bar is the goal. In the second four
+  the V43, V65 and i6 again prolong the tonic, and the dominant that matters is the root-position V at the end of
+  the seventh bar.
+moments:
+- at: '2.1'
+  to: '3.1'
+  asks: reading
+  accepts:
+  - reading: i in a
+    stands: chosen
+  - reading: V65 in a
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: other
+    says: this dominant is relatively weak and helps to prolong the opening tonic, which fills the first three bars
+    page: '99'
+    points_to: '2.1'
+  decorates:
+    reading: i in a
+    how: prolonging
+- at: '4.1'
+  to: '5.1'
+  asks: reading
+  accepts:
+  - reading: V in a
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: goal
+    says: the first four bars are one large motion from i to V
+    page: '99'
+    points_to: '4.1'
+  decorates: null
+- at: '6.1'
+  to: '6.3'
+  asks: reading
+  accepts:
+  - reading: i in a
+    stands: chosen
+  - reading: V43 in a
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: other
+    says: the inverted dominants and i6 prolong the tonic of the second four bars
+    page: '99'
+    points_to: '6.1'
+  decorates:
+    reading: i in a
+    how: prolonging
+- at: '6.3'
+  to: '7.1'
+  asks: reading
+  accepts:
+  - reading: i in a
+    stands: chosen
+  - reading: V65 in a
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: other
+    says: the inverted dominants and i6 prolong the tonic of the second four bars
+    page: '99'
+    points_to: '6.3'
+  decorates:
+    reading: i in a
+    how: prolonging
+- at: '7.3'
+  to: '8.1'
+  asks: reading
+  accepts:
+  - reading: V in a
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: bass
+    says: it is in root position, unlike the inverted dominants before it, and is the important dominant of these
+      bars
+    page: '99'
+    points_to: '7.3'
+  decorates: null
+reconsiders: []
+quote: The important dominant chord here is the root position V at the end of m. 33.
+seen_before: true
+pattern: weak-dominants-prolong-tonic
+also_shows: []

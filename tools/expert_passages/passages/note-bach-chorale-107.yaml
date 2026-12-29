@@ -1,0 +1,39 @@
+id: note-bach-chorale-107
+source: Dmitri Tymoczko, sources/When-in-Rome/Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/107/analysis.txt
+page: null
+example: null
+piece: Bach, Chorale 107 (Riemenschneider)
+bars: '14'
+score:
+  corpus: early-choral-bach-johann-sebastian-chorales-107
+bar_note: the analyst's bar 14 is measure 15 of the file
+kinds:
+- nonchord tones
+- sequence
+account: On the last beat the analyst takes the chord as a submediant triad, with the low E flat foreign to it.
+  In the other reading the D would be a seventh, and as a seventh it would resolve strangely.
+moments:
+- at: '15.4'
+  to: '16.1'
+  asks: reading
+  accepts:
+  - reading: vi in Bb
+    stands: chosen
+  - reading: ii65 in Bb
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: the file prints the other reading (part of a longer supertonic seventh) as a variant, so it is taken as
+    allowed though not preferred
+  reasons:
+  - kind: resolution
+    says: if the D were a true seventh it would resolve in a strange way
+    page: null
+    points_to: '15.4'
+  decorates: null
+reconsiders: []
+quote: If the D were a genuine seventh it would resolve strangely (though this does sometimes happen).
+seen_before: true
+pattern: seventh-that-does-not-resolve-is-none
+also_shows: []

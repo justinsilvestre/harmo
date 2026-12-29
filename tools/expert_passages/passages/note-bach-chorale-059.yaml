@@ -1,0 +1,38 @@
+id: note-bach-chorale-059
+source: Saraswathi Shukla (proofread by Dmitri Tymoczko and Luis Valencia), sources/When-in-Rome/Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/059/analysis.txt
+page: null
+example: null
+piece: Bach, Chorale 59 (Riemenschneider)
+bars: 6-7
+score:
+  corpus: early-choral-bach-johann-sebastian-chorales-059
+bar_note: null
+kinds:
+- opening key
+- change of key
+account: The phrase never has a clear dominant of G minor. The analyst reads it in G minor all the same, since the
+  diminished chord would otherwise have to be explained as a dominant several steps removed.
+moments:
+- at: '7.2'
+  to: 7.4.5
+  asks: key
+  accepts:
+  - reading: g
+    stands: chosen
+  argued_against:
+  - Bb
+  stated: words
+  sure: false
+  doubt: the note does not name the other key; Bb is taken from the key before and after, and from the figure the
+    note gives, which counts from the third degree
+  reasons:
+  - kind: fits one key better
+    says: in another key the third chord would need a chain of applied dominants
+    page: null
+    points_to: '7.2'
+  decorates: null
+reconsiders: []
+quote: reading this phrase in G minor even though it lacks a clear dominant
+seen_before: true
+pattern: old-key-would-be-forced
+also_shows: []

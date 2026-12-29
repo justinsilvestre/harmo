@@ -1,0 +1,120 @@
+id: cf-1-7
+source: Caplin 1998, Classical Form
+page: 18-19
+example: '1.7'
+piece: Beethoven, Piano Sonata in F minor, Op. 2 no. 1, i
+bars: 9-20
+score:
+  corpus: piano-sonatas-beethoven-ludwig-van-op002-no1-1
+bar_note: null
+kinds:
+- change of key
+- tonicization or modulation
+- cadence
+account: The transition opens on a C minor chord that seems to be a new tonic. The key is never confirmed,
+  by a cadence or even by its own dominant, and the music goes on to A-flat, the real new key.
+moments:
+- at: '9.1'
+  to: '11.1'
+  asks: reading
+  accepts:
+  - reading: i in c
+    stands: chosen
+  - reading: v in f
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: 'The chord seems a new tonic at first, but the key is never confirmed; the figures add f: V with a
+    question mark.'
+  reasons:
+  - kind: no cadence
+    says: C minor never gets a cadence
+    page: '19'
+    points_to: '9.1'
+  - kind: other
+    says: its tonic is not even prolonged by a dominant
+    page: '19'
+    points_to: '9.1'
+  - kind: starts or ends the phrase
+    says: a new section begins on the chord, which seems a new tonic
+    page: '19'
+    points_to: '9.1'
+  decorates: null
+- at: '11.1'
+  to: '12.1'
+  asks: reading
+  accepts:
+  - reading: iv43 in c
+    stands: equal
+  - reading: vi in Ab
+    stands: equal
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: in both keys
+    says: the chord is bracketed in both keys
+    page: '18'
+    points_to: '11.1'
+  decorates: null
+- at: '14.1'
+  to: '15.1'
+  asks: reading
+  accepts:
+  - reading: I in Ab
+    stands: equal
+  - reading: VI in c
+    stands: equal
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: goal
+    says: A-flat is the genuine new key
+    page: '19'
+    points_to: '14.1'
+  - kind: in both keys
+    says: the figures still give both keys here; only the next bars make the key clear
+    page: '18'
+    points_to: '14.1'
+  decorates: null
+- at: '16.1'
+  to: '16.4'
+  asks: reading
+  accepts:
+  - reading: V in Ab
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadence confirms
+    says: a half cadence ends the phrase here, though its repetition blurs the moment
+    page: '19'
+    points_to: '16.1'
+  decorates: null
+- at: '20.1'
+  to: '20.4'
+  asks: reading
+  accepts:
+  - reading: V in Ab
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: length
+    says: the dominant is held after the cadence
+    page: '19'
+    points_to: '20.1'
+  decorates: null
+quote: the key of C minor never receives cadential confirmation, nor is its tonic even prolonged by a dominant
+seen_before: true
+test_piece: true
+pattern: passing-keys-as-stages
+also_shows: []

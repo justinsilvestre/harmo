@@ -1,0 +1,123 @@
+id: asc-11-10
+source: Aldwell, Schachter and Cadwallader 2019
+page: 187-189
+example: 11-10
+piece: Mozart, Piano Sonata K. 332, I
+bars: 94-101
+score:
+  corpus: piano-sonatas-mozart-wolfgang-amadeus-k332-1
+bar_note: null
+kinds:
+- six-four
+- main and decorating chords
+account: 'In C. The V chords of bars 95 and 97, each decorated by a six-four, do not lead on: they close off a small
+  idea and grow out of the tonic before them. So there is no progression from V to ii in bar 98; the frame is an
+  expanded I (bars 94-97), ii6, V7, I. The authors write the six-four as V with the figures 6-5 over 4-3; it stands
+  here as I64.'
+moments:
+- at: '94.1'
+  to: '98.1'
+  asks: reading
+  accepts:
+  - reading: I in C
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: other
+    says: the V chords are offshoots of the tonic, which is expanded in bars 94 and 96
+    page: '189'
+    points_to: '94.1'
+  decorates: null
+- at: '95.1'
+  to: '95.3'
+  asks: reading
+  accepts:
+  - reading: I64 in C
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: a six-four decorating a dominant, used in rhythm and voice leading like a cadential one
+    page: '187'
+    points_to: '95.3'
+  decorates: null
+- at: '95.3'
+  to: '96.1'
+  asks: reading
+  accepts:
+  - reading: V in C
+    stands: chosen
+  - reading: I in C
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: other
+    says: rhythmic and melodic grouping keeps V from moving forward; it closes off the idea and belongs to the tonic
+      before it
+    page: '189'
+    points_to: '95.3'
+  decorates: null
+- at: '97.1'
+  to: '97.3'
+  asks: reading
+  accepts:
+  - reading: I64 in C
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: a six-four decorating a dominant, used in rhythm and voice leading like a cadential one
+    page: '187'
+    points_to: '97.3'
+  decorates: null
+- at: '97.3'
+  to: '98.1'
+  asks: reading
+  accepts:
+  - reading: V in C
+    stands: chosen
+  - reading: I in C
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: other
+    says: again V closes off the idea and does not lead to the ii6
+    page: '189'
+    points_to: '97.3'
+  decorates: null
+- at: '98.1'
+  to: '100.1'
+  asks: reading
+  accepts:
+  - reading: ii6 in C
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: unusual progression
+    says: V does not go to ii; the ii6 follows the expanded I
+    page: '189'
+    points_to: '98.1'
+  decorates: null
+reconsiders: []
+quote: there is no progression of a V to a ii
+seen_before: true
+pattern: fifth-chord-belongs-to-chord-before
+also_shows: []

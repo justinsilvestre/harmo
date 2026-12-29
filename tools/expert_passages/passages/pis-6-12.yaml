@@ -1,0 +1,59 @@
+id: pis-6-12
+source: Piston 1987, Harmony, 5th ed. (DeVoto)
+page: '76'
+example: 6-12
+piece: Beethoven, Piano Sonata op. 2 no. 3, iv
+bars: 1-4
+score:
+  file: pis-6-12.musicxml
+bar_note: only the fragment the book prints; the first chord of bar 4 is the last thing printed
+kinds:
+- main and decorating chords
+account: The first-inversion triads that climb between the tonic and the subdominant are a thickened melodic line
+  and not a real chord progression, because the tempo is fast. Page 199 compares the passage with a slow one by
+  Haydn, where the like chords are heard one by one.
+moments:
+- at: 1.2.5
+  to: 2.3.5
+  asks: reading
+  accepts:
+  - reading: I in C
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: the author says the chords between I and IV are only passing, and writes no numeral between I and IV; that
+    the tonic holds until then is inferred from that
+  reasons:
+  - kind: tempo
+    says: the tempo is fast, and this alone makes the difference from the Haydn example
+    page: '199'
+    points_to: 1.2.5
+  - kind: by step
+    says: parallel first inversions sound like one line doubled in triads
+    page: '76'
+    points_to: 1.2.5
+  decorates:
+    reading: I in C
+    how: passing
+- at: '3.1'
+  to: '3.2'
+  asks: reading
+  accepts:
+  - reading: IV6 in C
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: goal
+    says: the passing chords run from I to IV
+    page: '199'
+    points_to: '3.1'
+  decorates: null
+reconsiders: []
+quote: In that example the first-inversion chords between I and IV were transient and melodic, not harmonic.
+seen_before: true
+pattern: parallel-chords-as-a-line
+also_shows: []

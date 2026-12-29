@@ -1,0 +1,87 @@
+id: asc-26-13
+source: Aldwell, Schachter and Cadwallader 2019
+page: 461, 464
+example: 26-13
+piece: Mozart, Adagio K. 540
+bars: 1-2
+score:
+  file: asc-26-13.musicxml
+bar_note: null
+kinds:
+- altered chord
+- six-four
+- tonicization or modulation
+account: The raised fourth degree takes the place of the natural one in the bass and leads up to the dominant. The
+  chord on it can be named as an altered fourth-degree chord of the main key or as a chord applied to the dominant.
+  Both are correct, and the authors send the reader here for chords that, leading into a broader progression, may
+  be heard mainly as altered chords of the key. The book prints the six-four as V64.
+moments:
+- at: '1.1'
+  to: '1.3'
+  asks: reading
+  accepts:
+  - reading: i in b
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons: []
+  decorates: null
+- at: '1.3'
+  to: '2.1'
+  asks: reading
+  accepts:
+  - reading: '#ivo7 in b'
+    stands: chosen
+  - reading: viio7/V in b
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: which name comes first is inferred from page 461, whose remark on altered chords of the main key ends by
+    pointing to this example; under the notes both stand with an equals sign
+  reasons:
+  - kind: bass
+    says: the raised fourth degree in the bass replaces the natural one altogether
+    page: '464'
+    points_to: '1.3'
+  - kind: goal
+    says: chords that take the place of a second- or fourth-degree chord in a broader progression to a cadence may
+      be heard first as altered chords of the main key
+    page: '461'
+    points_to: '2.1'
+  - kind: resolution
+    says: seen locally, the chord is applied to the dominant that follows
+    page: '461'
+    points_to: '2.1'
+  decorates: null
+- at: '2.1'
+  to: '2.2'
+  asks: reading
+  accepts:
+  - reading: i64 in b
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons: []
+  decorates: null
+- at: '2.2'
+  to: null
+  asks: reading
+  accepts:
+  - reading: V in b
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons: []
+  decorates: null
+reconsiders: []
+quote: Either label is correct; one points to a local meaning of the chord, the other to a longer-range meaning
+seen_before: false
+pattern: altered-fourth-degree-inside-progression
+also_shows: []

@@ -1,0 +1,171 @@
+id: asc-19-2
+source: Aldwell, Schachter and Cadwallader 2019
+page: 325-328, 337
+example: 19-2
+piece: Mendelssohn, Song without Words op. 53 no. 3
+bars: 95-103
+score:
+  file: asc-19-2.musicxml
+bar_note: The file holds the bars printed in the book, numbered as there. Bar 103 breaks off after its first chord.
+kinds:
+- main and decorating chords
+- sequence
+- nonchord tones
+account: 'A long row of sixth chords moves down in parallel and joins the tonic of bar 95 to the cadential iio6 of
+  bar 101. The motion is one of lines, not of harmonies: the single chords do not stand out, so giving each its own
+  numeral would mislead. Only the first and the last chord of the row count, i6 as an expansion of the tonic and iio6
+  for its place in the cadence. The augmented chord in the second half of bar 99 is a neighboring chord, with F sharp
+  because the inner line is about to rise.'
+moments:
+- at: '95.1'
+  to: '96.1'
+  asks: reading
+  accepts:
+  - reading: i in g
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: goal
+    says: it is the stable point from which the row of sixth chords starts
+    page: '327'
+    points_to: '95.1'
+  decorates: null
+- at: '96.1'
+  to: 96.2.5
+  asks: reading
+  accepts:
+  - reading: i6 in g
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: other
+    says: it opens the row and expands the tonic heard just before
+    page: '327'
+    points_to: '95.1'
+  - kind: emphasis
+    says: only the beginning and end of such a row are stressed enough to count
+    page: '327'
+    points_to: '96.1'
+  decorates: null
+- at: 96.2.5
+  to: '97.1'
+  asks: reading
+  accepts:
+  - reading: i in g
+    stands: chosen
+  argued_against:
+  - VII6 in g
+  stated: words
+  sure: false
+  doubt: The book turns down a numeral for each chord and calls the row a bridge from i to iio6. That the chord belongs
+    to the tonic it starts from is inferred.
+  reasons:
+  - kind: by step
+    says: the chords move in parallel and merge into one line, so that none stands out as a harmony
+    page: '327'
+    points_to: 96.2.5
+  decorates:
+    reading: i in g
+    how: passing
+- at: 97.2.5
+  to: '98.1'
+  asks: reading
+  accepts:
+  - reading: VI6 in g
+    stands: chosen
+  argued_against:
+  - V6 in g
+  stated: diagram
+  sure: false
+  doubt: The bass sketch marks F sharp as an incomplete neighbor, and the reduction has VI6 in brackets for the G.
+    The row of numerals turned down in the text ends with V6 and may mean bar 98 as well.
+  reasons:
+  - kind: by step
+    says: the bass F sharp is an incomplete neighbor of the G beside it
+    page: '327'
+    points_to: 97.2.5
+  - kind: by step
+    says: the chords move in parallel and merge into one line, so that none stands out as a harmony
+    page: '327'
+    points_to: 97.2.5
+  decorates:
+    reading: VI6 in g
+    how: incomplete neighbor
+- at: 99.2.5
+  to: '100.1'
+  asks: reading
+  accepts:
+  - reading: iv6 in g
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: The text calls the chord neighboring but does not name its main chord; the reduction has iv6 in brackets
+    for the chord on both sides.
+  reasons:
+  - kind: by step
+    says: the augmented chord is a neighboring chord made by the lines, not a harmony
+    page: '337'
+    points_to: 99.2.5
+  - kind: resolution
+    says: F sharp is used because the inner voice goes up from here instead of down
+    page: '337'
+    points_to: '100.1'
+  decorates:
+    reading: iv6 in g
+    how: neighbor
+- at: '101.1'
+  to: '102.1'
+  asks: reading
+  accepts:
+  - reading: iio6 in g
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: it matters because of its place in the cadence
+    page: '327'
+    points_to: '102.1'
+  - kind: emphasis
+    says: only the beginning and end of such a row are stressed enough to count
+    page: '327'
+    points_to: '101.1'
+  decorates: null
+- at: '102.1'
+  to: '103.1'
+  asks: reading
+  accepts:
+  - reading: V7 in g
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons: []
+  decorates: null
+- at: '103.1'
+  to: null
+  asks: reading
+  accepts:
+  - reading: i in g
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons: []
+  decorates: null
+reconsiders: []
+quote: Because the individual chords do not stand out, it would be misleading to describe what happens in such a series
+seen_before: false
+pattern: parallel-chords-as-a-line
+also_shows: []

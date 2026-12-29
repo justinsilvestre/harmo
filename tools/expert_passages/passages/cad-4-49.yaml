@@ -1,0 +1,84 @@
+id: cad-4-49
+source: 'Caplin 2024, Cadence: A Study of Closure in Tonal Music'
+page: 183-186
+example: 4.49a
+piece: Mozart, Piano Sonata in G, K. 283, ii
+bars: 9-14
+score:
+  corpus: piano-sonatas-mozart-wolfgang-amadeus-k283-2
+bar_note: null
+kinds:
+- cadence
+- main and decorating chords
+account: In bar 11 the subdominant goes from the inverted tonic back to the same chord. It could be a neighbor of
+  that tonic, but the author hears it as a chord that sets out toward a cadence, which is then given up.
+moments:
+- at: '11.1'
+  to: '11.3'
+  asks: reading
+  accepts:
+  - reading: I6 in G
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: the shift from a root-position tonic to its first inversion typically announces a cadence
+    page: '186'
+    points_to: '11.1'
+  decorates: null
+- at: '11.3'
+  to: '12.1'
+  asks: reading
+  accepts:
+  - reading: IV in G
+    stands: chosen
+  - reading: I6 in G
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: 'The second reading is the prolongational hearing the author allows: the chord as a neighbor of the tonic
+    around it.'
+  reasons:
+  - kind: cadential role
+    says: the bass and the start of a continuation phrase point to a cadence
+    page: '186'
+    points_to: '11.3'
+  - kind: length
+    says: the harmony doesn’t speed up as an ordinary continuation would
+    page: '186'
+    points_to: '11.3'
+  - kind: same chord on both sides
+    says: it comes from the inverted tonic and returns to it, so it could be a neighbor
+    page: '186'
+    points_to: '12.1'
+  decorates: null
+- at: '12.1'
+  to: 12.1.5
+  asks: reading
+  accepts:
+  - reading: I6 in G
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: same chord on both sides
+    says: the inverted tonic returns and the cadence is abandoned
+    page: '184'
+    points_to: '12.1'
+  - kind: cadential role
+    says: it stands where the cadential dominant was expected, and starts a new, shorter cadential progression
+    page: '184'
+    points_to: '12.1'
+  decorates: null
+quote: the subdominant in the second half of measure 11 comes from I⁶ and returns to that same harmony on the downbeat
+  of the next bar
+reconsiders: []
+seen_before: true
+pattern: subdominant-starts-abandoned-cadence
+also_shows: []

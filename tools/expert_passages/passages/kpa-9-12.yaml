@@ -1,0 +1,48 @@
+id: kpa-9-12
+source: Kostka, Payne and Almén 2023
+page: 139-140
+example: 9-12
+piece: Mozart, String Quartet K. 465, i
+bars: 23-26
+score:
+  file: kpa-9-12.musicxml
+bar_note: Only the printed fragment is in the file. Bar 23 of the book is measure 1 of the file. The last beat of
+  measure 4 is not printed and is filled with rests.
+kinds:
+- six-four
+- main and decorating chords
+account: 'The chord of bar 24 is a pedal six-four: third and fifth of the tonic go up by step over a bass that stays.
+  Its numeral stands in parentheses because it has little harmonic function. Unusually, the bass then moves on and
+  the root-position tonic does not come back.'
+moments:
+- at: '2.1'
+  to: '3.1'
+  asks: reading
+  accepts:
+  - reading: I in C
+    stands: chosen
+  - reading: IV64 in C
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: That the main chord is the tonic is inferred from the general account of the pedal six-four; under the
+    notes only IV64 stands, in parentheses.
+  reasons:
+  - kind: by step
+    says: the upper notes of the tonic triad rise by step over the same bass, so the six-four elaborates the root-position
+      chord before it
+    page: '139'
+    points_to: '2.1'
+  - kind: other
+    says: 'an exception to the usual pattern: the bass moves on without a return of the tonic in root position'
+    page: '140'
+    points_to: '3.1'
+  decorates:
+    reading: I in C
+    how: neighbor over a held bass
+reconsiders: []
+quote: Exceptionally, the bass may move after the six-four chord, without the return of the root-position triad
+seen_before: true
+pattern: upper-voices-over-still-bass
+also_shows: []

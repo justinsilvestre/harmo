@@ -1,0 +1,85 @@
+id: rot-2-11
+source: Rothstein 1989, Phrase Rhythm in Tonal Music
+page: "31"
+example: "2.11"
+piece: Chopin, Prelude in C minor, op. 28 no. 20
+bars: "1-2"
+score:
+  corpus: keyboard-other-chopin-frederic-preludes-op-28-20
+bar_note: measures have the same numbers
+kinds:
+- tonicization or modulation
+- cadence
+account: Each of the first two bars holds a complete progression, tonic, subdominant, dominant, tonic, the first
+  in C minor and the second in A flat major. One might almost call each a small phrase, but the four bars are meant
+  as one.
+moments:
+- at: "1.1"
+  to: "2.1"
+  asks: key
+  accepts:
+  - reading: c
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadence confirms
+    says: the bar holds a self-contained progression from tonic to tonic
+    page: "31"
+    points_to: "1.1"
+  decorates: null
+- at: "2.1"
+  to: "3.1"
+  asks: key
+  accepts:
+  - reading: Ab
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadence confirms
+    says: the bar holds a self-contained progression from tonic to tonic
+    page: "31"
+    points_to: "2.1"
+  decorates: null
+- at: "2.2"
+  to: "2.3"
+  asks: reading
+  accepts:
+  - reading: IV in Ab
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: usual progression
+    says: it is the second chord of the complete progression in A flat
+    page: "31"
+    points_to: "2.2"
+  decorates: null
+- at: "2.4"
+  to: "3.1"
+  asks: reading
+  accepts:
+  - reading: I in Ab
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: starts or ends the phrase
+    says: it closes the progression of the bar
+    page: "31"
+    points_to: "2.4"
+  decorates: null
+reconsiders: []
+quote: each feature a self-contained harmonic progression, I-IV-V-I (in C minor and Ab major respectively)
+seen_before: false
+pattern: full-progression-sets-key
+also_shows: []

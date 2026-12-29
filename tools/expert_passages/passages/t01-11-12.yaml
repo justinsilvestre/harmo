@@ -1,0 +1,37 @@
+id: t01-11-12
+source: Temperley 2001, The Cognition of Basic Musical Structures
+page: "315-316"
+example: "11.12"
+piece: Beethoven, Piano Sonata op. 31 no. 2 (Tempest), i
+bars: "52-57"
+score:
+  corpus: piano-sonatas-beethoven-ludwig-van-op031-no2-1
+bar_note: measures have the same numbers
+kinds:
+- altered chord
+account: 'At the end of bar 55 a loud B flat major chord breaks in on a weak beat, right after G sharp and A minor.
+  It is the Neapolitan. The move is tense because its root is far from A and its notes far from G sharp, but it
+  is not ambiguous: no other reading is reasonable.'
+moments:
+- at: "55.3"
+  to: "56.3"
+  asks: reading
+  accepts:
+  - reading: bII6 in a
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: the author writes "the Neapolitan" without the key, which is A minor in these bars, and does not give the
+    inversion
+  reasons:
+  - kind: notes make the chord
+    says: the chord is a plain B flat major triad and no other analysis could reasonably be entertained
+    page: "316"
+    points_to: "55.3"
+  decorates: null
+reconsiders: []
+quote: there is no ambiguity; no alternative analysis could reasonably be entertained
+seen_before: true
+pattern: surprising-but-unambiguous-chord
+also_shows: []

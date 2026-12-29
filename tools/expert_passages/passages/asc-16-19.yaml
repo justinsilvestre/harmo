@@ -1,0 +1,60 @@
+id: asc-16-19
+source: Aldwell, Schachter and Cadwallader 2019
+page: '277'
+example: 16-19
+piece: Bach, Chorale 22, Schmücke dich, o liebe Seele
+bars: 11-12
+score:
+  corpus: early-choral-bach-johann-sebastian-chorales-022
+bar_note: null
+kinds:
+- incomplete or broken chord
+- bass and inversion
+account: Bar 11 is one extended dominant chord, with the bass going down a sixth from root to third. On the last
+  beat the tenor runs with the bass in thirds and so cannot sing the B flat of V65; a diminished triad stands in
+  its place. Since it grows out of the strong V at the beginning of the bar it is heard as V65 even if no one adds
+  the note.
+moments:
+- at: '11.1'
+  to: '12.1'
+  asks: reading
+  accepts:
+  - reading: V in Eb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: broken chord
+    says: the bass moves from the root down to the third while the top voice climbs from 2 to 4
+    page: '277'
+    points_to: '11.1'
+  decorates: null
+- at: 11.4.5
+  to: '12.1'
+  asks: reading
+  accepts:
+  - reading: V65 in Eb
+    stands: chosen
+  - reading: viio in Eb
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: implied note
+    says: B flat is missing because the tenor follows the bass in thirds
+    page: '277'
+    points_to: 11.4.5
+  - kind: strong or weak beat
+    says: the chord grows out of the strong V at the start of the bar
+    page: '277'
+    points_to: '11.1'
+  decorates: null
+reconsiders: []
+quote: the diminished chord would be heard as representing a
+seen_before: true
+pattern: diminished-triad-for-dominant-seventh
+also_shows: []

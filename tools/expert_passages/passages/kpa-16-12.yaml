@@ -1,0 +1,65 @@
+id: kpa-16-12
+source: Kostka, Payne and Almén 2023
+page: 262-263
+example: 16-12
+piece: Haydn, String Quartet op. 20 no. 4, i
+bars: 23-30
+score:
+  corpus: quartets-haydn-franz-joseph-op20-no4-1
+bar_note: Bar numbers agree with the file.
+kinds:
+- cadence
+- tonicization or modulation
+account: The phrase ends in bar 24 with a deceptive cadence on vi. All parts then leap to C natural, the lowered
+  seventh degree, which turns the tonic chord into V7 of IV without preparation.
+moments:
+- at: '24.1'
+  to: '25.1'
+  asks: reading
+  accepts:
+  - reading: vi in D
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: the phrase ends here with a deceptive cadence
+    page: '262'
+    points_to: '24.1'
+  decorates: null
+- at: '26.1'
+  to: '26.3'
+  asks: reading
+  accepts:
+  - reading: V65/IV in D
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: notes of the scale
+    says: the C natural to which all parts have leapt is the lowered seventh degree and makes the tonic into the
+      dominant of IV
+    page: '262'
+    points_to: '25.1'
+  decorates: null
+- at: '28.1'
+  to: '28.2'
+  asks: reading
+  accepts:
+  - reading: V6/ii in D
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons: []
+  decorates: null
+reconsiders: []
+quote: All parts then immediately leap to C♮, which is ♭7̂, to state the three-note motive
+seen_before: true
+pattern: tonic-turned-into-dominant
+also_shows: []

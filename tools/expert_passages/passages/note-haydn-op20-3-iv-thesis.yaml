@@ -1,0 +1,58 @@
+id: note-haydn-op20-3-iv-thesis
+source: Néstor Nápoles López, Automatic Roman Numeral Analysis in Symbolic Music Representations (PhD thesis, McGill,
+  2022), chapters/6/discussion.tex, https://github.com/napulen/phd_thesis
+page: null
+example: null
+piece: Haydn, String Quartet op. 20 no. 3, iv
+bars: 1-10
+score:
+  corpus: quartets-haydn-franz-joseph-op20-no3-4
+bar_note: null
+kinds:
+- bass and inversion
+- altered chord
+account: At the start of bar 2 the viola goes below the cello, so the chord is in root position and not, as the
+  published analysis had it, in first inversion. In bar 8 the chord could pass for a submediant sixth chord only
+  if the C sharp of the first violin is ignored; E flat and C sharp together make it a German sixth.
+moments:
+- at: '2.1'
+  to: 2.2.5
+  asks: reading
+  accepts:
+  - reading: i in g
+    stands: chosen
+  argued_against:
+  - i6 in g
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: bass
+    says: the viola crosses below the cello and has the lowest note
+    page: null
+    points_to: '2.1'
+  decorates: null
+- at: '8.2'
+  to: '8.3'
+  asks: reading
+  accepts:
+  - reading: Ger43 in g
+    stands: chosen
+  argued_against:
+  - VI6 in g
+  stated: words
+  sure: false
+  doubt: the author names a German sixth and says that the inversion in the older analysis was wrong; the figure
+    43 follows from the G in the bass
+  reasons:
+  - kind: spelling
+    says: the interval from E flat up to C sharp marks the augmented sixth chord
+    page: null
+    points_to: '8.2'
+  decorates: null
+reconsiders: []
+quote: crosses the violoncello at that point, the chord is in fact in root position
+seen_before: true
+test_piece: true
+pattern: inner-part-below-bass-part
+also_shows: ['spelling-tells-altered-chord']

@@ -1,0 +1,104 @@
+id: t01-11-13
+source: Temperley 2001, The Cognition of Basic Musical Structures
+page: "315-316"
+example: "11.13"
+piece: Mozart, Symphony no. 40 in G minor, iv
+bars: "124-135"
+score:
+  file: t01-11-13.musicxml
+bar_note: the fragment begins with the last quarter of bar 124; measures have the same numbers; two-staff version
+  as printed
+kinds:
+- unaccompanied melody
+- enharmonic
+- incomplete or broken chord
+account: The orchestra leaps down in octaves through intervals written as diminished sevenths. The author doubts
+  that they are heard so. They sound as major sixths, A flat and C flat, E flat and G flat, B flat and D flat, F
+  and A flat, because then each pair is root and third of a minor triad and the notes stay near each other. Only
+  in the last pair might what follows favor G sharp.
+moments:
+- at: "127.1"
+  to: "128.1"
+  asks: chord
+  accepts:
+  - reading: Ab min / Ab
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: the bass is the root only for the first of the two notes
+  reasons:
+  - kind: notes make the chord
+    says: as a major sixth the two notes are root and third of a minor triad
+    page: "316"
+    points_to: "127.3"
+  - kind: other
+    says: heard so, the notes also lie closer together on the line of fifths
+    page: "316"
+    points_to: "127.1"
+  decorates: null
+- at: "129.1"
+  to: "130.1"
+  asks: chord
+  accepts:
+  - reading: Eb min / Eb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: the bass is the root only for the first of the two notes
+  reasons:
+  - kind: notes make the chord
+    says: as a major sixth the two notes are root and third of a minor triad
+    page: "316"
+    points_to: "129.3"
+  - kind: other
+    says: heard so, the notes also lie closer together on the line of fifths
+    page: "316"
+    points_to: "129.1"
+  decorates: null
+- at: "130.1"
+  to: "132.1"
+  asks: chord
+  accepts:
+  - reading: Bb min / Bb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: the bass is the root only for the first of the two notes
+  reasons:
+  - kind: notes make the chord
+    says: as a major sixth the two notes are root and third of a minor triad
+    page: "316"
+    points_to: "131.1"
+  - kind: other
+    says: heard so, the notes also lie closer together on the line of fifths
+    page: "316"
+    points_to: "130.1"
+  decorates: null
+- at: "132.1"
+  to: "133.1"
+  asks: chord
+  accepts:
+  - reading: F min / F
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: the author adds that what follows might favor G sharp in this last pair
+  reasons:
+  - kind: notes make the chord
+    says: as a major sixth the two notes are root and third of a minor triad
+    page: "316"
+    points_to: "132.3"
+  - kind: other
+    says: heard so, the notes also lie closer together on the line of fifths
+    page: "316"
+    points_to: "132.1"
+  decorates: null
+reconsiders: []
+quote: instead, we simply hear them as major sixths
+seen_before: true
+pattern: interval-heard-in-simpler-sense
+also_shows: []

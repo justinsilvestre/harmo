@@ -1,0 +1,62 @@
+# Other names of works, so that a piece is known under any of them. split.py and nothing else reads this.
+# Each name is matched as whole words, without accents or capitals. `op 2 1` is op. 2 no. 1.
+
+nicknames:
+  pathetique: beethoven op 13
+  moonlight: beethoven op 27 2
+  pastoral sonata: beethoven op 28
+  tempest: beethoven op 31 2
+  waldstein: beethoven op 53
+  appassionata: beethoven op 57
+  les adieux: beethoven op 81
+  hammerklavier: beethoven op 106
+  eroica: beethoven op 55
+  dichterliebe: schumann op 48
+  frauenliebe: schumann op 42
+  liederkreis op 39: schumann op 39
+  kinderszenen: schumann op 15
+  scenes from childhood: schumann op 15
+  album for the young: schumann op 68
+  carnaval: schumann op 9
+  winterreise: schubert d 911
+  schone mullerin: schubert d 795
+  schwanengesang: schubert d 957
+  erlkonig: schubert d 328
+  unfinished: schubert d 759
+  jupiter symphony: mozart k 551
+  eine kleine nachtmusik: mozart k 525
+
+# Numbers by which a composer's works of one kind are known.
+numbered:
+  beethoven symphony: {1: op 21, 2: op 36, 3: op 55, 4: op 60, 5: op 67, 6: op 68, 7: op 92, 8: op 93, 9: op 125}
+  brahms symphony: {1: op 68, 2: op 73, 3: op 90, 4: op 98}
+  mozart symphony: {35: k 385, 36: k 425, 38: k 504, 39: k 543, 40: k 550, 41: k 551}
+  schubert symphony: {5: d 485, 8: d 759, 9: d 944}
+  beethoven sonata:
+    {1: op 2 1, 2: op 2 2, 3: op 2 3, 4: op 7, 5: op 10 1, 6: op 10 2, 7: op 10 3, 8: op 13, 9: op 14 1, 10: op 14 2,
+     11: op 22, 12: op 26, 13: op 27 1, 14: op 27 2, 15: op 28, 16: op 31 1, 17: op 31 2, 18: op 31 3, 19: op 49 1,
+     20: op 49 2, 21: op 53, 22: op 54, 23: op 57, 24: op 78, 25: op 79, 26: op 81, 27: op 90, 28: op 101, 29: op 106,
+     30: op 109, 31: op 110, 32: op 111}
+
+# Clara Schumann and Robert Franz share a name with others, so each has one word of their own.
+composers: >
+  albinoni bach bartok beethoven bellini berlioz bizet borodin bortniansky brahms bruckner byrd chaminade chausson
+  chopin clementi corelli couperin debussy diabelli donizetti dowland dvorak faure franck gluck gounod grieg handel
+  haydn hensel jaell kinkel kuhlau kuhnau lang liszt lully mahler mayer mendelssohn monteverdi mozart mussorgsky
+  offenbach pachelbel paganini paradis pergolesi purcell rameau ravel reger reichardt rimsky rossini scarlatti
+  schubert schumann scriabin smetana stamitz strauss tchaikovsky telemann verdi viardot vivaldi wagner weber wolf
+  zumsteeg claraschumann robertfranz
+
+# They tell nothing about which piece is meant: kinds of music, first names, authors of books, words of the corpus ids.
+words of many titles: >
+  piano string violin flute sonata sonatas sonatina quartet quartets trio quintet symphony symphonies concerto
+  concertos grosso major minor flat sharp bars measures theme variation variations prelude preludes fugue fugues
+  etude etudes study mazurka mazurkas waltz waltzes nocturne nocturnes ballade scherzo minuet rondo chorale chorales
+  song songs lieder lied suite suites french english partita opening upbeat with from first second third fourth
+  movement phrase phrases part book books print prints printed only corpus openscore liedercorpus keyboard other
+  orchestral textbooks early choral opus number viennese excerpt example gesange melodies melodie grounds analysis
+  score data sources wolfgang amadeus ludwig johann sebastian franz joseph robert felix fanny frederic johannes
+  peter piotr ilyich george friedrich well tempered clavier moments musicaux impromptu impromptus intermezzo rome
+  when allegro andante adagio presto largo menuetto minuetto section development exposition recapitulation coda main
+  subordinate claudio madrigals aldwell caplin piston kostka burstein straus rothstein temperley schachter
+  cadwallader

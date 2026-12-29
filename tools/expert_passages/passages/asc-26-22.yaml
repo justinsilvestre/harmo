@@ -1,0 +1,81 @@
+id: asc-26-22
+source: Aldwell, Schachter and Cadwallader 2019
+page: '470'
+example: 26-22
+piece: Schubert, "Horch, horch! die Lerch" D. 889
+bars: 34-38
+score:
+  data: sources/When-in-Rome/Corpus/OpenScore-LiederCorpus/Schubert,_Franz/_/Ständchen,_D.889/score.mxl
+bar_note: null
+kinds:
+- altered chord
+- tonicization or modulation
+account: The tonic in first inversion moves over a passing chord toward what should be the tonic again. A diminished
+  seventh chord applied to ii stands there instead; the authors understand it as a chromatic alteration of the tonic
+  seventh, which is why it can take the tonic's place, and it leads to ii.
+moments:
+- at: '35.1'
+  to: '36.1'
+  asks: reading
+  accepts:
+  - reading: I in C
+    stands: chosen
+  - reading: V43 in C
+    stands: also possible
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: by step
+    says: marked as passing, between I6 and the altered tonic
+    page: '470'
+    points_to: '35.1'
+  decorates:
+    reading: I in C
+    how: passing
+- at: '36.1'
+  to: '37.1'
+  asks: reading
+  accepts:
+  - reading: viio7/ii in C
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: unusual progression
+    says: the bass and phrase lead one to expect the tonic here, and this chord replaces it
+    page: '470'
+    points_to: '36.1'
+  - kind: notes make the chord
+    says: with its root raised, the tonic seventh becomes the leading-tone seventh of ii
+    page: '470'
+    points_to: '36.1'
+  - kind: resolution
+    says: it resolves to ii in the next bar
+    page: '470'
+    points_to: '37.1'
+  decorates: null
+- at: '37.1'
+  to: '37.2'
+  asks: reading
+  accepts:
+  - reading: ii in C
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: goal of the applied diminished seventh
+    page: '470'
+    points_to: '36.1'
+  decorates: null
+reconsiders: []
+quote: the diminished seventh chord replaces the expected tonic.
+seen_before: false
+pattern: altered-tonic-in-place-of-tonic
+also_shows: ['passing-chord-inside-one-chord']

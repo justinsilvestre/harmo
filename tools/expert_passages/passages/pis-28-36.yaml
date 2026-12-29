@@ -1,0 +1,61 @@
+id: pis-28-36
+source: Piston 1987, Harmony, 5th ed. (DeVoto)
+page: '449'
+example: 28-36
+piece: Mozart, Symphony no. 40, K. 550, i
+bars: four bars
+score:
+  file: pis-28-36.musicxml
+bar_note: only the fragment the book prints; the upbeat is measure 0; a piano reduction as in the book
+kinds:
+- main and decorating chords
+- nonchord tones
+account: 'The two chords marked with an asterisk are appoggiatura chords. They have some harmonic effect as augmented
+  triads on the sixth degree, but finding a root suits them less than a melodic description: four half-step appoggiaturas
+  to the notes of the dominant seventh.'
+moments:
+- at: '2.2'
+  to: 2.2.5
+  asks: reading
+  accepts:
+  - reading: V65 in g
+    stands: chosen
+  - reading: VI6 in g
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: by step
+    says: four half-step appoggiaturas lead to the notes of the dominant seventh
+    page: '449'
+    points_to: '2.2'
+  decorates:
+    reading: V65 in g
+    how: appoggiatura
+- at: '4.2'
+  to: 4.2.5
+  asks: reading
+  accepts:
+  - reading: V7 in g
+    stands: chosen
+  - reading: VI in g
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: by step
+    says: four half-step appoggiaturas lead to the notes of the dominant seventh
+    page: '449'
+    points_to: '4.2'
+  decorates:
+    reading: V7 in g
+    how: appoggiatura
+reconsiders: []
+quote: a root analysis seems less appropriate than a melodic description
+seen_before: true
+pattern: leaning-chord
+also_shows: []

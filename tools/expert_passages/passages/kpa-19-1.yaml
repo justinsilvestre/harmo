@@ -1,0 +1,89 @@
+id: kpa-19-1
+source: Kostka, Payne and Almén 2023
+page: 313-314
+example: 19-1
+piece: Beethoven, Piano Sonata, op. 14, no. 2, i
+bars: 11-15
+score:
+  corpus: piano-sonatas-beethoven-ludwig-van-op014-no2-1
+bar_note: null
+kinds:
+- change of key
+- common chord
+account: 'Going from G to D, the first chord more closely related to D is A7. The a minor triad before it cannot
+  be the common chord, since it makes no sense in D major. So the A7 is itself the common chord: a secondary dominant
+  in G and the dominant of D.'
+moments:
+- at: '14.1'
+  to: '14.2'
+  asks: reading
+  accepts:
+  - reading: ii6 in G
+    stands: chosen
+  argued_against:
+  - v6 in D
+  stated: words
+  sure: true
+  doubt: The page turns the chord down as one of D without giving a numeral; the figure is supplied.
+  reasons:
+  - kind: fits one key better
+    says: an a minor triad makes no sense in D major, so it belongs to G only
+    page: '313'
+    points_to: '14.1'
+  decorates: null
+- at: '14.2'
+  to: '15.1'
+  asks: reading
+  accepts:
+  - reading: V65/V in G
+    stands: equal
+  - reading: V65 in D
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: in both keys
+    says: the chord is a secondary dominant in the old key and the dominant in the new one
+    page: '313'
+    points_to: '14.2'
+  - kind: dominant of the new key
+    says: it is the first chord more directly related to D than to G
+    page: '313'
+    points_to: '14.2'
+  decorates: null
+- at: '15.1'
+  to: null
+  asks: reading
+  accepts:
+  - reading: I in D
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons: []
+  decorates: null
+- at: '14.2'
+  to: '16.1'
+  asks: key
+  accepts:
+  - reading: D
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: dominant of the new key
+    says: A7 is more directly related to D than to G
+    page: '313'
+    points_to: '14.2'
+  decorates: null
+reconsiders: []
+quote: Instead, the A7 is itself the common chord
+seen_before: true
+test_piece: true
+pattern: applied-dominant-is-the-hinge
+also_shows: []

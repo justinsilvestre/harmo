@@ -1,0 +1,119 @@
+id: cf-6-10
+source: Caplin 1998, Classical Form
+page: 81-82
+example: '6.10'
+piece: Beethoven, Piano Sonata in E-flat, Op. 31 no. 3, ii
+bars: 1-20
+score:
+  file: cf-6-10.musicxml
+bar_note: the file and the book count the same bars; the pickup C at the end of bar 9 opens the middle section
+kinds:
+- unaccompanied melody
+- chord named by its resolution
+- change of key
+account: The unison line of the middle section implies the dominant of F minor, and its repeated C makes one
+  expect that chord. The step up to D-flat surprises. It is the seventh of the home dominant, whose arrival
+  can be placed there only when E-flat has followed.
+moments:
+- at: 9.2.5
+  to: '13.1'
+  asks: reading
+  accepts:
+  - reading: V7/vi in Ab
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: implied note
+    says: in spite of the unison the idea clearly implies this chord
+    page: '81'
+    points_to: '10.1'
+  decorates: null
+- at: '13.1'
+  to: '15.2'
+  asks: reading
+  accepts:
+  - reading: V7/vi in Ab
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: notes make the chord
+    says: the root of this dominant is repeated
+    page: '81'
+    points_to: '13.1'
+  - kind: resolution
+    says: a chord on F is strongly expected
+    page: '81'
+    points_to: '14.1'
+  decorates: null
+- at: '16.1'
+  to: '19.1'
+  asks: reading
+  accepts:
+  - reading: V7 in Ab
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: notes make the chord
+    says: D-flat is the seventh of the home dominant
+    page: '81'
+    points_to: '16.1'
+  - kind: resolution
+    says: the rest of the chord follows as a broken chord
+    page: '81'
+    points_to: '18.2'
+  decorates: null
+- at: '19.1'
+  to: 19.2.5
+  asks: reading
+  accepts:
+  - reading: V in Ab
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: starts or ends the phrase
+    says: the fermata is the literal end of the section, though no progression leads into it, so that it is
+      no half cadence
+    page: '81'
+    points_to: '19.1'
+  decorates: null
+- at: '20.1'
+  to: '20.2'
+  asks: reading
+  accepts:
+  - reading: I in Ab
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: like passage
+    says: the opening idea is back
+    page: '81'
+    points_to: '20.1'
+  decorates: null
+reconsiders:
+- at: '16.1'
+  then: V7 in Ab
+  once: '18.2'
+  because:
+    kind: resolution
+    says: the start of the home dominant is recognized only afterwards
+    page: '81'
+    points_to: '18.2'
+quote: Despite the unison texture, the idea clearly implies V7/VI
+seen_before: true
+pattern: line-steps-onto-seventh-of-new-dominant
+also_shows: []

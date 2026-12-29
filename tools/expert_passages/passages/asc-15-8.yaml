@@ -1,0 +1,81 @@
+id: asc-15-8
+source: Aldwell, Schachter and Cadwallader 2019
+page: '251'
+example: 15-8
+piece: Haydn, String Quartet Op. 77 No. 2, Menuetto
+bars: 1-12
+score:
+  file: asc-15-8.musicxml
+bar_note: The upbeat is measure 0; grace notes are left out; the file ends where the print ends.
+kinds:
+- change of key
+- common chord
+account: The 5-6 motion over the tonic is spread over many bars and sharpened by the chromatic passing
+  tone C sharp. By the time the D minor sixth chord arrives in bar 9 the tonic has lost so much stability
+  that we hear a change of focus and feel the chord as ii6 of C rather than as a chord of F. The best
+  pivot is the F major tonic, which does not touch the change itself, so it is a long-range one.
+moments:
+- at: '5.1'
+  to: '8.3'
+  asks: reading
+  accepts:
+  - reading: I in F
+    stands: chosen
+  - reading: IV in C
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: in both keys
+    says: the old tonic is the best candidate for a pivot, but only at long range
+    page: '251'
+    points_to: '5.1'
+  decorates: null
+- at: '9.2'
+  to: '11.1'
+  asks: reading
+  accepts:
+  - reading: ii6 in C
+    stands: chosen
+  argued_against:
+  - vi6 in F
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: emphasis
+    says: the sixth chord gets extra weight from the chromatic passing tone before it
+    page: '251'
+    points_to: '8.3'
+  - kind: lasts
+    says: the 5-6 motion takes many bars, and the tonic clearly loses its stability
+    page: '251'
+    points_to: '5.1'
+  - kind: goal
+    says: the chord already points to the coming C major
+    page: '251'
+    points_to: '12.1'
+  decorates: null
+- at: '9.2'
+  to: '12.2'
+  asks: key
+  accepts:
+  - reading: C
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: other
+    says: we tend to hear a change of focus when the D minor chord arrives
+    page: '251'
+    points_to: '9.2'
+  decorates: null
+reconsiders: []
+quote: This makes us feel it much more strongly as ii6
+seen_before: true
+pattern: strongest-tonic-is-the-hinge
+also_shows: []

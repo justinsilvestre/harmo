@@ -1,0 +1,43 @@
+id: note-bach-chorale-165
+source: Dmitri Tymoczko, sources/When-in-Rome/Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/165/analysis.txt
+page: null
+example: null
+piece: Bach, Chorale 165 (Riemenschneider)
+bars: '10'
+score:
+  corpus: early-choral-bach-johann-sebastian-chorales-165
+bar_note: the analyst's bar 10 is measure 11 of the file
+kinds:
+- six-four
+- nonchord tones
+account: The bass walks up through B flat and C to the submediant. The analyst takes both as passing notes, since
+  a tonic six-four going to the submediant is found nowhere else in the chorales.
+moments:
+- at: 11.1.75
+  to: '11.2'
+  asks: reading
+  accepts:
+  - reading: I6 in F
+    stands: chosen
+  argued_against:
+  - I64 in F
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: unusual progression
+    says: a tonic six-four moving to the submediant is not found elsewhere
+    page: null
+    points_to: '11.2'
+  - kind: by step
+    says: the two bass notes are passing notes in a row
+    page: null
+    points_to: 11.1.5
+  decorates:
+    reading: I6 in F
+    how: passing
+reconsiders: []
+quote: treating Bb-C as double passing tones since I64-vi is not found elsewhere
+seen_before: true
+pattern: passing-chord-between-different-chords
+also_shows: []

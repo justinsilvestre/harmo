@@ -1,0 +1,71 @@
+id: kpa-22-23
+source: Kostka, Payne and Almén 2023
+page: "393"
+example: "22-23"
+piece: Mozart, Piano Sonata, K. 457, i
+bars: "44-48"
+score:
+  corpus: piano-sonatas-mozart-wolfgang-amadeus-k457-1
+bar_note: null
+kinds:
+- tonicization or modulation
+- altered chord
+- chord named by its resolution
+account: The augmented sixth in bar 44 goes to a secondary dominant, not to V. It could be named as an augmented
+  sixth to the sixth degree, but is better taken as part of a tonicization of f minor, the ii of Eb.
+moments:
+- at: "44.3"
+  to: "45.1"
+  asks: reading
+  accepts:
+  - reading: It6/ii in Eb
+    stands: chosen
+  - reading: It6/6 in Eb
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: '"It6/6" means an augmented sixth that resolves to the sixth degree'
+  reasons:
+  - kind: resolution
+    says: it resolves to a secondary dominant, so it is named in relation to the chord being tonicized
+    page: "393"
+    points_to: "45.1"
+  decorates: null
+- at: "45.1"
+  to: "45.2"
+  asks: reading
+  accepts:
+  - reading: V/ii in Eb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: the numeral is a label
+  reasons:
+  - kind: resolution
+    says: the tonicization of f, which the augmented sixth has begun, continues
+    page: "393"
+    points_to: "46.1"
+  decorates: null
+- at: "46.1"
+  to: "47.1"
+  asks: reading
+  accepts:
+  - reading: ii6 in Eb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: goal
+    says: the chord tonicized
+    page: "393"
+    points_to: "46.1"
+  decorates: null
+reconsiders: []
+quote: it is better understood as part of a tonicization of F minor (ii).
+seen_before: true
+pattern: augmented-sixth-points-to-dominant
+also_shows: []

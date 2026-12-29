@@ -1,0 +1,147 @@
+id: cf-6-5
+source: Caplin 1998, Classical Form
+page: 76-77
+example: '6.5'
+piece: Beethoven, Piano Sonata in G minor, Op. 49 no. 1, ii
+bars: 1-16
+score:
+  file: cf-6-5.musicxml
+bar_note: the pickup is measure 0 of the file; bar numbers are the same
+kinds:
+- main and decorating chords
+- cadence
+account: The middle section looks at first like a long stay on the dominant, which falls on every downbeat.
+  But each of these dominants tends to the tonic after it, so they are subordinate and the tonic is prolonged
+  until the last chord of the section.
+moments:
+- at: '9.1'
+  to: '9.3'
+  asks: reading
+  accepts:
+  - reading: I in G
+    stands: chosen
+  - reading: V65 in G
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: the downbeat dominants strongly tend to the tonics that follow
+    page: '77'
+    points_to: '9.3'
+  - kind: emphasis
+    says: the dominant is on the strong beat, which gives it emphasis but doesn’t make it the main chord
+    page: '77'
+    points_to: '9.1'
+  decorates:
+    reading: I in G
+    how: neighbor
+- at: '9.3'
+  to: '10.1'
+  asks: reading
+  accepts:
+  - reading: I in G
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: it is the goal of the dominant before it
+    page: '77'
+    points_to: 9.1.5
+  decorates: null
+- at: '10.1'
+  to: '10.3'
+  asks: reading
+  accepts:
+  - reading: I in G
+    stands: chosen
+  - reading: V65 in G
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: as in the bar before
+    page: '77'
+    points_to: '10.3'
+  decorates:
+    reading: I in G
+    how: neighbor
+- at: '11.1'
+  to: '11.2'
+  asks: reading
+  accepts:
+  - reading: I in G
+    stands: chosen
+  - reading: V65 in G
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: it goes straight to the tonic
+    page: '77'
+    points_to: '11.2'
+  decorates:
+    reading: I in G
+    how: neighbor
+- at: '11.3'
+  to: 11.3.5
+  asks: reading
+  accepts:
+  - reading: I in G
+    stands: chosen
+  - reading: V65 in G
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: it goes straight to the tonic
+    page: '77'
+    points_to: 11.3.5
+  decorates:
+    reading: I in G
+    how: neighbor
+- at: '12.1'
+  to: '12.2'
+  asks: reading
+  accepts:
+  - reading: V65 in G
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: starts or ends the phrase
+    says: the very last chord of the section is where the dominant arrives
+    page: '77'
+    points_to: '12.1'
+  decorates: null
+reconsiders:
+- at: '9.1'
+  first: V65 in G
+  then: I in G
+  once: '9.3'
+  because:
+    kind: resolution
+    says: the first impression of a stay on the dominant is given up because the dominants are subordinate
+      to the tonics
+    page: '77'
+    points_to: '9.3'
+quote: the dominants are thus subordinate to the tonic, and not vice versa
+seen_before: true
+pattern: strong-beat-dominant-tends-to-tonic
+also_shows: []

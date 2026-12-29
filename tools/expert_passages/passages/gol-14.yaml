@@ -1,0 +1,103 @@
+id: gol-14
+source: Goldenberg 2018
+page: '50'
+example: '14'
+piece: Beethoven, Piano Sonata, op. 57, i
+bars: 21-24
+score:
+  corpus: piano-sonatas-beethoven-ludwig-van-op057-appassionata-1
+bar_note: null
+kinds:
+- change of key
+- enharmonic
+- nonchord tones
+account: 'The transition goes to the relative major without any pivot chord: the last chord in f is V with its leading
+  tone, the very note that is foreign to Ab, and the next is V7 of Ab. The Db anticipated before it makes a momentary
+  diminished seventh that should not count as a pivot. One can, though, hear the E natural as Fb falling to Eb,
+  the motto of the piece.'
+moments:
+- at: '21.1'
+  to: '21.4'
+  asks: reading
+  accepts:
+  - reading: V6 in f
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons: []
+  decorates: null
+- at: '23.1'
+  to: 23.3.5
+  asks: reading
+  accepts:
+  - reading: V6 in f
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: notes of the scale
+    says: its E natural is the one note that separates f from Ab
+    page: '50'
+    points_to: '23.1'
+  decorates: null
+- at: 23.3.5
+  to: '23.4'
+  asks: reading
+  accepts:
+  - reading: V6 in f
+    stands: chosen
+  argued_against:
+  - viio7 in f
+  stated: words
+  sure: false
+  doubt: that the chord is still V is implied; the author only rejects the diminished seventh as pivot
+  reasons:
+  - kind: by step
+    says: the Db is a short anticipation; the diminished seventh it makes is no genuine pivot
+    page: '50'
+    points_to: '23.4'
+  decorates: null
+- at: '23.4'
+  to: '25.1'
+  asks: reading
+  accepts:
+  - reading: V7 in Ab
+    stands: chosen
+  - reading: V7/III in f
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: dominant of the new key
+    says: a widely stretched V7 of III, with Eb in place of E natural
+    page: '50'
+    points_to: '23.4'
+  decorates: null
+- at: '23.4'
+  to: '25.1'
+  asks: key
+  accepts:
+  - reading: Ab
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: dominant of the new key
+    says: the first chord of the new key is its V7
+    page: '50'
+    points_to: '23.4'
+  decorates: null
+reconsiders: []
+quote: it uses none of the multiple potential pivot chords.
+seen_before: true
+test_piece: true
+pattern: new-dominant-without-hinge
+also_shows: []

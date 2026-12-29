@@ -1,0 +1,92 @@
+id: asc-10-20
+source: Aldwell, Schachter and Cadwallader 2019
+page: '173'
+example: 10-20
+piece: Mozart, String Quartet K. 387, III
+bars: 31-34
+score:
+  file: asc-10-20.musicxml
+bar_note: The file holds only the printed fragment, with the book's bar numbers. The upbeat is measure 30, the last
+  bar has only what is printed.
+kinds:
+- main and decorating chords
+- bass and inversion
+account: In G. Over the held bass C the fifth G moves up to A, which turns IV into ii6; that ii6 is then expanded
+  by its own root position before V. The ii6 is an extension of the subdominant that comes from the voice leading,
+  and it breaks up fifths between IV and V.
+moments:
+- at: 32.1.5
+  to: '33.1'
+  asks: reading
+  accepts:
+  - reading: IV in G
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons: []
+  decorates: null
+- at: 33.1.5
+  to: '33.3'
+  asks: reading
+  accepts:
+  - reading: IV in G
+    stands: chosen
+  - reading: ii6 in G
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: by step
+    says: the fifth above the bass moves up to a sixth while the bass stays
+    page: '173'
+    points_to: 33.1.5
+  - kind: other
+    says: the change to ii6 breaks up fifths between the lowest parts that IV-V would make
+    page: '173'
+    points_to: 34.1.5
+  decorates:
+    reading: IV in G
+    how: 5-6 motion over a held bass
+- at: '33.3'
+  to: '34.1'
+  asks: reading
+  accepts:
+  - reading: ii in G
+    stands: chosen
+  - reading: IV in G
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: bass
+    says: the bass goes down to the root, which expands the ii6
+    page: '173'
+    points_to: '33.3'
+  decorates: null
+- at: 34.1.5
+  to: 34.2.5
+  asks: reading
+  accepts:
+  - reading: V in G
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: goal
+    says: the whole subdominant area leads here
+    page: '173'
+    points_to: 34.1.5
+  decorates: null
+reconsiders: []
+quote: a 5-6 progression transforms the IV into a ii6
+seen_before: true
+pattern: five-six-motion
+also_shows: []

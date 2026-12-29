@@ -1,0 +1,105 @@
+id: cad-3-162
+source: 'Caplin 2024, Cadence: A Study of Closure in Tonal Music'
+page: 134-135
+example: 3.162a
+piece: Mozart, Piano Sonata in D, K. 576, iii
+bars: 6-8
+score:
+  corpus: piano-sonatas-mozart-wolfgang-amadeus-k576-3
+bar_note: null
+kinds:
+- six-four
+- cadence
+- change of key
+account: A six-four fills the weak second half of bar 7. One might take it for a passing chord on the way to
+  another chord before the dominant, but it goes on to the dominant itself, so it is the cadential six-four
+  and the tonic of A comes only in the middle of bar 8. The author prints V(6/4 7) for the six-four and the
+  dominant after it.
+moments:
+- at: '7.1'
+  to: '7.2'
+  asks: reading
+  accepts:
+  - reading: IV6 in A
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: it is the chord before the dominant in the cadence in A
+    page: '135'
+    points_to: '7.1'
+  decorates: null
+- at: '7.2'
+  to: '8.1'
+  asks: reading
+  accepts:
+  - reading: I64 in A
+    stands: chosen
+  - reading: V in A
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: it goes on to the dominant proper, as one expects of a cadential six-four
+    page: '134'
+    points_to: '8.1'
+  - kind: strong or weak beat
+    says: its weak place in the bar is unusual and could suggest a passing chord
+    page: '134'
+    points_to: '7.2'
+  decorates: null
+- at: '8.1'
+  to: '8.2'
+  asks: reading
+  accepts:
+  - reading: V7 in A
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: the dominant proper comes before the tonic
+    page: '134'
+    points_to: '8.1'
+  decorates: null
+- at: '8.2'
+  to: 8.2.5
+  asks: reading
+  accepts:
+  - reading: I in A
+    stands: equal
+  - reading: V in D
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: the label gives a perfect cadence in A that becomes a half cadence; that the later chord is V in D
+    is implied by the term
+  reasons:
+  - kind: cadence confirms
+    says: the cadence arrives in the second half of the bar
+    page: '134'
+    points_to: '8.2'
+  decorates: null
+reconsiders:
+- at: '8.2'
+  first: I in A
+  then: V in D
+  once: '9.1'
+  because:
+    kind: old key returns
+    says: the label under the notes turns the cadence into a half cadence of the home key
+    page: '135'
+    points_to: '9.1'
+quote: the appearance of the cadential six-four on a metrically weak position is unusual
+seen_before: false
+pattern: cadential-six-four
+also_shows: ['cadence-heard-back-as-half-cadence']

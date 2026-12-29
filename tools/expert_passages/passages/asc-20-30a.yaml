@@ -1,0 +1,80 @@
+id: asc-20-30a
+source: Aldwell, Schachter and Cadwallader 2019
+page: '358'
+example: 20-30a
+piece: Chopin, Prelude op. 28 no. 14
+bars: 16-19
+score:
+  file: asc-20-30a.musicxml
+bar_note: The file holds the bars printed in the book, numbered as there.
+kinds:
+- six-four
+- cadence
+- incomplete or broken chord
+account: The six-four on B flat in the last cadence ought to resolve to V, but no V sounds. The bass still suggests
+  iv-V-i so clearly that the six-four must be cadential. It stands for the decoration of a V that is left out but
+  strongly implied. The book prints the six-four as V64.
+moments:
+- at: '16.1'
+  to: '16.3'
+  asks: reading
+  accepts:
+  - reading: iv7 in eb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: bass
+    says: the bass makes the progression iv-V-i
+    page: '358'
+    points_to: '16.1'
+  decorates: null
+- at: '16.3'
+  to: '17.1'
+  asks: reading
+  accepts:
+  - reading: i64 in eb
+    stands: chosen
+  - reading: V in eb
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: The book says that the V does not sound but is strongly implied; under the notes it writes V64-53 in brackets.
+  reasons:
+  - kind: bass
+    says: the bass clearly suggests iv-V-i
+    page: '358'
+    points_to: '16.3'
+  - kind: cadential role
+    says: it has the place of the dominant in the final cadence of the piece
+    page: '358'
+    points_to: '17.1'
+  - kind: implied note
+    says: the V it should resolve to is left out but strongly implied
+    page: '358'
+    points_to: '16.3'
+  decorates: null
+- at: '17.1'
+  to: null
+  asks: reading
+  accepts:
+  - reading: i in eb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: bass
+    says: the bass makes the progression iv-V-i
+    page: '358'
+    points_to: '17.1'
+  decorates: null
+reconsiders: []
+quote: the bass progression suggests iv-V-i so unmistakably
+seen_before: false
+pattern: dominant-left-out-after-six-four
+also_shows: []

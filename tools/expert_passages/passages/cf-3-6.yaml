@@ -1,0 +1,139 @@
+id: cf-3-6
+source: Caplin 1998, Classical Form
+page: 38-39, 42
+example: '3.6'
+piece: Haydn, Piano Sonata in B-flat, Hob. XVI:41, ii
+bars: 1-8
+score:
+  file: cf-3-6.musicxml
+bar_note: the pickup is measure 0 of the file; bar numbers are the same
+kinds:
+- incomplete or broken chord
+- sequence
+- main and decorating chords
+account: Neighboring dominants prolong the tonic for four bars. On the downbeat of bar 5 the upper notes D
+  and F stand for the tonic that is expected, but its root never comes; the bass enters with the dominant of
+  the second degree and opens a short sequence.
+moments:
+- at: '2.1'
+  to: '3.1'
+  asks: reading
+  accepts:
+  - reading: I in Bb
+    stands: chosen
+  - reading: V in Bb
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: same chord on both sides
+    says: a neighboring dominant prolongs the tonic
+    page: '42'
+    points_to: '3.1'
+  decorates:
+    reading: I in Bb
+    how: neighbor
+- at: '4.1'
+  to: '5.1'
+  asks: reading
+  accepts:
+  - reading: I in Bb
+    stands: chosen
+  - reading: V in Bb
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: same chord on both sides
+    says: a neighboring dominant prolongs the tonic
+    page: '42'
+    points_to: '5.1'
+  decorates:
+    reading: I in Bb
+    how: neighbor
+- at: '5.1'
+  to: 5.1.25
+  asks: reading
+  accepts:
+  - reading: I in Bb
+    stands: equal
+  - reading: V65/ii in Bb
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: implied note
+    says: the upper notes stand for the tonic, whose root is missing
+    page: '42'
+    points_to: '5.1'
+  - kind: like passage
+    says: in bars 1 and 3 the root came after the downbeat
+    page: '42'
+    points_to: 1.1.5
+  - kind: bass
+    says: the lower line brings another chord
+    page: '42'
+    points_to: 5.1.25
+  decorates: null
+- at: 5.1.25
+  to: '6.1'
+  asks: reading
+  accepts:
+  - reading: V65/ii in Bb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: sequence
+    says: it opens a sequence of descending fifths
+    page: '42'
+    points_to: '6.1'
+  - kind: bass
+    says: the lower line expresses this chord
+    page: '42'
+    points_to: 5.2.75
+  decorates: null
+- at: '7.1'
+  to: '7.2'
+  asks: reading
+  accepts:
+  - reading: ii6 in Bb
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: it begins the half cadence
+    page: '42'
+    points_to: '7.1'
+  decorates: null
+- at: '8.2'
+  to: 8.2.5
+  asks: reading
+  accepts:
+  - reading: V in Bb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadence confirms
+    says: a half cadence closes the theme
+    page: '42'
+    points_to: '8.1'
+  decorates: null
+quote: the two notes in the upper voices (D and F) represent the expected tonic, which would complete the prolongation
+seen_before: true
+pattern: expected-tonic-without-root
+also_shows: ['neighbor-chord-returning']

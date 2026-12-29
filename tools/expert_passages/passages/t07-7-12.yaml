@@ -1,0 +1,64 @@
+id: t07-7-12
+source: Temperley 2007, Music and Probability
+page: "126-127"
+example: "7.12"
+piece: Chopin, Mazurka in C, op. 24 no. 2
+bars: "1-4"
+score:
+  file: t07-7-12.musicxml
+bar_note: only the printed fragment, bars 1-4, written from the printed notes; measures have the same numbers
+kinds:
+- opening key
+account: The four bars only alternate C major and G major chords, and all the notes are in both keys. Each chord
+  takes the downbeat in turn. Beginning on C speaks slightly for C, but ending on G speaks for G just as well. The
+  piece turns out to be in C, but it could as easily have gone on in G.
+moments:
+- at: "1.1"
+  to: end
+  asks: key
+  accepts:
+  - reading: C
+    stands: equal
+  - reading: G
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: in both keys
+    says: the notes and both tonic chords belong to both keys
+    page: "126"
+    points_to: "1.1"
+  - kind: strong or weak beat
+    says: the two chords share the downbeats evenly
+    page: "127"
+    points_to: "2.1"
+  - kind: starts or ends the phrase
+    says: the bars begin on C and end on G
+    page: "127"
+    points_to: "4.3"
+  decorates: null
+- at: "1.1"
+  to: "1.2"
+  asks: reading
+  accepts:
+  - reading: I in C
+    stands: equal
+  - reading: IV in G
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: the author names the keys and chords but not the numerals
+  reasons:
+  - kind: in both keys
+    says: the chord is in both keys
+    page: "126"
+    points_to: "1.1"
+  decorates: null
+reconsiders: []
+quote: one might just as well say that ending on a G major chord favors that key
+seen_before: false
+pattern: two-chords-rock-between-two-keys
+also_shows: []

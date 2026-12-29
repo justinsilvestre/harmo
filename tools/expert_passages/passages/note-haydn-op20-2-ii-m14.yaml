@@ -1,0 +1,46 @@
+id: note-haydn-op20-2-ii-m14
+source: Néstor Nápoles López, sources/AugmentedNet/rawdata/haydn_op20_harm/op20/2/ii/op20n2-02.hrm
+page: null
+example: null
+piece: Haydn, String Quartet op. 20 no. 2, ii
+bars: 14-20
+score:
+  corpus: quartets-haydn-franz-joseph-op20-no2-2
+bar_note: null
+kinds:
+- tonicization or modulation
+- chord named by its resolution
+account: The diminished seventh of bar 14 leads toward B flat. At first B flat would be the dominant of the relative
+  major; what follows shows it to be the subdominant of F minor.
+moments:
+- at: '14.1'
+  to: '15.1'
+  asks: reading
+  accepts:
+  - reading: viio7/iv in f
+    stands: chosen
+  argued_against:
+  - viio7/V in Eb
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: B flat turns out to be the subdominant of F minor
+    page: null
+    points_to: '17.3'
+  decorates: null
+reconsiders:
+- at: '14.1'
+  first: viio7/V in Eb
+  then: viio7/iv in f
+  once: '17.3'
+  because:
+    kind: resolution
+    says: what follows shows B flat as the subdominant of F minor
+    page: null
+quote: further evidence shows that Bb appears as the subdominant of F minor
+seen_before: true
+test_piece: true
+pattern: later-goal-renames-chord
+also_shows: []

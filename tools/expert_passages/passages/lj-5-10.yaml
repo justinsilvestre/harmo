@@ -1,0 +1,114 @@
+id: lj-5-10
+source: Lerdahl and Jackendoff 1983, A Generative Theory of Tonal Music
+page: 118-121, 164-165
+example: 5.10-5.14
+piece: Mozart, Piano Sonata in A, K. 331, i
+bars: 1-4
+score:
+  corpus: piano-sonatas-mozart-wolfgang-amadeus-k331-1
+bar_note: measures have the same numbers
+kinds:
+- main and decorating chords
+- cadence
+account: Measured by stability alone, every root-position tonic chord would count alike, which is absurd. The
+  tonic chord in bar 2 is only a neighbor inside a dominant six-chord, and the so-called vi7 of bar 3 is hardly
+  a chord at all. The first tonic goes on by a lower-neighbor motion through bars 2-3 into bar 4; only there
+  does the music really move, by a ii6 preparing the dominant.
+moments:
+- at: 2.1.75
+  to: '2.2'
+  asks: reading
+  accepts:
+  - reading: V6 in A
+    stands: chosen
+  argued_against:
+  - I in A
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: by step
+    says: the notes only touch their upper neighbors and return
+    page: '119'
+    points_to: 2.1.75
+  - kind: strong or weak beat
+    says: the chord stands in a weak place and not at the edge of a group
+    page: '119'
+    points_to: 2.1.75
+  decorates:
+    reading: V6 in A
+    how: neighbor
+- at: '3.1'
+  to: 3.2.5
+  asks: reading
+  accepts:
+  - reading: vi7 in A
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: false
+  doubt: 'The author puts the label in quotation marks: hardly a chord in a normal sense, named for convenience
+    (p. 120).'
+  reasons:
+  - kind: by step
+    says: with this chord the bass moves by step from bar to bar
+    page: '165'
+    points_to: '3.1'
+  - kind: strong or weak beat
+    says: it is on the strong beat, so that the harmony changes with the bar
+    page: '165'
+    points_to: '3.1'
+  decorates: null
+- at: '4.1'
+  to: '4.2'
+  asks: reading
+  accepts:
+  - reading: I in A
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: same chord on both sides
+    says: the opening tonic is prolonged through lower neighbors into bar 4
+    page: '121'
+    points_to: '2.1'
+  decorates: null
+- at: '4.2'
+  to: 4.2.5
+  asks: reading
+  accepts:
+  - reading: ii6 in A
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: the chord prepares the cadential dominant and is the first real move of the harmony
+    page: '121'
+    points_to: '4.2'
+  decorates: null
+- at: 4.3.5
+  to: '5.1'
+  asks: reading
+  accepts:
+  - reading: V in A
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: starts or ends the phrase
+    says: it is the goal of the phrase and heard as cadential because it ends a large group
+    page: '119'
+    points_to: 4.3.5
+  decorates: null
+reconsiders: []
+quote: the one in measure 2 is scarcely a chord at all, but a neighboring motion
+seen_before: true
+pattern: tonic-inside-a-dominant
+also_shows: []

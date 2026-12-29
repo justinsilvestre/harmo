@@ -1,0 +1,646 @@
+- id: passing-chord-inside-one-chord
+  name: Passing chord between two positions of one chord
+  says: A chord stands on a bass note that steps between two positions of the same chord. Because the bass only passes and
+    the same harmony stands on both sides, the chord joins them and is no tonic, goal or progression of its own, even when
+    it is stressed.
+- id: chord-under-passing-melody-note
+  name: Chord that only supports a passing melody note
+  says: A note of the melody passes by step while a harmony goes on, and the bass gives it a chord that makes it consonant.
+    That chord has the name of a harmony but not its function; the harmony before it continues.
+- id: parallel-chords-as-a-line
+  name: Row of parallel chords heard as a line
+  says: Chords of one shape move in parallel by step. They are a thickened melodic line, so the single chords have no function
+    of their own; only the first and the last of the row, or none, count as harmony. A fast tempo strengthens this.
+- id: one-seventh-chord-sliding
+  name: Seventh chord that slides up as a line
+  says: One dominant-seventh shape moves by half steps up the chromatic scale. Its seventh goes against its natural resolution,
+    so the chords are neither augmented sixths nor dominants of a sequence of keys, but one sound moved along a line.
+- id: passing-chord-between-different-chords
+  name: Passing chord between two different chords
+  says: A chord on a stepwise, often chromatic, bass note fills the way from one chord to a different one. It is named by
+    that motion and not by its usual function, and the chords on either side make the progression.
+- id: neighbor-chord-returning
+  name: Neighbor chord between two appearances of the same chord
+  says: Upper voices or the bass step away from a chord and come back to it. The chord made on the way does not prepare what
+    its name would lead one to expect, such as a dominant, so the surrounding chord is prolonged.
+- id: which-interleaved-chord-frames
+  name: Of two interleaved chords the more stable one is the frame
+  says: Tonic and subdominant alternate before a dominant, so that either could be taken as passing inside the motion of the
+    other. The tonic is more stable and the real cadence comes only later, so the subdominant and the early dominant lie between
+    tonics.
+- id: weak-dominants-prolong-tonic
+  name: Weak inverted dominants beside a strong one at the goal
+  says: Dominants inside a phrase, mostly inverted, are light when compared with the root-position dominant at its goal. So
+    one tonic lasts through them, and only the strong dominant makes a step in the progression.
+- id: inverted-dominants-around-tonic-notes
+  name: Inverted dominants over passing and neighboring bass notes
+  says: The bass moves by step between or around notes of the tonic chord, and each of these moving notes carries an inverted
+    dominant seventh or leading-tone chord. As the bass notes are only passing tones and neighbors, the chords on them prolong
+    the tonic.
+- id: tonic-inside-a-dominant
+  name: Tonic chord inside a lasting dominant
+  says: Once a dominant has been set up as the chord that governs or as the goal, tonic chords come between its appearances.
+    They are neighbors or details inside the dominant, although a tonic is more stable in itself.
+- id: opening-dominant-outranks-tonic
+  name: Opening dominant that rules until the tonic arrives in its register
+  says: A piece opens on an inverted dominant, and a tonic chord follows soon. The opening bass note is answered in its own
+    register only much later, so the early tonic is heard inside a dominant that lasts.
+- id: strong-beat-dominant-tends-to-tonic
+  name: Dominants on every downbeat that still depend on the tonic
+  says: A dominant falls on each downbeat, so the passage looks like a long dominant. But every one of them resolves to the
+    tonic after it, so the tonic is prolonged although it stands on the weaker beats.
+- id: alternating-chords-roles-turn
+  name: Alternating chords whose roles turn round with the rhythm
+  says: Tonic and dominant alternate, and the one that is short or on weak beats decorates the other. When the pattern of
+    lengths or strong beats changes, the roles turn round.
+- id: inversion-governs-root-leap
+  name: An inversion governs although the root follows in the bass
+  says: A chord begins in inversion, with a bass that moves by step, and the bass then leaps to the root of the same chord.
+    The stepwise line keeps the inverted form as the main one, so the late root does not turn the close into a root-position
+    progression or a full cadence.
+- id: subdominant-with-added-tone
+  name: Subdominant with an added sixth, not a supertonic seventh
+  says: The notes make a seventh chord on the second degree or a like dissonant chord, but the bass is the fourth degree and
+    the chord does not go on to the dominant, or its supposed seventh does not resolve. The extra note is a passing, neighboring
+    or added tone over the subdominant.
+- id: stronger-bass-note-is-root
+  name: The more strongly sounded note is taken as the root
+  says: The notes allow two roots. One of them is in the bass and sounds much more strongly, while the other is held over
+    like a suspension, so the first is taken as the root.
+- id: apparent-seventh-by-stable-tone
+  name: Apparent seventh chord told by which note is stable
+  says: The notes make an inverted seventh chord, but the note that would be the dissonant seventh is the stable one and another
+    note is the one that moves. So the chord is the plain triad with a moving tone added.
+- id: upper-voices-over-still-bass
+  name: Upper voices move and return over a still bass
+  says: The bass stays while upper voices step to neighboring or passing notes, which makes a six-four or another apparent
+    chord. As the bass and the harmony around it do not change, the held chord goes on.
+- id: embellishing-chord-with-common-tone
+  name: Chromatic chord that embellishes by a common tone
+  says: A diminished seventh, augmented sixth or dominant-seventh sound shares a note with the stable chord that it goes to,
+    usually the tonic, and its other notes move by step into it. It lacks the function its sound suggests and only decorates
+    that chord.
+- id: diminished-seventh-into-dominant-seventh
+  name: Diminished seventh with one note that steps to the dominant's root
+  says: 'One note of a diminished seventh resolves to the root of the dominant seventh and the rest stays. The harmony does
+    not really change: it is the dominant seventh all along, however long the diminished seventh lasts.'
+- id: old-chord-held-over-new-bass
+  name: Whole chord suspended over the new bass
+  says: The notes of the dominant are held or struck again when the bass or the strong beat of the tonic has arrived. They
+    behave like suspensions that still have to resolve, so the tonic begins with the beat and this is neither a dominant nor
+    a pedal.
+- id: leaning-chord
+  name: Chord that leans on the next one
+  says: A chord on a strong beat catches the ear, but all its foreign notes step into the chord after it, like an appoggiatura
+    made of several notes. The chord that it resolves to is the working harmony.
+- id: accented-six-four-away-from-cadence
+  name: Accented six-four that resolves over the same bass away from a cadence
+  says: On a strong beat the sixth and fourth above the bass are suspended or leaning notes, and they step down to the fifth
+    and third over the same bass. The chord on that bass note is the real one, though no dominant or cadence is involved.
+- id: sixth-moves-to-fifth
+  name: Sixth above the bass that is only a moving note
+  says: A sixth sounds above the bass as a suspension, neighbor, passing or leaning note beside the fifth. The notes spell
+    a sixth chord on another degree, but the harmony is that of the bass note throughout.
+- id: sixth-in-dominant-at-cadence
+  name: Dominant with a sixth in place of its fifth
+  says: Over the bass of a dominant a sixth takes the place of the fifth, which makes the notes of a chord on the third degree.
+    The chord does the work of a dominant before the tonic, so it is one.
+- id: lone-low-note-is-tonic-root
+  name: Lone low note at the start heard as the root of the tonic
+  says: The piece begins with one low note alone, which is heard as the root of a tonic chord with its fifth implied. When
+    a sixth follows in place of that fifth, the chord is still the tonic.
+- id: five-six-motion
+  name: The fifth of a chord moves up to the sixth
+  says: Over a chord the fifth moves to the sixth, sometimes with a leap of the bass to the new root. The new chord grows
+    out of the first one by voice leading, giving it a push onward or breaking up parallels, and is less than an independent
+    step.
+- id: bass-spreads-to-fifth-or-third
+  name: The bass goes to the fifth or third of a chord and back
+  says: The bass leaps from the root of a chord to its fifth or third, which gets a chord of its own, and returns. The leap
+    only spreads out the main chord, so the second chord is no step in the progression.
+- id: fifth-chord-belongs-to-chord-before
+  name: Chord a fifth above that belongs to the chord before it
+  says: A chord on the upper fifth of the one before it, often its dominant, does not lead to the chord that follows. It grows
+    out of the chord before it, so the progression goes from that chord to the one after.
+- id: suspension-chord-named-by-resolution
+  name: Chord named by the note to which a suspension resolves
+  says: A note is held over into a new chord and seems to give it another name, or a note that is merely ornamented hides
+    the chord tone. The chord is named with the note of resolution; a held note that belongs to the chord is told apart by
+    this test.
+- id: suspensions-over-parallel-sixth-chords
+  name: Suspensions over a line of sixth chords
+  says: Sixth chords move down in parallel while an upper voice arrives late each time. The seventh chords or six-fours that
+    this makes are only delays, so each chord is the sixth chord of the line.
+- id: dominant-left-out-after-six-four
+  name: Dominant that never sounds after a cadential six-four
+  says: A six-four at the last cadence goes to the tonic without a dominant. The bass suggests the usual cadence so clearly
+    that the six-four stands for the decoration of a dominant that is left out.
+- id: resolution-comes-after-chord-has-gone
+  name: Chord that never sounds because its suspension resolves too late
+  says: A suspended note resolves only when the bass or the harmony has moved on. The chord that it would have completed is
+    never heard whole, but it is understood as the harmony of that place.
+- id: resolution-moved-to-bass
+  name: Dissonance resolved in the bass
+  says: The seventh of a dominant does not resolve in the voice that has it; the note of resolution comes in the bass. That
+    explains why the next chord stands in inversion.
+- id: passing-seventh-in-expanded-chord
+  name: Seventh that passes while its chord is expanded
+  says: A chord goes on from the beat before, now with a seventh above it. The seventh is a passing tone inside the same expanded
+    chord, even though the chord stands at the cadence.
+- id: held-seventh-is-a-member
+  name: Seventh that counts because it lasts
+  says: A seventh is reached like a passing tone. Because it is long or held over into the next chord, it is taken as part
+    of the chord.
+- id: ninth-falls-to-root-within-chord
+  name: Ninth of a dominant that falls to the root before the chord resolves
+  says: A minor ninth above a dominant steps down to the root while the dominant still sounds. That is how ninths usually
+    behave, so it can be named as part of the chord, though it may also be called a nonchord tone.
+- id: seventh-that-does-not-resolve-is-none
+  name: Supposed seventh that does not behave as one
+  says: A note would be the seventh of the chord on the lowest note, but it does not go down by step as a seventh does. So
+    the notes are taken as another chord, with one foreign or held note.
+- id: anticipation
+  name: Note that belongs to the next chord
+  says: A note near the end of a beat does not fit the chord under or above it, or changes its name, but it belongs to the
+    chord that follows. Taken as arriving early, it leaves the present chord as it was.
+- id: leap-speaks-for-chord
+  name: Note not left or reached by step, so a chord of its own
+  says: Some notes could be passed over as decoration. But a voice leaps through them, or a note among them can't be explained
+    as a neighbor or passing tone, so they are kept as a chord.
+- id: decoration-and-chord-at-once
+  name: Weak-beat notes that are decoration and chord at once
+  says: A few notes on a weak beat go by step to and from the chord around them, which speaks for decoration, but together
+    they make a known chord. The two sides are in balance, so both are heard.
+- id: accented-melody-notes-foreign
+  name: Take the figuration away to find the chord
+  says: The melody or an inner line puts neighbors, passing tones or leaning notes on beats, even long and strong ones. They
+    go on by step to notes of the chord, so the harmony underneath is simpler and slower than the notes on the beats suggest.
+- id: hands-out-of-step
+  name: Two hands that play the same harmony at different times
+  says: One part falls behind the other by a fixed or growing amount, so that chords clash. Moved together they fit almost
+    without nonchord tones, so the clashes come from the shift and are not to be explained as decoration.
+- id: held-note-not-counted
+  name: Held note left out of the changing chords
+  says: A note is held or repeated in one voice while the other voices make a clear progression. To count it into each chord
+    would hide the progression or give sevenths that do not behave as sevenths, so it is left out as a pedal.
+- id: tonic-over-dominant-pedal
+  name: Tonic above a held dominant, both kept
+  says: The bass holds the dominant under a phrase whose melody aims at the tonic and needs it. The tonic is the harmony on
+    the surface and the dominant goes on beneath, so both are named.
+- id: chords-over-tonic-pedal
+  name: Chords above a held tonic near a close
+  says: Around a cadence the upper voices make a progression, with a leading-tone chord, over the held tonic. The chords can
+    be named without the bass, and the held tonic can also be taken to stand for the whole.
+- id: subdominant-over-dominant-pedal
+  name: Subdominant harmony over a dominant bass
+  says: Over the dominant in the bass the notes could make one large dominant ninth or thirteenth, but the leading tone is
+    missing. Without it the upper notes are heard as a chord that prepares the dominant, above a pedal.
+- id: real-bass-of-broken-chords
+  name: The real bass of an accompaniment in broken chords
+  says: The left hand breaks the chords, so that several of its notes are the lowest at their moment. Only the lowest notes
+    at the points of weight make the bass line; the others are an inner voice and give no inversions.
+- id: low-melody-is-not-the-bass
+  name: A low melody or doubling is not the bass
+  says: The lowest notes belong to a melody, or only double one, and so do not carry the harmony. They make no inversions;
+    the bass has to be understood from earlier bars, from the other parts or from a like passage.
+- id: bass-note-goes-on-in-mind
+  name: Bass note that goes on in the mind
+  says: A low bass note is left while the harmony is broken upward or the line climbs away. It is still imagined under what
+    follows, so the chord keeps the position that this note gives it.
+- id: inner-part-below-bass-part
+  name: Inner part that goes below the bass part
+  says: An inner instrument crosses below the bass instrument, so its note is the lowest one sounding. The position of the
+    chord is told by that note and not by the part that looks like the bass.
+- id: last-bass-note-gives-root
+  name: Two notes that get their root from the last bass note
+  says: Two notes above could be the tonic. The last note of the bass lies a third below them and decides that they are the
+    upper part of a chord on another degree.
+- id: diminished-triad-for-dominant-seventh
+  name: Leading-tone triad that stands for a dominant seventh
+  says: With only three parts, or because a voice has to resolve, a diminished triad stands where a dominant seventh belongs.
+    The missing root is understood from the dominant around it or from the function, so the chord counts as an inverted dominant
+    seventh.
+- id: leading-tone-seventh-as-dominant
+  name: Leading-tone seventh in the place of the dominant
+  says: A diminished seventh chord stands where a familiar progression would have a dominant seventh, or an applied one. It
+    does the same work there, so its place and its goal explain it even where it looks unrelated.
+- id: missing-note-in-next-bar
+  name: Missing chord note supplied by the next bar
+  says: Only part of a chord sounds, so that its name is open. The note that would complete it comes in the next bar and shows
+    which chord was meant.
+- id: expected-tonic-without-root
+  name: Expected tonic of which the root is missing
+  says: After a dominant the tonic is expected, and notes of it sound, but not its root. The expectation is enough for the
+    tonic to be heard.
+- id: harmony-implied-by-thin-texture
+  name: Harmony implied by one or two lines
+  says: A line alone or two voices do not fix the chords. The listener chooses roots that make a usual progression with their
+    neighbors, change on strong beats, and leave weak or stepwise notes as decoration; other choices remain possible.
+- id: line-steps-onto-seventh-of-new-dominant
+  name: Unison line whose surprising step turns out to be a seventh
+  says: A line in unison implies the dominant of one degree and makes one expect that degree. It steps up instead, and only
+    the notes after that step show it to be the seventh of the home dominant.
+- id: lone-upbeat-then-borrowed-chord
+  name: Tonic given only by a lone upbeat before a borrowed diminished seventh
+  says: An unaccompanied upbeat stands for the tonic, but the first full chord is a diminished seventh taken from the minor.
+    Its unprepared seventh is afterwards understood as the upper neighbor of the fifth degree.
+- id: slow-upbeat-is-dominant
+  name: Lone upbeat heard as a dominant in a slow tempo
+  says: One note alone comes before the first downbeat. The tempo is slow enough for a chord of its own to be felt there,
+    a dominant going to the tonic on the beat.
+- id: cadential-six-four
+  name: Six-four that delays the dominant
+  says: A six-four has the notes of the tonic, but its sixth and fourth step down over the dominant bass and the dominant
+    follows. So it belongs to the dominant, unlike a six-four that is passing or comes from breaking the tonic chord; its
+    usual place is a strong beat.
+- id: cadential-six-four-interrupted
+  name: Chord put between a cadential six-four and its dominant
+  says: After a cadential six-four another chord comes before the dominant. Because the six-four or its resolution returns
+    over the same bass, the chord between is a neighbor inside one long dominant.
+- id: expected-cadential-six-four-gives-way
+  name: Six-four that sounds cadential but turns out otherwise
+  says: What comes before a six-four, and its strong place, make it sound like the start of a cadence. When no dominant follows,
+    it is heard afterwards as passing or as a tonic within a longer motion.
+- id: climax-six-four-turns-tonic-by-sequence
+  name: Six-four that turns from dominant to tonic because a sequence follows
+  says: A six-four is prepared strongly as a dominant, and a chord on the dominant even follows. But that chord is only a
+    link of a falling sequence, which spreads out the tonic, so the six-four is heard again as tonic, with both claims nearly
+    equal.
+- id: six-four-after-the-dominant-is-tonic
+  name: Six-four after the dominant that is a real tonic
+  says: A tonic six-four comes after the dominant of a cadence and not before it. It stands for the tonic itself, with its
+    root arriving late or only implied, and is no delay of a dominant.
+- id: theme-returns-over-cadence
+  name: Theme that returns in the middle of a cadence
+  says: The main melody comes back over a cadential six-four, after a strong subdominant. The harmony is still on its way
+    to the cadence, so the return of the melody is not the return of the tonic, and the tonic comes later inside the phrase.
+- id: brief-applied-dominant-key-stays
+  name: Applied dominant without a change of key
+  says: A chromatic note makes a chord the dominant of another degree, which follows, so that degree is a tonic for a moment.
+    The turn is short, has no cadence of its own, and the notes or the cadence of the old key come back, so the key stays.
+- id: seventh-degree-in-minor-leads-to-third
+  name: Triad on the lowered seventh degree as dominant of the third
+  says: In minor the major triad on the seventh degree goes to the chord on the third degree, which sounds like the relative
+    major for a moment. So the first is the dominant of the second, while the minor key goes on.
+- id: old-dominant-disproves-new-key
+  name: The dominant of the old key shows that the key never changed
+  says: A change of key seems on its way. Then the music goes to the dominant of the old key, which is taken as proof that
+    the old key held all the time.
+- id: other-degree-cadence-home-key-holds
+  name: Cadence on another degree while the home key holds
+  says: A phrase ends on another degree with a cadence or a cadence-like close, which could be written as a new key. The home
+    key is still in the ear, since the visit is short beside what surrounds it, so it is a longer tonicization.
+- id: key-goes-on-until-strong-evidence
+  name: The key in which the phrase began goes on
+  says: A bar or a few chords, taken alone, would make a usual progression in another key. The key in which the music began
+    is kept, because a key lasts until there is strong evidence against it.
+- id: melody-overrides-held-key
+  name: The course of the melody outweighs the key heard before
+  says: One is inclined to go on hearing the key of the last phrase. The new bar makes sense in another key too, and the wider
+    course of the melody speaks for that one.
+- id: third-degree-suggests-relative-major
+  name: Chord on the third degree that suggests its own key by one note
+  says: Early in a minor piece comes the major chord on the third degree, with no dominant before it. It holds the natural
+    seventh degree, foreign to the main form of the minor scale, and this alone makes it sound like a tonic for a moment.
+- id: chords-grouped-around-a-degree
+  name: Group of chords that belongs to one degree
+  says: A chord could be named directly in the main key or as a nearer relation. It stands in a group of chords that all lead
+    to one other degree, so it is named by its place in the small progression around that degree.
+- id: chord-named-by-nearest-neighbors
+  name: Chord related to the chords on either side and not to the main key
+  says: A chord is a remote altered degree of the main key, but close to the chord before it and, in another way, to the chord
+    after it. It is named by these two near relations.
+- id: neapolitan-as-brief-key
+  name: The lowered second degree as a key for a moment
+  says: The chord on the lowered second degree gets its own dominant or other chords of its key and sounds like a tonic. The
+    larger progression still takes it as the lowered second degree on its way to the dominant or tonic of the main key.
+- id: tonicization-or-modulation-both-right
+  name: Tonicization and change of key are both defensible
+  says: A passage has some signs of a new key, such as steady accidentals, a cadence or time spent there, but not enough to
+    force the change. Writing the new key and keeping the old one are both right.
+- id: root-position-chords-grouped-two-ways
+  name: Row of root-position chords that can be grouped in several ways
+  says: All chords are in root position, so none is weaker than the others by its bass. The same chords make a cadence in
+    a nearby key or a stay in the home key, according to how they are grouped, and it is hard to decide.
+- id: old-key-would-be-forced
+  name: New key because the old one would need a forced explanation
+  says: A chord can be explained in the old key only as a function several steps removed, or by an unlikely use of a sensitive
+    note. In another key it is plain, so the other key is taken, even without a clear dominant.
+- id: doubled-third-rules-out-dominant
+  name: Doubled third shows that the chord is no dominant
+  says: A major chord could be the dominant of the key so far. Its third is doubled, which would not be done with a leading
+    tone, so the chord belongs to another key.
+- id: theme-return-makes-key
+  name: Return of the theme gives its first chord the role of tonic
+  says: Whether a chord is a new tonic can't be decided from the chords, or they even speak for another key. The return of
+    the main theme at this point decides that it is a tonic.
+- id: stressed-bass-note-makes-key
+  name: Stress on a note in the bass makes it a key
+  says: A bar could stay in the key with one degree tonicized. The bass stresses the note of that degree strongly, so the
+    key is felt to move there and then turn back.
+- id: root-position-decides-tonic
+  name: The chord in root position is the tonic of the pair
+  says: Two chords could be tonic and dominant of one key or subdominant and tonic of another. The chord in root position
+    is taken as tonic because its rival is inverted, and the key found in this way then rules the phrase.
+- id: applied-dominant-that-goes-elsewhere
+  name: Chord like an applied dominant that does not go to its goal
+  says: A major or seventh chord has the form of a dominant of some degree, but goes to another chord. So it is an altered
+    or borrowed chord of the key, or its expected resolution is given up.
+- id: altered-fourth-degree-inside-progression
+  name: Altered fourth-degree chord on the way to the dominant
+  says: The raised fourth degree in the bass replaces the natural one and leads up to the dominant. The chord on it can be
+    called applied to the dominant, but within a broader progression it is mainly heard as the altered fourth-degree chord
+    of the key.
+- id: altered-tonic-in-place-of-tonic
+  name: Diminished seventh that stands where the tonic should return
+  says: A tonic moves over a passing chord toward its return. A diminished seventh applied to the next degree stands there,
+    and it can take that place because it is the tonic seventh chord with altered notes.
+- id: opening-away-from-the-tonic
+  name: Beginning on another chord than the tonic
+  says: The first chords make a clear progression that points to another key, or start on a degree other than the first. The
+    key that rules the piece shows itself soon after, so the opening chords are named by their relation to that key.
+- id: tonic-turned-into-dominant
+  name: The expected tonic comes as a dominant of something else
+  says: A dominant promises its tonic, but the tonic chord arrives with a lowered seventh, or as a chord that does the same
+    work. The close is avoided and the music is driven on to the fourth degree or back to the old key.
+- id: deceptive-progression-without-cadence
+  name: Deceptive progression that is no cadence
+  says: A dominant goes to the sixth degree in the middle of a phrase. As the phrase is heading for a later goal, this is
+    a deceptive progression but not a deceptive cadence.
+- id: close-evaded-by-subdominant
+  name: Promised close that goes to an inverted subdominant
+  says: A final close is prepared, but the dominant goes to the subdominant in first inversion in place of the tonic. A leaning
+    note above it makes the turn stronger.
+- id: inverted-dominant-carried-by-main-melody
+  name: Dominant that is already there because the melody has the leading tone
+  says: The dominant goes to the sixth degree, which stands for the tonic. The dominant is back at once, on the last beat
+    and inverted, because the leading tone belongs to the main melody, and a held bass then keeps it.
+- id: applied-chord-inside-deceptive-progression
+  name: Applied chord inside a deceptive progression
+  says: A leading-tone chord or dominant of the sixth degree comes between the dominant, or its six-four, and the sixth degree.
+    It takes the place of the resolution or passes to it, strengthens the deceptive progression, and changes neither its outline
+    nor the key.
+- id: final-chord-is-a-dominant
+  name: Last chord that is no tonic
+  says: The piece or strophe ends on a major chord or a dominant seventh that could be taken for a close. The keys heard just
+    before make it a dominant, as in a half cadence, so the end stays open or allows both hearings.
+- id: ends-on-unresolved-seventh
+  name: Ending on a dissonant dominant seventh
+  says: A song ends on a dominant seventh that does not resolve. The ending can be understood as a Phrygian half cadence changed
+    by its voice leading, and the start of the next song as an implied, irregular resolution.
+- id: common-chord-before-first-signal
+  name: Common chord just before the first chord of the new key
+  says: Some chord, mostly a dominant or its preparation, is the first that is at home only in the new key and gives the signal.
+    The chord just before it has a plain place in both keys, often as a preparation of the dominant in the new one, and is
+    taken afterwards as the turning point.
+- id: applied-dominant-is-the-hinge
+  name: Applied dominant that is itself the common chord
+  says: 'The chord before the new dominant makes no sense in the new key, so it can''t be the common chord. The new dominant
+    itself is: an applied dominant in the old key and the plain dominant in the new.'
+- id: strongest-tonic-is-the-hinge
+  name: The strongly felt old tonic is the hinge
+  says: Several chords before a change of key belong to both keys. The hinge is the old tonic, because it has the emphasis,
+    and not the weaker chord that grows from it by a moving fifth just before the new dominant.
+- id: altered-chord-as-hinge
+  name: Chord altered in one key and plain in the other
+  says: Two keys, often distant, share few plain chords. The hinge is a chord that is altered, borrowed or a dominant in one
+    key and an ordinary degree in the other, and what follows treats it in the second sense.
+- id: dominant-becomes-sixth-degree
+  name: Dominant that becomes the sixth degree a half step lower
+  says: The major dominant of a minor key is at the same time the sixth degree of the minor key a half step below. This one
+    chord joins two very distant keys.
+- id: cadence-heard-back-as-half-cadence
+  name: Cadence in the dominant heard afterwards as a half cadence
+  says: A phrase makes a real cadence in the key of the dominant. The music then goes straight on in the home key, often with
+    the opening idea or an added seventh, and the chord of arrival is heard again as the dominant of the home key.
+- id: full-progression-sets-key
+  name: A complete progression sets a key
+  says: Subdominant, dominant and tonic follow one another in a new key, once or as an answer to the like progression in the
+    old key. The complete round is enough to establish the key.
+- id: cadence-settles-doubtful-key
+  name: Only the cadence settles the key
+  says: For some bars the notes fit two keys, or a new accidental may still be mere decoration. The cadence, and the line
+    that leads into it, decides which key it was or that the key has changed.
+- id: cadence-degrees-of-melody-give-key
+  name: Last two melody notes at a cadence tell the key
+  says: The melody has no accidental and fits two keys. At the cadence its last step must be from the second degree to the
+    first, since strong cadences do not normally carry the sixth and fifth degrees, and this gives the key.
+- id: new-section-starts-in-new-key
+  name: New phrase that simply begins in a new key
+  says: One phrase ends and the next begins in another key, set off by the cadence or by contrast in rhythm and texture. A
+    chord could be called common to both keys, but the break makes one hear a fresh start and no transition.
+- id: new-dominant-without-hinge
+  name: Dominant of the relative major straight after the dominant of the minor key
+  says: A minor key stops on its dominant. The leading tone is lowered, or the next chord simply lacks it, and the dominant
+    of the relative major follows by step without a common chord.
+- id: possible-common-chord-not-heard
+  name: Common chord that exists on paper but is not heard
+  says: One chord could be explained in both keys, as an altered chord in the old and the dominant in the new. The new dominant
+    is perceived so much more strongly that the change is heard as a shift.
+- id: single-note-links-two-keys
+  name: A single note links two keys
+  says: One note is left alone or repeated between two passages in different keys. It has one place in the old chord or scale
+    and another in the new, and this change of meaning takes the place of a common chord.
+- id: foreign-single-note-as-ambiguous-link
+  name: Lone link note that is foreign to the chord just heard
+  says: A note alone comes after a tonic to which it does not belong, so its sense is open, perhaps as a leading tone to another
+    degree. The next chord takes it up in another spelling and makes a sudden, distant change of key possible.
+- id: held-bass-changes-its-role
+  name: Held bass note that changes its role
+  says: The bass holds a note while the chord above it changes to a dominant of the new key. The note becomes another member
+    of that dominant, such as its third or seventh, and this carries the change of key.
+- id: foreign-notes-move-the-key
+  name: Notes foreign to the old key bring the new one
+  says: One line, or a few plain chords, holds only notes of the key so far, and that key is kept. When notes come that it
+    lacks and another key has, the hearing moves there; when they are cancelled, it moves back.
+- id: opening-fits-two-keys
+  name: Opening that fits two keys
+  says: The first notes belong to two keys, often a major key and its relative minor. The chord notes that they contain, the
+    first and held notes and the next chords tip the balance, and a later chord can turn it again.
+- id: whole-tonic-chord-among-notes-decides
+  name: Of two keys, the one of which the whole tonic chord sounds
+  says: A line alone has only notes that two keys share. It holds all notes of the tonic chord of the one and not of the other,
+    so the first is heard, even without the held bass that supports it.
+- id: two-chords-rock-between-two-keys
+  name: Two chords that rock between two keys
+  says: Two chords alternate, and each could be the tonic with the other as its dominant or subdominant. All notes are in
+    both keys, so the key hangs in the balance or slides smoothly from one to the other; order, strong beats and the key before
+    decide little.
+- id: nearest-key-wins
+  name: Of two possible keys the nearer one wins
+  says: A passage could belong to two keys, for instance when a pattern returns on another step and exact repetition would
+    point to one of them. The key closer to the one that rules is heard, even against the parallel.
+- id: seventh-chord-without-goal-in-key
+  name: Seventh chord whose supposed goal is no degree of the key
+  says: Notes sound like a dominant seventh. The chord to which it would lead has no place in the key, so it is taken as the
+    plain seventh chord of its degree.
+- id: later-goal-renames-chord
+  name: The goal shows which key a chord served
+  says: A chord or a short group strongly suggests one key when it sounds. The music then goes to another goal, and from there
+    the chord is understood by its function toward that goal.
+- id: pedal-and-sequel-choose-applied-dominant
+  name: Chord over a pedal named by what comes after
+  says: Over a held bass a chord seems to be a plain degree of the key. The held note and the chords after it make it the
+    dominant of the lowered second degree.
+- id: seeming-new-tonic-is-a-dominant
+  name: Major chord that enters like a new tonic but is a dominant
+  says: A theme or phrase starts on a major chord as if in a new key. The next stage shows the chord to have been the dominant
+    of what follows, and the larger plan passes through that goal.
+- id: passing-keys-as-stages
+  name: Keys that are only stages on the way
+  says: The music touches a key that may seem new, but it is not confirmed or does not last. Its chords already have a function
+    in the next key, so it is a stage within a larger change of key.
+- id: key-implied-but-never-reached
+  name: Key that is implied for a moment and never reached
+  says: A dominant points to a key whose tonic does not come, and the music goes on to another. The common chord is the one
+    just before that dominant, while an earlier candidate only serves as the subdominant of the subdominant.
+- id: short-sequence-inside-goal-key
+  name: Hinted keys of a short sequence inside the goal key
+  says: Two brief tonicizations lead by common chords to a key. A sequence then hints at more keys, but it only joins two
+    dominants of the key that comes out as the goal, so the hints matter less.
+- id: chain-of-far-keys-by-double-meanings
+  name: Far journey in which each arrival is already the next dominant
+  says: A phrase travels through distant keys. Each supposed tonic arrives as, or becomes, a dominant of the next, some tonics
+    do not sound at all, and a six-four alone can stand for a tonic.
+- id: key-changed-as-late-as-possible
+  name: Hinge placed as late as the notes allow
+  says: Several chords fit both keys. Listeners stay in the old key as long as they can, so the hinge is the last such chord,
+    and a later chord can be tonic for the ear nearby and another degree for the whole.
+- id: dominants-point-to-silent-tonics
+  name: Dominants that point to tonics that do not sound
+  says: Chromatic voice leading touches the dominant sevenths of several keys, but their tonics do not appear. Each dominant
+    still suggests its key, and the row of suggested keys has a meaning for the whole.
+- id: sequence-ends-count
+  name: Sequence as a bridge between two chords
+  says: A pattern moves by regular steps from one chord to another. The chords inside only carry the motion; the first chord
+    and the goal, or the chords on the main line of the bass, make the harmony.
+- id: sequence-decides-chord-name
+  name: The pattern of a sequence decides what a chord is
+  says: A chord allows two readings by its notes. It stands in a sequence, and the reading that fits its place in the pattern
+    is chosen, or the end of the pattern shows that something else begins.
+- id: unestablished-key-not-used
+  name: Key that has not been established is not used to name chords
+  says: Chords could be related to a key that is expected or known from the piece. The passage is a sequence and that key
+    has had no cadence yet, so the chords are named in the key that they make themselves.
+- id: sequence-whose-chords-fit-both-keys
+  name: Sequence in which every chord has a place in both keys
+  says: A falling sequence, heard before within the key, now leads to the dominant key. It suits this because each of its
+    chords belongs to both keys, so the turn can be counted from its first chord on.
+- id: no-turning-point-inside-sequence
+  name: No turning point is heard inside a sequence of fifths
+  says: A chain of falling fifths leads to the dominant of a new key. A chord in the middle belongs to both keys, but in the
+    middle of a sequence it does not sound like a turning point, so the goal alone sets the key.
+- id: phrase-repeated-on-another-step
+  name: Phrase repeated on another step brings its key along
+  says: A phrase is repeated a step higher or lower with little change, and the key moves with it. The first key comes back
+    directly afterwards, so the visit may also be called a tonicization.
+- id: sequence-keys-too-quick
+  name: Keys of a sequence that change too quickly
+  says: Each member of a sequence sounds like a short stay in its own key. The keys last too briefly and the first key returns
+    or a later goal takes over, so tonicization is the better word, or several namings stand side by side.
+- id: dominant-reached-as-link-of-sequence
+  name: Dominant reached as the last link of a sequence
+  says: A chain of dominants or a repeated pattern ends on the dominant of the home key. The arrival is noticed only later,
+    when the harmony no longer changes or the texture does, but it lies at the last link of the chain.
+- id: chain-of-fifths-goes-too-far
+  name: Chain of dominants that goes one step too far
+  says: A circle of dominant sevenths passes the home key and stops on one that implies a distant key. The expectation of
+    that key is kept up for some bars, until the bass moves by half step into the preparation of the home dominant.
+- id: where-the-dominant-arrives
+  name: First dominant or last
+  says: Two dominant chords stand near a close with other chords between them. The first, even inverted, can count as the
+    arrival, with the rest prolonging it; or the first only passes within the preparation and the dominant arrives with the
+    last.
+- id: chord-with-both-dissonance-and-resolution
+  name: Chord whose one foreign note decides whether the dominant has begun
+  says: Just before a long dominant a chord holds two notes a half step apart. If the one is the foreign note, the chord still
+    prepares the dominant; if the other is, the dominant has already begun.
+- id: one-long-dominant-with-half-cadence-feeling
+  name: Dominant that feels like a half cadence but goes on to the reprise
+  says: A dominant arrives as if to end a phrase, and chromatic neighbors in the bass decorate it for many bars. As it resolves
+    only when the reprise begins, it is one long dominant and the final cadence starts at its arrival.
+- id: subdominant-starts-abandoned-cadence
+  name: Subdominant that sets out for a cadence and is given up
+  says: A subdominant stands between two inverted tonics and could be a neighbor of them. The inverted tonic and the length
+    of the chord make it sound like the start of a cadence, which is then abandoned.
+- id: slow-tempo-gives-chords-weight
+  name: Slow tempo makes each chord heard for itself
+  says: A wider reading reduces several chords in a bar to one subdominant or one dominant. The tempo is slow and a seventh
+    in between has to resolve, so each chord is heard as a harmony of its own.
+- id: sound-too-striking-to-reduce
+  name: Chord kept because its sound matters
+  says: Later passages show that a note is a leaning note, so the chord could be reduced to a plainer one. Its sound as an
+    altered chord is so important to the music that it is named as it sounds.
+- id: earlier-chord-lingers-but-note-is-gone
+  name: Chord before lingers, but its decisive note no longer sounds
+  says: The feeling of the last chord may go on. One of its essential notes has gone, and another note has a neighbor of its
+    own, so the chord is named from what sounds now.
+- id: surprising-but-unambiguous-chord
+  name: Surprising chord with only one sensible name
+  says: A loud, remote chord breaks in on a weak beat. It is tense because it is far from what came before, but its notes
+    allow no other reasonable reading, so surprise is not ambiguity.
+- id: dominant-seventh-turns-augmented-sixth
+  name: Dominant seventh that turns out to be an augmented sixth
+  says: A chord sounds like a dominant seventh, and the key so far or its own local key makes one expect its resolution. It
+    goes instead to the dominant or cadential six-four of another key, so it is heard again as an augmented sixth.
+- id: augmented-sixth-turns-dominant
+  name: Augmented sixth that turns into a dominant seventh
+  says: A chord is introduced as an augmented sixth in one key. Its raised note is taken as the lowered seventh of a dominant,
+    and the same sound resolves as a dominant into another key.
+- id: raised-fifth-turns-into-leading-tone
+  name: Dominant with raised fifth that resolves in another direction
+  says: A dominant seventh with raised fifth has a set goal in the old key. Another of its notes takes on a raised spelling
+    and becomes a rising note, and the chord resolves as the dominant of an unexpected key.
+- id: diminished-seventh-changes-key
+  name: Diminished seventh that changes its key
+  says: A diminished seventh is first heard as the leading-tone chord of one key or degree. One of its notes takes on the
+    other spelling and becomes a different degree, such as a new leading tone, and the resolution shows the new key.
+- id: resolution-overrules-spelling
+  name: The resolution overrules the spelling of a diminished seventh
+  says: A diminished seventh is written as if it belonged to one degree but goes to another. It is named by the chord to which
+    it goes, and the spelling is explained by the movement of a voice.
+- id: altered-note-written-for-ease
+  name: Altered chord note written in an easier way
+  says: A note looks like a sixth in place of the fifth of a dominant. Played, it is heard as the raised fifth, and the resolution
+    confirms it, so the spelling is there only for ease of reading.
+- id: interval-heard-in-simpler-sense
+  name: Bare interval heard in its simpler sense
+  says: Bare leaps are written as diminished sevenths, without a chord. They are heard as major sixths, because then each
+    pair is root and third of a triad and the roots stay near each other.
+- id: spelling-tells-altered-chord
+  name: The spelling decides which altered chord it is
+  says: A chromatic chord on or near the preparation of a dominant could be an augmented sixth, a diminished seventh or a
+    plain chord. The way its altered notes are written, together with the bass, decides which one it is.
+- id: augmented-sixth-points-to-dominant
+  name: Augmented sixth shows that its goal is a dominant
+  says: A major chord might be taken for a tonic. The augmented sixth chord before it normally leads to a dominant, and its
+    notes lie outside the key of that supposed tonic, so the goal is the dominant of the main key or of one of its degrees.
+- id: borrowed-from-parallel-minor
+  name: Notes of the parallel minor while the tonic stays
+  says: Lowered degrees from the parallel minor color a chord or a longer stretch of a major key, sometimes with the tonic
+    chord itself in minor. The keynote does not move, so this is a change of mode and not of key.
+- id: chord-turns-minor-by-passing-tone
+  name: Chord that turns from major to minor while it lasts
+  says: A chord goes on while its major third is lowered. The lowered note is a chromatic passing tone on its way down, but
+    it also changes the color of the chord, which keeps its function.
+- id: like-passage-decides
+  name: A like passage decides the name
+  says: A chord can be read in two ways. A matching place elsewhere in the piece, the first theme, an exact repeat or the
+    same pattern a few bars away, shows the chord or motion more clearly, and the same reading is taken here.
+- id: usual-progression-decides
+  name: The usual progression decides between two readings
+  says: The notes allow two chords, depending on which are taken as chord tones. The reading is chosen that gives a usual
+    progression with the chords before and after, or avoids one that is hardly ever found or a seventh with a strange resolution.
+- id: half-cadence-dominant-resolves-deceptively
+  name: Dominant of a half cadence that goes on to the sixth degree
+  says: A half cadence has ended on a dominant, which is held a little longer and then goes to the sixth degree. The dominant
+    was itself the goal and not the chord before a final one, so this is a deceptive resolution but no deceptive cadence.
+- id: passing-tonic-inside-one-cadence
+  name: Tonic touched on the way from the preparation to the dominant
+  says: Between the chord that prepares the dominant and the dominant a short tonic in root position sounds. It could end
+    one attempt at a cadence and begin another. But the melody is one line and the harmony otherwise changes once a beat,
+    so the tonic only passes within a single cadence.
+- id: late-chords-counted-from-the-beat
+  name: Chords that all come late against the bar
+  says: For some bars every chord enters the same short time after the beat. This is a displacement of the rhythm, so each
+    chord is taken as the harmony from the beat on, and the notes before it are not named as a chord.

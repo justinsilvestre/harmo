@@ -1,0 +1,56 @@
+id: made-up-modulation
+source: Invented for the tests
+page: "1"
+example: null
+piece: Invented, Little Modulation, bars 1-8
+bars: "1-8"
+score: {file: modulation.musicxml}
+bar_note: null
+kinds: [change of key, common chord]
+account: >
+  The music opens in C and settles in G. The chord of m. 3 belongs to both keys.
+moments:
+  - at: "3.1"
+    to: null
+    asks: reading
+    accepts:
+      - {reading: "vi in C", stands: chosen}
+      - {reading: "ii in G", stands: also possible}
+    argued_against: []
+    stated: words
+    sure: true
+    doubt: null
+    reasons:
+      - {kind: in both keys, says: "The chord belongs to C and to G.", page: "1", points_to: "3.3"}
+      - {kind: tempo, says: "The tempo is quick.", page: "1", points_to: null}
+    decorates: null
+  - at: "4.1"
+    to: "7.1"
+    asks: key
+    accepts:
+      - {reading: "G", stands: chosen}
+    argued_against: ["C"]
+    stated: words
+    sure: true
+    doubt: null
+    reasons:
+      - {kind: dominant of the new key, says: "D7 leads to G.", page: "1", points_to: "3.3"}
+    decorates: null
+  - at: "4.3"
+    to: null
+    asks: chord
+    accepts:
+      - {reading: "C major / C", stands: chosen}
+    argued_against: []
+    stated: label
+    sure: false
+    doubt: The numeral is hard to read.
+    reasons: []
+    decorates: null
+reconsiders:
+  - at: "3.1"
+    first: "vi in C"
+    then: "ii in G"
+    once: "4.1"
+    because: {kind: dominant of the new key, says: "D7 leads to G.", page: "1"}
+quote: null

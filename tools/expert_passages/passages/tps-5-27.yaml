@@ -1,0 +1,102 @@
+id: tps-5-27
+source: Lerdahl 2001, Tonal Pitch Space
+page: "222-223"
+example: "5.27, 5.28"
+piece: Schumann, Dichterliebe, no. 2, Aus meinen Tränen sprießen
+bars: "1-4"
+score:
+  corpus: openscore-liedercorpus-schumann-robert-dichterliebe-op-48-02-aus-meinen-tranen-sprieen
+bar_note: the upbeat is measure 1 of the file, so bar n of the book is measure n+1
+kinds:
+- main and decorating chords
+- cadence
+account: 'Schenker reads the A chord of bar 2 as passing between subdominant and dominant, and so gets a complete
+  progression. The author turns it round: the A chord is the more stable one, so the subdominant is only a neighbor
+  between two tonics, and the dominant in bar 3 only passes from tonic to tonic, since the real cadence comes in
+  bar 4. The phrase is left with no subdominant function, which suits the open-ended song.'
+moments:
+- at: "3.1"
+  to: "3.2"
+  asks: reading
+  accepts:
+  - reading: I in A
+    stands: chosen
+  - reading: IV in A
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: same chord on both sides
+    says: tonics stand on both sides, and tonic is the more stable chord of the bar
+    page: "223"
+    points_to: "3.2"
+  decorates:
+    reading: I in A
+    how: neighbor
+- at: "3.2"
+  to: "4.1"
+  asks: reading
+  accepts:
+  - reading: I in A
+    stands: chosen
+  argued_against:
+  - IV in A
+  stated: words
+  sure: true
+  doubt: IV in A stands for Schenker’s hearing, in which this chord only passes between subdominant and dominant
+  reasons:
+  - kind: notes make the chord
+    says: the chord is more stable than the subdominant before it, and joins the opening tonic
+    page: "223"
+    points_to: "3.2"
+  decorates: null
+- at: "4.1"
+  to: "4.2"
+  asks: reading
+  accepts:
+  - reading: I in A
+    stands: chosen
+  - reading: V7 in A
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: the author writes V without a figure; the seventh is read from the notes, where D is lowest until the bass
+    E comes in
+  reasons:
+  - kind: cadential role
+    says: the cadence of the phrase comes a bar later, so this dominant is no cadence
+    page: "223"
+    points_to: "5.1"
+  - kind: same chord on both sides
+    says: the dominant stands between two tonics
+    page: "223"
+    points_to: "4.2"
+  decorates:
+    reading: I in A
+    how: passing
+- at: "5.1"
+  to: "5.2"
+  asks: reading
+  accepts:
+  - reading: V7 in A
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: the author writes V without a figure; the seventh is read from the notes, where D is lowest until the bass
+    E comes in
+  reasons:
+  - kind: cadential role
+    says: this is the dominant of the phrase's cadence
+    page: "223"
+    points_to: "5.1"
+  decorates: null
+reconsiders: []
+quote: the phrasal cadence takes place in bar 4 rather than in bar 3
+seen_before: true
+test_piece: true
+pattern: which-interleaved-chord-frames
+also_shows: []

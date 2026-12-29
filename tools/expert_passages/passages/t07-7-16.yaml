@@ -1,0 +1,85 @@
+id: t07-7-16
+source: Temperley 2007, Music and Probability
+page: "131"
+example: "7.16"
+piece: Brahms, Clarinet Quintet op. 115, i
+bars: "1-5"
+score:
+  file: t07-7-16.musicxml
+bar_note: only the printed fragment, in the two-staff form of the book; measures have the same numbers
+kinds:
+- opening key
+- incomplete or broken chord
+account: 'The two violins alone open with notes that belong to both D major and B minor. The harmony is no help,
+  since D and F sharp can be the upper part of a B minor chord or the lower part of a D major chord. The piece then
+  moves to and fro between them: B minor in bar 3, D major in bars 4-8.'
+moments:
+- at: "1.1"
+  to: "3.1"
+  asks: key
+  accepts:
+  - reading: D
+    stands: equal
+  - reading: b
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: in both keys
+    says: the five notes hold two notes of each tonic chord and belong to both scales
+    page: "131"
+    points_to: "1.1"
+  - kind: notes of the scale
+    says: the tonic note of D is among the notes, that of B is not, which may favor D slightly
+    page: "131"
+    points_to: "1.1"
+  decorates: null
+- at: "1.1"
+  to: "1.2.5"
+  asks: chord
+  accepts:
+  - reading: B min / D
+    stands: equal
+  - reading: D maj / D
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: notes make the chord
+    says: the root of bars 1 and 2 could be either B or D
+    page: "131"
+    points_to: "1.1"
+  decorates: null
+- at: "3.1"
+  to: "4.1"
+  asks: key
+  accepts:
+  - reading: b
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons: []
+  decorates: null
+- at: "4.1"
+  to: "5.3.5"
+  asks: key
+  accepts:
+  - reading: D
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons: []
+  decorates: null
+reconsiders: []
+quote: the harmony itself is ambiguous, as the root of mm. 1 and 2 could be either B or D
+seen_before: false
+pattern: opening-fits-two-keys
+also_shows: []

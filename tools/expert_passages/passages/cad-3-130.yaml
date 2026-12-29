@@ -1,0 +1,112 @@
+id: cad-3-130
+source: 'Caplin 2024, Cadence: A Study of Closure in Tonal Music'
+page: 112-113, 122
+example: '3.130'
+piece: Haydn, Piano Sonata in C, Hob. XVI:35, iii
+bars: 11-14
+score:
+  file: cad-3-130.musicxml
+bar_note: the file holds only the bars that the book prints; bar numbers are the same; the phrase begins at
+  bar 9 or earlier, which is not printed
+kinds:
+- bass and inversion
+- cadence
+- sequence
+account: A sequence down by step ends on a leading-tone chord of the dominant. The low D that follows is only
+  its cast-out root, so the secondary dominant is still heard as inverted. Bar 14 is therefore a half cadence
+  in C and not a perfect cadence in G.
+moments:
+- at: '11.2'
+  to: '11.3'
+  asks: reading
+  accepts:
+  - reading: I6 in C
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: sequence
+    says: a sequence down by step begins
+    page: '113'
+    points_to: '11.2'
+  decorates: null
+- at: '12.2'
+  to: '12.3'
+  asks: reading
+  accepts:
+  - reading: vi6 in C
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: sequence
+    says: the pattern of the sequence, which goes down by step
+    page: '113'
+    points_to: '12.2'
+  decorates: null
+- at: '13.1'
+  to: '13.3'
+  asks: reading
+  accepts:
+  - reading: viio6/V in C
+    stands: chosen
+  argued_against:
+  - viio6 in G
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: bass
+    says: the bass note A already carries the dominant of the next chord
+    page: '122'
+    points_to: '13.1'
+  - kind: sequence
+    says: it is the last chord of the sequence; the bass comes on the downbeat to break out of it
+    page: '113'
+    points_to: '13.1'
+  decorates: null
+- at: '13.3'
+  to: '14.1'
+  asks: reading
+  accepts:
+  - reading: viio6/V in C
+    stands: chosen
+  - reading: V7/V in C
+    stands: also possible
+  argued_against:
+  - V in G
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: bass
+    says: the root D is an embellishment cast out below the real bass
+    page: 112-113, 122
+    points_to: '13.3'
+  decorates: null
+- at: '14.1'
+  to: '14.2'
+  asks: reading
+  accepts:
+  - reading: V in C
+    stands: chosen
+  argued_against:
+  - I in G
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: an inverted dominant makes no genuine cadence in G, so this is a half cadence in C
+    page: 113, 122
+    points_to: '13.1'
+  decorates: null
+quote: the cast-out root seems to be an embellishing tone, such that we continue to hear an originally inverted
+  dominant
+seen_before: true
+pattern: inversion-governs-root-leap
+also_shows: []

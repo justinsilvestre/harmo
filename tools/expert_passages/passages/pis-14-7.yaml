@@ -1,0 +1,79 @@
+id: pis-14-7
+source: Piston 1987, Harmony, 5th ed. (DeVoto)
+page: '227'
+example: 14-7
+piece: Bach, Chorale 200, Christus ist erstanden
+bars: two phrases
+score:
+  corpus: early-choral-bach-johann-sebastian-chorales-200
+bar_note: bars 1-4 of the book are measures 8-11 of the file
+kinds:
+- change of key
+- common chord
+account: The first phrase ends with a strong cadence in F. So the first chord after it can be V of F, and at the
+  same time the subdominant of G minor with a major third, from the ascending minor scale. A deceptive cadence confirms
+  G minor.
+moments:
+- at: '10.1'
+  to: '10.2'
+  asks: reading
+  accepts:
+  - reading: V in F
+    stands: equal
+  - reading: IV in g
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: in both keys
+    says: it is V of F and also the subdominant of G minor
+    page: '227'
+    points_to: '10.1'
+  - kind: key held so far
+    says: the phrase before has a strong cadence in F
+    page: '227'
+    points_to: '9.3'
+  - kind: notes of the scale
+    says: its major third is the sixth degree of the ascending minor scale
+    page: '227'
+    points_to: '10.1'
+  decorates: null
+- at: '10.2'
+  to: '11.3'
+  asks: key
+  accepts:
+  - reading: g
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadence confirms
+    says: a deceptive cadence confirms the new key
+    page: '227'
+    points_to: '11.1'
+  decorates: null
+- at: '11.1'
+  to: '11.3'
+  asks: reading
+  accepts:
+  - reading: VI in g
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: it is the end of a deceptive cadence
+    page: '227'
+    points_to: '11.1'
+  decorates: null
+reconsiders: []
+quote: The new key is here confirmed by a deceptive cadence.
+seen_before: true
+pattern: common-chord-before-first-signal
+also_shows: []

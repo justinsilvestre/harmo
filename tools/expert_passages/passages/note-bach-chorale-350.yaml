@@ -1,0 +1,42 @@
+id: note-bach-chorale-350
+source: Dmitri Tymoczko, sources/When-in-Rome/Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/350/analysis.txt
+page: null
+example: null
+piece: Bach, Chorale 350 (Riemenschneider)
+bars: '9'
+score:
+  corpus: early-choral-bach-johann-sebastian-chorales-350
+bar_note: null
+kinds:
+- opening key
+- tonicization or modulation
+account: On paper the bar makes complete sense in B flat. After a phrase in E flat one is inclined to go on hearing
+  E flat, but the wider course of the melody speaks for B flat.
+moments:
+- at: '9.1'
+  to: 9.3.5
+  asks: key
+  accepts:
+  - reading: Bb
+    stands: chosen
+  - reading: Eb
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: the author grants a tendency to hear E flat without calling it a second reading
+  reasons:
+  - kind: fits one key better
+    says: the chords of the bar make full sense in B flat
+    page: null
+    points_to: '9.1'
+  - kind: other
+    says: the larger melodic context points to B flat
+    page: null
+    points_to: '10.3'
+  decorates: null
+reconsiders: []
+quote: coming after Eb, there is a tendency to hear in Eb.  However, the larger melodic context suggests Bb.
+seen_before: true
+pattern: melody-overrides-held-key
+also_shows: []

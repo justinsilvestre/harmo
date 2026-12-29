@@ -1,0 +1,146 @@
+id: kpa-17-15
+source: Kostka, Payne and Almén 2023
+page: 289-290
+example: 17-15
+piece: Tchaikovsky, Symphony no. 5, op. 64, ii
+bars: 12-18
+score:
+  file: kpa-17-15.musicxml
+bar_note: Only the printed fragment is in the file. Bar 13 of the book is measure 1 of the file; the half bar before
+  it is measure 0. All instruments sound where they are written.
+kinds:
+- chord named by its resolution
+- sequence
+- tonicization or modulation
+account: The outline is I–V–I–iii–ii–V–I, where iii and ii each have a ii–V–i of their own. A long circle of fifths
+  runs through the roots. The two half-diminished chords are spelled like leading-tone sevenths of V and of IV,
+  but from their surroundings they are supertonic sevenths of iii and of ii.
+moments:
+- at: '3.1'
+  to: '3.4'
+  asks: reading
+  accepts:
+  - reading: iiø65/iii in D
+    stands: chosen
+  argued_against:
+  - viiø7/V in D
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: usual progression
+    says: the chords after it make ii–V–i of iii, so the context shows a supertonic
+    page: '289'
+    points_to: 3.5.5
+  - kind: sequence
+    says: its root is a member of a long circle of fifths
+    page: '289'
+    points_to: '3.1'
+  decorates: null
+- at: '3.4'
+  to: 3.5.5
+  asks: reading
+  accepts:
+  - reading: iiø43/iii in D
+    stands: chosen
+  argued_against:
+  - viiø7/V in D
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: usual progression
+    says: the chords after it make ii–V–i of iii, so the context shows a supertonic
+    page: '289'
+    points_to: 3.5.5
+  decorates: null
+- at: 3.5.5
+  to: '4.1'
+  asks: reading
+  accepts:
+  - reading: V/iii in D
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: usual progression
+    says: the middle of a ii–V–i that elaborates iii
+    page: '289'
+    points_to: '4.1'
+  decorates: null
+- at: '4.1'
+  to: '4.4'
+  asks: reading
+  accepts:
+  - reading: iii in D
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: goal
+    says: a chord of the main outline, elaborated by the two before it
+    page: '289'
+    points_to: '4.1'
+  decorates: null
+- at: 4.5.5
+  to: '5.1'
+  asks: reading
+  accepts:
+  - reading: iiø42/ii in D
+    stands: chosen
+  argued_against:
+  - viiø7/IV in D
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: usual progression
+    says: the chords after it make ii–V–i of ii, so the context shows a supertonic
+    page: '289'
+    points_to: '5.1'
+  - kind: sequence
+    says: its root is a member of a long circle of fifths
+    page: '289'
+    points_to: 4.5.5
+  decorates: null
+- at: '5.1'
+  to: '5.4'
+  asks: reading
+  accepts:
+  - reading: V65/ii in D
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: usual progression
+    says: the middle of a ii–V–i that elaborates ii
+    page: '289'
+    points_to: '5.4'
+  decorates: null
+- at: '5.4'
+  to: '6.1'
+  asks: reading
+  accepts:
+  - reading: ii in D
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: goal
+    says: a chord of the main outline, elaborated by the two before it
+    page: '289'
+    points_to: '5.4'
+  decorates: null
+reconsiders: []
+quote: we can tell from the context that they are secondary iiø7 chords, not secondary viiø7 chords
+seen_before: true
+pattern: chords-grouped-around-a-degree
+also_shows: []

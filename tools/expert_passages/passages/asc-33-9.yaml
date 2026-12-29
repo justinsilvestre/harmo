@@ -1,0 +1,111 @@
+id: asc-33-9
+source: Aldwell, Schachter and Cadwallader 2019
+page: 639-640
+example: 33-9
+piece: Beethoven, String Quartet op. 18 no. 2, iv
+bars: 227-246
+score:
+  corpus: quartets-beethoven-ludwig-van-op018-no2-4
+bar_note: null
+kinds:
+- enharmonic
+- tonicization or modulation
+- altered chord
+account: A chord heard as an Italian sixth in G major is turned into V7 of A flat in bar 234. That brings
+  a brief tonicization of the lowered II where the tonic was expected; the tonic is only delayed. The
+  return depends on a diminished seventh chord whose D flat is reinterpreted as C sharp.
+moments:
+- at: '228.1'
+  to: '229.1'
+  asks: reading
+  accepts:
+  - reading: It6 in G
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: key held so far
+    says: in G major it begins as an Italian sixth
+    page: '639'
+    points_to: '228.1'
+  decorates: null
+- at: '234.1'
+  to: '235.1'
+  asks: reading
+  accepts:
+  - reading: V7 in Ab
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: spelling
+    says: C sharp becomes D flat, with B flat added
+    page: '640'
+    points_to: '234.1'
+  - kind: resolution
+    says: it resolves to A flat
+    page: '639'
+    points_to: '235.1'
+  decorates: null
+- at: '235.1'
+  to: '237.1'
+  asks: reading
+  accepts:
+  - reading: bII in G
+    stands: equal
+  - reading: I in Ab
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: too brief
+    says: a brief tonicization in place of the expected tonic, which is only delayed
+    page: '639'
+    points_to: '247.1'
+  decorates: null
+- at: '239.1'
+  to: '241.1'
+  asks: chord
+  accepts:
+  - reading: E dim7 / Bb
+    stands: equal
+  - reading: C# dim7 / Bb
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: The authors say that this diminished seventh is reinterpreted, D flat becoming C sharp, but name
+    no numerals; roots and bass are read from the notes, before and after the change.
+  reasons:
+  - kind: spelling
+    says: the D flat becomes C sharp, and the reinterpreted diminished seventh leads back to G
+    page: '640'
+    points_to: '241.1'
+  decorates: null
+reconsiders:
+- at: '233.1'
+  first: It6 in G
+  then: V7 in Ab
+  once: '234.1'
+  because:
+    kind: spelling
+    says: the chord that began as an augmented sixth is turned into a dominant seventh
+    page: '639'
+- at: '239.1'
+  first: E dim7 / Bb
+  then: C# dim7 / Bb
+  once: '241.1'
+  because:
+    kind: spelling
+    says: the D flat becomes C sharp, and on this the return to G depends
+    page: 639-640
+quote: a chord that begins as an Italian 6th in G major
+seen_before: true
+pattern: augmented-sixth-turns-dominant
+also_shows: ['neapolitan-as-brief-key']

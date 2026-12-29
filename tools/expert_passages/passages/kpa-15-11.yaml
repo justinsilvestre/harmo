@@ -1,0 +1,99 @@
+id: kpa-15-11
+source: Kostka, Payne and Almén 2023
+page: 243-244
+example: 15-11
+piece: Bach, Als Jesus Christus in der Nacht (chorale)
+bars: 2-4
+score:
+  corpus: early-choral-bach-johann-sebastian-chorales-180
+bar_note: Bar numbers agree with the file. The book prints from the last beat of bar 2.
+kinds:
+- nonchord tones
+- chord named by its resolution
+account: Each half beat of bar 3 can have its own chord, or the A in the alto can be a suspension, and then two
+  of the supertonic sevenths go away. The other way round, with the G sharps as lower neighbors, is not equally
+  good, because the chords that would remain follow one another unconvincingly.
+moments:
+- at: '3.1'
+  to: 3.1.5
+  asks: reading
+  accepts:
+  - reading: iiø65 in a
+    stands: equal
+  - reading: viio43 in a
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: notes make the chord
+    says: with every half beat counted the first is a supertonic seventh
+    page: '243'
+    points_to: '3.1'
+  - kind: resolution
+    says: the A in the alto can be taken as a suspension that goes to G sharp
+    page: '243'
+    points_to: '3.1'
+  decorates: null
+- at: 3.1.5
+  to: '3.2'
+  asks: reading
+  accepts:
+  - reading: viio43 in a
+    stands: chosen
+  argued_against:
+  - iiø65 in a
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: unusual progression
+    says: without the leading tone as a chord note the succession would be iiø65–i6–iiø7–i, which does not convince
+    page: '243'
+    points_to: 3.1.5
+  decorates: null
+- at: '3.3'
+  to: 3.3.5
+  asks: reading
+  accepts:
+  - reading: iiø7 in a
+    stands: equal
+  - reading: viio6 in a
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: notes make the chord
+    says: with every half beat counted the first is a supertonic seventh
+    page: '243'
+    points_to: '3.3'
+  - kind: resolution
+    says: the A in the alto can be taken as a suspension that goes to G sharp
+    page: '243'
+    points_to: '3.3'
+  decorates: null
+- at: 3.3.5
+  to: '3.4'
+  asks: reading
+  accepts:
+  - reading: viio6 in a
+    stands: chosen
+  argued_against:
+  - iiø7 in a
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: unusual progression
+    says: without the leading tone as a chord note the succession would be iiø65–i6–iiø7–i, which does not convince
+    page: '243'
+    points_to: 3.3.5
+  decorates: null
+reconsiders: []
+quote: that analysis results in an unconvincing progression
+seen_before: true
+pattern: usual-progression-decides
+also_shows: []

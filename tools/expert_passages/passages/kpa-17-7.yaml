@@ -1,0 +1,85 @@
+id: kpa-17-7
+source: Kostka, Payne and Almén 2023
+page: 282-283
+example: 17-7
+piece: Beethoven, Piano Sonata op. 14 no. 1, ii
+bars: 1-8
+score:
+  file: kpa-17-7.musicxml
+bar_note: The file holds the eight bars printed.
+kinds:
+- sequence
+- chord named by its resolution
+- altered chord
+account: 'Behind bars 2 to 5 is a circle of fifths, VI–ii°–V–i. Two diminished sevenths replace its middle chords:
+  vii°7 of V in place of the supertonic, and vii°7 in place of V.'
+moments:
+- at: '2.1'
+  to: '3.1'
+  asks: reading
+  accepts:
+  - reading: VI in e
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: sequence
+    says: the start of the circle of fifths
+    page: '282'
+    points_to: '2.1'
+  decorates: null
+- at: '3.1'
+  to: '4.1'
+  asks: reading
+  accepts:
+  - reading: viio7/V in e
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: sequence
+    says: it stands for the supertonic in the circle of fifths VI–ii°–V–i
+    page: '282'
+    points_to: '3.1'
+  decorates: null
+- at: '4.1'
+  to: '5.1'
+  asks: reading
+  accepts:
+  - reading: viio43 in e
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: sequence
+    says: it stands for V in the circle of fifths VI–ii°–V–i
+    page: '282'
+    points_to: '4.1'
+  decorates: null
+- at: '5.1'
+  to: '5.2'
+  asks: reading
+  accepts:
+  - reading: i6 in e
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: sequence
+    says: the end of the circle of fifths
+    page: '282'
+    points_to: '5.1'
+  decorates: null
+reconsiders: []
+quote: with two °7 chord substitutions
+seen_before: true
+pattern: leading-tone-seventh-as-dominant
+also_shows: []

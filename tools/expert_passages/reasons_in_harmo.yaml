@@ -1,0 +1,189 @@
+# Which rules in the JSON of `harmo table --json` say the same as each kind of reason in FORMAT.md.
+#
+# for:      rules on the author's own reading. `words` narrows a rule to those of its sentences that hold the words.
+# beside:   rules on a reading of the same chord, in another key, that harmo also offers.
+# against:  rules that stop a reading which the author argues against.
+# agrees:   closely   the rule says what the kind says, so where it is missing the reason is not given
+#           partly    the rule says part of it, or harmo weighs the matter without naming it; where it is missing, or
+#                     does not tell the author's reading from its rivals, we can't tell
+#           nothing   harmo has nothing like it, so the reason is never given
+#
+# Much of what harmo weighs goes into the order of the readings, by how much speaks against each. The JSON gives that
+# only as "No other reading offered fits the music better" (preferred.ranked_first), so for every such kind we can't
+# tell. The explanation tells it in words, and `reasons.py --sheet` is there to read it.
+
+# On nearly every reading, so they count only where the rivals lack them.
+on_almost_every_reading:
+  - chord.goes_on
+  - chord.propose_templates
+  - key.held
+  - key.in_play
+  - survives
+  - pool.borne_out
+  - preferred.ranked_first
+
+kinds:
+  # About the key.
+  dominant of the new key:
+    agrees: partly
+    note: >
+      harmo names the sign that let a key in only at the chord where it came in. Later in the key the reading says only
+      that the key is held. The first two signs are the new dominant going to its tonic; the third is its augmented sixth.
+    for: [key.sign.tonic_after_dominant, key.sign.tonic_six_four, key.sign.augmented_sixth]
+    against: [opening.settled]
+  cadence confirms:
+    agrees: partly
+    note: >
+      harmo says that a cadence left another key behind, or that the music last closed in this key. A cadence that only
+      strengthens the key already held isn't named.
+    for: [{rule: preferred.close_key, words: last closed in}]
+    against: [offers.key_left_behind]
+  no cadence:
+    agrees: nothing
+    note: harmo never gives the lack of a cadence as its reason in the table.
+  too brief:
+    agrees: partly
+    note: >
+      A change of key costs a fixed amount in the order, so a brief key loses. The JSON doesn't say that this decided.
+  lasts:
+    agrees: partly
+    note: The key that fits the music heard, bar after bar, costs less in the order. The JSON doesn't say so.
+  old key returns:
+    agrees: partly
+    note: >
+      harmo weighs two changes of key against none. The nearest it says is that a key is the main key, which speaks for
+      staying in it but not of a return.
+    for: [{rule: preferred.close_key, words: is the main key}]
+  fits one key better:
+    agrees: partly
+    note: >
+      The cost of a key is just this, but the JSON names it only for a second preferred reading in a close key, and not
+      for the reading ranked first.
+    for: [{rule: preferred.close_key, words: fits the bars around better}]
+  in both keys:
+    agrees: partly
+    note: >
+      The rules say just this, that the chord belongs to one key and to the other too. But where two interpretations each
+      name the chord in their own key, both names are offered and no rule remarks on it.
+    for: [key.sign.common_chord, offer.common_chord_before_sign]
+    beside: [offer.common_chord_before_sign, {rule: preferred.close_key, words: in another key}]
+  notes of the scale:
+    agrees: partly
+    note: >
+      The first says that the chord belongs to the new key and not to the old. The rules against say that a note lies
+      outside a key, or that no note points to it. The scale's fit also counts in the order, unnamed.
+    for: [key.sign.point_of_modulation, {rule: key.sign.common_chord, words: "a note that only"}]
+    against: [opening.scale, key.opening_scale, key.opening_lacks, key.pivot_unborne, key.sign, {rule: key.in_play, words: no note that only}]
+  key held so far:
+    agrees: partly
+    note: Says it exactly, but of nearly every reading, so it counts only where the rivals are in keys not held.
+    for: [key.held]
+  starts or ends the phrase:
+    agrees: partly
+    note: harmo speaks only of the key in which the music last closed, not of where a phrase begins.
+    for: [{rule: preferred.close_key, words: last closed in}]
+  goal:
+    agrees: nothing
+    note: No rule says that the music is heading for a key or a chord.
+
+  # About the chord.
+  notes make the chord:
+    agrees: partly
+    note: >
+      Every reading offered says that its notes sound. Only the preferred chord of the moment says that they all belong
+      to it and to no better chord. The rules against say that a chord's notes are missing or altered, or that a note
+      lies outside it.
+    for: [preferred.moment_chord]
+    against:
+      - {rule: pool.not_borne_out, words: not sound}
+      - pool.kept_out.chord_not_suggested
+      - offer.lacks_identifying_member
+      - chord.suggested
+      - member sounds altered
+      - augmented triad without its fifth
+      - seventh chord without its root
+      - seventh chord without its seventh
+  resolution:
+    agrees: partly
+    note: >
+      harmo says that a chord is suggested by where the notes on the beat move, or that a note goes on in no way a
+      nonchord tone may. That a chord's own resolution names it, as with a diminished seventh, it doesn't say.
+    for: [chord.propose_resolution, chord.propose_cadential_dominant]
+    against: [no kind, anticipates no chord]
+  spelling:
+    agrees: partly
+    note: harmo reads every note as spelled, so spelling always decides, but no rule names it.
+  bass:
+    agrees: partly
+    note: >
+      Every reading offered names the bass that it stands over, which proves nothing. These say why another note than
+      the lowest is the bass, or that a reading is stopped by its bass.
+    for: [pool.borne_out.led_by_bass, pool.borne_out.under_a_line]
+    against:
+      - {rule: pool.not_borne_out, words: the bass it names}
+      - pool.another_bass
+      - another chord over a leaping bass
+      - another chord over a bass entering after a rest
+  implied note:
+    agrees: partly
+    note: The first says that a dominant's root is silent, the second that a chord is heard without all its notes.
+    for: [open.dominant, pool.left_open]
+  strong or weak beat:
+    agrees: partly
+    note: >
+      Says that the chord of the strong beat goes on, and only of a second preferred reading. The order counts notes on
+      the beat more, unnamed.
+    for: [preferred.strong_beat_chord]
+  length:
+    agrees: partly
+    note: The order counts the notes over the beat and the half bar, which favors longer chords. Nothing names it.
+  by step:
+    agrees: partly
+    note: >
+      Both say that a note of the chord has moved on by step. Which notes are passing or neighbor notes shows only in
+      the order and in the explanation.
+    for: [pool.goes_on_as, {rule: chord.propose_resolution, words: step}]
+    against: [{rule: pool.let_go, words: by step}]
+  same chord on both sides:
+    agrees: partly
+    note: >
+      The rules speak of the opposite case, a chord that can't go on because it doesn't come back. The strong beat's
+      chord going on is near to it, but doesn't say that the chord returns.
+    against: [another chord not between two statements of the chord]
+  broken chord:
+    agrees: partly
+    note: >
+      The first says that a note is only one of a broken chord, the second that the bass struck earlier still holds.
+    for: [pool.borne_out.led_by_bass]
+    against: [pool.kept_out.figure_note]
+  usual progression:
+    agrees: partly
+    note: The order counts how far a chord lies from the tonic and how it pulls to it. Nothing names a succession.
+  unusual progression:
+    agrees: partly
+    note: As for the usual progression.
+  cadential role:
+    agrees: partly
+    note: Only the cadential six-four is named. Other cadences are found by a reader whose findings aren't in this JSON.
+    for: [chord.propose_cadential_dominant, key.sign.tonic_six_four]
+  pedal:
+    agrees: closely
+    note: Says that the chord stands above a held bass that is a pedal point. A pedal in an upper voice isn't covered.
+    for: [pool.borne_out.tonic_pedal]
+  emphasis:
+    agrees: nothing
+    note: harmo reads no dynamics, texture or climax.
+
+  # About either.
+  sequence:
+    agrees: nothing
+    note: harmo has no rule about sequences.
+  like passage:
+    agrees: nothing
+    note: harmo doesn't compare a passage with another when it names chords and keys.
+  tempo:
+    agrees: nothing
+    note: harmo counts in quarter notes and reads no tempo.
+  other:
+    agrees: partly
+    note: What it says has to be read.

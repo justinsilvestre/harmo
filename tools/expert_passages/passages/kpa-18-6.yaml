@@ -1,0 +1,88 @@
+id: kpa-18-6
+source: Kostka, Payne and Almén 2023
+page: '305'
+example: 18-6
+piece: Tchaikovsky, Mazurka, op. 39, no. 10
+bars: 9-16
+score:
+  corpus: textbooks-kostka-stefan-tonal-harmony-ex18-6
+bar_note: bar 9 of the book is measure 1 of the file
+kinds:
+- change of key
+- common chord
+- bass and inversion
+account: A modulation from i to III. The C7 chord, whose Bb bass goes on in the mind from the first beat, is more
+  natural in F than in d, so it marks the new key; the Bb triad before it is the common chord.
+moments:
+- at: '5.1'
+  to: '5.3'
+  asks: reading
+  accepts:
+  - reading: VI in d
+    stands: equal
+  - reading: IV in F
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: in both keys
+    says: it is the chord just before the first chord that works better in F
+    page: '305'
+    points_to: '5.3'
+  decorates: null
+- at: '5.3'
+  to: '6.1'
+  asks: reading
+  accepts:
+  - reading: V42 in F
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: bass
+    says: Bb is understood as the bass although it no longer sounds
+    page: '305'
+    points_to: '5.1'
+  - kind: fits one key better
+    says: C7 works more naturally in F than in d
+    page: '305'
+    points_to: '5.3'
+  decorates: null
+- at: '5.3'
+  to: '8.2'
+  asks: key
+  accepts:
+  - reading: F
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: fits one key better
+    says: the C7 chord belongs more naturally to F
+    page: '305'
+    points_to: '5.3'
+  decorates: null
+- at: '1.1'
+  to: '5.1'
+  asks: key
+  accepts:
+  - reading: d
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons: []
+  decorates: null
+reconsiders: []
+quote: The C7 chord (B♭ is the implied bass note) functions more naturally in F than in d and is preceded by the
+  common chord.
+seen_before: true
+pattern: common-chord-before-first-signal
+also_shows: ['bass-note-goes-on-in-mind']

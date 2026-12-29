@@ -1,0 +1,41 @@
+id: note-brahms-requiem-1
+source: Mark Gotham, sources/When-in-Rome/Corpus/Orchestral/Brahms,_Johannes/Ein_deutsches_Requiem,_Op._45/1/analysis.txt
+page: null
+example: null
+piece: Brahms, Ein deutsches Requiem, i
+bars: 13-14
+score:
+  file: note-brahms-requiem-1.musicxml
+bar_note: the score has bars 1-20 of the movement
+kinds:
+- altered chord
+- pedal
+account: The sense of the leading-tone seventh chord from the bar before may linger. But there is no E any more,
+  and the G has its own chromatic lower neighbor, so the analyst writes a diminished supertonic triad.
+moments:
+- at: '14.2'
+  to: '14.4'
+  asks: reading
+  accepts:
+  - reading: iio in F
+    stands: chosen
+  argued_against:
+  - viio7 in F
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: notes make the chord
+    says: the leading tone E no longer sounds
+    page: null
+    points_to: '14.2'
+  - kind: by step
+    says: the G has its own chromatic lower neighbor
+    page: null
+    points_to: 14.1.5
+  decorates: null
+reconsiders: []
+quote: Even if the sense of leading-tone 7th persists, there is no hint of an E here
+seen_before: false
+pattern: earlier-chord-lingers-but-note-is-gone
+also_shows: []

@@ -1,0 +1,76 @@
+id: asc-9-15
+source: Aldwell, Schachter and Cadwallader 2019
+page: '157'
+example: 9-15
+piece: Beethoven, Piano Sonata Op. 2 No. 1, III
+bars: 1-4
+score:
+  file: asc-9-15.musicxml
+bar_note: The upbeat is measure 0. The file ends where the print ends, on beat 2 of bar 4.
+kinds:
+- main and decorating chords
+account: The F minor chord in bar 3 only passes between V43 and V6, framed by a voice exchange in the
+  outer voices. Melody and rhythm make it impossible to hear it as a goal, and just as impossible to hear
+  the F minor chord of bar 4 as anything else.
+moments:
+- at: '3.1'
+  to: '3.2'
+  asks: reading
+  accepts:
+  - reading: V43 in f
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: by step
+    says: start of the voice exchange between the outer voices
+    page: '157'
+    points_to: '3.1'
+  decorates: null
+- at: '3.2'
+  to: '3.3'
+  asks: reading
+  accepts:
+  - reading: V65 in f
+    stands: chosen
+  - reading: i in f
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: by step
+    says: the chord passes between V43 and V6 inside a voice exchange
+    page: '157'
+    points_to: '3.2'
+  - kind: strong or weak beat
+    says: melody and rhythm keep it from sounding like a goal
+    page: '157'
+    points_to: '3.2'
+  decorates:
+    reading: V65 in f
+    how: passing
+- at: '4.1'
+  to: null
+  asks: reading
+  accepts:
+  - reading: i in f
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: goal
+    says: the same melodic and rhythmic factors make this one a goal
+    page: '157'
+    points_to: '4.1'
+  decorates: null
+reconsiders: []
+quote: Melodic and rhythmic factors make it impossible to hear the first one as a goal
+seen_before: true
+pattern: passing-chord-inside-one-chord
+also_shows: []

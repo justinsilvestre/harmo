@@ -1,0 +1,78 @@
+id: kpa-22-14
+source: Kostka, Payne and Almén 2023
+page: '388'
+example: 22-14
+piece: Beethoven, String Quartet, op. 18, no. 1, ii
+bars: 31-34
+score:
+  corpus: quartets-beethoven-ludwig-van-op018-no1-2
+bar_note: null
+kinds:
+- chord named by its resolution
+- enharmonic
+- altered chord
+account: The chord on Db in bar 33 sounds like the dominant seventh of the Neapolitan, all the more after a Neapolitan
+  sixth. Only its resolution to V7 shows it to be a German sixth, with B natural moving down chromatically to Bb,
+  the seventh of V.
+moments:
+- at: '33.1'
+  to: 33.2.5
+  asks: reading
+  accepts:
+  - reading: bII6 in F
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons: []
+  decorates: null
+- at: 33.2.5
+  to: '33.4'
+  asks: reading
+  accepts:
+  - reading: Ger65 in F
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: the corpus score has no Ab in this chord; the author calls it a German sixth all the same
+  reasons:
+  - kind: resolution
+    says: the move to V7 is needed before its function is clear
+    page: '388'
+    points_to: '33.4'
+  - kind: resolution
+    says: B natural goes down to Bb, the seventh of V7
+    page: '388'
+    points_to: '33.4'
+  decorates: null
+- at: '33.4'
+  to: '34.1'
+  asks: reading
+  accepts:
+  - reading: V7 in F
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: the Bb coming from B natural is its seventh
+    page: '388'
+    points_to: 33.2.5
+  decorates: null
+reconsiders:
+- at: 33.2.5
+  first: V7/bII in F
+  then: Ger65 in F
+  once: '33.4'
+  because:
+    kind: resolution
+    says: it sounds like the dominant of the Neapolitan just heard until it resolves to V7
+    page: '388'
+quote: The resolution to V7 is needed before its function is clear to us.
+seen_before: true
+pattern: dominant-seventh-turns-augmented-sixth
+also_shows: []

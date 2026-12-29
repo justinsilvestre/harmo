@@ -1,0 +1,102 @@
+id: asc-33-6
+source: Aldwell, Schachter and Cadwallader 2019
+page: '637'
+example: 33-6
+piece: Beethoven, Piano Sonata op. 13, i
+bars: 133-140
+score:
+  corpus: piano-sonatas-beethoven-ludwig-van-op013-pathetique-1
+bar_note: null
+kinds:
+- change of key
+- enharmonic
+- common chord
+account: The modulation from G minor to E minor turns on a diminished seventh chord that belongs to G
+  minor and is reinterpreted. Its E flat, the seventh of the chord, becomes D sharp, the new leading tone.
+  In its new sense the chord embellishes the V7 that brings in E minor.
+moments:
+- at: 134.2.875
+  to: '134.3'
+  asks: reading
+  accepts:
+  - reading: viio43 in g
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: spelling
+    says: E flat is the seventh of the chord
+    page: '637'
+    points_to: 134.2.875
+  - kind: key held so far
+    says: the chord belongs to G minor
+    page: '637'
+    points_to: '133.1'
+  decorates: null
+- at: 135.2.875
+  to: 135.3.5
+  asks: reading
+  accepts:
+  - reading: viio42 in e
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: spelling
+    says: E flat has become D sharp, which works as the new leading tone
+    page: '637'
+    points_to: 135.2.875
+  - kind: resolution
+    says: it embellishes the V7 that leads to E minor
+    page: '637'
+    points_to: 135.3.5
+  decorates: null
+- at: 135.3.5
+  to: '135.4'
+  asks: reading
+  accepts:
+  - reading: V7 in e
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: The authors do not say exactly where this V7 stands; the place is inferred from the notes.
+  reasons:
+  - kind: dominant of the new key
+    says: it ushers in the E minor tonic
+    page: '637'
+    points_to: '137.1'
+  decorates: null
+- at: '137.1'
+  to: '137.2'
+  asks: reading
+  accepts:
+  - reading: i in e
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: goal
+    says: the E minor tonic
+    page: '637'
+    points_to: '137.1'
+  decorates: null
+reconsiders:
+- at: '135.1'
+  first: viio42 in g
+  then: viio7 in e
+  once: 135.2.875
+  because:
+    kind: spelling
+    says: the same sound as a bar earlier; the E flat is turned into D sharp and becomes a leading tone
+    page: '637'
+quote: A diminished seventh chord belonging to G minor is reinterpreted so that it leads to E minor
+seen_before: true
+pattern: diminished-seventh-changes-key
+also_shows: []

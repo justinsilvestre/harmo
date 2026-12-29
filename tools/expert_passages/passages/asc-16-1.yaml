@@ -1,0 +1,113 @@
+id: asc-16-1
+source: Aldwell, Schachter and Cadwallader 2019
+page: 263-265
+example: 16-1
+piece: Schumann, Armes Waisenkind, Op. 68 No. 6
+bars: 1-8
+score:
+  file: asc-16-1.musicxml
+bar_note: The upbeat is measure 0.
+kinds:
+- tonicization or modulation
+- main and decorating chords
+account: 'The main points are i (bars 1-2), III (bars 2-3) and V (bar 4). The G triad of bar 2 has two meanings:
+  natural VII in A minor, and dominant of the C chord, which makes III sound like a goal. The chords of bar 2 even
+  suggest vi-V-I in C without any accidental. From III a passing tone in the bass, carrying iio6, leads to V.'
+moments:
+- at: '2.1'
+  to: 2.1.5
+  asks: reading
+  accepts:
+  - reading: i in a
+    stands: chosen
+  - reading: vi in C
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: notes of the scale
+    says: the chords of the bar suggest vi-V-I in C, since III shares all notes with natural minor
+    page: '265'
+    points_to: '2.1'
+  decorates: null
+- at: 2.1.5
+  to: '2.2'
+  asks: reading
+  accepts:
+  - reading: VII in a
+    stands: equal
+  - reading: V/III in a
+    stands: equal
+  - reading: V in C
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: in both keys
+    says: the chord is part of A minor and at the same time the applied dominant of C
+    page: '264'
+    points_to: 2.1.5
+  - kind: notes of the scale
+    says: the chords of the bar suggest vi-V-I in C without any accidental
+    page: '265'
+    points_to: '2.2'
+  decorates: null
+- at: '2.2'
+  to: '3.2'
+  asks: reading
+  accepts:
+  - reading: III in a
+    stands: chosen
+  - reading: I in C
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: goal
+    says: its own dominant makes III sound like a goal; it is a resting place midway between i and V
+    page: '264'
+    points_to: '2.2'
+  decorates: null
+- at: '3.2'
+  to: '4.1'
+  asks: reading
+  accepts:
+  - reading: iio6 in a
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: by step
+    says: the bass passes on D from III to V
+    page: '264'
+    points_to: '3.2'
+  decorates: null
+- at: '4.1'
+  to: '5.1'
+  asks: reading
+  accepts:
+  - reading: V in a
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: the first phrase ends with a half cadence
+    page: '264'
+    points_to: '4.1'
+  decorates: null
+reconsiders: []
+quote: On the one hand, it is an element of the A-minor tonality
+seen_before: false
+pattern: seventh-degree-in-minor-leads-to-third
+also_shows: []

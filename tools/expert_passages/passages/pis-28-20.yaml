@@ -1,0 +1,69 @@
+id: pis-28-20
+source: Piston 1987, Harmony, 5th ed. (DeVoto)
+page: '442'
+example: 28-20
+piece: Schumann, Dichterliebe, no. 12, Am leuchtenden Sommermorgen
+bars: two bars
+score:
+  corpus: openscore-liedercorpus-schumann-robert-dichterliebe-op-48-12-am-leuchtenden-sommermorgen
+bar_note: the example is the piano part of measures 16 and 17 of the file
+kinds:
+- change of key
+- enharmonic
+- altered chord
+account: The altered chord is the common chord of an unexpected change from B flat to G. In B flat it is a dominant
+  of IV with raised fifth and would go to IV in first inversion. Instead its B flat is reinterpreted as A sharp
+  and the chord goes to G.
+moments:
+- at: 16.2.5
+  to: '17.1'
+  asks: reading
+  accepts:
+  - reading: V+42/IV in Bb
+    stands: equal
+  - reading: V64 in G
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: the author adds in words “raised 5th” to the first label and “5th raised & lowered” to the second
+  reasons:
+  - kind: resolution
+    says: the expected resolution is IV6 of B flat, but the chord goes to G
+    page: '442'
+    points_to: '17.1'
+  - kind: spelling
+    says: the B flat is reinterpreted as A sharp
+    page: '442'
+    points_to: 16.2.5
+  decorates: null
+- at: '17.1'
+  to: '18.1'
+  asks: reading
+  accepts:
+  - reading: I in G
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: the altered chord resolves here unexpectedly
+    page: '442'
+    points_to: '17.1'
+  decorates: null
+reconsiders:
+- at: 16.2.5
+  first: V+42/IV in Bb
+  then: V64 in G
+  once: '17.1'
+  because:
+    kind: resolution
+    says: the chord goes to G and not to IV6 of B flat as expected
+    page: '442'
+quote: an unexpected modulation from B♭ major to G major, in which the B♭ is reinterpreted as A♯
+seen_before: false
+test_piece: true
+pattern: raised-fifth-turns-into-leading-tone
+also_shows: []

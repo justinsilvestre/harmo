@@ -1,0 +1,111 @@
+id: kpa-13-9
+source: Kostka, Payne and Almén 2023
+page: '210'
+example: 13-9
+piece: Bach, Allein Gott in der Höh’ sei Ehr (end of the fugue)
+bars: 87-89
+score:
+  file: kpa-13-9.musicxml
+bar_note: Only the printed fragment is in the file. Bar 87 of the book is measure 1 of the file. No metre is printed;
+  the file counts six quarter notes to the bar.
+kinds:
+- pedal
+- cadence
+- main and decorating chords
+account: 'In one sense the piece ends with the cadence on the first beat of bar 88. What follows is an extension:
+  IV, vii° and I in the upper voices over a held tonic. Those chords can be named, without inversions, but the pedal
+  is stronger than they are and stands for the tonic.'
+moments:
+- at: '1.1'
+  to: '2.1'
+  asks: reading
+  accepts:
+  - reading: V65 in G
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: an inverted dominant ends the piece because the bass has the chorale melody
+    page: '210'
+    points_to: '1.1'
+  decorates: null
+- at: '2.1'
+  to: '2.3'
+  asks: reading
+  accepts:
+  - reading: I in G
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: the piece in a sense ends here with an authentic cadence
+    page: '210'
+    points_to: '2.1'
+  decorates: null
+- at: '2.3'
+  to: '2.5'
+  asks: reading
+  accepts:
+  - reading: I in G
+    stands: chosen
+  - reading: IV in G
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: pedal
+    says: the held tonic outweighs the upper voices and represents the tonic harmony
+    page: '210'
+    points_to: '2.3'
+  decorates:
+    reading: I in G
+    how: over a pedal
+- at: '2.5'
+  to: '3.1'
+  asks: reading
+  accepts:
+  - reading: I in G
+    stands: chosen
+  - reading: viio in G
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: pedal
+    says: the held tonic outweighs the upper voices and represents the tonic harmony
+    page: '210'
+    points_to: '2.5'
+  decorates:
+    reading: I in G
+    how: over a pedal
+- at: '3.1'
+  to: null
+  asks: reading
+  accepts:
+  - reading: I in G
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: pedal
+    says: the harmony agrees with the held note again
+    page: '210'
+    points_to: '3.1'
+  decorates: null
+reconsiders: []
+quote: in a very real sense, the pedal overpowers the upper parts and represents the tonic harmony
+seen_before: false
+pattern: chords-over-tonic-pedal
+also_shows: []

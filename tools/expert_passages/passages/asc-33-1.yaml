@@ -1,0 +1,68 @@
+id: asc-33-1
+source: Aldwell, Schachter and Cadwallader 2019
+page: 632-633
+example: 33-1
+piece: Beethoven, Piano Sonata op. 106, i
+bars: 35-41
+score:
+  corpus: piano-sonatas-beethoven-ludwig-van-op106-hammerklavier-1
+bar_note: null
+kinds:
+- change of key
+- common chord
+- altered chord
+account: The exposition goes from B flat major to G major, keys that have no diatonic chord in common. The
+  turn is the D major triad of bar 37, major III of B flat and V of G, whose F sharp follows directly on the
+  F of the chord before. As the common chord is altered in the first key, this is a chromatic modulation.
+moments:
+- at: '35.1'
+  to: '37.3'
+  asks: reading
+  accepts:
+  - reading: I in Bb
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons: []
+  decorates: null
+- at: '37.4'
+  to: '39.1'
+  asks: reading
+  accepts:
+  - reading: III in Bb
+    stands: equal
+  - reading: V in G
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: in both keys
+    says: the D major triad belongs to both keys, as altered III of the first and V of the second
+    page: '633'
+    points_to: '37.4'
+  - kind: other
+    says: F goes directly to F sharp, a chromatic inflection that sets the two keys sharply side by side
+    page: '633'
+    points_to: '37.4'
+  decorates: null
+- at: '41.1'
+  to: '42.1'
+  asks: reading
+  accepts:
+  - reading: V7 in G
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons: []
+  decorates: null
+reconsiders: []
+quote: an inner-voice tone of the pivotal D-major triad
+seen_before: true
+pattern: altered-chord-as-hinge
+also_shows: []

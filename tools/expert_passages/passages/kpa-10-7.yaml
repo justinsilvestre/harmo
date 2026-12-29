@@ -1,0 +1,84 @@
+id: kpa-10-7
+source: Kostka, Payne and Almén 2023
+page: '148'
+example: 10-7
+piece: Schumann, Folk Song, op. 68 no. 9
+bars: 1-4
+score:
+  file: kpa-10-7.musicxml
+bar_note: The file holds the four bars printed. The grace note of bar 3 and the arpeggio signs are left out.
+kinds:
+- cadence
+account: V7 goes to VI in the third bar, a deceptive progression, but no deceptive cadence, because the passage
+  is heading for the V of the fourth bar. The iv6–V there is a Phrygian half cadence, which does not mean that the
+  music is in the Phrygian mode.
+moments:
+- at: '3.3'
+  to: '3.4'
+  asks: reading
+  accepts:
+  - reading: V7 in d
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: usual progression
+    says: with the chord after it, it makes a deceptive progression
+    page: '148'
+    points_to: '3.3'
+  decorates: null
+- at: '3.4'
+  to: '4.1'
+  asks: reading
+  accepts:
+  - reading: VI in d
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: goal
+    says: it follows V7 deceptively but is not where the passage is heading, so there is no cadence here
+    page: '148'
+    points_to: '3.4'
+  decorates: null
+- at: '4.2'
+  to: '4.3'
+  asks: reading
+  accepts:
+  - reading: iv6 in d
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: it makes a half cadence of the Phrygian kind with the V after it
+    page: '148'
+    points_to: '4.2'
+  decorates: null
+- at: '4.3'
+  to: null
+  asks: reading
+  accepts:
+  - reading: V in d
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: goal
+    says: it is the goal of the passage, a half cadence
+    page: '148'
+    points_to: '4.3'
+  decorates: null
+reconsiders: []
+quote: because the goal of the passage is the V in m. 4, not the VI in m. 3
+seen_before: false
+pattern: deceptive-progression-without-cadence
+also_shows: []

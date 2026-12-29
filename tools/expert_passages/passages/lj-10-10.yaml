@@ -1,0 +1,41 @@
+id: lj-10-10
+source: Lerdahl and Jackendoff 1983, A Generative Theory of Tonal Music
+page: "261"
+example: "10.10"
+piece: Bach, Well-Tempered Clavier I, Prelude in C
+bars: "20-24"
+score:
+  corpus: keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-01
+bar_note: measures have the same numbers
+kinds:
+- nonchord tones
+- incomplete or broken chord
+account: The E of bar 21 is a suspension that ought to go to D over the F chord. D comes only in bar 23, when the
+  chord has changed. The chord it would have made never sounds, so the authors put it into their reduction, and
+  hold that it stands behind the whole subdominant passage of bars 20-23.
+moments:
+- at: "21.1"
+  to: "22.1"
+  asks: reading
+  accepts:
+  - reading: ii65 in C
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: implied note
+    says: the D that would complete the chord is understood; E is held in its place
+    page: "261"
+    points_to: "21.2"
+  - kind: resolution
+    says: E resolves to D only in bar 23, by which time the chord has changed
+    page: "261"
+    points_to: "23.2"
+  decorates: null
+reconsiders: []
+quote: stands behind the entire subdominant passage
+seen_before: true
+pattern: resolution-comes-after-chord-has-gone
+also_shows: []

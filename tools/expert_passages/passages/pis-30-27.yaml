@@ -1,0 +1,79 @@
+id: pis-30-27
+source: Piston 1987, Harmony, 5th ed. (DeVoto)
+page: '481'
+example: 30-27
+piece: Fauré, Impromptu no. 2, op. 31
+bars: four bars
+score:
+  file: pis-30-27.musicxml
+bar_note: only the fragment the book prints; the two upbeat notes are measure 0; the metre, not printed in the example,
+  is written as 6/8
+kinds:
+- sequence
+- enharmonic
+- other
+account: The four chords could be explained as a modulating sequence of augmented sixths, but are not really heard
+  so. They are one dominant seventh that moves up the chromatic scale as a line, against the natural resolution
+  of the seventh.
+moments:
+- at: '2.1'
+  to: '3.1'
+  asks: chord
+  accepts:
+  - reading: Db7 / Db
+    stands: chosen
+  argued_against:
+  - German sixth on Db
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: by step
+    says: one dominant seventh moves up the chromatic scale as a single line
+    page: '481'
+    points_to: '2.1'
+  - kind: unusual progression
+    says: it goes against the natural resolution of the seventh
+    page: '481'
+    points_to: '3.1'
+  decorates: null
+- at: '3.1'
+  to: '4.1'
+  asks: chord
+  accepts:
+  - reading: D7 / D
+    stands: chosen
+  argued_against:
+  - German sixth on D
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: by step
+    says: one dominant seventh moves up the chromatic scale as a single line
+    page: '481'
+    points_to: '3.1'
+  decorates: null
+- at: '4.1'
+  to: 4.3.5
+  asks: chord
+  accepts:
+  - reading: Eb7 / Eb
+    stands: chosen
+  argued_against:
+  - German sixth on Eb
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: by step
+    says: one dominant seventh moves up the chromatic scale as a single line
+    page: '481'
+    points_to: '4.1'
+  decorates: null
+reconsiders: []
+quote: This example could be explained as a modulating sequence of augmented sixth chords, but it is not really
+  heard that way.
+seen_before: false
+pattern: one-seventh-chord-sliding
+also_shows: []

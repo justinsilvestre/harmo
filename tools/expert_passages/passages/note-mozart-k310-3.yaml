@@ -1,0 +1,62 @@
+id: note-mozart-k310-3
+source: Vasili Byros (proofread by Thomas Robinson and Dmitri Tymoczko), sources/When-in-Rome/Corpus/Piano_Sonatas/Mozart,_Wolfgang_Amadeus/K310/3/analysis_DT.txt
+page: null
+example: null
+piece: Mozart, Piano Sonata K. 310, iii
+bars: 89-92
+score:
+  corpus: piano-sonatas-mozart-wolfgang-amadeus-k310-3
+bar_note: null
+kinds:
+- change of key
+- sequence
+account: The passage could be read in A minor, as a subdominant followed by the dominant of the mediant and the
+  mediant. As it is sequential and A has not been established, the analyst reads it in C.
+moments:
+- at: '90.1'
+  to: '91.1'
+  asks: reading
+  accepts:
+  - reading: V7 in C
+    stands: chosen
+  argued_against:
+  - V7/III in a
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: sequence
+    says: the passage is a sequence
+    page: null
+    points_to: '90.1'
+  - kind: no cadence
+    says: A minor has not been established
+    page: null
+    points_to: '88.1'
+  decorates: null
+- at: '91.1'
+  to: '92.1'
+  asks: reading
+  accepts:
+  - reading: I in C
+    stands: chosen
+  argued_against:
+  - III in a
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: sequence
+    says: the passage is a sequence
+    page: null
+    points_to: '90.1'
+  - kind: no cadence
+    says: A minor has not been established
+    page: null
+    points_to: '88.1'
+  decorates: null
+reconsiders: []
+quote: given its sequential nature and the fact that A has not been established, I am reading it in C.
+seen_before: true
+pattern: unestablished-key-not-used
+also_shows: []

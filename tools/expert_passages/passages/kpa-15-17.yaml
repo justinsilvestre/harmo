@@ -1,0 +1,66 @@
+id: kpa-15-17
+source: Kostka, Payne and Almén 2023
+page: '246'
+example: 15-17
+piece: Bach, Warum betrübst du dich, mein Herz (chorale)
+bars: (not numbered)
+score:
+  corpus: early-choral-bach-johann-sebastian-chorales-145
+bar_note: The example runs from measure 4, beat 4, to measure 6 of the file.
+kinds:
+- main and decorating chords
+- altered chord
+account: The raised sixth degree in the bass, on its way up to the leading tone, carries a half-diminished seventh
+  chord. It is a passing chord between two chords of dominant function, and its numeral stands in parentheses to
+  say so. It leads smoothly to a root-position vii°, which is otherwise unusual.
+moments:
+- at: 5.2.5
+  to: '5.3'
+  asks: reading
+  accepts:
+  - reading: V in a
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons: []
+  decorates: null
+- at: '5.3'
+  to: 5.3.5
+  asks: reading
+  accepts:
+  - reading: '#viø7 in a'
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: by step
+    says: it passes between two chords of dominant function while the bass climbs through the raised sixth to the
+      leading tone
+    page: '246'
+    points_to: '5.3'
+  decorates: null
+- at: 5.3.5
+  to: '5.4'
+  asks: reading
+  accepts:
+  - reading: viio in a
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: by step
+    says: the root position, unusual elsewhere, comes from the smooth motion out of the passing chord
+    page: '246'
+    points_to: 5.3.5
+  decorates: null
+reconsiders: []
+quote: we put the ♯viø7 in parentheses to indicate the chord’s passing function
+seen_before: false
+pattern: passing-chord-between-different-chords
+also_shows: []

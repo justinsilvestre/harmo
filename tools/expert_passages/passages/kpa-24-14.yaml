@@ -1,0 +1,60 @@
+id: kpa-24-14
+source: Kostka, Payne and Almén 2023
+page: "426"
+example: "24-14"
+piece: Beethoven, Piano Sonata, op. 2, no. 1, i
+bars: "24-26"
+score:
+  corpus: piano-sonatas-beethoven-ludwig-van-op002-no1-1
+bar_note: null
+kinds:
+- nonchord tones
+- incomplete or broken chord
+- altered chord
+account: The Fb before bar 25 is the minor ninth of V in Ab and falls by step to Eb, doubling the root, as ninths
+  usually do before the chord resolves. As often, it could also be called a nonchord tone.
+moments:
+- at: "24.4"
+  to: "25.1"
+  asks: reading
+  accepts:
+  - reading: V9 in Ab
+    stands: chosen
+  - reading: V7 in Ab
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: the author writes V with a flat ninth
+  reasons:
+  - kind: notes make the chord
+    says: Fb is the ninth, from the minor mode, of the dominant
+    page: "426"
+    points_to: "24.4"
+  - kind: by step
+    says: it moves down a step to the root, so it could also be a nonchord tone
+    page: "426"
+    points_to: "25.1"
+  decorates: null
+- at: "25.1"
+  to: "25.3"
+  asks: reading
+  accepts:
+  - reading: V7 in Ab
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: the ninth has gone to the root while the chord stays
+    page: "426"
+    points_to: "24.4"
+  decorates: null
+reconsiders: []
+quote: moves down by step to E♭5, the root of the V7.
+seen_before: true
+test_piece: true
+pattern: ninth-falls-to-root-within-chord
+also_shows: []

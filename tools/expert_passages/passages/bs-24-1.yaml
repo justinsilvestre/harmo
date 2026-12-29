@@ -1,0 +1,68 @@
+id: bs-24-1
+source: Burstein and Straus 2014
+page: '329'
+example: '24.1'
+piece: Mozart, Piano Sonata K. 279, iii
+bars: three bars (91-93)
+score:
+  corpus: piano-sonatas-mozart-wolfgang-amadeus-k279-3
+bar_note: the book gives no bar numbers; its three bars are measures 91-93 of the file
+kinds:
+- nonchord tones
+- main and decorating chords
+account: Over a held F the upper voices pass through A and C, which with the bass make the notes of a IV chord.
+  It is only an apparent chord from passing tones and embellishes the V42 that lasts through the bar.
+moments:
+- at: '92.1'
+  to: '92.2'
+  asks: reading
+  accepts:
+  - reading: V42 in C
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons: []
+  decorates: null
+- at: '92.2'
+  to: 92.2.5
+  asks: reading
+  accepts:
+  - reading: V42 in C
+    stands: chosen
+  - reading: IV in C
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: bass
+    says: the bass is sustained
+    page: '329'
+    points_to: '92.1'
+  - kind: by step
+    says: the upper notes are passing tones between notes of the V42
+    page: '329'
+    points_to: '92.2'
+  decorates:
+    reading: V42 in C
+    how: passing
+- at: '93.1'
+  to: 93.1.25
+  asks: reading
+  accepts:
+  - reading: I6 in C
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons: []
+  decorates: null
+reconsiders: []
+quote: Passing tones above a sustained bass form the notes of “IV” (F–A–C), which embellishes V42.
+seen_before: true
+pattern: upper-voices-over-still-bass
+also_shows: []

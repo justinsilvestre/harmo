@@ -1,0 +1,39 @@
+id: note-mozart-k311-3
+source: Damon Sink (proofread by Dmitri Tymoczko and Jose Martins), sources/When-in-Rome/Corpus/Piano_Sonatas/Mozart,_Wolfgang_Amadeus/K311/3/analysis_DT.txt
+page: null
+example: null
+piece: Mozart, Piano Sonata K. 311, iii
+bars: 121-124
+score:
+  corpus: piano-sonatas-mozart-wolfgang-amadeus-k311-3
+bar_note: null
+kinds:
+- six-four
+- sequence
+account: What looks like a tonic six-four at the start of the bar is taken as a suspension before the next chord.
+  This brings out the line of descending first-inversion triads.
+moments:
+- at: '122.1'
+  to: 122.2.5
+  asks: reading
+  accepts:
+  - reading: III6 in b
+    stands: chosen
+  argued_against:
+  - i64 in b
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: sequence
+    says: the passage is a descent in first-inversion triads
+    page: null
+    points_to: 121.2.5
+  decorates:
+    reading: III6 in b
+    how: suspension
+reconsiders: []
+quote: I consider the "i64" a suspension, to highlight the descending first inversion triads.
+seen_before: true
+pattern: suspensions-over-parallel-sixth-chords
+also_shows: []

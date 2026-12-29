@@ -1,0 +1,103 @@
+id: cf-4-15
+source: Caplin 1998, Classical Form
+page: 57-58
+example: '4.15'
+piece: Haydn, String Quartet in G, Op. 64 no. 4, i
+bars: 1-8
+score:
+  file: cf-4-15.musicxml
+bar_note: the pickup is measure 0 of the file; bar numbers are the same
+kinds:
+- change of key
+- cadence
+- common chord
+account: The first phrase makes a quick cadence in D, even with a tiny codetta. When the theme starts again
+  in G, the D chord is easily heard as the dominant of a half cadence in the home key.
+moments:
+- at: '3.3'
+  to: '3.4'
+  asks: reading
+  accepts:
+  - reading: vi in G
+    stands: equal
+  - reading: ii in D
+    stands: equal
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: in both keys
+    says: the chord is bracketed in both keys
+    page: '58'
+    points_to: '3.3'
+  decorates: null
+- at: '3.4'
+  to: '4.1'
+  asks: reading
+  accepts:
+  - reading: V7 in D
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: dominant of the new key
+    says: the bar quickly turns to D
+    page: '57'
+    points_to: '3.4'
+  decorates: null
+- at: '4.1'
+  to: 4.1.5
+  asks: reading
+  accepts:
+  - reading: I in D
+    stands: equal
+  - reading: V in G
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadence confirms
+    says: a perfect cadence in D, with a short codetta to confirm it
+    page: '57'
+    points_to: '4.1'
+  - kind: old key returns
+    says: the second phrase returns emphatically to G
+    page: '57'
+    points_to: '5.1'
+  decorates: null
+- at: '5.1'
+  to: '6.1'
+  asks: reading
+  accepts:
+  - reading: I in G
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: old key returns
+    says: the theme starts again in the home key
+    page: '57'
+    points_to: '5.1'
+  decorates: null
+reconsiders:
+- at: '4.1'
+  first: I in D
+  then: V in G
+  once: '5.1'
+  because:
+    kind: old key returns
+    says: with the return to G the first phrase is a question answered in the home key
+    page: '57'
+    points_to: '5.1'
+quote: it is easy to hear that the D-major harmony at the end of the antecedent marks a reinterpreted half
+  cadence in the home key
+seen_before: true
+pattern: cadence-heard-back-as-half-cadence
+also_shows: []

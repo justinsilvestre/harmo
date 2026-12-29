@@ -1,0 +1,82 @@
+id: t01-8-6
+source: Temperley 2001, The Cognition of Basic Musical Structures
+page: "213-214"
+example: "8.6"
+piece: Schumann, Dichterliebe, no. 2, Aus meinen Tränen sprießen
+bars: "1-2"
+score:
+  corpus: openscore-liedercorpus-schumann-robert-dichterliebe-op-48-02-aus-meinen-tranen-sprieen
+bar_note: the upbeat is measure 1 of the file, so bar 1 of the song is measure 2
+kinds:
+- opening key
+- incomplete or broken chord
+account: The first chord is only A and C sharp. Alone it sounds as A major. When the bass goes down through G sharp
+  to an F sharp minor chord, all three chords together sound as one F sharp minor harmony. The plain D major and
+  A major chords of the next bar make A major the better hearing again. But if the song follows the first song,
+  which ends on a C sharp seventh, the chord is F sharp minor once more.
+moments:
+- at: "1.1"
+  to: "2.1.5"
+  asks: chord
+  accepts:
+  - reading: A maj / A
+    stands: chosen
+  - reading: F# min / A
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: notes make the chord
+    says: A and C sharp are more naturally root and third than third and fifth
+    page: "213"
+    points_to: "1.1"
+  - kind: usual progression
+    says: the D major and A major chords that follow are nearer to A than to F sharp
+    page: "213"
+    points_to: "3.1"
+  - kind: other
+    says: F sharp minor only if the C sharp seventh at the end of the song before is still in the ear
+    page: "214"
+    points_to: "1.1"
+  decorates: null
+- at: "2.2"
+  to: "2.2.5"
+  asks: chord
+  accepts:
+  - reading: F# min / F#
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: notes make the chord
+    says: the third chord clearly has F sharp as its root
+    page: "213"
+    points_to: "2.2"
+  decorates: null
+reconsiders:
+- at: "1.1"
+  first: I in A
+  then: i in f#
+  once: "2.2"
+  because:
+    kind: bass
+    says: the bass moves down through G sharp to F sharp minor, and a change of harmony on a weak beat is unwelcome,
+      so the first chords join the third
+    page: "213"
+- at: "1.1"
+  first: i in f#
+  then: I in A
+  once: "3.2"
+  because:
+    kind: usual progression
+    says: clear moves to D major and A major favor A for the opening chord
+    page: "213"
+quote: when preceded by the end of the previous song, it once again implies F# minor
+seen_before: true
+test_piece: true
+pattern: opening-fits-two-keys
+also_shows: []

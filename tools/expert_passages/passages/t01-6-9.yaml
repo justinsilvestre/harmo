@@ -1,0 +1,228 @@
+id: t01-6-9
+source: Temperley 2001, The Cognition of Basic Musical Structures
+page: 148-155, 161, 215-217, 222
+example: 6.7, 6.9
+piece: Bach, French Suite no. 5 in G, Gavotte
+bars: 0-24
+score:
+  file: t01-6-9.musicxml
+bar_note: bar 8 is written as two half bars, so from bar 9 on bar n of the book is measure n+1 of the file; written
+  from the printed example, in which the left hand's last note of bar 9 is C
+kinds:
+- incomplete or broken chord
+- nonchord tones
+- common chord
+account: Many beats of the Gavotte hold only two different notes, or notes that could be explained in several ways.
+  Temperley chooses the root that continues the harmony around it, begins on a strong beat, lies near the roots
+  before it by fifths, and leaves the weak notes as decorations. A D major chord at bar 9 is first tonic of D and
+  then dominant of G; a turn to C in bars 17-18 is too short to be clearly a new key.
+moments:
+- at: '1.2'
+  to: '1.3'
+  asks: chord
+  accepts:
+  - reading: D maj / F#
+    stands: chosen
+  argued_against:
+  - F# min / F#
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: length
+    says: the first beat clearly has D as its root, and one goes on hearing the same root rather than changing on
+      a weak beat
+    page: '150'
+    points_to: '1.1'
+  - kind: strong or weak beat
+    says: a chord is not readily begun on the second quarter, a weak beat
+    page: '151'
+    points_to: '1.2'
+  decorates: null
+- at: '1.4'
+  to: '2.1'
+  asks: chord
+  accepts:
+  - reading: E min / E
+    stands: chosen
+  argued_against:
+  - C maj / E
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: notes make the chord
+    says: E, G and E are root and third of E minor, and the beat before gives E too
+    page: '150'
+    points_to: '1.3'
+  - kind: strong or weak beat
+    says: a chord is not readily begun on the fourth quarter, a weak beat
+    page: '151'
+    points_to: '1.4'
+  decorates: null
+- at: '4.2'
+  to: 4.2.5
+  asks: chord
+  accepts:
+  - reading: G maj / D
+    stands: chosen
+  argued_against:
+  - D maj / D
+  stated: words
+  sure: false
+  doubt: the author says only that the eighth note should not have the root D by itself; the G chord around it is
+    read from the figure
+  reasons:
+  - kind: length
+    says: a single eighth note is too short to be given a root of its own
+    page: '150'
+    points_to: '4.2'
+  - kind: by step
+    says: the melody note is followed at once by its neighbor below
+    page: '152'
+    points_to: '4.2'
+  decorates: null
+- at: 5.2.5
+  to: '5.3'
+  asks: chord
+  accepts:
+  - reading: D maj / F#
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: the author speaks of the program's choice and calls it intuitively right
+  reasons:
+  - kind: notes make the chord
+    says: three decorating notes sounding together tend to be heard as a harmony
+    page: '161'
+    points_to: 5.2.5
+  decorates: null
+- at: '7.4'
+  to: '8.1'
+  asks: chord
+  accepts:
+  - reading: A maj / A
+    stands: chosen
+  argued_against:
+  - D maj / A
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: by step
+    says: the F sharp at the end is an escape tone, reached but not left by step, and no part of the chord
+    page: '154'
+    points_to: 7.4.5
+  decorates: null
+- at: '10.1'
+  to: '10.3'
+  asks: reading
+  accepts:
+  - reading: I in D
+    stands: equal
+  - reading: V in G
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: in both keys
+    says: the chord can be the tonic of D or the dominant of G; the first hearing rests on what came before, the
+      second on what follows
+    page: '215'
+    points_to: '10.1'
+  decorates: null
+- at: '16.1'
+  to: '16.3'
+  asks: chord
+  accepts:
+  - reading: E min / G
+    stands: chosen
+  argued_against:
+  - G maj / G
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: usual progression
+    says: the bar before is on B, and E is nearer to it by fifths than G is
+    page: '151'
+    points_to: '15.1'
+  - kind: by step
+    says: C and A in the melody circle the B that follows; F sharp and A in the bass are decorations too
+    page: '153'
+    points_to: '16.1'
+  decorates: null
+- at: '18.3'
+  to: '19.3'
+  asks: key
+  accepts:
+  - reading: C
+    stands: equal
+  - reading: G
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: too brief
+    says: the music moves only briefly to the notes of C major, and one can doubt whether to call it a change of
+      key
+    page: '222'
+    points_to: '18.3'
+  decorates: null
+- at: '19.1'
+  to: '19.3'
+  asks: chord
+  accepts:
+  - reading: C maj / C
+    stands: chosen
+  argued_against:
+  - A min / C
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: usual progression
+    says: the chord before is on G, which is next to C by fifths and farther from A
+    page: '152'
+    points_to: '18.3'
+  - kind: notes make the chord
+    says: C and E fit C better than A
+    page: '152'
+    points_to: '19.2'
+  decorates: null
+- at: '19.3'
+  to: '20.1'
+  asks: chord
+  accepts:
+  - reading: D maj / A
+    stands: chosen
+  argued_against:
+  - G maj / A
+  - E min / A
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: strong or weak beat
+    says: if the root is D the chord notes fall on the strong eighths and the decorations on the weak ones
+    page: '154'
+    points_to: '19.3'
+  decorates: null
+reconsiders:
+- at: '10.1'
+  first: I in D
+  then: V in G
+  once: '11.1'
+  because:
+    kind: in both keys
+    says: a pivot chord is first heard by what came before and then again in the light of what follows
+    page: 215-217
+quote: could either be considered as I of D or V of G
+seen_before: true
+pattern: harmony-implied-by-thin-texture
+also_shows: []

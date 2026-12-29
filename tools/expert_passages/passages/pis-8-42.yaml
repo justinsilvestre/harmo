@@ -1,0 +1,57 @@
+id: pis-8-42
+source: Piston 1987, Harmony, 5th ed. (DeVoto)
+page: '131'
+example: 8-42
+piece: Bach, Well-Tempered Clavier II, Prelude 1
+bars: one bar
+score:
+  file: pis-8-42.musicxml
+bar_note: only the fragment the book prints; one bar, with ties coming in from the bar before
+kinds:
+- nonchord tones
+account: The A in the bass at the end of beat 2 looks like a stray note in a C major chord. It can be heard as an
+  anticipation of the third of the IV that follows, taken over by the alto an octave higher.
+moments:
+- at: 1.2.5
+  to: 1.2.75
+  asks: reading
+  accepts:
+  - reading: V7/IV in C
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: the chord is given only by its numeral, which stands under the beginning of the beat; the text explains
+    the A as foreign to it
+  reasons:
+  - kind: resolution
+    says: the A anticipates the third of the next chord
+    page: '131'
+    points_to: '1.3'
+  - kind: other
+    says: 'an implied link to another voice: the alto takes the A over, an octave higher'
+    page: '131'
+    points_to: '1.3'
+  decorates: null
+- at: '1.3'
+  to: '1.4'
+  asks: reading
+  accepts:
+  - reading: IV7 in C
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: notes make the chord
+    says: the A is the third of this chord
+    page: '131'
+    points_to: '1.3'
+  decorates: null
+reconsiders: []
+quote: one can hear it as an anticipation of the third of the IV which follows it, as though by octave transfer
+  to the alto voice
+seen_before: false
+pattern: anticipation
+also_shows: []

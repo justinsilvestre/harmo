@@ -1,0 +1,73 @@
+id: t01-8-12b
+source: Temperley 2001, The Cognition of Basic Musical Structures
+page: "221-222"
+example: 8.12b
+piece: Beethoven, Piano Sonata op. 53 (Waldstein), i
+bars: "28-29"
+score:
+  corpus: piano-sonatas-beethoven-ludwig-van-op053-1
+bar_note: measures have the same numbers
+kinds:
+- six-four
+- main and decorating chords
+account: 'On the second and fourth beats of bar 28 the notes E and G over B make a six-four of E minor, or else
+  they decorate the dominant that follows. The notes speak for a chord, the weak beats against it. Rather than choose,
+  the author would say that one hears both at once: a move of the root to the tonic, and a dominant underneath.'
+moments:
+- at: "28.2"
+  to: "28.3"
+  asks: reading
+  accepts:
+  - reading: i64 in e
+    stands: equal
+  - reading: V in e
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: notes make the chord
+    says: the notes make a tonic six-four
+    page: "221"
+    points_to: "28.2.25"
+  - kind: strong or weak beat
+    says: the chord stands on a weak beat, which speaks for hearing its notes as decoration
+    page: "222"
+    points_to: "28.2"
+  - kind: by step
+    says: E and G can be decorations of the notes of the dominant that follows
+    page: "221"
+    points_to: "28.2"
+  decorates: null
+- at: "28.4"
+  to: "29.1"
+  asks: reading
+  accepts:
+  - reading: i64 in e
+    stands: equal
+  - reading: V in e
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: notes make the chord
+    says: the notes make a tonic six-four
+    page: "221"
+    points_to: "28.4.25"
+  - kind: strong or weak beat
+    says: the chord stands on a weak beat, which speaks for hearing its notes as decoration
+    page: "222"
+    points_to: "28.4"
+  - kind: by step
+    says: E and G can be decorations of the notes of the dominant that follows
+    page: "221"
+    points_to: "28.4"
+  decorates: null
+reconsiders: []
+quote: it might be most satisfactory to say that we hear it both ways at once
+seen_before: true
+pattern: decoration-and-chord-at-once
+also_shows: []

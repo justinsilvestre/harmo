@@ -1,0 +1,74 @@
+id: asc-20-14
+source: Aldwell, Schachter and Cadwallader 2019
+page: '348'
+example: 20-14
+piece: Mozart, "Mi tradì" from Don Giovanni K. 527
+bars: 54-56
+score:
+  file: asc-20-14.musicxml
+bar_note: The file holds the bars printed in the book, numbered as there. The grace note is left out.
+kinds:
+- six-four
+- nonchord tones
+account: Over a held dominant bass a passing six-four joins V7 to V. The seventh moves down, but that does not resolve
+  it, because the note it reaches is itself only passing. The real resolution comes several bars later in the bass.
+moments:
+- at: '54.1'
+  to: '54.4'
+  asks: reading
+  accepts:
+  - reading: V7 in Bb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: Only figures over the bass F are printed. The text calls them V7, six-four and V over a held dominant; the
+    key of B flat is inferred.
+  reasons: []
+  decorates: null
+- at: '54.4'
+  to: '55.1'
+  asks: reading
+  accepts:
+  - reading: V in Bb
+    stands: chosen
+  - reading: I64 in Bb
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: The key is inferred. The figure 6/4 is printed under beat 3, but the upper notes change only on beat 4. The
+    book calls the chord only a passing six-four; its name is taken from the notes.
+  reasons:
+  - kind: by step
+    says: the sixth is a passing tone, not a goal, so the seventh is not resolved by it
+    page: '348'
+    points_to: '54.4'
+  - kind: bass
+    says: the dominant stays in the bass throughout
+    page: '348'
+    points_to: '54.1'
+  decorates:
+    reading: V in Bb
+    how: passing
+- at: '55.1'
+  to: '55.4'
+  asks: reading
+  accepts:
+  - reading: V in Bb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: The key is inferred.
+  reasons:
+  - kind: goal
+    says: it is the chord the passing six-four leads to
+    page: '348'
+    points_to: '55.1'
+  decorates: null
+reconsiders: []
+quote: is a passing tone, not a goal tone
+seen_before: false
+pattern: upper-voices-over-still-bass
+also_shows: ['resolution-moved-to-bass']

@@ -1,0 +1,74 @@
+id: kpa-13-8
+source: Kostka, Payne and Almén 2023
+page: '209'
+example: 13-8
+piece: Mozart, Piano Sonata K. 332, i
+bars: 5-9
+score:
+  corpus: piano-sonatas-mozart-wolfgang-amadeus-k332-1
+bar_note: Bar numbers agree with the file.
+kinds:
+- nonchord tones
+- bass and inversion
+- cadence
+account: The bass leaps to A just before the barline. The A belongs to the coming tonic, while the dominant above
+  has not yet resolved, so it is a free anticipation. It is there because the bass imitates the melody of two bars
+  before.
+moments:
+- at: '8.2'
+  to: 8.3.5
+  asks: reading
+  accepts:
+  - reading: V in F
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: the dominant before the tonic of the next bar
+    page: '209'
+    points_to: '8.2'
+  decorates: null
+- at: 8.3.5
+  to: '9.1'
+  asks: reading
+  accepts:
+  - reading: V in F
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: the dominant has not yet resolved; the A in the bass is an early note of the next chord
+    page: '209'
+    points_to: 8.3.5
+  - kind: like passage
+    says: the bass imitates the melody of bars 5 to 7, which brings this note in early
+    page: '209'
+    points_to: 6.3.5
+  decorates: null
+- at: '9.1'
+  to: '9.2'
+  asks: reading
+  accepts:
+  - reading: I in F
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: here the dominant resolves
+    page: '209'
+    points_to: '9.1'
+  decorates: null
+reconsiders: []
+quote: the bass anticipates the tonic triad before the dominant chord has resolved
+seen_before: true
+pattern: anticipation
+also_shows: []

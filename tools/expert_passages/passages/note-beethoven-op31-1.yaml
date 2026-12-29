@@ -1,0 +1,53 @@
+id: note-beethoven-op31-1
+source: adriannagel (annotator), DCML corpus, public review discussion, https://github.com/DCMLab/beethoven_piano_sonatas/pull/8#issuecomment-877773050
+page: null
+example: null
+piece: Beethoven, Piano Sonata op. 31 no. 1, i
+bars: 126-131
+score:
+  corpus: piano-sonatas-beethoven-ludwig-van-op031-no1-1
+bar_note: the second place the reviewer calls bar 132 is bar 131 in the file and in the published labels
+kinds:
+- change of key
+- common chord
+account: The label for the new key had been put on the chord before. The reviewer wants it on the dominant seventh
+  in third inversion, because on the earlier chord one cannot yet hear the change.
+moments:
+- at: '126.1'
+  to: 126.2.75
+  asks: key
+  accepts:
+  - reading: c
+    stands: chosen
+  argued_against:
+  - F
+  stated: words
+  sure: false
+  doubt: the author names no keys; they follow from the labels, where the chord is the tonic of C minor
+  reasons:
+  - kind: key held so far
+    says: at this chord the change cannot be heard yet
+    page: null
+    points_to: '126.1'
+  decorates: null
+- at: '127.1'
+  to: '128.1'
+  asks: reading
+  accepts:
+  - reading: V42 in F
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: the author names the chord and the bar; the key follows from the labels
+  reasons:
+  - kind: dominant of the new key
+    says: the change comes with the dominant seventh
+    page: null
+    points_to: '127.1'
+  decorates: null
+reconsiders: []
+quote: The change should be always together with the V2 in 127 and 132.
+seen_before: true
+pattern: common-chord-before-first-signal
+also_shows: []

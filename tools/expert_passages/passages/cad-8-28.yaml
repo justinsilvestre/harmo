@@ -1,0 +1,116 @@
+id: cad-8-28
+source: 'Caplin 2024, Cadence: A Study of Closure in Tonal Music'
+page: 474-475
+example: 8.28b
+piece: Chopin, Prelude in A minor, Op. 28 no. 2
+bars: 10-13
+score:
+  file: cad-8-28.musicxml
+bar_note: the book prints bars 5-6, 10-13 and 21-23 as separate fragments; the file holds 10-13
+kinds:
+- enharmonic
+- altered chord
+- nonchord tones
+account: In place of the tonic of D comes a half-diminished seventh. With D-sharp taken as E-flat it is the
+  leading-tone seventh of the fourth degree and so can stand for the tonic. Lowered to a diminished seventh
+  with F-sharp in the bass, it turns into the chord before the dominant of A minor. The lowest notes on the
+  second and sixth eighths are not chord tones.
+moments:
+- at: '10.1'
+  to: '11.1'
+  asks: reading
+  accepts:
+  - reading: V in D
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons: []
+  decorates: null
+- at: '11.1'
+  to: 11.1.5
+  asks: reading
+  accepts:
+  - reading: viiø65/IV in D
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: spelling
+    says: D-sharp is taken as E-flat
+    page: '474'
+    points_to: '11.1'
+  - kind: cadential role
+    says: it stands for the tonic after the dominant, like a dominant seventh on D
+    page: '474'
+    points_to: '10.1'
+  decorates: null
+- at: 11.1.5
+  to: 12.3.5
+  asks: reading
+  accepts:
+  - reading: viiø65/IV in D
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: strong or weak beat
+    says: the low notes on the second and sixth eighths are nonchord tones as a rule
+    page: '474'
+    points_to: 11.1.5
+  decorates: null
+- at: 12.3.5
+  to: '13.1'
+  asks: reading
+  accepts:
+  - reading: viio65/IV in D
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: notes make the chord
+    says: C-sharp falls to C-natural and makes a full diminished seventh
+    page: '474'
+    points_to: 12.3.5
+  - kind: resolution
+    says: it works more plainly as a substitute for a dominant seventh
+    page: '475'
+    points_to: 12.3.5
+  decorates: null
+- at: '13.1'
+  to: 13.4.5
+  asks: reading
+  accepts:
+  - reading: viio7/IV in D
+    stands: equal
+  - reading: viio65/V in a
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: bass
+    says: F-sharp is now in the bass
+    page: '475'
+    points_to: '13.1'
+  - kind: in both keys
+    says: the chord is a pivot to A minor
+    page: '475'
+    points_to: '13.1'
+  - kind: implied note
+    says: the root B is understood, replaced by C-natural
+    page: '475'
+    points_to: '13.1'
+  decorates: null
+quote: we could understand the half-diminished seventh as a “tonic” replacement in the key of D
+seen_before: true
+pattern: tonic-turned-into-dominant
+also_shows: ['diminished-seventh-changes-key']

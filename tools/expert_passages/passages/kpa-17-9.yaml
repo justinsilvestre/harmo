@@ -1,0 +1,218 @@
+id: kpa-17-9
+source: Kostka, Payne and Almén 2023
+page: 283-285
+example: 17-9
+piece: Mozart, Symphony no. 40, K. 550, i
+bars: 56-66
+score:
+  file: kpa-17-9.musicxml
+bar_note: Only the printed fragment is in the file. Bar 56 of the book is measure 1 of the file. All instruments
+  are written where they sound; tremolos are written as eighth notes and trills are left out.
+kinds:
+- sequence
+- tonicization or modulation
+- six-four
+account: A circle of fifths of dominant sevenths goes one step too far, to an E flat seventh that implies A flat.
+  A change from B flat to A flat would be most unexpected. A flat six-fours over the held E flat raise the expectation
+  for five bars, until the bass moves up to E natural and makes vii°7 of V in B flat, and a perfect cadence in B
+  flat follows.
+moments:
+- at: '1.4'
+  to: '2.1'
+  asks: reading
+  accepts:
+  - reading: V7/vi in Bb
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: sequence
+    says: one step in a circle of fifths of major-minor sevenths, each leading tone sinking to become the next seventh
+    page: '283'
+    points_to: '1.4'
+  decorates: null
+- at: '2.1'
+  to: '2.2'
+  asks: reading
+  accepts:
+  - reading: V7/ii in Bb
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: sequence
+    says: one step in a circle of fifths of major-minor sevenths, each leading tone sinking to become the next seventh
+    page: '283'
+    points_to: '2.1'
+  decorates: null
+- at: '2.2'
+  to: '2.3'
+  asks: reading
+  accepts:
+  - reading: V7/V in Bb
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: sequence
+    says: one step in a circle of fifths of major-minor sevenths, each leading tone sinking to become the next seventh
+    page: '283'
+    points_to: '2.2'
+  decorates: null
+- at: '2.3'
+  to: '2.4'
+  asks: reading
+  accepts:
+  - reading: V7 in Bb
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: sequence
+    says: one step in a circle of fifths of major-minor sevenths, each leading tone sinking to become the next seventh
+    page: '283'
+    points_to: '2.3'
+  decorates: null
+- at: '2.4'
+  to: '3.1'
+  asks: reading
+  accepts:
+  - reading: V7/IV in Bb
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: sequence
+    says: one step in a circle of fifths of major-minor sevenths, each leading tone sinking to become the next seventh
+    page: '283'
+    points_to: '2.4'
+  decorates: null
+- at: '3.1'
+  to: '8.1'
+  asks: reading
+  accepts:
+  - reading: V7/bVII in Bb
+    stands: chosen
+  - reading: V7 in Ab
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: The numeral on the page is V7/A♭, under a line in B flat; both names say the same.
+  reasons:
+  - kind: sequence
+    says: the circle of fifths goes a step further than it should
+    page: '283'
+    points_to: '3.1'
+  - kind: goal
+    says: the chord implies a resolution to A flat, and the suspense is kept up for five bars
+    page: '283'
+    points_to: '3.1'
+  decorates: null
+- at: '3.4'
+  to: '4.1'
+  asks: reading
+  accepts:
+  - reading: V7/bVII in Bb
+    stands: chosen
+  - reading: V7 in Ab
+    stands: also possible
+  - reading: I64 in Ab
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: by step
+    says: a pedal six-four over the held E flat, which strengthens the expectation of A flat
+    page: '283'
+    points_to: '3.4'
+  decorates:
+    reading: V7/bVII in Bb
+    how: pedal six-four
+- at: '8.1'
+  to: '9.1'
+  asks: reading
+  accepts:
+  - reading: viio7/V in Bb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: bass
+    says: the bass rises from E flat to E natural
+    page: '283'
+    points_to: '8.1'
+  - kind: old key returns
+    says: the chord leads back to a perfect cadence in B flat
+    page: '283'
+    points_to: '11.1'
+  decorates: null
+- at: '9.1'
+  to: '10.1'
+  asks: reading
+  accepts:
+  - reading: V in Bb
+    stands: chosen
+  - reading: I64 in Bb
+    stands: also possible
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: a cadential six-four on the way to the cadence
+    page: '285'
+    points_to: '9.1'
+  decorates: null
+- at: '8.1'
+  to: '11.2'
+  asks: key
+  accepts:
+  - reading: Bb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadence confirms
+    says: a perfect authentic cadence in B flat
+    page: '283'
+    points_to: '11.1'
+  decorates: null
+- at: '11.1'
+  to: '11.2'
+  asks: reading
+  accepts:
+  - reading: I in Bb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: the goal of the perfect cadence
+    page: '283'
+    points_to: '11.1'
+  decorates: null
+reconsiders: []
+quote: he goes a step “too far,” to an E♭7 in m. 58, implying a resolution to A♭
+seen_before: true
+pattern: chain-of-fifths-goes-too-far
+also_shows: []

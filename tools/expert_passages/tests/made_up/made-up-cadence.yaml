@@ -1,0 +1,27 @@
+id: made-up-cadence
+source: Invented for the tests
+page: "2"
+example: null
+piece: Invented, Little Cadence, bars 1-4
+bars: "1-4"
+score: {file: cadence.musicxml}
+bar_note: null
+kinds: [cadence]
+account: >
+  A plain cadence in C. The author hears the chord of m. 2 as a decoration of the tonic.
+moments:
+  - at: "2.1"
+    to: "3.1"
+    asks: reading
+    accepts:
+      - {reading: "I in C", stands: chosen}
+      - {reading: "IV in C", stands: also possible}
+    argued_against: ["V9 in C"]
+    stated: words
+    sure: true
+    doubt: null
+    reasons:
+      - {kind: by step, says: "Two voices move by step and back.", page: "2", points_to: "2.1"}
+    decorates: {reading: "I in C", how: neighbor}
+reconsiders: []
+quote: null

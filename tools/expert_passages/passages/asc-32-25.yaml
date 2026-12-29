@@ -1,0 +1,156 @@
+id: asc-32-25
+source: Aldwell, Schachter and Cadwallader 2019
+page: 617-619
+example: 32-25
+piece: Schubert, Winterreise, "Der Wegweiser"
+bars: 55-67
+score:
+  corpus: openscore-liedercorpus-schubert-franz-winterreise-d-911-20-der-wegweiser
+bar_note: null
+kinds:
+- six-four
+- main and decorating chords
+- tonicization or modulation
+account: The whole passage stays in G minor. Three voice exchanges prolong the diminished seventh chord applied
+  to V, the last one incomplete, so that the chord becomes an applied V7. The six-four chords of B flat minor
+  and C sharp minor are passing, though rhythm and the leaps of the voice stress them so much that for a moment
+  one might take them for the start of a new key.
+moments:
+- at: '55.1'
+  to: '67.1'
+  asks: key
+  accepts:
+  - reading: g
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons: []
+  decorates: null
+- at: '57.1'
+  to: '58.1'
+  asks: reading
+  accepts:
+  - reading: viio7/V in g
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: other
+    says: the voice exchanges (minor tenth to major sixth) stay within this one chord
+    page: '617'
+    points_to: '60.1'
+  decorates: null
+- at: '61.1'
+  to: '62.1'
+  asks: reading
+  accepts:
+  - reading: viio7/V in g
+    stands: chosen
+  - reading: i64 in bb
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: by step
+    says: a passing six-four within the voice exchange
+    page: '619'
+    points_to: '61.1'
+  - kind: strong or weak beat
+    says: its rhythmic position and the upward leap of the voice stress it and contradict its function
+    page: '619'
+    points_to: '61.1'
+  decorates:
+    reading: viio7/V in g
+    how: passing
+- at: '63.1'
+  to: '64.1'
+  asks: reading
+  accepts:
+  - reading: viio7/V in g
+    stands: chosen
+  - reading: i64 in c#
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: by step
+    says: a passing six-four within the voice exchange
+    page: '619'
+    points_to: '63.1'
+  - kind: strong or weak beat
+    says: its rhythmic position and the upward leap of the voice stress it and contradict its function
+    page: '619'
+    points_to: '63.1'
+  decorates:
+    reading: viio7/V in g
+    how: passing
+- at: '64.1'
+  to: '65.1'
+  asks: reading
+  accepts:
+  - reading: V7/V in g
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: notes make the chord
+    says: the third exchange is incomplete, which turns the diminished seventh into an applied V7
+    page: '617'
+    points_to: '64.1'
+  - kind: spelling
+    says: the C sharp of the accompaniment drives to D, the dominant; the D flat of the voice contradicts it
+      for the sake of the text
+    page: '619'
+    points_to: '65.1'
+  decorates: null
+- at: '65.1'
+  to: '65.2'
+  asks: reading
+  accepts:
+  - reading: V65 in g
+    stands: chosen
+  - reading: V in g
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: The bracket under the reduction gives V 6/5-6/4-4/3 for the whole bar; V65 is its first chord.
+  reasons:
+  - kind: goal
+    says: D is the dominant to which it all drives
+    page: '619'
+    points_to: '65.1'
+  decorates: null
+reconsiders:
+- at: '61.1'
+  first: i64 in bb
+  then: viio7/V in g
+  once: '62.1'
+  because:
+    kind: by step
+    says: emphasis makes one think a new key is being prepared, but the chord is passing; the authors do not
+      say when this becomes clear
+    page: '619'
+- at: '63.1'
+  first: i64 in c#
+  then: viio7/V in g
+  once: '64.1'
+  because:
+    kind: by step
+    says: emphasis makes one think a new key is being prepared, but the chord is passing; the authors do not
+      say when this becomes clear
+    page: '619'
+quote: for a moment the listener might mistakenly believe that a new key area is being prepared.
+seen_before: false
+pattern: passing-chord-inside-one-chord
+also_shows: []

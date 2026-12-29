@@ -1,0 +1,36 @@
+id: note-haydn-op20-4-ii
+source: Néstor Nápoles López, sources/AugmentedNet/rawdata/haydn_op20_harm/op20/4/ii/op20n4-02.hrm
+page: null
+example: null
+piece: Haydn, String Quartet op. 20 no. 4, ii
+bars: 0-1
+score:
+  corpus: quartets-haydn-franz-joseph-op20-no4-2
+bar_note: null
+kinds:
+- incomplete or broken chord
+- other
+account: The upbeat is a single A. The movement is slow enough for the analyst to feel a dominant there, going to
+  the tonic on the first beat.
+moments:
+- at: '0.1'
+  to: '1.1'
+  asks: reading
+  accepts:
+  - reading: V in d
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: tempo
+    says: at this slow tempo a progression from dominant to tonic can be felt
+    page: null
+    points_to: '1.1'
+  decorates: null
+reconsiders: []
+quote: The tempo is slow enough to feel the V-i progression
+seen_before: true
+pattern: slow-upbeat-is-dominant
+also_shows: []

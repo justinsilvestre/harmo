@@ -1,0 +1,37 @@
+id: asc-13-19
+source: Aldwell, Schachter and Cadwallader 2019
+page: '222'
+example: 13-19
+piece: Mozart, Piano Sonata K. 310, II
+bars: 1-4
+score:
+  corpus: piano-sonatas-mozart-wolfgang-amadeus-k310-2
+bar_note: null
+kinds:
+- nonchord tones
+- chord named by its resolution
+account: On the downbeat of bar 3 the notes B flat, D, F and A look like IV7. The A is a suspension that
+  goes down to G, so the chord is better understood as ii65.
+moments:
+- at: '3.1'
+  to: '3.2'
+  asks: reading
+  accepts:
+  - reading: ii65 in F
+    stands: chosen
+  argued_against:
+  - IV7 in F
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: the A in the melody is a suspension; G, which follows, is the chord tone
+    page: '222'
+    points_to: 3.1.25
+  decorates: null
+reconsiders: []
+quote: what at first appears to be IV7 is better understood as
+seen_before: true
+pattern: suspension-chord-named-by-resolution
+also_shows: []

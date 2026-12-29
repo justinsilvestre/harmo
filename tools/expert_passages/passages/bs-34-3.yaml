@@ -1,0 +1,87 @@
+id: bs-34-3
+source: Burstein and Straus 2014
+page: '454'
+example: '34.3'
+piece: Schubert, Dances D. 365 no. 33
+bars: eight bars
+score:
+  file: bs-34-3.musicxml
+bar_note: the bar numbers are those of the excerpt
+kinds:
+- change of key
+- common chord
+- change of mode
+account: 'A dance in F major turns to A flat major. The common chord is F minor: in F it is i, a chord
+  of modal mixture, while in A flat it is the diatonic vi.'
+moments:
+- at: '1.1'
+  to: '2.1'
+  asks: reading
+  accepts:
+  - reading: I in F
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: key held so far
+    says: first key
+    page: '454'
+    points_to: '1.1'
+  decorates: null
+- at: '5.1'
+  to: '5.3'
+  asks: reading
+  accepts:
+  - reading: i in F
+    stands: equal
+  - reading: vi in Ab
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: in both keys
+    says: in F it involves modal mixture, in A flat it is diatonic
+    page: '454'
+    points_to: '5.1'
+  decorates: null
+- at: '5.3'
+  to: '6.1'
+  asks: reading
+  accepts:
+  - reading: IV6 in Ab
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: fits one key better
+    says: read in the second key after the common chord
+    page: '454'
+    points_to: '5.3'
+  decorates: null
+- at: '8.1'
+  to: '8.2'
+  asks: reading
+  accepts:
+  - reading: I in Ab
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadence confirms
+    says: V 6/4-5/3 leads to it
+    page: '454'
+    points_to: '6.1'
+  decorates: null
+reconsiders: []
+quote: The pivot chord i involves modal mixture in the first key (F)
+seen_before: false
+pattern: altered-chord-as-hinge
+also_shows: []

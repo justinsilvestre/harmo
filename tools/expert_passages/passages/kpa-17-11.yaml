@@ -1,0 +1,106 @@
+id: kpa-17-11
+source: Kostka, Payne and Almén 2023
+page: 286-287
+example: 17-11
+piece: Schumann, Auf dem Rhein, op. 51 no. 4
+bars: 25-28
+score:
+  file: kpa-17-11.musicxml
+bar_note: Only the printed fragment is in the file. Bar 25 of the book is measure 1 of the file.
+kinds:
+- chord named by its resolution
+- enharmonic
+- six-four
+account: V7 of vi goes up to B flat, which is the submediant of vi, a deceptive resolution inside the tonicized
+  key. The diminished seventh after it is spelled with G sharp as if it were a leading-tone chord of iii, but it
+  goes to V, delayed by a six-four, and so is vii°7 of V. G sharp is written because the note rises to A.
+moments:
+- at: '1.4'
+  to: '2.1'
+  asks: reading
+  accepts:
+  - reading: viio7/V/vi in F
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons: []
+  decorates: null
+- at: '2.1'
+  to: '2.3'
+  asks: reading
+  accepts:
+  - reading: V7/vi in F
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: it is a dominant of vi that resolves deceptively
+    page: '286'
+    points_to: '2.3'
+  decorates: null
+- at: '2.3'
+  to: '2.4'
+  asks: reading
+  accepts:
+  - reading: VI/vi in F
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: usual progression
+    says: a secondary dominant often goes up to the submediant of the chord it tonicizes
+    page: '286'
+    points_to: '2.3'
+  decorates: null
+- at: '2.4'
+  to: '3.1'
+  asks: reading
+  accepts:
+  - reading: viio7/V in F
+    stands: chosen
+  argued_against:
+  - viio65/iii in F
+  stated: words
+  sure: true
+  doubt: The argument is made on a composed example (17-10b) and then said to hold for this chord. The rejected
+    name fits that example; the inversion differs here.
+  reasons:
+  - kind: resolution
+    says: it goes to V, delayed by a cadential six-four
+    page: '286'
+    points_to: '3.1'
+  - kind: spelling
+    says: 'the spelling is enharmonic: G sharp in place of A flat shows that the note will rise to A'
+    page: '286'
+    points_to: '2.4'
+  decorates: null
+- at: '3.1'
+  to: '3.4'
+  asks: reading
+  accepts:
+  - reading: V in F
+    stands: chosen
+  - reading: I64 in F
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: the six-four stands for the V that it delays
+    page: '286'
+    points_to: '3.4'
+  decorates: null
+reconsiders: []
+quote: more accurately conveys its tendency to resolve up to A
+seen_before: false
+pattern: resolution-overrules-spelling
+also_shows: []

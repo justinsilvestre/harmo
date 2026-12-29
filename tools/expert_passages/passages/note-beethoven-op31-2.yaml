@@ -1,0 +1,61 @@
+id: note-beethoven-op31-2
+source: Dmitri Tymoczko (by the name of the file; the file names no analyst), sources/When-in-Rome/Corpus/Piano_Sonatas/Beethoven,_Ludwig_van/Op031_No2/1/analysis_DT.txt
+page: null
+example: null
+piece: Beethoven, Piano Sonata op. 31 no. 2, i
+bars: 189-191
+score:
+  corpus: piano-sonatas-beethoven-ludwig-van-op031-no2-1
+bar_note: null
+kinds:
+- pedal
+- main and decorating chords
+account: The top D is held through a chain of rising sixth chords. It could be counted into each chord, but that
+  would hide the progression, so the analyst treats it as a pedal in the upper voice.
+moments:
+- at: '189.3'
+  to: '190.2'
+  asks: reading
+  accepts:
+  - reading: bII6 in d
+    stands: chosen
+  argued_against:
+  - bIImaj65 in d
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: pedal
+    says: the held top D is left out of the chord
+    page: null
+    points_to: '189.2'
+  - kind: usual progression
+    says: with the D counted in, the course of the sixth chords would be obscured
+    page: null
+    points_to: '190.3'
+  decorates: null
+- at: '190.3'
+  to: '191.2'
+  asks: reading
+  accepts:
+  - reading: III6 in d
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: the note's text gives this chord as III6, the line of figures below it as iv6
+  reasons:
+  - kind: pedal
+    says: the held top D is left out of the chord
+    page: null
+    points_to: '189.2'
+  - kind: usual progression
+    says: with the D counted in, the course of the sixth chords would be obscured
+    page: null
+    points_to: '190.3'
+  decorates: null
+reconsiders: []
+quote: could include the upper voice in the harmony but it would obscure the analysis
+seen_before: true
+pattern: held-note-not-counted
+also_shows: []
