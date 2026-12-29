@@ -93,6 +93,7 @@ fn leading(ahead: &ArrivalAhead, reading: &Label, music: Music) -> String {
     let key = words::key(reading.key);
     let arrival = music.place(ahead.arrival);
     let from = match (ahead.begins, &ahead.before) {
+        _ if ahead.by == "mode" => "the dominant before it".to_string(),
         ("chord", Some(before)) => {
             let notes = ahead.chord.iter().filter_map(|name| tpc_from_name(name)).map(words::pitch);
             let notes = notes.collect::<Vec<_>>().join("–");
@@ -104,7 +105,7 @@ fn leading(ahead: &ArrivalAhead, reading: &Label, music: Music) -> String {
                     music.place(at)
                 ),
                 None => format!(
-                    "the chords from {from} on, where {notes} is the first that belongs to {key} and not to {before}"
+                    "the chords from {from} on, where {notes} is the first that belongs to {key} and not to {before},"
                 ),
             }
         }
@@ -114,6 +115,10 @@ fn leading(ahead: &ArrivalAhead, reading: &Label, music: Music) -> String {
     };
     let comes = match ahead.by {
         "half_cadence" => format!("the music comes to rest on the dominant of {key} at {arrival}"),
+        "resolution" => {
+            format!("the dominant of {key} goes to its tonic at {arrival}, and the music goes on in {key}")
+        }
+        "mode" => format!("the tonic that the dominant goes to at {arrival} is that of {key}"),
         _ => format!("the music comes to a cadence in {key} at {arrival}"),
     };
     format!("{comes}, which lets {from} be heard in {key}, so nothing counts against that key")

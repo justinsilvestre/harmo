@@ -297,10 +297,16 @@ pub const KEY_FIT: Comparison = Comparison {
               or neighbour note lies outside it, and its chord is as well heard as that of the reading ranked first. The last note \
               up to there that belongs to only one of the two, the key and the one heard before it, must belong to the key, and that \
               dominant must not be the tonic of the key before, reached from its own dominant. \
-              The key before is that of the last reading ranked first in another, and the key begins with the chord before the \
-              first that belongs to it alone, if it has that chord too, or else with that first one; it reaches back no further than \
-              the last chord that belongs to the key before alone, and only as far as the same analysis stays in the key after going \
-              into it within the phrase, but always over the dominant itself. \
+              So does the key of a dominant or leading-tone chord that goes to its tonic on a beat, in the same phrase, each in any \
+              position but a six-four on the tonic and each as well heard, where of the notes that belong to only one of the \
+              two keys, the last before and the next after belong to the key; it is then heard up to the beat of that next note, \
+              or to the first note the key lacks. In both cases the key before is that of the last reading ranked first in \
+              another, and the key begins with the chord before the first that belongs to it alone, if it has that chord too, or \
+              else with that first one; it reaches back no further than the last chord that belongs to the key before alone, and \
+              only as far as the same analysis stays in the key after going into it within the phrase, but always over the dominant itself. \
+              Where the key heard before has the same tonic in the other mode, the tonic's mode alone decides, for the \
+              dominant and the tonic, but a major tonic belongs to the minor key, its third raised, where it ends the group or \
+              where the next note to tell the two apart is the minor key's. \
               The chords are those of the readings \
               ranked first, and all this is judged as the readings were ranked before going back from any arrival. Whether the music \
               moves to that key or only touches on it stays open: readings in both keys go on being offered.",
@@ -343,7 +349,7 @@ pub const KEY_FIT: Comparison = Comparison {
             locator: "p. 31 (the tritone's resolution to 1 and 3 \"creates a strong drive toward the tonic triad\"); p. 270 \
                       (in iii the leading tone lies a fifth above the bass, \"an exceptionally stable interval. This \
                       stability helps to diminish the intense upward drive of 7\"); p. 127 (\"the ear tends to hear the \
-                      repeated chord as an extension of the preceding one\"); p. 248 (\"the continuation makes us reinterpret in retrospect\"); p. 249 (the chord to reinterpret is likely \"the chord just before the first dominant in the new key\"); p. 251 (\"Most modulations and many of the more extensive \
+                      repeated chord as an extension of the preceding one\"); p. 248 (\"the continuation makes us reinterpret in retrospect\"); p. 249 (the chord to reinterpret is likely \"the chord just before the first dominant in the new key\"); p. 584 (a major key and its parallel minor \"share the same dominant\"); p. 251 (\"Most modulations and many of the more extensive \
                       tonicizations confirm the new tonic by means of an authentic cadence\"); p. 252 (the return from the key of the \
                       dominant, by restoring the fourth degree); pp. 184, 376 (accented notes that move on by step)",
         },
@@ -389,9 +395,17 @@ pub const KEY_FIT: Comparison = Comparison {
         Principle {
             about: "dominant",
             text: "Listeners needn't wait for a cadence to hear a new key: its dominant announces it, and the chord before that \
-                   dominant can then be understood in the new key too.",
+                   dominant can then be understood in the new key too. Where the notes of the old key return at once, the dominant was \
+                   only borrowed.",
             citation: 4,
-            pages: "pp. 248–249",
+            pages: "pp. 248–249, 252",
+        },
+        Principle {
+            about: "mode",
+            text: "A major key and the minor key on the same tonic share their dominant, so only the tonic that follows tells \
+                   listeners to which of the two it belongs.",
+            citation: 4,
+            pages: "p. 584",
         },
         Principle {
             about: "resolving",

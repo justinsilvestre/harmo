@@ -279,8 +279,9 @@ export interface WholeCost {
 
 /** The cadence that makes a key clear, and where the key begins because of it (`offers::order::look_back`). */
 export interface ArrivalAhead {
-  /** Whether the music comes to a cadence there, or to rest on the dominant. */
-  by: "cadence" | "half_cadence";
+  /** Whether the music comes to a cadence there, to rest on the dominant, or from a dominant to its tonic: in any
+   * position, going on in the key, or in the other mode than the one heard before. */
+  by: "cadence" | "half_cadence" | "resolution" | "mode";
   /** The slice at which the chord that makes the key clear arrives. */
   arrival: number;
   /** The slice at which the key begins. */
