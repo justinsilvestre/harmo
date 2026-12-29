@@ -18,10 +18,12 @@
 //! initial interpretation of a segment based on subsequent events" (Temperley 2007, p. 89). There the key begins at "the first chord
 //! that seems to be functioning more naturally in the second key than in the first one" (Kostka, Payne and Almén 2023, p. 304).
 //! Without a cadence it begins with the chord before that one, if the key has that chord too: "Back up one chord" (p. 304). It goes
-//! back past no note of the old key alone, and it doesn't rename a tonic on which the old key has just closed, whichever chord of the
-//! new key that is. In the Trio of Haydn's op. 20 no. 4, A stays I in A in the cadence of m. 8, and only the next phrase begins with
-//! it as V in D (Burstein and Straus 2016, p. 370). The old key closes as a key is confirmed here, with a dominant and its tonic,
-//! both in root position.
+//! back past no note of the old key alone, and it leaves two tonics of the old key their name, whichever chord of the
+//! new key they are:
+//! - one on which the old key has just made a cadence. In the Trio of Haydn's op. 20 no. 4, A stays I in A in the cadence of m. 8, and
+//!   only the next phrase begins with it as V in D (Burstein and Straus 2016, p. 370);
+//! - one just reached from its dominant in any position, unless the music was in the new key before and was only away from it: "the
+//!   first key has a special tonal advantage for its having been first" (Piston and DeVoto 1987, p. 227).
 //!
 //! This only decides which reading is listed first. Whether the music moves to the key or only tonicizes it stays open, and
 //! readings in both keys go on being offered.
@@ -620,19 +622,42 @@ impl<'a, R: Fn(usize) -> Option<Ranked>> Listening<'a, R> {
     fn opens(&self, one: &Possible, before: usize, to: usize) -> usize {
         let is_old = |&at: &usize| self.essential(at) & scale(before) & !notes_of(one.key) != 0;
         let since = (one.phrase..=to).rev().find(is_old).map_or(one.phrase, |at| at + 1);
-        self.closed(before, one.phrase..=to).map_or(since, |closed| since.max(closed + 1))
+        self.closed(one, before, to).map_or(since, |closed| since.max(closed + 1))
     }
 
-    /// The last slice of the last tonic among the slices on which the key has made a cadence (`Arrival::Cadence`). The tonic lasts for
-    /// as long as its triad sounds, and a third raised at the cadence belongs to it.
-    fn closed(&self, key: usize, slices: std::ops::RangeInclusive<usize>) -> Option<usize> {
-        let is_cadence = |&at: &usize| {
-            let mut possible = self.found.possible(self.slices, at).iter();
-            possible.any(|one| one.by == Arrival::Cadence && one.key == key && self.to_cadence(one).is_some())
+    /// The last slice of the last tonic of the key `before`, up to the slice `to`, that keeps its name: one with which that key has made
+    /// a cadence (`Arrival::Cadence`), or one reached from its dominant in any position, unless the music had come from the key of the
+    /// arrival and so was only away from it. The tonic lasts for as long as its triad sounds, a raised third included.
+    fn closed(&self, one: &Possible, before: usize, to: usize) -> Option<usize> {
+        let is_reached = |&at: &usize| {
+            self.arrives(Arrival::Cadence, before, at)
+                || self.arrives(Arrival::Resolution, before, at) && !self.comes_from(one, before, at)
         };
-        let tonic = slices.rev().find(is_cadence)?;
-        let is_tonic = |&at: &usize| self.essential(at) & !(triad(key) | triad(parallel(key))) == 0;
+        let tonic = (one.phrase..=to).rev().find(is_reached)?;
+        let is_tonic = |&at: &usize| self.essential(at) & !(triad(before) | triad(parallel(before))) == 0;
         (tonic..self.slices.len()).take_while(is_tonic).last()
+    }
+
+    /// Whether the key's tonic is heard to arrive at the slice, by a cadence or from its dominant in any position.
+    fn arrives(&self, by: Arrival, key: usize, at: usize) -> bool {
+        let is_heard = |one: &Possible| match by {
+            Arrival::Cadence => self.to_cadence(one).is_some(),
+            _ => self.resolves(key, at),
+        };
+        let mut possible = self.found.possible(self.slices, at).iter();
+        possible.any(|one| one.by == by && one.key == key && is_heard(one))
+    }
+
+    /// Whether the music was in the key of the arrival before it came to the tonic of the key `before` at the slice `tonic`: of the two
+    /// keys, the arrival's was the last whose tonic was reached from its dominant, with a note up to there that only it has.
+    fn comes_from(&self, one: &Possible, before: usize, tonic: usize) -> bool {
+        let is_told = |key: usize, other: usize, at: usize| {
+            self.arrives(Arrival::Resolution, key, at) && self.is_told_by((one.phrase..=at).rev(), key, other)
+        };
+        let last = |at: usize| {
+            is_told(one.key, before, at).then_some(true).or(is_told(before, one.key, at).then_some(false))
+        };
+        (one.phrase..tonic).rev().find_map(last).unwrap_or(false)
     }
 
     /// Whether of the slices given, the first that tells the two keys apart speaks for `key`.
@@ -846,8 +871,24 @@ mod tests {
         let chord = Chord::new(triad("D", G).root, Quality::DominantSeventh);
         let begins = Begins::Chord { chord, at: 9, before: C_MAJOR };
         let expected =
-            LookBack { key: G_MAJOR, from: 7, arrival: 10, last: 12, by: Arrival::Resolution, begins };
-        assert_eq!(found, [expected], "from I in C, which is IV in G");
+            LookBack { key: G_MAJOR, from: 9, arrival: 10, last: 12, by: Arrival::Resolution, begins };
+        assert_eq!(found, [expected], "I in C after V stays I");
+    }
+
+    #[test]
+    fn a_tonic_reached_while_away_from_the_key_that_returns_takes_its_name_there() {
+        let (d, g, c): (&[&str], &[&str], &[&str]) = (&["D", "F#", "A"], &["G", "B", "D"], &["C", "E", "G"]);
+        let seventh: &[&str] = &["B", "D", "F", "G"];
+        let rank = |at: usize| match at {
+            4 => Ranked(vec![weighed(reading(C, None, ("G", Quality::DominantSeventh)), 0.0, 0.0)]),
+            5 => Ranked(vec![weighed(triad("C", C), 0.0, 0.0), weighed(triad("C", G), 0.0, 5.0)]),
+            0 | 2 | 6 | 8 => Ranked(vec![weighed(triad("D", G), 0.0, 0.0)]),
+            _ => Ranked(vec![weighed(triad("G", G), 0.0, 0.0)]),
+        };
+        let slices = beats(&[d, g, d, g, seventh, c, d, g, d, g]);
+        let mut found = stretches_of(&slices, 5, None, rank);
+        found.retain(|stretch| (stretch.key, stretch.by) == (G_MAJOR, Arrival::Resolution));
+        assert_eq!(found.first().map(|stretch| stretch.from), Some(5));
     }
 
     #[test]
