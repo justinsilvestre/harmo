@@ -278,16 +278,21 @@ export interface WholeCost {
 }
 
 /** The cadence that makes a key clear, and where the key begins because of it (`offers::order::look_back`). */
-export interface CadenceAhead {
-  /** The slice at which the tonic of the cadence arrives. */
+export interface ArrivalAhead {
+  /** Whether the music comes to a cadence there, to rest on the dominant, or from a dominant to its tonic: in any
+   * position, going on in the key, or in the other mode than the one heard before. */
+  by: "cadence" | "half_cadence" | "resolution" | "mode";
+  /** The slice at which the chord that makes the key clear arrives. */
   arrival: number;
   /** The slice at which the key begins. */
   from: number;
   /** Whether the key begins with the first chord that belongs to it and not to the key before, with the phrase or the piece, or
    * only with the tonic of the cadence. */
   begins: "chord" | "phrase" | "cadence";
-  /** The notes, from the root, of the chord with which it begins. */
+  /** The notes, from the root, of the first chord that belongs to it and not to the key before. */
   chord?: string[];
+  /** The slice at which that chord is heard, where the key begins with the chord before it. */
+  turns_at?: number;
   /** The key before, to which that chord doesn't belong. */
   before?: string;
 }
@@ -379,7 +384,7 @@ export interface Standing {
    * the reading's key. */
   resolves_before?: string;
   /** `order.key_fit`: the cadence in the reading's key to which the moment leads, where the key owes its place to it. */
-  leads_to?: CadenceAhead;
+  leads_to?: ArrivalAhead;
   segments?: [number, number];
   /** `order.key_fit`: what the chords that come in around the moment are in the reading's key, in the order heard. */
   chords?: ChordInKey[];

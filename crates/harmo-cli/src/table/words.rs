@@ -12,7 +12,7 @@ use harmo::engine::parents::opens::{KeptOut, Opens};
 use harmo::engine::ruleset::RuleSet;
 use harmo::engine::search::listener::keys::NamedIn;
 use harmo::offers::offered::reasons::LetIn;
-use harmo::offers::order::look_back::CadenceAhead;
+use harmo::offers::order::look_back::ArrivalAhead;
 use harmo::pitch::tpc_from_name;
 use harmo::rules::grounds::HeardNote;
 use harmo::theory::label::Label;
@@ -88,27 +88,40 @@ pub fn passed(
     }
 }
 
-/// Tells to which cadence the key of a reading owes its place in the order, and from where on it is heard because of it.
-fn leading(cadence: &CadenceAhead, reading: &Label, music: Music) -> String {
+/// Tells to which arrival the key of a reading owes its place in the order, and from where on it is heard because of it.
+fn leading(ahead: &ArrivalAhead, reading: &Label, music: Music) -> String {
     let key = words::key(reading.key);
-    let arrival = music.place(cadence.arrival);
-    let from = match (cadence.begins, &cadence.before) {
+    let arrival = music.place(ahead.arrival);
+    let from = match (ahead.begins, &ahead.before) {
+        _ if ahead.by == "mode" => "the dominant before it".to_string(),
         ("chord", Some(before)) => {
-            let notes = cadence.chord.iter().filter_map(|name| tpc_from_name(name)).map(words::pitch);
+            let notes = ahead.chord.iter().filter_map(|name| tpc_from_name(name)).map(words::pitch);
             let notes = notes.collect::<Vec<_>>().join("–");
             let before = parse_key(before).map_or(before.clone(), words::key);
-            let from = music.place(cadence.from);
-            format!(
-                "the chords from {from} on, where {notes} is the first that belongs to {key} and not to {before}"
-            )
+            let from = music.place(ahead.from);
+            match ahead.turns_at {
+                Some(at) => format!(
+                    "the chords from {from} on, the chord before {notes} at {}, which is the first that belongs to {key} and not to {before},",
+                    music.place(at)
+                ),
+                None => format!(
+                    "the chords from {from} on, where {notes} is the first that belongs to {key} and not to {before},"
+                ),
+            }
         }
-        ("phrase", _) if cadence.from == 0 => "the chords from the start of the piece on".to_string(),
+        ("phrase", _) if ahead.from == 0 => "the chords from the start of the piece on".to_string(),
         ("phrase", _) => "the chords from the start of the phrase on".to_string(),
         _ => "its tonic".to_string(),
     };
-    format!(
-        "the music comes to a cadence in {key} at {arrival}, which lets {from} be heard in {key}, so nothing counts against that key"
-    )
+    let comes = match ahead.by {
+        "half_cadence" => format!("the music comes to rest on the dominant of {key} at {arrival}"),
+        "resolution" => {
+            format!("the dominant of {key} goes to its tonic at {arrival}, and the music goes on in {key}")
+        }
+        "mode" => format!("the tonic that the dominant goes to at {arrival} is that of {key}"),
+        _ => format!("the music comes to a cadence in {key} at {arrival}"),
+    };
+    format!("{comes}, which lets {from} be heard in {key}, so nothing counts against that key")
 }
 
 /// Tells why a chord may begin in its key and, where it `began` before, at what place.
