@@ -525,7 +525,7 @@ impl<'a, R: Fn(usize) -> Option<Ranked>> Listening<'a, R> {
         let Possible { key, at, phrase, .. } = *one;
         if self.essential(at) & !triad(dominant_of(key)) != 0
             || !self.is_told_by((phrase..=at).rev(), key, before)
-            || now < self.opens(one, before, at)
+            || now < self.since(one, before, at)
         {
             return None;
         }
@@ -545,7 +545,7 @@ impl<'a, R: Fn(usize) -> Option<Ranked>> Listening<'a, R> {
     /// where the music shows that it goes on in the key: the next note struck that only one of the two keys has is the key's.
     fn to_resolution(&self, one: &Possible, (before, now): (usize, usize)) -> Option<LookBack> {
         let Possible { key, at, phrase, .. } = *one;
-        if !self.is_told_by((phrase..=at).rev(), key, before) || now < self.opens(one, before, at) {
+        if !self.is_told_by((phrase..=at).rev(), key, before) || now < self.since(one, before, at) {
             return None;
         }
         let after = self.rest_of_phrase(at).map(|next| (next, self.struck(next)));
@@ -631,21 +631,24 @@ impl<'a, R: Fn(usize) -> Option<Ranked>> Listening<'a, R> {
     /// The first slice before the arrival at `to` that could be heard in the key rather than in `before`: after the last note that only
     /// `before` has, and after the last tonic on which `before` has closed.
     fn opens(&self, one: &Possible, before: usize, to: usize) -> usize {
-        let is_old = |&at: &usize| self.essential(at) & scale(before) & !notes_of(one.key) != 0;
-        let since = (one.phrase..=to).rev().find(is_old).map_or(one.phrase, |at| at + 1);
-        self.closed(before, one.phrase..=to).map_or(since, |closed| since.max(closed + 1))
-    }
-
-    /// The last slice of the last tonic among the slices on which the key has made a cadence (`Arrival::Cadence`). The tonic lasts for
-    /// as long as its triad sounds, and a third raised at the cadence belongs to it.
-    fn closed(&self, key: usize, slices: std::ops::RangeInclusive<usize>) -> Option<usize> {
+        let since = self.since(one, before, to);
+        let is_tonic = |&at: &usize| self.essential(at) & !(triad(before) | triad(parallel(before))) == 0;
         let is_cadence = |&at: &usize| {
             let mut possible = self.found.possible(self.slices, at).iter();
-            possible.any(|one| one.by == Arrival::Cadence && one.key == key && self.to_cadence(one).is_some())
+            possible
+                .any(|one| one.by == Arrival::Cadence && one.key == before && self.to_cadence(one).is_some())
         };
-        let tonic = slices.rev().find(is_cadence)?;
-        let is_tonic = |&at: &usize| self.essential(at) & !(triad(key) | triad(parallel(key))) == 0;
-        (tonic..self.slices.len()).take_while(is_tonic).last()
+        // Of the cadences before, only those whose tonic lasts until then matter.
+        let first = (one.phrase..since).rev().take_while(is_tonic).last().unwrap_or(since);
+        let tonic = (first..=to).rev().find(is_cadence);
+        let closed = tonic.and_then(|tonic| (tonic..self.slices.len()).take_while(is_tonic).last());
+        closed.map_or(since, |closed| since.max(closed + 1))
+    }
+
+    /// The first slice of the phrase after the last note, up to the slice `to`, that only the key `before` has.
+    fn since(&self, one: &Possible, before: usize, to: usize) -> usize {
+        let is_old = |&at: &usize| self.essential(at) & scale(before) & !notes_of(one.key) != 0;
+        (one.phrase..=to).rev().find(is_old).map_or(one.phrase, |at| at + 1)
     }
 
     /// Whether of the slices given, the first that tells the two keys apart speaks for `key`.
