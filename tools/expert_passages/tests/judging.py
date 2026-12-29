@@ -171,7 +171,9 @@ def passage(name, *firsts, kinds=("cadence",), sure=True):
     moments = [
         {
             "sure": sure,
+            "asks": "reading",
             "decorates": None,
+            "beneath": {"says": None, "verdict": "silent", "demotes": False},
             "reasons": [],
             **{
                 point: {"author": {"status": status}, "others": [], "argued": []}

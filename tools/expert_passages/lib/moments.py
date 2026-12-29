@@ -1,6 +1,6 @@
 """Judges one moment of a passage: where the author's reading stands, and those beside it."""
 
-from lib import grounds, nearest, places
+from lib import beneath, grounds, nearest, places
 from lib import passages as written
 from lib.standing import FIRST, NAMELESS, UNWRITABLE, best_rank, share_above, standing
 
@@ -17,6 +17,9 @@ def judge_moment(moment, slices, tables, refused):
         "at": str(kept["at"]),
         "sure": moment.get("sure", True),
         "author": written.main_accepts(moment),
+        "beneath": beneath.judge_beneath(
+            moment, [(tables["end"][number]["beneath"], length) for number, length in span]
+        ),
     }
     at_end = _rows(tables["end"], span)
     if found["end"]["author"]["status"] == FIRST:

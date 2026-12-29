@@ -116,8 +116,8 @@ fn a_chord_at_which_a_phrase_ends_has_work_of_its_own() {
 }
 
 #[test]
-fn an_applied_chord_that_goes_to_its_goal_has_work_of_its_own() {
-    let applied = ("F#", Quality::Diminished, "F#", 1.0, 2);
+fn an_applied_dominant_in_root_position_has_work_of_its_own() {
+    let applied = ("D", Quality::DominantSeventh, "D", 1.0, 2);
     let mut chords = line(&[DOMINANT, applied, DOMINANT]);
     chords[1].label = labelled(applied, Some("G"));
     assert_eq!(found(&chords), []);
@@ -165,9 +165,87 @@ fn a_sixth_over_the_held_root_of_the_subdominant_is_a_chord_of_its_own_where_it_
 }
 
 #[test]
+fn a_supertonic_that_reaches_the_dominant_through_a_tonic_six_four_has_work_of_its_own() {
+    let (fourth, supertonic) = (("F", Quality::Major, "F", 2.0, 4), ("D", Quality::Minor, "F", 1.0, 3));
+    let six_four = ("C", Quality::Major, "G", 1.0, 4);
+    assert_eq!(found(&line(&[fourth, supertonic, six_four, DOMINANT])), [(2, 3, How::CadentialSixFour)]);
+}
+
+#[test]
+fn an_augmented_sixth_over_the_held_root_of_the_submediant_has_work_of_its_own_where_it_goes_to_the_dominant()
+{
+    let (sixth, augmented) =
+        (("Ab", Quality::Major, "Ab", 2.0, 4), ("F#", Quality::ItalianSixth, "Ab", 1.0, 3));
+    assert_eq!(found(&line(&[sixth, augmented, DOMINANT])), []);
+}
+
+#[test]
 fn a_sixth_over_the_held_root_of_the_tonic_decorates_it_where_its_root_does_not_fall_a_fifth() {
     let chords = line(&[TONIC, ("A", Quality::Minor, "C", 1.0, 2), ("F", Quality::Major, "F", 2.0, 4)]);
     assert_eq!(found(&chords), [(1, 0, How::OverHeldBass)]);
+}
+
+#[test]
+fn an_inverted_applied_chord_between_two_statements_of_its_goal_decorates_it() {
+    let applied = ("F#", Quality::Diminished, "A", 1.0, 2);
+    let mut chords = line(&[DOMINANT, applied, DOMINANT]);
+    chords[1].label = labelled(applied, Some("G"));
+    assert_eq!(found(&chords), [(1, 0, How::Neighbor)]);
+}
+
+#[test]
+fn a_tonic_in_root_position_that_stands_on_a_beat_as_strong_as_a_dominant_beside_it_resolves_it() {
+    let chords = line(&[DOMINANT, ("C", Quality::Major, "C", 2.0, 3), ("G", Quality::Major, "B", 2.0, 3)]);
+    assert_eq!(found(&chords), []);
+}
+
+#[test]
+fn a_submediant_that_takes_the_place_of_the_tonic_after_a_dominant_seventh_has_work_of_its_own() {
+    let seventh = ("G", Quality::DominantSeventh, "G", 1.0, 2);
+    assert_eq!(found(&line(&[seventh, ("A", Quality::Minor, "A", 1.0, 1), DOMINANT])), []);
+}
+
+#[test]
+fn a_subdominant_that_steps_to_a_dominant_in_root_position_has_work_of_its_own() {
+    let first = ("G", Quality::Major, "G", 2.0, 4);
+    assert_eq!(found(&line(&[first, ("F", Quality::Major, "F", 1.0, 2), DOMINANT])), []);
+}
+
+#[test]
+fn a_subdominant_sixth_chord_that_moves_through_to_an_inverted_dominant_decorates_the_dominant() {
+    let through = ("F", Quality::Major, "A", 1.0, 2);
+    let chords = line(&[DOMINANT, through, ("G", Quality::Major, "B", 1.0, 3)]);
+    assert_eq!(found(&chords), [(1, 0, How::Passing)]);
+}
+
+#[test]
+fn one_chord_named_in_two_keys_decorates_nothing() {
+    let sixth = ("C", Quality::Major, "E", 1.0, 2);
+    let mut chords = line(&[TONIC, sixth, ("C", Quality::Major, "E", 1.0, 3)]);
+    chords[1].label.key = Key::parse("G", "major").unwrap();
+    assert_eq!(found(&chords), []);
+}
+
+#[test]
+fn chords_over_the_held_root_of_the_tonic_decorate_it() {
+    let chords =
+        line(&[TONIC, ("F", Quality::Major, "C", 1.0, 2), ("D", Quality::MinorSeventh, "C", 1.0, 3), TONIC]);
+    assert_eq!(found(&chords), [(1, 0, How::OverHeldBass), (2, 0, How::OverHeldBass)]);
+}
+
+#[test]
+fn a_chord_on_a_stronger_beat_than_the_six_four_before_it_does_not_stand_inside_the_dominant() {
+    let supertonic = ("D", Quality::Minor, "F", 1.0, 4);
+    let chords = line(&[("C", Quality::Major, "G", 1.0, 2), supertonic, ("G", Quality::Major, "G", 2.0, 3)]);
+    assert_eq!(found(&chords), []);
+}
+
+#[test]
+fn a_row_of_sixth_chords_that_turns_back_joins_nothing() {
+    let sixth = |root, quality, bass| (root, quality, bass, 1.0, 2);
+    let (fourth, third) = (sixth("F", Quality::Major, "A"), sixth("E", Quality::Minor, "G"));
+    let chords = line(&[TONIC, fourth, third, fourth, ("C", Quality::Major, "E", 2.0, 4)]);
+    assert!(found(&chords).iter().all(|&(_, main, _)| main != 0));
 }
 
 #[test]

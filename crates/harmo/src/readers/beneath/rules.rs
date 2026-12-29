@@ -38,10 +38,14 @@ pub const BETWEEN_STATEMENTS: ReaderRule = ReaderRule {
 
 pub const OWN_WORK: ReaderRule = ReaderRule {
     id: "beneath.own_work",
-    summary: "A chord with work of its own decorates nothing: a dominant in root position; an applied chord that goes to its \
-              goal, the goal itself, and an augmented sixth that goes to the dominant; a chord at which a phrase or cadence \
-              ends, unless the chord around it was the goal already; and a chord both longer and on a stronger beat than the one before it. \
-              Only an inverted dominant between two tonics yields however strong it is, since it needs the tonic.",
+    summary: "A chord with work of its own decorates nothing: a dominant in root position; an applied chord that goes to a \
+              goal other than the main chord, and an augmented sixth that goes to the dominant; a chord on the second or fourth \
+              degree that prepares a dominant in root position; a chord at which a phrase or cadence ends, unless the chord \
+              around it was the goal already; and a chord both longer and on a stronger beat than the one before it. However \
+              long and strong they are, two chords have no such weight: an inverted dominant or a leading-tone chord between two \
+              statements of its own goal, since it needs that goal, and a six-four or a seventh chord over its seventh, where its \
+              bass is only the note that the main chord holds. A chord whose triad belongs whole to the main chord, as where one \
+              chord is named in two keys, isn't another chord.",
     citations: &[
         Citation {
             source: KOSTKA_PAYNE_ALMEN_2023,
@@ -56,10 +60,11 @@ pub const OWN_WORK: ReaderRule = ReaderRule {
 
 pub const TONIC_IN_DOMINANT: ReaderRule = ReaderRule {
     id: "beneath.tonic_in_dominant",
-    summary: "A tonic between two dominants decorates the dominant where it stands on a weaker beat than one of them and is no \
-              longer than the first, and where it doesn't resolve the first: the first is a plain triad, or the tonic is a \
-              six-four. A dominant with a seventh, or a leading-tone chord, needs the tonic it goes to. Inside an applied \
-              chord, too, only a six-four decorates.",
+    summary: "A tonic between two dominants decorates the dominant only where it doesn't resolve it: as a six-four on a weaker \
+              beat than one of the dominants and no longer than the first, or, in another position, between a plain triad on \
+              the dominant and the dominant again, both on stronger beats. A dominant with a seventh, or a leading-tone chord, needs the tonic it \
+              goes to. The triad on the sixth degree that takes the place of the tonic after a dominant is judged in the same \
+              way. Inside an applied chord, too, only a six-four decorates.",
     citations: &[
         Citation {
             source: ALDWELL_SCHACHTER_CADWALLADER_2019,
@@ -73,13 +78,26 @@ pub const TONIC_IN_DOMINANT: ReaderRule = ReaderRule {
             source: ALDWELL_SCHACHTER_CADWALLADER_2019,
             locator: "pp. 617–619 (passing six-fours inside a prolonged vii°7/V)",
         },
+        Citation {
+            source: KOSTKA_PAYNE_ALMEN_2023,
+            locator: "p. 148 (V7–VI inside a passage whose goal is the V makes no cadence)",
+        },
     ],
+};
+
+pub const HELD_BASS: ReaderRule = ReaderRule {
+    id: "beneath.held_bass",
+    summary: "Several chords of one key over the held root of the chord that stands on both sides of them decorate that chord.",
+    citations: &[Citation {
+        source: ALDWELL_SCHACHTER_CADWALLADER_2019,
+        locator: "p. 407 (a pedal point prolongs a chord, since its bass persists through the transient, subordinate chords above it, and it most often begins and ends with a statement of the chord it prolongs)",
+    }],
 };
 
 pub const ROW_OF_SIXTH_CHORDS: ReaderRule = ReaderRule {
     id: "beneath.row_of_sixth_chords",
-    summary: "Three or more sixth chords in a row whose bass moves by step decorate the chord that stands on both sides of \
-              them.",
+    summary: "Three or more sixth chords of one key in a row, whose bass moves by step in one direction, decorate the chord \
+              that stands on both sides of them, unless the first resolves it.",
     citations: &[Citation {
         source: KOSTKA_PAYNE_ALMEN_2023,
         locator: "pp. 118–120 (parallel sixth chords do not function in the usual fashion, but serve as passing chords that connect the chord at the beginning of the passage to the one at its end)",
@@ -89,7 +107,8 @@ pub const ROW_OF_SIXTH_CHORDS: ReaderRule = ReaderRule {
 pub const SIX_FOUR_DELAYS: ReaderRule = ReaderRule {
     id: "beneath.six_four_delays",
     summary: "A tonic six-four that goes to a dominant in root position over the same bass decorates that dominant, and so does \
-              a single chord that comes between the two and leaves the bass by step.",
+              a single chord that comes between the two, leaves the bass by step, and doesn't stand on a stronger beat than \
+              the six-four, which would then delay nothing.",
     citations: &[
         Citation {
             source: ALDWELL_SCHACHTER_CADWALLADER_2019,
@@ -99,14 +118,19 @@ pub const SIX_FOUR_DELAYS: ReaderRule = ReaderRule {
             source: ALDWELL_SCHACHTER_CADWALLADER_2019,
             locator: "p. 353 (a neighboring chord often separates the six-four from its resolution)",
         },
+        Citation {
+            source: KOSTKA_PAYNE_ALMEN_2023,
+            locator: "p. 144 (the cadential six-four stands in a metrically stronger position than the V that it delays)",
+        },
     ],
 };
 
 pub const FIFTH_TO_SIXTH: ReaderRule = ReaderRule {
     id: "beneath.fifth_to_sixth",
-    summary: "A sixth chord over the root of the chord before decorates that chord, whose fifth only moves up to a sixth, \
-              unless it goes on to another bass of its own, or its root falls a fifth to the next chord, as that of a chord with \
-              work of its own does.",
+    summary: "A sixth chord over the root of the chord before decorates that chord, whose fifth only moves up to a sixth. It \
+              has work of its own where it goes on to another bass or another form of its own, where its root falls a fifth to \
+              the next chord or to the dominant that a tonic six-four delays, where it is the chord on the fourth or the \
+              lowered second degree and goes to a dominant, and where it is an augmented sixth that goes to one.",
     citations: &[
         Citation {
             source: ALDWELL_SCHACHTER_CADWALLADER_2019,
@@ -120,5 +144,12 @@ pub const FIFTH_TO_SIXTH: ReaderRule = ReaderRule {
 };
 
 /// The reader's rules, in the order the rule catalog lists them.
-pub const BENEATH_RULES: &[ReaderRule] =
-    &[BETWEEN_STATEMENTS, OWN_WORK, TONIC_IN_DOMINANT, ROW_OF_SIXTH_CHORDS, SIX_FOUR_DELAYS, FIFTH_TO_SIXTH];
+pub const BENEATH_RULES: &[ReaderRule] = &[
+    BETWEEN_STATEMENTS,
+    OWN_WORK,
+    TONIC_IN_DOMINANT,
+    HELD_BASS,
+    ROW_OF_SIXTH_CHORDS,
+    SIX_FOUR_DELAYS,
+    FIFTH_TO_SIXTH,
+];

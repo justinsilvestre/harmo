@@ -1,5 +1,6 @@
 """Writes the counts of a run as lines of text, none longer than 100 characters."""
 
+from lib.beneath import ANOTHER, AS_AUTHOR, SILENT
 from lib.nearest import KINDS
 from lib.standing import ABSENT, FIRST, LOWER, NAMELESS, STATUSES
 from lib.totals import passage_status
@@ -36,6 +37,8 @@ def _places(run):
         yield f"{passage['id']}: {passage_status(passage)}"
         for moment in passage["moments"]:
             yield f"  {moment['at']:>7}  {' or '.join(moment['author'])}: {_told(moment['end']['author'])}"
+            if moment["beneath"]["says"]:
+                yield f"{'':11}harmo, beside its readings: {moment['beneath']['says']}"
             if "instead" in moment:
                 yield f"{'':11}harmo first: {' or '.join(moment['instead']['first'])}{_near(moment)}"
         for anew in passage["reconsiders"]:
@@ -97,7 +100,24 @@ def _overall(totals):
         ]
     if found["argued against"]["all"]:
         lines += [f"  argued against and yet above the author's: {found['argued against']['above']}"]
-    return [*lines, "", *_nearest(found["nearest"])]
+    return [*lines, "", *_beneath(found), *_nearest(found["nearest"])]
+
+
+def _beneath(found):
+    counts = found["beneath"]
+    if not counts["all"]:
+        return []
+    passages, moments = found["passages"]["all"], found["moments"]["all"]
+    return [
+        "The chord that goes on beneath, which harmo says beside its readings",
+        f"  at the {counts['all']} moments where the author hears the chord as decorating another, harmo says it",
+        f"    as the author {_share(counts, AS_AUTHOR)}, of another chord {_share(counts, ANOTHER)}, not at all {_share(counts, SILENT)}",
+        f"  at the {counts['others']} other moments with a chord, harmo says it at {counts['others said to decorate']},"
+        f" at {counts['others demoted']} of them of the chord the author names",
+        f"  with it, harmo comes to the author at {counts['moments reached with it']} of {moments} moments and all through "
+        f"{counts['passages reached with it']} of {passages} passages",
+        "",
+    ]
 
 
 def _nearest(counts):

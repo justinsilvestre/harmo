@@ -15,12 +15,22 @@ It reads the readings ranked first at each slice two bars on, as they follow one
 | The chord decorates… | where | source |
 | --- | --- | --- |
 | the chord on both sides of it | its bass stays or moves by step from the one and to the other. One side is enough where the main chord comes back over another of its notes. | Aldwell, Schachter and Cadwallader, pp. 137, 139, 156, 172; Burstein and Straus, p. 333; Kostka, Payne and Almén, pp. 137, 139–140 |
-| the dominant on both sides of it | it is a tonic on a weaker beat than one of the dominants and no longer than the first, and it doesn't resolve the first: that one is a plain triad, or the tonic is a six-four. A V⁷ or vii° needs the tonic it goes to | Aldwell, Schachter and Cadwallader, pp. 157, 291, 617–619 |
-| the chord on both sides of a row | three or more sixth chords follow one another with the bass moving by step | Kostka, Payne and Almén, pp. 118–120 |
-| the dominant after it | it is a tonic six-four over the bass of that dominant, or a single chord between the two | Aldwell, Schachter and Cadwallader, pp. 181, 353 |
-| the chord before it | the bass stays on the root while the fifth above it moves up to a sixth. The new chord neither goes on to another bass of its own nor has its root fall a fifth to the chord after it | Aldwell, Schachter and Cadwallader, pp. 173, 334–335 |
+| the dominant on both sides of it | it is a tonic that doesn't resolve the dominant: a six-four on a weaker beat than one of the dominants, or another tonic between a plain triad on the dominant and the dominant again, both on stronger beats | Aldwell, Schachter and Cadwallader, pp. 157, 291, 617–619; Kostka, Payne and Almén, p. 148 |
+| the chord on both sides of several | they stand over its held root, as over a pedal point | Aldwell, Schachter and Cadwallader, p. 407 |
+| the chord on both sides of a row | three or more sixth chords follow one another with the bass moving by step in one direction | Kostka, Payne and Almén, pp. 118–120 |
+| the dominant after it | it is a tonic six-four over the bass of that dominant, or a single chord between the two on no stronger beat than the six-four | Aldwell, Schachter and Cadwallader, pp. 181, 353; Kostka, Payne and Almén, p. 144 |
+| the chord before it | the bass stays on the root while the fifth above it moves up to a sixth | Aldwell, Schachter and Cadwallader, pp. 173, 334–335 |
 
-**A chord with work of its own decorates nothing.** Saying that such a chord only decorates is the mistake to avoid. So the first rule leaves out a dominant in root position, an applied chord that goes to its goal, the goal it reaches, an augmented sixth that goes to the dominant, a chord at which a phrase or cadence ends, and a chord both longer and on a stronger beat than the one before it. An inverted dominant between two tonics is the exception to the last, since it can't stand without the tonic (Kostka, Payne and Almén, pp. 98–99).
+**A chord with work of its own decorates nothing.** Saying that such a chord only decorates is the mistake to avoid. Work of its own have:
+
+- a dominant in root position, of the main chord as well as of the key, and the chord that a dominant leads to. The triad on the sixth degree counts as such a chord, too, where it takes the place of the tonic;
+- an applied chord that goes to a goal other than the main chord, and an augmented sixth that goes to the dominant;
+- a chord on the second or fourth degree that prepares a dominant in root position, and in the last row, where only the sixth is new, one that prepares any dominant;
+- a chord at which a phrase or cadence ends, unless the main chord ended one already;
+- a chord both longer and on a stronger beat than the one before it. This doesn't hold for an inverted dominant or a leading-tone chord between two statements of its goal, since it can't stand without that goal (Kostka, Payne and Almén, pp. 98–99), nor for a six-four or a chord over its seventh above the bass that the main chord holds.
+
+**A dominant in root position between two tonics is left out on purpose,** though some authors hear it as decorating the tonic too (Caplin 2024, p. 24, allows both). In a blind sample of such places, two judges mostly gave it work of its own.
 
 The chords between two statements may last two bars of common time at most, which is as long as harmo waits before a reading counts as settled. This limit has no source.
 
+**Where it goes wrong.** Harmo judges the chords that it ranks first, so where one of them is misnamed, or a figure in one voice is taken for chords, what it says of them is wrong as well.

@@ -3,6 +3,7 @@
 use super::How;
 use crate::pitch::pitch_class;
 use crate::theory::chord::Quality;
+use crate::theory::key::Mode;
 use crate::theory::label::Label;
 
 /// Whether two readings name one chord, over whatever bass and with or without a seventh. The dominant and the leading-tone
@@ -36,12 +37,59 @@ fn is_diminished(quality: Quality) -> bool {
     matches!(quality, Quality::Diminished | Quality::HalfDiminishedSeventh | Quality::DiminishedSeventh)
 }
 
-/// Whether a dominant can't stand without the tonic it leads to: the leading-tone chord, or a dominant seventh whose root
-/// is not in the bass.
-pub fn needs_its_tonic(label: &Label) -> bool {
-    is_dominant(label)
-        && (is_diminished(label.quality)
-            || (label.quality == Quality::DominantSeventh && label.inversion > 0))
+/// Whether a chord is the dominant or the leading-tone chord of another: of the tonic, of the chord it is applied to, or,
+/// as the chord on the lowered seventh degree in minor, of the third.
+pub fn is_dominant_of(chord: &Label, goal: &Label) -> bool {
+    let (tonic, major) =
+        (chord.key.tonic, matches!(chord.quality, Quality::Major | Quality::DominantSeventh));
+    let leads_to = match chord.tonicized {
+        Some(applied_to) => Some(applied_to.tonic),
+        None if is_dominant(chord) => Some(tonic),
+        None if chord.key.mode == Mode::Minor && major && chord.root == tonic - 2 => Some(tonic - 3),
+        None => None,
+    };
+    leads_to == Some(goal.root)
+}
+
+/// Whether a dominant takes the music to its goal by itself: over its root, and not on the leading tone.
+pub fn is_strong_dominant(label: &Label) -> bool {
+    label.inversion == 0 && matches!(label.quality, Quality::Major | Quality::DominantSeventh)
+}
+
+/// Whether a dominant can't stand without the chord it leads to: a chord on the leading tone, or a dominant seventh whose
+/// root is not in the bass.
+pub fn needs_its_goal(label: &Label) -> bool {
+    is_diminished(label.quality) || (label.quality == Quality::DominantSeventh && label.inversion > 0)
+}
+
+/// Whether a chord stands where the dominant before it leads: its goal, or in place of the tonic the triad on the sixth
+/// degree, or the tonic after an applied chord.
+pub fn resolves(chord: &Label, before: &Label) -> bool {
+    let is_sixth = chord.root == chord.key.tonic + if chord.key.mode == Mode::Major { 3 } else { -4 };
+    let is_deceptive = is_dominant(before) && chord.key == before.key && is_sixth && chord.inversion == 0;
+    let is_led_to = is_dominant(before) || before.tonicized.is_some();
+    is_dominant_of(before, chord) || (is_led_to && is_tonic(chord)) || is_deceptive
+}
+
+/// Whether the triad of a chord belongs whole to another, as where one chord is named in two keys, or where its seventh or
+/// the raised note of an augmented sixth comes and goes.
+pub fn is_part_of(chord: &Label, main: &Label) -> bool {
+    let members: Vec<_> = main.chord().members().collect();
+    chord.chord().members().take(3).all(|member| members.contains(&member))
+}
+
+/// Whether a chord is too unstable to be the one that goes on: a tonic six-four, which mostly stands for the dominant it
+/// delays, or a seventh chord over its own seventh, but for the dominant's.
+pub fn is_unstable(label: &Label) -> bool {
+    is_tonic_six_four(label) || (label.inversion == 3 && !is_dominant(label) && label.tonicized.is_none())
+}
+
+/// Whether a chord prepares the dominant that it goes to, or the six-four that delays it: one on the fourth degree or the
+/// lowered second, or one on the second whose root falls a fifth.
+pub fn prepares_dominant(chord: &Label, next: &Label) -> bool {
+    let degree = chord.root - chord.key.tonic;
+    let is_ready = matches!(degree, -1 | -5) || (degree == 2 && falls_a_fifth(chord, next));
+    is_ready && chord.tonicized.is_none() && (is_dominant(next) || is_tonic_six_four(next))
 }
 
 /// Whether a chord goes where such a chord usually goes: an applied chord to the chord it is applied to, or to another
@@ -62,9 +110,10 @@ pub fn goes_to_its_goal(chord: &Label, next: &Label) -> bool {
 }
 
 /// Whether the root of a chord falls a fifth to the next one's, as a predominant's does to the dominant and a dominant's to
-/// the tonic.
+/// the tonic. A tonic six-four counts as the dominant on its bass, which it delays.
 pub fn falls_a_fifth(chord: &Label, next: &Label) -> bool {
-    rise(next.root, chord.root) == 7
+    let reached = if is_tonic_six_four(next) { next.bass() } else { next.root };
+    rise(reached, chord.root) == 7
 }
 
 pub fn is_same_bass(a: &Label, b: &Label) -> bool {
@@ -74,6 +123,12 @@ pub fn is_same_bass(a: &Label, b: &Label) -> bool {
 /// Whether the bass stays or moves by a step from one chord to the next.
 pub fn moves_by_step(a: &Label, b: &Label) -> bool {
     matches!(rise(a.bass(), b.bass()), 0 | 1 | 2 | 10 | 11)
+}
+
+/// Whether the bass moves by step through all the chords, and always up or always down.
+pub fn goes_one_way(labels: &[&Label]) -> bool {
+    let rises: Vec<u8> = labels.windows(2).map(|pair| rise(pair[0].bass(), pair[1].bass())).collect();
+    rises.iter().all(|rise| matches!(rise, 1 | 2)) || rises.iter().all(|rise| matches!(rise, 10 | 11))
 }
 
 /// Names what the bass does from the main chord to the chord or chords between, and on to the main chord again.
