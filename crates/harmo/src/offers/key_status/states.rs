@@ -6,17 +6,15 @@
 use super::{KeyRival, KeyStatus};
 use crate::heard::Heard;
 use crate::offers::config::OfferConfig;
-use crate::offers::offer::pool::OfferPool;
-use crate::offers::offered::holders::offered_holders;
+use crate::offers::offered::holders::listing;
 
 /// Returns the key status of the slice heard now from the readings offered for it under `config`.
 pub fn key_status_by_states(heard: &Heard, config: &OfferConfig) -> Option<KeyStatus> {
-    let pool = OfferPool::for_offers(heard, config)?;
-    let offered = offered_holders(heard, &pool, config);
-    let &(leader, first) = offered.first()?;
-    let rival = offered
-        .iter()
+    let listing = listing(heard, config)?;
+    let (leader, first) = listing.holders().next()?;
+    let rival = listing
+        .holders()
         .find(|(_, label)| label.key != first.key)
-        .map(|&(hypothesis, reading)| KeyRival { hypothesis, reading });
+        .map(|(hypothesis, reading)| KeyRival { hypothesis, reading });
     Some(KeyStatus { leader, rival })
 }

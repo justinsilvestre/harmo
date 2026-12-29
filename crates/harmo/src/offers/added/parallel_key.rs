@@ -5,8 +5,8 @@
 //! or in the parallel minor, and the minor tonic itself appears "more often in longer passages in the parallel
 //! minor" (p. 362).
 
+use crate::engine::model::KeyHypothesisId;
 use crate::heard::Heard;
-use crate::offers::offer::pool::OfferPool;
 use crate::pitch::Tpc;
 use crate::score::slicing::Slice;
 use crate::theory::key::{Key, Mode};
@@ -17,7 +17,7 @@ use crate::theory::key::{Key, Mode};
 /// the gain per key added falls as the window grows, and so does the share of the keys added that are an expert's.
 const MIXTURE_WINDOW: f64 = 8.0;
 
-/// Returns the parallel minor of the first hypothesis's key at the moment, where that key is major and the
+/// Returns the parallel minor of the key at the moment of `first`, the first hypothesis of the pool, where that key is major and the
 /// music from `MIXTURE_WINDOW` before the moment up to the moment itself sounds a degree that marks the minor mode.
 /// Music heard after the moment is left out: a note of the other mode that has yet to sound says nothing of the
 /// key a listener can hear at the moment.
@@ -27,8 +27,7 @@ const MIXTURE_WINDOW: f64 = 8.0;
 /// sounds in a passage that stays "predominantly" in the mode that borrows it (p. 381). Judged blind, the parallel
 /// major offered where a minor key's raised third had sounded was wrong at 12 of 16 judgements
 /// (`tools/practical/r64/causal/`).
-pub fn parallel_key(heard: &Heard, pool: &OfferPool) -> Option<Key> {
-    let first = pool.hypotheses().next()?;
+pub fn parallel_key(heard: &Heard, first: KeyHypothesisId) -> Option<Key> {
     let key = heard.reading_at(first, heard.now())?.key;
     if key.mode != Mode::Major {
         return None;

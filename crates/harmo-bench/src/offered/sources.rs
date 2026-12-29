@@ -16,7 +16,7 @@ use harmo::offers::config::OfferConfig;
 use harmo::offers::evidence::notes::MomentNotes;
 use harmo::offers::offer::pool::OfferPool;
 use harmo::offers::offered::by_states::unsettled::unsettled_places;
-use harmo::offers::offered::holders::offered_given;
+use harmo::offers::offered::holders::listing;
 use harmo::score::frames::frame_slices;
 use std::fmt::Write as _;
 use std::path::PathBuf;
@@ -54,8 +54,9 @@ pub fn write_sources(
             let heard = Heard::at(analysis, slices, at, config.offer_lag);
             let Some(pool) = OfferPool::for_offers(&heard, config) else { return vec![] };
             let notes = MomentNotes::of(&heard);
-            let given = offered_given(&heard, &pool, config);
-            let places = unsettled_places(&heard, &given);
+            let Some(listing) = listing(&heard, config) else { return vec![] };
+            let given = listing.given();
+            let places = unsettled_places(&heard, given);
             let extended: Vec<(bool, bool)> = given
                 .iter()
                 .map(|given| {

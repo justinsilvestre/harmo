@@ -5,8 +5,7 @@ use harmo::engine::search::analyze;
 use harmo::engine::test_layers::slice_of;
 use harmo::heard::Heard;
 use harmo::offers::config::OfferConfig;
-use harmo::offers::offer::pool::OfferPool;
-use harmo::offers::offered::holders::offered_given;
+use harmo::offers::offered::holders::listing;
 use harmo::offers::told::{alike, chord_start};
 use harmo::rules::default_rules;
 use harmo::score::slicing::Slice;
@@ -17,8 +16,8 @@ fn starts_told(slices: &[Slice], now: usize, figures: &[&str]) -> Vec<usize> {
     let config = OfferConfig::default().settled();
     let analysis = analyze(slices, &rules, &config.engine);
     let heard = Heard::at(&analysis, slices, now, config.offer_lag);
-    let pool = OfferPool::for_offers(&heard, &config).expect("readings are offered");
-    let given = offered_given(&heard, &pool, &config);
+    let listing = listing(&heard, &config).expect("readings are offered");
+    let given = listing.given();
     let named = given.iter().filter(|given| figures.contains(&given.label().figure().as_str()));
     named.map(|given| chord_start(&heard, &alike(&heard, &given.givers()))).collect()
 }

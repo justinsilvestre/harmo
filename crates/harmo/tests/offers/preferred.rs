@@ -3,8 +3,7 @@ use harmo::engine::search::analyze;
 use harmo::engine::test_layers::slice_of;
 use harmo::heard::Heard;
 use harmo::offers::config::OfferConfig;
-use harmo::offers::offer::pool::OfferPool;
-use harmo::offers::offered::holders::offered_given;
+use harmo::offers::offered::holders::listing;
 use harmo::offers::preferred::preferred;
 use harmo::offers::preferred::reasons::Because;
 use harmo::rules::default_rules;
@@ -35,10 +34,10 @@ fn offered(slices: &[Slice], now: usize) -> Vec<(String, Option<Because>)> {
     let config = OfferConfig::default();
     let analysis = analyze(slices, &rules, &config.engine);
     let heard = Heard::through(&analysis, slices, now, slices.len() - 1);
-    let pool = OfferPool::for_offers(&heard, &config).expect("readings are offered");
-    let given = offered_given(&heard, &pool, &config);
+    let listing = listing(&heard, &config).expect("readings are offered");
+    let given = listing.given();
     let named = given.iter().map(|given| format!("{}: {}", given.label().key.name(), given.label().figure()));
-    named.zip(preferred(&heard, &given, &config)).collect()
+    named.zip(preferred(&heard, given, &config)).collect()
 }
 
 fn why(offered: &[(String, Option<Because>)], name: &str) -> Option<Because> {

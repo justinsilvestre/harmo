@@ -317,6 +317,11 @@ pub fn evaluate_piece(piece: &BenchPiece, rules: &RuleSet, config: &EvalConfig) 
     }
     let analysis = analyze(&piece.slices, rules, &config.offers.engine);
     let search = started.elapsed().as_secs_f64();
+    let offering_started = Instant::now();
+    let experts = PieceExperts::new(piece, config);
+    let slice_offers = SliceOffers::read(&analysis, piece, (config, &experts));
+    let offering_seconds = offering_started.elapsed().as_secs_f64();
+    // Read after the readings offered at the same moments, which it lists again.
     let line = MainLine::of(&analysis, &piece.slices, &config.offers);
     let top = line_frames(line.whole(), piece);
     let now_after = |lag: f64| match line.listed_first(lag) {
@@ -327,13 +332,9 @@ pub fn evaluate_piece(piece: &BenchPiece, rules: &RuleSet, config: &EvalConfig) 
         }
     };
     let now = now_after(config.offers.offer_lag);
-    let offering_started = Instant::now();
-    let experts = PieceExperts::new(piece, config);
-    let slice_offers = SliceOffers::read(&analysis, piece, (config, &experts));
     let (slices, count) = (&piece.slices, top.len());
     let offered = slice_values_by_frame(slices, count, &slice_offers.offered);
     let key_status = slice_values_by_frame(slices, count, &slice_offers.key_status);
-    let offering_seconds = offering_started.elapsed().as_secs_f64();
     let judging_started = Instant::now();
     let judge = Judge { analysis: &analysis, piece, rules, config, experts: &experts };
     let judged = ByPoint::from_fn(|point| judge.judge(point, slice_offers.judged.at(point)));

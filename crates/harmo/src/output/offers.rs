@@ -21,10 +21,9 @@ use crate::offers::beat_figure::triad_of;
 use crate::offers::config::OfferConfig;
 use crate::offers::layer::ChordName;
 use crate::offers::layer::heard::layer_offers_heard;
-use crate::offers::offer::pool::OfferPool;
 use crate::offers::offer::pool::tonic_pedal;
 use crate::offers::offered::by_states::Given;
-use crate::offers::offered::holders::{offered_given, offered_holders};
+use crate::offers::offered::holders::listing;
 use crate::offers::order::{Moment, Standing, groups, standings};
 use crate::offers::preferred::preferred;
 use crate::offers::preferred::reasons::Because;
@@ -236,11 +235,11 @@ pub fn offers_output(context: &OfferContext) -> OffersOutput {
 }
 
 fn joint_offers(context: &OfferContext) -> Vec<JointOfferOutput> {
-    let Some(pool) = OfferPool::for_offers(context.heard, context.config) else {
+    let Some(listing) = listing(context.heard, context.config) else {
         return vec![];
     };
+    let offered = listing.given();
     let moment = Moment::of(context.heard, context.config);
-    let offered = offered_given(context.heard, &pool, context.config);
     let labels: Vec<Label> = offered.iter().map(Given::label).collect();
     let standings = standings(&moment, &labels);
     let ranks = groups(&standings);
@@ -251,8 +250,8 @@ fn joint_offers(context: &OfferContext) -> Vec<JointOfferOutput> {
     for (offer, group) in offers.iter_mut().zip(ranks) {
         offer.rank = group + 1;
     }
-    let reasons = preferred(context.heard, &offered, context.config);
-    for ((offer, given), why) in offers.iter_mut().zip(&offered).zip(reasons) {
+    let reasons = preferred(context.heard, offered, context.config);
+    for ((offer, given), why) in offers.iter_mut().zip(offered.iter()).zip(reasons) {
         offer.preferred = why.map(|why| PreferredOutput::of(&why, &given.label()));
     }
     offers
@@ -329,14 +328,15 @@ fn key_offers(context: &OfferContext) -> Vec<KeyOfferOutput> {
     if keys.is_empty() {
         return Vec::new();
     }
-    let pool = OfferPool::for_offers(context.heard, context.config).expect("an offered key has a beam");
-    let parallel = parallel_key(context.heard, &pool);
-    let applied = tonicized_key(context.heard, &pool);
+    let listing = listing(context.heard, context.config).expect("an offered key has a beam");
+    let first = listing.pool().first().copied();
+    let parallel = first.and_then(|first| parallel_key(context.heard, first));
+    let applied = first.and_then(|first| tonicized_key(context.heard, first));
     let offer = |key: Key| {
         let held = best_holder(context, &|label| label.key == key);
         let parallel_mode = held.is_none() && parallel == Some(key);
         let tonicized = held.is_none() && !parallel_mode && applied == Some(key);
-        let first = (parallel_mode || tonicized).then(|| pool.hypotheses().next()).flatten();
+        let first = first.filter(|_| parallel_mode || tonicized);
         let holder = held.or(first).expect("an offered key has a holder");
         let holder = holder_output(context, holder);
         KeyOfferOutput { key: key.name(), parallel_mode, tonicized, holder }
@@ -418,18 +418,17 @@ fn sixth_of(context: &OfferContext, label: &Label) -> Option<ChordName> {
 /// reading offered whole that it accepts.
 fn best_holder(context: &OfferContext, holds: &dyn Fn(&Label) -> bool) -> Option<KeyHypothesisId> {
     let heard = context.heard;
-    let pool = OfferPool::for_offers(heard, context.config).expect("an offered reading has a pool");
+    let listing = listing(heard, context.config).expect("an offered reading has a pool");
     let is_holder = |n: &KeyHypothesisId| heard.reading_at(*n, heard.now()).is_some_and(|l| holds(&l));
-    let first = pool.hypotheses().find(is_holder);
+    let first = listing.pool().iter().copied().find(is_holder);
     first.or_else(|| whole_holder(context, holds))
 }
 
 /// Returns the holder of the first reading offered whole that `holds` accepts, for a key or chord offered by layer
 /// because a reading offered whole names it.
 fn whole_holder(context: &OfferContext, holds: &dyn Fn(&Label) -> bool) -> Option<KeyHypothesisId> {
-    let pool = OfferPool::for_offers(context.heard, context.config)?;
-    let offered = offered_holders(context.heard, &pool, context.config);
-    offered.into_iter().find(|(_, label)| holds(label)).map(|(holder, _)| holder)
+    let listing = listing(context.heard, context.config)?;
+    listing.holders().find(|(_, label)| holds(label)).map(|(holder, _)| holder)
 }
 
 /// Describes a hypothesis that holds an offered key or chord.

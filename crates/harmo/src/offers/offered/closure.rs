@@ -10,10 +10,9 @@ use crate::engine::fast_hash::FastHashMap;
 use crate::engine::model::KeyHypothesisId;
 use crate::heard::{Heard, lagged_slice};
 use crate::offers::config::OfferConfig;
-use crate::offers::offer::pool::OfferPool;
 use crate::offers::offered::by_states::Given;
 use crate::offers::offered::histories::Histories;
-use crate::offers::offered::holders::offered_given;
+use crate::offers::offered::holders::listing;
 use crate::readers::Finding;
 use crate::readers::cadence::borne_out::{SETTLES, borne_out, tonic_reached};
 use crate::readers::cadence::judgment::Judgment;
@@ -74,7 +73,8 @@ pub fn hear_offered<'a>(
 /// Returns the authentic cadences that the histories of the readings offered at the moment hear arrive there and that are
 /// left out, each once, with the reason.
 pub fn left_out(heard: &Heard, config: &OfferConfig) -> Vec<NotBorneOut> {
-    let given = given_at(heard, config);
+    let listing = listing(heard, config);
+    let given = listing.as_ref().map_or(&[][..], |listing| listing.given());
     let mut histories = Histories::new(config);
     histories.go_on(heard.now(), given.iter().map(Given::label).collect());
     let mut found: Vec<NotBorneOut> = Vec::new();
@@ -88,18 +88,15 @@ pub fn left_out(heard: &Heard, config: &OfferConfig) -> Vec<NotBorneOut> {
     found
 }
 
-fn given_at(heard: &Heard, config: &OfferConfig) -> Vec<Given> {
-    OfferPool::for_offers(heard, config).map_or(vec![], |pool| offered_given(heard, &pool, config))
-}
-
 fn hear_moment(heard: &Heard, histories: &mut Histories, config: &OfferConfig) -> Vec<OfferedHearing> {
-    let given = given_at(heard, config);
+    let listing = listing(heard, config);
+    let given = listing.as_ref().map_or(&[][..], |listing| listing.given());
     histories.go_on(heard.now(), given.iter().map(Given::label).collect());
     let mut hearings: Vec<OfferedHearing> =
         given.iter().map(|given| hear_stored(heard, (given.first(), given.label()), config)).collect();
     let _unscored = crate::engine::unscored::forbid(true);
     let mut found: FastHashMap<KeyHypothesisId, Vec<OfferedCadence>> = FastHashMap::default();
-    for (hearing, given) in hearings.iter_mut().zip(&given) {
+    for (hearing, given) in hearings.iter_mut().zip(given.iter()) {
         for giver in given.givers() {
             let cadences =
                 found.entry(giver).or_insert_with(|| borne_out_there(heard, histories, giver, config));
@@ -192,8 +189,9 @@ fn arriving_under_later_chords(
     for at in now + 1..=last {
         let then = heard.when(at, config.settled_lag);
         let is_tonic = |giver: &KeyHypothesisId| then.segment(*giver).heard.chord.root == tonic;
+        let listing = listing(&then, config);
         let givers =
-            given_at(&then, config).iter().flat_map(Given::givers).filter(is_tonic).collect::<Vec<_>>();
+            listing.iter().flat_map(|listing| listing.given()).flat_map(Given::givers).filter(is_tonic);
         for giver in givers {
             let cadences = borne_out_there(&then, histories, giver, config);
             found.extend(cadences.into_iter().filter(|offered| offered.cadence.slice == now));

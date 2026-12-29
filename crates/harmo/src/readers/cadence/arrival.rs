@@ -107,9 +107,10 @@ fn states_dominant(slices: &[Slice], chord: &KeySegment) -> bool {
         let member = chord.heard.chord.members().nth(index);
         member.is_some_and(|member| sounding.iter().flat_map(|slice| &slice.notes).any(|n| n.tpc == member))
     };
-    let voices: Vec<_> = sounding.iter().flat_map(|slice| &slice.notes).map(|n| (n.part, n.voice)).collect();
+    let mut voices = sounding.iter().flat_map(|slice| &slice.notes).map(|n| (n.part, n.voice));
+    let first = voices.next();
     let is_shared =
-        sounding.iter().any(|slice| slice.notes.len() > 1) || voices.iter().any(|v| *v != voices[0]);
+        sounding.iter().any(|slice| slice.notes.len() > 1) || voices.any(|voice| Some(voice) != first);
     is_shared && sounds(ROOT) && (sounds(THIRD) || sounds(SEVENTH))
 }
 

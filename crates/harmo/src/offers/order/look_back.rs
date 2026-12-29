@@ -32,9 +32,7 @@ use super::chords;
 use super::closes::scale;
 use super::least_cost::WholeCost;
 use super::resolution::essential;
-use super::{
-    KEYS, KeyFits, Moment, SegmentsHeard, Standing, compare, groups, key_index, key_name, standings,
-};
+use super::{KEYS, KeyFits, Moment, SegmentsHeard, compare, groups, key_index, key_name, standings};
 use crate::offers::beat::{BEAT_LEVEL, unit};
 use crate::pitch::{Tpc, pitch_class, tpc_name};
 use crate::score::slicing::Slice;
@@ -144,13 +142,13 @@ impl Ranked {
         let standings = standings(moment, labels);
         let mut order: Vec<usize> = (0..labels.len()).collect();
         order.sort_by(|&a, &b| compare(&standings[a], &standings[b]));
-        let sorted: Vec<Vec<Standing>> = order.iter().map(|&at| standings[at].clone()).collect();
+        let ranks = groups(order.iter().map(|&at| &standings[at]));
         let reading = |(&at, rank): (&usize, usize)| RankedReading {
             label: labels[at],
             cost: standings[at][0].cost.expect("the cost of a reading"),
             is_first: rank == 0,
         };
-        Ranked(order.iter().zip(groups(&sorted)).map(reading).collect())
+        Ranked(order.iter().zip(ranks).map(reading).collect())
     }
 
     fn first(&self) -> impl Iterator<Item = &RankedReading> {
@@ -267,7 +265,7 @@ pub struct LookBacks {
     /// The pitch classes that sound at each slice other than as passing or neighbour notes, as a bit set.
     essential: Vec<OnceLock<u16>>,
     /// The readings at each slice, if any are offered there.
-    ranked: Vec<OnceLock<Option<Ranked>>>,
+    ranked: Vec<OnceLock<Option<Arc<Ranked>>>>,
     /// By the slice at which the chord would arrive that makes a key clear, or for a half cadence, the last of its dominant.
     by_arrival: Vec<OnceLock<Vec<Possible>>>,
 }
@@ -315,7 +313,7 @@ impl LookBacks {
         &self,
         (slices, now): (&[Slice], usize),
         keys: &KeyFits,
-        rank: &impl Fn(usize) -> Option<Ranked>,
+        rank: &impl Fn(usize) -> Option<Arc<Ranked>>,
     ) -> Vec<LookBack> {
         let music = &Listening { slices, found: self, rank };
         let is_phrase = |&at: &usize| slices[at].phrase == slices[now].phrase;
@@ -474,9 +472,9 @@ impl Possible {
     }
 }
 
-impl<'a, R: Fn(usize) -> Option<Ranked>> Listening<'a, R> {
+impl<'a, R: Fn(usize) -> Option<Arc<Ranked>>> Listening<'a, R> {
     fn ranked(&self, at: usize) -> Option<&'a Ranked> {
-        self.found.ranked[at].get_or_init(|| (self.rank)(at)).as_ref()
+        self.found.ranked[at].get_or_init(|| (self.rank)(at)).as_deref()
     }
 
     /// The stretch that leads to the arrival, if it is heard. All but a cadence are weighed against the key in which the moment `now`
@@ -772,7 +770,7 @@ mod tests {
             KeyFits { fits: std::array::from_fn(|key| -(key as f64)), ..KeyFits::of_slices(slices, 0, 0) };
         let groups = (0..slices.len()).map(|at| Some(at) == group).collect();
         let found = LookBacks::new(Arc::new(SegmentsHeard::of(slices)), basses, groups);
-        found.leading((slices, now), &keys, &|at| Some(rank(at)))
+        found.leading((slices, now), &keys, &|at| Some(Arc::new(rank(at))))
     }
 
     #[test]

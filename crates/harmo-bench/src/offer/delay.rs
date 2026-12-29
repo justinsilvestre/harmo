@@ -16,8 +16,7 @@ use harmo::engine::search::Analysis;
 use harmo::heard::Heard;
 use harmo::offers::layer::LayerOffers;
 use harmo::offers::layer::heard::layer_offers_of_whole;
-use harmo::offers::offer::pool::OfferPool;
-use harmo::offers::offered::holders::offered_from;
+use harmo::offers::offered::holders::listing;
 use harmo::score::frames::{FRAME, frame_slices, label_runs_by};
 use harmo::score::meter::beat_length;
 use harmo::score::model::{Measure, Offset};
@@ -170,8 +169,7 @@ impl DelaySearch<'_> {
         let (analysis, config, slices) = (self.analysis, self.config, self.slices);
         self.joint.entry((heard, at)).or_insert_with(|| {
             let heard = Heard::through(analysis, slices, at, heard);
-            OfferPool::for_offers(&heard, &config.offers)
-                .map_or(vec![], |pool| offered_from(&heard, &pool, &config.offers))
+            listing(&heard, &config.offers).map_or(vec![], |listing| listing.labels().collect())
         })
     }
 

@@ -34,7 +34,7 @@ use harmo::offers::config::OfferConfig;
 use harmo::offers::layer::heard::layer_offers_heard;
 use harmo::offers::offer::pool::OfferPool;
 use harmo::offers::offered::by_states::Given;
-use harmo::offers::offered::holders::{offered_from, offered_given};
+use harmo::offers::offered::holders::{listing, offered_from};
 use harmo::offers::preferred::preferred;
 use harmo::score::slicing::{Slice, slice_score};
 use harmo::theory::label::Label;
@@ -148,10 +148,10 @@ fn offers(
     let heard = Heard::at(analysis, slices, at, config.offer_lag);
     let whole = OfferPool::heard(&heard).map(|pool| offered_from(&heard, &pool, config));
     let layers = layer_offers_heard(&heard, config);
-    let given = OfferPool::for_offers(&heard, config).map(|pool| offered_given(&heard, &pool, config));
+    let given = listing(&heard, config);
     let reasons = given.map(|given| {
-        let labels: Vec<Label> = given.iter().map(Given::label).collect();
-        (labels, preferred(&heard, &given, config))
+        let labels: Vec<Label> = given.given().iter().map(Given::label).collect();
+        (labels, preferred(&heard, given.given(), config))
     });
     [
         ("readings offered whole", format!("{whole:?}")),

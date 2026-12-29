@@ -4,7 +4,7 @@ use super::futures::InPlay;
 use super::reasons::{LeftOut, Offered, Outcome, telling};
 use super::{Basses, key_in_play, tonic_pedal};
 use crate::engine::decision::fails;
-use crate::engine::fast_hash::FastHashMap;
+use crate::engine::fast_hash::{FastHashMap, folded};
 use crate::engine::model::KeyHypothesisId;
 use crate::heard::Heard;
 use crate::offers::evidence::notes::{BassHeard, Borne, MomentNotes, NotesFound, members_sounding};
@@ -12,10 +12,11 @@ use crate::offers::offer::common_chord::named_in;
 use crate::rules::chord::condition::stray::{Stray, StrayBy, stray_note, unresolved_notes};
 use crate::rules::chord::let_go::{self, LetGo};
 use crate::rules::chord::sounding;
-use crate::score::slicing::SliceNote;
 use crate::theory::chord::Chord;
 use crate::theory::diatonic::is_diatonic;
 use crate::theory::label::Label;
+use std::hash::{Hash, Hasher};
+use std::ops::Range;
 use std::rc::Rc;
 
 /// A reading a history of the pool gives the moment, with the spans of its chord there, from where it began to
@@ -34,7 +35,9 @@ pub struct Reading {
 /// A reading with what became of it over each of its spans, in their order.
 pub struct Judged {
     pub reading: Reading,
-    pub outcomes: Vec<Outcome>,
+    /// The places of its spans in `cases`.
+    places: Range<usize>,
+    cases: Rc<Cases>,
 }
 
 #[derive(Clone, Copy)]
@@ -48,12 +51,17 @@ pub struct Span {
 }
 
 impl Judged {
+    /// What became of the reading over each of its spans, in their order.
+    pub fn outcomes(&self) -> impl Iterator<Item = &Outcome> {
+        self.cases.of(self.places.clone()).map(|case| &self.cases.outcomes[case])
+    }
+
     /// The spans of its chord over which the reading is offered.
     pub fn spans_offered(&self) -> impl Iterator<Item = &Span> {
         self.reading
             .spans
             .iter()
-            .zip(&self.outcomes)
+            .zip(self.outcomes())
             .filter(|(_, outcome)| outcome.is_ok())
             .map(|(span, _)| span)
     }
@@ -91,89 +99,167 @@ impl Judged {
 pub fn judge(heard: &Heard, mut entries: Vec<Reading>) -> Vec<Judged> {
     let notes = MomentNotes::of(heard);
     write_without_inversion_over_pedals(heard, &mut entries);
-    let let_go = let_go(heard, &entries);
-    let triads = triads_gone_on_as(heard, &entries, &let_go);
+    let mut cases = Cases::default();
+    entries.iter().for_each(|entry| cases.add(heard, entry));
+    let mut let_go = let_go(heard, &cases.each);
+    let triads = triads_gone_on_as(heard, &entries, (&cases, &let_go));
+    triads.iter().for_each(|triad| cases.add(heard, triad));
     entries.extend(triads);
+    let_go.resize(cases.each.len(), None);
     let mut found: FastHashMap<(usize, usize, Label), Borne> = FastHashMap::default();
-    let mut bear_out = |reading: &Reading, span: &Span| {
-        let (label, over) = (reading.label, (span.start, span.end));
-        let borne =
-            found.entry((over.0, over.1, label)).or_insert_with(|| notes.bear_out_over(heard, &label, over));
-        let (bass, notes) = match *borne {
+    let mut bear_out = |case: &Case| {
+        let over = (case.start, case.end);
+        let borne = found.entry((over.0, over.1, case.label));
+        let (bass, notes) = match *borne.or_insert_with(|| notes.bear_out_over(heard, &case.label, over)) {
             Ok(borne) => borne,
             Err(lacking) => {
                 fails(true, || LeftOut::NotBorneOut { lacking, over })?;
                 return Ok(Offered::NoneBorneOut);
             }
         };
-        if let Some(let_go) = reading.goes_on_from {
+        if let Some(let_go) = case.goes_on_from {
             return Ok(Offered::GoesOnAs(let_go, notes));
         }
-        let (bass, notes) = reading.over_pedal.map_or((bass, notes), |pedal| (BassHeard::TonicPedal, pedal));
+        let (bass, notes) = case.over_pedal.map_or((bass, notes), |pedal| (BassHeard::TonicPedal, pedal));
         Ok(Offered::BorneOut { bass, over, notes })
     };
-    let key_heard = |reading: &Reading, span: &Span| {
+    let key_heard = |case: &Case| {
         let until = heard.last();
         let left_out = |in_play| fails(true, || LeftOut::KeyNotInPlay { in_play, until });
-        key_in_play(heard, reading, span).or_else(left_out)
+        case.key_in_play.or_else(left_out)
     };
     let has_let_go = |let_go: Option<LetGo>| let_go.map_or(Ok(()), |go| fails(true, || LeftOut::LetGo(go)));
-    let mut of_span = |reading: &Reading, (span, let_go): (&Span, Option<LetGo>)| {
-        key_heard(reading, span)?;
-        let offered = bear_out(reading, span)?;
-        has_let_go(let_go).map(|()| offered)
+    let mut of_case = |(case, let_go): (&Case, &Option<LetGo>)| {
+        key_heard(case)?;
+        let offered = bear_out(case)?;
+        has_let_go(*let_go).map(|()| offered)
     };
-    let let_go_of =
-        |index: usize| let_go.get(index).into_iter().flatten().copied().chain(std::iter::repeat(None));
-    let borne: Vec<Vec<Outcome>> = entries
-        .iter()
-        .enumerate()
-        .map(|(index, r)| r.spans.iter().zip(let_go_of(index)).map(|span| of_span(r, span)).collect())
-        .collect();
-    let strays = strays(heard, &entries);
-    let unresolved = unresolved(heard, &entries);
+    let borne: Vec<Outcome> = cases.each.iter().zip(&let_go).map(&mut of_case).collect();
+    let strays = strays(heard, &cases.each);
     let unstrayed = kept_out(&borne, &strays);
-    let strays_tell = unstrayed.iter().any(|outcomes| any_stands(outcomes));
+    let strays_tell = unstrayed.iter().any(Outcome::is_ok);
     let (named, mut outcomes) = match strays_tell {
-        true => (named_in_keys_held(heard, &entries, &unstrayed), unstrayed),
+        true => (named_in_keys_held(heard, &entries, (&cases, &unstrayed)), unstrayed),
         false => (Vec::new(), borne),
     };
-    let figure_notes = over_figure_notes(heard, &entries, &outcomes);
-    leave_out_over(&figure_notes, &mut outcomes);
-    if outcomes.iter().any(|outcomes| any_stands(outcomes)) {
-        offer_left_open((heard, &notes), (&entries, &unresolved), &strays, &mut outcomes);
+    leave_out_over_figure_notes(heard, &cases.each, &mut outcomes);
+    if outcomes.iter().any(Outcome::is_ok) {
+        offer_left_open((heard, &notes), &cases.each, &strays, &mut outcomes);
     } else {
         let in_play = |outcome: &&mut Outcome| {
             !matches!(outcome, Err(LeftOut::KeyNotInPlay { .. } | LeftOut::LetGo(_)))
         };
-        outcomes.iter_mut().flatten().filter(in_play).for_each(|out| *out = Ok(Offered::NoneBorneOut));
+        outcomes.iter_mut().filter(in_play).for_each(|out| *out = Ok(Offered::NoneBorneOut));
     }
-    let judged = entries.into_iter().zip(outcomes);
-    let judged = judged.map(|(reading, outcomes)| Judged { reading, outcomes });
+    cases.outcomes = outcomes;
+    let cases = Rc::new(cases);
+    let mut first = 0;
+    let judged = entries.into_iter().map(|reading| {
+        let places = first..first + reading.spans.len();
+        first = places.end;
+        Judged { reading, places, cases: Rc::clone(&cases) }
+    });
     judged.chain(named).collect()
 }
 
-/// Returns what the seventh chord of each reading has let go of at the moment (`rules::chord::let_go`), for each of its spans.
-fn let_go(heard: &Heard, entries: &[Reading]) -> Vec<Vec<Option<LetGo>>> {
+/// All that decides what becomes of a reading over one span of its chord, whichever hypothesis gives it. Most hypotheses of a
+/// moment share theirs with others.
+#[derive(Clone, Copy, PartialEq, Eq)]
+struct Case {
+    label: Label,
+    start: usize,
+    latest_start: usize,
+    end: usize,
+    key_in_play: InPlay,
+    over_pedal: Option<NotesFound>,
+    goes_on_from: Option<LetGo>,
+}
+
+impl Hash for Case {
+    /// The rest seldom tells two cases apart that these don't.
+    fn hash<H: Hasher>(&self, state: &mut H) {
+        self.label.hash(state);
+        let span = (self.start as u64) << 32 ^ (self.latest_start as u64) << 16 ^ self.end as u64;
+        state.write_u64(folded(span));
+    }
+}
+
+/// The cases of the readings of a moment, each judged once.
+#[derive(Default)]
+struct Cases {
+    each: Vec<Case>,
+    places: FastHashMap<Case, u32>,
+    /// The place in `each` of the case of each span of each reading, the spans of one reading after those of the one before.
+    of_spans: Vec<u32>,
+    /// What became of each, once judged.
+    outcomes: Vec<Outcome>,
+}
+
+impl Cases {
+    /// Adds the cases of a reading's spans.
+    fn add(&mut self, heard: &Heard, reading: &Reading) {
+        for span in &reading.spans {
+            let case = Case {
+                label: reading.label,
+                start: span.start,
+                latest_start: span.latest_start,
+                end: span.end,
+                key_in_play: key_in_play(heard, reading, span),
+                over_pedal: reading.over_pedal,
+                goes_on_from: reading.goes_on_from,
+            };
+            let place = *self.places.entry(case).or_insert_with(|| {
+                self.each.push(case);
+                self.each.len() as u32 - 1
+            });
+            self.of_spans.push(place);
+        }
+    }
+
+    /// The places in `each` of the cases of the spans at the places given.
+    fn of(&self, spans: Range<usize>) -> impl Iterator<Item = usize> + '_ {
+        self.of_spans[spans].iter().map(|&case| case as usize)
+    }
+
+    /// For each reading, in the order they were added, the places of its cases in `each`.
+    fn of_each<'a>(&'a self, readings: &'a [Reading]) -> impl Iterator<Item = &'a [u32]> {
+        let mut rest = &self.of_spans[..];
+        readings.iter().map(move |reading| {
+            let (own, others) = rest.split_at(reading.spans.len());
+            rest = others;
+            own
+        })
+    }
+}
+
+/// Returns what the seventh chord of each case has let go of at the moment (`rules::chord::let_go`).
+fn let_go(heard: &Heard, cases: &[Case]) -> Vec<Option<LetGo>> {
     let slices = &heard.slices()[..=heard.last()];
     let mut found: FastHashMap<(usize, usize, Label), Option<LetGo>> = FastHashMap::default();
-    let mut of_span = |label: Label, span: &Span| {
-        let over = (span.start, span.end);
-        let found = found.entry((over.0, over.1, label));
-        *found.or_insert_with(|| let_go::let_go(slices, over, heard.now(), &label))
+    let of_case = |case: &Case| {
+        let over = (case.start, case.end);
+        let found = found.entry((over.0, over.1, case.label));
+        *found.or_insert_with(|| let_go::let_go(slices, over, heard.now(), &case.label))
     };
-    entries.iter().map(|entry| entry.spans.iter().map(|span| of_span(entry.label, span)).collect()).collect()
+    cases.iter().map(of_case).collect()
 }
 
 /// Returns the triads that the seventh chords of the readings go on as (`let_go::goes_on_as`), each over the spans in which its
-/// chord has let go of the same member. `let_go` says what each has let go of over each span.
-fn triads_gone_on_as(heard: &Heard, entries: &[Reading], let_go: &[Vec<Option<LetGo>>]) -> Vec<Reading> {
+/// chord has let go of the same member. `let_go` says what the chord of each case has let go of.
+fn triads_gone_on_as(
+    heard: &Heard,
+    entries: &[Reading],
+    (cases, let_go): (&Cases, &[Option<LetGo>]),
+) -> Vec<Reading> {
     let slice = &heard.slices()[heard.now()];
     let mut triads: Vec<Reading> = Vec::new();
-    for (entry, let_go) in entries.iter().zip(let_go) {
+    if let_go.iter().all(Option::is_none) {
+        return triads;
+    }
+    for (entry, places) in entries.iter().zip(cases.of_each(entries)) {
         let first = triads.len();
-        for (span, let_go) in entry.spans.iter().zip(let_go) {
-            let Some(let_go) = let_go else { continue };
+        for (span, &case) in entry.spans.iter().zip(places) {
+            let Some(let_go) = &let_go[case as usize] else { continue };
             let Some(label) = let_go::goes_on_as(&entry.label, let_go, slice) else { continue };
             // The triad above a root let go of has the seventh chord's third as its root.
             let members = if let_go.root.is_some() { span.members >> 1 } else { span.members & 0b111 };
@@ -189,58 +275,55 @@ fn triads_gone_on_as(heard: &Heard, entries: &[Reading], let_go: &[Vec<Option<Le
     triads
 }
 
-/// Returns, for each span of each reading, the note sounding at the moment that keeps its chord from being offered there,
-/// if any (`stray_note`).
-fn strays(heard: &Heard, entries: &[Reading]) -> Vec<Vec<Option<Stray>>> {
+/// Returns, for each case, the note sounding at the moment that keeps its chord from being offered there, if any (`stray_note`).
+fn strays(heard: &Heard, cases: &[Case]) -> Vec<Option<Stray>> {
     let slices = &heard.slices()[..=heard.last()];
     let mut found: FastHashMap<(usize, usize, Chord), Option<Stray>> = FastHashMap::default();
-    let mut stray = |label: Label, span: &Span| {
-        let (chord, start, end) = (label.chord(), span.latest_start, span.end);
+    let stray = |case: &Case| {
+        let (chord, start, end) = (case.label.chord(), case.latest_start, case.end);
         *found
             .entry((start, end, chord))
             .or_insert_with(|| stray_note(slices, chord, (start, end), heard.now()))
     };
-    entries.iter().map(|entry| entry.spans.iter().map(|span| stray(entry.label, span)).collect()).collect()
+    cases.iter().map(stray).collect()
 }
 
-/// Returns the outcome of each span of each reading where a note that keeps its chord from the moment (`strays`) leaves it out.
-fn kept_out(outcomes: &[Vec<Outcome>], strays: &[Vec<Option<Stray>>]) -> Vec<Vec<Outcome>> {
-    let of_span = |(outcome, stray): (&Outcome, &Option<Stray>)| {
+/// Returns the outcome of each case where a note that keeps its chord from the moment (`strays`) leaves it out.
+fn kept_out(outcomes: &[Outcome], strays: &[Option<Stray>]) -> Vec<Outcome> {
+    let of_case = |(outcome, stray): (&Outcome, &Option<Stray>)| {
         let offered = (*outcome)?;
         stray.map_or(Ok(()), |stray| fails(true, || LeftOut::KeptOut(stray)))?;
         Ok(offered)
     };
-    let of_reading = |(outcomes, strays): (&Vec<Outcome>, &Vec<Option<Stray>>)| {
-        outcomes.iter().zip(strays).map(of_span).collect()
-    };
-    outcomes.iter().zip(strays).map(of_reading).collect()
-}
-
-fn any_stands(outcomes: &[Outcome]) -> bool {
-    outcomes.iter().any(Outcome::is_ok)
+    outcomes.iter().zip(strays).map(of_case).collect()
 }
 
 /// Returns the readings in which the histories whose own chord a note keeps from the moment (`stray_note`) hear the chord
-/// that the notes state there. `unstrayed` says which spans of each reading stand and which such a note keeps out. The key
+/// that the notes state there. `unstrayed` says which cases stand and which such a note keeps out. The key
 /// heard does not rest on that one note, so the history goes on in its key, and what sounds is named in it:
 /// the chord of a reading that stands, diatonic in the key, that holds every note sounding and whose root, third and any
 /// seventh sound.
-fn named_in_keys_held(heard: &Heard, entries: &[Reading], unstrayed: &[Vec<Outcome>]) -> Vec<Judged> {
-    let standing: Vec<Label> = entries
-        .iter()
-        .zip(unstrayed)
-        .filter(|(_, spans)| any_stands(spans))
-        .map(|(entry, _)| entry.label)
-        .collect();
-    let sounding = &heard.slices()[heard.now()].notes;
-    let mut stated: Vec<Label> = Vec::new();
-    for label in standing.iter().filter(|label| sounding::state(sounding, label.chord())) {
-        if !stated.contains(label) {
-            stated.push(*label);
+fn named_in_keys_held(
+    heard: &Heard,
+    entries: &[Reading],
+    (cases, unstrayed): (&Cases, &[Outcome]),
+) -> Vec<Judged> {
+    // The cases come in the order of the readings, so the labels do too.
+    let mut standing: Vec<Label> = Vec::new();
+    for (case, _) in cases.each.iter().zip(unstrayed).filter(|(_, outcome)| outcome.is_ok()) {
+        if !standing.contains(&case.label) {
+            standing.push(case.label);
         }
     }
+    let sounding = &heard.slices()[heard.now()].notes;
+    let stated: Vec<Label> =
+        standing.iter().filter(|label| sounding::state(sounding, label.chord())).copied().collect();
     let mut named: Vec<Judged> = Vec::new();
-    for (entry, outcomes) in entries.iter().zip(unstrayed) {
+    if stated.is_empty() {
+        return named;
+    }
+    for (entry, places) in entries.iter().zip(cases.of_each(entries)) {
+        let outcomes = places.iter().map(|&case| &unstrayed[case as usize]);
         let Some(Err(LeftOut::KeptOut(stray))) = telling(outcomes) else { continue };
         let key = entry.label.key;
         for label in stated.iter().filter(|label| is_diatonic(label.chord(), key)) {
@@ -265,7 +348,12 @@ fn named_at_moment(heard: &Heard, (hypothesis, label): (KeyHypothesisId, Label),
     let span = Span { start: now, latest_start: now, end: now, members, key_in_play: None };
     Judged {
         reading: Reading { hypothesis, label, spans: vec![span], over_pedal: None, goes_on_from: None },
-        outcomes: vec![Ok(Offered::InKeyHeld(stray, notes))],
+        places: 0..1,
+        cases: Rc::new(Cases {
+            of_spans: vec![0],
+            outcomes: vec![Ok(Offered::InKeyHeld(stray, notes))],
+            ..Cases::default()
+        }),
     }
 }
 
@@ -273,6 +361,9 @@ fn named_at_moment(heard: &Heard, (hypothesis, label): (KeyHypothesisId, Label),
 /// Payne and Almén 2023, p. 210), since the search can only name such a chord over its lowest note above the pedal.
 fn write_without_inversion_over_pedals(heard: &Heard, entries: &mut [Reading]) {
     let over_pedal = |entry: &Reading| {
+        if !tonic_pedal::may_be_under(heard.slices(), heard.now(), &entry.label) {
+            return None;
+        }
         let under = |span: &Span| {
             tonic_pedal::under(heard.slices(), (span.start, heard.now(), span.end), &entry.label)
         };
@@ -286,40 +377,28 @@ fn write_without_inversion_over_pedals(heard: &Heard, entries: &mut [Reading]) {
     }
 }
 
-/// For each span of a reading, the notes sounding at the moment outside its chord that do not resolve within it
-/// (`unresolved_notes`).
-type Unresolved = Vec<Rc<[SliceNote]>>;
-
-/// Returns the notes that each reading leaves unresolved.
-fn unresolved(heard: &Heard, entries: &[Reading]) -> Vec<Unresolved> {
-    let slices = &heard.slices()[..=heard.last()];
-    let mut found: FastHashMap<(usize, Chord), Rc<[SliceNote]>> = FastHashMap::default();
-    let mut notes = |chord: Chord, end: usize| {
-        let notes = found.entry((end, chord));
-        notes.or_insert_with(|| unresolved_notes(slices, chord, end, heard.now()).into()).clone()
-    };
-    let mut of_entry =
-        |entry: &Reading| entry.spans.iter().map(|span| notes(entry.label.chord(), span.end)).collect();
-    entries.iter().map(&mut of_entry).collect()
-}
-
-/// Returns, for each reading that stands, the note that keeps it from the moment as an inversion that only a note of a
+/// Leaves out each reading that stands, as an inversion that only a note of a
 /// broken chord makes (`Basses::figure_note`; decision 53), where the same chord stands in the same key over the lowest bass it
 /// has had. The other notes of a left hand's figure "are not part of the bass line, so we would not consider these notes to be
-/// creating inversions at all" (Kostka, Payne and Almén 2023, p. 115). `standing` says which spans of each reading stand.
-fn over_figure_notes(heard: &Heard, entries: &[Reading], standing: &[Vec<Outcome>]) -> Vec<Option<Stray>> {
-    let began = |(entry, spans): (&Reading, &Vec<Outcome>)| {
-        let spans = entry.spans.iter().zip(spans).filter(|(_, stands)| stands.is_ok());
-        Some((entry.label, spans.map(|(span, _)| span.start).min()?))
-    };
-    let standing: Vec<(Label, usize)> = entries.iter().zip(standing).filter_map(began).collect();
+/// creating inversions at all" (Kostka, Payne and Almén 2023, p. 115). `outcomes` says which cases stand.
+fn leave_out_over_figure_notes(heard: &Heard, cases: &[Case], outcomes: &mut [Outcome]) {
+    let stands = |(_, outcome): &(&Case, &Outcome)| outcome.is_ok();
+    let standing = cases.iter().zip(&*outcomes).filter(stands).map(|(case, _)| (case.label, case.start));
+    let standing: Vec<(Label, usize)> = standing.collect();
     let mut basses: FastHashMap<Chord, Option<Basses>> = FastHashMap::default();
-    let figure_note = |entry: &Reading| {
-        let chord = entry.label.chord();
-        let basses = basses.entry(chord).or_insert_with(|| basses_of(heard, chord, &standing));
-        figure_note(entry.label, basses.as_ref()?, &standing)
-    };
-    entries.iter().map(figure_note).collect()
+    let mut notes: FastHashMap<Label, Option<Stray>> = FastHashMap::default();
+    for (case, outcome) in cases.iter().zip(outcomes).filter(|(_, outcome)| outcome.is_ok()) {
+        let label = case.label;
+        let note = *notes.entry(label).or_insert_with(|| {
+            let basses = basses.entry(label.chord());
+            let basses = basses.or_insert_with(|| basses_of(heard, label.chord(), &standing));
+            figure_note(label, basses.as_ref()?, &standing)
+        });
+        let Some(note) = note else { continue };
+        if let Err(why) = fails(true, || LeftOut::KeptOut(note)) {
+            *outcome = Err(why);
+        }
+    }
 }
 
 /// Returns the basses of a chord since the first of the readings that stand began it, or `None` where none of them has it.
@@ -338,44 +417,38 @@ fn figure_note(label: Label, basses: &Basses, standing: &[(Label, usize)]) -> Op
     standing.iter().any(is_led).then_some(Stray { note, by: StrayBy::FigureNote { lowest } })
 }
 
-/// Leaves out each reading that stands only over a note of a figure (`over_figure_notes`).
-fn leave_out_over(figure_notes: &[Option<Stray>], outcomes: &mut [Vec<Outcome>]) {
-    for (outcomes, note) in outcomes.iter_mut().zip(figure_notes) {
-        let Some(note) = *note else { continue };
-        let Err(why) = fails(true, || LeftOut::KeptOut(note)) else { continue };
-        outcomes.iter_mut().filter(|outcome| outcome.is_ok()).for_each(|outcome| *outcome = Err(why));
-    }
-}
-
 /// Offers each chord that the notes sounding at the moment leave open (`sounding::leave_open`), where every reading that stands leaves one of those notes outside its chord that does not
-/// resolve within it (`unresolved`). Such readings do not account for the moment, so they do not tell against a chord that
+/// resolve within it (`unresolved_notes`). Such readings do not account for the moment, so they do not tell against a chord that
 /// holds all of its notes, though a member that identifies it is silent: there is "always a preference for considering
 /// events as chord-tones rather than ornamental dissonances" (Temperley 2001, p. 153). Its key must be in play, its bass
 /// heard, and no note keep it from the moment.
 fn offer_left_open(
     (heard, notes): (&Heard, &MomentNotes),
-    (entries, unresolved): (&[Reading], &[Unresolved]),
-    strays: &[Vec<Option<Stray>>],
-    outcomes: &mut [Vec<Outcome>],
+    cases: &[Case],
+    strays: &[Option<Stray>],
+    outcomes: &mut [Outcome],
 ) {
     let sounding = &heard.slices()[heard.now()].notes;
-    let mut spans = outcomes.iter().flatten().zip(unresolved.iter().flatten());
-    if spans.any(|(outcome, unresolved)| outcome.is_ok() && unresolved.is_empty()) {
+    let slices = &heard.slices()[..=heard.last()];
+    let mut resolved: FastHashMap<(usize, Chord), bool> = FastHashMap::default();
+    let mut leaves_none = |case: &Case| {
+        let (end, chord) = (case.end, case.label.chord());
+        let is_resolved = resolved.entry((end, chord));
+        *is_resolved.or_insert_with(|| unresolved_notes(slices, chord, end, heard.now()).is_empty())
+    };
+    if cases.iter().zip(&*outcomes).any(|(case, outcome)| outcome.is_ok() && leaves_none(case)) {
         return;
     }
-    let is_open = |entry: &Reading| sounding::leave_open(sounding, entry.label.chord(), entry.label.bass());
-    let each = entries.iter().zip(strays).zip(outcomes).filter(|((entry, _), _)| is_open(entry));
-    for ((entry, strays), outcomes) in each {
-        for ((span, stray), outcome) in entry.spans.iter().zip(strays).zip(outcomes) {
-            let is_out = matches!(outcome, Err(LeftOut::NotBorneOut { .. } | LeftOut::KeptOut(_)));
-            if is_out
-                && stray.is_none()
-                && let Some((bass, also)) = notes.bass_borne_out(heard, &entry.label, span.start)
-            {
-                let members =
-                    members_sounding(heard.slices(), (heard.now(), heard.now()), entry.label.chord());
-                *outcome = Ok(Offered::LeftOpen(NotesFound { bass, members, also }));
-            }
+    let is_open = |case: &Case| sounding::leave_open(sounding, case.label.chord(), case.label.bass());
+    for ((case, stray), outcome) in cases.iter().zip(strays).zip(outcomes) {
+        let is_out = matches!(outcome, Err(LeftOut::NotBorneOut { .. } | LeftOut::KeptOut(_)));
+        if is_out
+            && stray.is_none()
+            && is_open(case)
+            && let Some((bass, also)) = notes.bass_borne_out(heard, &case.label, case.start)
+        {
+            let members = members_sounding(heard.slices(), (heard.now(), heard.now()), case.label.chord());
+            *outcome = Ok(Offered::LeftOpen(NotesFound { bass, members, also }));
         }
     }
 }
@@ -423,12 +496,12 @@ mod tests {
                 let heard = Heard::at(&analysis, &slices, at, lag);
                 let all = judged(&heard);
                 for (index, before) in all.iter().enumerate() {
-                    let Some(Err(why)) = telling(&before.outcomes) else { continue };
+                    let Some(Err(why)) = telling(before.outcomes()) else { continue };
                     let after = switch::without(why.rule(), || judged(&heard));
                     if !rules_seen.contains(&why.rule()) {
                         rules_seen.push(why.rule());
                     }
-                    if let Some(Err(other)) = telling(&after[index].outcomes) {
+                    if let Some(Err(other)) = telling(after[index].outcomes()) {
                         assert_ne!(other.rule(), why.rule(), "{why:?} in {fixture}, slice {at}");
                     }
                 }

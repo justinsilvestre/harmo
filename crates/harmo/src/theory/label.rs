@@ -5,11 +5,13 @@ pub mod matching;
 
 use super::chord::{Chord, Quality};
 use super::key::{Degree, Key, Mode};
+use crate::engine::fast_hash::folded;
 use crate::pitch::Tpc;
 use serde::Serialize;
+use std::hash::{Hash, Hasher};
 
 /// A Roman numeral reading broken into separately evaluated features.
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug, Serialize)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug, Serialize)]
 pub struct Label {
     pub key: Key,
     pub tonicized: Option<Key>,
@@ -20,6 +22,17 @@ pub struct Label {
     pub quality: Quality,
     pub inversion: u8,
     pub root: Tpc,
+}
+
+impl Hash for Label {
+    /// Hashes in one step the keys, the chord and its bass, from which the degrees follow.
+    fn hash<H: Hasher>(&self, state: &mut H) {
+        let key = |key: Key| u64::from(key.tonic as u8) << 1 | u64::from(key.mode == Mode::Minor);
+        let tonicized = self.tonicized.map_or(0, |tonicized| key(tonicized) << 1 | 1);
+        let chord = u64::from(self.root as u8) << 8 | u64::from(self.quality as u8);
+        let word = key(self.key) << 40 | tonicized << 28 | chord << 4 | u64::from(self.inversion);
+        state.write_u64(folded(word));
+    }
 }
 
 const NUMERALS: [&str; 7] = ["I", "II", "III", "IV", "V", "VI", "VII"];

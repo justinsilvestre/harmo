@@ -7,12 +7,15 @@
 
 use super::futures::Links;
 use super::{Futures, OfferPool};
+use crate::engine::fast_hash::FastHashMap;
+use crate::engine::model::KeyHypothesisId;
 use crate::heard::Heard;
-use crate::offers::config::OffersBy;
+use crate::offers::config::{OfferConfig, OffersBy};
 use crate::offers::keys_since_opening::KeysSinceOpening;
-use crate::offers::order::look_back::LookBacks;
+use crate::offers::offered::holders::Listing;
+use crate::offers::order::look_back::{LookBacks, Ranked};
 use crate::offers::order::{Moment, SegmentsHeard};
-use crate::offers::told::LikeliestHistories;
+use crate::offers::told::{ChordOpenings, LikeliestHistories, Opened};
 use std::collections::VecDeque;
 use std::sync::{Arc, Mutex, OnceLock};
 
@@ -102,6 +105,40 @@ impl<K: PartialEq, T: Clone, const N: usize> ReadLast<K, T, N> {
     }
 }
 
+/// What was found of each moment of an analysis asked about, kept for good: for what is small.
+pub struct FoundOnce<T>(Mutex<FastHashMap<(At, OffersBy), T>>);
+
+impl<T> Default for FoundOnce<T> {
+    fn default() -> FoundOnce<T> {
+        FoundOnce(Mutex::default())
+    }
+}
+
+impl<T: Clone> FoundOnce<T> {
+    /// Returns what was found of the moment heard with these settings, if it was asked about.
+    pub fn get(&self, heard: &Heard, config: &OfferConfig) -> Option<T> {
+        self.lock().get(&(heard.identity(), config.offers())).cloned()
+    }
+
+    pub fn keep(&self, heard: &Heard, config: &OfferConfig, found: T) {
+        self.lock().insert((heard.identity(), config.offers()), found);
+    }
+
+    /// Returns what was found of the moment, or finds it with `find` and keeps it. The lock is not held meanwhile, since finding
+    /// it may ask about other moments.
+    pub fn get_or_find(&self, heard: &Heard, config: &OfferConfig, find: impl FnOnce() -> T) -> T {
+        self.get(heard, config).unwrap_or_else(|| {
+            let found = find();
+            self.keep(heard, config, found.clone());
+            found
+        })
+    }
+
+    fn lock(&self) -> std::sync::MutexGuard<'_, FastHashMap<(At, OffersBy), T>> {
+        self.0.lock().unwrap_or_else(|poisoned| poisoned.into_inner())
+    }
+}
+
 /// What the readers of an analysis share.
 #[derive(Default)]
 pub struct SharedPools {
@@ -110,6 +147,12 @@ pub struct SharedPools {
     pub moments: ReadLast<At, Arc<Moment>, 32>,
     /// The same once the listener has gone back from the cadences heard (`Moment::of`).
     pub moments_looked_back: ReadLast<(At, OffersBy), Arc<Moment>>,
+    /// The readings offered at each moment asked about, in order (`offers::offered::holders::listing`); none where no state is
+    /// held.
+    pub listings: FoundOnce<Option<Arc<Listing>>>,
+    /// The readings offered at each moment asked about, as they are ranked before the listener goes back from any arrival
+    /// (`offers::offered::before_look_back`), if any are offered.
+    pub ranked: FoundOnce<Option<Arc<Ranked>>>,
     /// The stretches that lead to the cadences heard (`offers::offered::before_look_back`).
     pub look_backs: ReadLast<(Music, OffersBy), Arc<LookBacks>>,
     /// The futures of the hypotheses (`Futures::of`).
@@ -121,6 +164,7 @@ pub struct SharedPools {
     /// The likeliest history of each hypothesis, found once for the analysis: it depends on nothing heard after the
     /// hypothesis.
     histories: OnceLock<LikeliestHistories>,
+    chord_openings: ChordOpenings,
     /// The keys held since the opening at each slice of the analysis.
     since_opening: OnceLock<KeysSinceOpening>,
 }
@@ -129,6 +173,11 @@ impl SharedPools {
     /// The likeliest history of each hypothesis of the analysis that `heard` hears.
     pub fn likeliest_histories(&self, heard: &Heard) -> &LikeliestHistories {
         self.histories.get_or_init(|| LikeliestHistories::of(&heard.to_the_end()))
+    }
+
+    /// Where the chord that `givers` hold is begun, in every history that left their states (`offers::told`).
+    pub fn chord_openings(&self, heard: &Heard, givers: &[KeyHypothesisId]) -> Vec<Opened> {
+        self.chord_openings.of(heard, givers)
     }
 
     /// The keys held since the opening at each slice of the analysis that `heard` hears.

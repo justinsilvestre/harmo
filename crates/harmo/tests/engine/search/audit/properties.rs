@@ -13,8 +13,7 @@ use harmo::engine::search::{Analysis, Config, analyze};
 use harmo::engine::test_layers::{i_v_i, slice_of};
 use harmo::heard::Heard;
 use harmo::offers::config::OfferConfig;
-use harmo::offers::offer::pool::OfferPool;
-use harmo::offers::offered::holders::{offered_at, offered_given};
+use harmo::offers::offered::holders::{listing, offered_at};
 use harmo::offers::offered::reasons::LetIn;
 use harmo::score::slicing::Slice;
 use harmo::theory::label::Label;
@@ -121,10 +120,8 @@ fn offered_by_states(slices: &[Slice], now: usize) -> Vec<(String, LetIn)> {
     let analysis = analyze(slices, &rules(&Overrides::new()), &offers.engine);
 
     let heard = Heard::through(&analysis, slices, now, slices.len() - 1);
-    let pool = OfferPool::for_offers(&heard, &offers).expect("a beam is held");
-    let offered = offered_given(&heard, &pool, &offers);
-    offered
-        .into_iter()
+    let listing = listing(&heard, &offers).expect("a beam is held");
+    (listing.given().iter())
         .map(|given| {
             let label = given.label();
             (format!("{}: {}", label.key.name(), label.figure()), given.why())

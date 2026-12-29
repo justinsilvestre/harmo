@@ -51,6 +51,12 @@ pub fn under(
     })
 }
 
+/// Whether a tonic pedal could sound at slice `now` under the chord that a reading names (`under`): the bass is the tonic of its
+/// key, and the chord a leading one.
+pub fn may_be_under(slices: &[Slice], now: usize, label: &Label) -> bool {
+    is_leading_chord(label) && slices[now].bass().is_some_and(|bass| above_tonic(label, bass.tpc) == 0)
+}
+
 /// Reports whether the chord of a reading that a history gives the moment, begun where that history's chord began, is heard
 /// there above a tonic pedal.
 pub fn is_under_reading(heard: &Heard, hypothesis: KeyHypothesisId, label: &Label) -> bool {

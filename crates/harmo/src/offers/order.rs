@@ -2292,8 +2292,8 @@ pub fn deciding<'s>(a: &'s [Standing], b: &[Standing]) -> Option<&'s Standing> {
 }
 
 /// Puts the readings offered at the moment heard in order by the comparisons (`compare`), keeping the order in
-/// which they were found where no comparison tells two apart.
-pub fn put_in_order<T>(moment: &Moment, offered: &mut [T], label: impl Fn(&T) -> Label) {
+/// which they were found where no comparison tells two apart. Returns the rank of each, as `groups` does.
+pub fn put_in_order<T>(moment: &Moment, offered: &mut [T], label: impl Fn(&T) -> Label) -> Vec<usize> {
     let labels: Vec<Label> = offered.iter().map(label).collect();
     let standing = standings(moment, &labels);
     let mut order: Vec<usize> = (0..offered.len()).collect();
@@ -2302,6 +2302,7 @@ pub fn put_in_order<T>(moment: &Moment, offered: &mut [T], label: impl Fn(&T) ->
     for (to, &from) in order.iter().enumerate() {
         place[from] = to;
     }
+    let ranks = groups(order.iter().map(|&at| &standing[at]));
     for at in 0..place.len() {
         while place[at] != at {
             let to = place[at];
@@ -2309,6 +2310,7 @@ pub fn put_in_order<T>(moment: &Moment, offered: &mut [T], label: impl Fn(&T) ->
             place.swap(at, to);
         }
     }
+    ranks
 }
 
 /// Groups readings already put in order (`put_in_order`) where no comparison tells them apart: for each reading, the
@@ -2318,6 +2320,10 @@ pub fn tied_groups(heard: &Heard, ordered: &[Label], config: &OfferConfig) -> Ve
     if ordered.len() < 2 {
         return vec![0; ordered.len()];
     }
+    let listed = heard.shared_pools().listings.get(heard, config).flatten();
+    if let Some(listing) = listed.filter(|listing| listing.labels().eq(ordered.iter().copied())) {
+        return listing.ranks().to_vec();
+    }
     let _ordering = crate::engine::unscored::ordering();
     let moment = Moment::of(heard, config);
     groups(&standings(&moment, ordered))
@@ -2325,16 +2331,15 @@ pub fn tied_groups(heard: &Heard, ordered: &[Label], config: &OfferConfig) -> Ve
 
 /// Numbers the groups of consecutive standings that `compare` finds equal, from 0: the rank of each reading, readings
 /// that no comparison tells apart sharing one.
-pub fn groups(standing: &[Vec<Standing>]) -> Vec<usize> {
+pub fn groups<'s>(standing: impl IntoIterator<Item = &'s Vec<Standing>>) -> Vec<usize> {
     let mut group = 0;
-    let mut numbers = Vec::with_capacity(standing.len());
-    for (index, this) in standing.iter().enumerate() {
-        if index > 0 && compare(&standing[index - 1], this).is_ne() {
-            group += 1;
-        }
-        numbers.push(group);
-    }
-    numbers
+    let mut before: Option<&Vec<Standing>> = None;
+    let number = |this: &'s Vec<Standing>| {
+        group += usize::from(before.is_some_and(|before| compare(before, this).is_ne()));
+        before = Some(this);
+        group
+    };
+    standing.into_iter().map(number).collect()
 }
 
 #[cfg(test)]

@@ -9,8 +9,7 @@ use crate::engine::fast_hash::{FastHashMap, FastHashSet};
 use crate::engine::model::{Function, KeyHypothesisId, KeySegment};
 use crate::heard::{Heard, lagged_slice};
 use crate::offers::config::OfferConfig;
-use crate::offers::offer::pool::OfferPool;
-use crate::offers::offered::holders::offered_from;
+use crate::offers::offered::holders::listing;
 use crate::offers::told::{goes_on, histories_before};
 use crate::pitch::Tpc;
 use crate::readers::cadence::CadenceKind;
@@ -252,8 +251,7 @@ impl<'a> Histories<'a> {
         (first..slices.partition_point(|slice| slice.start < end - 1e-6)).any(|at| {
             let offered = self.offered.entry(at).or_insert_with(|| {
                 let then = heard.when(at, self.config.settled_lag);
-                let pool = OfferPool::for_offers(&then, self.config);
-                pool.map_or(vec![], |pool| offered_from(&then, &pool, self.config))
+                listing(&then, self.config).map_or(vec![], |listing| listing.labels().collect())
             });
             offered.iter().any(is_dominant)
         })

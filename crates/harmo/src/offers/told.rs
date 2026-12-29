@@ -11,9 +11,9 @@ pub mod chord_terms;
 pub mod past;
 
 use super::order::KeyTerms;
-use crate::engine::fast_hash::FastHashSet;
+use crate::engine::fast_hash::{FastHashMap, FastHashSet};
 use crate::engine::finding::Finding;
-use crate::engine::model::{KeyHypothesisId, KeySegment};
+use crate::engine::model::{ChordSegment, KeyHypothesisId, KeySegment};
 use crate::engine::rule::Citation;
 use crate::heard::Heard;
 use crate::readers::ReaderRule;
@@ -23,6 +23,7 @@ use crate::theory::chord::Chord;
 use crate::theory::label::Label;
 use chord_terms::ChordTerms;
 use past::Past;
+use std::sync::{Arc, Mutex};
 
 /// For each stored hypothesis, the likeliest of the histories that left its state. A hypothesis's history depends on
 /// nothing heard after it.
@@ -93,8 +94,8 @@ pub(super) fn goes_on(heard: &Heard, before: KeyHypothesisId, after: KeyHypothes
         return heard.previous_of(after) != before;
     }
     let named = |hypothesis| {
-        let label = heard.segment(hypothesis).label();
-        (label.key, label.tonicized, label.root, label.quality.triad())
+        let KeySegment { heard: ChordSegment { chord, .. }, function } = heard.segment(hypothesis);
+        (function.key, function.tonicized, chord.root, chord.quality.triad())
     };
     named(before) == named(after)
 }
@@ -126,10 +127,11 @@ pub fn start_finding(start: usize) -> Finding {
     Finding { rule: CHORD_START.id, ..Finding::new("start").at(start) }
 }
 
-/// An opening of a chord in one or more histories: its slice, and the chords that those histories heard before it.
-struct Opened {
+/// An opening of a chord in one or more histories: its slice, and the chord that those histories heard before it, if any.
+#[derive(Clone, Copy, PartialEq, Eq, Hash)]
+pub struct Opened {
     at: usize,
-    before: Vec<Chord>,
+    before: Option<Chord>,
 }
 
 impl Opened {
@@ -137,7 +139,7 @@ impl Opened {
     fn is_too_early(&self, slices: &[Slice], chord: Chord) -> bool {
         let notes = &slices[self.at].notes;
         let holds = |chord: &Chord| notes.iter().all(|note| chord.member_index(note.tpc).is_some());
-        !holds(&chord) && self.before.iter().any(holds)
+        self.before.as_ref().is_some_and(holds) && !holds(&chord)
     }
 }
 
@@ -157,39 +159,82 @@ fn chord_start_among(
 ) -> Option<usize> {
     let slices = heard.slices();
     let chord = heard.segment(givers[0]).heard.chord;
+    let opened = heard.shared_pools().chord_openings(heard, givers);
+    let too_early = opened.iter().filter(|opened| opened.is_too_early(slices, chord)).map(|opened| opened.at);
+    let too_early: FastHashSet<usize> = too_early.collect();
     let place = |opened: &Opened| {
         let strength = slices[opened.at].metric_level;
-        (opened.is_too_early(slices, chord), std::cmp::Reverse(strength), opened.at)
+        (too_early.contains(&opened.at), std::cmp::Reverse(strength), opened.at)
     };
-    openings(heard, givers).iter().filter(|opened| is_allowed(opened.at)).map(place).min().map(|best| best.2)
+    opened.iter().filter(|opened| is_allowed(opened.at)).map(place).min().map(|best| best.2)
 }
 
-/// The openings of the chord that `givers` hold, in every history that left their states.
-fn openings(heard: &Heard, givers: &[KeyHypothesisId]) -> Vec<Opened> {
-    let mut seen: FastHashSet<KeyHypothesisId> = givers.iter().copied().collect();
-    let mut reached: Vec<KeyHypothesisId> = givers.to_vec();
-    let mut opened: Vec<Opened> = Vec::new();
-    while let Some(hypothesis) = reached.pop() {
-        for before in histories_before(heard, hypothesis) {
-            let is_first = before == KeyHypothesisId::NONE;
-            if !is_first && keeps_chord(heard, before, hypothesis) {
-                if seen.insert(before) {
-                    reached.push(before);
-                }
-                continue;
-            }
-            let at = heard.slice_of(hypothesis);
-            let index = opened.iter().position(|opened| opened.at == at).unwrap_or_else(|| {
-                opened.push(Opened { at, before: Vec::new() });
-                opened.len() - 1
-            });
-            let chord = (!is_first).then(|| heard.segment(before).heard.chord);
-            let known = &mut opened[index].before;
-            if let Some(chord) = chord.filter(|chord| !known.contains(chord)) {
-                known.push(chord);
-            }
+/// The openings of the chord that each hypothesis holds, in every history that left its state, as found so far: they depend on
+/// nothing heard after it.
+#[derive(Default)]
+pub struct ChordOpenings(Mutex<FastHashMap<KeyHypothesisId, Arc<[Opened]>>>);
+
+impl ChordOpenings {
+    /// The openings of the chord that `givers` hold.
+    pub fn of(&self, heard: &Heard, givers: &[KeyHypothesisId]) -> Vec<Opened> {
+        let mut found = self.0.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
+        let mut opened = Together::default();
+        givers.iter().for_each(|&giver| opened.add(&openings(heard, giver, &mut found)));
+        opened.all
+    }
+}
+
+/// Openings read from several histories, each once.
+#[derive(Default)]
+struct Together {
+    all: Vec<Opened>,
+    seen: FastHashSet<Opened>,
+    /// The last list read, which the next often is.
+    last: Option<Arc<[Opened]>>,
+}
+
+impl Together {
+    fn add(&mut self, openings: &Arc<[Opened]>) {
+        if !self.last.as_ref().is_some_and(|last| Arc::ptr_eq(last, openings)) {
+            openings.iter().for_each(|&opened| self.add_one(opened));
+            self.last = Some(Arc::clone(openings));
         }
     }
+
+    fn add_one(&mut self, opened: Opened) {
+        if self.seen.insert(opened) {
+            self.all.push(opened);
+        }
+    }
+}
+
+fn openings(
+    heard: &Heard,
+    hypothesis: KeyHypothesisId,
+    found: &mut FastHashMap<KeyHypothesisId, Arc<[Opened]>>,
+) -> Arc<[Opened]> {
+    if let Some(known) = found.get(&hypothesis) {
+        return Arc::clone(known);
+    }
+    let at = heard.slice_of(hypothesis);
+    let (mut opened, mut first): (Together, Option<Arc<[Opened]>>) = Default::default();
+    let mut begun: Vec<Opened> = Vec::new();
+    for before in histories_before(heard, hypothesis) {
+        if before == KeyHypothesisId::NONE {
+            begun.push(Opened { at, before: None });
+        } else if keeps_chord(heard, before, hypothesis) {
+            let earlier = openings(heard, before, found);
+            opened.add(&earlier);
+            first.get_or_insert(earlier);
+        } else {
+            begun.push(Opened { at, before: Some(heard.segment(before).heard.chord) });
+        }
+    }
+    begun.into_iter().for_each(|begun| opened.add_one(begun));
+    // Where a chord is held, most of its hypotheses share one list.
+    let shared = first.filter(|list| list.len() == opened.all.len());
+    let opened = shared.unwrap_or_else(|| opened.all.into());
+    found.insert(hypothesis, Arc::clone(&opened));
     opened
 }
 
@@ -199,7 +244,7 @@ fn keeps_chord(heard: &Heard, before: KeyHypothesisId, after: KeyHypothesisId) -
         let chord = heard.segment(hypothesis).heard.chord;
         (chord.root, chord.quality.triad())
     };
-    goes_on(heard, before, after) || chord(before) == chord(after)
+    chord(before) == chord(after) || goes_on(heard, before, after)
 }
 
 /// The history told of a reading: its chords, from the first to the reading's own.

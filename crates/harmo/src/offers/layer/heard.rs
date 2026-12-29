@@ -5,7 +5,7 @@ use crate::heard::Heard;
 use crate::offers::config::OfferConfig;
 use crate::offers::layer::{ChordName, LayerOffers};
 use crate::offers::offer::pool::OfferPool;
-use crate::offers::offered::holders::offered_from;
+use crate::offers::offered::holders::{listing, offered_from};
 use crate::score::slicing::Slice;
 use crate::theory::label::Label;
 
@@ -23,10 +23,7 @@ pub fn layer_offers_at(
 /// Returns the keys, chords and numerals of the slice heard now offered one layer at a time: those of the readings
 /// offered whole.
 pub fn layer_offers_heard(heard: &Heard, config: &OfferConfig) -> LayerOffers {
-    let Some(pool) = OfferPool::for_offers(heard, config) else {
-        return LayerOffers::default();
-    };
-    layer_offers_of_whole(&offered_from(heard, &pool, config))
+    layer_offers_of_whole(&listing(heard, config).map_or(vec![], |listing| listing.labels().collect()))
 }
 
 /// Returns the offers by layer of the readings offered whole: their keys, chords and numerals, each once, in the

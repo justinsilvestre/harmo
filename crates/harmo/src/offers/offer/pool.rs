@@ -200,8 +200,8 @@ impl OfferPool {
         if let Some(seed) = order {
             permute(&mut judged, seed ^ heard.now() as u64);
         }
-        let decided = Decided::each(judged, |Judged { outcomes, .. }| {
-            telling(outcomes).expect("a reading has a span over which its chord is heard")
+        let decided = Decided::each(judged, |judged| {
+            telling(judged.outcomes()).expect("a reading has a span over which its chord is heard")
         });
         Some(OfferPool::of(heard, decided, futures))
     }

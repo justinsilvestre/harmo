@@ -7,8 +7,7 @@ use crate::engine::path::SegmentReading;
 use crate::engine::search::Analysis;
 use crate::heard::Heard;
 use crate::offers::config::OfferConfig;
-use crate::offers::offer::pool::OfferPool;
-use crate::offers::offered::holders::offered_holders;
+use crate::offers::offered::holders::listing;
 use crate::score::slicing::Slice;
 
 /// Reports whether the readings offered for the segment's first slice are more than one.
@@ -19,5 +18,5 @@ pub fn is_interpretive(
     config: &OfferConfig,
 ) -> bool {
     let heard = Heard::at(analysis, slices, segment.slices.0, config.offer_lag);
-    OfferPool::for_offers(&heard, config).is_some_and(|pool| offered_holders(&heard, &pool, config).len() > 1)
+    listing(&heard, config).is_some_and(|listing| listing.given().len() > 1)
 }
