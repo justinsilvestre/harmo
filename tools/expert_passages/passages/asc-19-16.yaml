@@ -1,0 +1,64 @@
+id: asc-19-16
+source: Aldwell, Schachter and Cadwallader 2019
+page: 335-336
+example: 19-16
+piece: Bach, Chorale 11
+bars: 14-15
+score:
+  corpus: early-choral-bach-johann-sebastian-chorales-011
+bar_note: bars 14 and 15 of the book are measures 16 and 17 of the file
+kinds:
+- main and decorating chords
+- nonchord tones
+account: Two bars expand V while the melody climbs from D to F. The E on the way is a passing tone and the G in the
+  bass under it still acts as V, so the chord there is no iii6 but part of the dominant.
+moments:
+- at: '16.1'
+  to: '18.1'
+  asks: reading
+  accepts:
+  - reading: V in C
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: The line under the notes stops just before the end of the second bar. No key is printed; it follows from
+    the numerals over these notes.
+  reasons:
+  - kind: same chord on both sides
+    says: the two bars together expand the dominant
+    page: '335'
+    points_to: '17.1'
+  decorates: null
+- at: '16.3'
+  to: '17.1'
+  asks: reading
+  accepts:
+  - reading: V in C
+    stands: chosen
+  argued_against:
+  - iii6 in C
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: by step
+    says: the E in the melody is a passing tone between D and F
+    page: '335'
+    points_to: '16.3'
+  - kind: bass
+    says: the G in the bass acts as the root of V
+    page: '335'
+    points_to: '16.3'
+  - kind: same chord on both sides
+    says: the chord lies inside an expanded dominant
+    page: '335'
+    points_to: '17.1'
+  decorates:
+    reading: V in C
+    how: passing
+reconsiders: []
+quote: The G in the bass that supports this passing tone functions as V
+seen_before: true
+pattern: sixth-moves-to-fifth
+also_shows: []

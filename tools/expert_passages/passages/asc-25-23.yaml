@@ -1,0 +1,71 @@
+id: asc-25-23
+source: Aldwell, Schachter and Cadwallader 2019
+page: '453'
+example: 25-23
+piece: Schumann, Kreisleriana op. 16 no. 5
+bars: 51-53
+score:
+  file: asc-25-23.musicxml
+bar_note: only the bars the book prints; numbered as in the piece; bar 51 has only its last two beats, so beat 1 of
+  the file's measure 51 is the first printed chord; the grace note G in the bass at the start of bar 52 is written
+  as part of the first chord, since it gives the bass
+kinds:
+- cadence
+- main and decorating chords
+- nonchord tones
+account: What seems to be a diminished seventh chord in second inversion moves to the tonic over a bass that goes
+  from the fourth degree to the first. It comes from neighbors and passing tones that decorate a plagal progression,
+  to which it adds the intensity of the leading tone.
+moments:
+- at: '51.1'
+  to: '51.2'
+  asks: reading
+  accepts:
+  - reading: iv in g
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons: []
+  decorates: null
+- at: '51.2'
+  to: '52.1'
+  asks: reading
+  accepts:
+  - reading: iv in g
+    stands: chosen
+  argued_against:
+  - viio43 in g
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: by step
+    says: neighbors and passing tones decorating the plagal progression make the chord
+    page: '453'
+    points_to: '51.2'
+  - kind: bass
+    says: the bass goes from the fourth degree to the first, so the progression is basically plagal
+    page: '453'
+    points_to: '52.1'
+  decorates:
+    reading: iv in g
+    how: neighbor and passing
+- at: '52.1'
+  to: null
+  asks: reading
+  accepts:
+  - reading: i in g
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons: []
+  decorates: null
+reconsiders: []
+quote: caused by neighbors and passing tones that decorate the iv-i progression
+seen_before: false
+pattern: subdominant-with-added-tone
+also_shows: []

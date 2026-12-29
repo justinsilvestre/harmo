@@ -1,0 +1,97 @@
+id: asc-18-21
+source: Aldwell, Schachter and Cadwallader 2019
+page: 316-317
+example: 18-21
+piece: Mozart, Violin Sonata K. 379, ii (theme)
+bars: 5-8
+score:
+  file: asc-18-21.musicxml
+bar_note: The file holds the whole theme, bars 1-8, put together from Examples 18-15 and 18-21a. Trills are written
+  as plain notes.
+kinds:
+- common chord
+- tonicization or modulation
+- sequence
+account: The second phrase repeats the falling sequence of the first, but now it prepares a move to the dominant.
+  After vi the bass skips to C sharp, the leading tone of V. The sequence suits this because every chord after the
+  first tonic can also belong to the new key; the opening tonic itself is marked as IV there.
+moments:
+- at: '5.1'
+  to: '5.2'
+  asks: reading
+  accepts:
+  - reading: I in G
+    stands: chosen
+  - reading: IV in D
+    stands: also possible
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: The label gives I in G and, in brackets, IV in D. The text claims the double sense only for the chords after
+    this one.
+  reasons: []
+  decorates: null
+- at: '6.1'
+  to: '6.2'
+  asks: reading
+  accepts:
+  - reading: vi in G
+    stands: chosen
+  - reading: ii in D
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: The text names vi and says that every chord after the first tonic can also belong to the new key; its name
+    there, ii in D, is inferred.
+  reasons:
+  - kind: in both keys
+    says: the chords of this sequence after the first tonic belong to the new key as well as to the old one
+    page: '317'
+    points_to: '6.1'
+  decorates: null
+- at: '6.2'
+  to: '7.1'
+  asks: reading
+  accepts:
+  - reading: viiø7/V in G
+    stands: equal
+  - reading: viiø7 in D
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: dominant of the new key
+    says: the bass skips to C sharp, the leading tone of V, instead of going on with the sequence
+    page: '316'
+    points_to: '6.2'
+  - kind: other
+    says: the chord does the same work as V65 of V
+    page: '316'
+    points_to: '6.2'
+  decorates: null
+- at: '7.1'
+  to: null
+  asks: reading
+  accepts:
+  - reading: V in G
+    stands: equal
+  - reading: I in D
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: goal
+    says: the sequence prepares a motion to this tonicized V
+    page: '316'
+    points_to: '7.1'
+  decorates: null
+reconsiders: []
+quote: all the chords that follow the original tonic can also belong to the new key
+seen_before: true
+pattern: sequence-whose-chords-fit-both-keys
+also_shows: []

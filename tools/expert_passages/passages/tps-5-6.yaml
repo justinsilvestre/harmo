@@ -1,0 +1,138 @@
+id: tps-5-6
+source: Lerdahl 2001, Tonal Pitch Space
+page: "202-205"
+example: "5.6-5.11"
+piece: Beethoven, Piano Sonata op. 53 (Waldstein), i
+bars: "1-13"
+score:
+  corpus: piano-sonatas-beethoven-ludwig-van-op053-1
+bar_note: the book numbers the bars of its shortened version, in which one bar stands for four; the places here
+  are those of the score
+kinds:
+- opening key
+- sequence
+- common chord
+account: The opening C chord is first taken as tonic. The move to G in bars 2-3 raises the thought that it was subdominant
+  in G, but C stays a candidate, since the G chord is inverted. If the sequel ran parallel, the B flat chord would
+  be tonic of B flat; that is given up, and it is subdominant of F, nearer to C. The arrival of the dominant seventh
+  removes the doubt. It is a half cadence for the whole phrase, so the opening is tonic of C, and the F chord turns
+  from tonic of F into subdominant of C. The A flat in the bass leads to the dominant of C minor, which is then
+  dominant of C major.
+moments:
+- at: "1.1"
+  to: "2.4"
+  asks: reading
+  accepts:
+  - reading: I in C
+    stands: chosen
+  argued_against:
+  - IV in G
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: starts or ends the phrase
+    says: the opening tonic matches the dominant at the end of the phrase
+    page: "204"
+    points_to: "9.1"
+  - kind: bass
+    says: C stands in root position while the G chord doesn't
+    page: "203"
+    points_to: "3.1"
+  decorates: null
+- at: "2.4"
+  to: "3.1"
+  asks: reading
+  accepts:
+  - reading: V42 in G
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: goal
+    says: the chord leads to G
+    page: "202"
+    points_to: "3.1"
+  decorates: null
+- at: "3.1"
+  to: "5.1"
+  asks: reading
+  accepts:
+  - reading: I6 in G
+    stands: chosen
+  - reading: V6 in C
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: bass
+    says: the G chord is not in root position and so is less stable than the C chord
+    page: "203"
+    points_to: "3.1"
+  decorates: null
+- at: "5.1"
+  to: "6.4"
+  asks: reading
+  accepts:
+  - reading: IV in F
+    stands: chosen
+  argued_against:
+  - I in Bb
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: fits one key better
+    says: taken in F the chord is brought closer to C; the parallel with the first phrase is given up
+    page: "204"
+    points_to: "5.1"
+  decorates: null
+- at: "7.1"
+  to: "8.1"
+  asks: reading
+  accepts:
+  - reading: I6 in F
+    stands: equal
+  - reading: IV6 in C
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: in both keys
+    says: tonic of F for the moment, subdominant leading to the dominant of C over the phrase
+    page: "204"
+    points_to: "9.1"
+  decorates: null
+- at: "9.1"
+  to: "9.4"
+  asks: reading
+  accepts:
+  - reading: V7 in c
+    stands: equal
+  - reading: V7 in C
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: bass
+    says: the A flat in the bass prepares the dominant of C minor
+    page: "205"
+    points_to: "8.1"
+  - kind: cadential role
+    says: it is the half cadence of the whole phrase, and turns to C major for the next
+    page: "204"
+    points_to: "9.1"
+  decorates: null
+reconsiders: []
+quote: the parallel Bb chord is interpreted not as I/Bb but as IV/F
+seen_before: true
+pattern: nearest-key-wins
+also_shows: ['root-position-decides-tonic']

@@ -1,0 +1,38 @@
+id: note-schumann-c-op12-4
+source: Mark Gotham, with colleagues and students, sources/When-in-Rome/Corpus/OpenScore-LiederCorpus/Schumann,_Clara/Lieder,_Op.12/04_Liebst_du_um_Schönheit/analysis.txt
+page: null
+example: null
+piece: Clara Schumann, Liebst du um Schönheit, op. 12 no. 4
+bars: 7-8
+score:
+  corpus: openscore-liedercorpus-schumann-clara-lieder-op-12-04-liebst-du-um-schonheit
+bar_note: null
+kinds:
+- sequence
+- main and decorating chords
+account: The first half of the bar is read as one mediant chord to bring out a progression by fifths. A more detailed
+  reading, with tonic and dominant chords alternating on each half beat, is also given.
+moments:
+- at: '8.1'
+  to: '8.3'
+  asks: reading
+  accepts:
+  - reading: iii in Db
+    stands: chosen
+  - reading: I6 in Db
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: sequence
+    says: the roots go on by fifths
+    page: null
+    points_to: '7.3'
+  decorates: null
+reconsiders: []
+quote: This reading to emphasise the fifths progression.
+seen_before: true
+pattern: sequence-decides-chord-name
+also_shows: []

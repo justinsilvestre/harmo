@@ -1,0 +1,52 @@
+id: pis-26-14
+source: Piston 1987, Harmony, 5th ed. (DeVoto)
+page: 412-413
+example: 26-14
+piece: Chopin, Prelude op. 28 no. 20
+bars: 1-2 and 12
+score:
+  corpus: keyboard-other-chopin-frederic-preludes-op-28-20
+bar_note: null
+kinds:
+- sequence
+- chord named by its resolution
+account: The D flat triad in bar 2 is IV of VI, because the bar repeats bar 1 in sequence. The identical triad near
+  the end of the piece is the Neapolitan of C minor.
+moments:
+- at: '2.2'
+  to: '2.3'
+  asks: reading
+  accepts:
+  - reading: IV/VI in c
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: sequence
+    says: bars 1 and 2 are related as a sequence
+    page: '412'
+    points_to: '1.2'
+  decorates: null
+- at: '12.2'
+  to: '12.3'
+  asks: reading
+  accepts:
+  - reading: bII in c
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: fits one key better
+    says: the triad now relates to C minor
+    page: '412'
+    points_to: '12.3'
+  decorates: null
+reconsiders: []
+quote: At the end of the piece, however, the identical triad is in Neapolitan relationship to C minor.
+seen_before: false
+pattern: sequence-decides-chord-name
+also_shows: []

@@ -1,0 +1,85 @@
+id: pis-19-8
+source: Piston 1987, Harmony, 5th ed. (DeVoto)
+page: '304'
+example: 19-8
+piece: Bach, Chorale 279, Ach Gott und Herr
+bars: last phrase
+score:
+  corpus: early-choral-bach-johann-sebastian-chorales-279
+bar_note: the example begins on beat 4 of measure 6 of the file; its bar 2 is measure 8
+kinds:
+- tonicization or modulation
+- chord named by its resolution
+account: Three groups of chords gather around III, VI and IV of B flat. The F minor chord at the end of bar 2 is
+  II of IV and not V of B flat, so the chord before it is V of II of IV.
+moments:
+- at: '8.4'
+  to: '9.1'
+  asks: reading
+  accepts:
+  - reading: ii/IV in Bb
+    stands: chosen
+  argued_against:
+  - v in Bb
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: goal
+    says: it belongs to a group around IV
+    page: '304'
+    points_to: '9.3'
+  decorates: null
+- at: '8.3'
+  to: '8.4'
+  asks: reading
+  accepts:
+  - reading: V/ii/IV in Bb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: the author’s name for it has three levels; the inversion is not given
+  reasons:
+  - kind: resolution
+    says: it is the dominant of the F minor chord, which is II of IV
+    page: '304'
+    points_to: '8.4'
+  decorates: null
+- at: '7.1'
+  to: '7.2'
+  asks: reading
+  accepts:
+  - reading: IV65/iii in Bb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: goal
+    says: it belongs to a group around III
+    page: '304'
+    points_to: '7.4'
+  decorates: null
+- at: '8.1'
+  to: '8.2'
+  asks: reading
+  accepts:
+  - reading: viio7/vi in Bb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: goal
+    says: it belongs to a group around VI
+    page: '304'
+    points_to: '8.2'
+  decorates: null
+reconsiders: []
+quote: is obviously II of IV here rather than V of B♭
+seen_before: false
+pattern: chords-grouped-around-a-degree
+also_shows: []

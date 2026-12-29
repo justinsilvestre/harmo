@@ -1,0 +1,122 @@
+id: asc-18-1
+source: Aldwell, Schachter and Cadwallader 2019
+page: 297-300
+example: 18-1
+piece: Bach, Well-Tempered Clavier I, Prelude 21, BWV 866
+bars: 1-8
+score:
+  corpus: keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-21
+bar_note: The book misprints the number as BWV 846.
+kinds:
+- sequence
+- tonicization or modulation
+account: 'The first sequence takes the tonic to a cadential ii by falling thirds, B flat-G-E flat-C, which
+  stands for a rising second; ii-V7-I closes in bar 3. Two rising sequences follow: the first breaks off
+  on D in bar 5 and the bass returns to the tonic, the second climbs by half steps and leads to the goal,
+  a tonicized F major sixth chord in bar 8.'
+moments:
+- at: '1.3'
+  to: '2.1'
+  asks: reading
+  accepts:
+  - reading: vi in Bb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: sequence
+    says: the first half bar is repeated a third lower, on the way from I to ii
+    page: '299'
+    points_to: '1.3'
+  decorates: null
+- at: '2.1'
+  to: '2.3'
+  asks: reading
+  accepts:
+  - reading: IV in Bb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: sequence
+    says: the pattern again a third lower
+    page: '299'
+    points_to: '2.1'
+  decorates: null
+- at: '2.3'
+  to: '2.4'
+  asks: reading
+  accepts:
+  - reading: ii in Bb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: goal
+    says: the falling thirds lead to this chord
+    page: '299'
+    points_to: '2.3'
+  - kind: cadential role
+    says: it begins the cadence ii-V7-I
+    page: '299'
+    points_to: '2.3'
+  decorates: null
+- at: '3.1'
+  to: '3.2'
+  asks: reading
+  accepts:
+  - reading: I in Bb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: goal of the cadence and start of the next sequence
+    page: '299'
+    points_to: '3.1'
+  decorates: null
+- at: '6.1'
+  to: '6.3'
+  asks: reading
+  accepts:
+  - reading: I in Bb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: sequence
+    says: the second sequence breaks off and the bass returns to the tonic
+    page: '299'
+    points_to: '6.1'
+  decorates: null
+- at: '8.1'
+  to: null
+  asks: chord
+  accepts:
+  - reading: F major / A
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: goal
+    says: the rising sequence reaches its goal, V made a temporary tonic
+    page: '299'
+    points_to: '8.1'
+  decorates: null
+reconsiders: []
+quote: repeats on G and E♭ in a descending sequence that leads to a cadential ii-V7-I
+seen_before: false
+pattern: sequence-ends-count
+also_shows: []

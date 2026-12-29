@@ -1,0 +1,80 @@
+id: asc-23-11
+source: Aldwell, Schachter and Cadwallader 2019
+page: '419'
+example: 23-11
+piece: Bach, Well-Tempered Clavier I, Prelude 2
+bars: 1-4
+score:
+  corpus: keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-02
+bar_note: null
+kinds:
+- pedal
+- main and decorating chords
+account: Over a tonic held in the bass the chords go from tonic to subdominant to leading-tone seventh and back. The
+  leading-tone seventh takes the place that the dominant seventh usually has in this progression.
+moments:
+- at: '1.1'
+  to: '2.1'
+  asks: reading
+  accepts:
+  - reading: i in c
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons: []
+  decorates: null
+- at: '2.1'
+  to: '3.1'
+  asks: reading
+  accepts:
+  - reading: iv in c
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: pedal
+    says: the tonic in the bass is a pedal under the subdominant
+    page: '419'
+    points_to: '2.1'
+  decorates: null
+- at: '3.1'
+  to: '4.1'
+  asks: reading
+  accepts:
+  - reading: viio7 in c
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: pedal
+    says: the chord sounds over a tonic pedal
+    page: '419'
+    points_to: '3.1'
+  - kind: usual progression
+    says: it takes the place of the dominant seventh in the progression from tonic through subdominant back to tonic
+    page: '419'
+    points_to: '4.1'
+  decorates: null
+- at: '4.1'
+  to: '5.1'
+  asks: reading
+  accepts:
+  - reading: i in c
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons: []
+  decorates: null
+reconsiders: []
+quote: chord often appears over a tonic pedal
+seen_before: true
+pattern: leading-tone-seventh-as-dominant
+also_shows: ['chords-over-tonic-pedal']

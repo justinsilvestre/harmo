@@ -1,0 +1,112 @@
+id: lj-10-12
+source: Lerdahl and Jackendoff 1983, A Generative Theory of Tonal Music
+page: 264-268
+example: 10.12-10.14
+piece: Schubert, Die schöne Müllerin, no. 8, Morgengruß
+bars: 1-19
+score:
+  data: sources/When-in-Rome/Corpus/OpenScore-LiederCorpus/Schubert,_Franz/Die_schöne_Müllerin,_D.795/08_Morgengruß/score.mxl
+bar_note: 'the book leaves out the introduction: bar n of the book is measure n+6 of the file'
+kinds:
+- main and decorating chords
+- cadence
+account: The dominant that arrives in bars 5-6 goes on until bar 11, decorated by chromatic upper neighbors in the
+  bass, and resolves in bar 12 as the reprise begins. So the final cadence really starts in bar 5. Another reading
+  takes bars 5-6 as a half cadence of its own, and that is how they feel; on balance the authors prefer the single
+  long dominant.
+moments:
+- at: '11.1'
+  to: '11.2'
+  asks: reading
+  accepts:
+  - reading: V in C
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: the chord itself is not named; the authors speak of its bass
+  reasons:
+  - kind: by step
+    says: the bass note is a chromatic upper neighbor of the dominant
+    page: '268'
+    points_to: '11.1'
+  decorates:
+    reading: V in C
+    how: neighbor
+- at: '12.2'
+  to: '13.1'
+  asks: reading
+  accepts:
+  - reading: V in C
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: goal
+    says: the point where the dominant arrives, whether as a half cadence or as the start of the final cadence
+    page: '266'
+    points_to: '12.2'
+  decorates: null
+- at: '16.1'
+  to: '17.1'
+  asks: reading
+  accepts:
+  - reading: V in C
+    stands: chosen
+  - reading: iv6 in C
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: The authors speak of the bass, and of embedded subdominant progressions in bars 8-10; the figure is inferred.
+  reasons:
+  - kind: by step
+    says: the bass still moves among chromatic upper neighbors of the dominant that is being prolonged
+    page: '268'
+    points_to: '16.1'
+  - kind: same chord on both sides
+    says: the dominant returns in bar 11
+    page: '266'
+    points_to: '17.1'
+  decorates:
+    reading: V in C
+    how: neighbor
+- at: '17.1'
+  to: '18.1'
+  asks: reading
+  accepts:
+  - reading: V in C
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: same chord on both sides
+    says: it takes up the dominant of bars 5-6
+    page: '266'
+    points_to: '17.1'
+  decorates: null
+- at: '18.1'
+  to: '19.1'
+  asks: reading
+  accepts:
+  - reading: I in C
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: starts or ends the phrase
+    says: the tonic sounds like the beginning of the reprise and not like the close
+    page: '266'
+    points_to: '18.1'
+  decorates: null
+reconsiders: []
+quote: the V in measures 5 6 feels like a half cadence, not part of the final cadence
+seen_before: false
+pattern: one-long-dominant-with-half-cadence-feeling
+also_shows: ['neighbor-chord-returning']

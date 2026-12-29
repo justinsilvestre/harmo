@@ -1,0 +1,46 @@
+id: pis-23-9
+source: Piston 1987, Harmony, 5th ed. (DeVoto)
+page: 359, 366
+example: 23-9
+piece: Berlioz, Symphonie fantastique, i
+bars: five bars
+score:
+  file: pis-23-9.musicxml
+bar_note: only the fragment the book prints; a piano reduction as in the book
+kinds:
+- chord named by its resolution
+- nonchord tones
+account: The chord on F has the notes of II in first inversion, but its D is a suspension and F sounds much more
+  strongly, so it is more likely heard as a subdominant with an added sixth.
+moments:
+- at: '4.1'
+  to: '5.1'
+  asks: reading
+  accepts:
+  - reading: iv(add6) in C
+    stands: chosen
+  - reading: iiø65 in C
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: emphasis
+    says: the F is sounded much more prominently
+    page: '366'
+    points_to: '4.1'
+  - kind: by step
+    says: the D is a suspension
+    page: '366'
+    points_to: '4.1'
+  - kind: bass
+    says: the fourth degree has the advantage as root because it is in the bass
+    page: '366'
+    points_to: '4.1'
+  decorates: null
+reconsiders: []
+quote: one would more likely hear the harmony as a subdominant with added sixth
+seen_before: false
+pattern: stronger-bass-note-is-root
+also_shows: []

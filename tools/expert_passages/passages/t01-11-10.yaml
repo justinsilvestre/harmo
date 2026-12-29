@@ -1,0 +1,75 @@
+id: t01-11-10
+source: Temperley 2001, The Cognition of Basic Musical Structures
+page: "311-314"
+example: "11.10"
+piece: Beethoven, String Quartet op. 59 no. 3, ii
+bars: "178-185"
+score:
+  corpus: quartets-beethoven-ludwig-van-op059-no3-2
+bar_note: bar n of the book is measure n+3 of the file (bar 181, with the leap into flats, is measure 184)
+kinds:
+- enharmonic
+- chord named by its resolution
+- altered chord
+account: 'From an A minor chord on the first beat of bar 181 the music jumps to G flat major on the third eighth,
+  a weak place, with roots nine fifths apart. In bar 184 the chord with D flat is first heard, like those before
+  it, as a dominant of C with a minor ninth. The author calls it a clear case of revision: the D flat turns into
+  C sharp and the chord into a dominant of A with a minor ninth, going to D minor.'
+moments:
+- at: "184.1"
+  to: "184.1.5"
+  asks: chord
+  accepts:
+  - reading: A min / A
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons: []
+  decorates: null
+- at: "184.2"
+  to: "185.1"
+  asks: chord
+  accepts:
+  - reading: Gb maj / Bb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons: []
+  decorates: null
+- at: "187.1"
+  to: "187.2"
+  asks: chord
+  accepts:
+  - reading: C# dim7 / E
+    stands: chosen
+  - reading: E dim7 / E
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: the author calls the two chords C7b9 and A7b9; the roots C and A do not sound, and on page 149 the author
+    takes such a diminished seventh for a dominant ninth without root, so they are written here by the notes that
+    sound. The author names no cause for the change; the chord symbols show D minor after it
+  reasons:
+  - kind: resolution
+    says: it is first heard with D flat over C and then taken anew with C sharp over A
+    page: "314"
+    points_to: "187.1"
+  decorates: null
+reconsiders:
+- at: "187.1"
+  first: E dim7 / E
+  then: C# dim7 / E
+  once: "187.2"
+  because:
+    kind: resolution
+    says: the beginning of the bar is heard as in the two bars before, and then the note becomes C sharp
+    page: "314"
+quote: is a clear case of revision
+seen_before: true
+pattern: diminished-seventh-changes-key
+also_shows: []

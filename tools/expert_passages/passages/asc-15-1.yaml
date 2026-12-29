@@ -1,0 +1,142 @@
+id: asc-15-1
+source: Aldwell, Schachter and Cadwallader 2019
+page: 244-252
+example: 15-1
+piece: Schubert, Heidenröslein, D. 257
+bars: 1-16
+score:
+  file: asc-15-1.musicxml
+bar_note: Grace notes are left out.
+kinds:
+- change of key
+- common chord
+- tonicization or modulation
+account: The first phrase is in G. The second starts as if to repeat it, but the C sharp in bar 6 draws the music
+  toward D, where it stays to the end of the phrase, so the D triad counts as I. What follows makes us take the
+  G chord of bar 5 as IV in D; the phrase goes through a deceptive to an authentic cadence in D. In bar 11 the D
+  chord turns back into V, and the C natural in the bass brings G back.
+moments:
+- at: '5.1'
+  to: '6.1'
+  asks: reading
+  accepts:
+  - reading: I in G
+    stands: equal
+  - reading: IV in D
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: in both keys
+    says: the main tonic itself is the pivot, understood as IV by what comes later
+    page: '249'
+    points_to: '5.1'
+  decorates: null
+- at: '6.1'
+  to: '7.1'
+  asks: reading
+  accepts:
+  - reading: V42 in D
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: dominant of the new key
+    says: the pivot leads to V42 of the new key
+    page: '252'
+    points_to: '6.1'
+  decorates: null
+- at: '6.1'
+  to: '11.1'
+  asks: key
+  accepts:
+  - reading: D
+    stands: chosen
+  - reading: G
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: G is the reading as a large-scale tonicization of the dominant; for this short piece it scarcely matters
+    to the authors which is chosen (p. 246), though within the phrase D counts as I and G does not
+  reasons:
+  - kind: notes of the scale
+    says: C sharp in place of C is the one change that moves the music toward D
+    page: '245'
+    points_to: 6.1.25
+  - kind: goal
+    says: until the end of the phrase chords and melody direct themselves to D
+    page: '245'
+    points_to: '10.2'
+  - kind: cadence confirms
+    says: a strong cadence in D ends the phrase
+    page: '252'
+    points_to: '10.1'
+  decorates: null
+- at: '8.2'
+  to: '9.1'
+  asks: reading
+  accepts:
+  - reading: vi in D
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: the first try at a cadence is deceptive, which extends the phrase to six bars
+    page: '252'
+    points_to: '8.2'
+  decorates: null
+- at: '11.1'
+  to: '11.2'
+  asks: reading
+  accepts:
+  - reading: V in G
+    stands: equal
+  - reading: I in D
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: in both keys
+    says: the last chord of the dominant area has a double meaning
+    page: '252'
+    points_to: '11.1'
+  decorates: null
+- at: '11.2'
+  to: '12.1'
+  asks: reading
+  accepts:
+  - reading: V42 in G
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: notes of the scale
+    says: C natural, the seventh in the bass, cancels the new key and prepares the old one
+    page: '252'
+    points_to: '11.2'
+  decorates: null
+reconsiders:
+- at: '5.1'
+  first: I in G
+  then: IV in D
+  once: '6.1'
+  because:
+    kind: dominant of the new key
+    says: later events, starting with the dominant of D, lead us to take the main tonic anew as IV
+    page: '249'
+quote: D has for the moment taken over the function of tonic
+seen_before: true
+pattern: common-chord-before-first-signal
+also_shows: []

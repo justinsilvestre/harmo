@@ -1,0 +1,237 @@
+id: tps-5-13
+source: Lerdahl 2001, Tonal Pitch Space
+page: "183-186, 205-214, 223"
+example: "4.37, 5.13-5.19"
+piece: Wagner, Tristan und Isolde, Prelude
+bars: "1-24"
+score:
+  file: tps-5-13.musicxml
+bar_note: the upbeat is measure 0; measures have the same numbers; written from the piano reduction that the
+  book prints
+kinds:
+- altered chord
+- change of key
+- chord named by its resolution
+account: 'The Tristan chord can be a French sixth with G sharp leaning on A, or a chord of its own with A as a passing
+  note. To insist on one of these would do violence to a passage whose ambiguity is essential, but in both it leads
+  to a dominant and is less than that dominant. The three dominant sevenths point to A minor, C major and E minor,
+  spelling out A minor; bar 17 is a deceptive cadence. The next phrase belongs to C: its F sharp chords are applied
+  dominants, its D minor a supertonic. The last goes by dominants of D and E to a cadence in A.'
+moments:
+- at: "1.1"
+  to: "2.1"
+  asks: reading
+  accepts:
+  - reading: i in a
+    stands: equal
+  - reading: VI in a
+    stands: equal
+  - reading: iv in a
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: the author gives the readings of the bar by numeral, with iv in brackets; the reason is only in the description
+    of the lines
+  reasons:
+  - kind: by step
+    says: F is a decoration that goes to E, or else a note of the chord with a longer way to D sharp
+    page: "184"
+    points_to: "1.1"
+  decorates: null
+- at: "2.1"
+  to: "3.1"
+  asks: reading
+  accepts:
+  - reading: Fr43 in a
+    stands: equal
+  - reading: vii42 in a
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: the second reading is called an altered seventh-degree chord, a figure for which there is no usual sign;
+    it is printed with figures that amount to 42
+  reasons:
+  - kind: by step
+    says: G sharp is an appoggiatura to A, or else A is a passing note after G sharp
+    page: "184"
+    points_to: "2.3.5"
+  - kind: resolution
+    says: in either case the chord leads to the dominant of A minor and is subordinate to it
+    page: "184"
+    points_to: "3.1.5"
+  decorates: null
+- at: "3.1.5"
+  to: "3.3"
+  asks: reading
+  accepts:
+  - reading: V7 in a
+    stands: chosen
+  - reading: V7 in A
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: goal
+    says: it could be a dominant of A major or minor; A minor makes the shortest path through the three sevenths
+    page: "205"
+    points_to: "3.1.5"
+  - kind: goal
+    says: over the whole section the chord belongs to the A major chord at the end, and so to A major
+    page: "211"
+    points_to: "24.2.5"
+  decorates: null
+- at: "7.1.5"
+  to: "7.3"
+  asks: reading
+  accepts:
+  - reading: V7 in C
+    stands: chosen
+  argued_against:
+  - V7 in c
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: fits one key better
+    says: C major makes the shorter path from A minor
+    page: "205"
+    points_to: "7.1.5"
+  decorates: null
+- at: "11.1.5"
+  to: "11.3"
+  asks: reading
+  accepts:
+  - reading: V7 in e
+    stands: chosen
+  argued_against:
+  - V7 in E
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: fits one key better
+    says: E minor makes the shorter path back to A minor
+    page: "205"
+    points_to: "11.1.5"
+  decorates: null
+- at: "17.1"
+  to: "18.1"
+  asks: reading
+  accepts:
+  - reading: VI in a
+    stands: chosen
+  - reading: IV in C
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: the dominant of A minor resolves deceptively
+    page: "186"
+    points_to: "16.1"
+  - kind: in both keys
+    says: the chord closes the first section and begins the next, which is in C
+    page: "207"
+    points_to: "18.2.5"
+  decorates: null
+- at: "18.1"
+  to: "18.2.5"
+  asks: reading
+  accepts:
+  - reading: V65/V in C
+    stands: chosen
+  - reading: V65 in G
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: the inversion is read from the notes
+  reasons:
+  - kind: usual progression
+    says: the chord follows an F chord and leads to G, so F sharp belongs to an applied dominant within C
+    page: "209"
+    points_to: "18.1"
+  decorates: null
+- at: "21.1"
+  to: "21.2.5"
+  asks: reading
+  accepts:
+  - reading: ii in C
+    stands: chosen
+  - reading: i in d
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: fits one key better
+    says: the C chord before it doesn't belong in D minor, but D minor belongs in C
+    page: "209"
+    points_to: "21.1"
+  decorates: null
+- at: "22.1.5"
+  to: "22.2.5"
+  asks: reading
+  accepts:
+  - reading: V in d
+    stands: chosen
+  argued_against:
+  - I in A
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: key held so far
+    says: the phrase goes on from D minor; tonic of A would be a longer way
+    page: "209"
+    points_to: "22.1.5"
+  decorates: null
+- at: "23.1.5"
+  to: "23.2"
+  asks: reading
+  accepts:
+  - reading: V in E
+    stands: chosen
+  argued_against:
+  - V in e
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: sequence
+    says: the group is parallel to the one before
+    page: "210"
+    points_to: "22.1.5"
+  - kind: goal
+    says: E major is nearer than E minor to what follows
+    page: "210"
+    points_to: "24.2.5"
+  decorates: null
+- at: "24.2.5"
+  to: end
+  asks: reading
+  accepts:
+  - reading: I in A
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadence confirms
+    says: the section ends with a full cadence in A
+    page: "210"
+    points_to: "24.2"
+  decorates: null
+reconsiders: []
+quote: to insist on one correct reading would do violence to a passage in which ambiguity is an essential feature
+seen_before: true
+pattern: dominants-point-to-silent-tonics
+also_shows: []

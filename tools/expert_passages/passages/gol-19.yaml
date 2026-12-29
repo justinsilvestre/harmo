@@ -1,0 +1,123 @@
+id: gol-19
+source: Goldenberg 2018
+page: 53-54
+example: '19'
+piece: Schubert, Auf dem Flusse, D. 911, no. 7
+bars: 5-12
+score:
+  corpus: openscore-liedercorpus-schubert-franz-winterreise-d-911-07-auf-dem-flusse
+bar_note: null
+kinds:
+- common chord
+- change of key
+- six-four
+account: 'The V of e, with its raised leading tone, is at the same time VI of d#, and so joins two very distant
+  keys. The harmony in the new key can be understood in two ways: a dominant with six-four from bar 9 on, or a passing
+  chord there followed by iv7 and the cadential dominant. The example writes the six-four over the dominant as V64.'
+moments:
+- at: '5.1'
+  to: '6.1'
+  asks: reading
+  accepts:
+  - reading: i in e
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons: []
+  decorates: null
+- at: '8.1'
+  to: '9.1'
+  asks: reading
+  accepts:
+  - reading: V in e
+    stands: equal
+  - reading: VI in d#
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: in both keys
+    says: V of harmonic minor is diatonic in e, and the same triad is VI of d#
+    page: '53'
+    points_to: '8.1'
+  decorates: null
+- at: '9.1'
+  to: '11.1'
+  asks: reading
+  accepts:
+  - reading: i64 in d#
+    stands: equal
+  - reading: V in d#
+    stands: equal
+  argued_against: []
+  stated: diagram
+  sure: true
+  doubt: '"V in d#" stands for the variant that writes V64-53; "i64 in d#" for the one that writes "passing"'
+  reasons:
+  - kind: cadential role
+    says: one variant takes bars 9-11 as a six-four over the dominant
+    page: '54'
+    points_to: 11.2.5
+  - kind: by step
+    says: the other takes the chord as passing on the way to iv7
+    page: '54'
+    points_to: '11.1'
+  decorates: null
+- at: '11.1'
+  to: '11.2'
+  asks: reading
+  accepts:
+  - reading: iv7 in d#
+    stands: equal
+  - reading: V in d#
+    stands: equal
+  argued_against: []
+  stated: diagram
+  sure: true
+  doubt: null
+  reasons: []
+  decorates: null
+- at: '11.2'
+  to: '12.1'
+  asks: reading
+  accepts:
+  - reading: V in d#
+    stands: chosen
+  - reading: i64 in d#
+    stands: also possible
+  argued_against: []
+  stated: diagram
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: both variants have the dominant here, a six-four going to five-three
+    page: '54'
+    points_to: 11.2.5
+  decorates: null
+- at: '9.1'
+  to: '13.1'
+  asks: key
+  accepts:
+  - reading: d#
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: goal
+    says: the goal key of the modulation
+    page: '53'
+    points_to: '12.1'
+  decorates: null
+reconsiders: []
+quote: V of E harmonic minor = VI of D♯ minor. (The example offers two variants of understanding the harmony in
+  the goal key)
+seen_before: false
+pattern: dominant-becomes-sixth-degree
+also_shows: []

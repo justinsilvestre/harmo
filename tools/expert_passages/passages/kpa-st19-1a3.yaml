@@ -1,0 +1,117 @@
+id: kpa-st19-1a3
+source: Kostka, Payne and Almén 2023
+page: "325, 630"
+example: Self-Test 19-1, A3
+piece: Schubert, Der Wegweiser, op. 89, no. 20
+bars: "10-20"
+score:
+  corpus: openscore-liedercorpus-schubert-franz-winterreise-d-911-20-der-wegweiser
+bar_note: null
+kinds:
+- change of key
+- sequence
+- cadence
+account: Bars 10-12 and 17-19 are in g. Bars 13-14 repeat bars 11-12 a step lower, so f is reached by sequence.
+  The last chord of bar 16 brings g back without any bridge, a direct modulation.
+moments:
+- at: "10.1"
+  to: "13.1"
+  asks: key
+  accepts:
+  - reading: g
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: like passage
+    says: the same key as in bars 17-19
+    page: "325"
+    points_to: "17.1"
+  decorates: null
+- at: "11.1"
+  to: "12.1"
+  asks: reading
+  accepts:
+  - reading: iv6 in g
+    stands: chosen
+  argued_against: []
+  stated: diagram
+  sure: true
+  doubt: null
+  reasons:
+  - kind: sequence
+    says: first link of the pattern iv6-V7
+    page: "630"
+    points_to: "13.1"
+  decorates: null
+- at: "13.1"
+  to: "14.1"
+  asks: reading
+  accepts:
+  - reading: iv6 in f
+    stands: chosen
+  argued_against: []
+  stated: diagram
+  sure: true
+  doubt: null
+  reasons:
+  - kind: sequence
+    says: bars 11-12 a step lower
+    page: "630"
+    points_to: "11.1"
+  decorates: null
+- at: "13.1"
+  to: "16.2.5"
+  asks: key
+  accepts:
+  - reading: f
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: sequence
+    says: the modulation from g to f is sequential
+    page: "630"
+    points_to: "11.1"
+  decorates: null
+- at: "16.2.5"
+  to: "17.1"
+  asks: reading
+  accepts:
+  - reading: iv in g
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: the key is in the text, the numeral only in the answer
+  reasons:
+  - kind: old key returns
+    says: the first key comes back with the last chord of the bar
+    page: "325"
+    points_to: "16.2.5"
+  decorates: null
+- at: "16.2.5"
+  to: "20.1"
+  asks: key
+  accepts:
+  - reading: g
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: old key returns
+    says: a direct modulation back
+    page: "630"
+    points_to: "16.2.5"
+  decorates: null
+reconsiders: []
+quote: The return to the first key comes with the last chord in m. 16.
+seen_before: false
+pattern: phrase-repeated-on-another-step
+also_shows: []

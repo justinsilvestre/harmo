@@ -1,0 +1,106 @@
+id: bs-34-8
+source: Burstein and Straus 2014
+page: 458-459
+example: '34.8'
+piece: Mozart, Trio for clarinet, viola and piano K. 498, i
+bars: seven bars of the development
+score:
+  file: bs-34-8.musicxml
+bar_note: the book gives no bar numbers; file measures 1-7 are its seven bars, the last printed only for its first
+  beat
+kinds:
+- change of key
+- enharmonic
+- common chord
+account: After V of C minor comes the diminished seventh B-D-F-A flat, viio43 of C minor. The B natural acts as
+  C flat, which makes the chord viio65 of E flat; it goes on to V7 and I of that key. The composer leaves the spelling
+  of the first key. One expects the chord to go to the tonic of C minor, with B natural rising to C; instead the
+  B falls to B flat.
+moments:
+- at: '1.1'
+  to: '3.1'
+  asks: reading
+  accepts:
+  - reading: V in c
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: key held so far
+    says: first key
+    page: '459'
+    points_to: '1.1'
+  decorates: null
+- at: '3.1'
+  to: '5.1'
+  asks: reading
+  accepts:
+  - reading: viio43 in c
+    stands: equal
+  - reading: viio65 in Eb
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: in both keys
+    says: viio43 of C minor equals viio65 of E flat
+    page: '459'
+    points_to: '3.1'
+  - kind: spelling
+    says: the B natural stands for C flat
+    page: '459'
+    points_to: '3.1'
+  - kind: resolution
+    says: B natural goes down to B flat, as C flat would
+    page: '459'
+    points_to: '5.1'
+  decorates: null
+- at: '5.1'
+  to: '7.1'
+  asks: reading
+  accepts:
+  - reading: V7 in Eb
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: dominant of the new key
+    says: the reinterpreted chord moves to V7 of E flat
+    page: '459'
+    points_to: '5.1'
+  decorates: null
+- at: '7.1'
+  to: null
+  asks: reading
+  accepts:
+  - reading: I in Eb
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: goal
+    says: the new tonic
+    page: '459'
+    points_to: '7.1'
+  decorates: null
+reconsiders:
+- at: '3.1'
+  first: viio43 in c
+  then: viio65 in Eb
+  once: '5.1'
+  because:
+    kind: resolution
+    says: the chord goes to V7 of E flat, so its B natural proves to be C flat
+    page: '459'
+quote: (= C♭!)
+seen_before: true
+pattern: diminished-seventh-changes-key
+also_shows: []

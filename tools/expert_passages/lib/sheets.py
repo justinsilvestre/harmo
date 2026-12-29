@@ -138,7 +138,8 @@ QUESTION = """\
 def blank_answers(entries):
     """Returns the file in which the reader answers, one entry for each page."""
     lines = [
-        f'- {{page: {name}, id: "{id}", at: "{at}", answer: null, why: null}}' for name, id, at in entries
+        f'- {{page: {name}, id: "{id}", at: "{at}", asks: {asks}, answer: null, why: null}}'
+        for name, id, at, asks in entries
     ]
     return QUESTION + "\n".join(lines) + "\n"
 
@@ -146,12 +147,12 @@ def blank_answers(entries):
 def with_answers(run, answers):
     """Returns the run with the answers beside the moments that they judge, or raises ValueError at a wrong one."""
     given = {
-        (str(entry["id"]), str(entry["at"])): entry["answer"]
+        (str(entry["id"]), str(entry["at"]), entry["asks"]): entry["answer"]
         for entry in answers
         if entry["answer"] is not None
     }
     wrong = sorted({str(answer) for answer in given.values()} - set(ANSWERS))
-    known = {(passage["id"], moment["at"]) for passage, moment in moments_reached(run)}
+    known = {(passage["id"], moment["at"], moment["asks"]) for passage, moment in moments_reached(run)}
     if wrong or given.keys() - known:
         raise ValueError(f"answers that can't be read: {wrong or sorted(given.keys() - known)}")
     passages = [
@@ -164,5 +165,5 @@ def with_answers(run, answers):
 
 
 def _judged(passage, moment, given):
-    answer = given.get((passage["id"], moment["at"]))
+    answer = given.get((passage["id"], moment["at"], moment["asks"]))
     return {**moment, "judged": answer} if answer else moment

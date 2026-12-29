@@ -1,0 +1,149 @@
+id: cad-4-65
+source: 'Caplin 2024, Cadence: A Study of Closure in Tonal Music'
+page: 198-199
+example: '4.65'
+piece: Mozart, Clarinet Trio in E-flat, K. 498, i
+bars: 49-56
+score:
+  file: cad-4-65.musicxml
+bar_note: the file begins with the printed second half of bar 48, as a pickup measure 48
+kinds:
+- main and decorating chords
+- change of key
+- cadence
+account: The music turns to F minor by way of B-flat minor. For Caplin the dominant of F minor arrives in bar 52,
+  although inverted, and lasts to bar 54. Burstein hears a prolonged subdominant up to bar 53, with the inverted
+  sevenths subordinate, and the dominant only in bar 54.
+moments:
+- at: '51.1'
+  to: '51.2'
+  asks: reading
+  accepts:
+  - reading: I in Bb
+    stands: equal
+  - reading: IV in f
+    stands: equal
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: in both keys
+    says: the chord is bracketed in both keys
+    page: '199'
+    points_to: '51.1'
+  decorates: null
+- at: 51.3.5
+  to: '52.1'
+  asks: reading
+  accepts:
+  - reading: iv64 in f
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: by step
+    says: a neighboring six-four that approaches the dominant
+    page: '198'
+    points_to: 51.3.5
+  - kind: notes of the scale
+    says: the turn to B-flat minor signals the way to F minor
+    page: '198'
+    points_to: 51.2.5
+  decorates: null
+- at: '52.1'
+  to: '52.2'
+  asks: reading
+  accepts:
+  - reading: V65 in f
+    stands: chosen
+  argued_against:
+  - iv in f
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: strong or weak beat
+    says: the inverted sevenths stand out on the downbeats
+    page: '198'
+    points_to: '52.1'
+  - kind: length
+    says: the dominant is prolonged to bar 54, even when it changes to root position
+    page: '199'
+    points_to: '54.1'
+  decorates: null
+- at: '53.1'
+  to: '53.2'
+  asks: reading
+  accepts:
+  - reading: V65 in f
+    stands: chosen
+  argued_against:
+  - iv in f
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: strong or weak beat
+    says: again on the downbeat
+    page: '198'
+    points_to: '53.1'
+  decorates: null
+- at: 53.3.5
+  to: '54.1'
+  asks: reading
+  accepts:
+  - reading: iv6 in f
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: it leads to the dominant in root position
+    page: '198'
+    points_to: '54.1'
+  decorates: null
+- at: '54.1'
+  to: '54.3'
+  asks: reading
+  accepts:
+  - reading: V7 in f
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: emphasis
+    says: the rest, the fermata and the loudness make it sound like the point of arrival
+    page: '199'
+    points_to: '54.1'
+  - kind: length
+    says: it continues the dominant that began in bar 52
+    page: '199'
+    points_to: '52.1'
+  decorates: null
+- at: '55.1'
+  to: 55.2.5
+  asks: reading
+  accepts:
+  - reading: I in Ab
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: starts or ends the phrase
+    says: a new section begins in A-flat
+    page: '199'
+    points_to: '55.1'
+  decorates: null
+quote: The inverted dominant is itself prolonged through measure 54 even when the harmony changes to root position
+seen_before: true
+pattern: where-the-dominant-arrives
+also_shows: []

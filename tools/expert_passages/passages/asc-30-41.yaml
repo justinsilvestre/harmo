@@ -1,0 +1,54 @@
+id: asc-30-41
+source: Aldwell, Schachter and Cadwallader 2019
+page: '572'
+example: 30-41
+piece: Chopin, Nocturne Op. 72/1
+bars: 6-7
+score:
+  file: asc-30-41.musicxml
+bar_note: the file holds only what the book prints; measure 1 is bar 6 and bar 7 breaks off after its second beat
+kinds:
+- altered chord
+- enharmonic
+account: 'The second chord of the bar is written with F natural, as a dominant seventh on G. The authors take it as an augmented
+  sixth in B minor, with E sharp: the context makes that clear. Such a spelling may serve ease of reading or point to another
+  part of the piece, and here it points to C major, which the next phrase tonicizes.'
+moments:
+- at: '1.1'
+  to: '1.2'
+  asks: reading
+  accepts:
+  - reading: VI in b
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons: []
+  decorates: null
+- at: '1.2'
+  to: '1.3'
+  asks: reading
+  accepts:
+  - reading: Ger65 in b
+    stands: chosen
+  argued_against:
+  - V7 in C
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: the context makes clear what the chord does, whatever its spelling
+    page: '572'
+    points_to: '1.3'
+  - kind: spelling
+    says: F natural stands for E sharp; the spelling hints at the later C major
+    page: '572'
+    points_to: '1.2'
+  decorates: null
+reconsiders: []
+quote: the context will always clarify the function of the chord
+seen_before: true
+pattern: altered-note-written-for-ease
+also_shows: []

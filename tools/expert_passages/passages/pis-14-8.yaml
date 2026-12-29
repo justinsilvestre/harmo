@@ -1,0 +1,115 @@
+id: pis-14-8
+source: Piston 1987, Harmony, 5th ed. (DeVoto)
+page: 227-229
+example: 14-8
+piece: Mozart, Fantasy K. 397, Allegretto
+bars: 1-8 and the return
+score:
+  file: pis-14-8.musicxml
+bar_note: only the fragment the book prints; measures 9 and 10 are what follows the repeat sign
+kinds:
+- tonicization or modulation
+- common chord
+account: The phrase has all the ingredients of a modulation from D to A and is labeled so. But the cadence on A
+  is followed at once by D, both before and after the repeat, and A lasts only a moment beside the D major around
+  it. So A is a tonicization that has been prolonged, or an intermediate modulation. It weighs more than the III
+  of Example 5-31, because half a phrase can be read in A.
+moments:
+- at: '5.1'
+  to: '8.2'
+  asks: key
+  accepts:
+  - reading: D
+    stands: chosen
+  - reading: A
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: the author gives the numerals in A and says in words that there is no real modulation; which of the two
+    keys to write is a matter of level
+  reasons:
+  - kind: old key returns
+    says: D comes back at once, both before and after the repeat
+    page: '227'
+    points_to: '9.1'
+  - kind: too brief
+    says: A is only momentary beside the D major around it
+    page: '228'
+    points_to: '6.1'
+  - kind: cadence confirms
+    says: the cadence on A is strong and prepared by more than its dominant, which speaks for A
+    page: '228'
+    points_to: '7.1'
+  decorates: null
+- at: '4.1'
+  to: '5.1'
+  asks: reading
+  accepts:
+  - reading: I in D
+    stands: equal
+  - reading: IV in A
+    stands: equal
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: in both keys
+    says: labeled as the common chord of the two keys
+    page: '228'
+    points_to: '4.1'
+  decorates: null
+- at: '6.1'
+  to: '6.2'
+  asks: reading
+  accepts:
+  - reading: I in A
+    stands: chosen
+  - reading: V in D
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: V in D is inferred from the statement that A is only a tonicization within D
+  reasons:
+  - kind: lasts
+    says: the tonicization of A first appears here, and the bars that follow prolong it
+    page: '228'
+    points_to: '6.1'
+  decorates: null
+- at: '8.1'
+  to: '8.2'
+  asks: reading
+  accepts:
+  - reading: I in A
+    stands: equal
+  - reading: V in D
+    stands: equal
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadence confirms
+    says: the authentic cadence on A is strong
+    page: '228'
+    points_to: '8.1'
+  - kind: old key returns
+    says: D major follows at once, both before and after the repeat
+    page: '227'
+    points_to: '9.1'
+  decorates: null
+reconsiders:
+- at: '6.1'
+  first: I in A
+  then: V in D
+  once: '9.1'
+  because:
+    kind: old key returns
+    says: the return to D right after the cadence shows that no real modulation has taken place
+    page: 227-229
+quote: Rather than a real modulation, the A major here is a tonicization that has been prolonged.
+seen_before: true
+pattern: other-degree-cadence-home-key-holds
+also_shows: ['cadence-heard-back-as-half-cadence']

@@ -1,0 +1,44 @@
+id: kpa-15-20
+source: Kostka, Payne and Almén 2023
+page: 247-248
+example: 15-20
+piece: Clara Wieck Schumann, Romance, op. 5 no. 3
+bars: 26-29
+score:
+  file: kpa-15-20.musicxml
+bar_note: Only the printed fragment is in the file. Bar 26 of the book is measure 1 of the file. The turn in bar
+  28 is left out.
+kinds:
+- nonchord tones
+- bass and inversion
+account: The C sharp of the melody is reached as a passing tone and makes a tonic seventh chord. It could also be
+  called a nonchord tone. What speaks for a chord seventh is how long such a note lasts or, as here, that it is
+  held over into the next chord.
+moments:
+- at: '1.3'
+  to: '2.1'
+  asks: reading
+  accepts:
+  - reading: I65 in D
+    stands: chosen
+  - reading: I6 in D
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: other
+    says: the seventh is suspended into the next chord
+    page: '247'
+    points_to: '2.1'
+  - kind: length
+    says: how long the note lasts is one of the things that decide between chord seventh and nonchord tone
+    page: '247'
+    points_to: '1.3'
+  decorates: null
+reconsiders: []
+quote: its relative duration or its suspension into the next chord (as in Ex. 15-20)
+seen_before: false
+pattern: held-seventh-is-a-member
+also_shows: []

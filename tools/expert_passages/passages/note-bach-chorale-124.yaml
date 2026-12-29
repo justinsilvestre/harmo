@@ -1,0 +1,37 @@
+id: note-bach-chorale-124
+source: Dmitri Tymoczko, sources/When-in-Rome/Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/124/analysis.txt
+page: null
+example: null
+piece: Bach, Chorale 124 (Riemenschneider)
+bars: '1'
+score:
+  corpus: early-choral-bach-johann-sebastian-chorales-124
+bar_note: null
+kinds:
+- main and decorating chords
+- nonchord tones
+account: An E minor chord on the second eighth of the bar would usually be passed over as made by nonchord tones.
+  Because the alto moves through the chord by leap, the analyst keeps it as a chord.
+moments:
+- at: 1.1.5
+  to: '1.2'
+  asks: reading
+  accepts:
+  - reading: i6 in e
+    stands: chosen
+  argued_against:
+  - I in G
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: broken chord
+    says: the alto leaps among notes of the chord, so its note can hardly be a decoration
+    page: null
+    points_to: 1.1.5
+  decorates: null
+reconsiders: []
+quote: usually I would discard the e6 chord as nonharmonic; however, the arpeggiating alto makes this problematic
+seen_before: true
+pattern: leap-speaks-for-chord
+also_shows: []

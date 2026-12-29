@@ -1,0 +1,37 @@
+id: note-brahms-op51-1-iii
+source: Dmitri Tymoczko (and his computer), sources/When-in-Rome/Corpus/Quartets/Brahms,_Johannes/Op51_No1/3/analysis.txt
+page: null
+example: null
+piece: Brahms, String Quartet op. 51 no. 1, iii
+bars: 0-2
+score:
+  file: note-brahms-op51-1-iii.musicxml
+bar_note: the upbeat is measure 0; the score has the first 25 bars of the movement
+kinds:
+- nonchord tones
+- altered chord
+account: Later passages suggest that the D flat of the upbeat is an appoggiatura. The analyst still writes a Neapolitan
+  sixth chord, because its sound matters so much.
+moments:
+- at: '0.1'
+  to: '1.1'
+  asks: reading
+  accepts:
+  - reading: bII6 in c
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: the figure and the key C minor stand in the file (which gives VI6 of f as a common chord); the reading
+    with an appoggiatura is mentioned but not named as a chord
+  reasons:
+  - kind: emphasis
+    says: the sound of the Neapolitan sixth is very important
+    page: null
+    points_to: '0.1'
+  decorates: null
+reconsiders: []
+quote: later passages suggest the Db is an appoggiatura, but the N6 sound is very important
+seen_before: false
+pattern: sound-too-striking-to-reduce
+also_shows: []

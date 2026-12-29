@@ -1,0 +1,77 @@
+id: asc-10-18a
+source: Aldwell, Schachter and Cadwallader 2019
+page: '172'
+example: 10-18a
+piece: Mozart, Piano Concerto K. 271, II
+bars: 28-31
+score:
+  file: asc-10-18a.musicxml
+bar_note: The file holds only the printed fragment, with the book's bar numbers. Piano part only; the
+  last bar has only its first two beats.
+kinds:
+- main and decorating chords
+account: 'Between ii6 in bar 28 and ii in bar 30 stands a chord that looks like I6. It is a tonic in appearance
+  only: neither the beginning nor the goal of a motion, but a sonority over a passing tone while the ii
+  chord unfolds.'
+moments:
+- at: '28.1'
+  to: '29.1'
+  asks: reading
+  accepts:
+  - reading: ii6 in Eb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: same chord on both sides
+    says: ii6 moves to ii, which is one harmony spread out
+    page: '172'
+    points_to: '30.1'
+  decorates: null
+- at: '29.1'
+  to: '30.1'
+  asks: reading
+  accepts:
+  - reading: ii in Eb
+    stands: chosen
+  - reading: I6 in Eb
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: by step
+    says: the bass G passes between A flat and F
+    page: '172'
+    points_to: '29.1'
+  - kind: other
+    says: the chord is neither the beginning nor the goal of a harmonic motion
+    page: '172'
+    points_to: '29.1'
+  decorates:
+    reading: ii in Eb
+    how: passing
+- at: '30.1'
+  to: '30.2'
+  asks: reading
+  accepts:
+  - reading: ii in Eb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: same chord on both sides
+    says: root position closes the expansion of ii
+    page: '172'
+    points_to: '28.1'
+  decorates: null
+reconsiders: []
+quote: a “tonic” in appearance only, not in function
+seen_before: true
+pattern: passing-chord-inside-one-chord
+also_shows: []

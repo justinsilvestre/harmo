@@ -1,0 +1,115 @@
+id: pis-19-9
+source: Piston 1987, Harmony, 5th ed. (DeVoto)
+page: 304-305
+example: 19-9
+piece: Bach, Well-Tempered Clavier I, Fugue 4
+bars: five bars
+score:
+  file: pis-19-9.musicxml
+bar_note: only the fragment the book prints; the tie into the first note is left out
+kinds:
+- sequence
+- tonicization or modulation
+account: 'Four analyses are given and all are called correct on their own terms: as modulating through E minor,
+  B minor and F sharp minor; by plain degrees of C sharp minor; with secondary dominants; and as a chain of subdominants.
+  The first shows the sequence at once, but the centers change too quickly to be modulations. The second hides the
+  pattern, the third tells more about how the chords are grouped, and the fourth shows a step far away and a symmetrical
+  return.'
+moments:
+- at: '2.1'
+  to: '2.3'
+  asks: reading
+  accepts:
+  - reading: V in e
+    stands: equal
+  - reading: VII in c#
+    stands: equal
+  - reading: V/III in c#
+    stands: equal
+  - reading: V/iv/iv/iv in c#
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: the labels are V; the inversion is not given
+  reasons:
+  - kind: sequence
+    says: each pair of chords repeats the last at another pitch
+    page: '305'
+    points_to: '2.1'
+  - kind: too brief
+    says: no key stays long enough to justify a modulation
+    page: '305'
+    points_to: '2.3'
+  decorates: null
+- at: '2.3'
+  to: '3.1'
+  asks: reading
+  accepts:
+  - reading: i in e
+    stands: equal
+  - reading: iv in b
+    stands: equal
+  - reading: III in c#
+    stands: equal
+  - reading: iv/iv/iv in c#
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: the chord is E minor, III of C sharp minor with its third lowered; the author writes only III
+  reasons:
+  - kind: sequence
+    says: the final chord of each pair begins the next pattern
+    page: '305'
+    points_to: '2.3'
+  - kind: too brief
+    says: the changes of center happen too quickly
+    page: '305'
+    points_to: '2.3'
+  decorates: null
+- at: '3.3'
+  to: '4.1'
+  asks: reading
+  accepts:
+  - reading: i in b
+    stands: equal
+  - reading: iv in f#
+    stands: equal
+  - reading: VII in c#
+    stands: equal
+  - reading: iv/iv in c#
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: the author writes only VII for this minor triad
+  reasons:
+  - kind: sequence
+    says: the same pattern once more
+    page: '305'
+    points_to: '3.3'
+  decorates: null
+- at: '4.3'
+  to: '5.1'
+  asks: reading
+  accepts:
+  - reading: i in f#
+    stands: equal
+  - reading: iv in c#
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: sequence
+    says: the pattern arrives at the subdominant of C sharp minor
+    page: '305'
+    points_to: '4.3'
+  decorates: null
+reconsiders: []
+quote: one feels that the changes of tonal center happen too quickly
+seen_before: true
+pattern: sequence-keys-too-quick
+also_shows: []

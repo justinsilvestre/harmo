@@ -1,0 +1,60 @@
+id: asc-17-5
+source: Aldwell, Schachter and Cadwallader 2019
+page: '286'
+example: 17-5
+piece: Chopin, Mazurka Op. 17 No. 3
+bars: 15-16
+score:
+  file: asc-17-5.musicxml
+bar_note: The file holds only the printed fragment, with the book's bar numbers.
+kinds:
+- main and decorating chords
+account: Bar 15 can literally be called V-ii-V7, but that says little about the ii. It comes after the
+  cadential V has already been introduced and so does not lead to V in the usual way; it is the upper
+  fifth of V, reached as the bass goes from root to fifth to root, and sounds like motion within one V.
+moments:
+- at: '15.1'
+  to: '16.1'
+  asks: reading
+  accepts:
+  - reading: V in Ab
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: broken chord
+    says: the bass moves through the chord tones, root, fifth, root
+    page: '286'
+    points_to: '15.1'
+  decorates: null
+- at: '15.2'
+  to: '15.3'
+  asks: reading
+  accepts:
+  - reading: V in Ab
+    stands: chosen
+  - reading: ii in Ab
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: same chord on both sides
+    says: it stands inside an expanded V
+    page: '286'
+    points_to: '15.2'
+  - kind: unusual progression
+    says: it does not have the usual task of leading to V, which has already come
+    page: '286'
+    points_to: '15.1'
+  decorates:
+    reading: V in Ab
+    how: upper fifth
+reconsiders: []
+quote: not every chord can be taken at face value as a harmonic entity
+seen_before: true
+pattern: bass-spreads-to-fifth-or-third
+also_shows: []

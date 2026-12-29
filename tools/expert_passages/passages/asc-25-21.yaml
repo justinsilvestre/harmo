@@ -1,0 +1,44 @@
+id: asc-25-21
+source: Aldwell, Schachter and Cadwallader 2019
+page: '452'
+example: 25-21
+piece: Bach, Chorale 142
+bars: 10-12
+score:
+  corpus: early-choral-bach-johann-sebastian-chorales-142
+bar_note: null
+kinds:
+- main and decorating chords
+- nonchord tones
+- bass and inversion
+account: A first-inversion tonic, itself passing, seems to be a seventh chord in second inversion because a fourth
+  is added above the bass. That fourth is the tone that moves, a passing tone in the melody; in a real chord of that
+  shape the third above the bass would be the seventh and the active tone.
+moments:
+- at: '11.2'
+  to: '11.3'
+  asks: reading
+  accepts:
+  - reading: i6 in d
+    stands: chosen
+  argued_against:
+  - viø43 in d
+  stated: words
+  sure: true
+  doubt: The authors turn down only an apparent 4/3; the numeral is taken from the notes.
+  reasons:
+  - kind: by step
+    says: the fourth above the bass, B in the melody, is a passing tone and the active element
+    page: '452'
+    points_to: '11.2'
+  - kind: resolution
+    says: the third above the bass, which would be the seventh of a real second-inversion seventh chord, is not the
+      active tone
+    page: '452'
+    points_to: '11.2'
+  decorates: null
+reconsiders: []
+quote: the 4th above the bass is the active element, not the 3rd above the bass
+seen_before: true
+pattern: apparent-seventh-by-stable-tone
+also_shows: []

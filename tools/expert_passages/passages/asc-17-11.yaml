@@ -1,0 +1,65 @@
+id: asc-17-11
+source: Aldwell, Schachter and Cadwallader 2019
+page: '290'
+example: 17-11
+piece: Bach, Chorale 102, Ermuntre dich, mein schwacher Geist
+bars: 19-22
+score:
+  corpus: early-choral-bach-johann-sebastian-chorales-102
+bar_note: null
+kinds:
+- main and decorating chords
+- nonchord tones
+account: 'The D chord at the end of beat 2 in bar 20 passes in the bass from IV to IV6. The G chord at
+  the beginning of bar 21 is no functional tonic either: it supports the soprano B, a passing tone that
+  the hemiola makes us hear as unaccented, before V.'
+moments:
+- at: 20.2.5
+  to: '20.3'
+  asks: reading
+  accepts:
+  - reading: IV in G
+    stands: chosen
+  - reading: V in G
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: by step
+    says: the bass D passes between IV and IV6
+    page: '290'
+    points_to: 20.2.5
+  decorates:
+    reading: IV in G
+    how: passing
+- at: '21.1'
+  to: '21.2'
+  asks: reading
+  accepts:
+  - reading: IV in G
+    stands: chosen
+  - reading: I in G
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: the author says the chord is no functional tonic, but not to which chord, IV or V, it belongs
+  reasons:
+  - kind: by step
+    says: the chord supports the passing tone B of the soprano
+    page: '290'
+    points_to: '21.1'
+  - kind: strong or weak beat
+    says: the hemiola makes the B sound unaccented in spite of the barline
+    page: '290'
+    points_to: '21.1'
+  decorates:
+    reading: IV in G
+    how: support for a passing tone
+reconsiders: []
+quote: is not a functional tonic
+seen_before: true
+pattern: chord-under-passing-melody-note
+also_shows: ['passing-chord-inside-one-chord']

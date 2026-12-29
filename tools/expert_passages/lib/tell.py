@@ -14,7 +14,7 @@ def tell_totals(run):
         lines += [f"{totals['failed']} passages could not be judged.", ""]
     lines += _overall(totals) + _stopped(totals["stopped at"])
     for name, groups in totals["groups"].items():
-        lines += _groups(f"By {name}", groups)
+        lines += _groups(*(_patterns(groups) if name == "pattern" else (f"By {name}", groups)))
     lines += _reasons(totals["reasons"]) + _reconsiders(totals["reconsiders"])
     if totals["not sure"]:
         lines += [
@@ -129,17 +129,23 @@ def _stopped(stops):
     return [*lines, ""]
 
 
+def _patterns(groups):
+    """Leaves out the many patterns of one or two passages, which `report.py --places` shows passage by passage."""
+    shown = {name: tally for name, tally in groups.items() if tally["passages"]["all"] >= 3}
+    return f"By pattern, those with 3 passages or more ({len(shown)} of {len(groups)})", shown
+
+
 def _groups(title, groups):
     if not groups:
         return []
     lines = [
         title,
-        f"  {'':32}{'passages':>8} {'reached':>8} {'partly':>7} | {'moments':>7} {'first':>6} {'lower':>6} {'not':>5} {'no name':>8}",
+        f"  {'':44}{'passages':>8} {'reached':>8} {'partly':>7} | {'moments':>7} {'first':>6} {'lower':>6} {'not':>5} {'no name':>8}",
     ]
     for name, tally in groups.items():
         passages, moments = tally["passages"], tally["moments"]
         lines.append(
-            f"  {name[:31]:32}{passages['all']:>8} {passages['reached']:>8} {passages['partly']:>7} | "
+            f"  {name[:43]:44}{passages['all']:>8} {passages['reached']:>8} {passages['partly']:>7} | "
             f"{moments['all']:>7} {moments[FIRST]:>6} {moments[LOWER]:>6} {moments[ABSENT]:>5} {moments[NAMELESS]:>8}"
         )
     return [*lines, ""]

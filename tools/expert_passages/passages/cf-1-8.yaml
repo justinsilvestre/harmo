@@ -1,0 +1,89 @@
+id: cf-1-8
+source: Caplin 1998, Classical Form
+page: 18-19
+example: '1.8'
+piece: Beethoven, Piano Sonata in F minor, Op. 2 no. 1, i
+bars: 21-25
+score:
+  corpus: piano-sonatas-beethoven-ludwig-van-op002-no1-1
+bar_note: null
+kinds:
+- pedal
+- main and decorating chords
+account: 'The bass holds the dominant of A-flat under the whole phrase. Leaving the pedal aside, one hears
+  a tonic, because the melody aims at A-flat and needs it there. The author keeps both: the tonic on the surface
+  and the dominant beneath.'
+moments:
+- at: '20.4'
+  to: '22.3'
+  asks: reading
+  accepts:
+  - reading: V in Ab
+    stands: equal
+  - reading: I in Ab
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: On the surface the author hears dominant sevenths subordinate to the tonic, on the deeper level the
+    dominant held by the pedal.
+  reasons:
+  - kind: pedal
+    says: the held bass seems to prolong the dominant
+    page: '19'
+    points_to: '21.1'
+  - kind: goal
+    says: the melody aims at the A-flat, to which these chords are subordinate on the surface
+    page: '19'
+    points_to: '22.3'
+  decorates: null
+- at: '22.3'
+  to: '22.4'
+  asks: reading
+  accepts:
+  - reading: I in Ab
+    stands: equal
+  - reading: V in Ab
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: goal
+    says: the A-flat that the melody aims at demands a tonic
+    page: '19'
+    points_to: '22.3'
+  - kind: pedal
+    says: on a deeper level the bass prolongs the dominant
+    page: '19'
+    points_to: '22.3'
+  decorates: null
+- at: '24.3'
+  to: '24.4'
+  asks: reading
+  accepts:
+  - reading: I in Ab
+    stands: equal
+  - reading: V in Ab
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: like passage
+    says: the repeat of the idea is heard in the same way
+    page: '19'
+    points_to: '24.3'
+  - kind: pedal
+    says: on a deeper level the bass prolongs the dominant
+    page: '19'
+    points_to: '24.3'
+  decorates: null
+quote: the goal of the melody, the Ab on the third beat of measure 22 (and m. 24), demands to be supported
+  by this harmonic function
+seen_before: true
+test_piece: true
+pattern: tonic-over-dominant-pedal
+also_shows: []

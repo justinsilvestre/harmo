@@ -1,0 +1,57 @@
+id: bs-21-7
+source: Burstein and Straus 2014
+page: '297'
+example: '21.7'
+piece: Grieg, Holberg Suite, Sarabande
+bars: two bars (cadence)
+score:
+  file: bs-21-7.musicxml
+bar_note: only the printed excerpt; the piece starts earlier
+kinds:
+- nonchord tones
+- cadence
+account: Before the final tonic the notes D-F sharp-B are literally a iii6. The B anticipates the next
+  chord and stands in place of the A, so the chord is labelled V.
+moments:
+- at: 2.2.5
+  to: '2.3'
+  asks: reading
+  accepts:
+  - reading: V in G
+    stands: chosen
+  argued_against:
+  - iii6 in G
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: other
+    says: B, an anticipation, stands instead of A
+    page: '297'
+    points_to: 2.2.5
+  - kind: usual progression
+    says: such a chord works like a root-position V whose fifth is replaced by the sixth above the bass
+    page: '297'
+    points_to: '2.3'
+  decorates: null
+- at: '2.3'
+  to: null
+  asks: reading
+  accepts:
+  - reading: I in G
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: goal of the V
+    page: '297'
+    points_to: '2.3'
+  decorates: null
+reconsiders: []
+quote: Though D–F♯–B is literally “iii6,” this is labeled as a V (with B instead of A).
+seen_before: false
+pattern: sixth-in-dominant-at-cadence
+also_shows: ['anticipation']

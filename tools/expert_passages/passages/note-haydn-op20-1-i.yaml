@@ -1,0 +1,40 @@
+id: note-haydn-op20-1-i
+source: Néstor Nápoles López and Rafael Caro, sources/AugmentedNet/rawdata/haydn_op20_harm/op20/1/i/op20n1-01.hrm
+page: null
+example: null
+piece: Haydn, String Quartet op. 20 no. 1, i
+bars: '16'
+score:
+  corpus: quartets-haydn-franz-joseph-op20-no1-1
+bar_note: null
+kinds:
+- incomplete or broken chord
+- bass and inversion
+account: At the start of the bar only two notes sound. The analysts hear the tonic in first inversion, because the
+  place is so like the main theme that one takes it for that theme.
+moments:
+- at: '16.1'
+  to: '16.2'
+  asks: reading
+  accepts:
+  - reading: I6 in Eb
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: false
+  doubt: the figure is written beside the note, not in it
+  reasons:
+  - kind: like passage
+    says: it resembles the main theme so much that it is heard as the first theme
+    page: null
+    points_to: '1.1'
+  - kind: implied note
+    says: the chord is incomplete
+    page: null
+    points_to: '16.1'
+  decorates: null
+reconsiders: []
+quote: Incomplete harmony, but it resembles the main theme to the point where it is perceived as the first theme
+seen_before: true
+pattern: like-passage-decides
+also_shows: []

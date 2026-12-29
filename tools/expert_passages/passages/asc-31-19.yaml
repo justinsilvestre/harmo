@@ -1,0 +1,58 @@
+id: asc-31-19
+source: Aldwell, Schachter and Cadwallader 2019
+page: 590-591
+example: 31-19
+piece: Mendelssohn, Rondo capriccioso op. 14, Andante
+bars: 4-6
+score:
+  file: asc-31-19.musicxml
+bar_note: file measures carry the book's bar numbers (4-6); the last bar is printed only to its third beat; only
+  the printed excerpt; the piece starts earlier
+kinds:
+- main and decorating chords
+- nonchord tones
+- altered chord
+account: A diminished seventh chord expands the tonic of E major as a neighbour. It is not the leading-tone chord,
+  for it has no leading tone and shares the tonic note with the chord it decorates; its other notes are neighbours
+  of the third and fifth. The bass looks like the seventh of a 4/2 chord, but it is the stable tone and the dissonances
+  are above it.
+moments:
+- at: '5.3'
+  to: '6.1'
+  asks: reading
+  accepts:
+  - reading: I in E
+    stands: chosen
+  - reading: cto7 in E
+    stands: also possible
+  argued_against:
+  - viio7 in E
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: notes make the chord
+    says: it does not even contain the leading tone
+    page: '590'
+    points_to: '5.3'
+  - kind: same chord on both sides
+    says: the tonic note is held in common with the tonic chord before and after
+    page: '590'
+    points_to: '6.1'
+  - kind: by step
+    says: the raised second and fourth degrees are chromatic neighbours of the third and fifth, the sixth a diatonic
+      one
+    page: '590'
+    points_to: '5.3'
+  - kind: bass
+    says: the bass is clearly a stable tone, not the dissonance of a real 4/2
+    page: '591'
+    points_to: '5.3'
+  decorates:
+    reading: I in E
+    how: neighbor
+reconsiders: []
+quote: this is not the familiar leading-tone chord
+seen_before: true
+pattern: embellishing-chord-with-common-tone
+also_shows: ['apparent-seventh-by-stable-tone']

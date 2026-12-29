@@ -39,6 +39,11 @@ reconsiders:                      # only where the author says that something he
     once: "3.4"                   # the moment by which the new hearing is reached
     because: {kind: dominant of the new key, says: "…", page: "248"}
 quote: "at most 25 words, exact"  # the words that show the reading best
+# written by the scripts that divided the set:
+seen_before: false                # whether the piece was worked on before
+pattern: some-pattern             # what the passage teaches, from patterns.yaml
+also_shows: []                    # other patterns that it shows as well
+test_piece: true                  # only on pieces of the benchmark's test split
 ```
 
 **Readings** are written `FIGURE in KEY`: figures as `V65`, `viio7/V`, `iiø65`, `bII6`, `It6`, `Ger65`, `Fr43`, `I64`; keys as `C` (major), `c` (minor), `Bb`, `f#`. The cadential six-four is always written `I64` (`i64` in minor), also where the author writes V64 with its resolution; `V64` is a real dominant in second inversion. For `asks: key` write only the key (`G`), for `asks: chord` only the chord by root, quality and bass (`F# dim7 / A`).

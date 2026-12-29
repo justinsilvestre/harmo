@@ -1,0 +1,121 @@
+id: cad-4-64
+source: 'Caplin 2024, Cadence: A Study of Closure in Tonal Music'
+page: '198'
+example: '4.64'
+piece: Haydn, String Quartet in C, Op. 20 no. 2, iii
+bars: 69-80
+score:
+  corpus: quartets-haydn-franz-joseph-op20-no2-3
+bar_note: null
+kinds:
+- sequence
+- unaccompanied melody
+- change of key
+account: Four bars in octaves are repeated a step higher, and the last chord of the repeat is already the dominant
+  that ends the section. The sudden soft dynamic and new texture a bar later make it seem that the dominant
+  arrives only there; the author had himself heard it so before.
+moments:
+- at: '69.1'
+  to: '71.1'
+  asks: reading
+  accepts:
+  - reading: iv6/iv in c
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: false
+  doubt: the label is IV6 with a bracket for IV; the notes in octaves are B-flat and D-flat
+  reasons: []
+  decorates: null
+- at: '71.1'
+  to: '72.1'
+  asks: reading
+  accepts:
+  - reading: V7/iv in c
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons: []
+  decorates: null
+- at: '72.1'
+  to: '73.1'
+  asks: reading
+  accepts:
+  - reading: iv in c
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons: []
+  decorates: null
+- at: '73.1'
+  to: '75.1'
+  asks: reading
+  accepts:
+  - reading: iv6/V in c
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: false
+  doubt: the label is IV6 with a bracket for V; the notes in octaves are C and E-flat
+  reasons:
+  - kind: sequence
+    says: the model of four bars is moved up a step
+    page: '198'
+    points_to: '73.1'
+  decorates: null
+- at: '75.1'
+  to: '76.1'
+  asks: reading
+  accepts:
+  - reading: V7/V in c
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: sequence
+    says: the model of four bars is moved up a step
+    page: '198'
+    points_to: '75.1'
+  decorates: null
+- at: '76.1'
+  to: '77.1'
+  asks: reading
+  accepts:
+  - reading: V in c
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: sequence
+    says: the dominant is the last harmony of the sequence
+    page: '198'
+    points_to: '76.1'
+  decorates: null
+- at: '77.1'
+  to: '81.1'
+  asks: reading
+  accepts:
+  - reading: V in c
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: emphasis
+    says: loudness and texture change here, which can give the impression that the dominant only arrives now
+    page: '198'
+    points_to: '77.1'
+  decorates: null
+quote: this dominant already appears in the prior bar as the last harmony of the sequence
+seen_before: true
+pattern: dominant-reached-as-link-of-sequence
+also_shows: []

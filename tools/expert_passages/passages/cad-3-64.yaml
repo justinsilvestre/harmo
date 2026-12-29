@@ -1,0 +1,73 @@
+id: cad-3-64
+source: 'Caplin 2024, Cadence: A Study of Closure in Tonal Music'
+page: '78'
+example: '3.64'
+piece: Mozart, Piano Trio in G, K. 564, ii
+bars: 11-16
+score:
+  file: cad-3-64.musicxml
+bar_note: the file holds only what the book prints; measure 1 is bar 11
+kinds:
+- cadence
+- chord named by its resolution
+account: A half cadence comes in bar 12 and its dominant is held through bar 13. In bar 14 it goes to the sixth degree. That
+  is a deceptive resolution but no deceptive cadence, because the dominant was the goal of the half cadence and not the chord
+  before a final one. A plain authentic cadence follows.
+moments:
+- at: '2.1'
+  to: '4.1'
+  asks: reading
+  accepts:
+  - reading: V in C
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: it is the last chord of a half cadence
+    page: '78'
+    points_to: '2.1'
+  - kind: lasts
+    says: it is kept through the next bar, under the melody alone
+    page: '78'
+    points_to: '3.1'
+  decorates: null
+- at: '4.1'
+  to: 4.1.5
+  asks: reading
+  accepts:
+  - reading: viio7/vi in C
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons: []
+  decorates: null
+- at: 4.1.5
+  to: '4.2'
+  asks: reading
+  accepts:
+  - reading: vi in C
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: the held dominant resolves deceptively to it
+    page: '78'
+    points_to: 4.1.5
+  - kind: no cadence
+    says: the dominant before it was the goal of a half cadence, so there is no deceptive cadence
+    page: '78'
+    points_to: '2.1'
+  decorates: null
+reconsiders: []
+quote: primarily because the dominant is not a penultimate one; instead, it sustains the ultimate dominant of the HC
+seen_before: false
+pattern: half-cadence-dominant-resolves-deceptively
+also_shows: []

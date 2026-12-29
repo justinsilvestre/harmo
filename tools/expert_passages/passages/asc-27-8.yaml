@@ -1,0 +1,89 @@
+id: asc-27-8
+source: Aldwell, Schachter and Cadwallader 2019
+page: 491-492
+example: 27-8
+piece: Mozart, Piano Sonata K. 457, i
+bars: 75-99 (development)
+score:
+  corpus: piano-sonatas-mozart-wolfgang-amadeus-k457-1
+bar_note: example 27-8 is a sketch of the bass with bar numbers, which are those of the score
+kinds:
+- change of key
+- tonicization or modulation
+- change of mode
+account: The development opens with the first idea, startlingly in C major. What follows clarifies that this C major
+  is not a tonic but V of F minor, the iv that on the large scale leads from III to V. The dominant then comes first
+  as a minor chord, so that before the recapitulation the leading tone has to be brought in, prominently in the
+  bass under V65.
+moments:
+- at: '75.1'
+  to: '79.1'
+  asks: reading
+  accepts:
+  - reading: V in f
+    stands: equal
+  - reading: V/iv in c
+    stands: equal
+  argued_against:
+  - I in C
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: later events show it to be the dominant of F minor
+    page: '491'
+    points_to: '79.1'
+  decorates: null
+- at: '79.1'
+  to: '85.1'
+  asks: reading
+  accepts:
+  - reading: i in f
+    stands: equal
+  - reading: iv in c
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: goal
+    says: tonicized iv, on the way from III to V
+    page: '491'
+    points_to: '79.1'
+  decorates: null
+- at: '93.1'
+  to: '100.1'
+  asks: reading
+  accepts:
+  - reading: V65 in c
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: the sketch puts the figure under bars 93-99; the seventh comes in after the downbeat of bar 93
+  reasons:
+  - kind: bass
+    says: the leading tone is introduced prominently in the bass
+    page: '491'
+    points_to: '93.1'
+  - kind: other
+    says: a minor dominant would not lead forcefully to i
+    page: '491'
+    points_to: '93.1'
+  decorates: null
+reconsiders:
+- at: '75.1'
+  first: I in C
+  then: V in f
+  once: '79.1'
+  because:
+    kind: resolution
+    says: the events that follow make its meaning clear; the authors do not say at which moment, and the arrival
+      of F minor is taken here
+    page: '491'
+quote: it does not function as a tonic, but rather as V of iv
+seen_before: true
+pattern: seeming-new-tonic-is-a-dominant
+also_shows: []

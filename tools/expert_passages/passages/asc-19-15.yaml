@@ -1,0 +1,68 @@
+id: asc-19-15
+source: Aldwell, Schachter and Cadwallader 2019
+page: 334-335
+example: 19-15
+piece: Brahms, Piano Concerto no. 1 op. 15, i
+bars: 1-3
+score:
+  file: asc-19-15.musicxml
+bar_note: The file holds the bars printed in the book, numbered as there. The drum roll on D is written as held notes;
+  bar 3 breaks off in its first half.
+kinds:
+- opening key
+- main and decorating chords
+account: The opening looks like vi6. But the low D sounds alone in bar 1, and a single low tone at the start of a
+  piece is heard as the root of a tonic chord. Its fifth, A, is then implied, and the B flat of bar 2 replaces that
+  A altogether.
+moments:
+- at: '1.1'
+  to: '2.1'
+  asks: reading
+  accepts:
+  - reading: i in d
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: bass
+    says: a tone sounding alone in a low register is heard as the root of a chord
+    page: '334'
+    points_to: '1.1'
+  - kind: starts or ends the phrase
+    says: it opens the movement, and so is heard as the tonic
+    page: '334'
+    points_to: '1.1'
+  decorates: null
+- at: '2.1'
+  to: '3.1'
+  asks: reading
+  accepts:
+  - reading: i in d
+    stands: chosen
+  argued_against:
+  - VI6 in d
+  stated: words
+  sure: true
+  doubt: The book writes the reading it turns down as vi6. The end follows its reduction, which holds the tonic through
+    bars 1 and 2.
+  reasons:
+  - kind: implied note
+    says: the A that D implies as its fifth is the point from which B flat starts
+    page: '334'
+    points_to: '2.1'
+  - kind: bass
+    says: the D held from bar 1 has been heard as the root of the tonic
+    page: '334'
+    points_to: '1.1'
+  - kind: other
+    says: the sixth stands in place of the fifth
+    page: '334'
+    points_to: '2.1'
+  decorates: null
+reconsiders: []
+quote: as indeed we would hear any tone sounding by itself in a low register at the beginning of a piece or movement
+seen_before: false
+pattern: lone-low-note-is-tonic-root
+also_shows: []

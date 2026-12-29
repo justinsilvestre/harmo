@@ -1,0 +1,172 @@
+id: cf-9-5
+source: Caplin 1998, Classical Form
+page: 130, 133
+example: '9.5'
+piece: Beethoven, Piano Sonata in C minor, Op. 10 no. 1, iii
+bars: 8-18
+score:
+  file: cf-9-5.musicxml
+bar_note: the file holds only the bars that the book prints; bar numbers are the same; the section begins at
+  bar 8
+kinds:
+- main and decorating chords
+- cadence
+account: Tonic and dominant alternate. In bars 12 and 13 the dominants are clearly subordinate to the tonic.
+  The dominant in bar 14 seems so too, but the next tonic comes too early for the pattern, and from then on
+  the dominant is the main chord and the tonics decorate it.
+moments:
+- at: '12.3'
+  to: '13.1'
+  asks: reading
+  accepts:
+  - reading: i in c
+    stands: chosen
+  - reading: V in c
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: same chord on both sides
+    says: it helps to prolong the tonic that holds from the start of the section
+    page: '133'
+    points_to: '12.1'
+  decorates:
+    reading: i in c
+    how: neighbor
+- at: '13.3'
+  to: '14.1'
+  asks: reading
+  accepts:
+  - reading: i in c
+    stands: chosen
+  - reading: V in c
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: same chord on both sides
+    says: it helps to prolong the tonic that holds from the start of the section
+    page: '133'
+    points_to: '12.3'
+  decorates:
+    reading: i in c
+    how: neighbor
+- at: '14.3'
+  to: '14.4'
+  asks: reading
+  accepts:
+  - reading: V in c
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: like passage
+    says: the tonic after it comes too early for the pattern so far
+    page: '133'
+    points_to: '14.4'
+  - kind: length
+    says: the dominant goes on through the next bars
+    page: '133'
+    points_to: '15.1'
+  - kind: other
+    says: the change of material here supports the arrival of the dominant
+    page: '133'
+    points_to: '14.3'
+  decorates: null
+- at: '14.4'
+  to: '15.1'
+  asks: reading
+  accepts:
+  - reading: V in c
+    stands: chosen
+  - reading: i in c
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: like passage
+    says: it comes too early to be a main chord
+    page: '133'
+    points_to: '14.4'
+  decorates:
+    reading: V in c
+    how: neighbor
+- at: '15.2'
+  to: '15.3'
+  asks: reading
+  accepts:
+  - reading: V in c
+    stands: chosen
+  - reading: i in c
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: same chord on both sides
+    says: the dominant is prolonged on both sides
+    page: '133'
+    points_to: '15.3'
+  decorates:
+    reading: V in c
+    how: neighbor
+- at: '15.4'
+  to: '16.1'
+  asks: reading
+  accepts:
+  - reading: V in c
+    stands: chosen
+  - reading: i in c
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: same chord on both sides
+    says: the dominant goes on into the next bar
+    page: '133'
+    points_to: '16.1'
+  decorates:
+    reading: V in c
+    how: neighbor
+- at: '16.1'
+  to: '16.3'
+  asks: reading
+  accepts:
+  - reading: V in c
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: starts or ends the phrase
+    says: the section ends here, though this dominant has no greater claim to be the cadence than the others
+    page: '133'
+    points_to: '16.1'
+  decorates: null
+reconsiders:
+- at: '14.3'
+  first: i in c
+  then: V in c
+  once: '14.4'
+  because:
+    kind: like passage
+    says: the dominant seems subordinate when it first sounds; the early tonic makes it the main chord
+    page: '133'
+    points_to: '14.4'
+quote: this dominant sounds like a primary harmony only in retrospect, for on its first appearance, it seems
+  subordinate to a tonic prolongation
+seen_before: true
+pattern: alternating-chords-roles-turn
+also_shows: ['tonic-inside-a-dominant']

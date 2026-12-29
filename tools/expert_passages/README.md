@@ -4,6 +4,7 @@ A set of passages about which an author has said in print how they hear them and
 
 - **`passages/`** and **`scores/`**: the open set, one file for each passage, written as [FORMAT.md](FORMAT.md) says.
 - **`aside.pack`**: the part kept aside, which nobody who works on the engine has seen.
+- **`patterns.yaml`**: the patterns that the passages show.
 - **`reasons_in_harmo.yaml`**: which of harmo's rules say the same as each kind of reason that authors give, and how far they agree.
 - **`lib/conventions.py`**: the ways of writing that count as the same reading, all in one list.
 
@@ -55,4 +56,12 @@ An **auditor**, who checks the set or the tool and doesn't change the engine, ma
 
 ## How the set was divided
 
-`split.py` divided the collected passages once, by piece, and `pack.py` packs a folder. Passages on the benchmark's test pieces went aside. Those on music that had been worked on before stayed open, marked `seen_before: true`. Of the rest, half went aside, evenly over authors and kinds. That a piece had been drawn for blind judges in an earlier round didn't count as work on it.
+A **pattern** is a kind of situation in the notes and what decides how it is heard, such as a new key that begins at a chord common to both keys, just before the new dominant. `patterns.yaml` describes each one, and every passage names its own. Two passages show the same pattern where someone who had understood one from its author's explanation could reach the other author's reading by the same reasoning.
+
+**The rule:** a passage is kept aside only where an open one shows the same pattern. The only example of a pattern stays open, since it is all we have to learn the pattern from.
+
+1. `split.py` first divided the passages by piece. Those on the benchmark's test pieces went aside, and so did half of those on pieces not worked on before. The rest stayed open, marked `seen_before: true`.
+2. `open_only_examples.py` then opened every passage without an open one of the same pattern. Some of them are on pieces of the benchmark's test split and are marked `test_piece: true`. Study only the passage there, not the rest of the piece.
+3. `add.py` adds passages collected later by the same rule: a passage goes aside where an open one shows its pattern and its piece is new to us.
+
+**Where a pattern has only one passage,** the set can't tell by itself whether harmo has learned the pattern or was fitted to the example. Change the passage: put it in another key or texture, and the reading should stay; take away what the author says decides, and the reading should go. Or find other places in the corpus where the new rule acts, and have them judged blind.

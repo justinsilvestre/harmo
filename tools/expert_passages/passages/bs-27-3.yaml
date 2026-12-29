@@ -1,0 +1,134 @@
+id: bs-27-3
+source: Burstein and Straus 2014
+page: '370'
+example: '27.3'
+piece: Haydn, String Quartet op. 20 no. 4, iii, Trio
+bars: 1-16
+score:
+  corpus: quartets-haydn-franz-joseph-op20-no4-3
+bar_note: bar 1 of the trio is measure 21 of the file, bar 8 is measure 28, bar 9 is measure 29
+kinds:
+- change of key
+- cadence
+- common chord
+account: The trio is in D major. In bars 5-8 it modulates to A, with every G raised to G sharp and a perfect
+  cadence to confirm the key. After the double bar G natural comes back, which changes the A chord from I of
+  A into V of D and brings back the main key.
+moments:
+- at: '21.1'
+  to: '25.1'
+  asks: key
+  accepts:
+  - reading: D
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: key held so far
+    says: main key of the movement
+    page: '370'
+    points_to: '21.1'
+  decorates: null
+- at: '25.1'
+  to: '29.1'
+  asks: key
+  accepts:
+  - reading: A
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: notes of the scale
+    says: all the G naturals are raised to G sharp, the new leading tone
+    page: '370'
+    points_to: 25.3.5
+  - kind: cadence confirms
+    says: a perfect authentic cadence in bar 8
+    page: '370'
+    points_to: '28.1'
+  decorates: null
+- at: '28.1'
+  to: '29.1'
+  asks: reading
+  accepts:
+  - reading: I in A
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadence confirms
+    says: the cadence confirms the modulation
+    page: '370'
+    points_to: '28.1'
+  decorates: null
+- at: '29.1'
+  to: '30.1'
+  asks: reading
+  accepts:
+  - reading: V in D
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: notes of the scale
+    says: the G natural that follows cancels the G sharps and signals the return to D
+    page: '370'
+    points_to: '30.1'
+  - kind: in both keys
+    says: the A chord that ended the modulation is now V
+    page: '370'
+    points_to: '28.1'
+  decorates: null
+- at: '29.1'
+  to: '36.2'
+  asks: key
+  accepts:
+  - reading: D
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: notes of the scale
+    says: G natural cancels the G sharps and signals the return to D
+    page: '370'
+    points_to: '30.1'
+  decorates: null
+- at: '30.1'
+  to: '33.1'
+  asks: reading
+  accepts:
+  - reading: V7 in D
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: notes of the scale
+    says: G natural signals the return to the key of D
+    page: '370'
+    points_to: '30.1'
+  decorates: null
+reconsiders:
+- at: '29.1'
+  first: I in A
+  then: V in D
+  once: '30.1'
+  because:
+    kind: notes of the scale
+    says: the reappearance of G natural
+    page: '370'
+quote: the A chord changes from I in A into V in D, returning to the main key.
+seen_before: true
+pattern: cadence-heard-back-as-half-cadence
+also_shows: ['foreign-notes-move-the-key']

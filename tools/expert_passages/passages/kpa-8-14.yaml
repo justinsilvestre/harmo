@@ -1,0 +1,76 @@
+id: kpa-8-14
+source: Kostka, Payne and Almén 2023
+page: '122'
+example: 8-14
+piece: Schubert, Bardengesang
+bars: 44-48
+score:
+  file: kpa-8-14.musicxml
+bar_note: Only the printed fragment is in the file. Bar 44 of the book is measure 1 of the file. The tenors are
+  written where they sound.
+kinds:
+- incomplete or broken chord
+- bass and inversion
+account: Two chords lack a note. The first I6 has no fifth, which is the note one expects to be missing. The second
+  has no root, yet it is heard as I6 because it follows V. The chord that opens bar 46 may be called IV or ii6,
+  since both prepare the dominant.
+moments:
+- at: 1.4.5
+  to: '2.1'
+  asks: reading
+  accepts:
+  - reading: I6 in Bb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: implied note
+    says: the fifth is left out, as is usual when a note of an inverted triad is missing
+    page: '122'
+    points_to: 1.4.5
+  decorates: null
+- at: '2.4'
+  to: '3.1'
+  asks: reading
+  accepts:
+  - reading: I6 in Bb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: implied note
+    says: the root is missing but is understood
+    page: '122'
+    points_to: '2.4'
+  - kind: usual progression
+    says: it comes after V, and so stands for the tonic
+    page: '122'
+    points_to: '2.1'
+  decorates: null
+- at: '3.1'
+  to: '3.2'
+  asks: reading
+  accepts:
+  - reading: IV in Bb
+    stands: equal
+  - reading: ii6 in Bb
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: other
+    says: in this place IV and ii6 have the same pre-dominant function, so that either is right
+    page: '122'
+    points_to: '3.1'
+  decorates: null
+reconsiders: []
+quote: the listener recognizes the sonority as representing a I6 because it follows a V chord
+seen_before: false
+pattern: expected-tonic-without-root
+also_shows: []

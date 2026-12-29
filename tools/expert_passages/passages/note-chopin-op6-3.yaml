@@ -1,0 +1,36 @@
+id: note-chopin-op6-3
+source: Dmitri Tymoczko (and his computer), sources/When-in-Rome/Corpus/Keyboard_Other/Chopin,_Frédéric/Mazurkas/BI60-3/analysis_DT.txt
+page: null
+example: null
+piece: Chopin, Mazurka op. 6 no. 3
+bars: 15-20
+score:
+  file: note-chopin-op6-3.musicxml
+bar_note: the score has bars 1-24 of the piece
+kinds:
+- tonicization or modulation
+- change of key
+account: The analyst finds it hard to say whether the key changes to B here. That earlier thematic material comes
+  back at this point tips the balance for him, and he writes the new key.
+moments:
+- at: '15.1'
+  to: '21.1'
+  asks: key
+  accepts:
+  - reading: B
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: the author names no other key and only calls the decision difficult
+  reasons:
+  - kind: like passage
+    says: a theme heard before is recalled here
+    page: null
+    points_to: '16.1'
+  decorates: null
+reconsiders: []
+quote: difficult to know whether to modulate here.  For me, the thematic recall pushes me over.
+seen_before: false
+pattern: theme-return-makes-key
+also_shows: []

@@ -1,0 +1,57 @@
+id: pis-13-6
+source: Piston 1987, Harmony, 5th ed. (DeVoto)
+page: 207-208
+example: 13-6
+piece: Mozart, Piano Sonata K. 281, iii
+bars: 1-4 and upbeat
+score:
+  corpus: piano-sonatas-mozart-wolfgang-amadeus-k281-3
+bar_note: the upbeat is measure 0 of the file
+kinds:
+- opening key
+- tonicization or modulation
+account: The first chord is the dominant of C, but the key is B flat and C is its second degree, so the chord is
+  V of II.
+moments:
+- at: '0.2'
+  to: '1.1'
+  asks: reading
+  accepts:
+  - reading: V6/ii in Bb
+    stands: chosen
+  argued_against:
+  - V6 in c
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: key held so far
+    says: the key of the piece is B flat, in which C is the second degree
+    page: '207'
+    points_to: '0.2'
+  - kind: resolution
+    says: it is the dominant of the chord on C that follows
+    page: '207'
+    points_to: '1.1'
+  decorates: null
+- at: '1.1'
+  to: '1.4'
+  asks: reading
+  accepts:
+  - reading: ii in Bb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: notes of the scale
+    says: C is the second degree of B flat
+    page: '207'
+    points_to: '1.1'
+  decorates: null
+reconsiders: []
+quote: since the key is B♭ and C is the second degree, the chord is properly called V of II
+seen_before: false
+pattern: opening-away-from-the-tonic
+also_shows: []

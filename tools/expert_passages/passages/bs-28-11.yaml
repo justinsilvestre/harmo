@@ -1,0 +1,99 @@
+id: bs-28-11
+source: Burstein and Straus 2014
+page: 384-385
+example: '28.11'
+piece: Bach, Chorale 88
+bars: second phrase, from the upbeat
+score:
+  corpus: early-choral-bach-johann-sebastian-chorales-088
+bar_note: the phrase begins with the upbeat 7.4 of the file
+kinds:
+- change of key
+- common chord
+- cadence
+account: A phrase that starts in A minor closes in G major, the key of VII. The common chord is C major, III
+  of A minor and IV of G, and it is itself preceded by an applied dominant.
+moments:
+- at: '8.1'
+  to: '8.2'
+  asks: reading
+  accepts:
+  - reading: i in a
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: key held so far
+    says: main key A minor
+    page: '385'
+    points_to: '8.1'
+  decorates: null
+- at: '8.2'
+  to: '8.3'
+  asks: reading
+  accepts:
+  - reading: V6/III in a
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: applied dominant of the common chord
+    page: '385'
+    points_to: '8.3'
+  decorates: null
+- at: '8.3'
+  to: '8.4'
+  asks: reading
+  accepts:
+  - reading: III in a
+    stands: equal
+  - reading: IV in G
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: in both keys
+    says: III of A minor equals IV of G major
+    page: '385'
+    points_to: '8.3'
+  decorates: null
+- at: '8.4'
+  to: '9.1'
+  asks: reading
+  accepts:
+  - reading: ii in G
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons: []
+  decorates: null
+- at: '9.3'
+  to: '9.4'
+  asks: reading
+  accepts:
+  - reading: I in G
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadence confirms
+    says: imperfect authentic cadence in G
+    page: '385'
+    points_to: '9.3'
+  decorates: null
+reconsiders: []
+quote: The pivot chord is preceded by an applied dominant.
+seen_before: true
+pattern: common-chord-before-first-signal
+also_shows: []

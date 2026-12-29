@@ -1,0 +1,63 @@
+id: asc-14-3
+source: Aldwell, Schachter and Cadwallader 2019
+page: 230-231
+example: 14-3
+piece: Schubert, Des Fischers Liebesglück, D. 933
+bars: 4-6
+score:
+  file: asc-14-3.musicxml
+bar_note: The file holds only the printed fragment, with the book's bar numbers.
+kinds:
+- main and decorating chords
+- chord named by its resolution
+account: 'The neighbors to the tonic lie in the middle voices, and the effect is of iv-i rather than i-iv-i:
+  bar 4 does end on i, but the singer''s entry, the fermata and the rest make the iv a new beginning.
+  On beat 2 of bar 6 the passing B turns the iv into what looks like iio6; it still derives from iv and
+  is no supertonic, since iio in root position would never stand here.'
+moments:
+- at: '5.1'
+  to: 5.2.5
+  asks: reading
+  accepts:
+  - reading: iv in a
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: starts or ends the phrase
+    says: the voice enters here after a fermata and a rest, so iv sounds like a new beginning and not
+      like a neighbor after i
+    page: '230'
+    points_to: '5.1'
+  decorates: null
+- at: 6.1.5
+  to: 6.2.5
+  asks: reading
+  accepts:
+  - reading: iv in a
+    stands: chosen
+  - reading: iio6 in a
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: by step
+    says: the B is a passing tone that moves the fifth of iv up to a sixth
+    page: '231'
+    points_to: 6.1.5
+  - kind: unusual progression
+    says: a root-position iio would never occur in this place
+    page: '231'
+    points_to: 6.1.5
+  decorates:
+    reading: iv in a
+    how: passing
+reconsiders: []
+quote: should be regarded as a contrapuntal derivative of iv
+seen_before: true
+pattern: subdominant-with-added-tone
+also_shows: []

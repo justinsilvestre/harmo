@@ -1,0 +1,85 @@
+id: pis-5-31
+source: Piston 1987, Harmony, 5th ed. (DeVoto)
+page: '65'
+example: 5-31
+piece: Bach, Chorale 48, Ach wie flüchtig, ach wie nichtig
+bars: 1-4
+score:
+  corpus: early-choral-bach-johann-sebastian-chorales-048
+bar_note: null
+kinds:
+- tonicization or modulation
+account: Bars 1 and 3-4 are plainly A minor. Bar 2 sounds like C major, but the music does not jump to C for one
+  bar and back again. The G major chord is the dominant of C, and C is III of A minor, so it is V of III, which
+  makes III a tonic for a moment while A minor stays the key of the phrase.
+moments:
+- at: '2.2'
+  to: '2.3'
+  asks: reading
+  accepts:
+  - reading: V/III in a
+    stands: chosen
+  argued_against:
+  - VII in a
+  - V in C
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: dominant of the new key
+    says: calling the chord VII in A minor misses how strongly it acts as a dominant of C
+    page: '65'
+    points_to: '2.2'
+  - kind: resolution
+    says: it is the dominant of C, and C is the third degree of A minor
+    page: '65'
+    points_to: '2.3'
+  decorates: null
+- at: '2.3'
+  to: '3.1'
+  asks: reading
+  accepts:
+  - reading: III in a
+    stands: chosen
+  argued_against:
+  - I in C
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: too brief
+    says: it does not seem right to hear C major for one bar only
+    page: '65'
+    points_to: '2.3'
+  - kind: old key returns
+    says: the next two bars are in A minor again
+    page: '65'
+    points_to: '3.1'
+  decorates: null
+- at: '1.1'
+  to: '5.1'
+  asks: key
+  accepts:
+  - reading: a
+    stands: chosen
+  argued_against:
+  - C
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: starts or ends the phrase
+    says: the phrase begins and ends in A minor, each time with V-I
+    page: '65'
+    points_to: '1.1'
+  - kind: key held so far
+    says: the listener remembers that A minor is the main tonic
+    page: '65'
+    points_to: '2.1'
+  decorates: null
+reconsiders: []
+quote: make it momentarily heard as a tonic even while we remember that A minor is the overall tonic of the phrase
+  as a whole
+seen_before: true
+pattern: seventh-degree-in-minor-leads-to-third
+also_shows: ['brief-applied-dominant-key-stays']

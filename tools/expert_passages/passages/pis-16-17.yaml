@@ -1,0 +1,61 @@
+id: pis-16-17
+source: Piston 1987, Harmony, 5th ed. (DeVoto)
+page: '265'
+example: 16-17
+piece: Bach, Chorale 216, Es ist genug
+bars: 1-4
+score:
+  corpus: early-choral-bach-johann-sebastian-chorales-216
+bar_note: null
+kinds:
+- tonicization or modulation
+- cadence
+account: The dominant of III gets the weight of the last chord of a cadence, as if there were a half cadence in
+  C sharp minor. But the whole chorale is clearly in A, and a change of key so soon would hardly be logical.
+moments:
+- at: '2.1'
+  to: '2.3'
+  asks: reading
+  accepts:
+  - reading: V65/iii in A
+    stands: chosen
+  argued_against:
+  - V65 in c#
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: key held so far
+    says: the entire chorale is clearly in A
+    page: '265'
+    points_to: '1.1'
+  - kind: too brief
+    says: a change of key so soon is hardly logical
+    page: '265'
+    points_to: '2.1'
+  - kind: cadential role
+    says: the chord has the weight of the last chord of a cadence, which speaks for a half cadence in C sharp minor
+    page: '265'
+    points_to: '2.1'
+  decorates: null
+- at: '3.1'
+  to: '3.2'
+  asks: reading
+  accepts:
+  - reading: iii in A
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: key held so far
+    says: the entire chorale is clearly in A
+    page: '265'
+    points_to: '3.1'
+  decorates: null
+reconsiders: []
+quote: as though there were a half cadence in C♯ minor
+seen_before: true
+pattern: other-degree-cadence-home-key-holds
+also_shows: []

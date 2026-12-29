@@ -1,0 +1,90 @@
+id: pis-19-7
+source: Piston 1987, Harmony, 5th ed. (DeVoto)
+page: '303'
+example: 19-7
+piece: Bach, Chorale 278, Wie schön leuchtet der Morgenstern
+bars: last phrase
+score:
+  corpus: early-choral-bach-johann-sebastian-chorales-278
+bar_note: the example begins on beat 1 of measure 13 of the file
+kinds:
+- tonicization or modulation
+- chord named by its resolution
+account: The second chord is VI of E, but it belongs to a group of four chords in G sharp minor, which is III of
+  E.
+moments:
+- at: '13.3'
+  to: '13.4'
+  asks: reading
+  accepts:
+  - reading: iv/iii in E
+    stands: chosen
+  - reading: vi in E
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: goal
+    says: it is part of a group of four chords in G sharp minor
+    page: '303'
+    points_to: '14.2'
+  - kind: resolution
+    says: the group leads to III of E
+    page: '303'
+    points_to: '14.2'
+  decorates: null
+- at: '13.4'
+  to: '14.1'
+  asks: reading
+  accepts:
+  - reading: V/iii in E
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: goal
+    says: part of the same group
+    page: '303'
+    points_to: '14.2'
+  decorates: null
+- at: '14.1'
+  to: '14.2'
+  asks: reading
+  accepts:
+  - reading: IV6/iii in E
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: the label is IV of III; the inversion is read from the notes
+  reasons:
+  - kind: goal
+    says: part of the same group
+    page: '303'
+    points_to: '14.2'
+  decorates: null
+- at: '14.2'
+  to: '14.3'
+  asks: reading
+  accepts:
+  - reading: iii in E
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: goal
+    says: G sharp minor, the center of the group, is III of E
+    page: '303'
+    points_to: '14.2'
+  decorates: null
+reconsiders: []
+quote: the second chord, VI of E, is part of a group of four chords in G♯ minor
+seen_before: true
+pattern: chords-grouped-around-a-degree
+also_shows: []

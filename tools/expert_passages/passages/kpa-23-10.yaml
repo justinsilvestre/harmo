@@ -1,0 +1,144 @@
+id: kpa-23-10
+source: Kostka, Payne and Almén 2023
+page: "409-410"
+example: "23-10"
+piece: Beethoven, Piano Sonata, op. 2, no. 2, iv
+bars: "135-148"
+score:
+  file: kpa-23-10.musicxml
+bar_note: bar 135 of the book is measure 1; grace notes, trills and the turn left out; bar 148 is printed only to
+  its first eighth
+kinds:
+- enharmonic
+- tonicization or modulation
+- change of key
+account: The diminished seventh of bar 140 is probably heard as belonging to ii in A, but Beethoven treats it as
+  a leading-tone chord of F, its bass C# acting as a Db. When the same chord returns in bar 145 it seems to lead
+  from V of F to vi, yet it now goes back to ii of A. Bars 140-145 are a digression, a tonicization of bVI that
+  lengthens the second phrase of a parallel period and keeps the C# of bar 139 from its goal D until bar 146.
+moments:
+- at: "6.1"
+  to: "6.3"
+  asks: reading
+  accepts:
+  - reading: viio42 in F
+    stands: equal
+  - reading: viio65/ii in A
+    stands: equal
+  - reading: viio7/IV in A
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: key held so far
+    says: coming from A the listener probably hears it in A
+    page: "409"
+    points_to: "5.1"
+  - kind: resolution
+    says: it is treated as a leading-tone chord of F, the bass acting like Db
+    page: "409"
+    points_to: "6.3"
+  decorates: null
+- at: "6.3"
+  to: "7.1"
+  asks: reading
+  accepts:
+  - reading: V7 in F
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: the numeral itself is a label
+  reasons:
+  - kind: resolution
+    says: the bass C# has acted like a Db and falls to C
+    page: "409"
+    points_to: "6.1"
+  decorates: null
+- at: "6.3"
+  to: "11.1"
+  asks: key
+  accepts:
+  - reading: F
+    stands: chosen
+  - reading: A
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: '"A" stands for the larger view: a digression within A'
+  reasons:
+  - kind: goal
+    says: a tonicization of bVI
+    page: "410"
+    points_to: "6.1"
+  - kind: old key returns
+    says: a harmonic digression inside a phrase in A
+    page: "410"
+    points_to: "12.1"
+  decorates: null
+- at: "11.1"
+  to: "12.1"
+  asks: reading
+  accepts:
+  - reading: viio65/ii in A
+    stands: chosen
+  - reading: viio7/vi in F
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: it is treated as belonging to ii in A
+    page: "409"
+    points_to: "12.1"
+  - kind: spelling
+    says: it is now written with A#
+    page: "409"
+    points_to: "11.1"
+  - kind: usual progression
+    says: after V in F it seems to promise a deceptive move to vi
+    page: "409"
+    points_to: "10.1"
+  decorates: null
+- at: "12.1"
+  to: "13.1"
+  asks: reading
+  accepts:
+  - reading: ii6 in A
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: goal
+    says: the D that the C# of bar 139 was heading for
+    page: "410"
+    points_to: "5.1"
+  decorates: null
+reconsiders:
+- at: "6.1"
+  first: viio65/ii in A
+  then: viio42 in F
+  once: "6.3"
+  because:
+    kind: resolution
+    says: heard in A at first, it is then treated as a chord of F with the bass as Db
+    page: "409"
+- at: "11.1"
+  first: viio7/vi in F
+  then: viio65/ii in A
+  once: "12.1"
+  because:
+    kind: resolution
+    says: it sounds like the start of a deceptive progression in F but goes to ii of A
+    page: "409"
+quote: the listener probably hears it as an A♯°7, which is a vii°65/ii in A major
+seen_before: true
+pattern: diminished-seventh-changes-key
+also_shows: []

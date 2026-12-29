@@ -1,0 +1,63 @@
+id: pis-10-28
+source: Piston 1987, Harmony, 5th ed. (DeVoto)
+page: '168'
+example: 10-28
+piece: Beethoven, Symphony no. 9, i
+bars: four bars
+score:
+  file: pis-10-28.musicxml
+bar_note: only the printed fragment, a piano reduction; measure 0 is the single chord before the first bar line; tremolos
+  are written as held chords; other authors number these bars 33-36
+kinds:
+- six-four
+- cadence
+- nonchord tones
+account: 'A six-four stands in a strongly cadential place, although its voices move like those of a broken-chord six-four.
+  The dominant that one expects after it never comes: the bass goes straight to the tonic. A leading tone that leans on the
+  next downbeat is all that is left of the dominant.'
+moments:
+- at: '1.2'
+  to: '3.1'
+  asks: reading
+  accepts:
+  - reading: i64 in d
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: strong or weak beat
+    says: its place in the rhythm shows that it is strongly cadential
+    page: '168'
+    points_to: '1.2'
+  - kind: unusual progression
+    says: the dominant expected between it and the tonic is missing
+    page: '168'
+    points_to: '3.1'
+  decorates: null
+- at: '3.1'
+  to: end
+  asks: reading
+  accepts:
+  - reading: i in d
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: by step
+    says: the leading tone on the downbeat is an appoggiatura
+    page: '168'
+    points_to: '3.1'
+  - kind: unusual progression
+    says: the six-four has gone to it without a dominant between them
+    page: '168'
+    points_to: '1.2'
+  decorates: null
+reconsiders: []
+quote: its rhythmic placement shows it to be strongly cadential
+seen_before: true
+pattern: dominant-left-out-after-six-four
+also_shows: []

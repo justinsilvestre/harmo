@@ -66,19 +66,21 @@ def _write_sheets(run, name, args):
     entries = []
     for number, (result, judged) in enumerate(chosen, 1):
         page = f"R{number:03}"
-        (out / f"{page}.md").write_text(
-            _page(page, passages[result["id"]], judged["at"], (harmo, collection))
-        )
-        entries.append((page, result["id"], judged["at"]))
+        (out / f"{page}.md").write_text(_page(page, passages[result["id"]], judged, (harmo, collection)))
+        entries.append((page, result["id"], judged["at"], judged["asks"]))
     (out / "answers.yaml").write_text(sheets.blank_answers(entries))
     print(f"{len(entries)} pages in {out}")
 
 
-def _page(name, passage, at, sources):
+def _page(name, passage, judged, sources):
     harmo, collection = sources
     score = collection.score_of(passage)
     slices = harmo.slices(score)
-    moment = next(moment for moment in passage["moments"] if str(moment["at"]) == at)
+    moment = next(
+        moment
+        for moment in passage["moments"]
+        if (str(moment["at"]), moment["asks"]) == (judged["at"], judged["asks"])
+    )
     shown = _first_reached(moment, score, slices, (harmo, passage))
     place = f"{slices[shown[0]].measure}.{slices[shown[0]].beat:g}"
     explained = sheets.cut(harmo.explain(score, place, shown[1]), shown[1])

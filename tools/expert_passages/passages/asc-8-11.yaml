@@ -1,0 +1,62 @@
+id: asc-8-11
+source: Aldwell, Schachter and Cadwallader 2019
+page: 138-139
+example: 8-11
+piece: Handel, Oboe Concerto in G minor, IV
+bars: 1-3
+score:
+  file: asc-8-11.musicxml
+bar_note: The continuo filling is not written out; the file holds the two printed staves and the downbeat
+  of bar 3.
+kinds:
+- bass and inversion
+- main and decorating chords
+account: 'Usually root position is the main form of a chord, but here the first inversion governs bar
+  2: its F sharp is on the strong beat and moves by step to the tonic G, so the root-position V in the
+  middle of the bar is subordinate to V6.'
+moments:
+- at: '2.1'
+  to: '3.1'
+  asks: reading
+  accepts:
+  - reading: V6 in g
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: strong or weak beat
+    says: the first F sharp stands on the strong beat
+    page: '138'
+    points_to: '2.1'
+  - kind: by step
+    says: F sharp is joined by step to the tonic G
+    page: '138'
+    points_to: '3.1'
+  decorates: null
+- at: '2.2'
+  to: '2.3'
+  asks: reading
+  accepts:
+  - reading: V6 in g
+    stands: chosen
+  - reading: V in g
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: strong or weak beat
+    says: the root in the bass comes on a weak beat, between two F sharps
+    page: '138'
+    points_to: '2.2'
+  decorates:
+    reading: V6 in g
+    how: bass leap to the root and back
+reconsiders: []
+quote: make the V53 chord subordinate to its first inversion
+seen_before: true
+pattern: inversion-governs-root-leap
+also_shows: []

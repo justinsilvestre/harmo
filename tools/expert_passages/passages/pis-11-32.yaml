@@ -1,0 +1,58 @@
+id: pis-11-32
+source: Piston 1987, Harmony, 5th ed. (DeVoto)
+page: '185'
+example: 11-32
+piece: Schumann, Dichterliebe, no. 1, Im wunderschönen Monat Mai (end)
+bars: last two bars
+score:
+  corpus: openscore-liedercorpus-schumann-robert-dichterliebe-op-48-01-im-wunderschonen-monat-mai
+bar_note: the last bars are measures 25 and 26 of the file; the book also prints the beginning of no. 2, which is
+  another score
+kinds:
+- cadence
+- chord named by its resolution
+account: The song ends on a dissonant dominant seventh. Some analysts take it to sum up the uncertain key of the
+  whole song. Its resolution is implied, though irregular, at the start of the next song. This is easier to accept
+  when the ending is thought of as a Phrygian cadence changed by its voice leading.
+moments:
+- at: '26.1'
+  to: '26.2'
+  asks: reading
+  accepts:
+  - reading: V7 in f#
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: it has an implied but irregular resolution in the first chord of the next song
+    page: '185'
+    points_to: '26.1'
+  - kind: cadential role
+    says: the ending is like a modified Phrygian cadence, IV6 to V in minor
+    page: '185'
+    points_to: '25.1'
+  decorates: null
+- at: '25.1'
+  to: '26.1'
+  asks: reading
+  accepts:
+  - reading: iv6 in f#
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: the first chord of a Phrygian cadence
+    page: '185'
+    points_to: '25.1'
+  decorates: null
+reconsiders: []
+quote: if one thinks of the end of the first song as a contrapuntally modified Phrygian cadence
+seen_before: true
+pattern: ends-on-unresolved-seventh
+also_shows: []

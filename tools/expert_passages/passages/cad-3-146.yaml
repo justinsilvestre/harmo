@@ -1,0 +1,113 @@
+id: cad-3-146
+source: 'Caplin 2024, Cadence: A Study of Closure in Tonal Music'
+page: '123'
+example: '3.146'
+piece: Mozart, Piano Sonata in A, K. 331, ii
+bars: 1-7
+score:
+  corpus: piano-sonatas-mozart-wolfgang-amadeus-k331-2
+bar_note: null
+kinds:
+- cadence
+- change of key
+- common chord
+account: The first phrase turns to E and closes there with an ordinary cadence whose first chord belongs to
+  both keys. The music goes straight on in A, holding the chord as a dominant, so the cadence is heard again
+  as a half cadence in A.
+moments:
+- at: '3.3'
+  to: '4.1'
+  asks: reading
+  accepts:
+  - reading: ii6 in E
+    stands: equal
+  - reading: vi6 in A
+    stands: equal
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: in both keys
+    says: the chord is bracketed as a member of the old key and of the new
+    page: '123'
+    points_to: '3.3'
+  - kind: cadential role
+    says: it opens the usual cadence in E
+    page: '123'
+    points_to: '3.3'
+  decorates: null
+- at: '4.1'
+  to: '4.2'
+  asks: reading
+  accepts:
+  - reading: V7 in E
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: it is the dominant of an ordinary cadence in E
+    page: '123'
+    points_to: '4.1'
+  decorates: null
+- at: '4.2'
+  to: '5.1'
+  asks: reading
+  accepts:
+  - reading: I in E
+    stands: equal
+  - reading: V in A
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadence confirms
+    says: a perfect cadence in E arrives here
+    page: '123'
+    points_to: '4.2'
+  - kind: old key returns
+    says: what follows continues in A, so the same chord counts as its dominant
+    page: '122'
+    points_to: '5.1'
+  decorates: null
+- at: '5.1'
+  to: '7.1'
+  asks: reading
+  accepts:
+  - reading: V7 in A
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: old key returns
+    says: the next phrase goes on prolonging the dominant seventh of the home key
+    page: '123'
+    points_to: '5.1'
+  - kind: pedal
+    says: the dominant is held under the phrase
+    page: '123'
+    points_to: '5.1'
+  decorates: null
+reconsiders:
+- at: '4.2'
+  first: I in E
+  then: V in A
+  once: '5.1'
+  because:
+    kind: old key returns
+    says: the music goes back at once to its first key, whose dominant has the same notes as the tonic just
+      reached
+    page: '122'
+    points_to: '5.1'
+quote: a reinterpreted HC closes a simple antecedent (m. 4), and the subsequent continuation phrase (which
+  continues to prolong the home-key V⁷ of the reinterpreted HC)
+seen_before: true
+pattern: cadence-heard-back-as-half-cadence
+also_shows: []

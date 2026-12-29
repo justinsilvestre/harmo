@@ -1,0 +1,94 @@
+id: cad-4-73
+source: 'Caplin 2024, Cadence: A Study of Closure in Tonal Music'
+page: 204-205
+example: '4.73'
+piece: Mozart, Piano Sonata in E-flat, K. 282, i
+bars: 6-8
+score:
+  corpus: piano-sonatas-mozart-wolfgang-amadeus-k282-1
+bar_note: null
+kinds:
+- main and decorating chords
+- cadence
+- altered chord
+account: Which dominant ends this half cadence, that of bar 7 or that of bar 8? Martin and Pedneault-Deslauriers
+  prefer the second and take the seventh chord on the downbeat of bar 7 as passing between two chords that
+  prepare the dominant. Caplin adds a third way, in which the dominant has arrived early in bar 7 and the diminished
+  seventh only prolongs it.
+moments:
+- at: '6.1'
+  to: '6.3'
+  asks: reading
+  accepts:
+  - reading: I6 in Eb
+    stands: equal
+  - reading: IV6 in Bb
+    stands: equal
+  argued_against: []
+  stated: label
+  sure: false
+  doubt: the pivot was read from the numerals under the example
+  reasons:
+  - kind: in both keys
+    says: the chord is taken in both keys
+    page: '205'
+    points_to: '6.1'
+  decorates: null
+- at: '7.1'
+  to: '7.3'
+  asks: reading
+  accepts:
+  - reading: V7 in Bb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: The numeral is the same in all three analyses; they differ on whether it passes between IV6 and viio7/V
+    or is itself the goal.
+  reasons:
+  - kind: by step
+    says: as a passing chord it prolongs the two chords around it that prepare the dominant
+    page: '205'
+    points_to: '7.1'
+  - kind: cadential role
+    says: it can’t be the goal of a half cadence, which has to be a consonant triad, but it can be a dominant
+      that arrives too early
+    page: '205'
+    points_to: '7.1'
+  decorates: null
+- at: '7.3'
+  to: '8.1'
+  asks: reading
+  accepts:
+  - reading: viio7/V in Bb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: it prepares the second dominant, or prolongs the first
+    page: '205'
+    points_to: '8.1'
+  decorates: null
+- at: '8.1'
+  to: 8.1.25
+  asks: reading
+  accepts:
+  - reading: V in Bb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: it is the consonant triad that a half cadence needs
+    page: '205'
+    points_to: '8.1'
+  decorates: null
+quote: thus hearing V⁷ on the downbeat of measure 7 as a passing harmony that prolongs two pre-dominants
+seen_before: true
+pattern: where-the-dominant-arrives
+also_shows: []

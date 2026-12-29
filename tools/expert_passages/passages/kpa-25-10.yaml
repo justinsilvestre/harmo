@@ -1,0 +1,157 @@
+id: kpa-25-10
+source: Kostka, Payne and Almén 2023
+page: "450-451"
+example: "25-10, 25-11"
+piece: Wagner, Tristan und Isolde, Prelude (piano reduction)
+bars: "1-13"
+score:
+  file: kpa-25-10.musicxml
+bar_note: upbeat before measure 1; examples 25-10 (bars 1-3) and 25-11 (bars 4-13) in one file
+kinds:
+- opening key
+- nonchord tones
+- sequence
+account: The first chord of bar 2 suggests a half-diminished seventh on F, but before it can act as one the G# rises
+  to A and makes an apparent French sixth that points to A; the dominant in bar 3 confirms A, without telling whether
+  major or minor. The leap B-G# that follows seems to confirm A too, but is a link in a sequence that leads to half
+  cadences in C and then twice in E.
+moments:
+- at: "2.1"
+  to: "2.3.5"
+  asks: chord
+  accepts:
+  - reading: F hdim7 / F
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: the author says it suggests this chord but does not get to function as one
+  reasons:
+  - kind: notes make the chord
+    says: the sonority suggests this chord, enharmonically spelled
+    page: "451"
+    points_to: "2.1"
+  decorates: null
+- at: "2.3.5"
+  to: "3.1"
+  asks: reading
+  accepts:
+  - reading: Fr43 in a
+    stands: equal
+  - reading: Fr43 in A
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: the author calls it apparent; mode of A left open
+  reasons:
+  - kind: resolution
+    says: the G# goes to A and leaves an apparent French sixth
+    page: "451"
+    points_to: "2.3.5"
+  decorates: null
+- at: "3.1.5"
+  to: null
+  asks: reading
+  accepts:
+  - reading: V7 in a
+    stands: equal
+  - reading: V7 in A
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: major or minor tonic is left uncertain
+  reasons:
+  - kind: starts or ends the phrase
+    says: the end of the phrase confirms A by its dominant
+    page: "451"
+    points_to: "3.1.5"
+  decorates: null
+- at: "2.3.5"
+  to: "4.1"
+  asks: key
+  accepts:
+  - reading: a
+    stands: equal
+  - reading: A
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: dominant of the new key
+    says: the French sixth suggests A and the dominant in bar 3 confirms it
+    page: "451"
+    points_to: "3.1.5"
+  decorates: null
+- at: "7.1.5"
+  to: null
+  asks: reading
+  accepts:
+  - reading: V7 in C
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: the author says half cadence in C; the numeral is ours
+  reasons:
+  - kind: sequence
+    says: the sequence leads to a half cadence in C
+    page: "451"
+    points_to: "7.1.5"
+  decorates: null
+- at: "11.1.5"
+  to: null
+  asks: reading
+  accepts:
+  - reading: V7 in E
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: the author says half cadence in E; the numeral is ours
+  reasons:
+  - kind: sequence
+    says: the sequence ends in half cadences in E
+    page: "451"
+    points_to: "11.1.5"
+  decorates: null
+- at: "13.1.5"
+  to: null
+  asks: reading
+  accepts:
+  - reading: V7 in E
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: as in bar 11
+  reasons:
+  - kind: sequence
+    says: second of the two half cadences in E
+    page: "451"
+    points_to: "11.1.5"
+  decorates: null
+reconsiders:
+- at: "2.1"
+  first: F hdim7 / F
+  then: Fr43 in A
+  once: "2.3.5"
+  because:
+    kind: resolution
+    says: before the first chord can function, G# resolves to A
+    page: "451"
+- at: "4.3.5"
+  first: A
+  then: C
+  once: "7.1.5"
+  because:
+    kind: sequence
+    says: the leap from B to G# seems to confirm A but turns out to be a link in a sequence to C
+    page: "451"
+quote: The ultimate conclusion of the phrase in m. 3 confirms the tonal center of A by means of its dominant.
+seen_before: true
+pattern: dominants-point-to-silent-tonics
+also_shows: []

@@ -1,0 +1,66 @@
+id: bs-34-5
+source: Burstein and Straus 2014
+page: 455-456
+example: '34.5'
+piece: Beethoven, String Quartet op. 18 no. 3, i
+bars: 156-162
+score:
+  corpus: quartets-beethoven-ludwig-van-op018-no3-1
+bar_note: the book gives no bar numbers; the end of its excerpt is measures 156-162 of the file
+kinds:
+- change of key
+- unaccompanied melody
+- bass and inversion
+account: 'The development ends on V of F sharp minor, and D major follows with no common chord. The bridge
+  is one held tone in the bass, C sharp: it is the root of V in F sharp minor and becomes the third of V65
+  in D.'
+moments:
+- at: '156.1'
+  to: '160.1'
+  asks: reading
+  accepts:
+  - reading: V in f#
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: bass
+    says: C sharp is the root of V
+    page: '456'
+    points_to: '158.1'
+  decorates: null
+- at: '160.1'
+  to: '162.1'
+  asks: reading
+  accepts:
+  - reading: V65 in D
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: bass
+    says: the held C sharp is now the third of V65, the leading tone of D
+    page: '456'
+    points_to: '160.1'
+  decorates: null
+- at: '162.1'
+  to: '162.2'
+  asks: reading
+  accepts:
+  - reading: I in D
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons: []
+  decorates: null
+reconsiders: []
+quote: there is no pivot chord leading from one key to the other
+seen_before: true
+pattern: held-bass-changes-its-role
+also_shows: []

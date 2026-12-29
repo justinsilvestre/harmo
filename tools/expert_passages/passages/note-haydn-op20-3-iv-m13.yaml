@@ -1,0 +1,38 @@
+id: note-haydn-op20-3-iv-m13
+source: Néstor Nápoles López, sources/AugmentedNet/rawdata/haydn_op20_harm/op20/3/iv/op20n3-04.hrm
+page: null
+example: null
+piece: Haydn, String Quartet op. 20 no. 3, iv
+bars: '13'
+score:
+  corpus: quartets-haydn-franz-joseph-op20-no3-4
+bar_note: null
+kinds:
+- incomplete or broken chord
+- altered chord
+account: All four instruments play the broken chord of E flat in unison and go on to D flat. The analyst does not
+  take this as a dominant seventh, since the A flat it would lead to is no degree of G minor.
+moments:
+- at: '13.4'
+  to: '14.1'
+  asks: reading
+  accepts:
+  - reading: VI7 in g
+    stands: chosen
+  argued_against:
+  - V7 in Ab
+  stated: label
+  sure: false
+  doubt: the author rejects a dominant seventh without naming its key
+  reasons:
+  - kind: notes of the scale
+    says: A flat, to which a dominant seventh would lead, does not belong to G minor
+    page: null
+    points_to: '13.4'
+  decorates: null
+reconsiders: []
+quote: Cannot be considered a dominant seventh as Ab does not belong to any diatonic degree in G minor
+seen_before: true
+test_piece: true
+pattern: seventh-chord-without-goal-in-key
+also_shows: []

@@ -35,7 +35,8 @@ def evaluate(collection, harmo, jobs=4, tell=lambda _: None):
 def describe(passage):
     """Returns what the report needs to know of a passage."""
     kept = {
-        name: passage.get(name) for name in ("id", "source", "page", "piece", "kinds", "score", "seen_before")
+        name: passage.get(name)
+        for name in ("id", "source", "page", "piece", "kinds", "score", "seen_before", "pattern")
     }
     return {
         **kept,

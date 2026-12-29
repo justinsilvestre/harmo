@@ -1,0 +1,109 @@
+id: asc-33-8
+source: Aldwell, Schachter and Cadwallader 2019
+page: 638-639
+example: 33-8
+piece: Mozart, String Quartet K. 421, i
+bars: 42-46
+score:
+  file: asc-33-8.musicxml
+bar_note: file measures carry the book's bar numbers (42-46); only the printed excerpt; the piece starts earlier
+kinds:
+- change of key
+- enharmonic
+- common chord
+account: The development starts in E flat. In bar 45 the dominant seventh on F is at first V7 of V in that
+  key; it is then reinterpreted as a German sixth and resolves to V of A minor. The violin's E flat becomes
+  D sharp, a change that is not written, and it resolves to E on the last eighth note, before the rest of the
+  chord moves.
+moments:
+- at: '42.1'
+  to: '42.3'
+  asks: reading
+  accepts:
+  - reading: I in Eb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: starts or ends the phrase
+    says: E flat is tonicized on the way from F major to A minor
+    page: '638'
+    points_to: '42.1'
+  decorates: null
+- at: '45.1'
+  to: '46.1'
+  asks: reading
+  accepts:
+  - reading: V7/V in Eb
+    stands: equal
+  - reading: Ger65 in a
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: Both readings hold, one after the other.
+  reasons:
+  - kind: key held so far
+    says: applied dominant seventh, V7 of V in E flat
+    page: '638'
+    points_to: '42.1'
+  - kind: resolution
+    says: it resolves as a German sixth to V of A minor
+    page: '638'
+    points_to: '46.1'
+  - kind: spelling
+    says: the E flat becomes D sharp, though the change is not notated
+    page: '638'
+    points_to: '45.1'
+  decorates: null
+- at: '46.1'
+  to: '46.3'
+  asks: reading
+  accepts:
+  - reading: V in a
+    stands: chosen
+  - reading: i64 in a
+    stands: also possible
+  argued_against: []
+  stated: diagram
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: the German sixth goes to V of A minor through a six-four
+    page: '639'
+    points_to: '46.1'
+  decorates:
+    reading: V in a
+    how: cadential six-four
+- at: '46.3'
+  to: '46.4'
+  asks: reading
+  accepts:
+  - reading: V in a
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: The A is held over the B and resolves to G sharp only on the fourth beat.
+  reasons:
+  - kind: dominant of the new key
+    says: V of A minor
+    page: '638'
+    points_to: '46.3'
+  decorates: null
+reconsiders:
+- at: '45.1'
+  first: V7/V in Eb
+  then: Ger65 in a
+  once: 45.4.5
+  because:
+    kind: resolution
+    says: the E flat goes up to E natural, as D sharp would
+    page: '638'
+quote: an applied dominant seventh on F
+seen_before: true
+pattern: dominant-seventh-turns-augmented-sixth
+also_shows: []

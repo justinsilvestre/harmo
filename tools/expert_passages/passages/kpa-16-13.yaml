@@ -1,0 +1,74 @@
+id: kpa-16-13
+source: Kostka, Payne and Almén 2023
+page: '263'
+example: 16-13
+piece: Bach, Jesu, du mein liebstes Leben (chorale)
+bars: 1-4
+score:
+  corpus: early-choral-bach-johann-sebastian-chorales-243
+bar_note: Bar numbers agree with the file.
+kinds:
+- tonicization or modulation
+- bass and inversion
+account: In the second bar the music shifts briefly to B flat. In minor the triad on the lowered seventh degree
+  is the dominant of III and is to be labelled so. The root-position vii° in the next bar is not odd after a IV65,
+  since the voices move smoothly.
+moments:
+- at: '2.2'
+  to: '2.3'
+  asks: reading
+  accepts:
+  - reading: V6/III in g
+    stands: chosen
+  argued_against:
+  - VII6 in g
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: it goes to III, the relative major, which is very often tonicized in minor
+    page: '263'
+    points_to: '2.3'
+  - kind: too brief
+    says: the shift to B flat is brief
+    page: '263'
+    points_to: '2.2'
+  decorates: null
+- at: '2.3'
+  to: '3.1'
+  asks: reading
+  accepts:
+  - reading: III in g
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: it is tonicized by the chord before
+    page: '263'
+    points_to: '2.2'
+  decorates: null
+- at: '3.2'
+  to: '3.3'
+  asks: reading
+  accepts:
+  - reading: viio in g
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: by step
+    says: the root position is brought about by the smooth motion from the IV65 before it
+    page: '263'
+    points_to: '3.1'
+  decorates: null
+reconsiders: []
+quote: hear the brief shift to B♭ in the second measure
+seen_before: true
+pattern: seventh-degree-in-minor-leads-to-third
+also_shows: []

@@ -1,0 +1,91 @@
+id: kpa-17-14
+source: Kostka, Payne and Almén 2023
+page: 288-289
+example: 17-14
+piece: Mozart, Piano Sonata K. 545, ii
+bars: 68-74
+score:
+  corpus: piano-sonatas-mozart-wolfgang-amadeus-k545-2
+bar_note: Bar numbers agree with the file.
+kinds:
+- tonicization or modulation
+- chord named by its resolution
+account: One could argue for a quick change to C in bars 69 and 70, but G would hardly be lost as the tonal center
+  in so short a time. The first chord is therefore better called IV6 of IV than IV6 in C, and the three chords elaborate
+  the IV of G.
+moments:
+- at: '69.1'
+  to: '70.2'
+  asks: key
+  accepts:
+  - reading: G
+    stands: chosen
+  argued_against:
+  - C
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: too brief
+    says: the bars pass too quickly for the listener to lose G as the center
+    page: '288'
+    points_to: '69.1'
+  - kind: key held so far
+    says: G is still the tonal center
+    page: '288'
+    points_to: '69.1'
+  decorates: null
+- at: '69.1'
+  to: '69.2'
+  asks: reading
+  accepts:
+  - reading: IV6/IV in G
+    stands: chosen
+  argued_against:
+  - IV6 in C
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: too brief
+    says: a few chords are not enough to change the key
+    page: '288'
+    points_to: '69.1'
+  decorates: null
+- at: '69.2'
+  to: '70.1'
+  asks: reading
+  accepts:
+  - reading: V65/IV in G
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: too brief
+    says: a few chords are not enough to change the key
+    page: '288'
+    points_to: '69.2'
+  decorates: null
+- at: '70.1'
+  to: '70.2'
+  asks: reading
+  accepts:
+  - reading: IV in G
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: key held so far
+    says: the bars pass too quickly for G to be lost as the center, so the chord is its IV
+    page: '288'
+    points_to: '70.1'
+  decorates: null
+reconsiders: []
+quote: it is unlikely that we would really lose track of G as the tonal center so quickly
+seen_before: true
+pattern: brief-applied-dominant-key-stays
+also_shows: []

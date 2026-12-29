@@ -1,0 +1,107 @@
+id: cad-3-149
+source: 'Caplin 2024, Cadence: A Study of Closure in Tonal Music'
+page: 123-124
+example: '3.149'
+piece: Beethoven, Piano Sonata in G, Op. 14 no. 2, i
+bars: 33-37
+score:
+  corpus: piano-sonatas-beethoven-ludwig-van-op014-no2-1
+bar_note: null
+kinds:
+- cadence
+- change of key
+- common chord
+account: In the middle of a theme in D the music suddenly cadences in A and comes straight back. The cadence in
+  A is therefore heard again as a half cadence inside the theme in D. The author prints the cadential six-four as
+  V with 6/4.
+moments:
+- at: '35.1'
+  to: '35.2'
+  asks: reading
+  accepts:
+  - reading: I in D
+    stands: equal
+  - reading: IV in A
+    stands: equal
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: in both keys
+    says: the chord is bracketed in both keys
+    page: '124'
+    points_to: '35.1'
+  decorates: null
+- at: '35.2'
+  to: '36.1'
+  asks: reading
+  accepts:
+  - reading: V in A
+    stands: chosen
+  - reading: I64 in A
+    stands: also possible
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: dominant of the cadence in A, first with a six-four
+    page: '124'
+    points_to: '35.2'
+  decorates: null
+- at: '36.1'
+  to: 36.1.5
+  asks: reading
+  accepts:
+  - reading: I in A
+    stands: equal
+  - reading: V in D
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadence confirms
+    says: a perfect cadence in A closes here
+    page: '123'
+    points_to: '36.1'
+  - kind: old key returns
+    says: the music returns quickly to the tonic of D
+    page: '123'
+    points_to: '37.1'
+  decorates: null
+- at: '37.1'
+  to: '37.2'
+  asks: reading
+  accepts:
+  - reading: I in D
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: old key returns
+    says: the tonic of the theme is back
+    page: '123'
+    points_to: '37.1'
+  decorates: null
+reconsiders:
+- at: '36.1'
+  first: I in A
+  then: V in D
+  once: '37.1'
+  because:
+    kind: old key returns
+    says: the turn to A is sudden and lasts only for the cadence; the tonic of D follows directly
+    page: '123'
+    points_to: '37.1'
+quote: the music suddenly modulates to the dominant region of the subordinate key, only to return quickly back to
+  the tonic of that key
+seen_before: true
+test_piece: true
+pattern: cadence-heard-back-as-half-cadence
+also_shows: []

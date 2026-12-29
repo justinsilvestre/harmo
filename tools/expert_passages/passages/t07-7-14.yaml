@@ -1,0 +1,118 @@
+id: t07-7-14
+source: Temperley 2007, Music and Probability
+page: "128-130"
+example: "7.14"
+piece: Brahms, Clarinet Sonata op. 120 no. 1, ii
+bars: "21-32"
+score:
+  file: t07-7-14.musicxml
+bar_note: only the printed fragment, bars 21-32, with the clarinet at sounding pitch; measures have the same numbers
+kinds:
+- change of key
+- sequence
+- enharmonic
+account: After a cadence in A flat, G flat at the end of bar 22 leans slightly to D flat. Bars 23-24 then hang evenly
+  between A flat and D flat, whose chords alternate and whose notes are all in both keys. The pattern shifts a step
+  down and wavers likewise between C flat and G flat. The next bars lead strongly to D flat minor, written as C
+  sharp, so when the pattern returns in bar 31 one hears it in D flat.
+moments:
+- at: "21.1"
+  to: "22.2.5"
+  asks: key
+  accepts:
+  - reading: Ab
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadence confirms
+    says: a perfect cadence closes in A flat
+    page: "130"
+    points_to: "22.1.5"
+  decorates: null
+- at: "23.1"
+  to: "25.1"
+  asks: key
+  accepts:
+  - reading: Ab
+    stands: equal
+  - reading: Db
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: in both keys
+    says: the notes fit both keys and their two tonic chords alternate
+    page: "130"
+    points_to: "23.1"
+  - kind: key held so far
+    says: the cadence just before speaks for A flat
+    page: "130"
+    points_to: "22.1.5"
+  - kind: notes of the scale
+    says: the G flat at the end of bar 22 leans to D flat
+    page: "130"
+    points_to: "22.2.5"
+  decorates: null
+- at: "25.1"
+  to: "27.1"
+  asks: key
+  accepts:
+  - reading: Cb
+    stands: equal
+  - reading: Gb
+    stands: equal
+  argued_against:
+  - Ab
+  - Db
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: sequence
+    says: the same pattern a whole step lower gives the same doubt between two new keys
+    page: "130"
+    points_to: "25.1"
+  decorates: null
+- at: "29.1"
+  to: "31.1"
+  asks: key
+  accepts:
+  - reading: c#
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: the author says that bars 27-30 lead toward the key; the bar where it begins is not named
+  reasons:
+  - kind: goal
+    says: the bars from 27 lead strongly to D flat (C sharp) minor
+    page: "130"
+    points_to: "27.1"
+  decorates: null
+- at: "31.1"
+  to: "32.2.75"
+  asks: key
+  accepts:
+  - reading: Db
+    stands: chosen
+  argued_against:
+  - Ab
+  stated: words
+  sure: false
+  doubt: A flat is turned down only by implication
+  reasons:
+  - kind: key held so far
+    says: the D flat minor just before decides for D flat when the phrase returns
+    page: "130"
+    points_to: "29.1"
+  decorates: null
+reconsiders: []
+quote: the composer creates a delicate balance between the two keys
+seen_before: false
+pattern: two-chords-rock-between-two-keys
+also_shows: []

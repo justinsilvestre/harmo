@@ -1,0 +1,110 @@
+id: kpa-24-21
+source: Kostka, Payne and Almén 2023
+page: "429"
+example: "24-21"
+piece: Mozart, Piano Sonata, K. 545, ii
+bars: "1-4"
+score:
+  corpus: piano-sonatas-mozart-wolfgang-amadeus-k545-2
+bar_note: null
+kinds:
+- main and decorating chords
+- pedal
+- six-four
+account: Harmonically these bars only present the tonic triad. The V43 is nothing but neighbor tones on a weak beat;
+  the pedal six-four and the common-tone diminished seventh together make a double neighbor figure in the inner
+  voices before the tonic returns.
+moments:
+- at: "1.3"
+  to: "2.1"
+  asks: reading
+  accepts:
+  - reading: I in G
+    stands: chosen
+  - reading: V43 in G
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: by step
+    says: the chord consists only of neighbor tones
+    page: "429"
+    points_to: "2.1"
+  - kind: strong or weak beat
+    says: it stands on a weak beat
+    page: "429"
+    points_to: "1.3"
+  decorates:
+    reading: I in G
+    how: neighbor
+- at: "3.1"
+  to: "3.3"
+  asks: reading
+  accepts:
+  - reading: I in G
+    stands: chosen
+  - reading: IV64 in G
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: pedal
+    says: a six-four over the held tonic
+    page: "429"
+    points_to: "3.1"
+  - kind: by step
+    says: part of a double neighbor figure in the inner voices
+    page: "429"
+    points_to: "4.1"
+  decorates:
+    reading: I in G
+    how: neighbor
+- at: "3.3"
+  to: "4.1"
+  asks: reading
+  accepts:
+  - reading: I in G
+    stands: chosen
+  - reading: cto7 in G
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: by step
+    says: second half of the double neighbor figure
+    page: "429"
+    points_to: "4.1"
+  - kind: resolution
+    says: a common-tone chord that goes back to I
+    page: "429"
+    points_to: "4.1"
+  decorates:
+    reading: I in G
+    how: neighbor
+- at: "4.1"
+  to: null
+  asks: reading
+  accepts:
+  - reading: I in G
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: same chord on both sides
+    says: the only significant harmony is the tonic triad
+    page: "429"
+    points_to: "1.1"
+  decorates: null
+reconsiders: []
+quote: The V43 consists only of neighbor tones on a weak beat
+seen_before: true
+pattern: upper-voices-over-still-bass
+also_shows: ['embellishing-chord-with-common-tone']

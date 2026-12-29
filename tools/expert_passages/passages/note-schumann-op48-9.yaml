@@ -1,0 +1,54 @@
+id: note-schumann-op48-9
+source: Mark Gotham, with colleagues and students, sources/When-in-Rome/Corpus/OpenScore-LiederCorpus/Schumann,_Robert/Dichterliebe,_Op.48/09_Das_ist_ein_Flöten_und_Geigen/analysis.txt
+page: null
+example: null
+piece: Schumann, Dichterliebe op. 48, no. 9
+bars: 72-84
+score:
+  corpus: openscore-liedercorpus-schumann-robert-dichterliebe-op-48-09-das-ist-ein-floten-und-geigen
+bar_note: null
+kinds:
+- opening key
+- cadence
+account: The song begins in D minor and its last chord is D major. Because G minor is so strongly suggested from
+  bar 72 on, the analyst does not think that it ends in D; the last chord is a dominant.
+moments:
+- at: '80.1'
+  to: '81.1'
+  asks: key
+  accepts:
+  - reading: g
+    stands: chosen
+  argued_against:
+  - D
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: key held so far
+    says: G minor has been strongly suggested since bar 72
+    page: null
+    points_to: '72.2'
+  decorates: null
+- at: '84.1'
+  to: null
+  asks: reading
+  accepts:
+  - reading: V in g
+    stands: chosen
+  argued_against:
+  - I in D
+  stated: words
+  sure: false
+  doubt: the note says that the song ends on D but not in D; the figure V is the one written from bar 80 on
+  reasons:
+  - kind: key held so far
+    says: G minor has been strongly suggested since bar 72
+    page: null
+    points_to: '72.2'
+  decorates: null
+reconsiders: []
+quote: Starts in d, ends *on* D, but hard to argue that it ends *in* D
+seen_before: true
+pattern: final-chord-is-a-dominant
+also_shows: []

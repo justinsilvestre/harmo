@@ -1,0 +1,182 @@
+id: tps-4-14
+source: Lerdahl 2001, Tonal Pitch Space
+page: "147-149, 153-158, 176-178"
+example: "4.14, 4.15, 4.32"
+piece: Mozart, Piano Sonata in E flat, K. 282, i
+bars: "1-9"
+score:
+  corpus: piano-sonatas-mozart-wolfgang-amadeus-k282-1
+bar_note: measures have the same numbers
+kinds:
+- tonicization or modulation
+- common chord
+- nonchord tones
+account: Several chords are heard in two ways. On the fourth beat of bar 1 the C minor chord is the hinge between
+  E flat and B flat, since listeners change key as late as they can. In bar 2 F minor is tonicized for a moment.
+  On the third beat of bar 3 the B flat of the melody leans on an A flat that comes too late, over a ii7. In bar
+  6 the tonic turns minor, and by the next downbeat that chord is a minor subdominant on its way into B flat. The
+  F chord ending bar 8 is a tonic for the ear nearby and dominant of the dominant for the whole.
+moments:
+- at: "1.3"
+  to: "1.4"
+  asks: reading
+  accepts:
+  - reading: V6 in Eb
+    stands: chosen
+  - reading: I6 in Bb
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: in both keys
+    says: when G on the next beat is left out as a decoration, this chord becomes the common chord
+    page: "178"
+    points_to: "1.3"
+  decorates: null
+- at: "1.4"
+  to: "1.4.5"
+  asks: reading
+  accepts:
+  - reading: vi in Eb
+    stands: equal
+  - reading: ii in Bb
+    stands: equal
+  - reading: viio6 in Bb
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: in both keys
+    says: the chord is the common chord, because one changes key later rather than sooner
+    page: "178"
+    points_to: "1.4"
+  - kind: by step
+    says: seen over a larger span the G is no chord note and goes to A
+    page: "178"
+    points_to: "1.4.5"
+  decorates: null
+- at: "1.4.5"
+  to: "2.1"
+  asks: reading
+  accepts:
+  - reading: viio6 in Bb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: goal
+    says: the chord is ruled by B flat for the moment, not by E flat
+    page: "177"
+    points_to: "1.4.5"
+  decorates: null
+- at: "2.4"
+  to: "3.1"
+  asks: reading
+  accepts:
+  - reading: i6 in f
+    stands: equal
+  - reading: ii6 in Eb
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: in both keys
+    says: the chord is the tonic of F minor nearby and turns into the supertonic of E flat over a larger span
+    page: "147"
+    points_to: "2.4"
+  - kind: too brief
+    says: the turn to F minor enriches E flat without leaving it
+    page: "149"
+    points_to: "2.4"
+  decorates: null
+- at: "3.3"
+  to: "3.4"
+  asks: reading
+  accepts:
+  - reading: ii7 in Eb
+    stands: chosen
+  - reading: viio6 in Eb
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: the author gives the inversion of the second reading only by comparison
+  reasons:
+  - kind: by step
+    says: B flat is an appoggiatura to A flat, which comes only when the harmony has changed; E flat is a suspended
+      seventh
+    page: "178"
+    points_to: "3.3"
+  - kind: like passage
+    says: with the resolutions put in their place the chord would be a leading-tone six-chord, as at the like place
+      in bar 1
+    page: "178"
+    points_to: "1.4.5"
+  decorates: null
+- at: "6.3"
+  to: "7.1"
+  asks: reading
+  accepts:
+  - reading: iv6 in Bb
+    stands: chosen
+  - reading: i6 in eb
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: goal
+    says: the chord heads for the dominant of B flat
+    page: "158"
+    points_to: "7.1"
+  - kind: usual progression
+    says: so taken, the phrase has a normal course with a predominant
+    page: "158"
+    points_to: "7.1"
+  decorates: null
+- at: "8.4"
+  to: "8.4.5"
+  asks: reading
+  accepts:
+  - reading: V in Bb
+    stands: equal
+  - reading: I in F
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: goal
+    says: over a larger span it is the dominant of the dominant
+    page: "157"
+    points_to: "9.1"
+  - kind: other
+    says: very locally it is tonicized
+    page: "157"
+    points_to: "8.4"
+  decorates: null
+reconsiders:
+- at: "6.3"
+  first: i6 in eb
+  then: iv6 in Bb
+  once: "7.1"
+  because:
+    kind: goal
+    says: it first sounds like a minor coloring of the tonic, and in retrospect like a minor subdominant leading
+      into B flat
+    page: "158"
+quote: by the downbeat of the next bar it retrospectively behaves as a left-branching minor subdominant heading
+  toward the new region
+seen_before: true
+pattern: key-changed-as-late-as-possible
+also_shows: ['common-chord-before-first-signal']

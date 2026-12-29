@@ -1,0 +1,54 @@
+id: pis-14-20
+source: Piston 1987, Harmony, 5th ed. (DeVoto)
+page: '237'
+example: 14-20
+piece: Schubert, Winterreise, no. 7, Auf dem Flusse
+bars: six bars
+score:
+  corpus: openscore-liedercorpus-schubert-franz-winterreise-d-911-07-auf-dem-flusse
+bar_note: the six bars printed are measures 7-12 of the file
+kinds:
+- change of key
+- common chord
+account: The music moves to the key a semitone lower by way of a chord that is the dominant of the first key and
+  the sixth degree of the second.
+moments:
+- at: '8.1'
+  to: '9.1'
+  asks: reading
+  accepts:
+  - reading: V in e
+    stands: equal
+  - reading: VI in d#
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: in both keys
+    says: it is the dominant of E minor and the submediant of D sharp minor
+    page: '237'
+    points_to: '8.1'
+  decorates: null
+- at: '9.1'
+  to: '13.1'
+  asks: key
+  accepts:
+  - reading: d#
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: in both keys
+    says: the key a semitone lower is reached through the common chord
+    page: '237'
+    points_to: '8.1'
+  decorates: null
+reconsiders: []
+quote: uses a pivot chord which is the dominant of the first key and the submediant of the second key
+seen_before: false
+pattern: dominant-becomes-sixth-degree
+also_shows: []

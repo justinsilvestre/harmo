@@ -1,0 +1,90 @@
+id: pis-19-6
+source: Piston 1987, Harmony, 5th ed. (DeVoto)
+page: 302-303
+example: 19-6
+piece: Mendelssohn, A Midsummer Night’s Dream, Wedding March
+bars: 1-4
+score:
+  file: pis-19-6.musicxml
+bar_note: only the fragment the book prints; a piano reduction; the metre, not printed in the example, is written
+  as 4/4
+kinds:
+- opening key
+- tonicization or modulation
+account: The march begins with IV-V-I as if in E minor, but it is in C major. The first chord is therefore IV of
+  III and not a rootless dominant seventh and ninth of V.
+moments:
+- at: '1.1'
+  to: '1.3'
+  asks: reading
+  accepts:
+  - reading: iv(add6)/iii in C
+    stands: chosen
+  - reading: iiø65/iii in C
+    stands: also possible
+  argued_against:
+  - viiø65/V in C
+  stated: words
+  sure: false
+  doubt: the text says IV of III; the label adds II in brackets and the figure 65, for the added sixth F sharp
+  reasons:
+  - kind: usual progression
+    says: the opening is the formula IV-V-I of E minor
+    page: '302'
+    points_to: '1.1'
+  decorates: null
+- at: '1.3'
+  to: '2.1'
+  asks: reading
+  accepts:
+  - reading: V/iii in C
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: usual progression
+    says: the V of the formula IV-V-I
+    page: '302'
+    points_to: '1.3'
+  decorates: null
+- at: '2.1'
+  to: '2.3'
+  asks: reading
+  accepts:
+  - reading: iii in C
+    stands: chosen
+  argued_against:
+  - i in e
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: usual progression
+    says: the I of the formula IV-V-I
+    page: '302'
+    points_to: '2.1'
+  decorates: null
+- at: '1.1'
+  to: 4.4.5
+  asks: key
+  accepts:
+  - reading: C
+    stands: chosen
+  argued_against:
+  - e
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: other
+    says: everyone knows that the piece is in C major
+    page: '302'
+    points_to: '1.1'
+  decorates: null
+reconsiders: []
+quote: begins with the formula IV–V–I as of E minor, but, as everyone knows, the piece is in C major
+seen_before: false
+pattern: opening-away-from-the-tonic
+also_shows: ['chords-grouped-around-a-degree']

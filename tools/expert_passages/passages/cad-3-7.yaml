@@ -1,0 +1,106 @@
+id: cad-3-7
+source: 'Caplin 2024, Cadence: A Study of Closure in Tonal Music'
+page: 59-60
+example: '3.7'
+piece: Beethoven, Piano Sonata in E minor, Op. 90, ii
+bars: 1-4
+score:
+  file: cad-3-7.musicxml
+bar_note: the pickup is measure 0 of the file; bar numbers are the same
+kinds:
+- bass and inversion
+- cadence
+- incomplete or broken chord
+account: The dominant before the last tonic ends on its root and might look like a cadence. But it began in
+  first inversion, inside a bass that climbs by step to the tonic, so the root only breaks the chord below
+  its real bass, D-sharp. The phrase closes without a cadence.
+moments:
+- at: '1.1'
+  to: '2.1'
+  asks: reading
+  accepts:
+  - reading: I in E
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons: []
+  decorates: null
+- at: '3.1'
+  to: '3.2'
+  asks: reading
+  accepts:
+  - reading: IV6 in E
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: by step
+    says: it lies in the bass line that climbs from the fifth to the tonic
+    page: '60'
+    points_to: '3.1'
+  decorates: null
+- at: '3.2'
+  to: 3.2.5
+  asks: reading
+  accepts:
+  - reading: V6 in E
+    stands: chosen
+  - reading: V65 in E
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: bass
+    says: the dominant enters in first inversion as part of the climbing bass
+    page: '60'
+    points_to: '3.2'
+  decorates: null
+- at: 3.2.5
+  to: '4.1'
+  asks: reading
+  accepts:
+  - reading: V6 in E
+    stands: chosen
+  - reading: V65 in E
+    stands: also possible
+  argued_against:
+  - V in E
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: broken chord
+    says: the low root is an arpeggiated embellishment of the real bass
+    page: '60'
+    points_to: 3.2.5
+  - kind: by step
+    says: the bass line goes by step from D-sharp to E
+    page: '60'
+    points_to: '4.1'
+  decorates: null
+- at: '4.1'
+  to: '4.2'
+  asks: reading
+  accepts:
+  - reading: I in E
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: no cadence
+    says: the last motion only prolongs the tonic and makes no cadence
+    page: '60'
+    points_to: '4.1'
+  decorates: null
+quote: functions as an arpeggiated embellishment of the real bass, D♯
+seen_before: false
+pattern: inversion-governs-root-leap
+also_shows: []

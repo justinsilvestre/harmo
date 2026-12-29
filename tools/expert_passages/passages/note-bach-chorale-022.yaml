@@ -1,0 +1,37 @@
+id: note-bach-chorale-022
+source: Dmitri Tymoczko, sources/When-in-Rome/Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/022/analysis.txt
+page: null
+example: null
+piece: Bach, Chorale 22 (Riemenschneider)
+bars: '13'
+score:
+  corpus: early-choral-bach-johann-sebastian-chorales-022
+bar_note: null
+kinds:
+- nonchord tones
+- sequence
+account: On the third beat the usual reading would be a diminished chord delayed by a suspension. Here the bass
+  moves in a sequence, and that makes the analyst count a real supertonic seventh chord first.
+moments:
+- at: '13.3'
+  to: 13.3.5
+  asks: reading
+  accepts:
+  - reading: ii7 in Eb
+    stands: chosen
+  argued_against:
+  - viio6 in Eb
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: sequence
+    says: the bass pattern implies a chord on the second degree here
+    page: null
+    points_to: '13.1'
+  decorates: null
+reconsiders: []
+quote: but the bass sequence suggests a genuine ii chord.
+seen_before: true
+pattern: sequence-decides-chord-name
+also_shows: []

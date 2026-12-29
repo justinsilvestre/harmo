@@ -1,0 +1,110 @@
+id: asc-9-14
+source: Aldwell, Schachter and Cadwallader 2019
+page: '157'
+example: 9-14
+piece: Mozart, Symphony No. 41, K. 551, I
+bars: 17-23
+score:
+  file: asc-9-14.musicxml
+bar_note: The file holds only the printed fragment, with the book's bar numbers. It is the book's piano
+  reduction; the left hand of bars 17-18 is also doubled an octave lower.
+kinds:
+- main and decorating chords
+- cadence
+account: 'The theme closes with a half cadence whose goal, V, is reached in bar 19. The C major chords
+  that alternate with it in bars 19-21 therefore neither begin nor end anything: they are neighboring
+  chords that extend and intensify the dominant.'
+moments:
+- at: '19.1'
+  to: '19.3'
+  asks: reading
+  accepts:
+  - reading: V in C
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: goal
+    says: the half cadence reaches its goal here
+    page: '157'
+    points_to: '19.1'
+  decorates: null
+- at: '19.3'
+  to: '20.1'
+  asks: reading
+  accepts:
+  - reading: V in C
+    stands: chosen
+  - reading: I in C
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: goal
+    says: V is already the goal, so these chords do not begin or end a progression
+    page: '157'
+    points_to: '19.1'
+  - kind: by step
+    says: the soprano C is a neighbor to B
+    page: '157'
+    points_to: '19.3'
+  decorates:
+    reading: V in C
+    how: neighbor
+- at: '20.3'
+  to: '21.1'
+  asks: reading
+  accepts:
+  - reading: V in C
+    stands: chosen
+  - reading: I in C
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: goal
+    says: V is already the goal, so these chords do not begin or end a progression
+    page: '157'
+    points_to: '19.1'
+  - kind: by step
+    says: the soprano C is a neighbor to B
+    page: '157'
+    points_to: '20.3'
+  decorates:
+    reading: V in C
+    how: neighbor
+- at: 21.1.5
+  to: '21.2'
+  asks: reading
+  accepts:
+  - reading: V in C
+    stands: chosen
+  - reading: I in C
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: goal
+    says: V is already the goal, so these chords do not begin or end a progression
+    page: '157'
+    points_to: '19.1'
+  - kind: by step
+    says: the soprano C is a neighbor to B
+    page: '157'
+    points_to: 21.1.5
+  decorates:
+    reading: V in C
+    how: neighbor
+reconsiders: []
+quote: rather they extend and intensify dominant harmony
+seen_before: true
+pattern: tonic-inside-a-dominant
+also_shows: []

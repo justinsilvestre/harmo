@@ -1,0 +1,98 @@
+id: t01-7-11
+source: Temperley 2001, The Cognition of Basic Musical Structures
+page: "196-197"
+example: "7.11"
+piece: Schumann, Die beiden Grenadiere, op. 49 no. 1
+bars: "25-28"
+score:
+  file: t01-7-11.musicxml
+bar_note: only the printed fragment, bars 25-28; measures have the same numbers
+kinds:
+- altered chord
+- chord named by its resolution
+- tonicization or modulation
+account: The notes of these bars might suggest F major, since G flat and E natural both lie outside B flat major.
+  But the chord G flat, B flat, C, E is a French sixth and goes to an F major chord. By convention that is augmented
+  sixth and dominant in B flat, so the passage is in B flat.
+moments:
+- at: "25.3"
+  to: "26.1"
+  asks: reading
+  accepts:
+  - reading: Fr43 in Bb
+    stands: chosen
+  - reading: Fr43 in bb
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: the chord moves to F major, as a French sixth usually does to the dominant
+    page: "196"
+    points_to: "26.1"
+  - kind: usual progression
+    says: by convention the pair of chords is augmented sixth and dominant
+    page: "196"
+    points_to: "25.3"
+  decorates: null
+- at: "26.1"
+  to: "26.2"
+  asks: reading
+  accepts:
+  - reading: V in Bb
+    stands: chosen
+  - reading: V in bb
+    stands: also possible
+  argued_against:
+  - I in F
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: usual progression
+    says: the F chord after a French sixth is the dominant, not a tonic
+    page: "196"
+    points_to: "26.1"
+  decorates: null
+- at: "27.3"
+  to: "28.1"
+  asks: reading
+  accepts:
+  - reading: Fr43 in Bb
+    stands: chosen
+  - reading: Fr43 in bb
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: like passage
+    says: the French sixth comes again and goes again to F
+    page: "196"
+    points_to: "28.1"
+  decorates: null
+- at: "25.1"
+  to: "28.3"
+  asks: key
+  accepts:
+  - reading: Bb
+    stands: chosen
+  argued_against:
+  - F
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: usual progression
+    says: the French sixths going to F make B flat the key, though two of their notes lie outside it
+    page: "196"
+    points_to: "25.3"
+  decorates: null
+reconsiders: []
+quote: by convention, this progression would normally be interpreted as Fr6-V in Bb major (or minor)
+seen_before: false
+pattern: augmented-sixth-points-to-dominant
+also_shows: []

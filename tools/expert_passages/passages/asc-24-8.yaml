@@ -1,0 +1,80 @@
+id: asc-24-8
+source: Aldwell, Schachter and Cadwallader 2019
+page: '434'
+example: 24-8
+piece: Mozart, Piano Sonata K. 311, i
+bars: 78 (upbeat) to 86
+score:
+  corpus: piano-sonatas-mozart-wolfgang-amadeus-k311-1
+bar_note: null
+kinds:
+- change of mode
+- altered chord
+account: Four bars in D major are answered by the same music in D minor, where a plain repetition might have come.
+  At the end of bar 85 the G sharp of the top voice turns the chord on the lowered sixth degree into an augmented
+  sixth chord.
+moments:
+- at: '79.1'
+  to: '83.1'
+  asks: key
+  accepts:
+  - reading: D
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons: []
+  decorates: null
+- at: '83.1'
+  to: '87.1'
+  asks: key
+  accepts:
+  - reading: d
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: like passage
+    says: the phrase varies in the parallel minor what would otherwise repeat the phrase before
+    page: '434'
+    points_to: '79.1'
+  decorates: null
+- at: '85.3'
+  to: 85.4.5
+  asks: reading
+  accepts:
+  - reading: VI in d
+    stands: equal
+  - reading: bVI in D
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: the authors call the chord the lowered sixth degree, counted from D major, while the line under the notes
+    gives D minor; where the chord begins is taken from the notes
+  reasons: []
+  decorates: null
+- at: 85.4.5
+  to: '86.1'
+  asks: reading
+  accepts:
+  - reading: Ger65 in d
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: the authors only say augmented sixth chord; the type is taken from the notes, F included
+  reasons:
+  - kind: notes make the chord
+    says: G sharp in the top voice makes an augmented sixth chord of the chord on the lowered sixth degree
+    page: '434'
+    points_to: 85.4.5
+  decorates: null
+reconsiders: []
+quote: into an augmented 6th chord—a type of chromatic chord
+seen_before: true
+pattern: borrowed-from-parallel-minor
+also_shows: []

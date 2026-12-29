@@ -1,0 +1,50 @@
+id: asc-20-30b
+source: Aldwell, Schachter and Cadwallader 2019
+page: '358'
+example: 20-30b
+piece: Schumann, "Eusebius" from Carnaval op. 9
+bars: 29-32
+score:
+  file: asc-20-30b.musicxml
+bar_note: The file holds the bars printed in the book, numbered as there.
+kinds:
+- six-four
+- cadence
+account: The piece ends on an E flat six-four that comes after the dominant of the cadence. It stands for I, not for
+  V. Schumann puts it in place of a final root-position tonic to avoid too definite an ending. No root position makes
+  it stable, only what the context implies.
+moments:
+- at: '32.1'
+  to: end
+  asks: reading
+  accepts:
+  - reading: I in Eb
+    stands: chosen
+  argued_against:
+  - V in Eb
+  stated: words
+  sure: true
+  doubt: It is printed as I64 in quotation marks, standing for a root-position I; it is not a cadential six-four.
+  reasons:
+  - kind: cadential role
+    says: it comes after the dominant of the cadence, so it takes the place of the tonic
+    page: '358'
+    points_to: '31.1'
+  - kind: starts or ends the phrase
+    says: it is the last chord of the piece
+    page: '358'
+    points_to: '32.1'
+  - kind: usual progression
+    says: what the harmony around it leads one to expect makes it stable, not a root position of its own
+    page: '358'
+    points_to: '32.1'
+  - kind: other
+    says: the composer lets it stand in for the final tonic to avoid too definite an ending
+    page: '358'
+    points_to: '32.1'
+  decorates: null
+reconsiders: []
+quote: stabilized not by its own root position but by the harmonic implications of the context in which it occurs
+seen_before: false
+pattern: six-four-after-the-dominant-is-tonic
+also_shows: []

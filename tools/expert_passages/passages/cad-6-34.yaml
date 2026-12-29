@@ -1,0 +1,84 @@
+id: cad-6-34
+source: 'Caplin 2024, Cadence: A Study of Closure in Tonal Music'
+page: 323-324
+example: '6.34'
+piece: Corelli, Trio Sonata in G minor, Op. 2 no. 6, i
+bars: 16-18
+score:
+  file: cad-6-34.musicxml
+bar_note: the file holds only what the book prints; measure 1 is bar 16; the figures under the bass are not in the file
+kinds:
+- main and decorating chords
+- cadence
+account: Between the supertonic and the dominant the bass touches the tonic for half a beat. In this slow tempo one can hear
+  it as a tonic of its own, with which the first cadence is given up and a new one starts. But one can also hear it as passing
+  within a single cadence, and that probably makes more sense here, as the melody is one line and the chords change once a
+  beat.
+moments:
+- at: '2.1'
+  to: 2.1.5
+  asks: reading
+  accepts:
+  - reading: iio6 in g
+    stands: chosen
+  - reading: iv in g
+    stands: also possible
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: the numeral is II6, but the text calls the same chord IV
+  reasons: []
+  decorates: null
+- at: 2.1.5
+  to: '2.2'
+  asks: reading
+  accepts:
+  - reading: i in g
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: both views call it the tonic; the author leans to the view that it is passing between the chords on either side
+  reasons:
+  - kind: tempo
+    says: in the slow tempo it can be heard as a return to the tonic that starts a new cadence
+    page: '323'
+    points_to: 2.1.5
+  - kind: length
+    says: the chords change once a beat, which speaks for hearing it as passing
+    page: '324'
+    points_to: '2.1'
+  - kind: emphasis
+    says: the melody is one line, which speaks for a single progression
+    page: '324'
+    points_to: '2.1'
+  decorates: null
+- at: '2.2'
+  to: '2.3'
+  asks: reading
+  accepts:
+  - reading: V in g
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons: []
+  decorates: null
+- at: '2.3'
+  to: '2.4'
+  asks: reading
+  accepts:
+  - reading: i in g
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons: []
+  decorates: null
+reconsiders: []
+quote: Given the slow tempo, it is feasible to hear stages 1 and 2 being abandoned
+seen_before: true
+pattern: passing-tonic-inside-one-cadence
+also_shows: []

@@ -1,0 +1,76 @@
+id: bs-29-5
+source: Burstein and Straus 2014
+page: '394'
+example: '29.5'
+piece: Schubert, Die schöne Müllerin, "Der Neugierige"
+bars: 23-26
+score:
+  data: sources/When-in-Rome/Corpus/OpenScore-LiederCorpus/Schubert,_Franz/Die_schöne_Müllerin,_D.795/06_Der_Neugierige/score.mxl
+bar_note: the book gives no bar numbers; the excerpt is measures 23-26 of the file
+kinds:
+- change of mode
+- pedal
+- altered chord
+account: In B major the tonic chord appears for a bar in minor, in root position and then as a sixth chord.
+  These are chords borrowed from B minor, with D natural in place of D sharp; the key does not change. The
+  bars before rest on a tonic pedal.
+moments:
+- at: '24.1'
+  to: '24.2'
+  asks: reading
+  accepts:
+  - reading: I in B
+    stands: chosen
+  - reading: V7 in B
+    stands: also possible
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: The numerals I V7 I stand in brackets, "above pedal point", below the one I for both bars.
+  reasons:
+  - kind: pedal
+    says: V7 above a tonic pedal
+    page: '394'
+    points_to: '24.1'
+  decorates: null
+- at: '25.1'
+  to: '25.3'
+  asks: reading
+  accepts:
+  - reading: i in B
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: notes make the chord
+    says: D natural, the minor form of the third degree, instead of D sharp
+    page: '394'
+    points_to: '25.1'
+  - kind: key held so far
+    says: a borrowed chord within B major
+    page: '394'
+    points_to: '23.1'
+  decorates: null
+- at: '25.3'
+  to: '26.1'
+  asks: reading
+  accepts:
+  - reading: i6 in B
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: notes make the chord
+    says: D natural instead of D sharp
+    page: '394'
+    points_to: '25.3'
+  decorates: null
+reconsiders: []
+quote: i and i6 instead of I and I6
+seen_before: true
+pattern: borrowed-from-parallel-minor
+also_shows: []

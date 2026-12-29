@@ -1,0 +1,38 @@
+id: note-hensel-op10-4
+source: Mark Gotham, with colleagues and students, sources/When-in-Rome/Corpus/OpenScore-LiederCorpus/Hensel,_Fanny_(Mendelssohn)/5_Lieder,_Op.10/4_Im_Herbste/analysis.txt
+page: null
+example: null
+piece: Hensel, Im Herbste, op. 10 no. 4
+bars: 5-6
+score:
+  corpus: openscore-liedercorpus-hensel-fanny-mendelssohn-5-lieder-op-10-4-im-herbste
+bar_note: null
+kinds:
+- altered chord
+- other
+account: The chord could be called a common-tone diminished seventh. The analyst prefers the leading-tone chord,
+  since the move in the bass from F sharp to E flat matches one from A to G.
+moments:
+- at: '5.3'
+  to: '5.4'
+  asks: reading
+  accepts:
+  - reading: viio in g
+    stands: chosen
+  - reading: cto7 in g
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: like passage
+    says: the bass step F sharp to E flat matches a corresponding A to G
+    page: null
+    points_to: '5.4'
+  decorates: null
+reconsiders: []
+quote: Alternatively Cto7 with C natural, but the F#-Eb move aligns with a corresponding A-G.
+seen_before: true
+pattern: like-passage-decides
+also_shows: []

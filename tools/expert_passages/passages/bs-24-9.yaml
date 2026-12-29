@@ -1,0 +1,60 @@
+id: bs-24-9
+source: Burstein and Straus 2014
+page: '333'
+example: '24.9'
+piece: Mozart, Piano Sonata K. 533, ii
+bars: two bars (3-4)
+score:
+  corpus: piano-sonatas-mozart-wolfgang-amadeus-k533-2
+bar_note: the book gives no bar numbers; its two bars are measures 3 and 4 of the file
+kinds:
+- main and decorating chords
+- bass and inversion
+account: V moves to V6 through a passing IV6 on the step between them in the bass. A move from dominant to
+  subdominant would otherwise be poor, but here V does not move to IV6, it moves through it.
+moments:
+- at: 3.3.5
+  to: '4.1'
+  asks: reading
+  accepts:
+  - reading: V in Bb
+    stands: chosen
+  - reading: IV6 in Bb
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: by step
+    says: the chord fills the rise in the bass between V and V6
+    page: '333'
+    points_to: '4.1'
+  - kind: unusual progression
+    says: V to IV6 as a real move would be poor; V moves through it to V6
+    page: '333'
+    points_to: 3.3.5
+  decorates:
+    reading: V in Bb
+    how: passing
+- at: '4.1'
+  to: 4.1.5
+  asks: reading
+  accepts:
+  - reading: V6 in Bb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: by step
+    says: goal of the rising bass
+    page: '333'
+    points_to: '4.1'
+  decorates: null
+reconsiders: []
+quote: V does not move to IV6, but rather V moves through IV6 to V6
+seen_before: true
+pattern: passing-chord-inside-one-chord
+also_shows: []

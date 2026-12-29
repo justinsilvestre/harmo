@@ -1,0 +1,75 @@
+id: asc-18-15
+source: Aldwell, Schachter and Cadwallader 2019
+page: 312-313
+example: 18-15
+piece: Mozart, Violin Sonata K. 379, ii (theme)
+bars: 1-4
+score:
+  file: asc-18-15.musicxml
+bar_note: The file holds the whole theme, bars 1-8, put together from Examples 18-15 and 18-21a. Trills are written
+  as plain notes.
+kinds:
+- sequence
+- bass and inversion
+account: The real bass is on the first and third eighth notes of the left hand, the others are an inner voice. This
+  bass goes down by step under alternating root-position and sixth chords and leads from I to its goal, a cadential
+  ii6. The sequence is a bridge, unlike a like one in Handel that only expands the tonic.
+moments:
+- at: '1.1'
+  to: '3.1'
+  asks: reading
+  accepts:
+  - reading: I in G
+    stands: chosen
+  argued_against: []
+  stated: diagram
+  sure: true
+  doubt: An arrow runs from the numeral I to ii6; the text says that the sequence leads from one to the other.
+  reasons:
+  - kind: sequence
+    says: a sequence falling in thirds, which forms a bridge from the tonic to the next main chord
+    page: '313'
+    points_to: '3.1'
+  - kind: bass
+    says: only the first and third eighth notes of the left hand are the bass; the second and fourth are an inner
+      voice
+    page: '312'
+    points_to: '1.2'
+  decorates: null
+- at: '3.1'
+  to: '4.1'
+  asks: reading
+  accepts:
+  - reading: ii6 in G
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: goal
+    says: it is the goal the falling bass leads to
+    page: '312'
+    points_to: '3.1'
+  - kind: cadential role
+    says: it is the chord that prepares the cadence
+    page: '313'
+    points_to: '4.1'
+  decorates: null
+- at: '4.1'
+  to: '5.1'
+  asks: reading
+  accepts:
+  - reading: V in G
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: No end is shown; the phrase ends with this bar.
+  reasons: []
+  decorates: null
+reconsiders: []
+quote: the descending bass line is expressed by the first and third eighth notes of the left-hand piano part
+seen_before: true
+pattern: real-bass-of-broken-chords
+also_shows: ['sequence-ends-count']

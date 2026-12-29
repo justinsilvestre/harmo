@@ -1,0 +1,122 @@
+id: asc-27-5
+source: Aldwell, Schachter and Cadwallader 2019
+page: 488-489
+example: 27-5
+piece: Bach, Chorale 201
+bars: 1-2 (first phrase)
+score:
+  corpus: early-choral-bach-johann-sebastian-chorales-201
+bar_note: the book prints an upbeat before its first bar; the book's first full bar is measure 1 of the
+  file
+kinds:
+- tonicization or modulation
+- cadence
+account: 'In a phrase in E flat major, vi and then iii, the goal of the phrase, are each expanded by the
+  progression iv-V6-i of their own minor key. These are brief tonicizations: the idea of the applied chord
+  extended to a short progression.'
+moments:
+- at: '1.2'
+  to: '1.3'
+  asks: reading
+  accepts:
+  - reading: iv in c
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: usual progression
+    says: first chord of a iv-V6-i that expands vi of E flat
+    page: '488'
+    points_to: '1.4'
+  decorates: null
+- at: '1.3'
+  to: '1.4'
+  asks: reading
+  accepts:
+  - reading: V6 in c
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: usual progression
+    says: middle of the iv-V6-i that expands vi
+    page: '488'
+    points_to: '1.4'
+  decorates: null
+- at: '1.4'
+  to: '2.1'
+  asks: reading
+  accepts:
+  - reading: i in c
+    stands: equal
+  - reading: vi in Eb
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: goal
+    says: the chord that the small progression tonicizes
+    page: '488'
+    points_to: '1.4'
+  decorates: null
+- at: '2.1'
+  to: '2.2'
+  asks: reading
+  accepts:
+  - reading: iv in g
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: usual progression
+    says: first chord of a iv-V6-i that expands iii of E flat
+    page: '488'
+    points_to: '2.3'
+  decorates: null
+- at: '2.2'
+  to: '2.3'
+  asks: reading
+  accepts:
+  - reading: V6 in g
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: usual progression
+    says: middle of the iv-V6-i that expands iii
+    page: '488'
+    points_to: '2.3'
+  decorates: null
+- at: '2.3'
+  to: '2.4'
+  asks: reading
+  accepts:
+  - reading: i in g
+    stands: equal
+  - reading: iii in Eb
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: goal
+    says: iii is the goal of the phrase
+    page: '488'
+    points_to: '2.3'
+  decorates: null
+reconsiders: []
+quote: both vi and iii (the goal of the phrase) are expanded by the progression iv-V6-i.
+seen_before: true
+pattern: chords-grouped-around-a-degree
+also_shows: []

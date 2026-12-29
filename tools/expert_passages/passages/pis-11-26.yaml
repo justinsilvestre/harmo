@@ -1,0 +1,57 @@
+id: pis-11-26
+source: Piston 1987, Harmony, 5th ed. (DeVoto)
+page: '183'
+example: 11-26
+piece: Bach, Well-Tempered Clavier I, Prelude 8
+bars: two bars
+score:
+  corpus: keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-08
+bar_note: the two bars printed are measures 28 and 29 of the file
+kinds:
+- cadence
+- nonchord tones
+account: The bar before promises a final close, but the dominant goes to IV in first inversion. The B flat over
+  it is an appoggiatura and makes the deceptive cadence more effective.
+moments:
+- at: '28.5'
+  to: '29.1'
+  asks: reading
+  accepts:
+  - reading: V7 in eb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: it is led up to as if the whole prelude were ending
+    page: '183'
+    points_to: '28.3'
+  decorates: null
+- at: '29.1'
+  to: '30.1'
+  asks: reading
+  accepts:
+  - reading: iv6 in eb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: by step
+    says: the B flat is an appoggiatura
+    page: '183'
+    points_to: '29.1'
+  - kind: cadential role
+    says: it stands where the final tonic is expected, as a deceptive cadence
+    page: '183'
+    points_to: '29.1'
+  decorates: null
+reconsiders: []
+quote: it has been led up to with every appearance of a conclusive ending to the entire prelude
+seen_before: false
+test_piece: true
+pattern: close-evaded-by-subdominant
+also_shows: []

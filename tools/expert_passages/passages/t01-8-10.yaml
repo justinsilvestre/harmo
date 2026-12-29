@@ -1,0 +1,67 @@
+id: t01-8-10
+source: Temperley 2001, The Cognition of Basic Musical Structures
+page: "218-219"
+example: "8.10"
+piece: Beethoven, Piano Sonata op. 13 (Pathétique), i
+bars: "134-136"
+score:
+  corpus: piano-sonatas-beethoven-ludwig-van-op013-pathetique-1
+bar_note: measures have the same numbers
+kinds:
+- enharmonic
+- change of key
+- chord named by its resolution
+account: The diminished seventh on the third beat of bar 135 first sounds like the one a bar earlier, a leading-tone
+  chord of G minor with E flat on top. Then the bass falls to B and makes a dominant seventh, and the same chord
+  is heard again as leading-tone chord of E minor, with D sharp on top.
+moments:
+- at: "134.1"
+  to: "135.3"
+  asks: key
+  accepts:
+  - reading: g
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: the author names G minor for the beginning of the chord on beat 3 of bar 135, and calls that parallel to
+    bar 134; that G minor holds through the bar before is inferred
+  reasons:
+  - kind: spelling
+    says: the diminished seventh is heard with E flat, which belongs to G minor
+    page: "219"
+    points_to: "134.1"
+  decorates: null
+- at: "135.3"
+  to: "135.3.5"
+  asks: reading
+  accepts:
+  - reading: viio42 in e
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: the bass falls to B and the chord becomes a dominant seventh on B, so its top note is D sharp
+    page: "219"
+    points_to: "135.3.5"
+  - kind: dominant of the new key
+    says: the B seventh chord makes E minor the more plausible key
+    page: "219"
+    points_to: "135.3.5"
+  decorates: null
+reconsiders:
+- at: "135.3"
+  first: viio43 in g
+  then: viio42 in e
+  once: "135.3.5"
+  because:
+    kind: resolution
+    says: the chord runs parallel to bar 134 until the bass moves down to B
+    page: "218"
+quote: the diminished seventh on the third beat of m. 135 is interpreted first as vii
+seen_before: true
+pattern: diminished-seventh-changes-key
+also_shows: []

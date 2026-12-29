@@ -1,0 +1,84 @@
+id: asc-31-27
+source: Aldwell, Schachter and Cadwallader 2019
+page: 594-595
+example: 31-27
+piece: Schubert, Winterreise, "Gute Nacht"
+bars: 71-75
+score:
+  corpus: openscore-liedercorpus-schubert-franz-winterreise-d-911-01-gute-nacht
+bar_note: null
+kinds:
+- main and decorating chords
+- altered chord
+- chord named by its resolution
+account: A chord that sounds like a dominant seventh in 4/2 position stands over the held tonic bass and returns
+  to the tonic, against what its sound makes one expect. It is an embellishment of the tonic with a common
+  tone. The passage varies an earlier one with a diatonic embellishment, and a passing E sharp, making for
+  a moment a common-tone diminished seventh, helps the resolution.
+moments:
+- at: '73.1'
+  to: 73.2.5
+  asks: reading
+  accepts:
+  - reading: I in D
+    stands: chosen
+  argued_against:
+  - V42/V in D
+  stated: words
+  sure: true
+  doubt: The authors call it an "apparent V42"; the full name V42/V and "neighbor" are inferred.
+  reasons:
+  - kind: like passage
+    says: a variation of an earlier passage that has a diatonic embellishment here
+    page: '595'
+    points_to: '9.1'
+  - kind: bass
+    says: it stands over a sustained tonic bass
+    page: '594'
+    points_to: '73.1'
+  - kind: unusual progression
+    says: it does not resolve as its sound makes one expect
+    page: '595'
+    points_to: '74.1'
+  decorates:
+    reading: I in D
+    how: neighbor
+- at: 73.2.5
+  to: '74.1'
+  asks: reading
+  accepts:
+  - reading: I in D
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: by step
+    says: E sharp is a passing tone that creates a fleeting common-tone diminished 4/2
+    page: '595'
+    points_to: 73.2.5
+  decorates:
+    reading: I in D
+    how: passing
+- at: '74.1'
+  to: '74.2'
+  asks: reading
+  accepts:
+  - reading: I in D
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: governed by logical voice leading, though unexpected
+    page: '595'
+    points_to: '74.1'
+  decorates: null
+reconsiders: []
+quote: this passage is a variation of an earlier one that uses a diatonic embellishment.
+seen_before: true
+pattern: embellishing-chord-with-common-tone
+also_shows: []

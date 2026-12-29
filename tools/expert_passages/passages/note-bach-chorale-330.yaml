@@ -1,0 +1,41 @@
+id: note-bach-chorale-330
+source: Dmitri Tymoczko, sources/When-in-Rome/Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/330/analysis.txt
+page: null
+example: null
+piece: Bach, Chorale 330 (Riemenschneider)
+bars: '3'
+score:
+  corpus: early-choral-bach-johann-sebastian-chorales-330
+bar_note: null
+kinds:
+- pedal
+- nonchord tones
+account: At the end of the bar the bass leaps to E and away, so E belongs to the chord. The D that sounds with it
+  goes up, so it is not the seventh of a chord on E; the analyst calls it a pedal note.
+moments:
+- at: 3.4.5
+  to: '4.1'
+  asks: reading
+  accepts:
+  - reading: IV6 in G
+    stands: chosen
+  argued_against:
+  - vi7 in G
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: the D goes up, as a chord seventh would not
+    page: null
+    points_to: '4.1'
+  - kind: bass
+    says: the bass leaps to E and leaps away, so E is a chord note
+    page: null
+    points_to: 3.4.5
+  decorates: null
+reconsiders: []
+quote: the upward resolving D suggests the chord is not a vi7
+seen_before: true
+pattern: seventh-that-does-not-resolve-is-none
+also_shows: []

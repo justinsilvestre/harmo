@@ -1,0 +1,75 @@
+id: kpa-19-11
+source: Kostka, Payne and Almén 2023
+page: '323'
+example: 19-11
+piece: Bach, Für Freuden, lasst uns springen
+bars: 1-5
+score:
+  corpus: textbooks-kostka-stefan-tonal-harmony-ex19-11
+bar_note: null
+kinds:
+- change of key
+- common chord
+account: One phrase ends in g and the next begins in Bb, with little done to bridge the gap, so this is a phrase
+  modulation. The first Bb chord could be called III in g, or the tenor D a common tone; neither is wrong, but neither
+  is how the passage is heard.
+moments:
+- at: '3.3'
+  to: '3.4'
+  asks: reading
+  accepts:
+  - reading: V in g
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: the numeral V is a label; the text calls it the V in g minor
+  reasons:
+  - kind: starts or ends the phrase
+    says: the phrase ends in g minor
+    page: '323'
+    points_to: '3.3'
+  decorates: null
+- at: '3.4'
+  to: '4.1'
+  asks: reading
+  accepts:
+  - reading: I in Bb
+    stands: chosen
+  - reading: III in g
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: starts or ends the phrase
+    says: a new phrase begins in Bb with little effort to bridge the gap
+    page: '323'
+    points_to: '3.4'
+  - kind: in both keys
+    says: it could be analyzed as III in g, or joined by the common tone D
+    page: '323'
+    points_to: '3.4'
+  decorates: null
+- at: '3.4'
+  to: '5.4'
+  asks: key
+  accepts:
+  - reading: Bb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: starts or ends the phrase
+    says: the second phrase begins in Bb major
+    page: '323'
+    points_to: '3.4'
+  decorates: null
+reconsiders: []
+quote: it more accurately reflects the way we hear this excerpt
+seen_before: true
+pattern: new-section-starts-in-new-key
+also_shows: []

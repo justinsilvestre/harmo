@@ -1,0 +1,78 @@
+id: cad-3-168
+source: 'Caplin 2024, Cadence: A Study of Closure in Tonal Music'
+page: '140'
+example: '3.168'
+piece: Beethoven, Piano Sonata in C, Op. 53, i
+bars: 59-74 (printed 65-74)
+score:
+  corpus: piano-sonatas-beethoven-ludwig-van-op053-1
+bar_note: null
+kinds:
+- bass and inversion
+- cadence
+- six-four
+account: The cadential six-four of bar 66 begins a long dominant whose bass climbs and then vanishes into a trill.
+  On the surface the last chord is an inverted dominant seventh, but the low B is still understood, so the dominant
+  stays in root position up to the cadence in bar 74. The author prints the cadential six-four as V with 6/4.
+moments:
+- at: '66.1'
+  to: '67.1'
+  asks: reading
+  accepts:
+  - reading: I64 in E
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: bass
+    says: it stands on the fifth degree
+    page: '140'
+    points_to: '66.1'
+  - kind: cadential role
+    says: it begins the dominant of the cadence
+    page: '140'
+    points_to: '66.1'
+  decorates: null
+- at: '72.1'
+  to: '74.1'
+  asks: reading
+  accepts:
+  - reading: V7 in E
+    stands: chosen
+  argued_against:
+  - V65 in E
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: implied note
+    says: the bass is left out but goes on in the ear
+    page: '140'
+    points_to: '72.1'
+  - kind: goal
+    says: what follows is plainly a closing section, so an abandoned cadence would make little sense
+    page: '140'
+    points_to: '74.1'
+  decorates: null
+- at: '74.1'
+  to: '74.3'
+  asks: reading
+  accepts:
+  - reading: I in E
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadence confirms
+    says: the cadence closes the theme
+    page: '140'
+    points_to: '74.1'
+  decorates: null
+quote: literally omitting the bass voice in measures 72–73, but still implying its presence in our aural imagination
+seen_before: true
+pattern: bass-note-goes-on-in-mind
+also_shows: []

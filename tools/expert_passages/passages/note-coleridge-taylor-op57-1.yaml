@@ -1,0 +1,38 @@
+id: note-coleridge-taylor-op57-1
+source: S. Reenan and M. Gotham, sources/When-in-Rome/Corpus/OpenScore-LiederCorpus/Coleridge-Taylor,_Samuel/6_Sorrow_Songs,_Op.57/1_Oh_what_comes_over_the_Sea/analysis.txt
+page: null
+example: null
+piece: Coleridge-Taylor, Oh what comes over the Sea, op. 57 no. 1
+bars: 5-6
+score:
+  corpus: openscore-liedercorpus-coleridge-taylor-samuel-6-sorrow-songs-op-57-1-oh-what-comes-over-the-sea
+bar_note: the bar has three dotted beats; the third starts at beat 4 in quarter notes
+kinds:
+- chord named by its resolution
+- enharmonic
+account: The chord on the last beat is written as a diminished seventh on G sharp. The analysts read it as one on
+  B, because it goes directly to a C major sixth chord.
+moments:
+- at: '5.4'
+  to: '6.1'
+  asks: reading
+  accepts:
+  - reading: viio43/VI in e
+    stands: chosen
+  argued_against:
+  - viio42/iv in e
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: it moves straight to a first-inversion chord of C
+    page: null
+    points_to: '6.1'
+  decorates: null
+reconsiders: []
+quote: I interpret the G#042 chord as Bo43 because it moves directly to a C6 chord.
+seen_before: true
+test_piece: true
+pattern: resolution-overrules-spelling
+also_shows: []

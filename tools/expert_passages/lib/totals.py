@@ -117,7 +117,10 @@ def _enough(passages, fewest):
 
 GROUPS = {
     "kind of passage": lambda passage: passage["kinds"],
-    "author": lambda passage: [passage["source"]],
+    "author": lambda passage: [
+        passage["source"] if passage["from"] == "print" else "analysts' notes in corpora"
+    ],
+    "pattern": lambda passage: [passage["pattern"]] if passage.get("pattern") else [],
     "part of the benchmark": lambda passage: [passage["part"]],
     "print or corpus notes": lambda passage: [passage["from"]],
     "seen before": lambda passage: [

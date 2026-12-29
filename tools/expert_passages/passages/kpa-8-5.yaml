@@ -1,0 +1,117 @@
+id: kpa-8-5
+source: Kostka, Payne and Almén 2023
+page: 116-117
+example: 8-5
+piece: Bach, Schmücke dich, o liebe Seele (chorale)
+bars: 1-3
+score:
+  corpus: early-choral-bach-johann-sebastian-chorales-022
+bar_note: The book prints the phrase in F major; the file is a tone lower, in E flat. The readings are written here
+  in the key of the file. Bar numbers agree.
+kinds:
+- main and decorating chords
+- bass and inversion
+account: Below the ordinary numerals a second line of numerals shows one tonic that lasts a bar and a half, up to
+  the V7 of the cadence. The V6 lets the bass go on by step and takes weight from a V–I that is inside the phrase;
+  the I6 brings variety and lets the bass imitate the soprano.
+moments:
+- at: '1.2'
+  to: '1.3'
+  asks: reading
+  accepts:
+  - reading: I in Eb
+    stands: chosen
+  - reading: V in Eb
+    stands: also possible
+  argued_against: []
+  stated: diagram
+  sure: true
+  doubt: null
+  reasons:
+  - kind: other
+    says: the tonic is prolonged through the first bar and a half
+    page: '116'
+    points_to: '1.2'
+  decorates:
+    reading: I in Eb
+    how: prolonging
+- at: '1.3'
+  to: '1.4'
+  asks: reading
+  accepts:
+  - reading: I in Eb
+    stands: chosen
+  - reading: vi in Eb
+    stands: also possible
+  argued_against: []
+  stated: diagram
+  sure: true
+  doubt: null
+  reasons:
+  - kind: other
+    says: the tonic is prolonged through the first bar and a half
+    page: '116'
+    points_to: '1.3'
+  decorates:
+    reading: I in Eb
+    how: prolonging
+- at: '1.4'
+  to: '2.1'
+  asks: reading
+  accepts:
+  - reading: I in Eb
+    stands: chosen
+  - reading: V6 in Eb
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: bass
+    says: the first inversion keeps the bass moving by step and weakens this V–I inside the phrase
+    page: '116'
+    points_to: '1.4'
+  decorates:
+    reading: I in Eb
+    how: prolonging
+- at: '2.2'
+  to: '2.3'
+  asks: reading
+  accepts:
+  - reading: I6 in Eb
+    stands: chosen
+  - reading: I in Eb
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: bass
+    says: the third in the bass gives variety and lets the bass imitate the soprano of the beat before
+    page: '116'
+    points_to: '2.2'
+  decorates: null
+- at: '2.3'
+  to: '3.1'
+  asks: reading
+  accepts:
+  - reading: V7 in Eb
+    stands: chosen
+  argued_against: []
+  stated: diagram
+  sure: true
+  doubt: null
+  reasons:
+  - kind: other
+    says: the second line of numerals prolongs the tonic only up to this chord
+    page: '116'
+    points_to: '2.3'
+  decorates: null
+reconsiders: []
+quote: the V6 allows the stepwise motion of the bass line to continue and also lessens the effect of this interior
+  V–I progression
+seen_before: true
+pattern: weak-dominants-prolong-tonic
+also_shows: []

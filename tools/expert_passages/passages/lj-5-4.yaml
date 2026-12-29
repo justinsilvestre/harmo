@@ -1,0 +1,109 @@
+id: lj-5-4
+source: Lerdahl and Jackendoff 1983, A Generative Theory of Tonal Music
+page: 107-109, 142, 161-162
+example: 5.4, 6.24, 7.17
+piece: Bach, chorale O Haupt voll Blut und Wunden (St. Matthew Passion)
+bars: 1-2, 11
+score:
+  corpus: early-choral-bach-johann-sebastian-chorales-080
+bar_note: bars 1-2 have the same numbers; with the repeat written out as in the book's analysis, bar 11 is
+  measure 8 of the file
+kinds:
+- main and decorating chords
+- nonchord tones
+account: 'Three strong beats of the first phrase hold chords that catch the ear but only lean on what follows:
+  the subdominant on the first beat resolves into the tonic six-chord like an appoggiatura, and so do the chords
+  on the third beat and on the next downbeat into dominants. In bar 11 the working harmony of the third beat,
+  E minor in root position, never sounds complete, because the alto suspension resolves only after the bass
+  has moved.'
+moments:
+- at: '1.1'
+  to: '1.2'
+  asks: reading
+  accepts:
+  - reading: I6 in D
+    stands: chosen
+  - reading: IV in D
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: by step
+    says: leading of the voices favors the tonic six-chord on the second beat
+    page: '161'
+    points_to: '1.2'
+  - kind: emphasis
+    says: the chord stands out by its height and its place in the bar, but that is not structural weight
+    page: '108'
+    points_to: '1.1'
+  decorates:
+    reading: I6 in D
+    how: appoggiatura
+- at: '1.3'
+  to: 1.3.5
+  asks: reading
+  accepts:
+  - reading: V65 in D
+    stands: chosen
+  - reading: IV6 in D
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: by step
+    says: leading of the voices favors the dominant on the second half of the beat
+    page: '162'
+    points_to: 1.3.5
+  decorates:
+    reading: V65 in D
+    how: appoggiatura
+- at: '2.1'
+  to: '2.2'
+  asks: reading
+  accepts:
+  - reading: V in D
+    stands: chosen
+  - reading: ii65 in D
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: the dominant on the second beat is more stable and nearer to the tonic
+    page: '162'
+    points_to: '2.2'
+  decorates:
+    reading: V in D
+    how: appoggiatura
+- at: '8.3'
+  to: '8.4'
+  asks: chord
+  accepts:
+  - reading: E min / E
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: implied note
+    says: the alto holds F sharp and reaches E only when the bass has gone on, so the chord is understood though
+      never present
+    page: '142'
+    points_to: '8.3'
+  - kind: like passage
+    says: the chord is parallel to the cadence chords of the other phrases
+    page: '142'
+    points_to: '8.3'
+  decorates: null
+reconsiders: []
+quote: the suspension in the alto resolves only after the bass has changed
+seen_before: true
+pattern: leaning-chord
+also_shows: ['resolution-comes-after-chord-has-gone']

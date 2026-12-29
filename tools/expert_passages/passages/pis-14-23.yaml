@@ -1,0 +1,106 @@
+id: pis-14-23
+source: Piston 1987, Harmony, 5th ed. (DeVoto)
+page: '239'
+example: 14-23
+piece: Schubert, Symphony no. 8 (Unfinished), ii
+bars: 20 bars
+score:
+  file: pis-14-23.musicxml
+bar_note: only the fragment the book prints; a piano reduction as in the book
+kinds:
+- change of key
+- enharmonic
+- unaccompanied melody
+account: The unaccompanied C is an ambiguous pivot tone, because it is no part of the E major tonic just heard.
+  For a moment it may be heard as B sharp, the leading tone to the sixth degree, and not as the lowered sixth degree,
+  which would mean imagining E minor. As the third of A flat major it makes the sudden change of key possible. Later
+  C flat, the lowered third of A flat, is in the same way the fifth of E major.
+moments:
+- at: '7.1'
+  to: '8.1'
+  asks: reading
+  accepts:
+  - reading: V/vi in E
+    stands: chosen
+  - reading: V in E
+    stands: also possible
+  argued_against:
+  - VI in e
+  stated: words
+  sure: false
+  doubt: both numerals are printed with question marks; the text speaks of the tone and names no chord. The second
+    is printed V, though the text would lead one to expect VI. VI in e stands for the lowered sixth degree, which
+    the author sets against B sharp
+  reasons:
+  - kind: spelling
+    says: the tone may be heard as B sharp, leading tone to the sixth degree
+    page: '239'
+    points_to: '7.1'
+  - kind: implied note
+    says: the lowered sixth degree would require imagining a change to E minor
+    page: '239'
+    points_to: '7.1'
+  decorates: null
+- at: '8.1'
+  to: '9.1'
+  asks: reading
+  accepts:
+  - reading: I in Ab
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: other
+    says: the held C is the third of the A flat triad
+    page: '239'
+    points_to: '8.1'
+  decorates: null
+- at: '17.1'
+  to: '18.1'
+  asks: reading
+  accepts:
+  - reading: V/iii in Ab
+    stands: chosen
+  - reading: iii in Ab
+    stands: also possible
+  argued_against: []
+  stated: label
+  sure: false
+  doubt: both numerals are printed with question marks under a single tone; the text names no chord
+  reasons:
+  - kind: other
+    says: C flat is the third of A flat major turned to minor, and enharmonically the fifth of E major
+    page: '239'
+    points_to: '17.1'
+  decorates: null
+- at: '18.1'
+  to: '19.1'
+  asks: reading
+  accepts:
+  - reading: I in E
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: spelling
+    says: C flat, the lowered third of A flat, is enharmonically the fifth of E
+    page: '239'
+    points_to: '17.1'
+  decorates: null
+reconsiders:
+- at: '7.1'
+  first: V/vi in E
+  then: I in Ab
+  once: '8.1'
+  because:
+    kind: other
+    says: the C turns out to be the third of the A flat major triad
+    page: '239'
+quote: it might even be momentarily perceived as B♯, the leading tone to the major sixth degree
+seen_before: false
+pattern: foreign-single-note-as-ambiguous-link
+also_shows: []

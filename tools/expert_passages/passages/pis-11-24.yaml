@@ -1,0 +1,61 @@
+id: pis-11-24
+source: Piston 1987, Harmony, 5th ed. (DeVoto)
+page: '182'
+example: 11-24
+piece: Beethoven, Piano Sonata op. 101, i
+bars: two bars
+score:
+  corpus: piano-sonatas-beethoven-ludwig-van-op101-1
+bar_note: the two bars printed are measures 5 and 6 of the file
+kinds:
+- main and decorating chords
+- cadence
+account: Between the V and the VI of a deceptive cadence, the dominant of the sixth degree is used as a passing
+  chord. It changes neither the main outline of the cadence nor the key.
+moments:
+- at: '6.2'
+  to: 6.2.5
+  asks: reading
+  accepts:
+  - reading: V in A
+    stands: chosen
+  - reading: viio7/vi in A
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: the author calls it a passing chord between V and VI; that V is the chord it decorates is inferred, its
+    label stands in brackets
+  reasons:
+  - kind: cadential role
+    says: the main outline of the cadence stays V-VI
+    page: '182'
+    points_to: 6.2.5
+  - kind: by step
+    says: it is a passing chord between V and VI
+    page: '182'
+    points_to: '6.2'
+  decorates:
+    reading: V in A
+    how: passing
+- at: 6.2.5
+  to: '7.1'
+  asks: reading
+  accepts:
+  - reading: vi in A
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: VI ends the deceptive cadence, and the key does not change
+    page: '182'
+    points_to: 6.2.5
+  decorates: null
+reconsiders: []
+quote: This does not change the main outline of the cadence or the tonality.
+seen_before: true
+pattern: applied-chord-inside-deceptive-progression
+also_shows: []

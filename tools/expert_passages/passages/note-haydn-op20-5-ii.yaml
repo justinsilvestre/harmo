@@ -1,0 +1,52 @@
+id: note-haydn-op20-5-ii
+source: Néstor Nápoles López, sources/AugmentedNet/rawdata/haydn_op20_harm/op20/5/ii/op20n5-02.hrm
+page: null
+example: null
+piece: Haydn, String Quartet op. 20 no. 5, ii
+bars: '23'
+score:
+  corpus: quartets-haydn-franz-joseph-op20-no5-2
+bar_note: null
+kinds:
+- incomplete or broken chord
+- unaccompanied melody
+account: The first violin has C alone on the downbeat, and the other parts complete the tonic chord only on the second beat.
+  The tempo is slow enough to feel a dominant on that first beat.
+moments:
+- at: '23.1'
+  to: '23.2'
+  asks: reading
+  accepts:
+  - reading: V in f
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: tempo
+    says: it is slow enough to feel a dominant there
+    page: null
+    points_to: '23.1'
+  decorates: null
+- at: '23.2'
+  to: '24.1'
+  asks: reading
+  accepts:
+  - reading: i in f
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: notes make the chord
+    says: the tonic harmony is completed only here
+    page: null
+    points_to: '23.2'
+  decorates: null
+reconsiders: []
+quote: Tempo is slow enough to feel the dominant before completing the tonic harmony
+seen_before: true
+pattern: slow-upbeat-is-dominant
+also_shows: []

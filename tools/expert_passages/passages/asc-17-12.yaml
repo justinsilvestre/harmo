@@ -1,0 +1,71 @@
+id: asc-17-12
+source: Aldwell, Schachter and Cadwallader 2019
+page: '291'
+example: 17-12
+piece: Mozart, Piano Sonata K. 311, II
+bars: 1-2
+score:
+  corpus: piano-sonatas-mozart-wolfgang-amadeus-k311-2
+bar_note: null
+kinds:
+- main and decorating chords
+account: The G chord on the last eighth of bar 1 stands over a passing tone in the bass between V6 and V43. Such
+  chords in root position pass easily when the motion is inside a seventh chord, here V7.
+moments:
+- at: '1.2'
+  to: 1.2.5
+  asks: reading
+  accepts:
+  - reading: V6 in G
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: same chord on both sides
+    says: V is expanded from here to the V43
+    page: '291'
+    points_to: '2.1'
+  decorates: null
+- at: 1.2.5
+  to: '2.1'
+  asks: reading
+  accepts:
+  - reading: V in G
+    stands: chosen
+  - reading: I in G
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: by step
+    says: the bass G passes from F sharp to A, between V6 and V43
+    page: '291'
+    points_to: 1.2.5
+  decorates:
+    reading: V in G
+    how: passing
+- at: '2.1'
+  to: 2.1.5
+  asks: reading
+  accepts:
+  - reading: V43 in G
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: same chord on both sides
+    says: end of the passing motion within V7
+    page: '291'
+    points_to: '1.2'
+  decorates: null
+reconsiders: []
+quote: Another possibility is between V6 and V43 as in Example 17-12
+seen_before: true
+pattern: passing-chord-inside-one-chord
+also_shows: []

@@ -1,0 +1,137 @@
+id: asc-27-7
+source: Aldwell, Schachter and Cadwallader 2019
+page: '490'
+example: 27-7
+piece: Mozart, Trio for clarinet, viola and piano K. 498, i
+bars: 16-27
+score:
+  file: asc-27-7.musicxml
+bar_note: file measures carry the book's bar numbers (16-27); only the printed excerpt; the piece starts
+  earlier
+kinds:
+- change of key
+- common chord
+- tonicization or modulation
+account: 'E flat major gives way for some three bars to C minor, which seems to be a newly established
+  key. It turns out to be a transient modulation: its tonic becomes the common chord, ii of B flat, in
+  the larger modulation from I to V. The progression to vi heard twice in bars 16-19 foreshadows the C
+  minor passage.'
+moments:
+- at: '16.1'
+  to: 16.3.5
+  asks: reading
+  accepts:
+  - reading: I in Eb
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: key held so far
+    says: main tonic
+    page: '490'
+    points_to: '16.1'
+  decorates: null
+- at: 16.3.5
+  to: '17.1'
+  asks: reading
+  accepts:
+  - reading: V65/vi in Eb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: goes to vi; stated twice before C minor itself is tonicized
+    page: '490'
+    points_to: '17.1'
+  decorates: null
+- at: '21.1'
+  to: 21.3.5
+  asks: reading
+  accepts:
+  - reading: i in c
+    stands: equal
+  - reading: vi in Eb
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: lasts
+    says: C minor persists for some three bars
+    page: '490'
+    points_to: '21.1'
+  - kind: like passage
+    says: the V65-vi of bars 16-19 has prepared it
+    page: '490'
+    points_to: 16.3.5
+  decorates: null
+- at: '23.1'
+  to: '24.1'
+  asks: reading
+  accepts:
+  - reading: ii in Bb
+    stands: equal
+  - reading: i in c
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: in both keys
+    says: the C minor tonic becomes a kind of pivot in the larger modulation from I to V
+    page: '490'
+    points_to: '23.1'
+  decorates: null
+- at: 24.2.5
+  to: '25.1'
+  asks: reading
+  accepts:
+  - reading: V7 in Bb
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: dominant of the new key
+    says: leads to the more important goal, B flat
+    page: '490'
+    points_to: '25.1'
+  decorates: null
+- at: '25.1'
+  to: 25.2.5
+  asks: reading
+  accepts:
+  - reading: I in Bb
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: goal
+    says: the stable key that the passing modulation leads to
+    page: '490'
+    points_to: '25.1'
+  decorates: null
+reconsiders:
+- at: '21.1'
+  first: i in c
+  then: ii in Bb
+  once: 24.2.5
+  because:
+    kind: goal
+    says: what seems a newly established key turns out to be the springboard for B flat
+    page: '490'
+quote: what seems to be a newly established key area turns out to be the springboard for a more important
+  goal.
+seen_before: true
+pattern: passing-keys-as-stages
+also_shows: ['common-chord-before-first-signal']

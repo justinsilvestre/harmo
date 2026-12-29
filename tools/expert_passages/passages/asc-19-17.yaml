@@ -1,0 +1,58 @@
+id: asc-19-17
+source: Aldwell, Schachter and Cadwallader 2019
+page: 335-336
+example: 19-17
+piece: Haydn, Symphony no. 101, iv
+bars: 1-8
+score:
+  file: asc-19-17.musicxml
+bar_note: The file holds the bars printed in the book, numbered as there. It follows the reduction for piano printed
+  there.
+kinds:
+- cadence
+- main and decorating chords
+account: In bar 7 the top voice repeats the melody of bar 3. That puts F sharp, a sixth, over the last bass note A
+  where a fifth would be expected. The chord still makes the effect of V going to I and is no iii6.
+moments:
+- at: '7.1'
+  to: '8.1'
+  asks: reading
+  accepts:
+  - reading: V in D
+    stands: chosen
+  argued_against: []
+  stated: diagram
+  sure: true
+  doubt: A brace marks all of bar 7 as V. No key is printed; it follows from the numerals over these notes.
+  reasons: []
+  decorates: null
+- at: '7.4'
+  to: '8.1'
+  asks: reading
+  accepts:
+  - reading: V in D
+    stands: chosen
+  argued_against:
+  - iii6 in D
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: it does not disturb the impression of a V-I cadence
+    page: '335'
+    points_to: '8.1'
+  - kind: like passage
+    says: the sixth is there so that the top voice can repeat that of bar 3
+    page: '335'
+    points_to: '3.4'
+  - kind: other
+    says: a sixth above the bass can stand for the fifth of the dominant
+    page: '335'
+    points_to: '7.4'
+  decorates: null
+reconsiders: []
+quote: The 6th above the bass makes this repetition possible without contradicting the impression of a V-I cadence
+seen_before: true
+pattern: sixth-in-dominant-at-cadence
+also_shows: []

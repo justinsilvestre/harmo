@@ -1,0 +1,37 @@
+id: note-beethoven-op31-3
+source: Dmitri Tymoczko (by the name of the file; the file names no analyst), sources/When-in-Rome/Corpus/Piano_Sonatas/Beethoven,_Ludwig_van/Op031_No3/1/analysis_DT.txt
+page: null
+example: null
+piece: Beethoven, Piano Sonata op. 31 no. 3, i
+bars: '242'
+score:
+  corpus: piano-sonatas-beethoven-ludwig-van-op031-no3-1
+bar_note: null
+kinds:
+- enharmonic
+- altered chord
+account: Here the diminished seventh is spelled as a common-tone chord. The analyst keeps to the applied leading-tone
+  chord of the dominant that has been heard in this place throughout the piece.
+moments:
+- at: '242.3'
+  to: '243.1'
+  asks: reading
+  accepts:
+  - reading: viio7/V in Eb
+    stands: chosen
+  argued_against:
+  - cto7 in Eb
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: like passage
+    says: the same chord has been heard so throughout the piece
+    page: null
+    points_to: '4.1'
+  decorates: null
+reconsiders: []
+quote: viio7/V is spelled as a cto7 in m242, but am going with the chord we've heard throughout the piece
+seen_before: true
+pattern: like-passage-decides
+also_shows: []

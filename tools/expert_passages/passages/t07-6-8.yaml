@@ -1,0 +1,73 @@
+id: t07-6-8
+source: Temperley 2007, Music and Probability
+page: "95-96"
+example: "6.8"
+piece: Beethoven, Piano Sonata op. 53 (Waldstein), i
+bars: "1-8"
+score:
+  corpus: piano-sonatas-beethoven-ludwig-van-op053-1
+bar_note: measures have the same numbers
+kinds:
+- opening key
+- sequence
+- tonicization or modulation
+account: Bars 5-7 repeat bars 1-3 a step lower. The first bars are in C, perhaps turning to G at the end. By the
+  pattern the repeat should be in B flat, but it sounds much more like F, because in a piece in C the key of F is
+  a much more fitting one to touch on.
+moments:
+- at: "1.1"
+  to: "3.1"
+  asks: key
+  accepts:
+  - reading: C
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: starts or ends the phrase
+    says: the phrase sounds in C major
+    page: "95"
+    points_to: "1.1"
+  decorates: null
+- at: "3.1"
+  to: "5.1"
+  asks: key
+  accepts:
+  - reading: C
+    stands: chosen
+  - reading: G
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: goal
+    says: G is perhaps touched on as a key at the end of the phrase
+    page: "95"
+    points_to: "3.1"
+  decorates: null
+- at: "5.1"
+  to: "8.1"
+  asks: key
+  accepts:
+  - reading: F
+    stands: chosen
+  argued_against:
+  - Bb
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: fits one key better
+    says: in the larger surroundings of C major, F is a much more fitting key than B flat
+    page: "95"
+    points_to: "5.1"
+  decorates: null
+reconsiders: []
+quote: F major seems a much more appropriate key to tonicize than Bb
+seen_before: true
+pattern: nearest-key-wins
+also_shows: []

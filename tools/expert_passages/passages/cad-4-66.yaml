@@ -1,0 +1,123 @@
+id: cad-4-66
+source: 'Caplin 2024, Cadence: A Study of Closure in Tonal Music'
+page: 199-202
+example: '4.66'
+piece: Mozart, Piano Sonata in F, K. 332, i
+bars: 121-134
+score:
+  corpus: piano-sonatas-mozart-wolfgang-amadeus-k332-1
+bar_note: null
+kinds:
+- change of key
+- cadence
+- main and decorating chords
+account: The development closes with a half cadence in D minor. Lowering C-sharp to C-natural gives a plain
+  III of F, and the bass steps down into the dominant seventh of F, first inverted. A wider hearing takes the
+  chord of bar 127 as passing between two dominants that belong together; the author offers this as an enrichment
+  and not a replacement.
+moments:
+- at: '122.1'
+  to: '123.1'
+  asks: reading
+  accepts:
+  - reading: It6 in d
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: it leads to the dominant of the half cadence
+    page: '200'
+    points_to: '122.1'
+  decorates: null
+- at: '123.1'
+  to: '127.1'
+  asks: reading
+  accepts:
+  - reading: V in d
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadence confirms
+    says: a half cadence confirms D minor
+    page: '199'
+    points_to: '123.1'
+  decorates: null
+- at: '127.1'
+  to: '129.1'
+  asks: reading
+  accepts:
+  - reading: iii in F
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: In the wider hearing, offered as an enrichment, the chord passes between V of D minor and V7 of F.
+  reasons:
+  - kind: notes of the scale
+    says: the leading tone C-sharp is made natural, which gives a diatonic chord of F
+    page: '199'
+    points_to: '127.1'
+  - kind: by step
+    says: in a wider hearing it is a passing chord between two related dominants
+    page: '202'
+    points_to: '127.1'
+  decorates: null
+- at: '129.1'
+  to: '131.1'
+  asks: reading
+  accepts:
+  - reading: V43 in F
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: dominant of the new key
+    says: the bass steps down to the home dominant
+    page: '199'
+    points_to: '129.1'
+  decorates: null
+- at: '131.1'
+  to: '133.1'
+  asks: reading
+  accepts:
+  - reading: V7 in F
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: dominant of the new key
+    says: the inverted seventh chord moves to root position to prepare the return
+    page: '199'
+    points_to: '131.1'
+  decorates: null
+- at: '133.1'
+  to: '134.1'
+  asks: reading
+  accepts:
+  - reading: I in F
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: starts or ends the phrase
+    says: the recapitulation begins
+    page: '199'
+    points_to: '133.1'
+  decorates: null
+quote: The leading tone of the dominant (C♯) is naturalized in measure 127 to render a diatonic III of the
+  home key, F major
+seen_before: true
+pattern: new-dominant-without-hinge
+also_shows: ['passing-chord-between-different-chords']

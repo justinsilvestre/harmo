@@ -1,0 +1,83 @@
+id: kpa-19-5
+source: Kostka, Payne and Almén 2023
+page: '317'
+example: 19-5
+piece: Mozart, Fantasia, K. 475
+bars: 24-27
+score:
+  corpus: textbooks-kostka-stefan-tonal-harmony-ex19-5
+bar_note: bar 24 of the book is measure 1 of the file
+kinds:
+- change of key
+- unaccompanied melody
+- common chord
+account: The hinge between b minor and D major is not a chord but a single note, F#, left alone so that the listener
+  clearly notices the change. It is the fifth degree of b and the third of D.
+moments:
+- at: '1.1'
+  to: '1.2'
+  asks: reading
+  accepts:
+  - reading: V in b
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons: []
+  decorates: null
+- at: '2.4'
+  to: '3.1'
+  asks: key
+  accepts:
+  - reading: b
+    stands: equal
+  - reading: D
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: in both keys
+    says: the isolated F# joins the two keys, as fifth degree of one and third of the other
+    page: '317'
+    points_to: '2.4'
+  - kind: emphasis
+    says: the common tone is isolated, so the change is clearly announced
+    page: '317'
+    points_to: '2.4'
+  decorates: null
+- at: '3.1'
+  to: '3.3'
+  asks: reading
+  accepts:
+  - reading: I in D
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons: []
+  decorates: null
+- at: '3.1'
+  to: '4.4'
+  asks: key
+  accepts:
+  - reading: D
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: in both keys
+    says: the common tone F# leads into D major
+    page: '317'
+    points_to: '2.4'
+  decorates: null
+reconsiders: []
+quote: where the note F♯ joins the keys of b minor and D major.
+seen_before: true
+pattern: single-note-links-two-keys
+also_shows: []

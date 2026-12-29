@@ -1,0 +1,59 @@
+id: note-haydn-op20-1-iv
+source: Néstor Nápoles López, sources/AugmentedNet/rawdata/haydn_op20_harm/op20/1/iv/op20n1-04.hrm
+page: null
+example: null
+piece: Haydn, String Quartet op. 20 no. 1, iv
+bars: 90-92
+score:
+  corpus: quartets-haydn-franz-joseph-op20-no1-4
+bar_note: null
+kinds:
+- enharmonic
+- altered chord
+account: With E flat in the bass the chord of bar 90 cannot be the diminished seventh of the dominant; it is spelled
+  as an augmented sixth, and the analyst speaks of Haydn teasing the direction of the harmony. In bar 92 the same
+  sounds are respelled and become a dominant seventh.
+moments:
+- at: '90.2'
+  to: '91.1'
+  asks: reading
+  accepts:
+  - reading: Ger65/V in c
+    stands: chosen
+  argued_against:
+  - viio65/V in c
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: bass
+    says: E flat in the bass rules out the diminished seventh
+    page: null
+    points_to: '90.2'
+  - kind: spelling
+    says: it is spelled as an augmented sixth
+    page: null
+    points_to: 90.1.5
+  decorates: null
+- at: '92.2'
+  to: null
+  asks: reading
+  accepts:
+  - reading: V7/VI in c
+    stands: chosen
+  argued_against:
+  - Ger65/V in c
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: spelling
+    says: the same sounds are now written with D flat, as a dominant seventh on E flat
+    page: null
+    points_to: 92.1.5
+  decorates: null
+reconsiders: []
+quote: The Eb bass makes it impossible to interpret as viioD7b/V
+seen_before: true
+pattern: spelling-tells-altered-chord
+also_shows: ['augmented-sixth-turns-dominant']

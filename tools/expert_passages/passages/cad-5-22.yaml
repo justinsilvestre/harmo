@@ -1,0 +1,144 @@
+id: cad-5-22
+source: 'Caplin 2024, Cadence: A Study of Closure in Tonal Music'
+page: 239-240
+example: '5.22'
+piece: Beethoven, Piano Sonata in E, Op. 109, ii
+bars: 48-58
+score:
+  file: cad-5-22.musicxml
+bar_note: the file holds only the bars that the book prints; bar numbers are the same
+kinds:
+- enharmonic
+- tonicization or modulation
+- chord named by its resolution
+account: The Neapolitan of B minor gets its own dominant and rocks with it as if C were the key. Then the dominant
+  seventh of C is heard anew as an augmented sixth and pulls the music back to B minor, the true key. The author
+  prints the cadential six-four as V with 6/4.
+moments:
+- at: 48.2.5
+  to: '49.1'
+  asks: reading
+  accepts:
+  - reading: viio42/bII in b
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: a diminished seventh that stands for the dominant of the Neapolitan and falls back to it
+    page: '239'
+    points_to: '49.1'
+  decorates: null
+- at: '49.1'
+  to: 50.2.5
+  asks: reading
+  accepts:
+  - reading: V7/bII in b
+    stands: chosen
+  - reading: V7 in C
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: V7 in C is the first impression that the author describes, not a second analysis
+  reasons:
+  - kind: emphasis
+    says: the stress on this dominant makes it seem as if the key were C
+    page: '239'
+    points_to: '49.1'
+  decorates: null
+- at: '52.1'
+  to: '53.1'
+  asks: reading
+  accepts:
+  - reading: bII6 in b
+    stands: chosen
+  - reading: I6 in C
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: C major is described as a feigned tonic, not as a second analysis
+  reasons:
+  - kind: key held so far
+    says: the rocking is like one on a tonic, but B minor is the true key
+    page: '239'
+    points_to: '52.1'
+  decorates: null
+- at: '55.1'
+  to: '56.1'
+  asks: reading
+  accepts:
+  - reading: Ger65 in b
+    stands: equal
+  - reading: V42/bII in b
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: the author says German augmented sixth without an inversion; the lowest note is F, that is E sharp
+  reasons:
+  - kind: resolution
+    says: the chord goes to the dominant of B minor
+    page: '239'
+    points_to: '56.1'
+  - kind: like passage
+    says: it is the same dominant seventh of C as before
+    page: '239'
+    points_to: '53.1'
+  - kind: emphasis
+    says: the crescendo pulls the music out of its dream-like C major into B minor
+    page: '239'
+    points_to: '55.1'
+  decorates: null
+- at: '56.1'
+  to: 56.2.5
+  asks: reading
+  accepts:
+  - reading: i64 in b
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: the dominant of the cadence begins
+    page: '240'
+    points_to: '56.1'
+  decorates: null
+- at: 56.2.5
+  to: '57.1'
+  asks: reading
+  accepts:
+  - reading: V7 in b
+    stands: chosen
+  - reading: V in b
+    stands: also possible
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: the label puts the 7 here, but the seventh itself sounds only from bar 58; the text says only that the
+    dominant follows in bar 56
+  reasons:
+  - kind: length
+    says: the dominant is held for nine more bars
+    page: '239'
+    points_to: '57.1'
+  decorates: null
+reconsiders:
+- at: '55.1'
+  first: V42/bII in b
+  then: Ger65 in b
+  once: '56.1'
+  because:
+    kind: resolution
+    says: reinterpreted enharmonically, it prepares the dominant of B minor
+    page: '239'
+    points_to: '56.1'
+quote: C major feigns being the tonic of the theme
+seen_before: true
+pattern: dominant-seventh-turns-augmented-sixth
+also_shows: ['neapolitan-as-brief-key']

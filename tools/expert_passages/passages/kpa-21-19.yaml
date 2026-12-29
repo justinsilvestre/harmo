@@ -1,0 +1,92 @@
+id: kpa-21-19
+source: Kostka, Payne and Almén 2023
+page: 371-372, 389
+example: 21-19
+piece: Beethoven, Horn Sonata, op. 17, ii
+bars: 1-8
+score:
+  file: kpa-21-19.musicxml
+bar_note: upbeat before measure 1; the horn is written at sounding pitch; bar 8 is printed only to its first eighth
+kinds:
+- change of key
+- common chord
+- change of mode
+account: In bar 5 an f minor chord links f and Eb. The half-diminished seventh on F right after it announces the
+  new key, because it is very unlikely in f. Earlier, the augmented sixth of bar 3 is only a neighbor chord between
+  two dominants.
+moments:
+- at: '3.1'
+  to: '4.1'
+  asks: reading
+  accepts:
+  - reading: V in f
+    stands: chosen
+  - reading: Ger65 in f
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: same chord on both sides
+    says: 'V, augmented sixth, V: a neighbor chord, weaker than one that prepares a dominant'
+    page: '389'
+    points_to: '2.1'
+  decorates:
+    reading: V in f
+    how: neighbor
+- at: '5.1'
+  to: '5.2'
+  asks: reading
+  accepts:
+  - reading: i in f
+    stands: equal
+  - reading: ii in Eb
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: in both keys
+    says: the f minor chord links the two keys
+    page: '371'
+    points_to: '5.1'
+  decorates: null
+- at: '5.2'
+  to: '6.1'
+  asks: reading
+  accepts:
+  - reading: iiø42 in Eb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: unusual progression
+    says: a half-diminished seventh on F is very unlikely in f
+    page: '371'
+    points_to: '5.2'
+  decorates: null
+- at: '5.2'
+  to: 8.1.5
+  asks: key
+  accepts:
+  - reading: Eb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: fits one key better
+    says: the chord borrowed from the minor mode of Eb tells the listener that the key changes
+    page: '371'
+    points_to: '5.2'
+  decorates: null
+reconsiders: []
+quote: this chord is a very unlikely one in the key of f.
+seen_before: true
+pattern: common-chord-before-first-signal
+also_shows: ['neighbor-chord-returning']

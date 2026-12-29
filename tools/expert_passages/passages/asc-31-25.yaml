@@ -1,0 +1,61 @@
+id: asc-31-25
+source: Aldwell, Schachter and Cadwallader 2019
+page: '594'
+example: 31-25
+piece: Schubert, Schwanengesang, "Am Meer"
+bars: 1-2
+score:
+  corpus: openscore-liedercorpus-schubert-franz-schwanengesang-d-957-12-am-meer
+bar_note: null
+kinds:
+- main and decorating chords
+- altered chord
+- opening key
+account: The song opens with an augmented sixth chord over the tonic note. The augmented sixth opens to an
+  octave as usual, but on the fifth of the tonic chord and not on the root of V, so the chord only embellishes
+  the tonic, with which it shares a tone.
+moments:
+- at: '1.1'
+  to: '1.3'
+  asks: reading
+  accepts:
+  - reading: I in C
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: The authors name the decorating chord only "common-tone augmented sixth", which has no numeral; "neighbor"
+    is inferred.
+  reasons:
+  - kind: resolution
+    says: the augmented sixth goes to the fifth of the tonic, not to the root of V
+    page: '594'
+    points_to: '1.3'
+  - kind: bass
+    says: the tonic note is common to both chords
+    page: '594'
+    points_to: '1.1'
+  decorates:
+    reading: I in C
+    how: neighbor
+- at: '1.3'
+  to: '2.1'
+  asks: reading
+  accepts:
+  - reading: I in C
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: the augmented sixth opens to an octave on the fifth of the tonic chord
+    page: '594'
+    points_to: '1.1'
+  decorates: null
+reconsiders: []
+quote: its resolution is to the 5th of the tonic harmony rather than to the root of V.
+seen_before: true
+pattern: embellishing-chord-with-common-tone
+also_shows: []

@@ -1,0 +1,66 @@
+id: cad-7-77b
+source: 'Caplin 2024, Cadence: A Study of Closure in Tonal Music'
+page: 425-426
+example: 7.77b
+piece: Scarlatti, Keyboard Sonata in A, K. 26
+bars: 104-109
+score:
+  file: cad-7-77b.musicxml
+bar_note: the file holds only what the book prints; measure 1 is bar 104; the book prints 104-148, the file stops where the
+  held dominant ends
+kinds:
+- pedal
+- main and decorating chords
+account: The theme starts with a two-bar idea that sounds three times. Its chords go from dominant to tonic and back over
+  a held dominant. The author hears a tonic prolongation on the spot, as such an opening needs, though of a weak kind, since
+  it stands on a dominant pedal, and refers to the like place in Beethoven, Op. 2 no. 1.
+moments:
+- at: '2.1'
+  to: '4.1'
+  asks: reading
+  accepts:
+  - reading: I in A
+    stands: equal
+  - reading: V in A
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: the chords are given by numerals only; the text speaks of the opening as a whole
+  reasons:
+  - kind: pedal
+    says: the whole opening stands on a held dominant
+    page: '425'
+    points_to: '2.2'
+  - kind: like passage
+    says: 'it is the same kind of opening as in Beethoven, Op. 2 no. 1: a tonic prolonged locally over a dominant pedal'
+    page: '425'
+    points_to: '2.1'
+  decorates: null
+- at: '6.1'
+  to: end
+  asks: reading
+  accepts:
+  - reading: I in A
+    stands: equal
+  - reading: V in A
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: the chords are given by numerals only; the text speaks of the opening as a whole
+  reasons:
+  - kind: pedal
+    says: the whole opening stands on a held dominant
+    page: '425'
+    points_to: '2.2'
+  - kind: like passage
+    says: 'it is the same kind of opening as in Beethoven, Op. 2 no. 1: a tonic prolonged locally over a dominant pedal'
+    page: '425'
+    points_to: '6.1'
+  decorates: null
+reconsiders: []
+quote: which sees a local tonic prolongation loosened by being set over a dominant pedal
+seen_before: true
+pattern: tonic-over-dominant-pedal
+also_shows: []

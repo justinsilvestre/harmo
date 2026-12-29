@@ -1,0 +1,90 @@
+id: kpa-14-20
+source: Kostka, Payne and Almén 2023
+page: 230-231
+example: 14-20
+piece: Mozart, Piano Sonata K. 309, iii
+bars: 5-8
+score:
+  corpus: piano-sonatas-mozart-wolfgang-amadeus-k309-3
+bar_note: Bar numbers agree with the file.
+kinds:
+- main and decorating chords
+- six-four
+account: 'The V65 of bar 6 prolongs the tonic: it harmonizes an F in the melody that is in essence a passing tone.
+  The root-position V that ends the passage is far stronger, and the circled numerals show I–V as the main progression.'
+moments:
+- at: '5.1'
+  to: '6.1'
+  asks: reading
+  accepts:
+  - reading: I in C
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: goal
+    says: one of the two main chords of the passage, circled under the notes
+    page: '230'
+    points_to: '5.1'
+  decorates: null
+- at: '6.1'
+  to: '7.1'
+  asks: reading
+  accepts:
+  - reading: I in C
+    stands: chosen
+  - reading: V65 in C
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: by step
+    says: it harmonizes the F of the melody, which in essence is a passing tone, and so prolongs the tonic
+    page: '230'
+    points_to: '6.1'
+  decorates:
+    reading: I in C
+    how: passing
+- at: '8.1'
+  to: '8.2'
+  asks: reading
+  accepts:
+  - reading: V in C
+    stands: chosen
+  - reading: I64 in C
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: the six-four and the V after it together make the dominant that ends the passage, circled under the notes
+    page: '230'
+    points_to: '8.1'
+  decorates: null
+- at: '8.2'
+  to: 8.2.5
+  asks: reading
+  accepts:
+  - reading: V in C
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: bass
+    says: in root position it has much more effect than the V65 before
+    page: '230'
+    points_to: '8.2'
+  decorates: null
+reconsiders: []
+quote: The root-position V that ends the passage has a much stronger effect than the V65.
+seen_before: true
+pattern: weak-dominants-prolong-tonic
+also_shows: ['chord-under-passing-melody-note']

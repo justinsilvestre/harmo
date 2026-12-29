@@ -1,0 +1,93 @@
+id: asc-15-2
+source: Aldwell, Schachter and Cadwallader 2019
+page: 246-248
+example: 15-2
+piece: Mendelssohn, Lied ohne Worte Op. 62 No. 1
+bars: 1-4
+score:
+  file: asc-15-2.musicxml
+bar_note: The opening half bar is measure 0; the grace note in bar 3 is left out; the last bar stops where the print
+  stops.
+kinds:
+- tonicization or modulation
+- altered chord
+account: 'In bar 3 the C sharp in the bass acts as a leading tone to D and the chord is V65 of V. There is no change
+  of key, not even for a while, since a key needs more than one or two chords: the chord enriches G major. It differs
+  by one note from the ii65 before it, and the area that prepares V, begun in bar 2, lasts until V arrives in bar
+  4.'
+moments:
+- at: '2.3'
+  to: '3.1'
+  asks: reading
+  accepts:
+  - reading: ii65 in G
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: usual progression
+    says: the preparation of the dominant begins here
+    page: '246'
+    points_to: '2.3'
+  decorates: null
+- at: '3.1'
+  to: '3.3'
+  asks: reading
+  accepts:
+  - reading: V65/V in G
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: C sharp in the bass goes to D like a leading tone
+    page: '246'
+    points_to: '4.1'
+  - kind: notes make the chord
+    says: it differs from the ii65 before it by one note only
+    page: '246'
+    points_to: '3.1'
+  decorates: null
+- at: '3.1'
+  to: 4.2.75
+  asks: key
+  accepts:
+  - reading: G
+    stands: chosen
+  argued_against:
+  - D
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: too brief
+    says: a key takes time and musical content, not just one or two chords
+    page: '246'
+    points_to: '3.1'
+  decorates: null
+- at: '4.1'
+  to: null
+  asks: reading
+  accepts:
+  - reading: V in G
+    stands: chosen
+  argued_against:
+  - I in D
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: other
+    says: V takes on the color of a tonic for a moment without its function
+    page: '246'
+    points_to: '4.1'
+  decorates: null
+reconsiders: []
+quote: establishing a key requires time and musical content, not just one or two chords
+seen_before: true
+pattern: brief-applied-dominant-key-stays
+also_shows: []

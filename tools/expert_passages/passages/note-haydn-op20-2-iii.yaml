@@ -1,0 +1,36 @@
+id: note-haydn-op20-2-iii
+source: Néstor Nápoles López, sources/AugmentedNet/rawdata/haydn_op20_harm/op20/2/iii/op20n2-03.hrm
+page: null
+example: null
+piece: Haydn, String Quartet op. 20 no. 2, iii
+bars: 10-11
+score:
+  corpus: quartets-haydn-franz-joseph-op20-no2-3
+bar_note: null
+kinds:
+- tonicization or modulation
+- incomplete or broken chord
+account: The analyst is unsure of the bare third B and D sharp in bar 10. As F sharp appears in the next bar, it
+  gives the impression of E minor for a moment.
+moments:
+- at: '10.1'
+  to: '11.1'
+  asks: reading
+  accepts:
+  - reading: V in e
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: false
+  doubt: the author calls it an impression; the chord is given only by the figure beside the note
+  reasons:
+  - kind: notes of the scale
+    says: F sharp comes in the next bar
+    page: null
+    points_to: '11.3'
+  decorates: null
+reconsiders: []
+quote: as f# appears in the next measure, i get the impression of momentarily being in E minor
+seen_before: true
+pattern: missing-note-in-next-bar
+also_shows: []

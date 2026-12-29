@@ -1,0 +1,311 @@
+id: kpa-10-11
+source: Kostka, Payne and Almén 2023
+page: 152-154
+example: 10-11
+piece: Mozart, An die Freude, K. 53
+bars: 1-40
+score:
+  file: kpa-10-11.musicxml
+bar_note: The whole song as printed; bar numbers agree. The grace notes of bars 6 and 22 are left out. The voice,
+  which doubles the right hand, is not written twice.
+kinds:
+- tonicization or modulation
+- incomplete or broken chord
+- cadence
+account: Only two lines sound, so the chords are incomplete, but the harmonies at the cadences are clear enough.
+  Cadences fall in C (bars 16 and 20) and in G minor (bar 24). Since the ear does not lose the key of F, bars 13
+  to 24 are better called embellishments of V and ii than true changes of key.
+moments:
+- at: '4.1'
+  to: 4.1.5
+  asks: reading
+  accepts:
+  - reading: V in F
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: implied note
+    says: with two voices the chord is incomplete, but the harmony is clear at the cadence
+    page: '153'
+    points_to: '4.1'
+  decorates: null
+- at: 4.1.5
+  to: '4.2'
+  asks: reading
+  accepts:
+  - reading: vi in F
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: a deceptive cadence ends the first phrase
+    page: '154'
+    points_to: 4.1.5
+  decorates: null
+- at: '7.1'
+  to: '8.1'
+  asks: reading
+  accepts:
+  - reading: V7 in F
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: implied note
+    says: with two voices the chord is incomplete, but the harmony is clear at the cadence
+    page: '153'
+    points_to: '7.1'
+  decorates: null
+- at: '8.1'
+  to: '8.2'
+  asks: reading
+  accepts:
+  - reading: I in F
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: implied note
+    says: with two voices the chord is incomplete, but the harmony is clear at the cadence
+    page: '153'
+    points_to: '8.1'
+  decorates: null
+- at: '12.1'
+  to: '12.2'
+  asks: reading
+  accepts:
+  - reading: V in F
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: a half cadence ends the third phrase
+    page: '154'
+    points_to: '12.1'
+  decorates: null
+- at: '13.1'
+  to: '21.1'
+  asks: key
+  accepts:
+  - reading: F
+    stands: chosen
+  - reading: C
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: C is written under the notes and the cadences are listed as in C, but a true change of tonal center is
+    denied.
+  reasons:
+  - kind: key held so far
+    says: the listener does not lose track of F, so these bars embellish its V
+    page: '154'
+    points_to: '13.1'
+  decorates: null
+- at: 15.2.5
+  to: '16.1'
+  asks: reading
+  accepts:
+  - reading: V in C
+    stands: equal
+  - reading: V/V in F
+    stands: equal
+  argued_against: []
+  stated: label
+  sure: false
+  doubt: The numerals are written in the key of the cadence; the name in F is inferred from the remark that these
+    bars embellish V and ii of F.
+  reasons:
+  - kind: implied note
+    says: the harmony is clear at the cadence though only two notes sound
+    page: '153'
+    points_to: 15.2.5
+  decorates: null
+- at: '16.1'
+  to: '16.2'
+  asks: reading
+  accepts:
+  - reading: vi in C
+    stands: equal
+  - reading: vi/V in F
+    stands: equal
+  argued_against: []
+  stated: label
+  sure: false
+  doubt: The numerals are written in the key of the cadence; the name in F is inferred from the remark that these
+    bars embellish V and ii of F.
+  reasons:
+  - kind: cadential role
+    says: a deceptive cadence in the key of the dominant
+    page: '154'
+    points_to: '16.1'
+  decorates: null
+- at: '19.2'
+  to: '20.1'
+  asks: reading
+  accepts:
+  - reading: V in C
+    stands: equal
+  - reading: V/V in F
+    stands: equal
+  argued_against: []
+  stated: label
+  sure: false
+  doubt: The numerals are written in the key of the cadence; the name in F is inferred from the remark that these
+    bars embellish V and ii of F.
+  reasons:
+  - kind: implied note
+    says: the harmony is clear at the cadence though only two notes sound
+    page: '153'
+    points_to: '19.2'
+  decorates: null
+- at: '20.1'
+  to: '20.2'
+  asks: reading
+  accepts:
+  - reading: I in C
+    stands: equal
+  - reading: V in F
+    stands: equal
+  argued_against: []
+  stated: label
+  sure: false
+  doubt: The numerals are written in the key of the cadence; the name in F is inferred from the remark that these
+    bars embellish V and ii of F.
+  reasons:
+  - kind: cadential role
+    says: a perfect authentic cadence in the key of the dominant
+    page: '154'
+    points_to: '20.1'
+  - kind: key held so far
+    says: with F still in the ear, the bars before embellish its V
+    page: '154'
+    points_to: '20.1'
+  decorates: null
+- at: '21.1'
+  to: '25.1'
+  asks: key
+  accepts:
+  - reading: F
+    stands: chosen
+  - reading: g
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: G minor is written under the notes and the cadence is listed as in G minor, but a true change of tonal
+    center is denied.
+  reasons:
+  - kind: key held so far
+    says: the listener does not lose track of F, so these bars embellish its ii
+    page: '154'
+    points_to: '21.1'
+  decorates: null
+- at: '23.2'
+  to: '24.1'
+  asks: reading
+  accepts:
+  - reading: V65 in g
+    stands: equal
+  - reading: V65/ii in F
+    stands: equal
+  argued_against: []
+  stated: label
+  sure: false
+  doubt: The numerals are written in the key of the cadence; the name in F is inferred from the remark that these
+    bars embellish V and ii of F.
+  reasons:
+  - kind: implied note
+    says: the harmony is clear at the cadence though only two notes sound
+    page: '153'
+    points_to: '23.2'
+  decorates: null
+- at: '24.1'
+  to: '24.2'
+  asks: reading
+  accepts:
+  - reading: i in g
+    stands: equal
+  - reading: ii in F
+    stands: equal
+  argued_against: []
+  stated: label
+  sure: false
+  doubt: The numerals are written in the key of the cadence; the name in F is inferred from the remark that these
+    bars embellish V and ii of F.
+  reasons:
+  - kind: cadential role
+    says: an authentic cadence with an inverted dominant, in the key of the supertonic
+    page: '154'
+    points_to: '24.1'
+  - kind: key held so far
+    says: with F still in the ear, the bars before embellish its ii
+    page: '154'
+    points_to: '24.1'
+  decorates: null
+- at: '31.2'
+  to: '32.1'
+  asks: reading
+  accepts:
+  - reading: viiø7 in F
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: implied note
+    says: the harmony is clear at the cadence though only two notes sound
+    page: '153'
+    points_to: '31.2'
+  decorates: null
+- at: '36.1'
+  to: '36.2'
+  asks: reading
+  accepts:
+  - reading: vi in F
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: a deceptive cadence ends the phrase
+    page: '154'
+    points_to: '36.1'
+  decorates: null
+- at: '40.1'
+  to: '40.2'
+  asks: reading
+  accepts:
+  - reading: I in F
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadence confirms
+    says: a perfect authentic cadence ends the song
+    page: '154'
+    points_to: '40.1'
+  decorates: null
+reconsiders: []
+quote: Because we do not lose track aurally of the key of F as we listen to the song
+seen_before: true
+pattern: other-degree-cadence-home-key-holds
+also_shows: []

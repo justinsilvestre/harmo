@@ -1,0 +1,57 @@
+id: pis-11-27
+source: Piston 1987, Harmony, 5th ed. (DeVoto)
+page: '183'
+example: 11-27
+piece: Bach, Well-Tempered Clavier I, Prelude 8
+bars: two bars
+score:
+  corpus: keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-08
+bar_note: the two bars printed are measures 36 and 37 of the file
+kinds:
+- cadence
+- altered chord
+account: Later in the prelude the dominant resolves to a tonic chord that has been changed into the dominant of
+  the subdominant, which makes another kind of deceptive cadence.
+moments:
+- at: '36.5'
+  to: '37.1'
+  asks: reading
+  accepts:
+  - reading: V7 in eb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: it leads to the expected tonic
+    page: '183'
+    points_to: '37.1'
+  decorates: null
+- at: '37.1'
+  to: '38.1'
+  asks: reading
+  accepts:
+  - reading: V7/iv in eb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: notes make the chord
+    says: the tonic chord is altered so that it becomes a dominant
+    page: '183'
+    points_to: '37.1'
+  - kind: resolution
+    says: it is the dominant of the subdominant
+    page: '183'
+    points_to: '38.1'
+  decorates: null
+reconsiders: []
+quote: This time the dominant resolves to a tonic chord which has been altered to make it a dominant of the subdominant.
+seen_before: false
+test_piece: true
+pattern: tonic-turned-into-dominant
+also_shows: []

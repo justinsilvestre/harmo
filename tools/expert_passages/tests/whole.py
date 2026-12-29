@@ -59,7 +59,9 @@ class Whole(unittest.TestCase):
 
     def test_an_answer_is_counted(self):
         run = {"passages": json.loads(json.dumps(self.results))}
-        answered = sheets.with_answers(run, [{"id": "made-up-modulation", "at": "3.1", "answer": "partly"}])
+        answered = sheets.with_answers(
+            run, [{"id": "made-up-modulation", "at": "3.1", "asks": "reading", "answer": "partly"}]
+        )
         self.assertEqual(totals(answered["passages"])["reasons"]["judged"], {"partly": 1})
 
 

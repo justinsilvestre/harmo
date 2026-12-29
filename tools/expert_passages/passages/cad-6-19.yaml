@@ -1,0 +1,163 @@
+id: cad-6-19
+source: 'Caplin 2024, Cadence: A Study of Closure in Tonal Music'
+page: 315-316
+example: '6.19'
+piece: Bach, Prelude in C, Well-Tempered Clavier I
+bars: 19-35
+score:
+  corpus: keyboard-other-bach-johann-sebastian-the-well-tempered-clavier-i-01
+bar_note: null
+kinds:
+- nonchord tones
+- cadence
+- altered chord
+account: 'Three chords prepare the long dominant that starts in bar 24. The one in bar 23 holds both B and C: with
+  Tovey the B is a nonchord tone and the chord prepares the dominant; in another possible reading the C passes between
+  B and D, and then the dominant has begun already. In bar 32 a tonic with a lowered seventh takes the place of
+  the expected tonic: heard at first as a deceptive cadence, it is understood after the last bars as the real close.
+  The author prints the cadential six-four as V with 6/4.'
+moments:
+- at: '20.1'
+  to: '21.1'
+  asks: reading
+  accepts:
+  - reading: V7/IV in C
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: an arrow leads it to the next chord
+    page: '316'
+    points_to: '21.1'
+  decorates: null
+- at: '21.1'
+  to: '22.1'
+  asks: reading
+  accepts:
+  - reading: IV7 in C
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: first of three chords that prepare the dominant
+    page: '316'
+    points_to: '21.1'
+  decorates: null
+- at: '22.1'
+  to: '23.1'
+  asks: reading
+  accepts:
+  - reading: viio7/V in C
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: second of three chords that prepare the dominant
+    page: '316'
+    points_to: '22.1'
+  decorates: null
+- at: '23.1'
+  to: '24.1'
+  asks: reading
+  accepts:
+  - reading: iiø43 in C
+    stands: chosen
+  - reading: viio42 in C
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: the numerals are printed as II43 and VII42; the A-flat gives the qualities
+  reasons:
+  - kind: by step
+    says: either B is the nonchord tone, or C passes between B and D
+    page: '316'
+    points_to: 23.1.75
+  - kind: cadential role
+    says: as the first of the two it is a chord before the dominant; as the second it stands for the dominant itself
+    page: '316'
+    points_to: '24.1'
+  decorates: null
+- at: '24.1'
+  to: '25.1'
+  asks: reading
+  accepts:
+  - reading: V7 in C
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: the dominant of the closing cadence, or one at which the music already arrives
+    page: '316'
+    points_to: '24.1'
+  decorates: null
+- at: '25.1'
+  to: '26.1'
+  asks: reading
+  accepts:
+  - reading: I64 in C
+    stands: chosen
+  - reading: V7 in C
+    stands: also possible
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: pedal
+    says: the dominant is held in the bass; bars 25 to 31 only expand the V7 of bar 24
+    page: '316'
+    points_to: '25.1'
+  decorates: null
+- at: '32.1'
+  to: '33.1'
+  asks: reading
+  accepts:
+  - reading: V7/IV in C
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: it takes the place of the final tonic, a deceptive cadence
+    page: '315'
+    points_to: '32.1'
+  - kind: pedal
+    says: the tonic stays in the bass from here to the end
+    page: '315'
+    points_to: '32.1'
+  decorates: null
+- at: '35.1'
+  to: null
+  asks: reading
+  accepts:
+  - reading: I in C
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: starts or ends the phrase
+    says: the tonic is the last event of the piece
+    page: '315'
+    points_to: '35.1'
+  decorates: null
+quote: hearing the B♮ as a genuine chord-tone, with the C as passing between the B and D
+seen_before: true
+pattern: chord-with-both-dissonance-and-resolution
+also_shows: ['tonic-turned-into-dominant']

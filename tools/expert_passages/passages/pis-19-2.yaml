@@ -1,0 +1,48 @@
+id: pis-19-2
+source: Piston 1987, Harmony, 5th ed. (DeVoto)
+page: '301'
+example: 19-2
+piece: Beethoven, Violin Sonata op. 47 (Kreutzer), i
+bars: nine bars, the last of the Presto and eight of the Adagio
+score:
+  file: pis-19-2.musicxml
+bar_note: only the fragment the book prints; measure 1 is the last bar before the Adagio; the example is a piano
+  reduction
+kinds:
+- chord named by its resolution
+- tonicization or modulation
+account: The B flat triad relates to F major before it as IV of VI, and to D minor after it as VI of IV. Both relations
+  are closer than the one to A minor, in which the chord would be the Neapolitan.
+moments:
+- at: '4.1'
+  to: '5.4'
+  asks: reading
+  accepts:
+  - reading: IV/VI in a
+    stands: equal
+  - reading: VI/iv in a
+    stands: equal
+  argued_against:
+  - bII in a
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: fits one key better
+    says: the chord is closer to F major and to D minor than to A minor
+    page: '301'
+    points_to: '4.1'
+  - kind: usual progression
+    says: as IV of VI it relates to what has been heard
+    page: '301'
+    points_to: '2.1'
+  - kind: resolution
+    says: as VI of IV it relates to what is about to be heard
+    page: '301'
+    points_to: '6.1'
+  decorates: null
+reconsiders: []
+quote: whereas the VI of IV shows the relationship to what is about to be heard
+seen_before: true
+pattern: chord-named-by-nearest-neighbors
+also_shows: []

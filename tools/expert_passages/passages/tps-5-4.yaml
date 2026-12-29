@@ -1,0 +1,130 @@
+id: tps-5-4
+source: Lerdahl 2001, Tonal Pitch Space
+page: "201-202"
+example: "5.4, 5.5"
+piece: Bach, chorale Christus, der ist mein Leben
+bars: "1-2"
+score:
+  corpus: early-choral-bach-johann-sebastian-chorales-006
+bar_note: the upbeat is measure 0; bars have the same numbers
+kinds:
+- common chord
+- tonicization or modulation
+- opening key
+account: Which chord is the tonic is settled by the shortest way between the chords. F and C could be tonic and
+  dominant in F or subdominant and tonic in C; F wins because its chord is in root position and the C chord is inverted.
+  The next pair is dominant and tonic of B flat for a moment, and the B flat chord then serves as subdominant of
+  F. The later C and F chords stay in F, because F rules the phrase.
+moments:
+- at: "1.1"
+  to: "1.2"
+  asks: reading
+  accepts:
+  - reading: I in F
+    stands: chosen
+  argued_against:
+  - IV in C
+  - V in Bb
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: bass
+    says: the F chord is in root position and the C chord is inverted, so F is the better tonic
+    page: "201"
+    points_to: "1.1"
+  decorates: null
+- at: "1.2"
+  to: "1.3"
+  asks: reading
+  accepts:
+  - reading: V6 in F
+    stands: chosen
+  argued_against:
+  - I6 in C
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: bass
+    says: the C chord is inverted and so is a weaker candidate for tonic
+    page: "201"
+    points_to: "1.2"
+  decorates: null
+- at: "1.3"
+  to: "1.4"
+  asks: reading
+  accepts:
+  - reading: V42 in Bb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: the chord goes to B flat, for which it is the dominant
+    page: "201"
+    points_to: "1.4"
+  - kind: notes of the scale
+    says: the chord belongs to B flat and not to F, so the move to B flat is needed
+    page: "202"
+    points_to: "1.3"
+  decorates: null
+- at: "1.4"
+  to: "2.1"
+  asks: reading
+  accepts:
+  - reading: I6 in Bb
+    stands: equal
+  - reading: IV6 in F
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: in both keys
+    says: the chord closes the turn to B flat and serves again in F
+    page: "202"
+    points_to: "1.4"
+  decorates: null
+- at: "2.1"
+  to: "2.3"
+  asks: reading
+  accepts:
+  - reading: V in F
+    stands: chosen
+  argued_against:
+  - I in C
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: key held so far
+    says: a closer C chord is at hand in F, so there is no need to go to C
+    page: "202"
+    points_to: "2.1"
+  decorates: null
+- at: "2.3"
+  to: "2.4"
+  asks: reading
+  accepts:
+  - reading: I in F
+    stands: chosen
+  argued_against:
+  - IV in C
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: goal
+    says: F prevails as tonic over the phrase
+    page: "201"
+    points_to: "2.3"
+  decorates: null
+reconsiders: []
+quote: the F chord is in root position and the C chord is in inversion
+seen_before: true
+pattern: root-position-decides-tonic
+also_shows: []

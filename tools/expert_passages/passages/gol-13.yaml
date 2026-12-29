@@ -1,0 +1,117 @@
+id: gol-13
+source: Goldenberg 2018
+page: "48-49"
+example: "13"
+piece: Chopin, Scherzo no. 1, op. 20
+bars: "324-341"
+score:
+  file: gol-13.musicxml
+bar_note: only the printed fragment is in the file; bar 324 of the article is measure 1; grace notes and the mordent
+  left out
+kinds:
+- enharmonic
+- change of key
+- chord named by its resolution
+account: The major chord on the third degree of B implies g# minor, since the chords around it make sure that it
+  is felt as V of vi. The diminished seventh is accordingly first written with F double sharp, as if going to g#;
+  then the chord changes its inversion enharmonically and resolves to B.
+moments:
+- at: "9.1"
+  to: "10.1"
+  asks: reading
+  accepts:
+  - reading: V/vi in B
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: the author speaks of the previous III# without a bar number; bar 332 is our placing
+  reasons:
+  - kind: usual progression
+    says: the neighboring chords guarantee that it is felt as V of vi
+    page: "48"
+    points_to: "8.1"
+  decorates: null
+- at: "9.1"
+  to: "15.1"
+  asks: key
+  accepts:
+  - reading: g#
+    stands: chosen
+  - reading: B
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: the author calls g# minor implied; where it begins is our placing
+  reasons:
+  - kind: dominant of the new key
+    says: the vi is only implied, by its dominant
+    page: "48"
+    points_to: "9.1"
+  decorates: null
+- at: "15.1"
+  to: "16.1"
+  asks: reading
+  accepts:
+  - reading: viio42/vi in B
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: spelling
+    says: written with F double sharp as if going to g#
+    page: "48"
+    points_to: "15.1"
+  decorates: null
+- at: "16.1"
+  to: "17.1"
+  asks: reading
+  accepts:
+  - reading: viio43 in B
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: spelling
+    says: respelled, which changes the inversion
+    page: "49"
+    points_to: "16.1"
+  - kind: resolution
+    says: it resolves to the tonic of the section
+    page: "49"
+    points_to: "18.1"
+  decorates: null
+- at: "18.1"
+  to: null
+  asks: reading
+  accepts:
+  - reading: I in B
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: goal
+    says: the tonic of the section
+    page: "49"
+    points_to: "18.1"
+  decorates: null
+reconsiders:
+- at: "15.1"
+  first: viio42/vi in B
+  then: viio43 in B
+  once: "16.1"
+  because:
+    kind: resolution
+    says: written first as if going to g#, the chord is reinterpreted and resolves to B
+    page: "49"
+quote: changes its inversion enharmonically and resolves to the tonic of the section, B major.
+seen_before: false
+pattern: diminished-seventh-changes-key
+also_shows: []

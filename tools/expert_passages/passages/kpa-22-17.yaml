@@ -1,0 +1,62 @@
+id: kpa-22-17
+source: Kostka, Payne and Almén 2023
+page: "390"
+example: "22-17"
+piece: Fanny Hensel, Auf der Wanderung
+bars: "11-14"
+score:
+  file: kpa-22-17.musicxml
+bar_note: only the printed fragment is in the file; bar 11 of the book is measure 1
+kinds:
+- six-four
+- altered chord
+- bass and inversion
+account: The German sixth goes to a tonic six-four as usual, but this turns out to be a passing six-four and not
+  the cadential one that was expected; the bass goes on down against the rising melody.
+moments:
+- at: "1.4"
+  to: "2.1"
+  asks: reading
+  accepts:
+  - reading: Ger65 in E
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: it resolves in the normal way to a tonic six-four
+    page: "390"
+    points_to: "2.1"
+  decorates: null
+- at: "2.1"
+  to: "2.2"
+  asks: reading
+  accepts:
+  - reading: I64 in E
+    stands: chosen
+  argued_against:
+  - V in E
+  stated: words
+  sure: true
+  doubt: '"V in E" stands for the cadential six-four that is turned down'
+  reasons:
+  - kind: by step
+    says: the six-four is a passing one, not the cadential one
+    page: "390"
+    points_to: "2.2"
+  decorates: null
+reconsiders:
+- at: "2.1"
+  first: V in E
+  then: I64 in E
+  once: "2.2"
+  because:
+    kind: by step
+    says: after a German sixth a cadential six-four (part of V) is expected, but the chord turns out to be passing
+    page: "390"
+quote: it turns out to be a passing six-four instead of the expected cadential six-four.
+seen_before: true
+pattern: expected-cadential-six-four-gives-way
+also_shows: []

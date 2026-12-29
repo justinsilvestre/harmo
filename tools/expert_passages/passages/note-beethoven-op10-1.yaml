@@ -1,0 +1,37 @@
+id: note-beethoven-op10-1
+source: Mark Gotham and Néstor Nápoles López, after Tsung-Ping Chen and Li Su, sources/When-in-Rome/Corpus/Piano_Sonatas/Beethoven,_Ludwig_van/Op010_No1/1/analysis.txt
+page: null
+example: null
+piece: Beethoven, Piano Sonata op. 10 no. 1, i
+bars: 48-50
+score:
+  corpus: piano-sonatas-beethoven-ludwig-van-op010-no1-1
+bar_note: null
+kinds:
+- cadence
+- nonchord tones
+account: The C in the melody would suit a supertonic chord. Since the bar stands between a dominant and a cadential
+  six-four, the analysts prefer a dominant seventh.
+moments:
+- at: '49.2'
+  to: '50.1'
+  asks: reading
+  accepts:
+  - reading: V7 in Eb
+    stands: chosen
+  argued_against:
+  - ii in Eb
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: usual progression
+    says: it stands between a dominant and a six-four chord
+    page: null
+    points_to: '50.1'
+  decorates: null
+reconsiders: []
+quote: ii fits the C, but prefer V7 in context between V and I64
+seen_before: true
+pattern: usual-progression-decides
+also_shows: []

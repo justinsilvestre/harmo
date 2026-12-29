@@ -1,0 +1,193 @@
+id: cad-3-80
+source: 'Caplin 2024, Cadence: A Study of Closure in Tonal Music'
+page: 29, 88-89, 121-122, 144
+example: 3.80a
+piece: Mozart, Piano Trio in B-flat, K. 502, ii
+bars: 1-10
+score:
+  file: cad-3-80.musicxml
+bar_note: the three pickup notes are measure 0; the book prints only the first half of bar 10
+kinds:
+- change of key
+- cadence
+- six-four
+account: The six-four of bar 5 is a true tonic in second inversion and not a delayed dominant. The phrase then
+  goes to B-flat and closes there with a standard cadence, but the seventh added in the same bar leads straight
+  back to E-flat, so the cadence is heard again as a half cadence. The author prints V(6/4 7) for the cadential
+  six-fours of bars 3 and 7.
+moments:
+- at: '3.1'
+  to: '3.2'
+  asks: reading
+  accepts:
+  - reading: I64 in Eb
+    stands: chosen
+  - reading: V in Eb
+    stands: also possible
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: the dominant of the first cadence
+    page: '89'
+    points_to: '3.1'
+  decorates: null
+- at: '4.1'
+  to: '4.3'
+  asks: reading
+  accepts:
+  - reading: I in Eb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: The numeral stands on the downbeat, where the upper notes are still delayed.
+  reasons:
+  - kind: cadence confirms
+    says: an imperfect cadence confirms the home key
+    page: '121'
+    points_to: '4.1'
+  decorates: null
+- at: '5.1'
+  to: 5.1.5
+  asks: reading
+  accepts:
+  - reading: I64 in Eb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: nothing in the form or the harmony around it suggests a cadence, so the move of the bass from the
+      fifth down to the third only prolongs the tonic
+    page: '29'
+    points_to: '5.1'
+  - kind: same chord on both sides
+    says: a short prolongation of the tonic begins with it
+    page: '144'
+    points_to: '5.2'
+  decorates: null
+- at: '5.2'
+  to: 5.2.5
+  asks: reading
+  accepts:
+  - reading: I6 in Eb
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: same chord on both sides
+    says: the same tonic in another inversion
+    page: '144'
+    points_to: '5.2'
+  decorates: null
+- at: '6.2'
+  to: 6.2.5
+  asks: reading
+  accepts:
+  - reading: I in Eb
+    stands: equal
+  - reading: IV in Bb
+    stands: equal
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: in both keys
+    says: the chord is bracketed in both keys
+    page: '89'
+    points_to: '6.2'
+  decorates: null
+- at: '7.1'
+  to: '7.2'
+  asks: reading
+  accepts:
+  - reading: I64 in Bb
+    stands: chosen
+  - reading: V in Bb
+    stands: also possible
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: it opens the dominant of the cadence in B-flat
+    page: '89'
+    points_to: '7.1'
+  decorates: null
+- at: '8.1'
+  to: 8.2.5
+  asks: reading
+  accepts:
+  - reading: I in Bb
+    stands: equal
+  - reading: V in Eb
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: the label stands on the downbeat, where the upper notes are still delayed
+  reasons:
+  - kind: cadence confirms
+    says: a standard perfect cadence in B-flat
+    page: '121'
+    points_to: '8.1'
+  - kind: old key returns
+    says: the music turns back at once to E-flat
+    page: '121'
+    points_to: 8.2.5
+  decorates: null
+- at: 8.2.5
+  to: '9.1'
+  asks: reading
+  accepts:
+  - reading: V7 in Eb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: dominant of the new key
+    says: the seventh added to the B-flat chord signals the return
+    page: '121'
+    points_to: 8.2.5
+  decorates: null
+- at: '9.1'
+  to: '9.3'
+  asks: reading
+  accepts:
+  - reading: I in Eb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: old key returns
+    says: the opening idea starts again
+    page: '121'
+    points_to: '9.1'
+  decorates: null
+reconsiders:
+- at: '8.1'
+  first: I in Bb
+  then: V in Eb
+  once: 8.2.5
+  because:
+    kind: old key returns
+    says: the added seventh and the return of the opening idea take the music back to E-flat
+    page: '121'
+    points_to: 8.2.5
+quote: the music modulates at once back to the home key, as signaled by the seventh added to the B♭ harmony
+seen_before: true
+pattern: cadence-heard-back-as-half-cadence
+also_shows: []

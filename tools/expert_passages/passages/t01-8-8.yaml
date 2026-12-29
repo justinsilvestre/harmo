@@ -1,0 +1,95 @@
+id: t01-8-8
+source: Temperley 2001, The Cognition of Basic Musical Structures
+page: "198-199, 217-218"
+example: "7.12, 8.8, 8.9"
+piece: Chopin, Mazurka in G minor, op. 67 no. 2
+bars: "1-16"
+score:
+  file: t01-8-8.musicxml
+bar_note: the upbeat is measure 0; only the printed bars 1-16, written from the printed notes; measures have the same numbers
+kinds:
+- opening key
+- change of key
+account: A listener keeps changing their mind about the main key. The first three bars are G minor; with the B flat
+  chord of bar 4 the phrase seems to have been in B flat; by bar 8 it is G minor again; bar 12 repeats bar 4 and
+  brings back B flat; bars 15-16 settle on G minor. Had the last two bars closed in B flat, the whole might have
+  been heard in B flat.
+moments:
+- at: "1.1"
+  to: "4.1"
+  asks: key
+  accepts:
+  - reading: g
+    stands: chosen
+  - reading: Bb
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: notes of the scale
+    says: F sharp suits B flat major less well than G flat would, and so speaks for G minor
+    page: "198"
+    points_to: "1.2"
+  decorates: null
+- at: "4.1"
+  to: "8.1"
+  asks: key
+  accepts:
+  - reading: Bb
+    stands: chosen
+  - reading: g
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: the author describes a program's changes of mind and says they are true to our experience
+  reasons: []
+  decorates: null
+- at: "15.1"
+  to: end
+  asks: key
+  accepts:
+  - reading: g
+    stands: chosen
+  argued_against:
+  - Bb
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadence confirms
+    says: the last two bars cadence in G minor and not in B flat
+    page: "218"
+    points_to: "16.1"
+  decorates: null
+reconsiders:
+- at: "1.1"
+  first: g
+  then: Bb
+  once: "4.1"
+  because:
+    kind: other
+    says: on reaching bar 4 the first four bars seem to have been in B flat; the author names no single cause
+    page: "217"
+- at: "4.1"
+  first: Bb
+  then: g
+  once: "8.1"
+  because:
+    kind: other
+    says: by bar 8 G minor seems the better key for all eight bars; the author names no single cause
+    page: "217"
+- at: "12.1"
+  first: Bb
+  then: g
+  once: "15.1"
+  because:
+    kind: cadence confirms
+    says: the close in G minor takes back the turn to B flat in bar 12
+    page: "218"
+quote: The model's uncertainty as to the main key of the piece seems true to our experience of it
+seen_before: true
+pattern: cadence-settles-doubtful-key
+also_shows: []

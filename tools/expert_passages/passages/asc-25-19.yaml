@@ -1,0 +1,56 @@
+id: asc-25-19
+source: Aldwell, Schachter and Cadwallader 2019
+page: 450-451
+example: 25-19
+piece: Wagner, Tristan und Isolde, Act III, Introduction
+bars: 1-2
+score:
+  file: asc-25-19.musicxml
+bar_note: null
+kinds:
+- main and decorating chords
+- nonchord tones
+account: 'The chord looks like the half-diminished six-five on the second degree of F minor, but it does not go to
+  the dominant, and the fifth above its bass does not resolve down by step. It is still the fourth-degree chord that
+  begins the phrase: the dissonance comes from the passing tone G, not from F.'
+moments:
+- at: '1.1'
+  to: '2.1'
+  asks: reading
+  accepts:
+  - reading: iv in f
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: The authors say that this chord goes on through the next one, which has its own moment.
+  reasons: []
+  decorates: null
+- at: '1.2'
+  to: '2.1'
+  asks: reading
+  accepts:
+  - reading: iv in f
+    stands: chosen
+  argued_against:
+  - iiø65 in f
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: by step
+    says: G is a passing tone added to the fourth-degree chord, which goes on
+    page: '450'
+    points_to: '1.2'
+  - kind: resolution
+    says: F, the would-be seventh, is not the dissonant tone and does not resolve down, and no dominant follows
+    page: '450'
+    points_to: '2.1'
+  decorates:
+    reading: iv in f
+    how: passing
+reconsiders: []
+quote: the dissonance is caused by the passing tone G, not by the F
+seen_before: true
+pattern: subdominant-with-added-tone
+also_shows: []

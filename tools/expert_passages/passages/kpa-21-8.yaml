@@ -1,0 +1,119 @@
+id: kpa-21-8
+source: Kostka, Payne and Almén 2023
+page: "362-363"
+example: "21-8"
+piece: Haydn, String Quartet, op. 9, no. 2, i
+bars: "27-36"
+score:
+  file: kpa-21-8.musicxml
+bar_note: only the printed fragment is in the file; bar 27 of the book is measure 1; grace notes left out; bar 36
+  is printed only in part
+kinds:
+- change of mode
+- tonicization or modulation
+- altered chord
+account: The minor mode takes over in bar 31 and major returns only with the D natural in bar 36. Bb stays the centre
+  all along, so this is no modulation. The bVI comes with its own secondary dominant before it; the Gb in the cello
+  is held back from falling to F by two chords in between, one of them even rising to G natural.
+moments:
+- at: "1.1"
+  to: "10.2"
+  asks: key
+  accepts:
+  - reading: Bb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: centre Bb; from bar 31 to 35 in the minor mode
+  reasons:
+  - kind: key held so far
+    says: Bb is the tonal centre throughout
+    page: "362"
+    points_to: "5.1"
+  decorates: null
+- at: "5.1"
+  to: "6.1"
+  asks: reading
+  accepts:
+  - reading: i64 in Bb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: notes of the scale
+    says: the minor mode takes over here
+    page: "362"
+    points_to: "5.1"
+  decorates: null
+- at: "6.1"
+  to: "7.1"
+  asks: reading
+  accepts:
+  - reading: V65/bVI in Bb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: it is the secondary dominant of the bVI that follows
+    page: "362"
+    points_to: "7.1"
+  decorates: null
+- at: "7.1"
+  to: "7.3"
+  asks: reading
+  accepts:
+  - reading: bVI in Bb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: usual progression
+    says: preceded by its own secondary dominant
+    page: "362"
+    points_to: "6.1"
+  decorates: null
+- at: "8.1"
+  to: "9.1"
+  asks: reading
+  accepts:
+  - reading: V7 in Bb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: the numeral itself is only a label
+  reasons:
+  - kind: resolution
+    says: the Gb of the cello finally reaches F here, after two chords in between
+    page: "362"
+    points_to: "7.1"
+  decorates: null
+- at: "10.1"
+  to: null
+  asks: reading
+  accepts:
+  - reading: I6 in Bb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: notes of the scale
+    says: the D natural brings major back
+    page: "362"
+    points_to: "10.1"
+  decorates: null
+reconsiders: []
+quote: because B♭ is the tonal center throughout, this is not a modulation.
+seen_before: true
+pattern: borrowed-from-parallel-minor
+also_shows: []

@@ -1,0 +1,71 @@
+id: kpa-st24-1b2
+source: Kostka, Payne and Almén 2023
+page: "436, 640-641"
+example: Self-Test 24-1, B2
+piece: Schumann, Aus alten Märchen, op. 48, no. 15
+bars: "96-103"
+score:
+  corpus: openscore-liedercorpus-schumann-robert-dichterliebe-op-48-15-aus-alten-marchen-winkt-es
+bar_note: null
+kinds:
+- altered chord
+- chord named by its resolution
+- main and decorating chords
+account: The excerpt is in E throughout. The chord of bars 96-97 seems to have nothing to do with that of bar 98;
+  the answer joins them, a leading-tone chord of V leading to a chord that stands for V with a minor ninth.
+moments:
+- at: "96.1"
+  to: "98.1"
+  asks: reading
+  accepts:
+  - reading: viio7/V in E
+    stands: chosen
+  argued_against: []
+  stated: diagram
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: an arrow leads from it to the chord of bar 98, read as a V with ninth
+    page: "641"
+    points_to: "98.1"
+  decorates: null
+- at: "98.1"
+  to: "99.1"
+  asks: reading
+  accepts:
+  - reading: viio43 in E
+    stands: chosen
+  - reading: V9 in E
+    stands: also possible
+  argued_against: []
+  stated: diagram
+  sure: true
+  doubt: the author writes V with flat ninth in brackets under viio43
+  reasons:
+  - kind: resolution
+    says: goal of the leading-tone chord of V before it
+    page: "641"
+    points_to: "96.1"
+  decorates: null
+- at: "96.1"
+  to: null
+  asks: key
+  accepts:
+  - reading: E
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: other
+    says: stated in the exercise without a reason, the excerpt is in E throughout
+    page: "436"
+    points_to: "96.1"
+  decorates: null
+reconsiders: []
+quote: The chord in mm. 96–97 appears to be unrelated to the chord in m. 98.
+seen_before: false
+pattern: leading-tone-seventh-as-dominant
+also_shows: []

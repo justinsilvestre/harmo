@@ -1,0 +1,167 @@
+id: kpa-19-12
+source: Kostka, Payne and Almén 2023
+page: '323'
+example: 19-12
+piece: Mozart, Fantasia, K. 475 (simplified)
+bars: 6-16
+score:
+  corpus: textbooks-kostka-stefan-tonal-harmony-ex19-12
+bar_note: 'one chord per measure of the file: measure 1 is the first chord of the reduction'
+kinds:
+- change of key
+- tonicization or modulation
+- sequence
+account: Two tonicizations, too short to be modulations, go from Db to eb and from eb to B by common chords. A short
+  sequence then hints at D and at c; these can only be called direct. B comes out as the goal, and the sequence
+  merely joins its V65 to its root-position V7, so it matters less. The iii6 near the end does the work of a cadential
+  six-four.
+moments:
+- at: '3.1'
+  to: '4.1'
+  asks: reading
+  accepts:
+  - reading: viio7/vi in Db
+    stands: equal
+  - reading: viio7/V in eb
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: that it is a common chord is said in the text, which chord it is only by the numerals
+  reasons:
+  - kind: in both keys
+    says: common chord between Db and eb
+    page: '323'
+    points_to: '3.1'
+  decorates: null
+- at: '5.1'
+  to: '6.1'
+  asks: reading
+  accepts:
+  - reading: VI in eb
+    stands: equal
+  - reading: I in B
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: which chord it is stands only under the notes
+  reasons:
+  - kind: in both keys
+    says: common chord between eb and B
+    page: '323'
+    points_to: '5.1'
+  decorates: null
+- at: '6.1'
+  to: '7.1'
+  asks: reading
+  accepts:
+  - reading: V65 in B
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: goal
+    says: joined over the sequence to the root-position V7 of the same key
+    page: '323'
+    points_to: '11.1'
+  decorates: null
+- at: '7.1'
+  to: '8.1'
+  asks: reading
+  accepts:
+  - reading: V7 in D
+    stands: chosen
+  - reading: V7 in d
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: sequence
+    says: the sequence hints at D, major or minor
+    page: '323'
+    points_to: '8.1'
+  - kind: too brief
+    says: a fleeting tonicization
+    page: '323'
+    points_to: null
+  decorates: null
+- at: '9.1'
+  to: '10.1'
+  asks: reading
+  accepts:
+  - reading: V7 in c
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: sequence
+    says: the sequence goes on to hint at c
+    page: '323'
+    points_to: '7.1'
+  - kind: too brief
+    says: a fleeting tonicization
+    page: '323'
+    points_to: null
+  decorates: null
+- at: '10.1'
+  to: '11.1'
+  asks: reading
+  accepts:
+  - reading: iii6 in B
+    stands: chosen
+  - reading: V in B
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: it does the same work as a cadential I64
+    page: '323'
+    points_to: '11.1'
+  decorates: null
+- at: '11.1'
+  to: null
+  asks: reading
+  accepts:
+  - reading: V7 in B
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: goal
+    says: the key of B emerges as the goal of the passage
+    page: '323'
+    points_to: '11.1'
+  decorates: null
+- at: '10.1'
+  to: '11.5'
+  asks: key
+  accepts:
+  - reading: B
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: in the larger sense; more locally the author names D and c for measures 7-9
+  reasons:
+  - kind: goal
+    says: the sequence only connects two forms of the dominant of B
+    page: '323'
+    points_to: '11.1'
+  decorates: null
+reconsiders: []
+quote: The key of B then emerges as the goal of the passage.
+seen_before: true
+pattern: short-sequence-inside-goal-key
+also_shows: []

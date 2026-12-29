@@ -1,0 +1,79 @@
+id: pis-24-37
+source: Piston 1987, Harmony, 5th ed. (DeVoto)
+page: '390'
+example: 24-37
+piece: Dvořák, Symphony no. 9 (From the New World), i
+bars: five bars
+score:
+  file: pis-24-37.musicxml
+bar_note: only the fragment the book prints; a piano reduction as in the book
+kinds:
+- pedal
+account: The chords over the held dominant are subdominant harmony. With a leading tone they would sound like a
+  real thirteenth chord, but it is missing in the first three bars, so the upper chords stand clearly apart from
+  the bass, which is a pedal carried on from the bars before.
+moments:
+- at: '1.1'
+  to: '1.2'
+  asks: reading
+  accepts:
+  - reading: IV7 in G
+    stands: chosen
+  argued_against:
+  - V13 in G
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: pedal
+    says: the dominant bass is a pedal continued from the bars before
+    page: '390'
+    points_to: '1.1'
+  - kind: notes make the chord
+    says: there is no leading tone in the first three bars
+    page: '390'
+    points_to: '1.1'
+  decorates: null
+- at: '1.2'
+  to: '2.1'
+  asks: reading
+  accepts:
+  - reading: ii7 in G
+    stands: chosen
+  argued_against:
+  - V13 in G
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: pedal
+    says: the dominant bass is a pedal continued from the bars before
+    page: '390'
+    points_to: '1.2'
+  - kind: notes make the chord
+    says: there is no leading tone in the first three bars
+    page: '390'
+    points_to: '1.2'
+  decorates: null
+- at: '4.1'
+  to: '5.1'
+  asks: reading
+  accepts:
+  - reading: V7 in G
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: notes make the chord
+    says: the leading tone first comes here
+    page: '390'
+    points_to: '4.1'
+  decorates: null
+reconsiders: []
+quote: the separation of subdominant harmony from the dominant bass is quite marked, so that a pedal effect is clearly
+  present
+seen_before: false
+pattern: subdominant-over-dominant-pedal
+also_shows: []

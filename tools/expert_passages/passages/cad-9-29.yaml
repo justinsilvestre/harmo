@@ -1,0 +1,135 @@
+id: cad-9-29
+source: 'Caplin 2024, Cadence: A Study of Closure in Tonal Music'
+page: 526-528
+example: 9.29c
+piece: Hensel, Zu deines Lagers Füßen
+bars: 15-21
+score:
+  file: cad-9-29.musicxml
+bar_note: only bars 15-21 of the last strophe are printed; bar numbers are the same
+kinds:
+- sequence
+- change of mode
+- cadence
+account: The last strophe follows a sequence down by thirds, in which a major chord on G with B in the bass
+  replaces the expected VI. The close from the subdominant to a major tonic can be heard as the end itself
+  or as something after the end; the figures also give a half cadence in C minor.
+moments:
+- at: '17.1'
+  to: '17.2'
+  asks: reading
+  accepts:
+  - reading: V6 in g
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: sequence
+    says: the bass goes on in the sequence from here
+    page: '526'
+    points_to: '17.1'
+  decorates: null
+- at: '18.1'
+  to: '18.2'
+  asks: reading
+  accepts:
+  - reading: i in g
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: the inverted dominant resolves to it
+    page: '526'
+    points_to: '17.1'
+  decorates: null
+- at: '18.4'
+  to: '19.1'
+  asks: reading
+  accepts:
+  - reading: V65/VI in g
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: sequence
+    says: the descending thirds go on with a tonicization of E-flat
+    page: '526'
+    points_to: '18.2'
+  decorates: null
+- at: '19.1'
+  to: '20.1'
+  asks: reading
+  accepts:
+  - reading: V6/iv in g
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: like passage
+    says: at the same place in the first strophe stands VI
+    page: '526'
+    points_to: '18.1'
+  - kind: sequence
+    says: it carries the descending thirds on
+    page: '526'
+    points_to: '20.1'
+  - kind: resolution
+    says: it leads to the subdominant
+    page: '526'
+    points_to: '20.1'
+  - kind: other
+    says: as a chromatic form of the tonic six-chord it still gives a tonic support
+    page: '526'
+    points_to: '19.1'
+  decorates: null
+- at: '20.1'
+  to: '20.2'
+  asks: reading
+  accepts:
+  - reading: iv in g
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: the secondary dominant resolves here
+    page: '527'
+    points_to: '20.1'
+  decorates: null
+- at: '21.1'
+  to: '21.4'
+  asks: reading
+  accepts:
+  - reading: I in g
+    stands: equal
+  - reading: V in c
+    stands: equal
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: The numeral I with a natural sign means the major tonic of G minor.
+  reasons:
+  - kind: starts or ends the phrase
+    says: it completes the harmony of the strophe
+    page: '526'
+    points_to: '21.1'
+  - kind: key held so far
+    says: close by, it sounds as the dominant of C minor, the last region that the sequence reached
+    page: '528'
+    points_to: '20.1'
+  decorates: null
+quote: Hensel makes a crucial substitution when changing the expected VI for the downbeat of measure 19
+seen_before: false
+pattern: final-chord-is-a-dominant
+also_shows: []

@@ -1,0 +1,37 @@
+id: note-bach-chorale-011-m6
+source: Dmitri Tymoczko, sources/When-in-Rome/Corpus/Early_Choral/Bach,_Johann_Sebastian/Chorales/011/analysis.txt
+page: null
+example: null
+piece: Bach, Chorale 11 (Riemenschneider)
+bars: 5-6
+score:
+  corpus: early-choral-bach-johann-sebastian-chorales-011
+bar_note: null
+kinds:
+- change of key
+- common chord
+account: After the cadence chord on F the next phrase opens with a C major chord whose third is doubled. In F that
+  third would be the leading tone and would not be doubled, so the analyst hears the key as already C.
+moments:
+- at: '6.4'
+  to: '7.1'
+  asks: reading
+  accepts:
+  - reading: I6 in C
+    stands: chosen
+  argued_against:
+  - V6 in F
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: other
+    says: the third is doubled, which would not happen if it were the leading tone of F
+    page: null
+    points_to: '6.4'
+  decorates: null
+reconsiders: []
+quote: If we were still in F, the third would not be doubled!
+seen_before: true
+pattern: doubled-third-rules-out-dominant
+also_shows: []

@@ -1,0 +1,89 @@
+id: pis-12-18
+source: Piston 1987, Harmony, 5th ed. (DeVoto)
+page: 199-200
+example: 12-18
+piece: Mozart, Piano Concerto K. 271, iii
+bars: 1-8
+score:
+  file: pis-12-18.musicxml
+bar_note: only the fragment the book prints; the first beat of bar 9 is the last thing printed
+kinds:
+- main and decorating chords
+account: 'At this speed the ear hears one chord for each four bars: the tonic for four and the dominant for four.
+  The dominants in bars 1-3 are in root position but rhythmically weak, and their upper part only circles the tonic
+  note. In bars 5-8 the roles are reversed.'
+moments:
+- at: '1.4'
+  to: '2.1'
+  asks: reading
+  accepts:
+  - reading: I in Eb
+    stands: chosen
+  - reading: V in Eb
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: tempo
+    says: the speed justifies a broader view than the visible root changes
+    page: '199'
+    points_to: '1.4'
+  - kind: strong or weak beat
+    says: the dominants are rhythmically weak beside the tonic
+    page: '200'
+    points_to: '1.4'
+  - kind: by step
+    says: the upper part is a double neighbor around the tonic note
+    page: '200'
+    points_to: '1.4'
+  decorates:
+    reading: I in Eb
+    how: neighbor
+- at: '5.1'
+  to: '9.1'
+  asks: reading
+  accepts:
+  - reading: V6 in Eb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: length
+    says: one harmony lasts four bars
+    page: '200'
+    points_to: '5.1'
+  - kind: strong or weak beat
+    says: tonic and dominant have changed places in the bar
+    page: '200'
+    points_to: '5.1'
+  decorates: null
+- at: '5.4'
+  to: '6.1'
+  asks: reading
+  accepts:
+  - reading: V6 in Eb
+    stands: chosen
+  - reading: I in Eb
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: strong or weak beat
+    says: now the tonic falls on the weak beat
+    page: '200'
+    points_to: '5.4'
+  decorates:
+    reading: V6 in Eb
+    how: neighbor
+reconsiders: []
+quote: the speed of the music justifies a broader view of the harmony than would be indicated merely by the visible
+  root changes
+seen_before: true
+pattern: alternating-chords-roles-turn
+also_shows: ['tonic-inside-a-dominant']

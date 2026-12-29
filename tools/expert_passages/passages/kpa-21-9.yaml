@@ -1,0 +1,133 @@
+id: kpa-21-9
+source: Kostka, Payne and Almén 2023
+page: 363-364
+example: 21-9
+piece: Schumann, Ein Jüngling liebt ein Mädchen, op. 48, no. 11
+bars: 25-32
+score:
+  corpus: openscore-liedercorpus-schumann-robert-dichterliebe-op-48-11-ein-jungling-liebt-ein-madchen
+bar_note: null
+kinds:
+- main and decorating chords
+- nonchord tones
+- altered chord
+account: The sonorities over C and C# in bars 26-27 are passing chords between V7 and V65 and need no numerals.
+  Later bIII follows its secondary dominant and is followed by a borrowed viio7.
+moments:
+- at: '25.1'
+  to: '26.1'
+  asks: reading
+  accepts:
+  - reading: V7 in Eb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: the chord goes on, by way of passing chords, to its own first inversion
+    page: '363'
+    points_to: '27.2'
+  decorates: null
+- at: '26.1'
+  to: '27.1'
+  asks: reading
+  accepts:
+  - reading: V7 in Eb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: by step
+    says: the bass C is on the way from Bb to D; the chord joins V7 and V65
+    page: '363'
+    points_to: '27.2'
+  decorates:
+    reading: V7 in Eb
+    how: passing
+- at: '27.1'
+  to: '27.2'
+  asks: reading
+  accepts:
+  - reading: V7 in Eb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: by step
+    says: the bass C# is on the way from Bb to D; no numeral needed
+    page: '363'
+    points_to: '27.2'
+  decorates:
+    reading: V7 in Eb
+    how: passing
+- at: '27.2'
+  to: '28.1'
+  asks: reading
+  accepts:
+  - reading: V65 in Eb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: same chord on both sides
+    says: the goal of the passing chords from V7
+    page: '363'
+    points_to: '25.1'
+  decorates: null
+- at: '29.1'
+  to: '30.1'
+  asks: reading
+  accepts:
+  - reading: V65/bIII in Eb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: secondary dominant of the bIII that follows
+    page: '363'
+    points_to: '30.1'
+  decorates: null
+- at: '30.1'
+  to: 30.2.5
+  asks: reading
+  accepts:
+  - reading: bIII in Eb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: usual progression
+    says: preceded by its secondary dominant
+    page: '363'
+    points_to: '29.1'
+  decorates: null
+- at: '31.1'
+  to: '31.2'
+  asks: reading
+  accepts:
+  - reading: viio65 in Eb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons: []
+  decorates: null
+reconsiders: []
+quote: These chords do not require roman numerals.
+seen_before: true
+pattern: passing-chord-inside-one-chord
+also_shows: []

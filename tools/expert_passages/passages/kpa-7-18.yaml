@@ -1,0 +1,57 @@
+id: kpa-7-18
+source: Kostka, Payne and Almén 2023
+page: 105-106
+example: 7-18
+piece: Bach, Als vierzig Tag’ nach Ostern (chorale)
+bars: 3-5
+score:
+  corpus: early-choral-bach-johann-sebastian-chorales-208
+bar_note: The book prints from the last beat of bar 3; bar numbers agree with the file.
+kinds:
+- main and decorating chords
+- bass and inversion
+account: 'The lowered seventh degree in the bass gives a minor v6. It is no dominant: it is a passing chord that
+  joins the tonic to the pre-dominant iv6.'
+moments:
+- at: '4.1'
+  to: '4.2'
+  asks: reading
+  accepts:
+  - reading: v6 in e
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: by step
+    says: the bass steps down from the first degree through the lowered seventh to the lowered sixth, so the chord
+      only passes from i to iv6
+    page: '105'
+    points_to: '4.1'
+  - kind: usual progression
+    says: it lies between the tonic and the pre-dominant iv6; the minor v has no dominant function
+    page: '105'
+    points_to: '4.2'
+  decorates: null
+- at: '4.2'
+  to: '5.1'
+  asks: reading
+  accepts:
+  - reading: iv6 in e
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: usual progression
+    says: it is the pre-dominant chord to which the passing v6 leads
+    page: '105'
+    points_to: '4.2'
+  decorates: null
+reconsiders: []
+quote: Here, the v6 is clearly a passing chord that connects the tonic chord to the pre-dominant iv6.
+seen_before: false
+pattern: passing-chord-between-different-chords
+also_shows: []

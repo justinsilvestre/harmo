@@ -1,0 +1,59 @@
+id: asc-24-9
+source: Aldwell, Schachter and Cadwallader 2019
+page: '434'
+example: 24-9
+piece: Chopin, Mazurka op. 17 no. 3
+bars: upbeat to 4
+score:
+  file: asc-24-9.musicxml
+bar_note: the upbeat is measure 0 of the file
+kinds:
+- opening key
+- incomplete or broken chord
+- altered chord
+account: The unaccompanied upbeat stands for the tonic, but the first chord really heard is a diminished seventh chord
+  on the leading tone, borrowed into the major key. Its seventh, F flat, enters without preparation, and what follows
+  makes clear that it is the upper neighbor of E flat.
+moments:
+- at: '0.1'
+  to: '1.1'
+  asks: reading
+  accepts:
+  - reading: I in Ab
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: implied note
+    says: the upbeat tone stands for tonic harmony though no chord supports it
+    page: '434'
+    points_to: '0.1'
+  decorates: null
+- at: '1.1'
+  to: '1.2'
+  asks: reading
+  accepts:
+  - reading: viio7 in Ab
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: notes make the chord
+    says: the lowered sixth degree in place of the natural one makes the leading-tone seventh chord diminished in
+      a major key
+    page: '434'
+    points_to: '1.1'
+  - kind: resolution
+    says: what comes later shows the seventh, F flat, to be the upper neighbor of E flat
+    page: '434'
+    points_to: '1.2'
+  decorates: null
+reconsiders: []
+quote: the opening upbeat (which represents tonic harmony) is not supported by a chord
+seen_before: true
+pattern: lone-upbeat-then-borrowed-chord
+also_shows: []

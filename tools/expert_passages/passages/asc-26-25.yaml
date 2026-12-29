@@ -1,0 +1,93 @@
+id: asc-26-25
+source: Aldwell, Schachter and Cadwallader 2019
+page: 471-472
+example: 26-25
+piece: Schubert, Valse sentimentale op. 50 no. 13
+bars: 28-37
+score:
+  file: asc-26-25.musicxml
+bar_note: file measures carry the book's bar numbers (28-37); only the printed excerpt; the piece starts
+  earlier
+kinds:
+- altered chord
+- tonicization or modulation
+- nonchord tones
+account: The major chord on the third degree is a chord of mixture, not a dominant applied to vi. The
+  dominant seventh on the tonic note seems to be V7 of IV, but it goes to ii6 instead of IV, because a
+  suspended C sharp has to resolve to B. As IV and ii6 are so close, the chord may still be called V7
+  of IV with an irregular resolution.
+moments:
+- at: '28.1'
+  to: '29.1'
+  asks: reading
+  accepts:
+  - reading: III in A
+    stands: chosen
+  argued_against:
+  - V/vi in A
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: usual progression
+    says: 'not an applied chord: it does not go to vi, and is an altered iii in a motion through the third
+      degree'
+    page: '472'
+    points_to: '28.1'
+  - kind: other
+    says: major by mixture of its own quality (secondary mixture)
+    page: '472'
+    points_to: '28.1'
+  decorates: null
+- at: '29.1'
+  to: '31.1'
+  asks: reading
+  accepts:
+  - reading: V7/IV in A
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: The label stands under bar 30; that bar 29, with the same notes, belongs to it is inferred.
+  reasons:
+  - kind: notes make the chord
+    says: the tonic with G natural seems to function as V7 of IV
+    page: '471'
+    points_to: '29.1'
+  - kind: resolution
+    says: it suggests motion to IV, though it moves irregularly to ii6
+    page: '471'
+    points_to: '31.1'
+  decorates: null
+- at: '31.1'
+  to: '33.1'
+  asks: reading
+  accepts:
+  - reading: ii6 in A
+    stands: chosen
+  argued_against:
+  - IV in A
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: the suspended C sharp must resolve to B, which makes the chord ii6 and not IV
+    page: '471'
+    points_to: '31.3'
+  decorates: null
+reconsiders:
+- at: '31.1'
+  first: IV in A
+  then: ii6 in A
+  once: '31.3'
+  because:
+    kind: resolution
+    says: IV is expected after its dominant seventh, but the C sharp proves to be a suspension that goes
+      to B
+      (that IV is heard first is our inference; the author says it is expected)
+    page: '471'
+quote: it moves not to IV as expected but deceptively to ii6.
+seen_before: true
+pattern: applied-dominant-that-goes-elsewhere
+also_shows: []

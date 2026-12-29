@@ -1,0 +1,41 @@
+id: asc-14-1
+source: Aldwell, Schachter and Cadwallader 2019
+page: 229-230
+example: 14-1a
+piece: Bach, Chorale 32, Nun danket alle Gott
+bars: 1-2
+score:
+  corpus: early-choral-bach-johann-sebastian-chorales-032
+bar_note: The upbeat is measure 0.
+kinds:
+- main and decorating chords
+account: The IV in bar 1 does not lead to V as a preparation of the dominant but goes from tonic to tonic.
+  It arises from upper neighbors to 3 and 5 over a common tone, and so expands the tonic.
+moments:
+- at: '1.3'
+  to: '2.1'
+  asks: reading
+  accepts:
+  - reading: IV in A
+    stands: chosen
+  - reading: I in A
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: same chord on both sides
+    says: the chord moves from tonic to tonic and not to V
+    page: '230'
+    points_to: '2.1'
+  - kind: by step
+    says: two upper voices have neighbor motions, 3-4-3 and 5-6-5, while 1 is held
+    page: '230'
+    points_to: '1.3'
+  decorates: null
+reconsiders: []
+quote: this IV moves from tonic to tonic
+seen_before: false
+pattern: neighbor-chord-returning
+also_shows: []

@@ -1,0 +1,51 @@
+id: t01-5-17
+source: Temperley 2001, The Cognition of Basic Musical Structures
+page: "135-136"
+example: "5.17"
+piece: Schumann, Sehnsucht, op. 51 no. 1
+bars: "1-5"
+score:
+  file: t01-5-17.musicxml
+bar_note: 'the book counts the upbeat as bar 1, and so does the file; written from the printed notes; bars in quarter
+  notes: a 12/16 bar has three'
+kinds:
+- enharmonic
+- chord named by its resolution
+account: The chord on B flat at the start of bar 4 is written with G sharp. Until it resolves, a listener hears
+  a dominant seventh on B flat, with A flat. When the G sharp goes to A in the second half of the bar, it
+  turns out to have been a German sixth in D minor, and the note is G sharp after all.
+moments:
+- at: "4.1"
+  to: "4.2.5"
+  asks: reading
+  accepts:
+  - reading: Ger65 in d
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: the G sharp resolves by a diatonic half step to the A in the second half of the bar
+    page: "136"
+    points_to: "4.2.5"
+  - kind: spelling
+    says: in the D minor that follows, G sharp and A flat are both chromatic, so the resolution decides for G sharp
+    page: "136"
+    points_to: "4.1.25"
+  decorates: null
+reconsiders:
+- at: "4.1"
+  first: V7 in Eb
+  then: Ger65 in d
+  once: "4.2.5"
+  because:
+    kind: resolution
+    says: the G sharp goes to A and D minor follows (the author says only "a B flat dominant seventh"; its key is our
+      inference)
+    page: "136"
+quote: Retrospectively, however, they turn out to be G#'s, part of a German sixth chord in D minor
+seen_before: true
+pattern: dominant-seventh-turns-augmented-sixth
+also_shows: []

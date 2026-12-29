@@ -1,0 +1,116 @@
+id: asc-32-2a
+source: Aldwell, Schachter and Cadwallader 2019
+page: 599-600
+example: 32-2a
+piece: Bach, Mass in B minor, Crucifixus
+bars: 1-5
+score:
+  corpus: variations-and-grounds-bach-johann-sebastian-b-minor-mass-bwv232-crucifixus
+bar_note: null
+kinds:
+- nonchord tones
+- bass and inversion
+- sequence
+account: The bass goes down by half steps from i to V under a chain of 7-6 suspensions. The sevenths, reinforced
+  by fifths, coincide with chromatic passing tones in the bass, but they are suspensions that decorate the
+  sixth chords; they are not seventh chords, and the lower tone of each seventh is not a root. The authors
+  figure the bar of the dominant V 6/4-5/3-7.
+moments:
+- at: '2.1'
+  to: '2.3'
+  asks: reading
+  accepts:
+  - reading: v6 in e
+    stands: chosen
+  argued_against:
+  - viio7 in e
+  stated: words
+  sure: false
+  doubt: The authors give only the figures 7-6; the numeral of the sixth chord, B-D-F sharp, is read from the
+    notes, and what is argued against is "seventh chords" in general.
+  reasons:
+  - kind: resolution
+    says: the seventh C is a suspension that resolves to the sixth, B
+    page: '600'
+    points_to: '2.3'
+  - kind: bass
+    says: the bass D sharp is a chromatic passing tone, not a root
+    page: '599'
+    points_to: '2.1'
+  decorates: null
+- at: '2.3'
+  to: '3.1'
+  asks: reading
+  accepts:
+  - reading: v6 in e
+    stands: chosen
+  argued_against: []
+  stated: diagram
+  sure: false
+  doubt: Figure 6 only; numeral read from the notes.
+  reasons:
+  - kind: resolution
+    says: the sixth to which the suspension resolves
+    page: '600'
+    points_to: '2.3'
+  decorates: null
+- at: '3.1'
+  to: '3.3'
+  asks: reading
+  accepts:
+  - reading: iv6 in e
+    stands: chosen
+  argued_against:
+  - viø7 in e
+  stated: words
+  sure: false
+  doubt: The authors give only the figures 7-6; the numeral of the sixth chord, A-C-E, is read from the notes.
+  reasons:
+  - kind: resolution
+    says: the seventh B is a suspension that resolves to the sixth, A
+    page: '600'
+    points_to: '3.3'
+  - kind: bass
+    says: the bass C sharp is a chromatic passing tone, not a root
+    page: '599'
+    points_to: '3.1'
+  decorates: null
+- at: '4.1'
+  to: '4.3'
+  asks: reading
+  accepts:
+  - reading: i64 in e
+    stands: chosen
+  - reading: V in e
+    stands: also possible
+  argued_against: []
+  stated: diagram
+  sure: true
+  doubt: null
+  reasons:
+  - kind: goal
+    says: the chromatic bass leads from i to V
+    page: '600'
+    points_to: '4.1'
+  decorates: null
+- at: '4.3'
+  to: '5.1'
+  asks: reading
+  accepts:
+  - reading: V in e
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: goal
+    says: the chromatic bass leads from i to V
+    page: '600'
+    points_to: '4.1'
+  decorates: null
+reconsiders: []
+quote: the 7ths are suspensions decorating 6’s; they are not seventh chords.
+seen_before: false
+pattern: suspensions-over-parallel-sixth-chords
+also_shows: []

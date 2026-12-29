@@ -1,0 +1,120 @@
+id: asc-25-18
+source: Aldwell, Schachter and Cadwallader 2019
+page: 449-450
+example: 25-18
+piece: Handel, Harpsichord Suite no. 3, i
+bars: 11-16
+score:
+  file: asc-25-18.musicxml
+bar_note: only the bars the book prints; numbered as in the piece
+kinds:
+- tonicization or modulation
+- main and decorating chords
+- chord named by its resolution
+account: 'A seventh chord on the lowered seventh degree of D minor is also the dominant seventh of the relative major,
+  and here a resolution there is strongly expected: the G minor chord before it suggests two-five in F, it lasts three
+  bars, and an F major chord passes within it. It goes on instead to the dominant of D minor, which is surprising
+  and dramatic. The authors speak of an expectation, not of hearing the chord anew.'
+moments:
+- at: '11.1'
+  to: '12.1'
+  asks: reading
+  accepts:
+  - reading: iv in d
+    stands: chosen
+  - reading: ii in F
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: usual progression
+    says: with the seventh chord after it, the G minor chord suggests two-five in F
+    page: '449'
+    points_to: '12.1'
+  decorates: null
+- at: '12.1'
+  to: '15.1'
+  asks: reading
+  accepts:
+  - reading: VII7 in d
+    stands: chosen
+  - reading: V7/III in d
+    stands: also possible
+  - reading: V7 in F
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: the chord goes on to the first-inversion dominant seventh of D minor and not to the third degree
+    page: '449'
+    points_to: '15.1'
+  - kind: usual progression
+    says: after a G minor chord it suggests two-five in F, so the third degree is expected
+    page: '449'
+    points_to: '11.1'
+  - kind: length
+    says: it lasts three bars, which strengthens the expectation of the third degree
+    page: '449'
+  decorates: null
+- at: '13.1'
+  to: '14.1'
+  asks: reading
+  accepts:
+  - reading: VII7 in d
+    stands: chosen
+  - reading: III64 in d
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: The text prints the figure 6/5 for the F major chord, the example 6/4, which is what the notes show.
+  reasons:
+  - kind: by step
+    says: the F major chord passes within the seventh chord and expands it
+    page: '449'
+    points_to: '13.1'
+  - kind: bass
+    says: the bass C stays under the F major chord
+    page: '450'
+    points_to: '13.1'
+  decorates:
+    reading: VII7 in d
+    how: passing
+- at: '15.1'
+  to: '16.1'
+  asks: reading
+  accepts:
+  - reading: V65 in d
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: the chord leads to the tonic of D minor
+    page: '449'
+    points_to: '16.1'
+  decorates: null
+- at: '16.1'
+  to: null
+  asks: reading
+  accepts:
+  - reading: i in d
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons: []
+  decorates: null
+reconsiders: []
+quote: it extends for three bars, expanded by a passing F major
+seen_before: true
+pattern: applied-dominant-that-goes-elsewhere
+also_shows: ['passing-chord-inside-one-chord']

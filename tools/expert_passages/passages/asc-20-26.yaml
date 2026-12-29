@@ -1,0 +1,80 @@
+id: asc-20-26
+source: Aldwell, Schachter and Cadwallader 2019
+page: 355-356
+example: 20-26
+piece: Schumann, Albumblätter op. 99 no. 5
+bars: 3-4
+score:
+  file: asc-20-26.musicxml
+bar_note: The file holds the bars printed in the book, numbered as there.
+kinds:
+- six-four
+- incomplete or broken chord
+- cadence
+account: 'After V a tonic six-four comes before its root position. It is no cadential six-four: the root-position
+  tonic that follows makes it stable after the event. The six-four can stand for the upper voices of a tonic whose
+  bass comes late, and its bass note is really an inner voice.'
+moments:
+- at: '4.1'
+  to: 4.1.5
+  asks: reading
+  accepts:
+  - reading: ii6 in Eb
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: No key is printed; it follows from the numerals over these notes.
+  reasons: []
+  decorates: null
+- at: 4.1.5
+  to: '4.2'
+  asks: reading
+  accepts:
+  - reading: V in Eb
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: false
+  doubt: The numeral is V with a figure 6 over the bass B flat, and the notes are B flat, D, G. The figure is taken
+    to mean a sixth above the root of V, not a first inversion.
+  reasons: []
+  decorates: null
+- at: '4.2'
+  to: end
+  asks: reading
+  accepts:
+  - reading: I in Eb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: the root-position chord that follows makes the six-four stable
+    page: '355'
+    points_to: 4.2.5
+  - kind: implied note
+    says: it can stand for the upper voices of a tonic chord whose bass is delayed
+    page: '355'
+    points_to: 4.2.5
+  - kind: bass
+    says: in this context the bass of the six-four acts as an inner voice of the root-position chord
+    page: '356'
+    points_to: '4.2'
+  decorates: null
+reconsiders:
+- at: '4.2'
+  first: null
+  then: I in Eb
+  once: 4.2.5
+  because:
+    kind: resolution
+    says: the six-four becomes stable only in retrospect, through the root position after it; the book does not name
+      what it is heard as before
+    page: '355'
+quote: can represent the upper voices of a
+seen_before: true
+pattern: six-four-after-the-dominant-is-tonic
+also_shows: []

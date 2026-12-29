@@ -1,0 +1,130 @@
+id: asc-27-1
+source: Aldwell, Schachter and Cadwallader 2019
+page: 484-487
+example: 27-1
+piece: Mendelssohn, Lobgesang (Symphony no. 2), Allegretto un poco agitato
+bars: 1-10
+score:
+  file: asc-27-1.musicxml
+bar_note: the upbeat is measure 0 of the file
+kinds:
+- change of key
+- sequence
+- common chord
+account: 'The music goes from G minor to D minor through a sequence of falling fifths in the bass, C-F-B flat-E,
+  that ends on A, the dominant of D minor. No common chord is to be looked for: the likeliest, the seventh chord
+  on B flat in bar 6, is in the middle of the sequence and does not sound like a turning point. The augmented fourth
+  in the bass of that bar helps to turn the ear toward D.'
+moments:
+- at: '1.1'
+  to: '5.1'
+  asks: key
+  accepts:
+  - reading: g
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: starts or ends the phrase
+    says: main tonic from which the sequence sets out
+    page: '487'
+    points_to: '1.1'
+  decorates: null
+- at: '6.1'
+  to: 6.2.5
+  asks: chord
+  accepts:
+  - reading: Bb maj7 / Bb
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: The authors call it only the seventh chord on B flat; the quality is read from the notes. What they deny
+    is that it is the common chord of G minor and D minor.
+  reasons:
+  - kind: sequence
+    says: it stands in the middle of a sequence and does not sound like a pivot; the sequence as a whole is the
+      transition
+    page: '487'
+    points_to: '6.1'
+  decorates: null
+- at: 6.2.5
+  to: '7.1'
+  asks: reading
+  accepts:
+  - reading: V7/V in d
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: false
+  doubt: The text says "applied chord (bar 6)" and that the sequence leads to A as V of D minor; the numeral is
+    inferred.
+  reasons:
+  - kind: dominant of the new key
+    says: the augmented fourth in the bass, B flat to E, helps to orient the listener toward D
+    page: '487'
+    points_to: '6.1'
+  - kind: resolution
+    says: a prominent applied chord that leads to A, V of D minor
+    page: '485'
+    points_to: '7.1'
+  decorates: null
+- at: '7.1'
+  to: '8.1'
+  asks: reading
+  accepts:
+  - reading: V in d
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: The bar starts with a six-four over A, which the authors do not mention.
+  reasons:
+  - kind: goal
+    says: the sequence of falling fifths leads to A, V of D minor
+    page: '487'
+    points_to: '7.1'
+  decorates: null
+- at: '8.1'
+  to: '9.1'
+  asks: reading
+  accepts:
+  - reading: i in d
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: goal
+    says: the bass reaches the D minor tonic entirely by falling fifths
+    page: '487'
+    points_to: '8.1'
+  decorates: null
+- at: '8.1'
+  to: null
+  asks: key
+  accepts:
+  - reading: d
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: goal
+    says: the sequence of falling fifths leads to V of D minor and on to its tonic
+    page: '487'
+    points_to: '8.1'
+  - kind: sequence
+    says: the sequence as a whole is the transition between the keys, without a pivot
+    page: '487'
+    points_to: '5.1'
+  decorates: null
+reconsiders: []
+quote: It would be pointless to search for a pivot chord in this quotation.
+seen_before: true
+pattern: no-turning-point-inside-sequence
+also_shows: []

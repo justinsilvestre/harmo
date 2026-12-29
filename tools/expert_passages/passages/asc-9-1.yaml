@@ -1,0 +1,103 @@
+id: asc-9-1
+source: Aldwell, Schachter and Cadwallader 2019
+page: 148-154
+example: 9-1
+piece: Schubert, Impromptu in A-flat, D. 935 No. 2
+bars: 1-8
+score:
+  file: asc-9-1.musicxml
+bar_note: The upbeat is measure 0. The file ends with the printed half note of bar 8.
+kinds:
+- main and decorating chords
+- bass and inversion
+- incomplete or broken chord
+account: The phrase has only tonic chords and inversions of V7, and as a whole it expands the tonic. The bass tones
+  B flat, G and D flat are a passing tone and two incomplete neighbors around A flat and C, the stable tones; they
+  carry V43, V65 and V42 in turn. The V42 of bar 6 lacks its G because of the texture. They are neighboring and
+  passing chords that prolong the tonic.
+moments:
+- at: '1.1'
+  to: '8.3'
+  asks: key
+  accepts:
+  - reading: Ab
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: emphasis
+    says: the stable, important tones of melody and bass are A flat and C, both of the tonic triad
+    page: '148'
+    points_to: '1.1'
+  decorates: null
+- at: '2.2'
+  to: '3.1'
+  asks: reading
+  accepts:
+  - reading: I in Ab
+    stands: chosen
+  - reading: V43 in Ab
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: by step
+    says: B flat in the bass passes from A flat to C; the seventh goes up to E flat with it
+    page: 148-150
+    points_to: '2.1'
+  decorates:
+    reading: I in Ab
+    how: passing
+- at: '3.3'
+  to: '4.1'
+  asks: reading
+  accepts:
+  - reading: I in Ab
+    stands: chosen
+  - reading: V65 in Ab
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: by step
+    says: G in the bass is an incomplete neighbor to the following A flat
+    page: '148'
+    points_to: '3.3'
+  decorates:
+    reading: I in Ab
+    how: incomplete neighbor
+- at: '6.2'
+  to: '7.1'
+  asks: reading
+  accepts:
+  - reading: I in Ab
+    stands: chosen
+  - reading: V42 in Ab
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: by step
+    says: D flat in the bass is an incomplete neighbor leading to C
+    page: '148'
+    points_to: '6.1'
+  - kind: implied note
+    says: the G is missing; the held E flat and the octave doubling leave no room for it
+    page: '153'
+    points_to: '6.2'
+  decorates:
+    reading: I in Ab
+    how: incomplete neighbor
+reconsiders: []
+quote: The phrase unmistakably expands an underlying tonic
+seen_before: true
+pattern: inverted-dominants-around-tonic-notes
+also_shows: []

@@ -1,0 +1,94 @@
+id: cad-8-20d
+source: 'Caplin 2024, Cadence: A Study of Closure in Tonal Music'
+page: '457'
+example: 8.20d
+piece: Schumann, "Waldesgespräch," Liederkreis Op. 39 no. 3
+bars: 59-65
+score:
+  file: cad-8-20d.musicxml
+bar_note: the file holds only what the book prints; measure 1 is bar 59
+kinds:
+- altered chord
+- cadence
+- chord named by its resolution
+account: 'A cadence is prepared, but the bass steps down from the fifth degree through the fourth to the third, and there
+  a diminished seventh applied to ii stands where the first-inversion tonic would be. The chord does not go to ii: it is taken
+  anew as a common-tone diminished seventh and resolves to the dominant. The real close follows three bars later.'
+moments:
+- at: '2.1'
+  to: '2.3'
+  asks: reading
+  accepts:
+  - reading: I64 in E
+    stands: chosen
+  argued_against: []
+  stated: label
+  sure: true
+  doubt: null
+  reasons: []
+  decorates: null
+- at: '2.3'
+  to: '3.1'
+  asks: reading
+  accepts:
+  - reading: V42 in E
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: bass
+    says: the bass passes down through the fourth degree
+    page: '457'
+    points_to: '2.3'
+  decorates: null
+- at: '3.1'
+  to: '3.2'
+  asks: reading
+  accepts:
+  - reading: viio65/ii in E
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: cadential role
+    says: it is an unusual substitute for the first-inversion tonic at the goal of the cadence
+    page: '457'
+    points_to: '3.1'
+  - kind: bass
+    says: the bass comes down by step from the fifth degree to the third
+    page: '457'
+    points_to: '2.2'
+  decorates: null
+- at: '3.2'
+  to: '4.1'
+  asks: reading
+  accepts:
+  - reading: cto7 in E
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: resolution
+    says: it goes to the dominant and not to ii as expected
+    page: '457'
+    points_to: '4.1'
+  decorates: null
+reconsiders:
+- at: '3.1'
+  first: viio65/ii in E
+  then: cto7 in E
+  once: '4.1'
+  because:
+    kind: resolution
+    says: it resolves to the dominant four-three
+    page: '457'
+quote: does not resolve to II as expected, but is reinterpreted as a common-tone diminished seventh
+seen_before: false
+pattern: altered-tonic-in-place-of-tonic
+also_shows: []

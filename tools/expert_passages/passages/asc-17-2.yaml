@@ -1,0 +1,97 @@
+id: asc-17-2
+source: Aldwell, Schachter and Cadwallader 2019
+page: 283-284, 291
+example: 17-2
+piece: Bach, Chorale 265, Was mein Gott will, das gscheh allzeit
+bars: 1-5
+score:
+  corpus: early-choral-bach-johann-sebastian-chorales-265
+bar_note: The upbeat is measure 0.
+kinds:
+- main and decorating chords
+- sequence
+account: Rising fifths lead from III, tonicized in the first phrase, to the cadential V. The real line
+  is III-iv-V, rising by step; VII and i are only the upper fifths of III and iv and join one main chord
+  to the next. The i before the cadential V is a tonic in name only and no part of the harmonic frame.
+moments:
+- at: '3.1'
+  to: '3.2'
+  asks: reading
+  accepts:
+  - reading: III in b
+    stands: chosen
+  - reading: VII in b
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: sequence
+    says: in rising fifths a stepwise line is decorated by the upper fifths of its chords
+    page: '283'
+    points_to: '3.1'
+  decorates:
+    reading: III in b
+    how: upper fifth
+- at: '3.2'
+  to: '3.4'
+  asks: reading
+  accepts:
+  - reading: iv in b
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: by step
+    says: it is built on the passing tone of the large line III-iv-V
+    page: '291'
+    points_to: '3.2'
+  decorates: null
+- at: '3.4'
+  to: '4.1'
+  asks: reading
+  accepts:
+  - reading: iv in b
+    stands: chosen
+  - reading: i in b
+    stands: also possible
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: sequence
+    says: it is the upper fifth of iv and connects it smoothly with V
+    page: '283'
+    points_to: '3.4'
+  - kind: other
+    says: it does not behave like a tonic and is no part of the harmonic frame
+    page: '283'
+    points_to: '3.4'
+  decorates:
+    reading: iv in b
+    how: upper fifth
+- at: '4.1'
+  to: '5.1'
+  asks: reading
+  accepts:
+  - reading: V in b
+    stands: chosen
+  argued_against: []
+  stated: words
+  sure: true
+  doubt: null
+  reasons:
+  - kind: goal
+    says: the cadential V to which the rising line leads
+    page: '283'
+    points_to: '4.1'
+  decorates: null
+reconsiders: []
+quote: is a i in name only, not in behavior
+seen_before: true
+pattern: fifth-chord-belongs-to-chord-before
+also_shows: []
