@@ -56,12 +56,6 @@ pub fn is_strong_dominant(label: &Label) -> bool {
     label.inversion == 0 && matches!(label.quality, Quality::Major | Quality::DominantSeventh)
 }
 
-/// Whether a dominant can't stand without the chord it leads to: a chord on the leading tone, or a dominant seventh whose
-/// root is not in the bass.
-pub fn needs_its_goal(label: &Label) -> bool {
-    is_diminished(label.quality) || (label.quality == Quality::DominantSeventh && label.inversion > 0)
-}
-
 /// Whether a chord stands where the dominant before it leads: its goal, or in place of the tonic the triad on the sixth
 /// degree, or the tonic after an applied chord.
 pub fn resolves(chord: &Label, before: &Label) -> bool {

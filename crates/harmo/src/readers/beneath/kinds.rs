@@ -7,8 +7,8 @@ use super::rules::{
 };
 use super::voice_leading::{
     falls_a_fifth, goes_one_way, goes_to_its_goal, how_the_bass_goes, is_dominant, is_dominant_of,
-    is_part_of, is_same_bass, is_same_chord, is_same_root, is_strong_dominant, is_tonic_six_four,
-    is_unstable, moves_by_step, needs_its_goal, prepares_dominant, resolves,
+    is_part_of, is_same_bass, is_same_chord, is_same_root, is_strong_dominant, is_tonic, is_tonic_six_four,
+    is_unstable, moves_by_step, prepares_dominant, resolves,
 };
 use super::{Decoration, How, Music};
 use crate::readers::Finding;
@@ -45,7 +45,7 @@ impl Music<'_> {
         how: How,
         found: &[Finding],
     ) -> Vec<Decoration> {
-        let one = |chord| Decoration { chord, main, how, known_by, found: found.to_vec() };
+        let one = |chord| Decoration { chord, main, how, resolves: false, known_by, found: found.to_vec() };
         group.members().map(one).collect()
     }
 }
@@ -79,6 +79,7 @@ pub(super) fn delayed_dominant(music: &Music, chord: usize) -> Vec<Decoration> {
         chord,
         main: dominant,
         how: How::CadentialSixFour,
+        resolves: false,
         known_by: dominant,
         found: found(dominant),
     };
@@ -89,7 +90,8 @@ pub(super) fn delayed_dominant(music: &Music, chord: usize) -> Vec<Decoration> {
     // A stronger beat between the two would be where the music arrives, and the six-four no delay.
     let is_between = is_delayed(next + 1)
         && moves_by_step(music.label(chord), music.label(next))
-        && music.chords[next].level <= music.chords[chord].level;
+        && music.chords[next].level <= music.chords[chord].level
+        && !passes_through(music, chord);
     if !is_between {
         return vec![];
     }
@@ -102,10 +104,18 @@ pub(super) fn delayed_dominant(music: &Music, chord: usize) -> Vec<Decoration> {
         chord: next,
         main: next + 1,
         how: How::Neighbor,
+        resolves: false,
         known_by: next + 1,
         found: vec![Finding::new(SIX_FOUR_DELAYS.id, says)],
     };
     vec![delays(next + 1), between]
+}
+
+/// Whether the bass steps through a six-four in one direction, so that it passes and delays no dominant.
+fn passes_through(music: &Music, six_four: usize) -> bool {
+    six_four > 0
+        && music.is_unbroken(six_four - 1, six_four)
+        && goes_one_way(&[music.label(six_four - 1), music.label(six_four), music.label(six_four + 1)])
 }
 
 /// What stands between the chord of group `main` and its next statement, where it only connects the two.
@@ -152,15 +162,23 @@ fn one_between(music: &Music, (from, to): (&Group, &Group), one: &Group) -> Vec<
         true => tonic_in_dominant(music, (from, to), one),
         false => one_by_step(music, (from, to), one),
     };
-    found.map_or(vec![], |found| music.decorate(one, (from.last, to.first), how, &found))
+    // Such a dominant connects two statements of its goal, and yet goes to the second by itself.
+    let is_marked = how == How::IncompleteNeighbor || one.level > from.level;
+    let resolves = is_marked && is_dominant_of(closes, after);
+    let decorate = |found: Vec<Finding>| music.decorate(one, (from.last, to.first), how, &found);
+    let mut decorating = found.map_or(vec![], decorate);
+    decorating.iter_mut().for_each(|decoration| decoration.resolves = resolves);
+    decorating
 }
 
 /// Whether a chord between two statements of another prepares or tonicizes what comes after it, so that it has work of its
 /// own (`rules::OWN_WORK`). A chord applied to the main chord itself only leads back to it.
 fn goes_on_its_way(before: &Label, chord: &Label, after: &Label) -> bool {
-    let is_held = is_same_bass(before, chord);
+    let is_held = is_same_bass(before, chord) && is_same_bass(chord, after);
     let prepares = !is_held && after.inversion == 0 && prepares_dominant(chord, after);
-    prepares || (goes_to_its_goal(chord, after) && !is_dominant_of(chord, after))
+    prepares
+        || (is_dominant(chord) && prepares_dominant(before, chord))
+        || (goes_to_its_goal(chord, after) && !is_dominant_of(chord, after))
 }
 
 /// `rules::BETWEEN_STATEMENTS` and `rules::OWN_WORK`
@@ -169,8 +187,8 @@ fn one_by_step(music: &Music, (from, to): (&Group, &Group), one: &Group) -> Opti
     let (opens, closes) = (music.label(one.first), music.label(one.last));
     let (into, out) = (moves_by_step(before, opens), moves_by_step(closes, after));
     let is_spread = !is_same_bass(before, after) && is_same_root(before, after);
-    let is_smooth = (into && out) || ((into || out) && is_spread);
     let leads_back = |label: &Label| is_dominant(label) || is_dominant_of(label, after);
+    let is_smooth = (into && out) || ((into || out) && is_spread);
     let is_strong = |chord| leads_back(music.label(chord)) && is_strong_dominant(music.label(chord));
     let light = why_light(music, (from, to), one)?;
     if !is_smooth || one.members().any(is_strong) {
@@ -196,8 +214,6 @@ fn why_light(music: &Music, (from, to): (&Group, &Group), one: &Group) -> Option
     let hangs_over_bass = opens.inversion > 1 && is_same_bass(before, opens) && is_same_bass(closes, after);
     if !is_heavier {
         Some("it isn't both longer and on a stronger beat than the chord before it")
-    } else if is_dominant_of(opens, before) && needs_its_goal(opens) {
-        Some("it is a dominant that can't stand without the chord it leads to, however long and strong it is")
     } else if hangs_over_bass {
         Some("its bass is only the note held from the chord before, however long and strong it is")
     } else {
@@ -254,7 +270,14 @@ fn several_between(
     };
     let says = format!("{} {says} join {} and {}", labels.len(), named(before), named(after));
     let found = [Finding::new(rule.id, says)];
-    let one = |chord| Decoration { chord, main: from.last, how, known_by: to.first, found: found.to_vec() };
+    let one = |chord| Decoration {
+        chord,
+        main: from.last,
+        how,
+        resolves: false,
+        known_by: to.first,
+        found: found.to_vec(),
+    };
     row.map(one).collect()
 }
 
@@ -273,6 +296,7 @@ pub(super) fn fifth_to_sixth(music: &Music, group: usize) -> Vec<Decoration> {
         && before.key == sixth.key
         && one.members().all(|member| is_same_bass(before, music.label(member)))
         && !is_dominant(sixth)
+        && !is_tonic(sixth)
         && sixth.tonicized.is_none();
     let after = music.label(next.first);
     let goes_on = goes_to_its_goal(sixth, after)

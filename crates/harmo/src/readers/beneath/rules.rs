@@ -40,12 +40,13 @@ pub const OWN_WORK: ReaderRule = ReaderRule {
     id: "beneath.own_work",
     summary: "A chord with work of its own decorates nothing: a dominant in root position; an applied chord that goes to a \
               goal other than the main chord, and an augmented sixth that goes to the dominant; a chord on the second or fourth \
-              degree that prepares a dominant in root position; a chord at which a phrase or cadence ends, unless the chord \
-              around it was the goal already; and a chord both longer and on a stronger beat than the one before it. However \
-              long and strong they are, two chords have no such weight: an inverted dominant or a leading-tone chord between two \
-              statements of its own goal, since it needs that goal, and a six-four or a seventh chord over its seventh, where its \
-              bass is only the note that the main chord holds. A chord whose triad belongs whole to the main chord, as where one \
-              chord is named in two keys, isn't another chord.",
+              degree that prepares a dominant in root position, and the dominant that such a chord prepares; a chord at which a \
+              phrase or cadence ends, unless the chord around it was the goal already; and a chord both longer and on a stronger \
+              beat than the one before it, unless it is a six-four or a seventh chord over its seventh whose bass is only the \
+              note that the main chord holds. An inverted dominant between two statements of its goal decorates it, but where \
+              its bass is reached or left by leap, or it stands on a stronger beat than the first statement, it can as well be \
+              heard to go there by work of its own. A chord whose triad belongs whole to the main chord, as where one chord is \
+              named in two keys, isn't another chord.",
     citations: &[
         Citation {
             source: KOSTKA_PAYNE_ALMEN_2023,
@@ -108,7 +109,8 @@ pub const SIX_FOUR_DELAYS: ReaderRule = ReaderRule {
     id: "beneath.six_four_delays",
     summary: "A tonic six-four that goes to a dominant in root position over the same bass decorates that dominant, and so does \
               a single chord that comes between the two, leaves the bass by step, and doesn't stand on a stronger beat than \
-              the six-four, which would then delay nothing.",
+              the six-four, which would then delay nothing. A six-four through which the bass steps in one direction only \
+              passes.",
     citations: &[
         Citation {
             source: ALDWELL_SCHACHTER_CADWALLADER_2019,
@@ -130,7 +132,7 @@ pub const FIFTH_TO_SIXTH: ReaderRule = ReaderRule {
     summary: "A sixth chord over the root of the chord before decorates that chord, whose fifth only moves up to a sixth. It \
               has work of its own where it goes on to another bass or another form of its own, where its root falls a fifth to \
               the next chord or to the dominant that a tonic six-four delays, where it is the chord on the fourth or the \
-              lowered second degree and goes to a dominant, and where it is an augmented sixth that goes to one.",
+              lowered second degree and goes to a dominant, where it is an augmented sixth that goes to one, and where it is the tonic.",
     citations: &[
         Citation {
             source: ALDWELL_SCHACHTER_CADWALLADER_2019,

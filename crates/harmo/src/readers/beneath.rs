@@ -65,6 +65,8 @@ pub struct Decoration {
     /// The chord that goes on beneath it, by the place of its statement that decided.
     pub main: usize,
     pub how: How,
+    /// Whether it is a dominant that can as well be heard to go to the main chord by work of its own.
+    pub resolves: bool,
     /// The chord whose beginning had to be heard before this could be said.
     pub known_by: usize,
     pub found: Vec<Finding>,

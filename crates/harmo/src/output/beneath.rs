@@ -30,6 +30,8 @@ pub struct BeneathOutput {
     pub main: NamedReading,
     pub main_start: f64,
     pub how: How,
+    /// Whether the chord is a dominant that can as well be heard to go to the main chord by work of its own.
+    pub resolves: bool,
     /// The relation in a sentence.
     pub says: String,
     /// The slice whose states show it: the last that begins within the settled lag of the chord that shows it.
@@ -58,15 +60,22 @@ impl NamedReading {
     }
 }
 
-fn sentence(decorating: &Label, main: &Label, how: How) -> String {
+fn sentence(decorating: &Label, main: &Label, found: &Decoration) -> String {
     let same_key =
         if decorating.key == main.key { String::new() } else { format!(" in {}", decorating.key.name()) };
+    let (figure, main_figure, how) = (decorating.figure(), main.figure(), found.how.in_words());
+    let (only, also) = match found.resolves {
+        true => (
+            "",
+            format!(
+                " It can as well be heard as a dominant with work of its own, which resolves to {main_figure}."
+            ),
+        ),
+        false => ("only ", String::new()),
+    };
+    let key = main.key.name();
     format!(
-        "{}{same_key} only decorates {} in {}, which goes on beneath it: it is {}.",
-        decorating.figure(),
-        main.figure(),
-        main.key.name(),
-        how.in_words()
+        "{figure}{same_key} {only}decorates {main_figure} in {key}, which goes on beneath it: it is {how}.{also}"
     )
 }
 
@@ -108,7 +117,8 @@ fn describe(context: &CadenceContext, line: &[Heading], found: &Decoration) -> B
         main: NamedReading::of(&main.label),
         main_start: main.start,
         how: found.how,
-        says: sentence(&decorating.chord.label, &main.label, found.how),
+        resolves: found.resolves,
+        says: sentence(&decorating.chord.label, &main.label, found),
         beam_slice: known.last(),
         given_slice: known.given_through(),
         given_at: known.given_at(),

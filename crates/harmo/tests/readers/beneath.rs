@@ -52,11 +52,40 @@ fn a_dominant_in_root_position_between_two_tonics_has_work_of_its_own() {
     assert_eq!(found(&line(&[TONIC, ("G", Quality::Major, "G", 1.0, 2), TONIC])), []);
 }
 
+/// The tonic, an inverted dominant on the beat given and over the bass given, and the tonic again.
+fn dominant_between_tonics(bass: &'static str, level: u8, back: &'static str) -> Vec<ChordHeard> {
+    let dominant = ("G", Quality::DominantSeventh, bass, 1.0, level);
+    line(&[("C", Quality::Major, "C", 2.0, 3), dominant, ("C", Quality::Major, back, 2.0, 3)])
+}
+
 #[test]
-fn an_inverted_dominant_between_two_tonics_decorates_them_even_on_a_stronger_beat() {
-    let dominant = ("G", Quality::DominantSeventh, "B", 4.0, 4);
-    let chords = line(&[("C", Quality::Major, "C", 2.0, 3), dominant, TONIC]);
+fn an_inverted_dominant_that_steps_from_the_tonic_and_back_on_a_weaker_beat_only_decorates_it() {
+    let chords = dominant_between_tonics("B", 2, "C");
     assert_eq!(found(&chords), [(1, 0, How::Neighbor)]);
+    assert!(!decorations(&chords)[0].resolves);
+}
+
+#[test]
+fn an_inverted_dominant_on_a_stronger_beat_than_the_tonic_before_it_can_be_heard_to_resolve_as_well() {
+    assert!(decorations(&dominant_between_tonics("B", 4, "C"))[0].resolves);
+}
+
+#[test]
+fn an_inverted_dominant_that_the_bass_reaches_by_leap_can_be_heard_to_resolve_as_well() {
+    let chords = dominant_between_tonics("F", 2, "E");
+    assert_eq!(found(&chords), [(1, 0, How::IncompleteNeighbor)]);
+    assert!(decorations(&chords)[0].resolves);
+}
+
+#[test]
+fn a_six_four_that_the_bass_steps_through_passes_within_the_chord_around_it_and_delays_no_dominant() {
+    let chords = line(&[
+        ("F", Quality::Major, "A", 1.0, 3),
+        ("C", Quality::Major, "G", 1.0, 2),
+        ("F", Quality::Major, "F", 1.0, 1),
+        DOMINANT,
+    ]);
+    assert_eq!(found(&chords), [(1, 0, How::Passing)]);
 }
 
 #[test]
