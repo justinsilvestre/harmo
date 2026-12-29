@@ -24,7 +24,7 @@ It reads the readings ranked first at each slice two bars on, as they follow one
 **A chord with work of its own decorates nothing.** Saying that such a chord only decorates is the mistake to avoid. Work of its own have:
 
 - a dominant in root position, of the main chord as well as of the key, and the chord that a dominant leads to. The triad on the sixth degree counts as such a chord, too, where it takes the place of the tonic;
-- a dominant that a chord on the second or fourth degree prepares, and an applied chord that goes to a goal other than the main chord, and an augmented sixth that goes to the dominant;
+- a dominant that a chord on the second or fourth degree prepares, an applied chord that goes to a goal other than the main chord, and an augmented sixth that goes to the dominant;
 - a chord on the second or fourth degree that prepares a dominant in root position, and in the last row, where only the sixth is new, one that prepares any dominant;
 - a chord at which a phrase or cadence ends, unless the main chord ended one already;
 - a chord both longer and on a stronger beat than the one before it. This doesn't hold for a six-four or a chord over its seventh above the bass that the main chord holds.
