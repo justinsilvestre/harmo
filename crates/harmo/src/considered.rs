@@ -19,7 +19,7 @@ use crate::offers::offered::by_states::Given;
 use crate::offers::offered::holders::{Offering, offering};
 use crate::offers::offered::reasons::{LetIn, NotOffered};
 use crate::offers::order::cost::Affordable;
-use crate::offers::order::look_back::CadenceAhead;
+use crate::offers::order::look_back::ArrivalAhead;
 use crate::offers::order::{Moment, tied_groups};
 use crate::offers::preferred::preferred;
 use crate::offers::preferred::reasons::Because;
@@ -77,7 +77,7 @@ pub enum Passed {
         why: LetIn,
         more: f64,
         preferred: Option<Because>,
-        leads_to: Option<CadenceAhead>,
+        leads_to: Option<ArrivalAhead>,
     },
 }
 

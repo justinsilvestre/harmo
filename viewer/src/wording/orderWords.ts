@@ -1,4 +1,4 @@
-import type { CadenceAhead, ChordInKey, Standing, WholeCost } from "../analysisDocument";
+import type { ArrivalAhead, ChordInKey, Standing, WholeCost } from "../analysisDocument";
 import { againstWords, decimal } from "./againstWords";
 import type { ExplanationInput, ExplanationSection, Sentence } from "./explanationTypes";
 import { capitalized, listWords } from "./grammar";
@@ -478,12 +478,23 @@ interface Displacing {
   words: (input: ExplanationInput) => string;
 }
 
+/** The `about` of the principle by which each kind of arrival lets its key be heard before it. */
+const arrivalPrinciples: Record<ArrivalAhead["by"], string> = {
+  cadence: "cadence",
+  half_cadence: "dominant",
+  resolution: "dominant",
+  mode: "mode",
+};
+
 function displacing(offer: ExplanationInput["offers"][number]): Displacing | undefined {
   const standing = keyStanding(offer);
   const { leads_to, resolves_before, displaces } = standing ?? {};
   const key = keyWords(offer.reading.key);
   if (leads_to !== undefined)
-    return { about: "cadence", words: (input) => leadingWords(input, key, leads_to) };
+    return {
+      about: arrivalPrinciples[leads_to.by],
+      words: (input) => leadingWords(input, key, leads_to),
+    };
   if (resolves_before !== undefined)
     return { about: "resolving", words: () => resolvingWords(key, keyWords(resolves_before)) };
   if (displaces !== undefined)
@@ -524,38 +535,54 @@ function displacingSentences(input: ExplanationInput): Sentence[] {
  * the first that belongs to B♭ major and not to E♭ major. So nothing counts against B♭ major there. E♭ major can name the chord
  * here too: whether the music moves to B♭ major or only touches on it stays a matter of hearing."
  */
-function leadingWords(input: ExplanationInput, key: string, cadence: CadenceAhead): string {
+function leadingWords(input: ExplanationInput, key: string, ahead: ArrivalAhead): string {
   const place = (slice: number) => {
     const time = input.timeOf?.(slice);
     return time === undefined ? "" : onsetsWords(input, [time], true);
   };
-  const arrival = place(cadence.arrival);
-  const comes = `The music comes to a cadence in ${key}${arrival && ` at ${arrival}`}, its dominant moving to its tonic, both in root position.`;
-  return `${comes} ${beginsWords(key, cadence, place(cadence.from))} So nothing counts against ${key} there.${openWords(input, key, cadence)}`;
+  const arrival = place(ahead.arrival);
+  return `${arrivalWords(key, ahead, arrival && ` at ${arrival}`)} ${beginsWords(key, ahead, place(ahead.from))} So nothing counts against ${key} there.${openWords(input, key, ahead)}`;
 }
 
-/** From where on the chords before a cadence can be heard in its key. */
-function beginsWords(key: string, cadence: CadenceAhead, from: string): string {
+/** What makes the key clear, and where (`at`). */
+function arrivalWords(key: string, ahead: ArrivalAhead, at: string): string {
+  switch (ahead.by) {
+    case "half_cadence":
+      return `The music comes to rest on the dominant of ${key}${at}, a half cadence.`;
+    case "resolution":
+      return `The dominant of ${key} moves to its tonic${at}, and the music goes on in ${key}.`;
+    case "mode":
+      return `The dominant moves to the tonic of ${key}${at}, and so shows to which mode it belongs.`;
+    default:
+      return `The music comes to a cadence in ${key}${at}, its dominant moving to its tonic, both in root position.`;
+  }
+}
+
+/** From where on the chords before an arrival can be heard in its key. */
+function beginsWords(key: string, ahead: ArrivalAhead, from: string): string {
+  if (ahead.by === "mode") return `That lets the dominant before it be heard in ${key} too.`;
   const lets = `That lets the chords before it be heard in ${key}`;
-  switch (cadence.begins) {
+  switch (ahead.begins) {
     case "chord": {
-      const chord = (cadence.chord ?? []).map(noteWords).join("–");
+      const chord = (ahead.chord ?? []).map(noteWords).join("–");
+      if (ahead.turns_at !== undefined)
+        return `${lets} from the one before ${chord} on${from && `, at ${from}`}: ${chord} is the first chord that belongs to ${key} and not to ${keyWords(ahead.before ?? "")}.`;
       const where = from ? `from ${from} on, where ${chord}` : `from ${chord} on, which`;
-      return `${lets} ${where} is the first that belongs to ${key} and not to ${keyWords(cadence.before ?? "")}.`;
+      return `${lets} ${where} is the first that belongs to ${key} and not to ${keyWords(ahead.before ?? "")}.`;
     }
     case "phrase":
-      return `${lets} from the start of the ${cadence.from === 0 ? "piece" : "phrase"} on.`;
+      return `${lets} from the start of the ${ahead.from === 0 ? "piece" : "phrase"} on.`;
     case "cadence":
       return `That lets its tonic be heard in ${key}.`;
   }
 }
 
 /** Says that another key offered can name the chord too, the key before where it is one of them; nothing where none is. */
-function openWords(input: ExplanationInput, key: string, cadence: CadenceAhead): string {
+function openWords(input: ExplanationInput, key: string, ahead: ArrivalAhead): string {
   const others = new Set(input.offers.map((offer) => keyWords(offer.reading.key)));
   others.delete(key);
   if (others.size === 0) return "";
-  const before = cadence.before && keyWords(cadence.before);
+  const before = ahead.before && keyWords(ahead.before);
   if (before && others.has(before))
     return ` ${before} can name the chord here too: whether the music moves to ${key} or only touches on it stays a matter of hearing.`;
   return ` Other keys can name the chord here too, and which of them to hear stays a matter of hearing.`;

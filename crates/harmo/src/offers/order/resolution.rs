@@ -23,7 +23,7 @@ pub(super) fn is_ornament(slices: &[Slice], at: usize, note: &SliceNote) -> bool
 }
 
 /// The pitch classes that sound in slice `at` other than as passing or neighbour notes, as a bit set.
-fn essential(slices: &[Slice], at: usize) -> u16 {
+pub(super) fn essential(slices: &[Slice], at: usize) -> u16 {
     let notes = slices[at].notes.iter().filter(|note| !is_ornament(slices, at, note));
     notes.fold(0, |set, note| set | 1 << pitch_class(note.tpc))
 }

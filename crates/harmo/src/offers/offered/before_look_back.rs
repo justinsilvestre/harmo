@@ -7,6 +7,7 @@ use crate::offers::offer::pool::OfferPool;
 use crate::offers::offered::holders::affordable_labels;
 use crate::offers::order::look_back::{LookBack, LookBacks, Ranked};
 use crate::offers::order::{KeyFits, Moment, SegmentsHeard};
+use crate::rules::key::group_boundary::{LOOK_AHEAD, begins_group};
 use std::sync::Arc;
 
 /// The stretches in which the moment heard lies that lead to a cadence heard since, or at the moment itself, in the order of the
@@ -15,7 +16,10 @@ pub fn leading(heard: &Heard, keys: &KeyFits, config: &OfferConfig) -> Vec<LookB
     let bass = |at: usize| Some(heard.bass_memory(at)?.held?.tpc);
     let find = || {
         let basses = (0..heard.slices().len()).map(bass).collect();
-        Arc::new(LookBacks::new(SegmentsHeard::shared(heard), basses))
+        let slices = heard.slices();
+        let is_judged = |at: usize| heard.is_over() || slices[at].start + LOOK_AHEAD <= heard.end() + 1e-6;
+        let groups = (0..slices.len()).map(|at| is_judged(at) && begins_group(slices, at)).collect();
+        Arc::new(LookBacks::new(SegmentsHeard::shared(heard), basses, groups))
     };
     let look_backs = heard.shared_pools().look_backs.get_or_build((heard.music(), config.offers()), find);
     let rank = |at: usize| ranked(&heard.when(at, f64::INFINITY), config);
