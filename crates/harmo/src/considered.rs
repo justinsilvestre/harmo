@@ -77,7 +77,7 @@ pub enum Passed {
         why: LetIn,
         more: f64,
         preferred: Option<Because>,
-        leads_to: Option<ArrivalAhead>,
+        leads_to: Option<Box<ArrivalAhead>>,
     },
 }
 
@@ -209,7 +209,7 @@ fn offered((heard, config): (&Heard, &OfferConfig), offering: &Offering, paths: 
         |(((given, affordable), group), preferred): ((&(Given, Affordable), usize), Option<Because>)| {
             let (rank, why, more) = (group + 1, given.why(), affordable.more);
             let leads_to = moment.keys.cadence_ahead(&given.label());
-            let passed = Passed::Offered { rank, why, more, preferred, leads_to };
+            let passed = Passed::Offered { rank, why, more, preferred, leads_to: leads_to.map(Box::new) };
             given_row(heard, given, paths, (Some(passed), None))
         };
     let ranked = offering.offered.iter().zip(tied_groups(heard, &labels, config));

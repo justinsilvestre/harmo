@@ -31,6 +31,7 @@
 use super::chords;
 use super::closes::scale;
 use super::least_cost::WholeCost;
+use super::led_to::{LedTo, Music};
 use super::resolution::essential;
 use super::{
     KEYS, KeyFits, Moment, SegmentsHeard, Standing, compare, groups, key_index, key_name, standings,
@@ -192,6 +193,28 @@ impl Ranked {
         })
     }
 
+    /// The readings that share the first rank.
+    pub(super) fn first_labels(&self) -> impl Iterator<Item = &Label> {
+        self.first().map(|reading| &reading.label)
+    }
+
+    /// The readings whose chord is as well heard as that of the reading ranked first.
+    pub(super) fn as_heard(&self) -> impl Iterator<Item = &Label> {
+        let heard_first = self.first().map(|reading| reading.cost.chord).fold(f64::NEG_INFINITY, f64::max);
+        self.0.iter().filter(move |reading| reading.cost.chord <= heard_first + EVEN).map(|one| &one.label)
+    }
+
+    /// Whether a chord as well heard as the first may still want a name in the key on the tonic: no reading ranked first is in the
+    /// key, and not every such chord is named in it already.
+    pub(super) fn lacks_names_in(&self, (tonic, mode): (u8, Mode)) -> bool {
+        let is_in = |label: &Label| pitch_class(label.key.tonic) == tonic && label.key.mode == mode;
+        let is_named = |heard: &Label| {
+            let is_same = |other: &Label| other.chord() == heard.chord() && other.bass() == heard.bass();
+            self.0.iter().any(|one| is_in(&one.label) && is_same(&one.label))
+        };
+        !self.first_labels().any(is_in) && !self.as_heard().all(is_named)
+    }
+
     fn has_dominant_triad_of(&self, key: usize) -> bool {
         self.hears(key, |label| is_over(label, 7) && label.quality == Quality::Major)
     }
@@ -242,6 +265,10 @@ impl Ranked {
 
 fn key_of(label: &Label) -> usize {
     key_index(pitch_class(label.key.tonic), label.key.mode)
+}
+
+pub(super) fn is_triad(quality: Quality) -> bool {
+    matches!(quality, Quality::Major | Quality::Minor)
 }
 
 /// How many semitones the root of the reading's chord lies above the tonic.
@@ -354,6 +381,17 @@ impl LookBacks {
             .collect();
         leading.retain(|stretch| !told.contains(&(stretch.key, stretch.arrival)));
         leading
+    }
+
+    /// The names of the chords heard at the slice `now` in the keys to whose dominants they lead (`led_to`), where `rank` ranks the
+    /// readings at a slice, if any are offered there.
+    pub fn led_to(
+        &self,
+        (slices, now): (&[Slice], usize),
+        rank: &impl Fn(usize) -> Option<Ranked>,
+    ) -> Vec<(Label, Label, LedTo)> {
+        let rank = |at: usize| self.ranked[at].get_or_init(|| rank(at)).as_ref();
+        Music { slices, basses: &self.basses, rank }.names(now)
     }
 
     /// The arrivals that could be heard at the slice `at`.
@@ -696,6 +734,21 @@ impl<'a, R: Fn(usize) -> Option<Ranked>> Listening<'a, R> {
     fn struck(&self, at: usize) -> u16 {
         let struck = self.slices[at].notes.iter().filter(|note| note.attacked);
         struck.fold(0, |set, note| set | 1 << pitch_class(note.tpc)) & self.essential(at)
+    }
+}
+
+#[cfg(test)]
+pub(super) mod testing {
+    use super::*;
+
+    /// The reading given ranked first, and the others with less for them.
+    pub fn first_of(labels: &[Label]) -> Ranked {
+        let reading = |(at, label): (usize, &Label)| {
+            let key = at as f64;
+            let cost = WholeCost { chord: 0.0, key, total: key, behind: None, decided_by: None };
+            RankedReading { label: *label, cost, is_first: at == 0 }
+        };
+        Ranked(labels.iter().enumerate().map(reading).collect())
     }
 }
 

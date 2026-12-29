@@ -1,11 +1,12 @@
 //! Why the offering offers a reading, or leaves out one that the pool of the moment holds.
 
 use crate::engine::decision::Reason;
-use crate::offers::offer::COMMON_CHORD_BEFORE_SIGN;
 use crate::offers::offer::filter::Unheard;
 use crate::offers::offer::pool::reasons::{LeftOut, Offered};
+use crate::offers::offer::{COMMON_CHORD_BEFORE_SIGN, LEADS_TO_DOMINANT};
 use crate::offers::offered::left_behind::{HowLeft, LeftBehind};
 use crate::offers::order::cost::{CostsMore, TOO_COSTLY};
+use crate::offers::order::led_to::LedTo;
 use crate::theory::label::Label;
 
 /// Why a reading is offered from a hypothesis.
@@ -44,6 +45,8 @@ pub enum Question {
     ParallelMode,
     /// Whether a common chord belongs to the key that the music turns to next.
     CommonChord,
+    /// Whether a chord belongs to the key to whose dominant it leads.
+    LeadsTo(LedTo),
 }
 
 /// Why a reading that a hypothesis gives, or an answer to a question it leaves open, is not offered.
@@ -98,6 +101,7 @@ impl Reason for Question {
             Question::Dominant => "open.dominant",
             Question::ParallelMode => "open.parallel_mode",
             Question::CommonChord => COMMON_CHORD_BEFORE_SIGN,
+            Question::LeadsTo(_) => LEADS_TO_DOMINANT,
         }
     }
 }

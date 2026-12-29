@@ -1,5 +1,5 @@
 use super::{doubtful_reading, label};
-use harmo::offers::offer::COMMON_CHORD_BEFORE_SIGN;
+use harmo::offers::offer::{COMMON_CHORD_BEFORE_SIGN, LEADS_TO_DOMINANT};
 use harmo::theory::chord::Quality;
 use harmo_bench::doubtful::Told;
 use harmo_bench::doubtful::faults::{chord_fault, key_fault};
@@ -43,6 +43,12 @@ fn a_local_tonic_that_no_expert_hears_is_a_new_key() {
 fn a_common_chord_is_told_by_whether_its_other_key_is_offered_soon() {
     let told = in_g(|told| told.rules.offered = COMMON_CHORD_BEFORE_SIGN);
     assert_eq!(key_fault(&told).case, "that key is not offered within two bars");
+}
+
+#[test]
+fn a_chord_that_leads_to_a_dominant_is_named_in_a_key_to_come() {
+    let told = in_g(|told| told.rules.offered = LEADS_TO_DOMINANT);
+    assert_eq!(key_fault(&told).name, "its chord is named in a key to come");
 }
 
 #[test]

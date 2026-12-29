@@ -15,6 +15,7 @@ use harmo::offers::order::against::Reason;
 use harmo::offers::order::cost::{
     CostsMore, Distance, Item, LeftOver, NOTE, StaysOpen, Stretch, What, margin,
 };
+use harmo::offers::order::led_to::Place;
 use harmo::rules::chord::condition::stray::{Stray, StrayBy, Unsuggested};
 use harmo::rules::chord::let_go::LetGo;
 use harmo::rules::grounds::HeardNote;
@@ -165,6 +166,26 @@ fn answers(
                  called V or vii°",
                 music.place(at)
             )
+        }
+        Question::LeadsTo(led) => {
+            let key = words::key(led.key);
+            let arrives = format!(
+                "The dominant of {key}, heard from {}, goes to its tonic at {}",
+                music.place(led.dominant),
+                music.place(led.tonic)
+            );
+            let place = match led.place {
+                Place::Between { before, after } => format!(
+                    "The music is heard in {key} at {} and again at {}, and {key} has every chord between",
+                    music.place(before),
+                    music.place(after)
+                ),
+                Place::JustBefore { after } => format!(
+                    "The music is heard in {key} from {}, and this is the chord just before",
+                    music.place(after)
+                ),
+            };
+            format!("it is the chord of {other}. {arrives}. {place}. So the chord may be named in {key} too")
         }
         Question::ParallelMode => format!("it is the chord of {other}, named in the parallel key"),
         Question::CommonChord => {

@@ -10,10 +10,11 @@ use crate::offers::config::OfferConfig;
 use crate::offers::offer::filter::Unheard;
 use crate::offers::offer::pool::OfferPool;
 use crate::offers::offer::pool::reasons::LeftOut;
+use crate::offers::offered::before_look_back::led_to;
 use crate::offers::offered::by_states::unsettled::unsettled_places;
 use crate::offers::offered::by_states::{ByStates, Given, given_by_states};
 use crate::offers::offered::left_behind::{LeftBehind, how_left, withhold};
-use crate::offers::offered::reasons::NotOffered;
+use crate::offers::offered::reasons::{NotOffered, Question};
 use crate::offers::order::cost::{
     Affordable, ByCost, Cost, CostsMore, TooCostly, by_cost, costs, margin, reasons,
 };
@@ -117,8 +118,9 @@ fn chosen(heard: &Heard, pool: &OfferPool, config: &OfferConfig) -> ByStates {
     given_by_states(heard, pool, config)
 }
 
-/// A reading whose cost is weighed: one chosen, or a reading left out only since its chord has let go of its root or seventh
-/// (`LeftOut::LetGo`), which still shows how well the notes around the moment can be accounted for.
+/// A reading whose cost is weighed: one chosen, or one that others are only compared with, such as a reading left out only since
+/// its chord has let go of its root or seventh (`LeftOut::LetGo`), which still shows how well the notes around the moment can be
+/// accounted for.
 enum Weighed {
     Chosen(Given),
     Yardstick(Label),
@@ -150,11 +152,47 @@ fn listed(
     config: &OfferConfig,
 ) -> (Kept<Given, Affordable>, Vec<(Given, NotOffered)>) {
     let _ordering = crate::engine::unscored::ordering();
-    let (mut kept, not_listed) = affordable((heard, pool), chosen, tells);
+    let (mut kept, mut not_listed) = affordable((heard, pool), chosen, tells);
+    let (led, too_costly) = led_to_dominants(heard, &kept, tells, config);
+    for (given, why) in led.into_items() {
+        kept.add(given, why);
+    }
+    not_listed.retain(|(given, _)| !kept.iter().any(|(other, _)| other.label() == given.label()));
+    not_listed.extend(too_costly);
     if kept.len() > 1 {
         put_in_order(&Moment::of(heard, config), kept.as_mut_slice(), |(given, _)| given.label());
     }
     (kept, not_listed)
+}
+
+/// The chords of the readings kept, named in the keys to whose dominants they lead (`offers::order::led_to`), where that costs no more
+/// beside the readings kept than those may; and those that cost more, where `tells` is set.
+fn led_to_dominants(
+    heard: &Heard,
+    kept: &Kept<Given, Affordable>,
+    tells: bool,
+    config: &OfferConfig,
+) -> (Kept<Given, Affordable>, Vec<(Given, NotOffered)>) {
+    let given = |label: &Label| kept.iter().map(|(given, _)| given).find(|given| given.label() == *label);
+    let named = led_to(heard, config).into_iter().filter(|(name, _, _)| given(name).is_none());
+    let named: Vec<Given> = named
+        .filter_map(|(name, renamed, led)| Some(given(&renamed)?.renamed(name, Question::LeadsTo(led))))
+        .collect();
+    if named.is_empty() {
+        return (Decided::each(named, |_| Ok::<_, TooCostly>(Affordable { more: 0.0 })).kept, Vec::new());
+    }
+    let moment = Moment::alone(heard);
+    let mut readings: Vec<Weighed> = named.into_iter().map(Weighed::Chosen).collect();
+    readings.extend(kept.iter().map(|(given, _)| Weighed::Yardstick(given.label())));
+    let labels: Vec<Label> = readings.iter().map(Weighed::label).collect();
+    let decided = by_cost(readings, costs(&moment, &labels));
+    let told = if tells { reasons((heard, &moment), &decided, Weighed::label) } else { Vec::new() };
+    let of_named = |(weighed, reason): (&Weighed, CostsMore)| match weighed {
+        Weighed::Chosen(given) => Some((given.clone(), NotOffered::TooCostly(reason))),
+        Weighed::Yardstick(_) => None,
+    };
+    let too_costly = told.into_iter().filter_map(of_named).collect();
+    (decided.kept.filter_map(|(weighed, _)| weighed.chosen()), too_costly)
 }
 
 /// The readings that `listed` lists, before they are put in order.

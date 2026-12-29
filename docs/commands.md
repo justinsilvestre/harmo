@@ -466,7 +466,7 @@ harmo doubtful [RUN.json] [--set NAME]... [--piece TEXT] [--two-bars] [--limit N
 
 | Fault of the key | What tells it |
 | --- | --- |
-| named in a key to come | it is there by `offer.common_chord_before_sign`, which names a chord again in a key that some interpretation turns to within two bars; the cases tell whether any interpretation's own reading in that key is offered by then |
+| named in a key to come | it is there by `offer.common_chord_before_sign`, which names a chord again in a key that some interpretation turns to within two bars; the cases tell whether any interpretation's own reading in that key is offered by then. Or it is there by `offer.leads_to_dominant`, which names a chord in the key to whose dominant it leads |
 | another name for its chord | it answers another open question, such as a tonicized key named as a modulation |
 | the other mode | its key has the expert's tonic |
 | an old key is kept | an expert has heard the key since it came into play in the interpretation that has held it longest, and has left it; the cases tell whether the expert's key is in play beside it |
