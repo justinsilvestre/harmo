@@ -3,9 +3,17 @@ use harmo::output::offered::events::*;
 use harmo::output::offered::moments::HeardThere;
 use harmo::output::offered::moments::OfferedMoment;
 use harmo::output::phrases::PlaceOutput;
+use harmo::theory::chord::{Chord, Quality};
+use harmo::theory::key::Key;
+use harmo::theory::label::Label;
 
 fn hearer(rank: usize) -> OfferedHearer {
     OfferedHearer { rank, shares_rank: false, key: "C".into(), figure: "I".into() }
+}
+
+fn tonic() -> Label {
+    let key = Key::parse("C", "major").unwrap();
+    Label::new(key, None, Chord::new(key.tonic, Quality::Major), key.tonic)
 }
 
 fn place(slice: usize) -> PlaceOutput {
@@ -19,6 +27,7 @@ fn moment(at: usize, endings: &[bool]) -> OfferedMoment {
         .enumerate()
         .map(|(index, &ends_phrase)| HeardThere {
             hearer: hearer(index + 1),
+            label: tonic(),
             cadences: vec![],
             ends_phrase,
             key_changes: vec![],

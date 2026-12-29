@@ -32,6 +32,7 @@ use harmo::offers::main_line::{MainLine, spans_of};
 use harmo::offers::offer::pool::OfferPool;
 use harmo::offers::offered::closure::hear_offered;
 use harmo::offers::offered::holders::offered_from;
+use harmo::output::beneath::beneath_of;
 use harmo::output::cadences::CadenceContext;
 use harmo::output::cadences::held::cadences_held_by_slice;
 use harmo::output::cadences::offers::readings_in_beam;
@@ -176,6 +177,7 @@ fn heard(score: &Score, setup: Setup) -> Run {
     settled_offers(&run, &mut heard);
     figure_offers(&run, &mut heard);
     committed(&run, &mut heard);
+    chords_beneath(&run, &mut heard);
     heard_now(&run, &mut heard);
     let given_at = Moment::moments(&analysis, &slices, 0.0).map(|moment| moment.given_at()).collect();
     Run { given_at, slices, heard }
@@ -286,6 +288,15 @@ fn committed(run: &Context, heard: &mut Heard) {
             let kind = slice_kind(&format!("committed key ({})", order.name()), at);
             heard.insert((beam, kind), format!("{:?}", held.map(|h| (h.key, h.holders))));
         }
+    }
+}
+
+/// The chords that decorate another, each by the slice whose states show it.
+fn chords_beneath(run: &Context, heard: &mut Heard) {
+    for found in beneath_of(run.score, (run.analysis, run.slices), run.config) {
+        let kind = slice_kind("chord beneath", found.slices.0);
+        let told = (&found.reading, &found.main, found.how, &found.trace);
+        heard.insert((found.beam_slice, kind), format!("{told:?}"));
     }
 }
 

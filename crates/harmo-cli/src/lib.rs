@@ -3,6 +3,7 @@
 pub mod analyze;
 pub mod args;
 pub mod bench;
+pub mod beneath;
 pub mod compare_runs;
 pub mod config;
 pub mod corpus;

@@ -1,6 +1,7 @@
 //! Output formats for analyses.
 
 pub mod analysis;
+pub mod beneath;
 pub mod cadences;
 pub mod committed_keys;
 pub mod held_starts;

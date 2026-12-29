@@ -1,6 +1,7 @@
 //! Prints the table of a moment for the terminal.
 
 use super::document::{MomentOutput, ReasonOutput, RowOutput, TableOutput};
+use crate::beneath;
 use crate::explain::trace::words::Music;
 use harmo::score::model::Score;
 use harmo::score::slicing::Slice;
@@ -41,6 +42,10 @@ pub fn print(tables: &TableOutput, (score, slices): (&Score, &[Slice]), asked: &
         if let Some(place) = row.preferred {
             println!("- {PREFERRED} {PASSED} {}", tables.preferences[place].says);
         }
+    }
+    if let Some(place) = moment.beneath {
+        println!("\nThe chord beneath:");
+        beneath::lines(&tables.beneath[place], music).iter().for_each(|line| println!("{line}"));
     }
     print_judged(tables);
 }

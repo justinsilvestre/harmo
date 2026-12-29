@@ -9,6 +9,7 @@ use crate::reasons::Told;
 use harmo::considered::{Considered, Passed, Step};
 use harmo::engine::ruleset::RuleSet;
 use harmo::heard::Heard;
+use harmo::output::beneath::BeneathOutput;
 use harmo::output::offers::PreferredOutput;
 use harmo::pitch::tpc_name;
 use harmo::score::slicing::SliceNote;
@@ -103,6 +104,9 @@ pub struct MomentOutput {
     /// The experts' readings there, by their places in the list of readings. Each has a row.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub experts: Vec<usize>,
+    /// The chord that goes on beneath the reading ranked first there, by its place in the list `beneath`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub beneath: Option<usize>,
     /// How many more readings were considered there and stopped at the moment itself, before any interpretation held them.
     pub others: usize,
 }
@@ -124,6 +128,9 @@ pub struct TableOutput {
     /// The readings, chords and keys that blind judges were asked about in past rounds, each with their verdicts.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub judged: Vec<Judged>,
+    /// The chords that only decorate another, which goes on beneath them, among the readings ranked first once settled.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub beneath: Vec<BeneathOutput>,
     pub moments: Vec<MomentOutput>,
 }
 
@@ -182,10 +189,16 @@ impl<'a> Tables<'a> {
             reasons: vec![],
             preferences: vec![],
             judged: vec![],
+            beneath: vec![],
             moments: vec![],
         };
         let (reading_places, reason_places) = (HashMap::new(), HashMap::new());
         Tables { music, rules, output, reading_places, reason_places, note_places: HashMap::new() }
+    }
+
+    /// Adds the chords that go on beneath others, of which each moment added later names its own.
+    pub fn go_on_beneath(&mut self, found: Vec<BeneathOutput>) {
+        self.output.beneath = found;
     }
 
     /// Adds the table of the moment heard, given the readings considered there and what is known of it. The readings `named`
@@ -210,8 +223,9 @@ impl<'a> Tables<'a> {
         let shown: Vec<RowOutput> = shown.into_iter().map(row).collect();
         let others = rows.len() - shown.len() + heard.decisions(heard.now()).unentered.len();
         let experts = known.experts.iter().map(|label| self.reading(label)).collect();
+        let beneath = self.output.beneath.iter().position(|found| found.covers(heard.now()));
         let (slice, until, given) = (heard.now(), heard.last(), heard.given_through());
-        self.output.moments.push(MomentOutput { slice, until, given, rows: shown, experts, others });
+        self.output.moments.push(MomentOutput { slice, until, given, rows: shown, experts, beneath, others });
     }
 
     fn judged(&mut self, judged: &Judged) -> usize {

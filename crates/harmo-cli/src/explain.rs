@@ -7,9 +7,11 @@ pub mod trace;
 use crate::analyze::{ScoreSearch, search_score};
 use crate::args::Args;
 use harmo::engine::path::{SegmentReading, segment_covering};
+use harmo::offers::config::OfferConfig;
 use harmo::offers::main_line::{LineChord, main_line};
 use harmo::output::analysis::AnalysisOutput;
 use harmo::output::analysis::{ReadingOutput, segment_document};
+use harmo::output::beneath::beneath_of;
 use harmo::output::offers::JointOfferOutput;
 use harmo::score::musicxml::read_score;
 use harmo::theory::label::Label;
@@ -124,6 +126,7 @@ pub fn run(args: &Args) -> Result<(), String> {
     if !status.success() {
         return Err("the explanation script failed".to_string());
     }
+    print_beneath((&score, &search), at, early_lag);
     if let Some(texture) = &search.analysis.texture {
         let report = harmo::heard::lagged_slice(&search.slices, at, early_lag);
         println!(
@@ -142,6 +145,18 @@ pub fn run(args: &Args) -> Result<(), String> {
         }
     }
     Ok(())
+}
+
+/// Says which chord goes on beneath the one ranked first at the moment, where that one only decorates it.
+fn print_beneath((score, search): (&harmo::score::model::Score, &ScoreSearch), at: usize, offer_lag: f64) {
+    let config = OfferConfig { offer_lag, ..search.config.offers.clone() };
+    let found = beneath_of(score, (&search.analysis, &search.slices), &config);
+    if let Some(found) = found.iter().find(|found| found.covers(at)) {
+        println!("THE CHORD BENEATH");
+        let music = trace::words::Music { score, slices: &search.slices };
+        crate::beneath::lines(found, music).iter().for_each(|line| println!("{line}"));
+        println!();
+    }
 }
 
 /// Returns the span that holds slice `at` and its place among the document's spans: the span of the main line, or, where the
