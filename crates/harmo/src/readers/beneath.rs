@@ -77,8 +77,8 @@ pub fn decorations(chords: &[ChordHeard]) -> Vec<Decoration> {
     let music = Music { chords, groups: &groups };
     let delayed = (0..chords.len()).flat_map(|chord| kinds::delayed_dominant(&music, chord));
     let between = (0..groups.len()).flat_map(|main| kinds::between_statements(&music, main));
-    let moved = (0..chords.len()).flat_map(|chord| kinds::fifth_to_sixth(&music, chord));
-    let mut found: Vec<Decoration> = delayed.chain(between).chain(moved).collect();
+    let moved = (0..groups.len()).flat_map(|group| kinds::fifth_to_sixth(&music, group));
+    let mut found: Vec<Decoration> = between.chain(delayed).chain(moved).collect();
     found.sort_by_key(|decoration| (decoration.chord, decoration.known_by));
     found.dedup_by_key(|decoration| decoration.chord);
     found

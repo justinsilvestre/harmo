@@ -39,8 +39,8 @@ pub const BETWEEN_STATEMENTS: ReaderRule = ReaderRule {
 pub const OWN_WORK: ReaderRule = ReaderRule {
     id: "beneath.own_work",
     summary: "A chord with work of its own decorates nothing: a dominant in root position; an applied chord that goes to its \
-              goal and an augmented sixth that goes to the dominant; a chord at which a phrase or cadence ends, unless the \
-              chord around it was the goal already; and a chord both longer and on a stronger beat than the one before it. \
+              goal, the goal itself, and an augmented sixth that goes to the dominant; a chord at which a phrase or cadence \
+              ends, unless the chord around it was the goal already; and a chord both longer and on a stronger beat than the one before it. \
               Only an inverted dominant between two tonics yields however strong it is, since it needs the tonic.",
     citations: &[
         Citation {
@@ -57,8 +57,9 @@ pub const OWN_WORK: ReaderRule = ReaderRule {
 pub const TONIC_IN_DOMINANT: ReaderRule = ReaderRule {
     id: "beneath.tonic_in_dominant",
     summary: "A tonic between two dominants decorates the dominant where it stands on a weaker beat than one of them and is no \
-              longer than the first, unless the first is a dominant that needs its tonic, such as V65 or vii°. Inside an \
-              applied chord it does so only as a six-four.",
+              longer than the first, and where it doesn't resolve the first: the first is a plain triad, or the tonic is a \
+              six-four. A dominant with a seventh, or a leading-tone chord, needs the tonic it goes to. Inside an applied \
+              chord, too, only a six-four decorates.",
     citations: &[
         Citation {
             source: ALDWELL_SCHACHTER_CADWALLADER_2019,
@@ -103,8 +104,9 @@ pub const SIX_FOUR_DELAYS: ReaderRule = ReaderRule {
 
 pub const FIFTH_TO_SIXTH: ReaderRule = ReaderRule {
     id: "beneath.fifth_to_sixth",
-    summary: "A sixth chord over the root of the chord before decorates that chord, whose fifth only moves up to a sixth, unless \
-              its own root then falls a fifth to the next chord, as that of a chord with work of its own does.",
+    summary: "A sixth chord over the root of the chord before decorates that chord, whose fifth only moves up to a sixth, \
+              unless it goes on to another bass of its own, or its root falls a fifth to the next chord, as that of a chord with \
+              work of its own does.",
     citations: &[
         Citation {
             source: ALDWELL_SCHACHTER_CADWALLADER_2019,

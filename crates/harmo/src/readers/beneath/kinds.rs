@@ -10,6 +10,7 @@ use super::voice_leading::{
 };
 use super::{Decoration, How, Music};
 use crate::readers::Finding;
+use crate::theory::chord::Quality;
 use crate::theory::label::Label;
 
 /// How many quarter notes the chords between two statements may last, two bars of common time: as long as the listener waits
@@ -158,8 +159,10 @@ fn one_by_step(music: &Music, (from, to): (&Group, &Group), one: &Group) -> Opti
     let is_smooth = (into && out) || ((into || out) && is_spread);
     let is_heavier = one.level > from.level && one.length > from.length;
     let has_own_weight = is_heavier && !(is_tonic(before) && needs_its_tonic(opens));
-    let is_strong_dominant = is_dominant(closes) && closes.inversion == 0;
-    if !is_smooth || has_own_weight || is_strong_dominant {
+    let is_strong_dominant =
+        one.members().any(|chord| is_dominant(music.label(chord)) && music.label(chord).inversion == 0);
+    let is_goal = goes_to_its_goal(before, opens);
+    if !is_smooth || has_own_weight || is_strong_dominant || is_goal {
         return None;
     }
     let bass = match (into, out) {
@@ -184,11 +187,11 @@ fn tonic_in_dominant(music: &Music, (from, to): (&Group, &Group), one: &Group) -
     let (before, tonic) = (music.label(from.last), music.label(one.first));
     let next_level = music.chords[to.first].level;
     let is_light = one.level < from.level.max(next_level) && one.length <= from.length;
-    let is_held = match before.tonicized {
-        Some(_) => is_tonic_six_four(tonic),
-        None => !needs_its_tonic(before),
-    };
-    (is_light && is_held).then(|| {
+    // A six-four on the tonic resolves no dominant; a tonic over another bass resolves any but a plain triad.
+    let is_plain =
+        |chord: usize| music.label(chord).tonicized.is_none() && music.label(chord).quality == Quality::Major;
+    let is_unresolved = is_tonic_six_four(tonic) || from.members().all(is_plain);
+    (is_light && is_unresolved).then(|| {
         let says = format!(
             "{} stands on a weaker beat and no longer than {} around it, so the dominant isn't resolved there",
             named(tonic),
@@ -229,18 +232,23 @@ fn row_between(
 }
 
 /// A sixth chord whose sixth only replaces the fifth of the chord before, over its root (`rules::FIFTH_TO_SIXTH`).
-pub(super) fn fifth_to_sixth(music: &Music, chord: usize) -> Vec<Decoration> {
-    if chord == 0 || chord + 1 >= music.chords.len() || !music.is_unbroken(chord - 1, chord + 1) {
+/// What the chord goes on to is the next chord on another root. A chord that moves on to another bass of its own stands by
+/// itself, and doesn't count.
+pub(super) fn fifth_to_sixth(music: &Music, group: usize) -> Vec<Decoration> {
+    let Some((one, next)) = music.groups.get(group).zip(music.groups.get(group + 1)) else { return vec![] };
+    let chord = one.first;
+    if chord == 0 || !music.is_unbroken(chord - 1, next.first) {
         return vec![];
     }
-    let (before, sixth, next) = (music.label(chord - 1), music.label(chord), music.label(chord + 1));
+    let (before, sixth) = (music.label(chord - 1), music.label(chord));
     let is_moved = before.inversion == 0
         && sixth.inversion == 1
         && before.key == sixth.key
-        && is_same_bass(before, sixth)
+        && one.members().all(|member| is_same_bass(before, music.label(member)))
         && !is_dominant(sixth)
         && sixth.tonicized.is_none();
-    if !is_moved || falls_a_fifth(sixth, next) || music.chords[chord - 1].is_ending {
+    let goes_on = falls_a_fifth(sixth, music.label(next.first));
+    if !is_moved || goes_on || music.chords[chord - 1].is_ending {
         return vec![];
     }
     let says = format!(
@@ -249,6 +257,5 @@ pub(super) fn fifth_to_sixth(music: &Music, chord: usize) -> Vec<Decoration> {
         named(before),
         named(sixth)
     );
-    let found = vec![Finding::new(FIFTH_TO_SIXTH.id, says)];
-    vec![Decoration { chord, main: chord - 1, how: How::OverHeldBass, known_by: chord + 1, found }]
+    music.decorate(one, (chord - 1, next.first), How::OverHeldBass, &[Finding::new(FIFTH_TO_SIXTH.id, says)])
 }

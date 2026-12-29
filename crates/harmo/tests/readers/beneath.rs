@@ -78,6 +78,37 @@ fn a_tonic_that_resolves_an_inverted_dominant_seventh_has_work_of_its_own() {
 }
 
 #[test]
+fn a_tonic_that_resolves_a_dominant_seventh_in_root_position_has_work_of_its_own() {
+    let seventh = ("G", Quality::DominantSeventh, "G", 2.0, 4);
+    assert_eq!(found(&line(&[seventh, ("C", Quality::Major, "C", 2.0, 3), DOMINANT])), []);
+}
+
+#[test]
+fn a_six_four_over_a_dominant_already_reached_decorates_it_over_the_held_bass() {
+    let seventh = ("G", Quality::DominantSeventh, "G", 2.0, 4);
+    let chords = line(&[seventh, ("C", Quality::Major, "G", 1.0, 2), seventh]);
+    assert_eq!(found(&chords), [(1, 0, How::OverHeldBass)]);
+}
+
+#[test]
+fn a_supertonic_that_goes_on_through_another_of_its_forms_to_the_dominant_has_work_of_its_own() {
+    let (fourth, held) = (("F", Quality::Major, "F", 2.0, 4), ("D", Quality::Minor, "F", 1.0, 3));
+    let chords = line(&[fourth, held, ("D", Quality::MinorSeventh, "D", 1.0, 2), DOMINANT]);
+    assert_eq!(found(&chords), []);
+}
+
+#[test]
+fn a_sixth_chord_that_goes_on_to_its_own_root_stands_by_itself() {
+    let chords = line(&[
+        ("E", Quality::Minor, "E", 2.0, 4),
+        ("C", Quality::Major, "E", 1.0, 3),
+        TONIC,
+        ("A", Quality::Minor, "A", 2.0, 4),
+    ]);
+    assert_eq!(found(&chords), []);
+}
+
+#[test]
 fn a_chord_at_which_a_phrase_ends_has_work_of_its_own() {
     let mut chords = line(&[TONIC, ("F", Quality::Major, "C", 1.0, 2), TONIC]);
     chords[1].is_ending = true;
@@ -89,6 +120,26 @@ fn an_applied_chord_that_goes_to_its_goal_has_work_of_its_own() {
     let applied = ("F#", Quality::Diminished, "F#", 1.0, 2);
     let mut chords = line(&[DOMINANT, applied, DOMINANT]);
     chords[1].label = labelled(applied, Some("G"));
+    assert_eq!(found(&chords), []);
+}
+
+#[test]
+fn a_chord_that_an_applied_chord_goes_to_has_work_of_its_own() {
+    let applied = ("C", Quality::DominantSeventh, "C", 1.0, 2);
+    let mut chords = line(&[applied, ("F", Quality::Major, "C", 1.0, 3), applied]);
+    chords[0].label = labelled(applied, Some("F"));
+    chords[2].label = chords[0].label;
+    assert_eq!(found(&chords), []);
+}
+
+#[test]
+fn a_dominant_that_moves_from_root_position_to_an_inversion_has_work_of_its_own() {
+    let chords = line(&[
+        ("C", Quality::Major, "E", 1.0, 4),
+        ("G", Quality::Major, "G", 1.0, 2),
+        ("G", Quality::Major, "B", 1.0, 3),
+        TONIC,
+    ]);
     assert_eq!(found(&chords), []);
 }
 
