@@ -419,18 +419,38 @@ const OTHERS =
 test.each([
   [
     "a chord of its own",
-    { arrival: 2, from: 1, begins: "chord" as const, chord: ["F", "A", "C"], before: "G" },
+    {
+      by: "cadence" as const,
+      arrival: 2,
+      from: 1,
+      begins: "chord" as const,
+      chord: ["F", "A", "C"],
+      before: "G",
+    },
     `${CADENCE} That lets the chords before it be heard in C major from m. 1, beat 2 on, where F–A–C is the first that belongs to C major and not to G major. ${COUNTS} G major can name the chord here too: whether the music moves to C major or only touches on it stays a matter of hearing.`,
   ],
   [
     "the piece",
-    { arrival: 2, from: 0, begins: "phrase" } as const,
+    { by: "cadence" as const, arrival: 2, from: 0, begins: "phrase" } as const,
     `${CADENCE} That lets the chords before it be heard in C major from the start of the piece on. ${COUNTS} ${OTHERS}`,
   ],
   [
     "the cadence",
-    { arrival: 2, from: 2, begins: "cadence" } as const,
+    { by: "cadence" as const, arrival: 2, from: 2, begins: "cadence" } as const,
     `${CADENCE} That lets its tonic be heard in C major. ${COUNTS} ${OTHERS}`,
+  ],
+  [
+    "the chord before one of its own, at a half cadence",
+    {
+      by: "half_cadence" as const,
+      arrival: 2,
+      from: 0,
+      begins: "chord" as const,
+      chord: ["F", "A", "C"],
+      turns_at: 1,
+      before: "D",
+    },
+    `The music comes to rest on the dominant of C major at m. 1, beat 3, a half cadence. That lets the chords before it be heard in C major from the one before F–A–C on, at m. 1, beat 1: F–A–C is the first chord that belongs to C major and not to D major. ${COUNTS} ${OTHERS}`,
   ],
 ])("says that the key of a cadence begins with %s", (_, leads_to, text) => {
   const places = {
@@ -441,7 +461,7 @@ test.each([
 });
 
 test("says nothing of other keys where the key of a cadence is the only one offered", () => {
-  const leads_to = { arrival: 2, from: 0, begins: "phrase" } as const;
+  const leads_to = { by: "cadence" as const, arrival: 2, from: 0, begins: "phrase" } as const;
   const texts = textsOf([keyed("C", -14, { leads_to }), keyed("C", -14, { leads_to })]);
   expect(texts.join(" ")).not.toContain("matter of hearing");
 });

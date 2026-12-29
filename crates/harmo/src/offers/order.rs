@@ -26,7 +26,7 @@ mod spans;
 use self::against::Against;
 use self::chords::{ChordInKey, HeardChord};
 use self::least_cost::{LEAST_COST, WholeCost, by_list, least_cost};
-use self::look_back::{CadenceAhead, LookBack};
+use self::look_back::{ArrivalAhead, LookBack};
 use self::six_fours::SixFours;
 use self::spans::Spans;
 use crate::engine::fast_hash::FastHashMap;
@@ -291,8 +291,18 @@ pub const KEY_FIT: Comparison = Comparison {
               sounding there or held as the bass. The key \
               can then be heard before the cadence too, as far back in the phrase as the likeliest analysis that has it at the \
               cadence stays in it, from the first chord on that belongs to it and not to the key which that analysis has before; where \
-              the analysis has the key from the start of the phrase, from there. The chords are those of the readings \
-              ranked first, and all this is judged as the readings were ranked before going back from any cadence. Whether the music \
+              the analysis has the key from the start of the phrase, from there. \
+              The key of a half cadence comes first in the same way. One is heard where the music comes to rest on the dominant triad \
+              of a key in root position: a new group begins right after it, its root and the leading tone sound, no note but a passing \
+              or neighbour note lies outside it, and its chord is as well heard as that of the reading ranked first. The last note \
+              up to there that belongs to only one of the two, the key and the one heard before it, must belong to the key, and that \
+              dominant must not be the tonic of the key before, reached from its own dominant. \
+              The key before is that of the last reading ranked first in another, and the key begins with the chord before the \
+              first that belongs to it alone, if it has that chord too, or else with that first one; it reaches back no further than \
+              the last chord that belongs to the key before alone, and only as far as the same analysis stays in the key after going \
+              into it within the phrase, but always over the dominant itself. \
+              The chords are those of the readings \
+              ranked first, and all this is judged as the readings were ranked before going back from any arrival. Whether the music \
               moves to that key or only touches on it stays open: readings in both keys go on being offered.",
     citations: &[
         Citation {
@@ -333,7 +343,7 @@ pub const KEY_FIT: Comparison = Comparison {
             locator: "p. 31 (the tritone's resolution to 1 and 3 \"creates a strong drive toward the tonic triad\"); p. 270 \
                       (in iii the leading tone lies a fifth above the bass, \"an exceptionally stable interval. This \
                       stability helps to diminish the intense upward drive of 7\"); p. 127 (\"the ear tends to hear the \
-                      repeated chord as an extension of the preceding one\"); p. 248 (\"the continuation makes us reinterpret in retrospect\"); p. 251 (\"Most modulations and many of the more extensive \
+                      repeated chord as an extension of the preceding one\"); p. 248 (\"the continuation makes us reinterpret in retrospect\"); p. 249 (the chord to reinterpret is likely \"the chord just before the first dominant in the new key\"); p. 251 (\"Most modulations and many of the more extensive \
                       tonicizations confirm the new tonic by means of an authentic cadence\"); p. 252 (the return from the key of the \
                       dominant, by restoring the fourth degree); pp. 184, 376 (accented notes that move on by step)",
         },
@@ -375,6 +385,13 @@ pub const KEY_FIT: Comparison = Comparison {
                    heard, listeners can understand the chords that led to it in its key too, whichever of the two they take it for.",
             citation: 4,
             pages: "pp. 248, 251",
+        },
+        Principle {
+            about: "dominant",
+            text: "Listeners needn't wait for a cadence to hear a new key: its dominant announces it, and the chord before that \
+                   dominant can then be understood in the new key too.",
+            citation: 4,
+            pages: "pp. 248–249",
         },
         Principle {
             about: "resolving",
@@ -844,7 +861,7 @@ pub struct Standing {
     /// The cadence to which the moment leads in the reading's key, where the key comes before others that fit the music better
     /// because of it (`look_back`; `KEY_FIT`). Nothing then speaks against the key.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub leads_to: Option<CadenceAhead>,
+    pub leads_to: Option<ArrivalAhead>,
     /// The segments heard that the analysis takes in, the moment's segment first counted from 1 (`KEY_FIT`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub segments: Option<(usize, usize)>,
@@ -1758,7 +1775,7 @@ impl KeyFits {
 
     /// The cadence to which the key of a reading owes its place, as a finding tells it: the one to which the moment leads in the
     /// key, where by its fit the key wouldn't come first.
-    pub fn cadence_ahead(&self, label: &Label) -> Option<CadenceAhead> {
+    pub fn cadence_ahead(&self, label: &Label) -> Option<ArrivalAhead> {
         let key = key_index(pitch_class(label.key.tonic), label.key.mode);
         let owed = self.leads_to(key).filter(|_| !self.is_first_by_fit(key));
         owed.map(|stretch| stretch.told(label.key.tonic))
