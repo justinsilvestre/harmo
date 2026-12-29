@@ -1,0 +1,25 @@
+id: made-up-nameless
+source: Invented for the tests
+page: "2"
+example: null
+piece: Invented, Little Ninth, bars 1-4
+bars: "1-4"
+score: {file: cadence.musicxml}
+bar_note: null
+kinds: [cadence]
+account: >
+  A plain cadence in C. The author hears a ninth chord in m. 3.
+moments:
+  - at: "3.1"
+    to: null
+    asks: reading
+    accepts:
+      - {reading: "V9 in C", stands: chosen}
+    argued_against: ["cto7 in C"]
+    stated: words
+    sure: true
+    doubt: null
+    reasons:
+      - {kind: by step, says: "Two voices move by step and back.", page: "2", points_to: "3.1"}
+    decorates: null
+quote: null

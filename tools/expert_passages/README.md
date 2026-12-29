@@ -1,0 +1,58 @@
+# Passages that experts have analyzed
+
+A set of passages about which an author has said in print how they hear them and why: which key, which chord, and where something heard earlier is heard anew. The tool runs harmo on each and tells whether harmo comes to the author's reading, and as far as its rules show it, whether for similar reasons.
+
+- **`passages/`** and **`scores/`**: the open set, one file for each passage, written as [FORMAT.md](FORMAT.md) says.
+- **`aside.pack`**: the part kept aside, which nobody who works on the engine has seen.
+- **`reasons_in_harmo.yaml`**: which of harmo's rules say the same as each kind of reason that authors give, and how far they agree.
+- **`lib/conventions.py`**: the ways of writing that count as the same reading, all in one list.
+
+## How to run it
+
+```sh
+uv run tools/expert_passages/run.py                       # run harmo on the open set, save the result, print the report
+uv run tools/expert_passages/run.py --harmo OTHER_BINARY  # the same with another version of harmo
+uv run tools/expert_passages/report.py --places           # the latest report again, with every moment
+uv run tools/expert_passages/report.py RUN.json --compare OTHER_RUN.json   # the passages gained and lost
+uv run tools/expert_passages/run.py --set aside           # only the totals of the part kept aside
+uv run tools/expert_passages/check.py                     # check the files against FORMAT.md
+uv run tools/expert_passages/test.py                      # the tool's own tests
+```
+
+Any version of harmo will do that has `table --json` and `notes`. The scores of the corpus must be in `data/`. Results, and the analyses kept to save time, go to `target/expert_passages/`.
+
+## What the figures mean
+
+- **First:** harmo ranks the author's reading first, alone or with others, for more than half of the time that the reading holds. **Lower:** harmo offers it at another rank. **Not offered:** harmo doesn't offer it, and the report says which step and rule stopped it. **No name:** the author's figure, such as V⁹ or a common-tone chord, isn't in harmo's vocabulary, so harmo can't reach it. Where its notes can be worked out, the report says where a chord with those notes and that bass stands in the same key.
+- **Sharing the rank:** harmo may rank several readings first, having nothing to tell them apart. These count as first, and the report says how many of the firsts are such ties.
+- **A passage is reached** when the author's reading is first at every one of its moments, and **partly** when at some. A passage whose moments all have no name is counted as **no name**.
+- **When it is read:** once harmo has heard the whole piece, and again two bars after each moment.
+- **Chord alone** leaves out the inversion and the seventh, but keeps the key. **Key alone** looks only at the key.
+- **What harmo ranks first instead** is told for each moment that it misses, with how near it comes: the same chord in the same key but for inversion or seventh, the same chord in another key, the same key with another chord, or neither. Moments where the author names only a key are left out of that count.
+- **Also accepted** are the other readings that the author allows. Where the author hears a chord as decorating another, the main chord is looked for, and the other one is counted as the **decorating chord**.
+- **Reconsiderations:** harmo *moved as the author* if it ranked the author's first hearing first before the turn, and the new one within two bars (8 quarter notes) of it. Where the author only says that the music was uncertain at first, only the move to the new hearing is judged.
+- **In brackets** stands a 95% interval, found by drawing the pieces again at random. With few pieces it is wide, and a difference within it may be chance.
+- **Not sure:** moments where the collector had to guess at what the author means. They are counted apart.
+
+An author's reading is one good hearing, not the only one. A passage missed is a place to look at, not proof of a fault.
+
+## Whether the reasons are the same
+
+The table of reasons goes by the names of harmo's rules, so it is **only a rough sign**. A rule counts only where it sets the author's reading apart from its rivals, or names a note that the author points to. Much of what harmo weighs shows in its explanation but in no rule's name, and there the table says that it cannot tell. To find out, let someone read:
+
+```sh
+uv run tools/expert_passages/reasons.py --sheet --count 20      # pages with the notes, the author's reasons and harmo's
+uv run tools/expert_passages/reasons.py --read ANSWERS.yaml     # put the reader's answers into the run
+```
+
+A new run with the same binary replaces the old one, so the answers must then be read in again.
+
+## Who may open the part kept aside
+
+**Nobody who works on the engine, person or agent.** Once its passages are known, they can no longer show whether harmo does well on music that nobody had in mind. Run it with `--set aside`, which prints totals only and leaves out every group with fewer than 5 passages.
+
+An **auditor**, who checks the set or the tool and doesn't change the engine, may use `--set aside --reveal`. It asks for the reason, and writes it with the date to `aside-opened.log`, which is kept in git. Nothing revealed is saved unless `--out` is given.
+
+## How the set was divided
+
+`split.py` divided the collected passages once, by piece, and `pack.py` packs a folder. Passages on the benchmark's test pieces went aside. Those on music that had been worked on before stayed open, marked `seen_before: true`. Of the rest, half went aside, evenly over authors and kinds. That a piece had been drawn for blind judges in an earlier round didn't count as work on it.
