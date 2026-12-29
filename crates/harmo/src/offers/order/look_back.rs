@@ -3,16 +3,23 @@
 //!
 //! A key is made clear in three ways (`Arrival`). A cadence confirms it. Listeners don't wait for one, though: the chord
 //! to reinterpret is likely "the chord just before the first dominant in the new key" (p. 249), and at a modulation to C, "the
-//! arrival of the V" is where the chord before "pivots as IV/C" (Lerdahl 2001, p. 203). So the music may also come to rest on the dominant, or the dominant may go to its tonic in any position.
-//! These two count only where the notes tell the key from the one heard before it (`tell`), "the consistent use of accidentals that
-//! distinguish the second key from the first key" (Kostka, Payne and Almén 2023, p. 299), since the ear has "a tendency to
-//! interpret foreign harmonies in terms of a key already established" (Piston and DeVoto 1987, p. 305).
+//! arrival of the V" is where the chord before "pivots as IV/C" (Lerdahl 2001, p. 203). So the music may also come to rest on the
+//! dominant, or the dominant may go to its tonic in any position.
 //!
-//! How far back the key may reach is for the key finding to say (`KeyFits`): as far as its likeliest account of the music that has
-//! the key at the cadence stays in it. That is how the model captures "'revision': changing one's initial interpretation of a
-//! segment based on subsequent events" (Temperley 2007, p. 89). There the key begins at "the first chord that
-//! seems to be functioning more naturally in the second key than in the first one" (Kostka, Payne and Almén 2023, p. 304).
-//! Without a cadence it begins with the chord before that one, if the key has that chord too: "Back up one chord" (p. 304).
+//! These two are weighed against the key in which the moment is heard first. They count only where:
+//! - the notes tell the two keys apart (`tell`): up to the arrival, the last note that only one of them has is the new key's, "the
+//!   consistent use of accidentals that distinguish the second key from the first key" (Kostka, Payne and Almén 2023, p. 299), since
+//!   the ear has "a tendency to interpret foreign harmonies in terms of a key already established" (Piston and DeVoto 1987, p. 305);
+//! - the music doesn't go straight back: where the first tonic to be reached from its dominant afterwards is the old key's, "the ear
+//!   will retain the memory of the first key", and "no real modulation has taken place" (p. 227).
+//!
+//! How far back the key may reach is for the key finding to say (`KeyFits`) where a cadence confirms it: as far as its likeliest
+//! account of the music that has the key at the cadence stays in it. That is how the model captures "'revision': changing one's
+//! initial interpretation of a segment based on subsequent events" (Temperley 2007, p. 89). There the key begins at "the first chord
+//! that seems to be functioning more naturally in the second key than in the first one" (Kostka, Payne and Almén 2023, p. 304).
+//! Without a cadence it begins with the chord before that one, if the key has that chord too: "Back up one chord" (p. 304). It goes
+//! back past no note of the old key alone, and it doesn't rename the old key's tonic where that has just been reached from its own
+//! dominant: that is an authentic cadence, which stays one unless the music returns to the other key at once (Caplin 2024, p. 121).
 //!
 //! This only decides which reading is listed first. Whether the music moves to the key or only tonicizes it stays open, and
 //! readings in both keys go on being offered.
@@ -266,7 +273,8 @@ struct Possible {
     last: usize,
     /// The key that the account has before `reach`; none where `reach` begins the phrase.
     before: Option<usize>,
-    heard: OnceLock<Option<LookBack>>,
+    /// The stretch that leads to it, if it is a cadence and heard, once it is asked for.
+    cadence: OnceLock<Option<LookBack>>,
 }
 
 /// The music heard, with the readings at each slice.
@@ -297,7 +305,7 @@ impl LookBacks {
         keys: &KeyFits,
         rank: &impl Fn(usize) -> Option<Ranked>,
     ) -> Vec<LookBack> {
-        let music = Listening { slices, found: self, rank };
+        let music = &Listening { slices, found: self, rank };
         let is_phrase = |&at: &usize| slices[at].phrase == slices[now].phrase;
         // An arrival before the moment matters while a key has all the notes heard since.
         let mut since = 0;
@@ -307,22 +315,23 @@ impl LookBacks {
         };
         let earlier: Vec<usize> = (0..now).rev().take_while(is_phrase).take_while(matters).collect();
         let arrivals = earlier.into_iter().rev().chain((now..slices.len()).take_while(is_phrase));
-        let possible = arrivals.flat_map(|at| self.possible(slices, at));
-        // A key in which the moment is heard first already needs no going back, unless another key is put before it.
-        let is_first = |one: &&Possible| {
-            let is_heard = || music.ranked(now).is_some_and(|heard| heard.other_than(one.key).is_none());
-            keys.is_first_by_fit(one.key) || one.by != Arrival::Cadence && is_heard()
-        };
-        let (first, later): (Vec<&Possible>, Vec<&Possible>) = possible
+        let possible: Vec<&Possible> = arrivals
+            .flat_map(|at| self.possible(slices, at))
             .filter(|one| (one.earliest() <= now || one.at == now) && now <= one.last)
-            .partition(is_first);
-        let heard = |possible: Vec<&Possible>| -> Vec<LookBack> {
-            let heard = possible.into_iter().filter_map(|one| music.look_back(one));
-            heard.filter(|stretch| (stretch.from..=stretch.last).contains(&now)).collect()
+            .collect();
+        let heard = |rival: Option<usize>| {
+            let heard = move |one: &&Possible| music.look_back(one, now, rival);
+            let holds = move |stretch: &LookBack| (stretch.from..=stretch.last).contains(&now);
+            possible
+                .iter()
+                .filter(move |one| rival.is_some() || !keys.is_first_by_fit(one.key))
+                .filter_map(heard)
+                .filter(holds)
         };
-        let mut leading = heard(later);
-        if !leading.is_empty() {
-            leading.extend(heard(first));
+        let mut leading: Vec<LookBack> = heard(None).collect();
+        // Once a key is put first, the key that came first until now must hold its own against it.
+        if let Some(rival) = leading.first().map(|stretch| stretch.key) {
+            leading = heard(Some(rival)).collect();
             leading.sort_by_key(|stretch| (stretch.arrival, stretch.key));
         }
         // Where the tonic tells the mode, it is no tonic in the other mode.
@@ -343,7 +352,7 @@ impl LookBacks {
             let possible = |(key, by, last): (usize, Arrival, usize)| {
                 let entered = self.segments.entered(at, key).filter(|(entered, _)| *entered > phrase);
                 let (reach, before) = entered.map_or((phrase, None), |(reach, before)| (reach, Some(before)));
-                Possible { key, by, at, reach, phrase, last, before, heard: OnceLock::new() }
+                Possible { key, by, at, reach, phrase, last, before, cadence: OnceLock::new() }
             };
             let cadences = self.cadences(slices, at).map(|key| (key, Arrival::Cadence, at));
             let half = self.half_cadences(slices, at).map(|(key, last)| (key, Arrival::HalfCadence, last));
@@ -427,6 +436,16 @@ fn tell(mut slices: impl Iterator<Item = (usize, u16)>, key: usize, other: usize
     })
 }
 
+/// The notes that the chords of a key use: in minor, those of its harmonic scale and the lowered seventh.
+fn notes_of(key: usize) -> u16 {
+    if key.is_multiple_of(2) { scale(key) } else { scale(key) | 1 << ((key / 2 + 10) % 12) }
+}
+
+/// The major key whose tonic triad is the dominant of `key`.
+fn dominant_of(key: usize) -> usize {
+    (key / 2 + 7) % 12 * 2
+}
+
 /// The key on the same tonic in the other mode.
 fn parallel(key: usize) -> usize {
     key ^ 1
@@ -448,18 +467,29 @@ impl<'a, R: Fn(usize) -> Option<Ranked>> Listening<'a, R> {
         self.found.ranked[at].get_or_init(|| (self.rank)(at)).as_ref()
     }
 
-    /// The stretch that leads to the arrival, if it is heard.
-    fn look_back(&self, one: &Possible) -> Option<LookBack> {
-        let find = || match one.by {
-            Arrival::Cadence => self.to_cadence(one),
-            Arrival::HalfCadence => self.to_half_cadence(one),
-            Arrival::Resolution | Arrival::Mode => self.to_resolution(one),
-        };
-        one.heard.get_or_init(find).clone()
+    /// The stretch that leads to the arrival, if it is heard. All but a cadence are weighed against the key in which the moment `now`
+    /// is heard first, or if that is the key itself, against the `rival` that would come before it.
+    fn look_back(&self, one: &Possible, now: usize, rival: Option<usize>) -> Option<LookBack> {
+        if one.by == Arrival::Cadence {
+            return self.to_cadence(one);
+        }
+        let rival = rival.filter(|&rival| rival != one.key);
+        let before = self.ranked(now)?.other_than(one.key).or(rival)?;
+        if one.by == Arrival::HalfCadence {
+            self.to_half_cadence(one, (before, now))
+        } else if before == parallel(one.key) {
+            self.in_mode(one, now)
+        } else {
+            self.to_resolution(one, (before, now))
+        }
     }
 
     /// The stretch that leads to a cadence: a dominant that goes to its tonic, both in root position.
     fn to_cadence(&self, one: &Possible) -> Option<LookBack> {
+        one.cadence.get_or_init(|| self.find_cadence(one)).clone()
+    }
+
+    fn find_cadence(&self, one: &Possible) -> Option<LookBack> {
         let Possible { key, at, reach, before, .. } = *one;
         if !self.ranked(at)?.has_tonic_of(key) || !self.ranked(at - 1)?.has_dominant_of(key) {
             return None;
@@ -474,88 +504,132 @@ impl<'a, R: Fn(usize) -> Option<Ranked>> Listening<'a, R> {
         Some(one.stretch(from, at, at, begins))
     }
 
-    /// The stretch that leads to a half cadence: the music comes to rest on the key's dominant "as a consonant triad in root
-    /// position" (Caplin 2024, p. 191), and of the notes heard up to there, the last to tell the key from the one before belongs to
-    /// it. None where that dominant is the tonic of the key before, reached from its own dominant: an authentic cadence, which only
-    /// the return of the other key turns into a half cadence (p. 121).
-    fn to_half_cadence(&self, one: &Possible) -> Option<LookBack> {
+    /// The stretch that leads to a half cadence, for the moment `now`, heard first in the key `before`: the music comes to rest on the
+    /// key's dominant "as a consonant triad in root position" (Caplin 2024, p. 191).
+    fn to_half_cadence(&self, one: &Possible, (before, now): (usize, usize)) -> Option<LookBack> {
         let Possible { key, at, phrase, .. } = *one;
-        let dominant = triad(key_index(((key / 2 + 7) % 12) as u8, Mode::Major));
-        if self.essential(at) & !dominant != 0 {
+        if self.essential(at) & !triad(dominant_of(key)) != 0
+            || !self.is_told_by((phrase..=at).rev(), key, before)
+            || now < self.opens(one, before, at)
+        {
             return None;
         }
         let rests = |at: usize| self.ranked(at).is_some_and(|heard| heard.has_dominant_triad_of(key));
         let arrival = (phrase..=at).rev().take_while(|&at| rests(at)).last()?;
         let sounding =
-            |at: usize| self.slices[at].notes.iter().map(|note| usize::from(pitch_class(note.tpc)));
-        let sounds =
-            |step: usize| (arrival..=at).flat_map(sounding).any(|class| class == (key / 2 + step) % 12);
-        if !sounds(7) || !sounds(11) {
-            return None;
-        }
-        let before = self.before(phrase..=at, key)?;
-        let closes = before / 2 == (key / 2 + 7) % 12
-            && arrival > phrase
-            && self.ranked(arrival - 1).is_some_and(|heard| heard.pulls_to(before));
-        if closes || !self.is_told_by((phrase..=at).rev(), key, before) {
+            |at: usize| self.slices[at].notes.iter().fold(0, |set, note| set | 1 << pitch_class(note.tpc));
+        let sounds = (arrival..=at).fold(0, |set, at| set | sounding(at));
+        if !holds(sounds, key / 2 + 7) || !holds(sounds, key / 2 + 11) || self.goes_back(one, before) {
             return None;
         }
         let (from, begins) = self.begins(one, (arrival, arrival), before)?;
         Some(one.stretch(from, arrival, one.last, begins))
     }
 
-    /// The stretch that leads to a dominant that resolves to its tonic, in any position, and on to where the music shows that it
-    /// goes on in the key: the next note to tell the two keys apart belongs to it. Where the key before returns first, the dominant
-    /// was only an applied chord: "the ear will retain the memory of the first key, and a return to the first key ... will make it
-    /// appear that no real modulation has taken place" (Piston and DeVoto 1987, p. 227).
-    fn to_resolution(&self, one: &Possible) -> Option<LookBack> {
+    /// The stretch that leads to a dominant that goes to its tonic, for the moment `now`, heard first in the key `before`, and on to
+    /// where the music shows that it goes on in the key: the next note struck that only one of the two keys has is the key's.
+    fn to_resolution(&self, one: &Possible, (before, now): (usize, usize)) -> Option<LookBack> {
         let Possible { key, at, phrase, .. } = *one;
-        if !self.ranked(at)?.resolves_to(key) || !self.ranked(at - 1)?.pulls_to(key) {
+        if !self.is_told_by((phrase..=at).rev(), key, before) || now < self.opens(one, before, at) {
             return None;
         }
-        let before = self.before(phrase..=at, key)?;
-        let is_dominant = |at: usize| self.ranked(at).is_some_and(|heard| heard.pulls_to(key));
-        let dominant = (phrase..at).rev().take_while(|&at| is_dominant(at)).last()?;
-        if before == parallel(key) {
-            return self.in_mode(one, dominant);
-        }
-        let goes_on = |&next: &usize| self.slices[next].phrase == self.slices[at].phrase;
-        let after = (at..self.slices.len())
-            .take_while(goes_on)
-            .map(|next| (next, self.essential(next) & !triad(key)));
+        let after = self.rest_of_phrase(at).map(|next| (next, self.struck(next)));
         let (confirms, _) = tell(after, key, before).filter(|(_, is_of_key)| *is_of_key)?;
-        if !self.is_told_by((phrase..=at).rev(), key, before) {
+        let last = (unit(self.slices, confirms, BEAT_LEVEL).window().1 - 1).min(one.last);
+        if now > last || !self.resolves(key, at) || self.goes_back(one, before) {
             return None;
         }
-        let (from, begins) = self.begins(one, (dominant, at), before)?;
-        let last = unit(self.slices, confirms, BEAT_LEVEL).window().1 - 1;
-        Some(one.stretch(from.min(dominant), at, last.min(one.last), begins))
+        let (from, begins) = self.begins(one, (self.dominant(key, at)?, at), before)?;
+        Some(one.stretch(from, at, last, begins))
     }
 
-    /// The dominant before a tonic that comes in the other mode than heard so far, with that tonic: the two keys "share the same
-    /// dominant" (Aldwell, Schachter and Cadwallader 2019, p. 584), so only the tonic tells which of them it belongs to. None where
-    /// a major tonic ends the group, or the minor key's notes go on after it: there it is the minor key's, its third raised
-    /// "at the end of a phrase", or in the middle of one "part of an applied chord to IV" (Burstein and Straus 2016, p. 399).
-    fn in_mode(&self, one: &Possible, dominant: usize) -> Option<LookBack> {
-        let Possible { key, at, .. } = *one;
-        let chord = self.ranked(at)?.turning(key, parallel(key))?;
+    /// The dominant before a tonic that comes in the other mode than heard first, with that tonic: the two keys "share the same
+    /// dominant" (Aldwell, Schachter and Cadwallader 2019, p. 584), so the tonic tells which of them it belongs to. None where
+    /// - the last note before the tonic to tell the modes apart is the other mode's: then the new mode only comes with the tonic;
+    /// - a major tonic ends the group, or the minor key's notes go on after it: there it is the minor key's, its third raised
+    ///   "at the end of a phrase", or in the middle of one "part of an applied chord to IV" (Burstein and Straus 2016, p. 399).
+    fn in_mode(&self, one: &Possible, now: usize) -> Option<LookBack> {
+        let Possible { key, at, phrase, .. } = *one;
+        let other = parallel(key);
         let is_tonic = |&next: &usize| self.found.heard(self.slices, next) & !triad(key) == 0;
         let next =
             (at..self.slices.len()).find(|next| !is_tonic(next) || self.slices[*next].notes.is_empty())?;
-        let ends =
-            (at + 1..=next).any(|next| self.found.begins_group[next] || self.slices[next].notes.is_empty());
-        let goes_on = |&at: &usize| self.slices[at].phrase == self.slices[one.at].phrase;
-        let after = (next..self.slices.len()).take_while(goes_on);
-        if key.is_multiple_of(2) && (ends || !self.is_told_by(after, key, parallel(key))) {
+        if now >= next || !self.is_told_by((phrase..at).rev(), key, other) {
             return None;
         }
-        let begins = Begins::Chord { chord, at, before: parallel(key) };
-        Some(LookBack { by: Arrival::Mode, ..one.stretch(dominant, at, next - 1, begins) })
+        let ends =
+            (at + 1..=next).any(|next| self.found.begins_group[next] || self.slices[next].notes.is_empty());
+        let is_raised = || ends || !self.is_told_by(self.rest_of_phrase(next - 1), key, other);
+        if key.is_multiple_of(2) && is_raised() || !self.resolves(key, at) {
+            return None;
+        }
+        let chord = self.ranked(at)?.turning(key, other)?;
+        let begins = Begins::Chord { chord, at, before: other };
+        Some(LookBack { by: Arrival::Mode, ..one.stretch(self.dominant(key, at)?, at, next - 1, begins) })
     }
 
-    /// The key in which the music was heard before `key`, going back from the end of the slices.
-    fn before(&self, slices: impl DoubleEndedIterator<Item = usize>, key: usize) -> Option<usize> {
-        slices.rev().find_map(|at| self.ranked(at)?.other_than(key))
+    /// The slices after this one in its phrase.
+    fn rest_of_phrase(&self, at: usize) -> impl Iterator<Item = usize> {
+        (at + 1..self.slices.len())
+            .take_while(move |&next| self.slices[next].phrase == self.slices[at].phrase)
+    }
+
+    /// Whether the dominant or the leading-tone chord of the key goes to its tonic at the slice, the tonic in root position or first
+    /// inversion over the bass held.
+    fn resolves(&self, key: usize, at: usize) -> bool {
+        let is_borne = |bass: Tpc| {
+            let class = usize::from(pitch_class(bass));
+            holds(triad(key), class) && class != (key / 2 + 7) % 12
+        };
+        self.found.basses[at].is_none_or(is_borne)
+            && self.ranked(at).is_some_and(|heard| heard.resolves_to(key))
+            && self.ranked(at - 1).is_some_and(|heard| heard.pulls_to(key))
+    }
+
+    /// The first slice of the dominant that goes to the key's tonic at the slice `at`.
+    fn dominant(&self, key: usize, at: usize) -> Option<usize> {
+        let is_dominant = |at: &usize| self.ranked(*at).is_some_and(|heard| heard.pulls_to(key));
+        (0..at)
+            .rev()
+            .take_while(|before| self.slices[*before].phrase == self.slices[at].phrase)
+            .take_while(is_dominant)
+            .last()
+    }
+
+    /// Whether the music goes straight back to the key `before`: of the two keys, its tonic is the first to be reached from its
+    /// dominant after the arrival, with a note since that only it has. A cadence in another key comes before that where the music
+    /// moves on instead.
+    fn goes_back(&self, one: &Possible, before: usize) -> bool {
+        let arrivals = self.rest_of_phrase(one.at).flat_map(|next| self.found.possible(self.slices, next));
+        let is_told = |key: usize, other: usize, at: usize| {
+            self.is_told_by((one.at + 1..=at).rev(), key, other) && self.resolves(key, at)
+        };
+        let next = arrivals.filter_map(|next| match next.by {
+            Arrival::Cadence if next.key != before => self.to_cadence(next).map(|_| false),
+            Arrival::Resolution if next.key == before => is_told(before, one.key, next.at).then_some(true),
+            Arrival::Resolution if next.key == one.key => is_told(one.key, before, next.at).then_some(false),
+            _ => None,
+        });
+        next.into_iter().next().unwrap_or(false)
+    }
+
+    /// The first slice before the arrival at `to` that could be heard in the key rather than in `before`: after the last note that only
+    /// `before` has, and after its tonic where that has just been reached from its dominant and would be the dominant of the key.
+    fn opens(&self, one: &Possible, before: usize, to: usize) -> usize {
+        let is_old = |&at: &usize| self.essential(at) & scale(before) & !notes_of(one.key) != 0;
+        let since = (one.phrase..=to).rev().find(is_old).map_or(one.phrase, |at| at + 1);
+        if before != dominant_of(one.key) || since == one.phrase {
+            return since;
+        }
+        let is_within = |notes: u16| move |at: &usize| self.essential(*at) & !notes == 0;
+        let is_tonic = is_within(triad(before));
+        let is_root = |bass: Tpc| usize::from(pitch_class(bass)) == before / 2;
+        let seventh = triad(dominant_of(before)) | 1 << ((before / 2 + 5) % 12);
+        let mut cadence = (since..self.slices.len()).take_while(is_within(seventh | triad(before)));
+        let tonic = cadence.find(|at| is_tonic(at) && self.found.basses[*at].is_some_and(is_root));
+        let is_reached = |at: &usize| self.ranked(at - 1).is_some_and(|heard| heard.pulls_to(before));
+        let last = |tonic: usize| (tonic..self.slices.len()).take_while(is_tonic).last();
+        tonic.filter(is_reached).and_then(last).map_or(since, |at| at + 1)
     }
 
     /// Whether of the slices given, the first that tells the two keys apart speaks for `key`.
@@ -563,29 +637,28 @@ impl<'a, R: Fn(usize) -> Option<Ranked>> Listening<'a, R> {
         tell(slices.map(|at| (at, self.essential(at))), key, before).is_some_and(|(_, is_of_key)| is_of_key)
     }
 
-    /// Where the key begins that a chord arriving at the slice `to` makes clear: with the first chord that belongs to it and not to
-    /// the key before, after the last that belongs to that one alone; or with the chord before it, if that belongs to both.
+    /// Where the key begins whose dominant arrives at the slice `dominant` and makes it clear at the slice `to`: with the first chord
+    /// that belongs to it and not to the key before, or with the chord before that one, if it belongs to both.
     fn begins(
         &self,
         one: &Possible,
         (dominant, to): (usize, usize),
         before: usize,
     ) -> Option<(usize, Begins)> {
-        let Possible { key, reach, phrase, .. } = *one;
-        let is_old = |at: usize| self.ranked(at).is_some_and(|heard| heard.turning(before, key).is_some());
+        let Possible { key, reach, .. } = *one;
+        let opens = self.opens(one, before, to);
         let reach = if one.before.is_some() { reach.min(dominant) } else { dominant };
-        let since = (reach..=to).rev().take_while(|&at| !is_old(at)).last()?;
-        let (at, chord) = self.turning(since..to + 1, key, before)?;
+        let (at, chord) = self.turning(opens.max(reach)..to + 1, key, before)?;
         let shared = |at: usize| {
             self.ranked(at)?
                 .first()
                 .map(|reading| reading.label.chord())
                 .find(|&chord| chords::belongs(chord, key))
         };
-        let root = (at > phrase).then(|| shared(at - 1)).flatten().map(|chord| pitch_class(chord.root));
+        let root = (at > opens).then(|| shared(at - 1)).flatten().map(|chord| pitch_class(chord.root));
         let is_same = |&at: &usize| root.is_some() && shared(at).map(|chord| pitch_class(chord.root)) == root;
-        let from = (phrase..at).rev().take_while(is_same).last().unwrap_or(at);
-        Some((from, Begins::Chord { chord, at, before }))
+        let from = (opens..at).rev().take_while(is_same).last().unwrap_or(at);
+        Some((from.min(dominant.max(opens)), Begins::Chord { chord, at, before }))
     }
 
     /// The first chord among the slices that belongs to `key` and not to `before`, and where it is heard.
@@ -601,12 +674,19 @@ impl<'a, R: Fn(usize) -> Option<Ranked>> Listening<'a, R> {
     fn essential(&self, at: usize) -> u16 {
         self.found.essential(self.slices, at)
     }
+
+    /// The pitch classes struck at the slice, passing and neighbour notes aside.
+    fn struck(&self, at: usize) -> u16 {
+        let struck = self.slices[at].notes.iter().filter(|note| note.attacked);
+        struck.fold(0, |set, note| set | 1 << pitch_class(note.tpc)) & self.essential(at)
+    }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
     use crate::offers::order::cost::testing::{C, beats, reading};
+    use crate::pitch::tpc_from_name;
 
     const G: (&str, Mode) = ("G", Mode::Major);
     const G_MAJOR: usize = 14;
@@ -659,9 +739,20 @@ mod tests {
         group: Option<usize>,
         rank: impl Fn(usize) -> Ranked,
     ) -> Vec<LookBack> {
+        let basses = slices.iter().map(|slice| slice.bass().map(|note| note.tpc)).collect();
+        stretches_over(slices, now, basses, group, rank)
+    }
+
+    /// Those stretches over the basses given.
+    fn stretches_over(
+        slices: &[Slice],
+        now: usize,
+        basses: Vec<Option<Tpc>>,
+        group: Option<usize>,
+        rank: impl Fn(usize) -> Ranked,
+    ) -> Vec<LookBack> {
         let keys =
             KeyFits { fits: std::array::from_fn(|key| -(key as f64)), ..KeyFits::of_slices(slices, 0, 0) };
-        let basses = slices.iter().map(|slice| slice.bass().map(|note| note.tpc)).collect();
         let groups = (0..slices.len()).map(|at| Some(at) == group).collect();
         let found = LookBacks::new(Arc::new(SegmentsHeard::of(slices)), basses, groups);
         found.leading((slices, now), &keys, &|at| Some(rank(at)))
@@ -762,6 +853,57 @@ mod tests {
         assert_eq!(resolved(&[&["G", "B", "D"]]), [], "nothing shows that the music goes on in G");
     }
 
+    #[test]
+    fn a_dominant_that_resolves_is_only_applied_where_the_old_dominant_resolves_next() {
+        let back: &[&[&str]] =
+            &[&["D", "F#", "A"], &["G", "B", "D", "F"], &["C", "E", "G"], &["C", "E", "G"]];
+        let rank = |at: usize| match at {
+            12 => Ranked(vec![weighed(reading(C, None, ("G", Quality::DominantSeventh)), 0.0, 0.0)]),
+            13.. => readings(0),
+            _ => resolving(at),
+        };
+        assert_eq!(stretches_of(&resolving_to_g(back), 10, None, rank), []);
+    }
+
+    #[test]
+    fn a_tonic_over_the_held_fifth_of_its_key_makes_no_key_clear() {
+        let slices = resolving_to_g(&[&["G", "B", "D"], &["D", "F#", "A"]]);
+        let over_d = |at: usize| {
+            (at == 10).then(|| tpc_from_name("D")).flatten().or(slices[at].bass().map(|note| note.tpc))
+        };
+        let basses = (0..slices.len()).map(over_d).collect();
+        assert_eq!(stretches_over(&slices, 10, basses, None, resolving), []);
+    }
+
+    /// D is reached from its dominant in root position, and then the music turns to G, whose dominant it would be.
+    #[test]
+    fn a_tonic_just_reached_from_its_dominant_stays_one() {
+        const D: (&str, Mode) = ("D", Mode::Major);
+        let (d, a, g): (&[&str], &[&str], &[&str]) = (&["D", "F#", "A"], &["A", "C#", "E"], &["G", "B", "D"]);
+        let (seventh, c): (&[&str], &[&str]) = (&["D", "F#", "A", "C"], &["C", "E", "G"]);
+        let five_of_four = reading(D, Some(G), ("D", Quality::DominantSeventh));
+        let rank = |at: usize| {
+            Ranked(match at {
+                1 | 3 => vec![weighed(triad("A", D), 0.0, 0.0)],
+                5 => vec![
+                    weighed(five_of_four, 0.0, 0.0),
+                    weighed(reading(G, None, ("D", Quality::DominantSeventh)), 0.0, 5.0),
+                ],
+                6 | 8 => vec![weighed(triad("G", D), 0.0, 0.0), weighed(triad("G", G), 0.0, 5.0)],
+                7 => vec![weighed(triad("C", G), 0.0, 0.0)],
+                _ => vec![weighed(triad("D", D), 0.0, 0.0), weighed(triad("D", G), 0.0, 5.0)],
+            })
+        };
+        let slices = beats(&[d, a, d, a, d, seventh, g, c, g]);
+        let from = |now: usize| {
+            let mut found = stretches_of(&slices, now, None, rank);
+            found.retain(|stretch| (stretch.key, stretch.by) == (G_MAJOR, Arrival::Resolution));
+            found.first().map(|stretch| stretch.from)
+        };
+        assert_eq!(from(4), None, "I in D after V");
+        assert_eq!(from(5), Some(5), "the seventh makes it V⁷ in G");
+    }
+
     /// Two bars in C, then I in C and V of G, on which the music rests before a new group begins.
     fn resting_on_d(last: &[&'static str]) -> Vec<LookBack> {
         let (c, g): (&[&str], &[&str]) = (&["C", "E", "G"], &["G", "B", "D"]);
@@ -788,7 +930,7 @@ mod tests {
         assert_eq!(resting_on_d(&["D", "A"]), []);
     }
 
-    /// G⁷ goes to C major where C minor was heard, and on to another chord in C major: G⁷ was V⁷ in C major.
+    /// F major and G⁷ go to C major where C minor was heard, and on to another chord in C major: G⁷ was V⁷ in C major.
     #[test]
     fn the_tonic_tells_the_mode_of_the_dominant_before_it() {
         const C_MINOR: (&str, Mode) = ("C", Mode::Minor);
@@ -804,14 +946,19 @@ mod tests {
             ]),
             _ => Ranked(vec![weighed(one(C_MINOR, Quality::Minor), 0.0, 0.0)]),
         };
-        let stretches = |after, group| {
-            let slices = beats(&[minor, seventh, minor, seventh, major, after]);
+        let stretches = |before, after, group| {
+            let slices = beats(&[minor, seventh, before, seventh, major, after]);
             let mut found = stretches_of(&slices, 3, group, rank);
             found.retain(|stretch| stretch.by == Arrival::Mode);
             found.iter().map(|stretch| (stretch.key, stretch.from, stretch.last)).collect::<Vec<_>>()
         };
-        assert_eq!(stretches(four, None), [(C_MAJOR, 3, 4)]);
-        assert_eq!(stretches(four, Some(5)), [], "the raised third of the minor key, at the end of a group");
-        assert_eq!(stretches(&["F", "Ab", "C"], None), [], "V/iv in the minor key");
+        assert_eq!(stretches(four, four, None), [(C_MAJOR, 3, 4)]);
+        assert_eq!(stretches(minor, four, None), [], "the major mode only comes with its tonic");
+        assert_eq!(
+            stretches(four, four, Some(5)),
+            [],
+            "the raised third of the minor key, at the end of a group"
+        );
+        assert_eq!(stretches(four, &["F", "Ab", "C"], None), [], "V/iv in the minor key");
     }
 }

@@ -294,18 +294,21 @@ pub const KEY_FIT: Comparison = Comparison {
               the analysis has the key from the start of the phrase, from there. \
               The key of a half cadence comes first in the same way. One is heard where the music comes to rest on the dominant triad \
               of a key in root position: a new group begins right after it, its root and the leading tone sound, no note but a passing \
-              or neighbour note lies outside it, and its chord is as well heard as that of the reading ranked first. The last note \
-              up to there that belongs to only one of the two, the key and the one heard before it, must belong to the key, and that \
-              dominant must not be the tonic of the key before, reached from its own dominant. \
+              or neighbour note lies outside it, and its chord is as well heard as that of the reading ranked first. \
               So does the key of a dominant or leading-tone chord that goes to its tonic on a beat, in the same phrase, each in any \
-              position but a six-four on the tonic and each as well heard, where of the notes that belong to only one of the \
-              two keys, the last before and the next after belong to the key; it is then heard up to the beat of that next note, \
-              or to the first note the key lacks. In both cases the key before is that of the last reading ranked first in \
-              another, and the key begins with the chord before the first that belongs to it alone, if it has that chord too, or \
-              else with that first one; it reaches back no further than the last chord that belongs to the key before alone, and \
-              only as far as the same analysis stays in the key after going into it within the phrase, but always over the dominant itself. \
-              Where the key heard before has the same tonic in the other mode, the tonic's mode alone decides, for the \
-              dominant and the tonic, but a major tonic belongs to the minor key, its third raised, where it ends the group or \
+              position but a six-four on the tonic or a tonic over the held fifth of the key, and each as well heard. It is then heard \
+              up to the beat of the next note struck that belongs to only one of the two keys, the key and the one in which the moment \
+              is heard first, or to the first note the key lacks; that next note must belong to the key. In both cases the last note up to \
+              there that belongs to only one of the two keys must belong to the key, and the music must not go straight back: of the \
+              two, the key heard first must not be the next whose dominant goes to its tonic in the phrase, with a note that only it has, \
+              unless a cadence in another key comes before that. The key begins with the chord before the first that belongs to it alone, \
+              if it has that chord too, or else with that first one; it reaches back past no note that only the key heard first \
+              has, and only as far as the same analysis stays in the key after going into it within the phrase, but always over the \
+              dominant itself. Where the key heard first is that of its dominant, and the tonic of that key has just been reached in root \
+              position from its own dominant, that tonic stays one, and the key begins after it. \
+              Where the key heard first has the same tonic in the other mode, the tonic's mode decides for the \
+              dominant and the tonic, if the last note before the tonic to tell the two modes apart is of that mode too; but a major \
+              tonic belongs to the minor key, its third raised, where it ends the group or \
               where the next note to tell the two apart is the minor key's. \
               The chords are those of the readings \
               ranked first, and all this is judged as the readings were ranked before going back from any arrival. Whether the music \
