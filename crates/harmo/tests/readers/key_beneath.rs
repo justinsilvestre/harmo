@@ -215,3 +215,26 @@ fn an_opening_dominant_that_goes_to_its_tonic_does_not_open_the_main_key() {
     let chords = [&[triad][..], &TO_THE_DOMINANT, &[DOMINANT, TONIC]].concat();
     assert!(visits(&line(&chords)).iter().all(|visit| visit.shown_by != ShownBy::MainKey));
 }
+
+#[test]
+fn a_chord_applied_to_a_degree_of_the_visited_key_is_named_by_the_degree_of_home() {
+    let visit = first_visit(&VISIT);
+    let applied = Label::new(
+        key("f#"),
+        Some(key("b")),
+        Chord::new(tpc_from_name("F#").unwrap(), Quality::Major),
+        tpc_from_name("F#").unwrap(),
+    );
+    assert_eq!((applied.figure().as_str(), visit.from_home(&applied).as_str()), ("V/iv", "V/vi"));
+}
+
+#[test]
+fn the_tonic_triad_of_home_is_named_as_such() {
+    let sixth = Label::new(
+        key("f#"),
+        None,
+        Chord::new(tpc_from_name("D").unwrap(), Quality::Major),
+        tpc_from_name("D").unwrap(),
+    );
+    assert_eq!(first_visit(&VISIT).from_home(&sixth), "I");
+}
