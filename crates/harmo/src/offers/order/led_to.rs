@@ -7,6 +7,11 @@
 //! belongs to the new key alone (Kostka, Payne and Almén 2023, p. 304). Where the key was heard already before the chord, the
 //! chord only interrupts it: a passage that "continues ... in the key of D and ends with an authentic cadence in that key" was
 //! in D all along (p. 256).
+//!
+//! The dominant needn't go to its tonic for that. At the opening of the "Waldstein" Sonata it is at "the arrival of the V" that the
+//! chord before is heard anew (Lerdahl 2001, p. 203). The listener is sure of the dominant where a six-four has announced it, which
+//! "stands for the V that it is delaying" (Kostka, Payne and Almén 2023, p. 286), and where the music comes to rest on it, as in a half
+//! cadence, known once "the subsequent event is heard to initiate a new group" (Caplin 2024, p. 102).
 
 use super::chords;
 use super::look_back::Ranked;
@@ -20,15 +25,25 @@ use crate::theory::chord::{Chord, Quality};
 use crate::theory::key::{Key, Mode};
 use crate::theory::label::Label;
 
-/// The dominant and tonic to which a chord leads, and how.
+/// The dominant to which a chord leads, and how.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct LedTo {
     pub key: Key,
     /// The slice at which the dominant begins, or a six-four that delays it.
     pub dominant: usize,
-    /// The slice at which the tonic arrives.
-    pub tonic: usize,
+    pub shown: Shown,
     pub place: Place,
+}
+
+/// What shows the listener that the chord is the dominant of the key.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Shown {
+    /// It goes to its tonic at the slice.
+    Tonic(usize),
+    /// The six-four before it goes to it at the slice.
+    SixFour(usize),
+    /// The music comes to rest on it, up to the slice, the last at which it sounds before a new group begins or the music ends.
+    Rest(usize),
 }
 
 /// Where the chord stands in the music heard first in the key.
@@ -66,6 +81,10 @@ pub struct Music<'a, R> {
     pub slices: &'a [Slice],
     /// The note held as the bass at each slice, if any.
     pub basses: &'a [Option<Tpc>],
+    /// Whether a new group is heard to begin at each slice.
+    pub begins_group: &'a [bool],
+    /// Whether the music has ended.
+    pub is_over: bool,
     /// The readings at a slice as they are ranked before the listener goes back.
     pub rank: R,
 }
@@ -74,16 +93,18 @@ impl<'a, R: Fn(usize) -> Option<&'a Ranked>> Music<'a, R> {
     /// The names, in the keys that the moment `now` leads to, of the chords heard there, each with the reading it renames.
     pub fn names(&self, now: usize) -> Vec<(Label, Label, LedTo)> {
         let mut found: Vec<(Label, Label, LedTo)> = Vec::new();
-        let arrivals = (now + 1..self.slices.len()).take_while(|&at| self.is_same_phrase(at, now));
-        let mut arrivals =
-            arrivals.flat_map(|at| self.falls_to(at).into_iter().map(move |tonic| (at, tonic))).peekable();
-        if arrivals.peek().is_none() {
+        let later = (now + 1..self.slices.len()).take_while(|&last| self.is_same_phrase(last, now));
+        let mut may_show = later
+            .flat_map(|last| self.may_show(last).into_iter().map(move |(tonic, shown)| (last, tonic, shown)))
+            .peekable();
+        if may_show.peek().is_none() {
             return found;
         }
         let Some(ranked) = (self.rank)(now) else { return found };
-        for (at, tonic) in arrivals.filter(|&(_, tonic)| ranked.lacks_names_in(tonic)) {
-            for key in self.arrives(at, tonic) {
-                let Some(led) = self.leads(now, key, at) else { continue };
+        for (last, tonic, shown) in may_show.filter(|&(_, tonic, _)| ranked.lacks_names_in(tonic)) {
+            for key in self.shows(last, tonic, shown) {
+                let Some((dominant, place)) = self.leads(now, key, last) else { continue };
+                let led = LedTo { key, dominant, shown, place };
                 let is_open = matches!(led.place, Place::JustBefore { .. });
                 for heard in ranked.as_heard() {
                     let has = has(heard.chord(), key).filter(|(has, _)| !is_open || has.may_open());
@@ -102,66 +123,112 @@ impl<'a, R: Fn(usize) -> Option<&'a Ranked>> Music<'a, R> {
         self.slices[at].phrase == self.slices[other].phrase
     }
 
-    /// The tonics, each a pitch class and a mode, whose triad may sound at the slice with the bass before it a fifth above its
-    /// root and the leading tone heard over that bass or another note of the dominant seventh: only there can a dominant in root position go to its tonic. The third that
-    /// sounds tells the mode, if one does.
-    fn falls_to(&self, at: usize) -> Vec<(u8, Mode)> {
-        let is_heard = |at: usize, class: u8| {
-            self.slices[at].notes.iter().any(|note| pitch_class(note.tpc) == class % 12)
-        };
-        let sounds = |class: u8| is_heard(at, class);
-        let Some(bass) = self.basses[at - 1] else { return vec![] };
-        let tonic = pitch_class(bass - 1);
-        let is_in_dominant = |bass: Tpc| [7, 11, 2, 5].contains(&((pitch_class(bass) + 12 - tonic) % 12));
-        let mut dominant = (0..at).rev().take_while(|&over| self.basses[over].is_some_and(is_in_dominant));
-        if !sounds(tonic) || !dominant.any(|over| is_heard(over, tonic + 11)) {
-            return vec![];
+    /// The tonics, each a pitch class and a mode, whose dominant may be the chord that the slice `last` ends, and what would show it,
+    /// judged from the notes alone.
+    fn may_show(&self, last: usize) -> Vec<((u8, Mode), Shown)> {
+        let mut found = Vec::new();
+        let next = last + 1;
+        if next < self.slices.len() && self.is_same_phrase(next, last) {
+            found.extend(self.falls_to(next).into_iter().map(|tonic| (tonic, Shown::Tonic(next))));
         }
-        let thirds = [(Mode::Major, sounds(tonic + 4)), (Mode::Minor, sounds(tonic + 3))];
+        let Some(bass) = self.basses[last] else { return found };
+        let tonic = pitch_class(bass - 1);
+        if last > 0 && self.basses[last - 1] == Some(bass) && self.is_same_phrase(last - 1, last) {
+            let has_six_four = self.is_heard(last - 1, tonic) && self.is_heard(last, tonic + 11);
+            let modes = if has_six_four { self.modes_of(last - 1, tonic) } else { vec![] };
+            found.extend(modes.into_iter().map(|tonic| (tonic, Shown::SixFour(last))));
+        }
+        let mut held = (0..=last).rev().take_while(|&at| self.basses[at] == Some(bass));
+        if self.rests_after(last) && held.any(|at| self.is_heard(at, tonic + 11)) {
+            found.extend([Mode::Major, Mode::Minor].map(|mode| ((tonic, mode), Shown::Rest(last))));
+        }
+        found
+    }
+
+    fn is_heard(&self, at: usize, class: u8) -> bool {
+        self.slices[at].notes.iter().any(|note| pitch_class(note.tpc) == class % 12)
+    }
+
+    /// Whether the slice is the last that sounds before a new group begins or the music ends.
+    fn rests_after(&self, last: usize) -> bool {
+        let next = (last + 1..self.slices.len()).find(|&next| !self.slices[next].notes.is_empty());
+        !self.slices[last].notes.is_empty() && next.map_or(self.is_over, |next| self.begins_group[next])
+    }
+
+    /// The tonic with the mode told by the third that sounds at the slice, or with both if none does.
+    fn modes_of(&self, at: usize, tonic: u8) -> Vec<(u8, Mode)> {
+        let thirds =
+            [(Mode::Major, self.is_heard(at, tonic + 4)), (Mode::Minor, self.is_heard(at, tonic + 3))];
         let is_told = thirds.iter().any(|(_, sounds)| *sounds);
         let modes =
             thirds.into_iter().filter(|(_, sounds)| *sounds || !is_told).map(|(mode, _)| (tonic, mode));
         modes.collect()
     }
 
-    /// The keys on the tonic, in its mode, whose tonic arrives at the slice after its dominant in root position, both heard first in
-    /// the key.
-    fn arrives(&self, at: usize, (tonic, mode): (u8, Mode)) -> Vec<Key> {
-        let Some(here) = (self.rank)(at) else { return vec![] };
-        let is_dominant = |label: &Label| {
-            label.tonicized.is_none() && label.inversion == 0 && is_dominant_of(label.chord(), label.key)
-        };
-        let tonics = here.first_labels().filter(|label| is_tonic(label) && label.inversion != 2);
-        let mut keys: Vec<Key> = tonics.map(|label| label.key).collect();
-        keys.dedup();
-        keys.retain(|key| (pitch_class(key.tonic), key.mode) == (tonic, mode));
-        if keys.is_empty() {
-            return keys;
+    /// The tonics, each a pitch class and a mode, whose triad may sound at the slice with the bass before it a fifth above its
+    /// root and the leading tone heard over that bass or another note of the dominant seventh: only there can a dominant in root
+    /// position go to its tonic.
+    fn falls_to(&self, at: usize) -> Vec<(u8, Mode)> {
+        let Some(bass) = self.basses[at - 1] else { return vec![] };
+        let tonic = pitch_class(bass - 1);
+        let is_in_dominant = |bass: Tpc| [7, 11, 2, 5].contains(&((pitch_class(bass) + 12 - tonic) % 12));
+        let mut dominant = (0..at).rev().take_while(|&over| self.basses[over].is_some_and(is_in_dominant));
+        if !self.is_heard(at, tonic) || !dominant.any(|over| self.is_heard(over, tonic + 11)) {
+            return vec![];
         }
-        let Some(before) = (self.rank)(at - 1) else { return vec![] };
-        keys.retain(|key| {
-            before.first_labels().any(|label| label.key == *key && is_dominant(label) && is_on_fifth(label))
+        self.modes_of(at, tonic)
+    }
+
+    /// The keys on the tonic, in its mode, whose dominant in root position is heard first in the key at the slice `last`, and shown
+    /// to be that.
+    fn shows(&self, last: usize, (tonic, mode): (u8, Mode), shown: Shown) -> Vec<Key> {
+        let is_of = |key: Key| (pitch_class(key.tonic), key.mode) == (tonic, mode);
+        let is_tonic = |label: &Label, key: Key| label.key == key && is_tonic(label) && label.inversion != 2;
+        // What follows is judged first, as the cheaper to rule out.
+        let goes_on = match shown {
+            Shown::Tonic(at) => (self.rank)(at),
+            _ => None,
+        };
+        if let Shown::Tonic(_) = shown
+            && !goes_on.is_some_and(|here| here.first_labels().any(|label| is_of(label.key)))
+        {
+            return vec![];
+        }
+        let Some(here) = (self.rank)(last) else { return vec![] };
+        let dominants = here.first_labels().filter(|label| {
+            let is_dominant = label.tonicized.is_none() && is_dominant_of(label.chord(), label.key);
+            is_of(label.key) && is_dominant && label.inversion == 0 && is_on_fifth(label)
         });
+        let is_shown = |label: &Label| match shown {
+            Shown::Tonic(_) => {
+                goes_on.is_some_and(|goes_on| goes_on.first_labels().any(|tonic| is_tonic(tonic, label.key)))
+            }
+            Shown::SixFour(at) => (self.rank)(at - 1).is_some_and(|before| {
+                before
+                    .as_heard()
+                    .any(|before| is_six_four(before, label.key) && before.quality == triad_of(mode))
+            }),
+            // "With a seventh, the dominant wants to move on" (docs/design/listener-state.md).
+            Shown::Rest(_) => label.quality == Quality::Major,
+        };
+        let mut keys: Vec<Key> = dominants.filter(|label| is_shown(label)).map(|label| label.key).collect();
+        keys.dedup();
         keys
     }
 
-    /// How the moment `now` leads to the dominant of `key` that goes to its tonic at `tonic`, if it does: every chord from it on is
-    /// heard first in the key, or may lead to its dominant.
-    fn leads(&self, now: usize, key: Key, tonic: usize) -> Option<LedTo> {
-        let is_dominant = |label: &Label| {
-            let is_six_four =
-                label.inversion == 2 && label.root == key.tonic && look_back::is_triad(label.quality);
-            is_six_four || is_dominant_of(label.chord(), key)
-        };
-        let back = |from: usize| (0..from).rev().take_while(move |&at| self.is_same_phrase(at, tonic));
+    /// Where the dominant of `key` that the slice `last` ends begins, and how the moment `now` leads to it, if it does: every chord
+    /// from it on is heard first in the key, or may lead to its dominant.
+    fn leads(&self, now: usize, key: Key, last: usize) -> Option<(usize, Place)> {
+        let is_dominant = |label: &Label| is_six_four(label, key) || is_dominant_of(label.chord(), key);
+        let back = |from: usize| (0..from).rev().take_while(move |&at| self.is_same_phrase(at, last));
         let rank = |at: usize| (self.rank)(at);
-        let dominant = back(tonic)
+        let dominant = back(last + 1)
             .take_while(|&at| rank(at).is_some_and(|ranked| ranked.as_heard().any(is_dominant)))
             .last()?;
         if dominant <= now {
             return None;
         }
-        let led = |place| Some(LedTo { key, dominant, tonic, place });
+        let led = |place| Some((dominant, place));
         let mut after = dominant;
         let mut chords: Vec<Vec<Chord>> = Vec::new();
         // How many chords lie from the moment's to the next place heard in the key, once the moment is reached.
@@ -199,8 +266,16 @@ fn is_on_fifth(label: &Label) -> bool {
 }
 
 fn is_tonic(label: &Label) -> bool {
-    let quality = if label.key.mode == Mode::Major { Quality::Major } else { Quality::Minor };
-    label.tonicized.is_none() && label.root == label.key.tonic && label.quality == quality
+    label.tonicized.is_none() && label.root == label.key.tonic && label.quality == triad_of(label.key.mode)
+}
+
+fn triad_of(mode: Mode) -> Quality {
+    if mode == Mode::Major { Quality::Major } else { Quality::Minor }
+}
+
+/// Whether the chord is a six-four on the tonic of the key, whichever key names it.
+fn is_six_four(label: &Label, key: Key) -> bool {
+    label.inversion == 2 && label.root == key.tonic && look_back::is_triad(label.quality)
 }
 
 /// How the key has the chord, as one that may lead to its dominant, with its function there: a chord of its own, the Neapolitan or
@@ -250,7 +325,10 @@ mod tests {
         let slices = beats(&sounding.iter().map(Vec::as_slice).collect::<Vec<_>>());
         let basses: Vec<Option<Tpc>> = readings.iter().map(|labels| Some(labels[0].bass())).collect();
         let ranked: Vec<Ranked> = readings.iter().map(|labels| first_of(labels)).collect();
-        let music = Music { slices: &slices, basses: &basses, rank: |at: usize| ranked.get(at) };
+        let begins_group = vec![false; slices.len()];
+        let rank = |at: usize| ranked.get(at);
+        let music =
+            Music { slices: &slices, basses: &basses, begins_group: &begins_group, is_over: true, rank };
         let told = |(name, _, led): (Label, Label, LedTo)| {
             (format!("{} in {}", name.figure(), name.key.name()), led.place)
         };
@@ -300,6 +378,27 @@ mod tests {
         let heard = after(reading(E_MAJOR, None, ("E", Quality::Major)), &[a_minor], close.clone());
         assert_eq!(names(&heard, 1), [("iv in E".to_string(), Place::Between { before: 0, after: 2 })]);
         assert_eq!(names(&after(reading(C, None, ("C", Quality::Major)), &[a_minor], close), 1), []);
+    }
+
+    #[test]
+    fn a_neapolitan_before_a_dominant_on_which_the_music_ends_is_named_in_its_key() {
+        let rest = vec![reading(E, None, ("B", Quality::Major))];
+        let music = [vec![reading(C, None, ("C", Quality::Major))], vec![f_major()], rest];
+        assert_eq!(names(&music, 1), [("bII in e".to_string(), Place::JustBefore { after: 2 })]);
+        let moves_on = vec![reading(E, None, ("B", Quality::DominantSeventh))];
+        let music = [vec![reading(C, None, ("C", Quality::Major))], vec![f_major()], moves_on];
+        assert_eq!(names(&music, 1), []);
+    }
+
+    #[test]
+    fn a_neapolitan_before_a_six_four_that_goes_to_the_dominant_is_named_in_its_key() {
+        let e_minor = reading(A, None, ("E", Quality::Minor));
+        let fifth = tpc_from_name("B").expect("a note");
+        let six_four = Label::new(e_minor.key, None, e_minor.chord(), fifth);
+        let dominant = reading(E, None, ("B", Quality::DominantSeventh));
+        let c_major = reading(C, None, ("C", Quality::Major));
+        let music = [vec![c_major], vec![f_major()], vec![six_four], vec![dominant]];
+        assert_eq!(names(&music, 1), [("bII in e".to_string(), Place::JustBefore { after: 2 })]);
     }
 
     #[test]

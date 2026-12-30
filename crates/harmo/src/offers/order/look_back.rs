@@ -291,6 +291,8 @@ pub struct LookBacks {
     basses: Vec<Option<Tpc>>,
     /// Whether a new group is heard to begin at each slice (`group_boundary::begins_group`).
     begins_group: Vec<bool>,
+    /// Whether the music has ended.
+    is_over: bool,
     /// The pitch classes that sound at each slice other than as passing or neighbour notes, as a bit set.
     essential: Vec<OnceLock<u16>>,
     /// The readings at each slice, if any are offered there.
@@ -324,7 +326,11 @@ struct Listening<'a, R> {
 }
 
 impl LookBacks {
-    pub fn new(segments: Arc<SegmentsHeard>, basses: Vec<Option<Tpc>>, begins_group: Vec<bool>) -> LookBacks {
+    pub fn new(
+        segments: Arc<SegmentsHeard>,
+        basses: Vec<Option<Tpc>>,
+        (begins_group, is_over): (Vec<bool>, bool),
+    ) -> LookBacks {
         LookBacks {
             segments,
             essential: basses.iter().map(|_| OnceLock::new()).collect(),
@@ -332,6 +338,7 @@ impl LookBacks {
             by_arrival: basses.iter().map(|_| OnceLock::new()).collect(),
             basses,
             begins_group,
+            is_over,
         }
     }
 
@@ -391,7 +398,8 @@ impl LookBacks {
         rank: &impl Fn(usize) -> Option<Ranked>,
     ) -> Vec<(Label, Label, LedTo)> {
         let rank = |at: usize| self.ranked[at].get_or_init(|| rank(at)).as_ref();
-        Music { slices, basses: &self.basses, rank }.names(now)
+        let Self { basses, begins_group, is_over, .. } = self;
+        Music { slices, basses, begins_group, is_over: *is_over, rank }.names(now)
     }
 
     /// The arrivals that could be heard at the slice `at`.
@@ -824,7 +832,7 @@ mod tests {
         let keys =
             KeyFits { fits: std::array::from_fn(|key| -(key as f64)), ..KeyFits::of_slices(slices, 0, 0) };
         let groups = (0..slices.len()).map(|at| Some(at) == group).collect();
-        let found = LookBacks::new(Arc::new(SegmentsHeard::of(slices)), basses, groups);
+        let found = LookBacks::new(Arc::new(SegmentsHeard::of(slices)), basses, (groups, true));
         found.leading((slices, now), &keys, &|at| Some(rank(at)))
     }
 

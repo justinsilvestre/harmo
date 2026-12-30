@@ -33,7 +33,7 @@ fn look_backs(heard: &Heard, config: &OfferConfig) -> Arc<LookBacks> {
         let slices = heard.slices();
         let is_judged = |at: usize| heard.is_over() || slices[at].start + LOOK_AHEAD <= heard.end() + 1e-6;
         let groups = (0..slices.len()).map(|at| is_judged(at) && begins_group(slices, at)).collect();
-        Arc::new(LookBacks::new(SegmentsHeard::shared(heard), basses, groups))
+        Arc::new(LookBacks::new(SegmentsHeard::shared(heard), basses, (groups, heard.is_over())))
     };
     heard.shared_pools().look_backs.get_or_build((heard.music(), config.offers()), find)
 }
