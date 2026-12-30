@@ -132,8 +132,8 @@ def _key_beneath(found):
         return []
     lines = ["The home key that goes on beneath, which harmo says beside its readings"]
     for name, counts in found["key beneath"].items():
-        said = ", ".join(f"{verdict} {counts[verdict]}" for verdict in keys_beneath.VERDICTS)
-        lines.append(f"  {name} ({counts['all']} moments): {said}")
+        lines.append(f"  {name}, {counts['all']} moments")
+        lines += [f"    {verdict}: {counts[verdict]}" for verdict in keys_beneath.VERDICTS]
     return [*lines, ""]
 
 
