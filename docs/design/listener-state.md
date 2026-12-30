@@ -720,3 +720,7 @@ Explanations of the readings offered are for learners: they start with the music
 
     **What it gets wrong:** a written voice that holds two lines. In Beethoven's op. 31 no. 2, first movement, m. 131, B–D and a low A alternate in one voice, so the B seems to move to A, and the expert's viø2 in D minor is lost. So is a root that moves down to the chord's own seventh, as B♭ to A♭ in m. 7 of Mathilde Kralik's "Maiglöckchen".
 66. **A chord is named in the key to whose dominant it leads** ([A chord that leads to a dominant](#a-chord-that-leads-to-a-dominant)). In Bach's chorale 243, m. 9, a chord of F major is held as V in B♭. Once the dominant of F goes to its tonic, it is offered as I in F too.
+
+    **Finding** (on `tune`): an acceptable reading is offered at 0.11 points more of the music (95% interval 0.05 to 0.20) and nothing is lost, with 0.0008 more doubtful readings a moment. Of what it adds, 69% is acceptable. In the unexplained rest the chord is doubtful at 64% and the key at 56%: naming a chord in one more key also repeats a doubtful chord. A third of the gain is one passage that keeps returning in the fifth movement of Beethoven's op. 131.
+
+    **What it doesn't reach:** a key that shows itself only by a half cadence, and another chord at a moment where X is ranked first already, such as the Neapolitan F–A–C in m. 83 of the finale of Mozart's K. 310, where iv in E minor is. Counted without building them, both add little.
