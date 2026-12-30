@@ -13,6 +13,9 @@ use crate::rules::grounds::{HeardNote, HeardNotes};
 use crate::score::slicing::Slice;
 use crate::theory::chord::Chord;
 
+/// The place of a chord's fifth among its members, counted from its root.
+pub(super) const FIFTH: usize = 2;
+
 /// The metric level of a beat (`score::meter`).
 const BEAT: u8 = 2;
 
@@ -139,16 +142,24 @@ impl Basses {
 /// Reports whether the music leaves the chord at slice `at`: a note outside it is struck that does not go on by step to a member
 /// of it (`unresolved_notes`), or that sounds with notes that state another chord whole. That other chord may also go by within
 /// this one, on a weaker beat than the bass of this chord struck on the strongest, `strongest`, and over the same bass, as at
-/// a pedal six-four (Kostka, Payne and Almén 2023, pp. 139–140).
+/// a pedal six-four (Kostka, Payne and Almén 2023, pp. 139–140). There it is the six-four that goes by, so a chord over its own
+/// fifth or seventh gives way to the other instead, as a cadential six-four does to the dominant.
 pub(super) fn leaves(slices: &[Slice], chord: Chord, at: usize, strongest: Option<(u8, Tpc)>) -> bool {
     let slice = &slices[at];
     let goes_by = || {
         let is_same = |tpc| slice.bass().is_some_and(|bass| pitch_class(bass.tpc) == pitch_class(tpc));
-        strongest.is_some_and(|(level, bass)| slice.metric_level < level && is_same(bass))
+        strongest.is_some_and(|(level, bass)| {
+            slice.metric_level < level && is_same(bass) && !is_unstable_over(chord, bass)
+        })
     };
     slice.notes.iter().any(|note| note.attacked && !is_member(chord, note.tpc))
         && (sounding::state_a_whole_chord(&slice.notes) && !goes_by()
             || !unresolved_notes(slices, chord, slices.len() - 1, at).is_empty())
+}
+
+/// Reports whether the chord is unstable over `bass`: that is its fifth or its seventh.
+pub(super) fn is_unstable_over(chord: Chord, bass: Tpc) -> bool {
+    chord.member_index_enharmonic(bass).is_some_and(|member| member >= FIFTH)
 }
 
 pub(super) fn is_member(chord: Chord, tpc: Tpc) -> bool {
@@ -238,6 +249,13 @@ pub(super) mod tests {
     fn a_passing_note_does_not_end_the_bass() {
         let run: [&[(&str, i32)]; 4] = [&[("C", 48)], &[("E", 64)], &[("F", 65)], &[("E", 64)]];
         assert!(in_c_major(&run, "C").0);
+    }
+
+    #[test]
+    fn a_six_four_does_not_outlast_the_dominant_on_its_bass() {
+        let six_four: &[(&str, i32)] = &[("G", 43), ("C", 60), ("E", 64)];
+        let dominant: &[(&str, i32)] = &[("G", 43), ("B", 59), ("D", 62), ("F", 65)];
+        assert!(!in_c_major(&[six_four, dominant, &[("C", 48), ("E", 64)]], "G").0);
     }
 
     /// Whether C major over E is still heard at the last slice under a line that goes on alone.

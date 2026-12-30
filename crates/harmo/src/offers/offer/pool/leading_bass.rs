@@ -4,7 +4,7 @@
 //! placement, duration, and register" (p. 134). A six-four may also come first, for "the upper voices of a ⁵₃ chord whose bass
 //! is delayed" (Aldwell, Schachter and Cadwallader 2019, p. 355).
 
-use super::chord_bass::{Basses, Lowest, is_member, leaves};
+use super::chord_bass::{Basses, FIFTH, Lowest, is_member, is_unstable_over, leaves};
 use crate::offers::beat::{BEAT_LEVEL, unit};
 use crate::offers::evidence::notes::{NotesFound, identifying};
 use crate::offers::order::six_fours::is_cadential_on;
@@ -17,9 +17,8 @@ use crate::score::lines::{Adjacent, is_same_line, next_in_line, onset_index, pre
 use crate::score::slicing::{Slice, SliceNote};
 use crate::theory::chord::Chord;
 
-/// The places of a chord's members, counted from its root.
+/// The place of a chord's root among its members.
 const ROOT: usize = 0;
-const FIFTH: usize = 2;
 
 /// Slack for times that add up from fractions of a beat.
 const EPSILON: f64 = 1e-6;
@@ -61,9 +60,8 @@ impl Basses {
             let is_below = lowest.midi < led.midi && !is_fifth_under_root;
             let is_figure = || is_figure_note(slices, lowest.note.slice(), lowest.note.note(slices));
             // Over its fifth or its seventh a chord is unstable, so its root takes the lead on any beat.
-            let is_stabler = level >= BEAT_LEVEL
-                && place(lowest) == Some(ROOT)
-                && place(led).is_some_and(|member| member >= FIFTH);
+            let is_stabler =
+                level >= BEAT_LEVEL && place(lowest) == Some(ROOT) && is_unstable_over(chord, led.note.tpc());
             if is_below || (level >= strength || is_stabler) && !is_figure() {
                 // The same bass struck again, in whatever octave, keeps the beat it had.
                 let is_same = is_same_pitch(led.note.tpc(), lowest.note.tpc());
@@ -75,7 +73,9 @@ impl Basses {
 }
 
 /// Returns the notes by which a triad over its fifth at the moment stands for the triad over `bass`, its root, if it does: the
-/// triad has been stated over the fifth, not as a cadential six-four, and its root comes into the bass by slice `end` before the music leaves the triad.
+/// triad has been stated over the fifth, not as a cadential six-four, and its root comes into the bass by slice `end` before the music leaves the triad,
+/// lower than the fifth, or on a beat and not as a note of a quick figure; else it only fills in the chord above the fifth, as in
+/// a cadential six-four that is broken upwards.
 /// The notes are that root, the members stated, and the fifth where it was struck and at the moment (`NotesFound::also`).
 pub fn root_to_come(
     slices: &[Slice],
@@ -92,8 +92,12 @@ pub fn root_to_come(
     if !is_six_four {
         return None;
     }
-    let has_root =
-        |&at: &usize| slices[at].bass().is_some_and(|note| note.attacked && is_same_pitch(note.tpc, bass));
+    let has_root = |&at: &usize| {
+        slices[at].bass().is_some_and(|note| {
+            let is_on_beat = || slices[at].metric_level >= BEAT_LEVEL && !is_figure_note(slices, at, note);
+            note.attacked && is_same_pitch(note.tpc, bass) && (note.midi < lowest.midi || is_on_beat())
+        })
+    };
     let root = (now + 1..=end).take_while(|&at| !leaves(slices, chord, at, None)).find(has_root)?;
     let onset = onset_index(slices, now, lowest);
     let fifth =
@@ -312,8 +316,10 @@ mod tests {
             root_to_come(&slices, (0, end), chord(C_MAJOR), tpc_from_name("C").unwrap()).is_some()
         };
         let six_four: &[(&str, i32)] = &[("G", 43), ("C", 60), ("E", 64)];
-        assert!(comes(&[six_four, &[("C", 48)]]));
-        assert!(!comes(&[&[("G", 43)], &[("C", 48)]]), "where the six-four was not stated");
+        assert!(comes(&[six_four, &[], &[("C", 48)]]));
+        assert!(comes(&[six_four, &[("C", 36)]]), "a lower root on any beat");
+        assert!(!comes(&[six_four, &[("C", 48)]]), "a higher one between the beats only fills in the chord");
+        assert!(!comes(&[&[("G", 43)], &[("C", 36)]]), "where the six-four was not stated");
         assert!(!comes(&[six_four, &[("G", 43), ("B", 59), ("D", 62)], &[("C", 48)]]), "after another chord");
     }
 }

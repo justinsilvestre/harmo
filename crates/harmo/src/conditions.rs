@@ -619,7 +619,8 @@ pub const LED_BY_BASS: Condition = condition(
 /// A reading is offered over the bass that leads its chord, though another member of the chord has been the bass since.
 pub const OVER_LEADING_BASS: Condition = condition(
     "while a chord lasts it is heard over the bass that leads it, which was struck on a beat, until another of its notes is \
-     struck in the bass on as strong a beat, or lower, or on a beat under a note outside the chord; a note of a quick broken \
+     struck in the bass on as strong a beat, or lower, or on a beat under a note outside the chord, or its root on any beat \
+     after its fifth or seventh; a note of a quick broken \
      chord takes the lead only by lying lower, and the fifth under the root only by its beat; a cadential six-four is not \
      heard over an earlier bass",
     Basis::Decision(67),
@@ -630,7 +631,7 @@ pub const OVER_LEADING_BASS: Condition = condition(
 /// A reading is offered over the root of its chord, which comes into the bass after the chord's six-four.
 pub const ROOT_TO_COME: Condition = condition(
     "a triad stated over its fifth, other than a cadential six-four, may stand for the triad over its root, where the root comes into the bass before the \
-     music leaves the chord",
+     music leaves the chord, lower than the fifth or on a beat, and not as a note of a quick broken chord above the fifth",
     Basis::Decision(68),
     Some("ASC p. 355"),
     "offer::pool::leading_bass",
