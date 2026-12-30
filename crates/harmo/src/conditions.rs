@@ -761,7 +761,7 @@ fn of_question(question: Question) -> Condition {
         ),
         Question::ParallelMode => PARALLEL_MODE,
         Question::LeadsTo(_) => condition(
-            "a chord that leads to a key's dominant is named in that key once the dominant has gone to its tonic",
+            "a chord that leads to a key's dominant is named in that key once the dominant has shown itself",
             Basis::Decision(68),
             Some("ASC pp. 248–249; KPA p. 304"),
             "offers::order::led_to",

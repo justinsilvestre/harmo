@@ -8,7 +8,8 @@ pub mod pool;
 
 use crate::engine::rule::Citation;
 use crate::rules::sources::{
-    ALDWELL_SCHACHTER_CADWALLADER_2019, BURSTEIN_STRAUS_2016, KOSTKA_PAYNE_ALMEN_2023, TEMPERLEY_2001,
+    ALDWELL_SCHACHTER_CADWALLADER_2019, BURSTEIN_STRAUS_2016, CAPLIN_2024, KOSTKA_PAYNE_ALMEN_2023,
+    TEMPERLEY_2001,
 };
 
 /// An offer rule: one kind of reading added to those that the states hold.
@@ -43,12 +44,14 @@ pub const OFFER_RULES: &[OfferRule] = &[
     },
     OfferRule {
         id: LEADS_TO_DOMINANT,
-        summary: "Offers the chord in a key too whose dominant, in root position, has gone to its tonic after it, where \
+        summary: "Offers the chord in a key too whose dominant follows and has shown itself, by going to its tonic or VI, \
+                  after a six-four, or by a rest or a whole measure on it, where \
                   the chord only interrupts music heard in that key, or comes just before the first of it, and the key \
                   has every chord on the way.",
         citations: &[
             Citation { source: ALDWELL_SCHACHTER_CADWALLADER_2019, locator: "pp. 248–249" },
-            Citation { source: KOSTKA_PAYNE_ALMEN_2023, locator: "pp. 256, 304" },
+            Citation { source: KOSTKA_PAYNE_ALMEN_2023, locator: "pp. 147, 256, 286, 304" },
+            Citation { source: CAPLIN_2024, locator: "p. 102" },
         ],
         provenance: "docs/design/listener-state.md, decision 68",
     },
