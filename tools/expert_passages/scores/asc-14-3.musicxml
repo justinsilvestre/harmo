@@ -64,6 +64,9 @@
         <rest />
         <duration>10080</duration>
         <type>quarter</type>
+        <notations>
+          <fermata type="upright" />
+        </notations>
       </note>
       <note>
         <pitch>
@@ -244,8 +247,14 @@
           <step>A</step>
           <octave>4</octave>
         </pitch>
-        <duration>10080</duration>
-        <type>quarter</type>
+        <duration>7560</duration>
+        <type>eighth</type>
+        <dot />
+      </note>
+      <note print-object="no" print-spacing="yes">
+        <rest />
+        <duration>2520</duration>
+        <type>16th</type>
       </note>
     </measure>
   </part>
@@ -274,9 +283,13 @@
           <octave>4</octave>
         </pitch>
         <duration>10080</duration>
+        <tie type="start" />
         <voice>1</voice>
         <type>quarter</type>
         <accidental>sharp</accidental>
+        <notations>
+          <tied type="start" />
+        </notations>
       </note>
       <note>
         <pitch>
@@ -285,11 +298,15 @@
           <octave>4</octave>
         </pitch>
         <duration>2520</duration>
+        <tie type="stop" />
         <voice>1</voice>
         <type>16th</type>
         <stem>up</stem>
         <beam number="1">begin</beam>
         <beam number="2">begin</beam>
+        <notations>
+          <tied type="stop" />
+        </notations>
       </note>
       <note>
         <pitch>
@@ -311,6 +328,9 @@
         <duration>10080</duration>
         <voice>1</voice>
         <type>quarter</type>
+        <notations>
+          <fermata type="upright" />
+        </notations>
       </note>
       <note>
         <rest />
@@ -350,6 +370,9 @@
         <duration>10080</duration>
         <voice>2</voice>
         <type>quarter</type>
+        <notations>
+          <fermata type="inverted" />
+        </notations>
       </note>
       <note>
         <chord />
@@ -360,6 +383,9 @@
         <duration>10080</duration>
         <voice>2</voice>
         <type>quarter</type>
+        <notations>
+          <fermata type="inverted" />
+        </notations>
       </note>
       <note>
         <rest />
@@ -604,6 +630,9 @@
         </pitch>
         <duration>10080</duration>
         <type>quarter</type>
+        <notations>
+          <fermata type="inverted" />
+        </notations>
       </note>
       <note>
         <chord />
@@ -613,6 +642,9 @@
         </pitch>
         <duration>10080</duration>
         <type>quarter</type>
+        <notations>
+          <fermata type="inverted" />
+        </notations>
       </note>
       <note>
         <rest />
@@ -740,16 +772,6 @@
         <chord />
         <pitch>
           <step>E</step>
-          <octave>3</octave>
-        </pitch>
-        <duration>15120</duration>
-        <type>quarter</type>
-        <dot />
-      </note>
-      <note>
-        <chord />
-        <pitch>
-          <step>A</step>
           <octave>3</octave>
         </pitch>
         <duration>15120</duration>

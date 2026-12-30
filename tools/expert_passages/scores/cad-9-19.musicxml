@@ -331,9 +331,13 @@
           <octave>4</octave>
         </pitch>
         <duration>30240</duration>
+        <tie type="start" />
         <voice>1</voice>
         <type>half</type>
         <dot />
+        <notations>
+          <tied type="start" />
+        </notations>
       </note>
       <note>
         <chord />
@@ -343,10 +347,14 @@
           <octave>4</octave>
         </pitch>
         <duration>30240</duration>
+        <tie type="start" />
         <voice>1</voice>
         <type>half</type>
         <dot />
         <accidental>sharp</accidental>
+        <notations>
+          <tied type="start" />
+        </notations>
       </note>
       <note>
         <chord />
@@ -355,9 +363,13 @@
           <octave>4</octave>
         </pitch>
         <duration>30240</duration>
+        <tie type="start" />
         <voice>1</voice>
         <type>half</type>
         <dot />
+        <notations>
+          <tied type="start" />
+        </notations>
       </note>
       <backup>
         <duration>30240</duration>
@@ -377,9 +389,13 @@
           <octave>4</octave>
         </pitch>
         <duration>30240</duration>
+        <tie type="stop" />
         <voice>1</voice>
         <type>half</type>
         <dot />
+        <notations>
+          <tied type="stop" />
+        </notations>
       </note>
       <note>
         <chord />
@@ -389,10 +405,14 @@
           <octave>4</octave>
         </pitch>
         <duration>30240</duration>
+        <tie type="stop" />
         <voice>1</voice>
         <type>half</type>
         <dot />
         <accidental>sharp</accidental>
+        <notations>
+          <tied type="stop" />
+        </notations>
       </note>
       <note>
         <chord />
@@ -401,9 +421,13 @@
           <octave>4</octave>
         </pitch>
         <duration>30240</duration>
+        <tie type="stop" />
         <voice>1</voice>
         <type>half</type>
         <dot />
+        <notations>
+          <tied type="stop" />
+        </notations>
       </note>
       <backup>
         <duration>30240</duration>
@@ -551,9 +575,13 @@
           <octave>4</octave>
         </pitch>
         <duration>30240</duration>
+        <tie type="start" />
         <voice>1</voice>
         <type>half</type>
         <dot />
+        <notations>
+          <tied type="start" />
+        </notations>
       </note>
       <note>
         <chord />
@@ -562,9 +590,13 @@
           <octave>4</octave>
         </pitch>
         <duration>30240</duration>
+        <tie type="start" />
         <voice>1</voice>
         <type>half</type>
         <dot />
+        <notations>
+          <tied type="start" />
+        </notations>
       </note>
       <note>
         <chord />
@@ -573,9 +605,13 @@
           <octave>5</octave>
         </pitch>
         <duration>30240</duration>
+        <tie type="start" />
         <voice>1</voice>
         <type>half</type>
         <dot />
+        <notations>
+          <tied type="start" />
+        </notations>
       </note>
       <backup>
         <duration>30240</duration>
@@ -594,9 +630,13 @@
           <octave>4</octave>
         </pitch>
         <duration>30240</duration>
+        <tie type="stop" />
         <voice>1</voice>
         <type>half</type>
         <dot />
+        <notations>
+          <tied type="stop" />
+        </notations>
       </note>
       <note>
         <chord />
@@ -605,9 +645,13 @@
           <octave>4</octave>
         </pitch>
         <duration>30240</duration>
+        <tie type="stop" />
         <voice>1</voice>
         <type>half</type>
         <dot />
+        <notations>
+          <tied type="stop" />
+        </notations>
       </note>
       <note>
         <chord />
@@ -616,9 +660,13 @@
           <octave>5</octave>
         </pitch>
         <duration>30240</duration>
+        <tie type="stop" />
         <voice>1</voice>
         <type>half</type>
         <dot />
+        <notations>
+          <tied type="stop" />
+        </notations>
       </note>
       <backup>
         <duration>30240</duration>
@@ -638,9 +686,13 @@
           <octave>4</octave>
         </pitch>
         <duration>30240</duration>
+        <tie type="start" />
         <voice>1</voice>
         <type>half</type>
         <dot />
+        <notations>
+          <tied type="start" />
+        </notations>
       </note>
       <note>
         <chord />
@@ -649,9 +701,13 @@
           <octave>4</octave>
         </pitch>
         <duration>30240</duration>
+        <tie type="start" />
         <voice>1</voice>
         <type>half</type>
         <dot />
+        <notations>
+          <tied type="start" />
+        </notations>
       </note>
       <note>
         <chord />
@@ -660,9 +716,13 @@
           <octave>5</octave>
         </pitch>
         <duration>30240</duration>
+        <tie type="start" />
         <voice>1</voice>
         <type>half</type>
         <dot />
+        <notations>
+          <tied type="start" />
+        </notations>
       </note>
       <backup>
         <duration>30240</duration>
@@ -682,9 +742,13 @@
           <octave>4</octave>
         </pitch>
         <duration>30240</duration>
+        <tie type="stop" />
         <voice>1</voice>
         <type>half</type>
         <dot />
+        <notations>
+          <tied type="stop" />
+        </notations>
       </note>
       <note>
         <chord />
@@ -693,9 +757,13 @@
           <octave>4</octave>
         </pitch>
         <duration>30240</duration>
+        <tie type="stop" />
         <voice>1</voice>
         <type>half</type>
         <dot />
+        <notations>
+          <tied type="stop" />
+        </notations>
       </note>
       <note>
         <chord />
@@ -704,9 +772,13 @@
           <octave>5</octave>
         </pitch>
         <duration>30240</duration>
+        <tie type="stop" />
         <voice>1</voice>
         <type>half</type>
         <dot />
+        <notations>
+          <tied type="stop" />
+        </notations>
       </note>
       <backup>
         <duration>30240</duration>
@@ -725,9 +797,13 @@
           <octave>4</octave>
         </pitch>
         <duration>30240</duration>
+        <tie type="start" />
         <voice>1</voice>
         <type>half</type>
         <dot />
+        <notations>
+          <tied type="start" />
+        </notations>
       </note>
       <backup>
         <duration>30240</duration>
@@ -763,9 +839,13 @@
           <octave>4</octave>
         </pitch>
         <duration>30240</duration>
+        <tie type="stop" />
         <voice>1</voice>
         <type>half</type>
         <dot />
+        <notations>
+          <tied type="stop" />
+        </notations>
       </note>
       <backup>
         <duration>30240</duration>
@@ -901,8 +981,12 @@
           <octave>3</octave>
         </pitch>
         <duration>30240</duration>
+        <tie type="start" />
         <type>half</type>
         <dot />
+        <notations>
+          <tied type="start" />
+        </notations>
       </note>
       <note>
         <chord />
@@ -911,8 +995,12 @@
           <octave>4</octave>
         </pitch>
         <duration>30240</duration>
+        <tie type="start" />
         <type>half</type>
         <dot />
+        <notations>
+          <tied type="start" />
+        </notations>
       </note>
     </measure>
     <!--========================= Measure 21 =========================-->
@@ -923,8 +1011,12 @@
           <octave>3</octave>
         </pitch>
         <duration>30240</duration>
+        <tie type="stop" />
         <type>half</type>
         <dot />
+        <notations>
+          <tied type="stop" />
+        </notations>
       </note>
       <note>
         <chord />
@@ -933,8 +1025,12 @@
           <octave>4</octave>
         </pitch>
         <duration>30240</duration>
+        <tie type="stop" />
         <type>half</type>
         <dot />
+        <notations>
+          <tied type="stop" />
+        </notations>
       </note>
     </measure>
     <!--========================= Measure 22 =========================-->
@@ -1036,8 +1132,12 @@
           <octave>3</octave>
         </pitch>
         <duration>30240</duration>
+        <tie type="start" />
         <type>half</type>
         <dot />
+        <notations>
+          <tied type="start" />
+        </notations>
       </note>
       <note>
         <chord />
@@ -1046,8 +1146,12 @@
           <octave>3</octave>
         </pitch>
         <duration>30240</duration>
+        <tie type="start" />
         <type>half</type>
         <dot />
+        <notations>
+          <tied type="start" />
+        </notations>
       </note>
       <note>
         <chord />
@@ -1057,8 +1161,12 @@
           <octave>3</octave>
         </pitch>
         <duration>30240</duration>
+        <tie type="start" />
         <type>half</type>
         <dot />
+        <notations>
+          <tied type="start" />
+        </notations>
       </note>
     </measure>
     <!--========================= Measure 27 =========================-->
@@ -1069,8 +1177,12 @@
           <octave>3</octave>
         </pitch>
         <duration>30240</duration>
+        <tie type="stop" />
         <type>half</type>
         <dot />
+        <notations>
+          <tied type="stop" />
+        </notations>
       </note>
       <note>
         <chord />
@@ -1079,8 +1191,12 @@
           <octave>3</octave>
         </pitch>
         <duration>30240</duration>
+        <tie type="stop" />
         <type>half</type>
         <dot />
+        <notations>
+          <tied type="stop" />
+        </notations>
       </note>
       <note>
         <chord />
@@ -1090,8 +1206,12 @@
           <octave>3</octave>
         </pitch>
         <duration>30240</duration>
+        <tie type="stop" />
         <type>half</type>
         <dot />
+        <notations>
+          <tied type="stop" />
+        </notations>
       </note>
     </measure>
     <!--========================= Measure 28 =========================-->
@@ -1102,8 +1222,12 @@
           <octave>3</octave>
         </pitch>
         <duration>30240</duration>
+        <tie type="start" />
         <type>half</type>
         <dot />
+        <notations>
+          <tied type="start" />
+        </notations>
       </note>
       <note>
         <chord />
@@ -1112,8 +1236,12 @@
           <octave>3</octave>
         </pitch>
         <duration>30240</duration>
+        <tie type="start" />
         <type>half</type>
         <dot />
+        <notations>
+          <tied type="start" />
+        </notations>
       </note>
       <note>
         <chord />
@@ -1122,8 +1250,12 @@
           <octave>4</octave>
         </pitch>
         <duration>30240</duration>
+        <tie type="start" />
         <type>half</type>
         <dot />
+        <notations>
+          <tied type="start" />
+        </notations>
       </note>
     </measure>
     <!--========================= Measure 29 =========================-->
@@ -1134,8 +1266,12 @@
           <octave>3</octave>
         </pitch>
         <duration>30240</duration>
+        <tie type="stop" />
         <type>half</type>
         <dot />
+        <notations>
+          <tied type="stop" />
+        </notations>
       </note>
       <note>
         <chord />
@@ -1144,8 +1280,12 @@
           <octave>3</octave>
         </pitch>
         <duration>30240</duration>
+        <tie type="stop" />
         <type>half</type>
         <dot />
+        <notations>
+          <tied type="stop" />
+        </notations>
       </note>
       <note>
         <chord />
@@ -1154,8 +1294,12 @@
           <octave>4</octave>
         </pitch>
         <duration>30240</duration>
+        <tie type="stop" />
         <type>half</type>
         <dot />
+        <notations>
+          <tied type="stop" />
+        </notations>
       </note>
     </measure>
     <!--========================= Measure 30 =========================-->

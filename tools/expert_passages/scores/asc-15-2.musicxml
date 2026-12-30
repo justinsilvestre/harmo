@@ -546,6 +546,17 @@
         <beam number="1">end</beam>
       </note>
       <note>
+        <grace />
+        <pitch>
+          <step>C</step>
+          <alter>1</alter>
+          <octave>5</octave>
+        </pitch>
+        <voice>1</voice>
+        <type>32nd</type>
+        <accidental>sharp</accidental>
+      </note>
+      <note>
         <pitch>
           <step>B</step>
           <octave>4</octave>

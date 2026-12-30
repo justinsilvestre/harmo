@@ -257,17 +257,14 @@
     <!--========================= Measure 52 =========================-->
     <measure implicit="no" number="52">
       <note>
+        <grace slash="yes" />
         <pitch>
           <step>G</step>
           <octave>2</octave>
         </pitch>
-        <duration>5040</duration>
         <type>eighth</type>
-        <stem>down</stem>
-        <beam number="1">begin</beam>
       </note>
       <note>
-        <chord />
         <pitch>
           <step>B</step>
           <alter>-1</alter>

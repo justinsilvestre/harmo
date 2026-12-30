@@ -6,6 +6,7 @@ piece: Josephine Lang, Der Winter
 bars: 1-8 (of 1-12)
 score:
   file: omt-2.musicxml
+score_unconfirmed: bar 4 is cut off on the page, and no other score was found to supply it
 bar_note: upbeat before measure 1; bar 4 is cut off on the page and stands empty in the file; bars 9-12 left out,
   also cut off
 kinds:
