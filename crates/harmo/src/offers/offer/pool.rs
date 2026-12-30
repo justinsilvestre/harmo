@@ -21,6 +21,7 @@ pub mod chord_bass;
 pub mod futures;
 mod judge;
 mod key_in_play;
+pub mod leading_bass;
 pub mod member_bass;
 pub mod reasons;
 mod shared;

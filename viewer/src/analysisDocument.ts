@@ -184,6 +184,8 @@ export interface JointOffer {
   bass_at_moment?: boolean;
   /** True for a chord heard above a tonic pedal, and so written without inversion though none of its notes is the bass. */
   above_pedal?: boolean;
+  /** The bass of the chord where it isn't the lowest note at the moment, but one that the chord had before or comes to have. */
+  bass_elsewhere?: { is_to_come: boolean; name: string; onset: number };
   /** True for a reading recalled from those offered at the time: the chord in the key it was heard in then, or its harmony as heard then. */
   recalled?: boolean;
   /** True for a reading whose hearing a new chord merged away since the moment, offered at its standing. */

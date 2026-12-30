@@ -7,9 +7,11 @@ use crate::engine::model::{Function, KeyHypothesisId};
 use crate::engine::search::Analysis;
 use crate::heard::{Heard, lagged_slice};
 use crate::offers::config::OfferConfig;
+use crate::offers::evidence::notes::BassHeard;
+use crate::offers::layer::ChordName;
 use crate::offers::offer::filter::Unheard;
 use crate::offers::offer::pool::OfferPool;
-use crate::offers::offer::pool::reasons::LeftOut;
+use crate::offers::offer::pool::reasons::{LeftOut, Offered};
 use crate::offers::offered::before_look_back::{led_to, ranked_of};
 use crate::offers::offered::by_states::unsettled::unsettled_places;
 use crate::offers::offered::by_states::{ByStates, Given, given_by_states};
@@ -19,6 +21,7 @@ use crate::offers::order::cost::{
     Affordable, ByCost, Cost, CostsMore, TooCostly, by_cost, costs, margin, reasons,
 };
 use crate::offers::order::{Moment, put_in_order};
+use crate::rules::grounds::HeardNote;
 use crate::score::slicing::Slice;
 use crate::theory::label::Label;
 use std::sync::Arc;
@@ -39,7 +42,11 @@ pub struct Listing {
     ranks: Vec<usize>,
     /// The hypotheses of the pool they were chosen from, in its order.
     pool: Box<[KeyHypothesisId]>,
+    basses_elsewhere: Box<[Option<BassElsewhere>]>,
 }
+
+/// A bass that a chord is heard over at a moment where it isn't the lowest note, and how.
+pub type BassElsewhere = (BassHeard, HeardNote);
 
 impl Listing {
     /// The readings, each with every hypothesis it is offered from and why.
@@ -64,6 +71,11 @@ impl Listing {
         &self.ranks
     }
 
+    /// For each reading, the bass that it is offered over, where that isn't the lowest note at the moment.
+    pub fn basses_elsewhere(&self) -> impl Iterator<Item = Option<BassElsewhere>> + '_ {
+        self.basses_elsewhere.iter().copied()
+    }
+
     /// The readings that share the first rank.
     pub fn ranked_first(&self) -> impl Iterator<Item = Label> + '_ {
         self.labels().zip(&self.ranks).filter(|&(_, &rank)| rank == 0).map(|(label, _)| label)
@@ -85,7 +97,25 @@ fn listing_from(heard: &Heard, pool: &OfferPool, config: &OfferConfig) -> Listin
     // Those that give the moment several readings come once for each.
     hypotheses.dedup();
     let given: Vec<Given> = listed.into_items().into_iter().map(|(given, _)| given).collect();
-    Listing { given, ranks, pool: hypotheses.into() }
+    let basses_elsewhere = given.iter().map(|given| bass_elsewhere(pool, &given.label())).collect();
+    Listing { given, ranks, pool: hypotheses.into(), basses_elsewhere }
+}
+
+/// Returns the bass that a reading is offered over, where the pool offers it, or the same chord named in another key, over one
+/// that isn't lowest at the moment.
+fn bass_elsewhere(pool: &OfferPool, label: &Label) -> Option<BassElsewhere> {
+    let borne_out = |is_it: &dyn Fn(&Label) -> bool| {
+        pool.readings().find_map(|((_, offered), why)| match why {
+            Offered::BorneOut { bass, notes, .. } if is_it(offered) => Some((*bass, notes.bass)),
+            _ => None,
+        })
+    };
+    let is_same_chord = |other: &Label| ChordName::of(other) == ChordName::of(label);
+    let is_elsewhere = |(bass, _): &BassElsewhere| match bass {
+        BassHeard::AtMoment | BassHeard::TonicPedal => false,
+        BassHeard::LedChord | BassHeard::Leading | BassHeard::UnderLine | BassHeard::ToCome => true,
+    };
+    borne_out(&|other| other == label).or_else(|| borne_out(&is_same_chord)).filter(is_elsewhere)
 }
 
 /// Returns the readings that the states held give slice `at`, before the list is put in order and shortened (`listed`): what

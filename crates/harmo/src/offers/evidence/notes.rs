@@ -6,6 +6,7 @@ use crate::engine::model::{KeyHypothesisId, KeySegment};
 use crate::heard::Heard;
 use crate::offers::beat::{BEAT_LEVEL, end_after, unit};
 use crate::offers::offer::pool::chord_bass::Basses;
+use crate::offers::offer::pool::leading_bass::root_to_come;
 use crate::offers::offer::pool::member_bass::{self, MemberBass};
 use crate::pitch::{Tpc, pitch_class};
 use crate::rules::grounds::{HeardNote, HeardNotes};
@@ -47,6 +48,10 @@ pub enum BassHeard {
     AtMoment,
     /// The note that led the chord, though it no longer sounds (decision 52).
     LedChord,
+    /// The bass struck on the strongest beat, though another note of its chord has been the bass since (decision 67).
+    Leading,
+    /// The root of a six-four, which comes into the bass after it (decision 68).
+    ToCome,
     /// The lowest of the notes that stated the chord before a line went on alone (decision 55).
     UnderLine,
     /// None of its notes: a tonic pedal sounds below it (decision 54).
@@ -66,6 +71,10 @@ pub struct NotesFound {
     ///   are not given;
     /// - for `LedChord`, the bass where it was struck on the strongest beat, and where it lay lowest. It is compared with every lowest note since the
     ///   chord began or was last left, and each note outside the chord goes on to one of it, which are not given;
+    /// - for `Leading`, the lowest note at the moment. The bass is compared with every lowest note since the chord began or was
+    ///   last left, which are not given;
+    /// - for `ToCome`, the fifth where it was struck, and at the moment where it is held. The notes between it and the root
+    ///   are not given;
     /// - for `UnderLine`, the line's note at the moment. The line is every note since `bass` last sounded, of which
     ///   those outside the chord go on to one of it;
     /// - for `TonicPedal`, the pedal before the chord began. It is the lowest note of every slice from there to `bass`.
@@ -223,7 +232,7 @@ impl MomentNotes {
                 Err(silent) => Lacking::Members(silent),
             },
         };
-        own.and_then(|(start, _)| self.bass_still_heard(heard, label, start)).ok_or(lacking)
+        own.and_then(|own| self.bass_still_heard(heard, label, own)).ok_or(lacking)
     }
 
     /// Returns the members that identify a chord where they sound in the moment's slice, its beat, the last slice before a rest,
@@ -300,13 +309,14 @@ impl MomentNotes {
             && self.windows.iter().any(|window| fits_nearly_best(label.chord(), window))
     }
 
-    /// Returns how the chord of a reading, begun at slice `start`, is still heard over its bass though that does not sound lowest
-    /// at the moment, if it is: under a line that goes on alone, or as the chord that its bass led (`chord_bass`).
+    /// Returns how the chord of a reading, held from slice `start` to `end`, is heard over its bass though that does not sound
+    /// lowest at the moment, if it is: under a line that goes on alone, as the chord that its bass led (`chord_bass`,
+    /// `leading_bass`), or as a six-four whose root comes after it (`leading_bass`).
     fn bass_still_heard(
         &self,
         heard: &Heard,
         label: &Label,
-        start: usize,
+        (start, end): (usize, usize),
     ) -> Option<(BassHeard, NotesFound)> {
         let (slices, now) = (&heard.slices()[..=heard.last()], heard.now());
         let (chord, bass) = (label.chord(), label.bass());
@@ -317,7 +327,10 @@ impl MomentNotes {
         let under_line = basses.heard_under_a_line(slices, now, chord, bass);
         let under_line = under_line.map(|notes| (BassHeard::UnderLine, notes));
         let led = || basses.still_heard(slices, now, chord, bass).map(|notes| (BassHeard::LedChord, notes));
-        under_line.or_else(led)
+        let leads = || basses.led(slices, now, chord, bass).map(|notes| (BassHeard::Leading, notes));
+        let to_come =
+            || root_to_come(slices, (now, end), chord, bass).map(|notes| (BassHeard::ToCome, notes));
+        under_line.or_else(led).or_else(leads).or_else(to_come)
     }
 
     fn is_bass_lowest(&self, label: &Label) -> bool {
@@ -376,7 +389,7 @@ pub fn identifying_members_sound(chord: Chord, classes: PcSet) -> bool {
 }
 
 /// The members that identify a chord, as `identifying_members_sound` asks for them.
-fn identifying(chord: Chord) -> impl Iterator<Item = Tpc> {
+pub fn identifying(chord: Chord) -> impl Iterator<Item = Tpc> {
     let root = pitch_class(chord.root);
     let is_perfect_fifth = move |tpc: Tpc| (pitch_class(tpc) + 12 - root) % 12 == 7;
     chord

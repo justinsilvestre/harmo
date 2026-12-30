@@ -21,7 +21,7 @@ pub mod least_cost;
 pub mod led_to;
 pub mod look_back;
 mod resolution;
-mod six_fours;
+pub mod six_fours;
 mod spans;
 
 use self::against::Against;

@@ -17,11 +17,11 @@ use crate::theory::chord::Chord;
 const BEAT: u8 = 2;
 
 /// A member of a chord sounding lowest in a slice.
-struct Lowest {
-    note: HeardNote,
-    midi: i32,
+pub(super) struct Lowest {
+    pub note: HeardNote,
+    pub midi: i32,
     /// The metric level at which it was struck, if it was struck there.
-    struck_at: Option<u8>,
+    pub struck_at: Option<u8>,
     /// Whether it was struck there with no other pitch, while the notes sounding did not state the whole chord.
     is_alone: bool,
 }
@@ -31,25 +31,36 @@ pub struct Basses(Vec<Lowest>);
 
 impl Basses {
     /// Returns the basses of a chord held since slice `start`, up to slice `now`. `slices` are those heard by the report
-    /// point. The music leaves the chord at a slice where
-    /// a note outside it is struck that does not go on by step to a member of it (`unresolved_notes`), or that sounds with
-    /// notes that state another chord whole.
+    /// point.
     pub fn of(slices: &[Slice], now: usize, chord: Chord, start: usize) -> Basses {
-        let leaves = |&at: &usize| {
-            let notes = &slices[at].notes;
-            notes.iter().any(|note| note.attacked && !is_member(chord, note.tpc))
-                && (sounding::state_a_whole_chord(notes)
-                    || !unresolved_notes(slices, chord, slices.len() - 1, at).is_empty())
-        };
-        let from = (start..=now).rev().find(leaves).map_or(start, |at| at + 1);
+        let mut from = start;
+        let mut strongest: Option<(u8, Tpc)> = None;
+        for at in start..=now {
+            if leaves(slices, chord, at, strongest) {
+                (from, strongest) = (at + 1, None);
+                continue;
+            }
+            let struck = slices[at].bass().filter(|note| note.attacked && is_member(chord, note.tpc));
+            let level = slices[at].metric_level;
+            if let Some(bass) = struck
+                && strongest.is_none_or(|(highest, _)| level >= highest)
+            {
+                strongest = Some((level, bass.tpc));
+            }
+        }
         Basses((from..=now).filter_map(|at| lowest(slices, at, chord)).collect())
+    }
+
+    /// The basses, slice by slice.
+    pub(super) fn iter(&self) -> impl Iterator<Item = &Lowest> {
+        self.0.iter()
     }
 
     /// Returns the notes by which the chord is still heard at the moment over `bass`, a note that need not sound there any more,
     /// if it is: that note where it last sounded lowest, and where it was struck on the strongest beat and lay lowest (`NotesFound::also`). It is
     /// the lowest bass the chord has had, struck on as strong a beat as any other. The root, third and any seventh have sounded
-    /// since it last sounded lowest, every note of the moment belongs to the chord, and those notes state no whole chord,
-    /// which would be heard over its own lowest note.
+    /// since it last sounded lowest, every note of the moment belongs to the chord, and those notes state no whole chord.
+    /// Where they do, `led` tells whether the earlier bass still leads.
     pub fn still_heard(&self, slices: &[Slice], now: usize, chord: Chord, bass: Tpc) -> Option<NotesFound> {
         let notes = &slices[now].notes;
         let last = self.over(bass).next_back()?.note;
@@ -125,7 +136,22 @@ impl Basses {
     }
 }
 
-fn is_member(chord: Chord, tpc: Tpc) -> bool {
+/// Reports whether the music leaves the chord at slice `at`: a note outside it is struck that does not go on by step to a member
+/// of it (`unresolved_notes`), or that sounds with notes that state another chord whole. That other chord may also go by within
+/// this one, on a weaker beat than the bass of this chord struck on the strongest, `strongest`, and over the same bass, as at
+/// a pedal six-four (Kostka, Payne and Almén 2023, pp. 139–140).
+pub(super) fn leaves(slices: &[Slice], chord: Chord, at: usize, strongest: Option<(u8, Tpc)>) -> bool {
+    let slice = &slices[at];
+    let goes_by = || {
+        let is_same = |tpc| slice.bass().is_some_and(|bass| pitch_class(bass.tpc) == pitch_class(tpc));
+        strongest.is_some_and(|(level, bass)| slice.metric_level < level && is_same(bass))
+    };
+    slice.notes.iter().any(|note| note.attacked && !is_member(chord, note.tpc))
+        && (sounding::state_a_whole_chord(&slice.notes) && !goes_by()
+            || !unresolved_notes(slices, chord, slices.len() - 1, at).is_empty())
+}
+
+pub(super) fn is_member(chord: Chord, tpc: Tpc) -> bool {
     chord.member_index_enharmonic(tpc).is_some()
 }
 
@@ -141,7 +167,7 @@ fn lowest(slices: &[Slice], at: usize, chord: Chord) -> Option<Lowest> {
 }
 
 #[cfg(test)]
-mod tests {
+pub(super) mod tests {
     use super::*;
     use crate::pitch::tpc_from_name;
     use crate::score::slicing::SliceNote;
@@ -149,7 +175,7 @@ mod tests {
 
     /// Returns slices an eighth note long from a downbeat of 4/4, each with the notes struck there, lowest first, as names
     /// and MIDI numbers.
-    fn slices(specs: &[&[(&str, i32)]]) -> Vec<Slice> {
+    pub fn slices(specs: &[&[(&str, i32)]]) -> Vec<Slice> {
         let note = |(voice, &(name, midi)): (usize, &(&str, i32))| SliceNote {
             tpc: tpc_from_name(name).unwrap(),
             midi,
