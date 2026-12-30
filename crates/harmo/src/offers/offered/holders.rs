@@ -10,7 +10,7 @@ use crate::offers::config::OfferConfig;
 use crate::offers::offer::filter::Unheard;
 use crate::offers::offer::pool::OfferPool;
 use crate::offers::offer::pool::reasons::LeftOut;
-use crate::offers::offered::before_look_back::led_to;
+use crate::offers::offered::before_look_back::{led_to, ranked_of};
 use crate::offers::offered::by_states::unsettled::unsettled_places;
 use crate::offers::offered::by_states::{ByStates, Given, given_by_states};
 use crate::offers::offered::left_behind::{LeftBehind, how_left, withhold};
@@ -84,7 +84,7 @@ fn listing_from(heard: &Heard, pool: &OfferPool, config: &OfferConfig) -> Listin
     let mut hypotheses: Vec<KeyHypothesisId> = pool.hypotheses().collect();
     // Those that give the moment several readings come once for each.
     hypotheses.dedup();
-    let given = listed.into_items().into_iter().map(|(given, _)| given).collect();
+    let given: Vec<Given> = listed.into_items().into_iter().map(|(given, _)| given).collect();
     Listing { given, ranks, pool: hypotheses.into() }
 }
 
@@ -203,7 +203,7 @@ fn listed(
 ) -> Listed {
     let _ordering = crate::engine::unscored::ordering();
     let (mut kept, mut not_listed) = affordable((heard, pool), chosen, tells);
-    let (led, too_costly) = led_to_dominants(heard, &kept, tells, config);
+    let (led, too_costly) = led_to_dominants((heard, pool), &kept, tells, config);
     for (given, why) in led.into_items() {
         kept.add(given, why);
     }
@@ -219,14 +219,15 @@ fn listed(
 /// The chords of the readings kept, named in the keys to whose dominants they lead (`offers::order::led_to`), where that costs no more
 /// beside the readings kept than those may; and those that cost more, where `tells` is set.
 fn led_to_dominants(
-    heard: &Heard,
+    (heard, pool): (&Heard, &OfferPool),
     kept: &Kept<Given, Affordable>,
     tells: bool,
     config: &OfferConfig,
 ) -> (Kept<Given, Affordable>, Vec<(Given, NotOffered)>) {
     let given = |label: &Label| kept.iter().map(|(given, _)| given).find(|given| given.label() == *label);
     let readings: Vec<Label> = kept.iter().map(|(given, _)| given.label()).collect();
-    let named = led_to(heard, &readings, config).into_iter().filter(|(name, _, _)| given(name).is_none());
+    let own = ranked_of(heard, pool, &readings, config);
+    let named = led_to(heard, &own, config).into_iter().filter(|(name, _, _)| given(name).is_none());
     let named: Vec<Given> = named
         .filter_map(|(name, renamed, led)| Some(given(&renamed)?.renamed(name, Question::LeadsTo(led))))
         .collect();

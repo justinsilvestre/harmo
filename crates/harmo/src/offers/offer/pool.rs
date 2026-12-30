@@ -42,9 +42,7 @@ fn states_held(heard: &Heard) -> Option<Vec<KeyHypothesisId>> {
 /// order they were stored, with their futures.
 pub fn states_at_moment(heard: &Heard) -> Option<(Vec<KeyHypothesisId>, Arc<Futures>)> {
     let held = states_held(heard)?;
-    // At the end of the piece one of the whole piece serves every moment.
-    let from = if heard.is_over() { 0 } else { heard.now() };
-    let futures = heard.shared_pools().futures.get_or_build(heard, || Futures::of(heard, from, &held));
+    let futures = heard.shared_pools().futures.get_or_build(heard, |from| Futures::of(heard, from, &held));
     Some((futures.states_at(heard), futures))
 }
 

@@ -15,7 +15,7 @@
 
 use super::chords;
 use super::look_back::Ranked;
-use super::{key_index, look_back};
+use super::{KEYS, key_index, look_back};
 use crate::engine::model::{Category, Function};
 use crate::offers::beat::BEAT_LEVEL;
 use crate::pitch::{Tpc, pitch_class};
@@ -25,6 +25,10 @@ use crate::score::slicing::Slice;
 use crate::theory::chord::{Chord, Quality};
 use crate::theory::key::{Key, Mode};
 use crate::theory::label::Label;
+use std::sync::OnceLock;
+
+/// How many fifths at most a key's tonic lies from the root of a chord it has, with room to spare.
+const REACH: Tpc = 14;
 
 /// The dominant to which a chord leads, and how.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -74,7 +78,7 @@ enum Has {
 }
 
 /// The music heard up to the report point.
-pub struct Music<'a, R> {
+pub struct Music<'a, R, K> {
     pub slices: &'a [Slice],
     /// The note held as the bass at each slice, if any.
     pub basses: &'a [Option<Tpc>],
@@ -84,9 +88,15 @@ pub struct Music<'a, R> {
     pub is_over: bool,
     /// The readings at a slice as they are ranked before the listener goes back.
     pub rank: R,
+    /// Those readings, where they have been ranked already: `None` where they haven't.
+    pub known: K,
 }
 
-impl<'a, R: Fn(usize) -> Option<&'a Ranked>> Music<'a, R> {
+impl<'a, R, K> Music<'a, R, K>
+where
+    R: Fn(usize) -> Option<&'a Ranked>,
+    K: Fn(usize) -> Option<Option<&'a Ranked>>,
+{
     /// The names, in the keys that the moment `now` leads to, of the chords heard there, each with the reading it renames.
     pub fn names(&self, now: usize) -> Vec<(Label, Label, LedTo)> {
         let mut found: Vec<(Label, Label, LedTo)> = Vec::new();
@@ -99,6 +109,9 @@ impl<'a, R: Fn(usize) -> Option<&'a Ranked>> Music<'a, R> {
         }
         let Some(ranked) = (self.rank)(now) else { return found };
         for (last, tonic, shown) in may_show.filter(|&(_, tonic, _)| ranked.lacks_names_in(tonic)) {
+            if !self.may_lead(now, tonic, last) {
+                continue;
+            }
             for key in self.shows(last, tonic, shown) {
                 let Some((dominant, place)) = self.leads(now, key, last) else { continue };
                 let led = LedTo { key, dominant, shown, place };
@@ -132,6 +145,17 @@ impl<'a, R: Fn(usize) -> Option<&'a Ranked>> Music<'a, R> {
 
     fn is_same_phrase(&self, at: usize, other: usize) -> bool {
         self.slices[at].phrase == self.slices[other].phrase
+    }
+
+    /// Whether the moment `now` may lead to a dominant of the tonic that the slice `last` ends, by the readings ranked already: at each
+    /// slice on the way the key must have a chord heard there. This only saves ranking the readings at other slices in vain: `leads`
+    /// asks for more.
+    fn may_lead(&self, now: usize, tonic: (u8, Mode), last: usize) -> bool {
+        let sounds = |&at: &usize| !self.slices[at].notes.is_empty();
+        let may_pass = |ranked: Option<&Ranked>| ranked.is_some_and(|ranked| ranked.may_be_in(tonic));
+        let is_first = |ranked: Option<&Ranked>| ranked.is_some_and(|ranked| ranked.is_first_in(tonic));
+        (self.known)(last).is_none_or(is_first)
+            && (now + 1..=last).filter(sounds).all(|at| (self.known)(at).is_none_or(may_pass))
     }
 
     /// The tonics, each a pitch class and a mode, whose dominant may be the chord that the slice `last` ends, and what would show it,
@@ -327,6 +351,41 @@ impl<'a, R: Fn(usize) -> Option<&'a Ranked>> Music<'a, R> {
     }
 }
 
+/// The keys that have a chord as one that may lead to their dominant (`has`), as a bit set by `key_index`.
+pub(super) fn keys_having(chord: Chord) -> u32 {
+    static BY_QUALITY: ByQuality = [const { OnceLock::new() }; _];
+    keys_where(chord, &BY_QUALITY, |chord, key| has(chord, key).is_some())
+}
+
+/// The keys in which a chord may stand between another and the dominant that it leads to, or as that dominant or the six-four before
+/// it (`Music::leads`), as a bit set by `key_index`.
+pub(super) fn keys_leading(chord: Chord) -> u32 {
+    static BY_QUALITY: ByQuality = [const { OnceLock::new() }; _];
+    keys_where(chord, &BY_QUALITY, |chord, key| {
+        let is_on_tonic = chord.root == key.tonic && look_back::is_triad(chord.quality);
+        is_on_tonic || is_dominant_of(chord, key) || has(chord, key).is_some()
+    })
+}
+
+/// The keys found for the chord of each quality on the root 0.
+type ByQuality = [OnceLock<u32>; Quality::Other as usize + 1];
+
+/// The keys that stand to a chord as `is_so` says, however their tonics are spelled, as a bit set by `key_index`. That must depend only on
+/// the interval between root and tonic, so it is asked once for each quality.
+fn keys_where(chord: Chord, found: &ByQuality, is_so: impl Fn(Chord, Key) -> bool) -> u32 {
+    let find = || {
+        let on_zero = Chord::new(0, chord.quality);
+        let keys = [Mode::Major, Mode::Minor]
+            .into_iter()
+            .flat_map(|mode| (-REACH..=REACH).map(move |tonic| Key::new(tonic, mode)));
+        let above = |key: Key| (pitch_class(key.tonic) + 12 - pitch_class(0)) % 12;
+        keys.filter(|&key| is_so(on_zero, key)).fold(0, |set, key| set | 1 << key_index(above(key), key.mode))
+    };
+    let on_zero = *found[chord.quality as usize].get_or_init(find);
+    let above = 2 * u32::from((pitch_class(chord.root) + 12 - pitch_class(0)) % 12);
+    (on_zero << above | on_zero >> (KEYS as u32 - above)) & ((1 << KEYS) - 1)
+}
+
 /// Whether the note belongs to the dominant seventh chord of the tonic.
 fn is_in_dominant(note: Tpc, tonic: u8) -> bool {
     [7, 11, 2, 5].contains(&((pitch_class(note) + 12 - tonic) % 12))
@@ -411,8 +470,14 @@ mod tests {
         let ranked: Vec<Ranked> = readings.iter().map(|labels| first_of(labels)).collect();
         let begins_group = vec![false; slices.len()];
         let rank = |at: usize| ranked.get(at);
-        let music =
-            Music { slices: &slices, basses: &basses, begins_group: &begins_group, is_over: true, rank };
+        let music = Music {
+            slices: &slices,
+            basses: &basses,
+            begins_group: &begins_group,
+            is_over: true,
+            rank,
+            known: |at| Some(rank(at)),
+        };
         let told = |(name, _, led): (Label, Label, LedTo)| {
             (format!("{} in {}", name.figure(), name.key.name()), led.place)
         };
@@ -499,6 +564,28 @@ mod tests {
         let mut music = after(c_major, &[f_sharp], close);
         music.push(vec![reading(E, None, ("E", Quality::Minor))]);
         assert_eq!(names(&music, 1), []);
+    }
+
+    #[test]
+    fn the_sets_of_keys_hold_those_that_the_chord_is_asked_of() {
+        use crate::theory::chord::QUALITIES;
+        let index = |key: Key| key_index(pitch_class(key.tonic), key.mode);
+        for (quality, root) in
+            QUALITIES.into_iter().flat_map(|quality| (-3..9).map(move |root| (quality, root)))
+        {
+            let chord = Chord::new(root, quality);
+            let mut having = 0;
+            for key in
+                (-20..20).flat_map(|tonic| [Mode::Major, Mode::Minor].map(|mode| Key::new(tonic, mode)))
+            {
+                let has_it = has(chord, key).is_some();
+                having |= u32::from(has_it) << index(key);
+                if has_it || is_dominant_of(chord, key) {
+                    assert_eq!(keys_leading(chord) >> index(key) & 1, 1, "{chord:?} in {}", key.name());
+                }
+            }
+            assert_eq!(keys_having(chord), having, "{chord:?}");
+        }
     }
 
     #[test]

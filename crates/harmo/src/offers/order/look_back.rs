@@ -31,7 +31,7 @@
 use super::chords;
 use super::closes::scale;
 use super::least_cost::WholeCost;
-use super::led_to::{LedTo, Music};
+use super::led_to::{LedTo, Music, keys_having, keys_leading};
 use super::resolution::essential;
 use super::{KEYS, KeyFits, Moment, SegmentsHeard, compare, groups, key_index, key_name, standings};
 use crate::offers::beat::{BEAT_LEVEL, unit};
@@ -129,7 +129,11 @@ impl LookBack {
 }
 
 /// The readings offered at a slice, as they are ranked before the listener goes back from any arrival.
-pub struct Ranked(Vec<RankedReading>);
+pub struct Ranked {
+    readings: Vec<RankedReading>,
+    /// What `may_be_in` tells of each key, as a bit set, once asked.
+    keys: OnceLock<u32>,
+}
 
 struct RankedReading {
     label: Label,
@@ -139,6 +143,10 @@ struct RankedReading {
 }
 
 impl Ranked {
+    fn new(readings: Vec<RankedReading>) -> Ranked {
+        Ranked { readings, keys: OnceLock::new() }
+    }
+
     pub fn of(moment: &Moment, labels: &[Label]) -> Ranked {
         let standings = standings(moment, labels);
         let mut order: Vec<usize> = (0..labels.len()).collect();
@@ -149,17 +157,17 @@ impl Ranked {
             cost: standings[at][0].cost.expect("the cost of a reading"),
             is_first: rank == 0,
         };
-        Ranked(order.iter().zip(ranks).map(reading).collect())
+        Ranked::new(order.iter().zip(ranks).map(reading).collect())
     }
 
     fn first(&self) -> impl Iterator<Item = &RankedReading> {
-        self.0.iter().filter(|reading| reading.is_first)
+        self.readings.iter().filter(|reading| reading.is_first)
     }
 
     /// Whether the tonic triad of the key, in root position, has as little against it as the reading ranked first.
     fn has_tonic_of(&self, key: usize) -> bool {
         let least = self.first().map(|reading| reading.cost.place().0).fold(f64::INFINITY, f64::min);
-        self.0.iter().any(|reading| {
+        self.readings.iter().any(|reading| {
             key_of(&reading.label) == key
                 && reading.cost.place().0 <= least + EVEN
                 && is_over(&reading.label, 0)
@@ -171,7 +179,7 @@ impl Ranked {
     /// which key that chord is heard first doesn't matter.
     fn has_dominant_of(&self, key: usize) -> bool {
         let heard_first = self.first().map(|reading| reading.cost.chord).fold(f64::NEG_INFINITY, f64::max);
-        self.0.iter().any(|reading| {
+        self.readings.iter().any(|reading| {
             key_of(&reading.label) == key
                 && reading.cost.chord <= heard_first + EVEN
                 && is_over(&reading.label, 7)
@@ -183,7 +191,7 @@ impl Ranked {
     /// heard as that of the reading ranked first. In which key that chord is heard first doesn't matter.
     fn hears(&self, key: usize, is_meant: impl Fn(&Label) -> bool) -> bool {
         let heard_first = self.first().map(|reading| reading.cost.chord).fold(f64::NEG_INFINITY, f64::max);
-        self.0.iter().any(|reading| {
+        self.readings.iter().any(|reading| {
             key_of(&reading.label) == key
                 && reading.cost.chord <= heard_first + EVEN
                 && reading.label.tonicized.is_none()
@@ -199,18 +207,41 @@ impl Ranked {
     /// The readings whose chord is as well heard as that of the reading ranked first.
     pub(super) fn as_heard(&self) -> impl Iterator<Item = &Label> {
         let heard_first = self.first().map(|reading| reading.cost.chord).fold(f64::NEG_INFINITY, f64::max);
-        self.0.iter().filter(move |reading| reading.cost.chord <= heard_first + EVEN).map(|one| &one.label)
+        self.readings
+            .iter()
+            .filter(move |reading| reading.cost.chord <= heard_first + EVEN)
+            .map(|one| &one.label)
+    }
+
+    /// Whether a reading ranked first is in the key on the tonic.
+    pub(super) fn is_first_in(&self, (tonic, mode): (u8, Mode)) -> bool {
+        self.first_labels().any(|label| key_of(label) == key_index(tonic, mode))
     }
 
     /// Whether a chord as well heard as the first may still want a name in the key on the tonic: no reading ranked first is in the
-    /// key, and not every such chord is named in it already.
+    /// key, not every such chord is named in it already, and the key has one of them as one that may lead to its dominant.
     pub(super) fn lacks_names_in(&self, (tonic, mode): (u8, Mode)) -> bool {
-        let is_in = |label: &Label| pitch_class(label.key.tonic) == tonic && label.key.mode == mode;
+        let is_in = |label: &Label| key_of(label) == key_index(tonic, mode);
         let is_named = |heard: &Label| {
             let is_same = |other: &Label| other.chord() == heard.chord() && other.bass() == heard.bass();
-            self.0.iter().any(|one| is_in(&one.label) && is_same(&one.label))
+            self.readings.iter().any(|one| is_in(&one.label) && is_same(&one.label))
         };
-        !self.first_labels().any(is_in) && !self.as_heard().all(is_named)
+        let key = key_index(tonic, mode);
+        let has_any = || self.as_heard().any(|heard| keys_having(heard.chord()) >> key & 1 == 1);
+        !self.is_first_in((tonic, mode)) && !self.as_heard().all(is_named) && has_any()
+    }
+
+    /// Whether the slice may lie on the way to a dominant of the tonic (`led_to::keys_leading`): a reading ranked first is in its key, or
+    /// the key has a chord as well heard.
+    pub(super) fn may_be_in(&self, (tonic, mode): (u8, Mode)) -> bool {
+        let own = |label: &Label| 1 << key_of(label);
+        let keys = *self.keys.get_or_init(|| {
+            self.first_labels()
+                .map(own)
+                .chain(self.as_heard().map(|label| keys_leading(label.chord())))
+                .fold(0, |set, keys| set | keys)
+        });
+        keys >> key_index(tonic, mode) & 1 == 1
     }
 
     fn has_dominant_triad_of(&self, key: usize) -> bool {
@@ -396,8 +427,9 @@ impl LookBacks {
         rank: &impl Fn(usize) -> Option<Arc<Ranked>>,
     ) -> Vec<(Label, Label, LedTo)> {
         let rank = |at: usize| self.ranked[at].get_or_init(|| rank(at)).as_deref();
+        let known = |at: usize| self.ranked[at].get().map(Option::as_deref);
         let Self { basses, begins_group, is_over, .. } = self;
-        Music { slices, basses, begins_group, is_over: *is_over, rank }.names(now)
+        Music { slices, basses, begins_group, is_over: *is_over, rank, known }.names(now)
     }
 
     /// The arrivals that could be heard at the slice `at`.
@@ -754,7 +786,7 @@ pub(super) mod testing {
             let cost = WholeCost { chord: 0.0, key, total: key, behind: None, decided_by: None };
             RankedReading { label: *label, cost, is_first: at == 0 }
         };
-        Ranked(labels.iter().enumerate().map(reading).collect())
+        Ranked::new(labels.iter().enumerate().map(reading).collect())
     }
 }
 
@@ -788,7 +820,7 @@ mod tests {
     /// The readings of that music, each heard first in C, though its last chord is as well heard as I in G.
     fn readings(at: usize) -> Ranked {
         let five_of_five = reading(C, Some(G), ("D", Quality::Major));
-        Ranked(match at {
+        Ranked::new(match at {
             9..=11 | 14 => vec![weighed(five_of_five, 0.0, 0.0), weighed(triad("D", G), 0.0, 5.0)],
             1 | 3 | 6 => vec![weighed(triad("G", C), 0.0, 0.0)],
             12.. => vec![weighed(triad("G", C), 0.0, 0.0), weighed(triad("G", G), 0.0, 0.0)],
@@ -868,7 +900,7 @@ mod tests {
     #[test]
     fn a_dominant_heard_less_well_than_the_chord_ranked_first_makes_no_cadence() {
         let worse = |readings: &mut Ranked| {
-            let dominants = readings.0.iter_mut().filter(|one| one.label == triad("D", G));
+            let dominants = readings.readings.iter_mut().filter(|one| one.label == triad("D", G));
             dominants.for_each(|one| one.cost.chord += 1.0);
         };
         assert_eq!(stretches(&turning_to_g(), 11, worse), []);
@@ -878,7 +910,11 @@ mod tests {
     fn a_key_without_a_chord_of_its_own_begins_with_the_cadence() {
         let common = |readings: &mut Ranked| {
             let is_foreign = |one: &RankedReading| one.label == reading(C, Some(G), ("D", Quality::Major));
-            readings.0.iter_mut().filter(|one| is_foreign(one)).for_each(|one| one.label = triad("C", C));
+            readings
+                .readings
+                .iter_mut()
+                .filter(|one| is_foreign(one))
+                .for_each(|one| one.label = triad("C", C));
         };
         let found = stretches(&turning_to_g(), 12, common);
         assert_eq!((found[0].from, found[0].begins), (12, Begins::Cadence));
@@ -895,7 +931,7 @@ mod tests {
     /// A minor, heard first as vi in C.
     fn sixth() -> Ranked {
         let a_minor = |key| reading(key, None, ("A", Quality::Minor));
-        Ranked(vec![weighed(a_minor(C), 0.0, 0.0), weighed(a_minor(G), 0.0, 5.0)])
+        Ranked::new(vec![weighed(a_minor(C), 0.0, 0.0), weighed(a_minor(G), 0.0, 5.0)])
     }
 
     /// The readings of that music, each heard first in C.
@@ -903,11 +939,11 @@ mod tests {
         let applied = reading(C, Some(G), ("D", Quality::DominantSeventh));
         match at {
             7 | 8 => sixth(),
-            9 => Ranked(vec![
+            9 => Ranked::new(vec![
                 weighed(applied, 0.0, 0.0),
                 weighed(reading(G, None, ("D", Quality::DominantSeventh)), 0.0, 5.0),
             ]),
-            10 | 11 => Ranked(vec![
+            10 | 11 => Ranked::new(vec![
                 weighed(Label { inversion: 1, ..triad("G", C) }, 0.0, 0.0),
                 weighed(Label { inversion: 1, ..triad("G", G) }, 0.0, 5.0),
             ]),
@@ -950,7 +986,7 @@ mod tests {
         let back: &[&[&str]] =
             &[&["D", "F#", "A"], &["G", "B", "D", "F"], &["C", "E", "G"], &["C", "E", "G"]];
         let rank = |at: usize| match at {
-            12 => Ranked(vec![weighed(reading(C, None, ("G", Quality::DominantSeventh)), 0.0, 0.0)]),
+            12 => Ranked::new(vec![weighed(reading(C, None, ("G", Quality::DominantSeventh)), 0.0, 0.0)]),
             13.. => readings(0),
             _ => resolving(at),
         };
@@ -975,7 +1011,7 @@ mod tests {
         let (seventh, c): (&[&str], &[&str]) = (&["D", "F#", "A", "C"], &["C", "E", "G"]);
         let five_of_four = reading(D, Some(G), ("D", Quality::DominantSeventh));
         let rank = |at: usize| {
-            Ranked(match at {
+            Ranked::new(match at {
                 1 | 3 => vec![weighed(triad("A", D), 0.0, 0.0)],
                 5 => vec![
                     weighed(five_of_four, 0.0, 0.0),
@@ -1043,12 +1079,12 @@ mod tests {
         let five = |key| reading(key, None, ("G", Quality::DominantSeventh));
         let one = |key, quality| reading(key, None, ("C", quality));
         let rank = |at: usize| match at {
-            1 | 3 => Ranked(vec![weighed(five(C_MINOR), 0.0, 0.0), weighed(five(C), 0.0, 5.0)]),
-            4 => Ranked(vec![
+            1 | 3 => Ranked::new(vec![weighed(five(C_MINOR), 0.0, 0.0), weighed(five(C), 0.0, 5.0)]),
+            4 => Ranked::new(vec![
                 weighed(one(C_MINOR, Quality::Major), 0.0, 0.0),
                 weighed(one(C, Quality::Major), 0.0, 5.0),
             ]),
-            _ => Ranked(vec![weighed(one(C_MINOR, Quality::Minor), 0.0, 0.0)]),
+            _ => Ranked::new(vec![weighed(one(C_MINOR, Quality::Minor), 0.0, 0.0)]),
         };
         let stretches = |before, after, group| {
             let slices = beats(&[minor, seventh, before, seventh, major, after]);
