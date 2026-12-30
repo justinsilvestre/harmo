@@ -122,7 +122,7 @@ where
                 };
                 let struck = (dominant..=last).find(is_struck).unwrap_or(last);
                 let led = LedTo { key, dominant, struck, shown, place };
-                for heard in ranked.as_heard() {
+                for heard in ranked.as_heard().flat_map(|heard| ranked.over_each_bass(heard)) {
                     let has = has(heard.chord(), key).filter(|&(has, _)| self.is_heard_so(ranked, has, &led));
                     let Some((_, function)) = has else { continue };
                     let name = Label::new(key, function.tonicized, heard.chord(), heard.bass());
@@ -516,6 +516,15 @@ mod tests {
     fn a_neapolitan_between_two_chords_heard_in_a_key_is_named_in_it() {
         let music = after(reading(E, None, ("E", Quality::Minor)), &[f_major()], close_in_e());
         assert_eq!(names(&music, 1), [("bII in e".to_string(), Place::Between { before: 0, after: 2 })]);
+    }
+
+    #[test]
+    fn a_chord_offered_over_two_basses_is_named_over_both() {
+        let mut music = after(reading(E, None, ("E", Quality::Minor)), &[f_major()], close_in_e());
+        let third = Label::new(f_major().key, None, f_major().chord(), tpc_from_name("A").expect("a note"));
+        music[1].push(third);
+        let named: Vec<String> = names(&music, 1).into_iter().map(|(name, _)| name).collect();
+        assert_eq!(named, ["bII in e", "bII6 in e"]);
     }
 
     #[test]

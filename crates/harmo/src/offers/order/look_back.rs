@@ -213,6 +213,13 @@ impl Ranked {
             .map(|one| &one.label)
     }
 
+    /// The readings of the chord of `heard` in its key, over whichever bass. Which note is the bass is a question of its own, so where
+    /// the chord is offered over two, neither tells against the other when the chord is named anew.
+    pub(super) fn over_each_bass<'a>(&'a self, heard: &'a Label) -> impl Iterator<Item = &'a Label> {
+        let is_same = |one: &&Label| Label { inversion: heard.inversion, ..**one } == *heard;
+        self.readings.iter().map(|reading| &reading.label).filter(is_same)
+    }
+
     /// Whether a reading ranked first is in the key on the tonic.
     pub(super) fn is_first_in(&self, (tonic, mode): (u8, Mode)) -> bool {
         self.first_labels().any(|label| key_of(label) == key_index(tonic, mode))
