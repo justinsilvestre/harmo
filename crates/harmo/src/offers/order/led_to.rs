@@ -72,14 +72,6 @@ enum Has {
     OfDominant,
 }
 
-impl Has {
-    /// Whether the chord may tell of the key where nothing before it was heard in it. A borrowed chord belongs to the parallel key as
-    /// much, and an applied chord makes its goal heard and not yet the key around it.
-    fn may_open(self) -> bool {
-        matches!(self, Has::Own | Has::Chromatic)
-    }
-}
-
 /// The music heard up to the report point.
 pub struct Music<'a, R> {
     pub slices: &'a [Slice],
@@ -109,9 +101,8 @@ impl<'a, R: Fn(usize) -> Option<&'a Ranked>> Music<'a, R> {
             for key in self.shows(last, tonic, shown) {
                 let Some((dominant, place)) = self.leads(now, key, last) else { continue };
                 let led = LedTo { key, dominant, shown, place };
-                let is_open = matches!(led.place, Place::JustBefore { .. });
                 for heard in ranked.as_heard() {
-                    let has = has(heard.chord(), key).filter(|(has, _)| !is_open || has.may_open());
+                    let has = has(heard.chord(), key).filter(|&(has, _)| self.is_heard_so(ranked, has, &led));
                     let Some((_, function)) = has else { continue };
                     let name = Label::new(key, function.tonicized, heard.chord(), heard.bass());
                     if !found.iter().any(|(other, _, _)| *other == name) {
@@ -121,6 +112,18 @@ impl<'a, R: Fn(usize) -> Option<&'a Ranked>> Music<'a, R> {
             }
         }
         found
+    }
+
+    /// Whether the chord may be heard as one that the key has in this way. Where the key wasn't heard before the chord, a borrowed chord
+    /// that is heard first in the parallel key tells of that one, and an applied chord makes its goal heard and not yet the key around
+    /// it.
+    fn is_heard_so(&self, ranked: &Ranked, has: Has, led: &LedTo) -> bool {
+        let Place::JustBefore { .. } = led.place else { return true };
+        match has {
+            Has::Own | Has::Chromatic => true,
+            Has::Borrowed => !ranked.first_labels().any(|label| label.key.tonic == led.key.tonic),
+            Has::OfDominant => false,
+        }
     }
 
     fn is_same_phrase(&self, at: usize, other: usize) -> bool {
@@ -428,13 +431,16 @@ mod tests {
     }
 
     #[test]
-    fn a_borrowed_chord_is_named_only_in_a_key_heard_before_it() {
+    fn a_borrowed_chord_opens_a_key_unless_it_is_heard_in_the_parallel_one() {
         let close =
             [("B", Quality::DominantSeventh), ("E", Quality::Major)].map(|c| vec![reading(E_MAJOR, None, c)]);
-        let a_minor = reading(A, None, ("A", Quality::Minor));
-        let heard = after(reading(E_MAJOR, None, ("E", Quality::Major)), &[a_minor], close.clone());
+        let c_major = reading(C, None, ("C", Quality::Major));
+        let a_minor = |key| reading(key, None, ("A", Quality::Minor));
+        let heard = after(reading(E_MAJOR, None, ("E", Quality::Major)), &[a_minor(A)], close.clone());
         assert_eq!(names(&heard, 1), [("iv in E".to_string(), Place::Between { before: 0, after: 2 })]);
-        assert_eq!(names(&after(reading(C, None, ("C", Quality::Major)), &[a_minor], close), 1), []);
+        let just_before = [("iv in E".to_string(), Place::JustBefore { after: 2 })];
+        assert_eq!(names(&after(c_major, &[a_minor(A)], close.clone()), 1), just_before);
+        assert_eq!(names(&after(c_major, &[a_minor(E)], close), 1), []);
     }
 
     #[test]
