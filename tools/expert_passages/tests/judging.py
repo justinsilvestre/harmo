@@ -174,6 +174,7 @@ def passage(name, *firsts, kinds=("cadence",), sure=True):
             "asks": "reading",
             "decorates": None,
             "beneath": {"says": None, "verdict": "silent", "demotes": False},
+            "key_beneath": {"says": None, "verdict": "silent"},
             "reasons": [],
             **{
                 point: {"author": {"status": status}, "others": [], "argued": []}

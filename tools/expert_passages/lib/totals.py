@@ -4,6 +4,7 @@ counts, so nothing here holds the name of a passage, a piece or a place."""
 import collections
 import random
 
+from lib import keys_beneath
 from lib.beneath import SILENT, VERDICTS, is_said
 from lib.standing import FIRST, LOWER, NAMELESS, STATUSES
 
@@ -77,6 +78,7 @@ def tally(passages):
             "above": sum(entry["above"] > 0.5 for entry in _entries(moments, "argued")),
         },
         "beneath": _beneath(passages),
+        "key beneath": _key_beneath(moments),
     }
 
 
@@ -100,6 +102,18 @@ def _beneath(passages):
     }
 
 
+def _key_beneath(moments):
+    """Counts what harmo says of a home key beneath, where its first readings differ from the author and where they don't."""
+    asked = [moment for moment in moments if moment["asks"] != "chord"]
+    parted = {True: [], False: []}
+    for moment in asked:
+        parted[moment["end"]["author"]["status"] == FIRST].append(moment["key_beneath"]["verdict"])
+    return {
+        name: {"all": len(verdicts), **{verdict: verdicts.count(verdict) for verdict in keys_beneath.VERDICTS}}
+        for name, verdicts in (("author first", parted[True]), ("author not first", parted[False]))
+    }
+
+
 def _missed(moments):
     """Returns the moments where harmo ranks another reading first, but for those where only the key is asked."""
     return [moment for moment in moments if moment.get("instead", {}).get("nearest")]
@@ -111,6 +125,11 @@ def _without_rare(found, passages, fewest):
         "also accepted": [p for p in passages if _entries(_counted(p), "others")],
         "decorating chord": [p for p in passages if any(moment["decorates"] for moment in _counted(p))],
         "beneath": [p for p in passages if any(moment["decorates"] for moment in _counted(p))],
+        "key beneath": [
+            p
+            for p in passages
+            if any(m["key_beneath"]["verdict"] != keys_beneath.SILENT for m in _counted(p))
+        ],
         "argued against": [p for p in passages if _entries(_counted(p), "argued")],
         "no name, by notes": [
             p for p in passages if any("by notes" in m["end"]["author"] for m in _counted(p))

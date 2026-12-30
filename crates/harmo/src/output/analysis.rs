@@ -8,6 +8,7 @@ use super::committed_keys::{CommittedKeyContext, CommittedKeyOutput, committed_k
 use super::held_starts::{HeldStartOutput, held_start_slices};
 use super::key::changes::{KeyChangesOutput, key_changes_output};
 use super::key::status::{KeyStatusOutput, key_status_output};
+use super::key_beneath::{KeyBeneathOutput, keys_beneath_output};
 use super::moments::{MomentOutput, moments_output};
 use super::offered::moments::offered_moments;
 use super::offers::{OfferContext, OfferSettings, OffersOutput, offers_output};
@@ -50,6 +51,8 @@ pub struct AnalysisOutput {
     pub tonicizations: TonicizationsOutput,
     /// The chords that only decorate another, which goes on beneath them, among the readings ranked first once settled.
     pub beneath: Vec<BeneathOutput>,
+    /// The stretches in a key heard within a home key, which goes on beneath it, among the readings ranked first once settled.
+    pub keys_beneath: Vec<KeyBeneathOutput>,
     /// When each slice sounds. Slice indices elsewhere in the document are positions in this list.
     pub slices: Vec<SliceOutput>,
     /// The main line as it stood after each slice, one entry per slice.
@@ -154,6 +157,7 @@ pub fn build_output(
         key_changes: key_changes_output(&cadence_context, &offered),
         tonicizations: tonicizations_output(&cadence_context, &offered),
         beneath: beneath_output(&cadence_context, &offered),
+        keys_beneath: keys_beneath_output(&cadence_context, &offered),
         slices: slices_output(score, slices, analysis),
         moments: moments_output(&line, slices),
         held_starts: held_starts.into_iter().map(|at| held_start_output(at, &context)).collect(),
