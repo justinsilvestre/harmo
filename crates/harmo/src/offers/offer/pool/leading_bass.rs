@@ -41,11 +41,13 @@ impl Basses {
         Some(NotesFound { bass: leader, members, also: lowest_at(slices, now) })
     }
 
-    /// Returns the bass that leads the chord: the last one struck on as strong a beat as the one that led until then, or
-    /// lying below it. The other notes of a figure quicker than the beat don't take the lead by being struck on a beat,
-    /// and neither does the fifth below the root, which in an accompaniment extends the chord over its root (Aldwell,
-    /// Schachter and Cadwallader 2019, p. 356). A note struck only between the beats can take the lead away by lying lower, but doesn't
-    /// lead itself: "metric placement" (Kostka, Payne and Almén 2023, p. 134) gives it no weight over the notes that follow.
+    /// Returns the bass that leads the chord: the last one struck on as strong a beat as the one that led until then,
+    /// or lying below it. The other notes of a figure quicker than the beat don't take the lead by being struck on a
+    /// beat, and neither does the fifth below the root, which in an accompaniment extends the chord over its root
+    /// (Aldwell, Schachter and Cadwallader 2019, p. 356). The fifth and the seventh give way to the root on any beat: a
+    /// six-four that comes first is made stable by the ⁵₃ that follows (p. 355). A note struck only between the beats
+    /// can take the lead away by lying lower, but doesn't lead itself: "metric placement" (Kostka, Payne and Almén
+    /// 2023, p. 134) gives it no weight over the notes that follow.
     fn leader(&self, slices: &[Slice], chord: Chord) -> Option<&Lowest> {
         let place = |lowest: &Lowest| chord.member_index_enharmonic(lowest.note.tpc());
         let mut leader: Option<(&Lowest, u8)> = None;
@@ -58,7 +60,11 @@ impl Basses {
             let is_fifth_under_root = place(led) == Some(ROOT) && place(lowest) == Some(FIFTH);
             let is_below = lowest.midi < led.midi && !is_fifth_under_root;
             let is_figure = || is_figure_note(slices, lowest.note.slice(), lowest.note.note(slices));
-            if is_below || level >= strength && !is_figure() {
+            // Over its fifth or its seventh a chord is unstable, so its root takes the lead on any beat.
+            let is_stabler = level >= BEAT_LEVEL
+                && place(lowest) == Some(ROOT)
+                && place(led).is_some_and(|member| member >= FIFTH);
+            if is_below || (level >= strength || is_stabler) && !is_figure() {
                 // The same bass struck again, in whatever octave, keeps the beat it had.
                 let is_same = is_same_pitch(led.note.tpc(), lowest.note.tpc());
                 leader = Some((lowest, if is_same { level.max(strength) } else { level }));
@@ -253,6 +259,15 @@ mod tests {
         let lower: [&[(&str, i32)]; 3] = [&[("E", 64), ("G", 67)], &[("C", 48)], above];
         assert!(!leads(&lower, C_MAJOR, "E"), "a lower one takes the lead away");
         assert!(leads(&[&[("C", 60)], &[("C", 48)], &[("E", 64), ("G", 67)]], C_MAJOR, "C"), "in its octave");
+    }
+
+    #[test]
+    fn the_root_takes_the_lead_from_the_fifth_on_a_weaker_beat() {
+        let dominant: &[(&str, i32)] = &[("G", 43), ("B", 59), ("D", 62)];
+        let tonic: &[(&str, i32)] = &[("C", 48), ("E", 64), ("G", 67)];
+        assert!(!leads(&[dominant, &[], tonic], C_MAJOR, "G"), "at a cadence the dominant's bass is left");
+        let sixth: &[(&str, i32)] = &[("E", 40), ("G", 67), ("C", 72)];
+        assert!(leads(&[sixth, &[], tonic], C_MAJOR, "E"), "a third in the bass is stable");
     }
 
     #[test]
