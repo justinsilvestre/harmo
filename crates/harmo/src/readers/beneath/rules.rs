@@ -1,9 +1,10 @@
-//! The judgments that find a chord which only decorates another, each with its sources.
+//! The judgments that find a chord which decorates another, each with its sources.
 
 use crate::engine::rule::Citation;
 use crate::readers::ReaderRule;
 use crate::rules::sources::{
-    ALDWELL_SCHACHTER_CADWALLADER_2019, BURSTEIN_STRAUS_2016, KOSTKA_PAYNE_ALMEN_2023,
+    ALDWELL_SCHACHTER_CADWALLADER_2019, BURSTEIN_STRAUS_2016, CAPLIN_1998, CAPLIN_2024,
+    KOSTKA_PAYNE_ALMEN_2023, LERDAHL_JACKENDOFF_1983,
 };
 
 pub const BETWEEN_STATEMENTS: ReaderRule = ReaderRule {
@@ -38,7 +39,7 @@ pub const BETWEEN_STATEMENTS: ReaderRule = ReaderRule {
 
 pub const OWN_WORK: ReaderRule = ReaderRule {
     id: "beneath.own_work",
-    summary: "A chord with work of its own decorates nothing: a dominant in root position; an applied chord that goes to a \
+    summary: "A chord with work of its own doesn't only decorate: a dominant in root position; an applied chord that goes to a \
               goal other than the main chord, and an augmented sixth that goes to the dominant; a chord on the second or fourth \
               degree that prepares a dominant in root position, and the dominant that such a chord prepares; a chord at which a \
               phrase or cadence ends, unless the chord around it was the goal already; and a chord both longer and on a stronger \
@@ -145,6 +146,83 @@ pub const FIFTH_TO_SIXTH: ReaderRule = ReaderRule {
     ],
 };
 
+pub const TONIC_UNTIL_CLOSE: ReaderRule = ReaderRule {
+    id: "beneath.tonic_until_close",
+    summary: "A tonic goes on beneath the chords after it, whatever their number, names and weight, until it comes back in the \
+              same key, unless the music closes: a phrase or cadence ends on a chord between, and none had ended on the first \
+              tonic, or one ends on the returning tonic, in root position, after a dominant in root position. The chords between \
+              have work of their own at their own level. Only a tonic over its root or third counts as a statement of the \
+              tonic. Where a dominant in root position alternates with tonics, on a stronger beat than those on both sides \
+              of it and no shorter, the dominant is the main chord instead.",
+    citations: &[
+        Citation {
+            source: ALDWELL_SCHACHTER_CADWALLADER_2019,
+            locator: "p. 175 (I–vii°6–I6 is a progression from tonic through dominant to tonic, and within a broader expansion of I it serves the voice leading)",
+        },
+        Citation {
+            source: ALDWELL_SCHACHTER_CADWALLADER_2019,
+            locator: "p. 177 (IV, ii or ii6 and a V that makes no cadence extend the initial tonic, as a subordinate progression within the larger one)",
+        },
+        Citation {
+            source: ALDWELL_SCHACHTER_CADWALLADER_2019,
+            locator: "p. 156 (V or V7 in root position normally precedes the I at an authentic cadence; a bass that steps to I from V6, V65, V43 or vii°6 makes a much weaker articulation)",
+        },
+        Citation {
+            source: CAPLIN_2024,
+            locator: "pp. 23–24 (a dominant that is inverted makes the progression prolongational, not cadential; I–V–I with V in root position is likely cadential at the end of a thematic unit, and prolongational at its beginning)",
+        },
+        Citation {
+            source: CAPLIN_1998,
+            locator: "p. 25 (prolongation has two levels: a local one that contains the prolonged and the subordinate chords, and a deeper one that contains the prolonged chord alone)",
+        },
+        Citation {
+            source: LERDAHL_JACKENDOFF_1983,
+            locator: "p. 160 (as the head of a span of time, prefer a choice in a relatively strong metrical position)",
+        },
+    ],
+};
+
+pub const WITHIN_PREDOMINANT: ReaderRule = ReaderRule {
+    id: "beneath.within_predominant",
+    summary: "One chord between two statements of the chord on the fourth or the second degree lies within that chord where it \
+              stands on a weaker beat, lasts no longer, and is reached and left with the bass staying or moving by step. This \
+              holds for a dominant in root position, too, which goes to no tonic there.",
+    citations: &[
+        Citation {
+            source: ALDWELL_SCHACHTER_CADWALLADER_2019,
+            locator: "p. 290 (a V in root position that passes from IV to IV6)",
+        },
+        Citation {
+            source: ALDWELL_SCHACHTER_CADWALLADER_2019,
+            locator: "p. 172 (a passing I6 between ii and ii6, usually in a relatively weak rhythmic position)",
+        },
+    ],
+};
+
+pub const WITHIN_DOMINANT: ReaderRule = ReaderRule {
+    id: "beneath.within_dominant",
+    summary: "One chord that prepares the dominant (ii, IV, an augmented sixth or a chord applied to the dominant) lies within the \
+              dominant where it stands between two dominants of one key and lasts no longer than the first.",
+    citations: &[
+        Citation {
+            source: ALDWELL_SCHACHTER_CADWALLADER_2019,
+            locator: "p. 286 (a ii between V and V7 doesn't lead to V, which has come already, but results from motion within the expanded V)",
+        },
+        Citation {
+            source: ALDWELL_SCHACHTER_CADWALLADER_2019,
+            locator: "p. 234 (IV6 between V and V6 or V65, within an expanded dominant)",
+        },
+        Citation {
+            source: BURSTEIN_STRAUS_2016,
+            locator: "p. 418 (an augmented sixth chord between two V chords embellishes V)",
+        },
+        Citation {
+            source: KOSTKA_PAYNE_ALMEN_2023,
+            locator: "p. 389 (the augmented sixth as a neighbor chord to V)",
+        },
+    ],
+};
+
 /// The reader's rules, in the order the rule catalog lists them.
 pub const BENEATH_RULES: &[ReaderRule] = &[
     BETWEEN_STATEMENTS,
@@ -154,4 +232,7 @@ pub const BENEATH_RULES: &[ReaderRule] = &[
     ROW_OF_SIXTH_CHORDS,
     SIX_FOUR_DELAYS,
     FIFTH_TO_SIXTH,
+    TONIC_UNTIL_CLOSE,
+    WITHIN_PREDOMINANT,
+    WITHIN_DOMINANT,
 ];

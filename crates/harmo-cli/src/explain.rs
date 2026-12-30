@@ -148,7 +148,7 @@ pub fn run(args: &Args) -> Result<(), String> {
     Ok(())
 }
 
-/// Says which chord goes on beneath the one ranked first at the moment, where that one only decorates it, and which home keys
+/// Says which chord goes on beneath the one ranked first at the moment, where that one decorates it, and which home keys
 /// beneath the key visited.
 fn print_beneath((score, search): (&harmo::score::model::Score, &ScoreSearch), at: usize, offer_lag: f64) {
     let config = OfferConfig { offer_lag, ..search.config.offers.clone() };

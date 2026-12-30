@@ -19,6 +19,19 @@ pub struct Group {
 }
 
 impl Group {
+    /// The chords from the first to the last taken together, whichever they are.
+    pub fn of(chords: &[ChordHeard], first: usize, last: usize) -> Group {
+        let members = &chords[first..=last];
+        let length: f64 = members.iter().map(|chord| chord.end - chord.start).sum();
+        let level = members.iter().map(|chord| chord.level).max().unwrap_or(0);
+        Group { first, last, level, length: length.min(LONGEST) }
+    }
+
+    /// Whether it lasts longer than another by more than what adding up durations can put wrong.
+    pub fn is_longer_than(&self, other: &Group) -> bool {
+        self.length > other.length + NEAR
+    }
+
     pub fn members(self) -> std::ops::RangeInclusive<usize> {
         self.first..=self.last
     }
@@ -26,24 +39,16 @@ impl Group {
 
 /// Returns the groups that the chords make, in order.
 pub fn groups_of(chords: &[ChordHeard]) -> Vec<Group> {
-    let mut groups: Vec<Group> = Vec::new();
-    for (at, chord) in chords.iter().enumerate() {
-        let length = chord.end - chord.start;
-        let goes_on = |group: &&mut Group| {
-            is_same_chord(&chords[group.last].label, &chord.label) && follows(&chords[group.last], chord)
-        };
-        match groups.last_mut().filter(goes_on) {
-            Some(group) => {
-                group.last = at;
-                group.level = group.level.max(chord.level);
-                group.length = (group.length + length).min(LONGEST);
-            }
-            None => {
-                groups.push(Group { first: at, last: at, level: chord.level, length: length.min(LONGEST) })
-            }
-        }
-    }
-    groups
+    let goes_on = |before: &ChordHeard, after: &ChordHeard| {
+        is_same_chord(&before.label, &after.label) && follows(before, after)
+    };
+    let mut first = 0;
+    let mut group = |forms: &[ChordHeard]| {
+        let group = Group::of(chords, first, first + forms.len() - 1);
+        first += forms.len();
+        group
+    };
+    chords.chunk_by(goes_on).map(&mut group).collect()
 }
 
 /// Whether a chord begins as the one before it ends, with no silence between.

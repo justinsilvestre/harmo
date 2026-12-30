@@ -133,7 +133,7 @@ pub struct TableOutput {
     /// The readings, chords and keys that blind judges were asked about in past rounds, each with their verdicts.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub judged: Vec<Judged>,
-    /// The chords that only decorate another, which goes on beneath them, among the readings ranked first once settled.
+    /// The chords that decorate another, which goes on beneath them, among the readings ranked first once settled.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub beneath: Vec<BeneathOutput>,
     /// The stretches in a key heard within a home key, which goes on beneath it, among the readings ranked first once settled.
