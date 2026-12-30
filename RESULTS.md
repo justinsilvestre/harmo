@@ -33,14 +33,14 @@ Some of the readings offered have a good reason of their own, and harmo marks th
 | | Readings a moment | Doubtful a moment | An acceptable reading | The experts' shared reading | Both experts' readings | Both experts' keys |
 |---|---:|---:|---:|---:|---:|---:|
 | All the readings offered | 7.0 | 5.26 | 93.5% | 87.0% | 40.2% | 86.8% |
-| The readings preferred | 1.6 | 0.53 | 86.6% | 76.5% | 13.0% | 47.0% |
+| The readings preferred | 1.6 | 0.53 | 86.6% | 76.6% | 12.9% | 46.4% |
 
 A preferred reading is more often right: 33% of the preferred readings are doubtful, against 75% of all those offered, so most of them are acceptable. The price is that for 6.9% of the music an acceptable reading is offered only as a possible one. Marking readings changes nothing in what is offered, so the fall in doubtful readings is not a gain in correct ones.
 
 ## Where it is weak
 
 - **Where nothing it offers is acceptable, the chord is usually the problem, not the key.** None of its readings has an acceptable chord for 5.4% of the music, and none has an acceptable key for 1.4%.
-- **Some of the readings it offers are doubtful.** Of all the readings it offers at the end, 73% are unexplained. Of the 40 that two AI judges read (above), both judges found only one as good as the expert's. That matters if a student is shown them as plausible. Readings that no comparison tells apart share a rank. Of the doubtful readings, 5.7% are ranked above every acceptable reading at their moment, 0.2% level with the first acceptable one, 84.4% below it, and 9.7% are at moments where nothing acceptable is offered. For 19.6% of the music the first rank holds only doubtful readings: 13.2% where an acceptable reading is offered further down, and 6.4% where none is. Counting readings in one rank as level, 17.9% of the doubtful readings are ranked above at least one acceptable reading of their moment, and 30.0% of the acceptable readings are ranked below at least one doubtful reading.
+- **Some of the readings it offers are doubtful.** Of all the readings it offers at the end, 73% are unexplained. Of the 40 that two AI judges read (above), both judges found only one as good as the expert's. That matters if a student is shown them as plausible. Readings that no comparison tells apart share a rank. Of the doubtful readings, 5.6% are ranked above every acceptable reading at their moment, 0.2% level with the first acceptable one, 84.5% below it, and 9.7% are at moments where nothing acceptable is offered. For 19.5% of the music the first rank holds only doubtful readings: 13.0% where an acceptable reading is offered further down, and 6.4% where none is. Counting readings in one rank as level, 17.8% of the doubtful readings are ranked above at least one acceptable reading of their moment, and 29.8% of the acceptable readings are ranked below at least one doubtful reading.
 - **Where two experts disagree, it often offers only one of their readings.** On the 150 pieces with two analyses, where the experts differ, it offers both their keys for 87% of the music, both their chords for 43%, and both whole labels for 47%.
 - **Where two experts agree, it sometimes misses their reading.** On the pieces we develop on, where two experts give the same label, one of the readings it offers at the end is right or written differently for 87.0% of the music; leaving out the Mozart and Beethoven variations, whose analyses carry errors at many cadences, for 91.9%. The misses there are among its clearest faults: the experts agree, and the label is usually plain from the notes.
 - **Where the notes state no chord, the harmony is harder to read, and we count it apart.** For 6.6% of the music only a single line, octaves or two voices sound, and they hold no complete chord within a beat; the harmony there is implied rather than stated, and several readings may fit. A good reading is offered for 82% of these moments, against 94% elsewhere.
@@ -89,17 +89,17 @@ These figures cannot say how good the cadences are. The experts leave out real c
 
 AugmentedNet, a neural network trained for the same task, gives one label for each moment and reports how often it is exactly the expert's. harmo is meant to offer several readings of a moment, so for this comparison alone we take the one it lists first at the end of the piece. We do not claim that reading is the one to prefer.
 
-Counted the way AugmentedNet counts, on the six collections it reports, harmo's first reading is exactly the expert's label for 49.7% of the music, against AugmentedNet's 46.4%. On all 60 test pieces it is 50.6%. Some of the experts' labels are corrected here. On the labels as published, on which AugmentedNet was scored, harmo's figure is 47.1% (from a fixed run on 26 December 2026), and the two are about level. On the key alone AugmentedNet is ahead, 82.9% to 79.6%.
+Counted the way AugmentedNet counts, on the six collections it reports, harmo's first reading is exactly the expert's label for 49.7% of the music, against AugmentedNet's 46.4%. On all 60 test pieces it is 50.7%. Some of the experts' labels are corrected here. On the labels as published, on which AugmentedNet was scored, harmo's figure is 47.1% (from a fixed run on 26 December 2026), and the two are about level. On the key alone AugmentedNet is ahead, 82.9% to 79.6%.
 
 | Collection | harmo, whole label | AugmentedNet, whole label | harmo, key alone | AugmentedNet, key alone |
 |---|---:|---:|---:|---:|
-| Songs, chorales and madrigals | 59.0% | 56.4% | 76.0% | 81.8% |
-| Beethoven string quartets | 47.0% | 44.5% | 80.3% | 83.6% |
-| Bach, The Well-Tempered Clavier | 43.7% | 46.2% | 73.1% | 77.2% |
-| Haydn string quartets, Op. 20 | 42.1% | 48.6% | 71.2% | 81.2% |
-| Mozart and Beethoven variations | 51.9% | 42.6% | 83.7% | 88.7% |
-| Beethoven piano sonatas, first movements | 48.9% | 45.4% | 80.0% | 85.0% |
-| Mozart piano sonatas | 58.3% | – | 87.8% | – |
+| Songs, chorales and madrigals | 59.2% | 56.4% | 76.3% | 81.8% |
+| Beethoven string quartets | 46.7% | 44.5% | 80.0% | 83.6% |
+| Bach, The Well-Tempered Clavier | 43.8% | 46.2% | 73.4% | 77.2% |
+| Haydn string quartets, Op. 20 | 42.5% | 48.6% | 71.6% | 81.2% |
+| Mozart and Beethoven variations | 51.8% | 42.6% | 83.3% | 88.7% |
+| Beethoven piano sonatas, first movements | 49.2% | 45.4% | 80.5% | 85.0% |
+| Mozart piano sonatas | 58.3% | – | 87.7% | – |
 | The six collections AugmentedNet reports | 49.7% | 46.4% | 79.6% | 82.9% |
 
 A dash means AugmentedNet reports no figure for that collection. For the variations, both analyses of each piece count, as AugmentedNet counts them.
