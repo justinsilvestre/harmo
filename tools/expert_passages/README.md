@@ -14,6 +14,7 @@ A set of passages about which an author has said in print how they hear them and
 uv run tools/expert_passages/run.py                       # run harmo on the open set, save the result, print the report
 uv run tools/expert_passages/run.py --harmo OTHER_BINARY  # the same with another version of harmo
 uv run tools/expert_passages/report.py --places           # the latest report again, with every moment
+uv run tools/expert_passages/report.py --confirmed        # without the passages whose score isn't confirmed
 uv run tools/expert_passages/report.py RUN.json --compare OTHER_RUN.json   # the passages gained and lost
 uv run tools/expert_passages/run.py --set aside           # only the totals of the part kept aside
 uv run tools/expert_passages/check.py                     # check the files against FORMAT.md
@@ -38,6 +39,12 @@ Any version of harmo will do that has `table --json` and `notes`. The scores of 
 - **Not sure:** moments where the collector had to guess at what the author means. They are counted apart.
 
 An author's reading is one good hearing, not the only one. A passage missed is a place to look at, not proof of a fault.
+
+## How far the scores can be trusted
+
+Scores written from the printed examples are checked against at least one independent source: the notes read once more from the page by someone who sees neither our score nor the name of the piece, a published digital score, or the noteheads taken from the PDF where the book's examples are stored there as drawings and not as pictures. A program compares them note by note, and each difference that could affect the harmony is settled at the page. The book's print decides, since that is what the author analyzed. An evident misprint is not followed.
+
+A passage with `score_unconfirmed` has notes that no such source confirms. `report.py --confirmed` gives the figures without these passages. A published score whose licence keeps it out of the repository may still be used to compare with.
 
 ## Whether the reasons are the same
 

@@ -57,6 +57,14 @@
         </clef>
       </attributes>
       <note>
+        <grace />
+        <pitch>
+          <step>F</step>
+          <octave>5</octave>
+        </pitch>
+        <type>quarter</type>
+      </note>
+      <note>
         <pitch>
           <step>E</step>
           <alter>-1</alter>
