@@ -5,7 +5,7 @@
 use super::Told;
 use super::key_origin::Role;
 use super::notes::HeardIn;
-use harmo::offers::offer::COMMON_CHORD_BEFORE_SIGN;
+use harmo::offers::offer::{COMMON_CHORD_BEFORE_SIGN, LEADS_TO_DOMINANT};
 use serde::Serialize;
 
 /// A fault, with what tells its cases apart.
@@ -39,6 +39,7 @@ pub fn key_fault(told: &Told) -> Fault {
         _ if told.rules.offered == COMMON_CHORD_BEFORE_SIGN => {
             fault(KEY_TO_COME, "that key is not offered within two bars")
         }
+        _ if told.rules.offered == LEADS_TO_DOMINANT => fault(KEY_TO_COME, "it leads to that key's dominant"),
         _ if told.rules.offered != "held" => {
             fault("it is another name for its chord", "another open question")
         }

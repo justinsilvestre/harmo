@@ -22,7 +22,7 @@ use crate::offers::offer::filter::{
 };
 use crate::offers::offer::pool::OfferPool;
 use crate::offers::offer::pool::reasons::{ChordSpan, Offered};
-use crate::offers::offered::reasons::LetIn;
+use crate::offers::offered::reasons::{LetIn, Question};
 use crate::theory::label::Label;
 use answers::open_answers;
 
@@ -39,6 +39,12 @@ pub struct Given {
 }
 
 impl Given {
+    /// The reading `label`, which renames this one, as the answer to a question that this one leaves open.
+    pub fn renamed(&self, label: Label, question: Question) -> Given {
+        let from = self.from.iter().map(|(giver, why)| (*giver, why.answered(question, self.label)));
+        Given { label, from: from.collect() }
+    }
+
     pub fn label(&self) -> Label {
         self.label
     }

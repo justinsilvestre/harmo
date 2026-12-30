@@ -12,6 +12,7 @@ use harmo::offers::config::OfferConfig;
 use harmo::offers::evidence::notes::{BassHeard, Lacking, MomentNotes, NotesFound, identifying_members};
 use harmo::offers::offer::filter::{OfferFilter, Unheard, lacks_identifying_member_heard};
 use harmo::offers::offer::pool::chord_bass::Basses;
+use harmo::offers::offer::pool::leading_bass::root_to_come;
 use harmo::offers::offer::pool::reasons::{ChordSpan, LeftOut, Offered};
 use harmo::offers::offer::pool::tonic_pedal;
 use harmo::offers::offer::pool::{OfferPool, states_at_moment};
@@ -25,7 +26,9 @@ use harmo::rules::chord::condition::stray::{Stray, StrayBy, stray_note};
 use harmo::rules::chord::let_go::let_go;
 use harmo::rules::chord::sounding;
 use harmo::rules::grounds::HeardNote;
-use harmo::score::lines::{Adjacent, next_in_line, previous_across_rest};
+use harmo::score::lines::{
+    Adjacent, is_same_line, next_in_line, onset_index, previous_across_rest, previous_in_line,
+};
 use harmo::score::slicing::Slice;
 use harmo::theory::label::Label;
 
@@ -194,6 +197,8 @@ impl Moment<'_, '_> {
                 let kind = match bass {
                     BassHeard::AtMoment => "BorneOut",
                     BassHeard::LedChord => "BorneOut, led by its bass",
+                    BassHeard::Leading => "BorneOut, over its leading bass",
+                    BassHeard::ToCome => "BorneOut, root to come",
                     BassHeard::UnderLine => "BorneOut, under a line",
                     BassHeard::TonicPedal => "BorneOut, above a pedal",
                 };
@@ -249,6 +254,34 @@ impl Moment<'_, '_> {
                 let line = (first..=now).filter_map(lowest).flat_map(goes_on);
                 let slices = &self.only.hears(notes.notes().chain(line)).slices()[..=last];
                 Basses::of(slices, now, chord, first).still_heard(slices, now, chord, label.bass()).is_some()
+            }
+            BassHeard::Leading => {
+                // The rule compares the bass with every lowest note after it, by where each stands in its line.
+                // A note of a quick figure is known by the notes of its line from the one before it to the one after it.
+                let in_line = |note: HeardNote| {
+                    let of_line = note.note(all);
+                    let first = match previous_in_line(all, note.slice(), of_line) {
+                        Adjacent::Note { slice, index } => onset_index(all, slice, &all[slice].notes[index]),
+                        _ => note.slice(),
+                    };
+                    let last = match next_in_line(all, note.slice(), of_line, f64::INFINITY) {
+                        Adjacent::Note { slice, .. } => slice,
+                        _ => note.slice(),
+                    };
+                    let line = (first..=last).flat_map(|at| sounding_at(all, at));
+                    line.filter(|other| is_same_line(other.note(all), of_line)).collect::<Vec<_>>()
+                };
+                let line = (notes.bass.slice()..=now).filter_map(lowest).flat_map(in_line);
+                let slices = &self.only.hears(notes.notes().chain(line)).slices()[..=last];
+                Basses::of(slices, now, chord, notes.bass.slice())
+                    .led(slices, now, chord, label.bass())
+                    .is_some()
+            }
+            BassHeard::ToCome => {
+                // The root is the first to come into the bass after the fifth.
+                let line = (now..=notes.bass.slice()).filter_map(lowest).flat_map(goes_on);
+                let slices = &self.only.hears(notes.notes().chain(line)).slices()[..=last];
+                root_to_come(slices, (now, notes.bass.slice()), chord, label.bass()).is_some()
             }
             BassHeard::UnderLine => {
                 // The line is every note since the chord sounded under it, and those by which it goes on.

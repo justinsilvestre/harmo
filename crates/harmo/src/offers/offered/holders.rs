@@ -7,17 +7,21 @@ use crate::engine::model::{Function, KeyHypothesisId};
 use crate::engine::search::Analysis;
 use crate::heard::{Heard, lagged_slice};
 use crate::offers::config::OfferConfig;
+use crate::offers::evidence::notes::BassHeard;
+use crate::offers::layer::ChordName;
 use crate::offers::offer::filter::Unheard;
 use crate::offers::offer::pool::OfferPool;
-use crate::offers::offer::pool::reasons::LeftOut;
+use crate::offers::offer::pool::reasons::{LeftOut, Offered};
+use crate::offers::offered::before_look_back::{led_to, ranked_of};
 use crate::offers::offered::by_states::unsettled::unsettled_places;
 use crate::offers::offered::by_states::{ByStates, Given, given_by_states};
 use crate::offers::offered::left_behind::{LeftBehind, how_left, withhold};
-use crate::offers::offered::reasons::NotOffered;
+use crate::offers::offered::reasons::{NotOffered, Question};
 use crate::offers::order::cost::{
     Affordable, ByCost, Cost, CostsMore, TooCostly, by_cost, costs, margin, reasons,
 };
 use crate::offers::order::{Moment, put_in_order};
+use crate::rules::grounds::HeardNote;
 use crate::score::slicing::Slice;
 use crate::theory::label::Label;
 use std::sync::Arc;
@@ -38,7 +42,11 @@ pub struct Listing {
     ranks: Vec<usize>,
     /// The hypotheses of the pool they were chosen from, in its order.
     pool: Box<[KeyHypothesisId]>,
+    basses_elsewhere: Box<[Option<BassElsewhere>]>,
 }
+
+/// A bass that a chord is heard over at a moment where it isn't the lowest note, and how.
+pub type BassElsewhere = (BassHeard, HeardNote);
 
 impl Listing {
     /// The readings, each with every hypothesis it is offered from and why.
@@ -63,6 +71,11 @@ impl Listing {
         &self.ranks
     }
 
+    /// For each reading, the bass that it is offered over, where that isn't the lowest note at the moment.
+    pub fn basses_elsewhere(&self) -> impl Iterator<Item = Option<BassElsewhere>> + '_ {
+        self.basses_elsewhere.iter().copied()
+    }
+
     /// The readings that share the first rank.
     pub fn ranked_first(&self) -> impl Iterator<Item = Label> + '_ {
         self.labels().zip(&self.ranks).filter(|&(_, &rank)| rank == 0).map(|(label, _)| label)
@@ -83,8 +96,26 @@ fn listing_from(heard: &Heard, pool: &OfferPool, config: &OfferConfig) -> Listin
     let mut hypotheses: Vec<KeyHypothesisId> = pool.hypotheses().collect();
     // Those that give the moment several readings come once for each.
     hypotheses.dedup();
-    let given = listed.into_items().into_iter().map(|(given, _)| given).collect();
-    Listing { given, ranks, pool: hypotheses.into() }
+    let given: Vec<Given> = listed.into_items().into_iter().map(|(given, _)| given).collect();
+    let basses_elsewhere = given.iter().map(|given| bass_elsewhere(pool, &given.label())).collect();
+    Listing { given, ranks, pool: hypotheses.into(), basses_elsewhere }
+}
+
+/// Returns the bass that a reading is offered over, where the pool offers it, or the same chord named in another key, over one
+/// that isn't lowest at the moment.
+fn bass_elsewhere(pool: &OfferPool, label: &Label) -> Option<BassElsewhere> {
+    let borne_out = |is_it: &dyn Fn(&Label) -> bool| {
+        pool.readings().find_map(|((_, offered), why)| match why {
+            Offered::BorneOut { bass, notes, .. } if is_it(offered) => Some((*bass, notes.bass)),
+            _ => None,
+        })
+    };
+    let is_same_chord = |other: &Label| ChordName::of(other) == ChordName::of(label);
+    let is_elsewhere = |(bass, _): &BassElsewhere| match bass {
+        BassHeard::AtMoment | BassHeard::TonicPedal => false,
+        BassHeard::LedChord | BassHeard::Leading | BassHeard::UnderLine | BassHeard::ToCome => true,
+    };
+    borne_out(&|other| other == label).or_else(|| borne_out(&is_same_chord)).filter(is_elsewhere)
 }
 
 /// Returns the readings that the states held give slice `at`, before the list is put in order and shortened (`listed`): what
@@ -164,8 +195,9 @@ fn chosen(heard: &Heard, pool: &OfferPool, config: &OfferConfig) -> ByStates {
     given_by_states(heard, pool, config)
 }
 
-/// A reading whose cost is weighed: one chosen, or a reading left out only since its chord has let go of its root or seventh
-/// (`LeftOut::LetGo`), which still shows how well the notes around the moment can be accounted for.
+/// A reading whose cost is weighed: one chosen, or one that others are only compared with, such as a reading left out only since
+/// its chord has let go of its root or seventh (`LeftOut::LetGo`), which still shows how well the notes around the moment can be
+/// accounted for.
 enum Weighed {
     Chosen(Given),
     Yardstick(Label),
@@ -200,12 +232,50 @@ fn listed(
     config: &OfferConfig,
 ) -> Listed {
     let _ordering = crate::engine::unscored::ordering();
-    let (mut kept, not_listed) = affordable((heard, pool), chosen, tells);
+    let (mut kept, mut not_listed) = affordable((heard, pool), chosen, tells);
+    let (led, too_costly) = led_to_dominants((heard, pool), &kept, tells, config);
+    for (given, why) in led.into_items() {
+        kept.add(given, why);
+    }
+    not_listed.retain(|(given, _)| !kept.iter().any(|(other, _)| other.label() == given.label()));
+    not_listed.extend(too_costly);
     let ranks = match kept.len() > 1 {
         true => put_in_order(&Moment::of(heard, config), kept.as_mut_slice(), |(given, _)| given.label()),
         false => vec![0; kept.len()],
     };
     (kept, ranks, not_listed)
+}
+
+/// The chords of the readings kept, named in the keys to whose dominants they lead (`offers::order::led_to`), where that costs no more
+/// beside the readings kept than those may; and those that cost more, where `tells` is set.
+fn led_to_dominants(
+    (heard, pool): (&Heard, &OfferPool),
+    kept: &Kept<Given, Affordable>,
+    tells: bool,
+    config: &OfferConfig,
+) -> (Kept<Given, Affordable>, Vec<(Given, NotOffered)>) {
+    let given = |label: &Label| kept.iter().map(|(given, _)| given).find(|given| given.label() == *label);
+    let readings: Vec<Label> = kept.iter().map(|(given, _)| given.label()).collect();
+    let own = ranked_of(heard, pool, &readings, config);
+    let named = led_to(heard, &own, config).into_iter().filter(|(name, _, _)| given(name).is_none());
+    let named: Vec<Given> = named
+        .filter_map(|(name, renamed, led)| Some(given(&renamed)?.renamed(name, Question::LeadsTo(led))))
+        .collect();
+    if named.is_empty() {
+        return (Decided::each(named, |_| Ok::<_, TooCostly>(Affordable { more: 0.0 })).kept, Vec::new());
+    }
+    let moment = Moment::alone(heard);
+    let mut readings: Vec<Weighed> = named.into_iter().map(Weighed::Chosen).collect();
+    readings.extend(kept.iter().map(|(given, _)| Weighed::Yardstick(given.label())));
+    let labels: Vec<Label> = readings.iter().map(Weighed::label).collect();
+    let decided = by_cost(readings, costs(&moment, &labels));
+    let told = if tells { reasons((heard, &moment), &decided, Weighed::label) } else { Vec::new() };
+    let of_named = |(weighed, reason): (&Weighed, CostsMore)| match weighed {
+        Weighed::Chosen(given) => Some((given.clone(), NotOffered::TooCostly(reason))),
+        Weighed::Yardstick(_) => None,
+    };
+    let too_costly = told.into_iter().filter_map(of_named).collect();
+    (decided.kept.filter_map(|(weighed, _)| weighed.chosen()), too_costly)
 }
 
 /// The readings that `listed` lists, before they are put in order.

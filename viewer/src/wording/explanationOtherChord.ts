@@ -94,6 +94,26 @@ function abovePedalPhrase(reading: Reading): string {
   return `${chord} above a pedal point, the tonic staying in the bass`;
 }
 
+/** Says where a note was struck, as " at m. 2, beat 1", or nothing where the beats are not known. */
+function placeWords(input: ExplanationInput, onset: number): string {
+  const place = onsetsWords(input, [onset], true);
+  return place && ` at ${place}`;
+}
+
+/** Says over which bass a reading's chord is heard, after the chord's name, if that is known. */
+function overBassWords(
+  input: ExplanationInput,
+  offer: number,
+  struck: { name: string } | undefined,
+): string {
+  const elsewhere = input.offers[offer]!.bass_elsewhere;
+  if (!elsewhere) return struck ? `, with ${noteWords(pitchName(struck.name))} in the bass` : "";
+  const place = placeWords(input, elsewhere.onset);
+  return elsewhere.is_to_come
+    ? `, whose root, ${noteWords(elsewhere.name)}, comes into the bass${place}`
+    : `, over the ${noteWords(elsewhere.name)} that was in the bass${place}`;
+}
+
 /**
  * Says how one reading hears the notes: the chord it names over its bass, and, where the notes on the beat are not
  * exactly that chord's, which of its notes do not sound and which notes that sound it does not take in.
@@ -102,7 +122,7 @@ function hearingSentence(input: ExplanationInput, offer: number): Sentence {
   const reading = input.offers[offer]!.reading;
   const bass = findingsOf(input, offer, "chord.bass_note", "bass");
   const bassNote = bass[0]?.finding.found_notes?.[0];
-  const over = bassNote ? `, with ${noteWords(pitchName(bassNote.name))} in the bass` : "";
+  const over = overBassWords(input, offer, bassNote);
   const isAbovePedal = !!input.offers[offer]!.above_pedal;
   const sounding = soundingOf(input, offer);
   const chord = isAbovePedal ? abovePedalPhrase(reading) : `${chordPhrase(reading)}${over}`;
@@ -125,13 +145,18 @@ export function bassSection(input: ExplanationInput, question: Question): Explan
     const sounding = soundingOf(input, offer);
     const named = bassOf(reading);
     const implied = sounding && named !== undefined && !soundsOnBeat(sounding, named);
-    const words = !note
-      ? "the bass is not recorded"
-      : isBassOf(reading, note.name)
-        ? `the bass is ${noteWords(note.name)}, on ${onsetsWords(input, [note.onset])}`
-        : implied
-          ? `the bass is ${noteWords(named)}, the chord's lowest note, which does not sound on the beat and is only implied`
-          : `the bass is ${noteWords(named!)}, the chord member sounding lowest at the beat`;
+    const elsewhere = input.offers[offer]!.bass_elsewhere;
+    const words = elsewhere
+      ? elsewhere.is_to_come
+        ? `the bass is ${noteWords(elsewhere.name)}, the chord's root, which comes in${placeWords(input, elsewhere.onset)}`
+        : `the bass is still the ${noteWords(elsewhere.name)} heard${placeWords(input, elsewhere.onset)}`
+      : !note
+        ? "the bass is not recorded"
+        : isBassOf(reading, note.name)
+          ? `the bass is ${noteWords(note.name)}, on ${onsetsWords(input, [note.onset])}`
+          : implied
+            ? `the bass is ${noteWords(named)}, the chord's lowest note, which does not sound on the beat and is only implied`
+            : `the bass is ${noteWords(named!)}, the chord member sounding lowest at the beat`;
     return because(
       input,
       sentence(`Heard as ${readingName(reading)}, ${words}.`, bass, note ? [note] : []),
@@ -154,13 +179,21 @@ export function changeSection(input: ExplanationInput, question: Question): Expl
   const sentences = question.pair.map((offer) => {
     const { reading, span } = input.offers[offer]!;
     const bass = findingsOf(input, offer, "chord.bass_note", "bass");
-    const note = bass[0]?.finding.found_notes?.[0];
+    const struck = bass[0]?.finding.found_notes?.[0];
+    const elsewhere = input.offers[offer]!.bass_elsewhere;
+    const note = elsewhere ?? struck;
     const bassName = note ? noteWords(pitchName(note.name)) : "";
     const start = span?.[0] ?? moment;
     const isBassLater = note !== undefined && note.onset > start + 1e-6;
-    const [bassAtStart, bassNow] = isBassLater
-      ? ["", `, now with ${bassName} in the bass`]
-      : [bassName ? `, with ${bassName} in the bass,` : "", ""];
+    const isBassToCome = note !== undefined && note.onset > moment + 1e-6;
+    const [bassAtStart, bassNow] = isBassToCome
+      ? ["", `, and its bass, ${bassName}, comes in at ${onsetsWords(input, [note.onset], true)}`]
+      : isBassLater
+        ? [
+            "",
+            elsewhere ? overBassWords(input, offer, struck) : `, now with ${bassName} in the bass`,
+          ]
+        : [bassName ? `, with ${bassName} in the bass,` : "", ""];
     // A bass note that is struck after the chord begins is not named as its bass at the start.
     const bassOfNew = !bassName
       ? ""
@@ -172,7 +205,7 @@ export function changeSection(input: ExplanationInput, question: Question): Expl
         ? `Heard as ${readingName(reading)}, the chord that began at ${onsetsWords(input, [start], true)}${bassAtStart} goes on through ${here}${bassNow}.`
         : `Heard as ${readingName(reading)}, a new chord begins at ${here}${bassOfNew}.`;
     const found = [...bass, ...findingsOf(input, offer, "offer.chord_start")];
-    return because(input, sentence(text, found, note ? [note] : []), "chord.bass_note", "bass");
+    return because(input, sentence(text, found, struck ? [struck] : []), "chord.bass_note", "bass");
   });
   return { title: `Does the chord change at ${here}?`, sentences };
 }

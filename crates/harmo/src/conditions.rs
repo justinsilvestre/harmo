@@ -108,6 +108,7 @@ pub const fn rule_name(basis: Basis) -> &'static str {
         Basis::Decision(65) => {
             "the rule that a seventh chord goes on as a triad once its root or seventh has moved on"
         }
+        Basis::Decision(66) => "the rule that a chord is named in the key to whose dominant it leads",
         Basis::Decision(49) => {
             "the rule that a chord may lack a member where no other accounts for the notes sounding"
         }
@@ -116,6 +117,8 @@ pub const fn rule_name(basis: Basis) -> &'static str {
              tonic opened the music"
         }
         Basis::Decision(52) => "the rule that a broken chord keeps the bass that led it",
+        Basis::Decision(67) => "the rule that the bass of the strongest beat leads a chord",
+        Basis::Decision(68) => "the rule that a six-four may stand for the chord over its root to come",
         Basis::Decision(53) => "the rule that a note of a broken chord makes no inversion",
         Basis::Decision(54) => "the rule that a leading chord is heard above a tonic pedal",
         Basis::Decision(58) => "the rule that notes no chord accounts for end no interpretation",
@@ -613,6 +616,27 @@ pub const LED_BY_BASS: Condition = condition(
     "offer::pool::chord_bass",
 );
 
+/// A reading is offered over the bass that leads its chord, though another member of the chord has been the bass since.
+pub const OVER_LEADING_BASS: Condition = condition(
+    "while a chord lasts it is heard over the bass that leads it, which was struck on a beat, until another of its notes is \
+     struck in the bass on as strong a beat, or lower, or on a beat under a note outside the chord, or its root on any beat \
+     after its fifth or seventh; a note of a quick broken \
+     chord takes the lead only by lying lower, and the fifth under the root only by its beat; a cadential six-four is not \
+     heard over an earlier bass",
+    Basis::Decision(67),
+    Some("KPA pp. 115, 134, 135; ASC p. 356"),
+    "offer::pool::leading_bass",
+);
+
+/// A reading is offered over the root of its chord, which comes into the bass after the chord's six-four.
+pub const ROOT_TO_COME: Condition = condition(
+    "a triad stated over its fifth, other than a cadential six-four, may stand for the triad over its root, where the root comes into the bass before the \
+     music leaves the chord, lower than the fifth or on a beat, and not as a note of a quick broken chord above the fifth",
+    Basis::Decision(68),
+    Some("ASC p. 355"),
+    "offer::pool::leading_bass",
+);
+
 /// A reading is offered above a tonic pedal, none of its chord's notes being the bass.
 pub const TONIC_PEDAL: Condition = condition(
     "a dominant seventh or leading-tone chord that the notes above a bass staying on the tonic state whole, together or one \
@@ -711,6 +735,8 @@ fn of_offered(offered: &Offered) -> Condition {
     match offered {
         Offered::BorneOut { bass: BassHeard::TonicPedal, .. } => TONIC_PEDAL,
         Offered::BorneOut { bass: BassHeard::LedChord, .. } => LED_BY_BASS,
+        Offered::BorneOut { bass: BassHeard::Leading, .. } => OVER_LEADING_BASS,
+        Offered::BorneOut { bass: BassHeard::ToCome, .. } => ROOT_TO_COME,
         Offered::BorneOut { .. } => BORNE_OUT,
         Offered::LeftOpen(_) => LEFT_OPEN,
         Offered::NoneBorneOut => NONE_BORNE_OUT,
@@ -759,6 +785,12 @@ fn of_question(question: Question) -> Condition {
             code,
         ),
         Question::ParallelMode => PARALLEL_MODE,
+        Question::LeadsTo(_) => condition(
+            "a chord that leads to a key's dominant is named in that key once the dominant has shown itself",
+            Basis::Decision(66),
+            Some("ASC pp. 248–249; KPA p. 304"),
+            "offers::order::led_to",
+        ),
         Question::CommonChord => condition(
             "a common chord is named in the new key once that key's sign is heard within the look-ahead",
             Basis::Decision(6),

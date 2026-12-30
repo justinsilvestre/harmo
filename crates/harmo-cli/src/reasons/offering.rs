@@ -15,6 +15,8 @@ use harmo::offers::order::against::Reason;
 use harmo::offers::order::cost::{
     CostsMore, Distance, Item, LeftOver, NOTE, StaysOpen, Stretch, What, margin,
 };
+use harmo::offers::order::led_to::{Place, Shown};
+use harmo::pitch::pitch_class;
 use harmo::rules::chord::condition::stray::{Stray, StrayBy, Unsuggested};
 use harmo::rules::chord::let_go::LetGo;
 use harmo::rules::grounds::HeardNote;
@@ -116,6 +118,25 @@ fn by_bass(bass: BassHeard, notes: &NotesFound, reading: &Label, music: Music) -
                 ),
             )
         }
+        BassHeard::Leading => (
+            "over the bass that leads it",
+            format!(
+                "its chord, {members}, goes on, and the {lowest} struck at {at}, still leads as its bass{}",
+                lowest_now(notes, reading, music)
+            ),
+        ),
+        BassHeard::ToCome => {
+            let fifth = notes.also.iter().next().map_or(String::new(), |note| {
+                format!(", the {} struck at {}", pitch(note.tpc()), music.place(note.slice()))
+            });
+            (
+                "over a root still to come",
+                format!(
+                    "its chord, {members}, sounds over its fifth{fifth}, and its root, {lowest}, comes into the bass at {at} \
+                     before the music leaves the chord"
+                ),
+            )
+        }
         BassHeard::UnderLine => (
             "yes",
             format!(
@@ -130,6 +151,22 @@ fn by_bass(bass: BassHeard, notes: &NotesFound, reading: &Label, music: Music) -
             ),
         ),
     }
+}
+
+/// Says which note is lowest at the moment, where it isn't the bass that leads the chord. One outside the chord is offered beside it only
+/// where it goes on by step to a note of it (`leading_bass`).
+fn lowest_now(notes: &NotesFound, reading: &Label, music: Music) -> String {
+    let lowest =
+        notes.also.iter().next().filter(|note| pitch_class(note.tpc()) != pitch_class(notes.bass.tpc()));
+    lowest.map_or(String::new(), |note| {
+        let (place, name) = (music.place(note.slice()), pitch(note.tpc()));
+        match reading.chord().member_index_enharmonic(note.tpc()) {
+            Some(_) => format!(", though the lowest note at {place} is {name}"),
+            None => format!(
+                ". The lowest note at {place}, {name}, is outside the chord and goes on by step to one of its notes"
+            ),
+        }
+    })
 }
 
 /// Why the other answer to a question that a reading leaves open is offered beside it.
@@ -165,6 +202,54 @@ fn answers(
                  called V or vii°",
                 music.place(at)
             )
+        }
+        Question::LeadsTo(led) => {
+            let key = words::key(led.key);
+            let from = music.place(led.dominant);
+            let heard = match led.struck > led.dominant {
+                true => {
+                    format!("delayed from {from} by a six-four and heard from {}", music.place(led.struck))
+                }
+                false => format!("heard from {from}"),
+            };
+            let arrives = match led.shown {
+                Shown::Tonic(at) => {
+                    format!("The dominant of {key}, {heard}, goes to its tonic at {}", music.place(at))
+                }
+                Shown::Submediant(at) => {
+                    format!(
+                        "The dominant of {key}, {heard}, goes to VI in place of its tonic at {}",
+                        music.place(at)
+                    )
+                }
+                Shown::SixFour(at) => {
+                    format!(
+                        "The dominant of {key}, delayed from {from} by a six-four, arrives at {}",
+                        music.place(at)
+                    )
+                }
+                Shown::Measure(at) => {
+                    format!("The dominant of {key}, {heard}, fills the measure up to {}", music.place(at))
+                }
+                Shown::Rest(at) => {
+                    format!(
+                        "The music comes to rest at {} on the dominant of {key}, {heard}",
+                        music.place(at)
+                    )
+                }
+            };
+            let place = match led.place {
+                Place::Between { before, after } => format!(
+                    "The music is heard in {key} at {} and again at {}, and every chord between can be heard in {key}",
+                    music.place(before),
+                    music.place(after)
+                ),
+                Place::JustBefore { after } => format!(
+                    "The music is heard in {key} from {}, and this is the chord just before",
+                    music.place(after)
+                ),
+            };
+            format!("it is the chord of {other}. {arrives}. {place}. So the chord may be named in {key} too")
         }
         Question::ParallelMode => format!("it is the chord of {other}, named in the parallel key"),
         Question::CommonChord => {

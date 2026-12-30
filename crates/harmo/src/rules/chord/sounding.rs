@@ -18,9 +18,11 @@ pub fn holds_every_note(notes: &[SliceNote], chord: Chord) -> bool {
 /// Reports whether the notes sounding state the chord: all are members of it, and its root, third and any seventh are
 /// among them.
 pub fn state(notes: &[SliceNote], chord: Chord) -> bool {
-    let members = members_sounding(notes, chord);
-    holds_every_note(notes, chord)
-        && (0..chord.members().count()).all(|member| member == FIFTH || members.contains(&member))
+    // The places of the members sounding, as a bit set, or none where a note is no member.
+    let place = |note: &SliceNote| chord.member_index_enharmonic(note.tpc);
+    let members = notes.iter().try_fold(0u8, |set, note| place(note).map(|member| set | 1 << member));
+    let is_heard = |member: usize| member == FIFTH || members.is_some_and(|set| set >> member & 1 == 1);
+    members.is_some() && (0..chord.members().count()).all(is_heard)
 }
 
 /// Reports whether three or more pitches sound that together state a chord, whichever it is.
