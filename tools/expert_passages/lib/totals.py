@@ -125,6 +125,11 @@ def _without_rare(found, passages, fewest):
         "also accepted": [p for p in passages if _entries(_counted(p), "others")],
         "decorating chord": [p for p in passages if any(moment["decorates"] for moment in _counted(p))],
         "beneath": [p for p in passages if any(moment["decorates"] for moment in _counted(p))],
+        "key beneath": [
+            p
+            for p in passages
+            if any(m["key_beneath"]["verdict"] != keys_beneath.SILENT for m in _counted(p))
+        ],
         "argued against": [p for p in passages if _entries(_counted(p), "argued")],
         "no name, by notes": [
             p for p in passages if any("by notes" in m["end"]["author"] for m in _counted(p))

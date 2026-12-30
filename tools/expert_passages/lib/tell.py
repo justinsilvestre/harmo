@@ -128,6 +128,8 @@ def _beneath(found):
 
 
 def _key_beneath(found):
+    if not all(found["key beneath"].values()):
+        return []
     lines = ["The home key that goes on beneath, which harmo says beside its readings"]
     for name, counts in found["key beneath"].items():
         said = ", ".join(f"{verdict} {counts[verdict]}" for verdict in keys_beneath.VERDICTS)
