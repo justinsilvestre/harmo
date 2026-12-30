@@ -115,14 +115,17 @@ impl<'a, R: Fn(usize) -> Option<&'a Ranked>> Music<'a, R> {
     }
 
     /// Whether the chord may be heard as one that the key has in this way. Where the key wasn't heard before the chord, a borrowed chord
-    /// that is heard first in the parallel key tells of that one, and an applied chord makes its goal heard and not yet the key around
-    /// it.
+    /// that is heard first in the parallel key tells of that one, and an applied chord whose goal is heard first as a tonic belongs to
+    /// the goal's key.
     fn is_heard_so(&self, ranked: &Ranked, has: Has, led: &LedTo) -> bool {
-        let Place::JustBefore { .. } = led.place else { return true };
+        let Place::JustBefore { after } = led.place else { return true };
         match has {
             Has::Own | Has::Chromatic => true,
             Has::Borrowed => !ranked.first_labels().any(|label| label.key.tonic == led.key.tonic),
-            Has::OfDominant => false,
+            Has::OfDominant => {
+                after == led.dominant
+                    && (self.rank)(after).is_some_and(|goal| !goal.first_labels().any(is_tonic))
+            }
         }
     }
 
@@ -372,7 +375,7 @@ mod tests {
     const E_MAJOR: (&str, Mode) = ("E", Mode::Major);
 
     fn notes(label: &Label) -> Vec<&'static str> {
-        const NAMES: [&str; 12] = ["F", "C", "G", "D", "A", "E", "B", "F#", "C#", "G#", "D#", "Bb"];
+        const NAMES: [&str; 13] = ["F", "C", "G", "D", "A", "E", "B", "F#", "C#", "G#", "D#", "A#", "Bb"];
         let name =
             |note: Tpc| *NAMES.iter().find(|name| tpc_from_name(name) == Some(note)).expect("a note named");
         label.chord().members().map(name).collect()
@@ -462,6 +465,19 @@ mod tests {
         let c_major = reading(C, None, ("C", Quality::Major));
         let music = [vec![c_major], vec![f_major()], vec![six_four], vec![dominant]];
         assert_eq!(names(&music, 1), [("bII in e".to_string(), Place::JustBefore { after: 2 })]);
+    }
+
+    #[test]
+    fn an_applied_chord_opens_a_key_unless_its_goal_is_heard_as_a_tonic() {
+        let c_major = reading(C, None, ("C", Quality::Major));
+        let f_sharp = reading(("B", Mode::Minor), None, ("F#", Quality::Major));
+        let just_before = [("V/V in e".to_string(), Place::JustBefore { after: 2 })];
+        assert_eq!(names(&after(c_major, &[f_sharp], close_in_e()), 1), just_before);
+        let b_major = reading(("B", Mode::Major), None, ("B", Quality::Major));
+        let close = [vec![b_major], vec![reading(E, None, ("B", Quality::DominantSeventh))]];
+        let mut music = after(c_major, &[f_sharp], close);
+        music.push(vec![reading(E, None, ("E", Quality::Minor))]);
+        assert_eq!(names(&music, 1), []);
     }
 
     #[test]
