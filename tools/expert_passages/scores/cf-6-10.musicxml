@@ -1113,6 +1113,9 @@
         <duration>15120</duration>
         <type>quarter</type>
         <dot />
+        <notations>
+          <fermata />
+        </notations>
       </note>
       <note>
         <pitch>
@@ -2397,6 +2400,9 @@
         <duration>15120</duration>
         <type>quarter</type>
         <dot />
+        <notations>
+          <fermata />
+        </notations>
       </note>
       <note>
         <rest />

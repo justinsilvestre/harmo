@@ -411,6 +411,9 @@
         </pitch>
         <duration>10080</duration>
         <type>quarter</type>
+        <notations>
+          <fermata />
+        </notations>
       </note>
       <note>
         <rest />
@@ -827,6 +830,9 @@
         </pitch>
         <duration>10080</duration>
         <type>quarter</type>
+        <notations>
+          <fermata />
+        </notations>
       </note>
       <note>
         <rest />
@@ -897,6 +903,9 @@
         </pitch>
         <duration>20160</duration>
         <type>half</type>
+        <notations>
+          <fermata />
+        </notations>
       </note>
       <note>
         <rest />
