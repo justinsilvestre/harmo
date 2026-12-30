@@ -1,5 +1,7 @@
 //! Tests of `harmo::readers::beneath`, on chords written out as they follow one another in C major or C minor.
 
+mod longer_span;
+
 use harmo::pitch::tpc_from_name;
 use harmo::readers::beneath::{ChordHeard, How, decorations};
 use harmo::theory::chord::{Chord, Quality};
@@ -34,6 +36,11 @@ fn found(chords: &[ChordHeard]) -> Vec<(usize, usize, How)> {
     decorations(chords).iter().map(|found| (found.chord, found.main, found.how)).collect()
 }
 
+/// Returns what `found` does, but for the chords that have work of their own from one chord to the next.
+fn found_only_to_decorate(chords: &[ChordHeard]) -> Vec<(usize, usize, How)> {
+    found(chords).into_iter().filter(|found| found.2 != How::BetweenStatements).collect()
+}
+
 #[test]
 fn a_chord_whose_bass_steps_from_the_tonic_to_its_sixth_chord_passes_within_the_tonic() {
     let passing = ("B", Quality::Diminished, "D", 1.0, 2);
@@ -49,7 +56,7 @@ fn a_six_four_over_the_held_root_of_the_tonic_decorates_the_tonic() {
 
 #[test]
 fn a_dominant_in_root_position_between_two_tonics_has_work_of_its_own() {
-    assert_eq!(found(&line(&[TONIC, ("G", Quality::Major, "G", 1.0, 2), TONIC])), []);
+    assert_eq!(found_only_to_decorate(&line(&[TONIC, ("G", Quality::Major, "G", 1.0, 2), TONIC])), []);
 }
 
 /// The tonic, an inverted dominant on the beat given and over the bass given, and the tonic again.
@@ -91,7 +98,7 @@ fn a_six_four_that_the_bass_steps_through_passes_within_the_chord_around_it_and_
 #[test]
 fn a_chord_longer_and_stronger_than_the_one_before_it_has_work_of_its_own() {
     let supertonic = ("D", Quality::Minor, "D", 4.0, 4);
-    assert_eq!(found(&line(&[("C", Quality::Major, "C", 1.0, 2), supertonic, TONIC])), []);
+    assert_eq!(found_only_to_decorate(&line(&[("C", Quality::Major, "C", 1.0, 2), supertonic, TONIC])), []);
 }
 
 #[test]
@@ -149,7 +156,7 @@ fn an_applied_dominant_in_root_position_has_work_of_its_own() {
     let applied = ("D", Quality::DominantSeventh, "D", 1.0, 2);
     let mut chords = line(&[DOMINANT, applied, DOMINANT]);
     chords[1].label = labelled(applied, Some("G"));
-    assert_eq!(found(&chords), []);
+    assert_eq!(found_only_to_decorate(&chords), []);
 }
 
 #[test]
@@ -169,7 +176,7 @@ fn a_dominant_that_moves_from_root_position_to_an_inversion_has_work_of_its_own(
         ("G", Quality::Major, "B", 1.0, 3),
         TONIC,
     ]);
-    assert_eq!(found(&chords), []);
+    assert_eq!(found_only_to_decorate(&chords), []);
 }
 
 #[test]
@@ -237,7 +244,7 @@ fn a_submediant_that_takes_the_place_of_the_tonic_after_a_dominant_seventh_has_w
 #[test]
 fn a_subdominant_that_steps_to_a_dominant_in_root_position_has_work_of_its_own() {
     let first = ("G", Quality::Major, "G", 2.0, 4);
-    assert_eq!(found(&line(&[first, ("F", Quality::Major, "F", 1.0, 2), DOMINANT])), []);
+    assert_eq!(found_only_to_decorate(&line(&[first, ("F", Quality::Major, "F", 1.0, 2), DOMINANT])), []);
 }
 
 #[test]
@@ -274,7 +281,7 @@ fn a_row_of_sixth_chords_that_turns_back_joins_nothing() {
     let sixth = |root, quality, bass| (root, quality, bass, 1.0, 2);
     let (fourth, third) = (sixth("F", Quality::Major, "A"), sixth("E", Quality::Minor, "G"));
     let chords = line(&[TONIC, fourth, third, fourth, ("C", Quality::Major, "E", 2.0, 4)]);
-    assert!(found(&chords).iter().all(|&(_, main, _)| main != 0));
+    assert!(found_only_to_decorate(&chords).iter().all(|&(_, main, _)| main != 0));
 }
 
 #[test]

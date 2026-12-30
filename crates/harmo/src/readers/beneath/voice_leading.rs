@@ -90,10 +90,8 @@ pub fn prepares_dominant(chord: &Label, next: &Label) -> bool {
 /// chord applied to the same; an augmented sixth to the dominant. A six-four that delays the dominant counts as one.
 pub fn goes_to_its_goal(chord: &Label, next: &Label) -> bool {
     let reaches_dominant = is_dominant(next) || is_tonic_six_four(next);
-    let is_augmented_sixth =
-        matches!(chord.quality, Quality::ItalianSixth | Quality::FrenchSixth | Quality::GermanSixth);
     match chord.tonicized {
-        _ if is_augmented_sixth => reaches_dominant,
+        _ if is_augmented_sixth(chord) => reaches_dominant,
         Some(goal) => {
             goal.tonic == next.root
                 || next.tonicized == Some(goal)
@@ -101,6 +99,19 @@ pub fn goes_to_its_goal(chord: &Label, next: &Label) -> bool {
         }
         None => false,
     }
+}
+
+pub fn is_augmented_sixth(label: &Label) -> bool {
+    matches!(label.quality, Quality::ItalianSixth | Quality::FrenchSixth | Quality::GermanSixth)
+}
+
+pub fn is_applied_to(label: &Label, root: i32) -> bool {
+    label.tonicized.is_some_and(|goal| goal.tonic == root)
+}
+
+/// Whether a chord is one of the two that most often prepare the dominant, on the second and on the fourth degree.
+pub fn is_predominant(label: &Label) -> bool {
+    label.tonicized.is_none() && matches!(label.root - label.key.tonic, -1 | 2)
 }
 
 /// Whether the root of a chord falls a fifth to the next one's, as a predominant's does to the dominant and a dominant's to

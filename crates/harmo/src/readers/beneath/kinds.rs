@@ -1,6 +1,6 @@
 //! The kinds of decorating chord, each decided by a function that says what it found.
 
-use super::groups::{Group, follows};
+use super::groups::Group;
 use super::rules::{
     BETWEEN_STATEMENTS, FIFTH_TO_SIXTH, HELD_BASS, OWN_WORK, ROW_OF_SIXTH_CHORDS, SIX_FOUR_DELAYS,
     TONIC_IN_DOMINANT,
@@ -10,49 +10,13 @@ use super::voice_leading::{
     is_part_of, is_same_bass, is_same_chord, is_same_root, is_strong_dominant, is_tonic, is_tonic_six_four,
     is_unstable, moves_by_step, prepares_dominant, resolves,
 };
-use super::{Decoration, How, Music};
+use super::{Decoration, How, LONGEST_BETWEEN, Music, named};
 use crate::readers::Finding;
 use crate::theory::chord::Quality;
 use crate::theory::label::Label;
 
-/// How many quarter notes the chords between two statements may last, two bars of common time: as long as the listener waits
-/// before a reading counts as settled.
-const LONGEST_BETWEEN: f64 = 8.0;
 /// How many chords make a row.
 const ROW: usize = 3;
-
-impl Music<'_> {
-    fn label(&self, chord: usize) -> &Label {
-        &self.chords[chord].label
-    }
-
-    fn named(&self, chord: usize) -> String {
-        named(self.label(chord))
-    }
-
-    fn is_ending(&self, group: &Group) -> bool {
-        self.chords[group.first..=group.last].iter().any(|chord| chord.is_ending)
-    }
-
-    fn is_unbroken(&self, from: usize, to: usize) -> bool {
-        self.chords[from..=to].windows(2).all(|pair| follows(&pair[0], &pair[1]))
-    }
-
-    fn decorate(
-        &self,
-        group: &Group,
-        (main, known_by): (usize, usize),
-        how: How,
-        found: &[Finding],
-    ) -> Vec<Decoration> {
-        let one = |chord| Decoration { chord, main, how, resolves: false, known_by, found: found.to_vec() };
-        group.members().map(one).collect()
-    }
-}
-
-fn named(label: &Label) -> String {
-    format!("{} in {}", label.figure(), label.key.name())
-}
 
 /// The tonic six-four that delays the dominant over the same bass, and a chord put between the two
 /// (`rules::SIX_FOUR_DELAYS`).
@@ -124,11 +88,10 @@ pub(super) fn between_statements(music: &Music, main: usize) -> Vec<Decoration> 
     let (from, to) = (&music.groups[main], &music.groups[back]);
     let between = &music.groups[main + 1..back];
     let (first, last) = (&between[0], &between[between.len() - 1]);
-    let lasts = music.chords[to.first].start - music.chords[first.first].start;
+    let lasts = music.time_between(first.first, to.first);
     let is_unstable = |chord| is_unstable(music.label(chord));
     let states_nothing = is_unstable(to.first) || from.members().all(is_unstable);
-    // A chord that ends a phrase is a goal, unless the chord around it was the goal already.
-    let is_goal = between.iter().any(|group| music.is_ending(group)) && !music.is_ending(from);
+    let is_goal = music.closes_between(from, &Group::of(music.chords, first.first, last.last));
     if lasts > LONGEST_BETWEEN || states_nothing || is_goal || !music.is_unbroken(from.last, to.first) {
         return vec![];
     }
