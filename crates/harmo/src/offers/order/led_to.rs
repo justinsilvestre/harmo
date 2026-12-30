@@ -36,6 +36,8 @@ pub struct LedTo {
     pub key: Key,
     /// The slice at which the dominant begins, or a six-four that delays it.
     pub dominant: usize,
+    /// The slice at which the dominant itself begins, after any such six-four.
+    pub struck: usize,
     pub shown: Shown,
     pub place: Place,
 }
@@ -114,7 +116,12 @@ where
             }
             for key in self.shows(last, tonic, shown) {
                 let Some((dominant, place)) = self.leads(now, key, last) else { continue };
-                let led = LedTo { key, dominant, shown, place };
+                let is_struck = |&at: &usize| {
+                    let is_dominant = |label: &Label| is_dominant_of(label.chord(), key);
+                    (self.rank)(at).is_some_and(|ranked| ranked.as_heard().any(is_dominant))
+                };
+                let struck = (dominant..=last).find(is_struck).unwrap_or(last);
+                let led = LedTo { key, dominant, struck, shown, place };
                 for heard in ranked.as_heard() {
                     let has = has(heard.chord(), key).filter(|&(has, _)| self.is_heard_so(ranked, has, &led));
                     let Some((_, function)) = has else { continue };
@@ -464,6 +471,11 @@ mod tests {
     /// The names that the chords of the slice `now` are given, where each slice has the readings given, the first ranked first and
     /// each in root position.
     fn names(readings: &[Vec<Label>], now: usize) -> Vec<(String, Place)> {
+        found(readings, now).into_iter().map(|(name, led)| (name, led.place)).collect()
+    }
+
+    /// Those names, each with what shows it.
+    fn found(readings: &[Vec<Label>], now: usize) -> Vec<(String, LedTo)> {
         let sounding: Vec<Vec<&str>> = readings.iter().map(|labels| notes(&labels[0])).collect();
         let slices = beats(&sounding.iter().map(Vec::as_slice).collect::<Vec<_>>());
         let basses: Vec<Option<Tpc>> = readings.iter().map(|labels| Some(labels[0].bass())).collect();
@@ -479,7 +491,7 @@ mod tests {
             known: |at| Some(rank(at)),
         };
         let told = |(name, _, led): (Label, Label, LedTo)| {
-            (format!("{} in {}", name.figure(), name.key.name()), led.place)
+            (format!("{} in {}", name.figure(), name.key.name()), led)
         };
         music.names(now).into_iter().map(told).collect()
     }
@@ -549,8 +561,13 @@ mod tests {
         let six_four = Label::new(e_minor.key, None, e_minor.chord(), fifth);
         let dominant = reading(E, None, ("B", Quality::DominantSeventh));
         let c_major = reading(C, None, ("C", Quality::Major));
+        let e_minor = reading(E, None, ("E", Quality::Minor));
         let music = [vec![c_major], vec![f_major()], vec![six_four], vec![dominant]];
-        assert_eq!(names(&music, 1), [("bII in e".to_string(), Place::JustBefore { after: 2 })]);
+        for music in [music.to_vec(), [&music[..], &[vec![e_minor]]].concat()] {
+            let [(name, led)] = &found(&music, 1)[..] else { panic!("one name") };
+            assert_eq!((name.as_str(), led.place), ("bII in e", Place::JustBefore { after: 2 }));
+            assert_eq!((led.dominant, led.struck), (2, 3), "the six-four delays the dominant");
+        }
     }
 
     #[test]

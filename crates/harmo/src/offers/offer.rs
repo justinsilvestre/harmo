@@ -53,6 +53,6 @@ pub const OFFER_RULES: &[OfferRule] = &[
             Citation { source: KOSTKA_PAYNE_ALMEN_2023, locator: "pp. 147, 256, 286, 304" },
             Citation { source: CAPLIN_2024, locator: "p. 102" },
         ],
-        provenance: "docs/design/listener-state.md, decision 68",
+        provenance: "docs/design/listener-state.md, decision 66",
     },
 ];

@@ -170,16 +170,19 @@ fn answers(
         Question::LeadsTo(led) => {
             let key = words::key(led.key);
             let from = music.place(led.dominant);
+            let heard = match led.struck > led.dominant {
+                true => {
+                    format!("delayed from {from} by a six-four and heard from {}", music.place(led.struck))
+                }
+                false => format!("heard from {from}"),
+            };
             let arrives = match led.shown {
                 Shown::Tonic(at) => {
-                    format!(
-                        "The dominant of {key}, heard from {from}, goes to its tonic at {}",
-                        music.place(at)
-                    )
+                    format!("The dominant of {key}, {heard}, goes to its tonic at {}", music.place(at))
                 }
                 Shown::Submediant(at) => {
                     format!(
-                        "The dominant of {key}, heard from {from}, goes to VI in place of its tonic at {}",
+                        "The dominant of {key}, {heard}, goes to VI in place of its tonic at {}",
                         music.place(at)
                     )
                 }
@@ -190,21 +193,18 @@ fn answers(
                     )
                 }
                 Shown::Measure(at) => {
-                    format!(
-                        "The dominant of {key}, heard from {from}, fills the measure up to {}",
-                        music.place(at)
-                    )
+                    format!("The dominant of {key}, {heard}, fills the measure up to {}", music.place(at))
                 }
                 Shown::Rest(at) => {
                     format!(
-                        "The music comes to rest at {} on the dominant of {key}, heard from {from}",
+                        "The music comes to rest at {} on the dominant of {key}, {heard}",
                         music.place(at)
                     )
                 }
             };
             let place = match led.place {
                 Place::Between { before, after } => format!(
-                    "The music is heard in {key} at {} and again at {}, and {key} has every chord between",
+                    "The music is heard in {key} at {} and again at {}, and every chord between can be heard in {key}",
                     music.place(before),
                     music.place(after)
                 ),
