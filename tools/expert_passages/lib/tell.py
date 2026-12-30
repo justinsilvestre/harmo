@@ -112,10 +112,14 @@ def _beneath(found):
         "The chord that goes on beneath, which harmo says beside its readings",
         f"  at the {counts['all']} moments where the author hears the chord as decorating another, harmo says it",
         f"    as the author {_share(counts, AS_AUTHOR)}, of another chord {_share(counts, ANOTHER)}, not at all {_share(counts, SILENT)}",
-        f"  at the {counts['others']} other moments with a chord, harmo says it at {counts['others said to decorate']},"
-        f" at {counts['others demoted']} of them of the chord the author names",
-        f"  with it, harmo comes to the author at {counts['moments reached with it']} of {moments} moments and all through "
-        f"{counts['passages reached with it']} of {passages} passages",
+        (
+            f"  at the {counts['others']} other moments with a chord, harmo says it at {counts['others said to decorate']},"
+            f" at {counts['others demoted']} of them of the chord the author names"
+        ),
+        (
+            f"  with it, harmo comes to the author at {counts['moments reached with it']} of {moments} moments and all through "
+            f"{counts['passages reached with it']} of {passages} passages"
+        ),
         "",
     ]
 
