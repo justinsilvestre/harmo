@@ -1,6 +1,7 @@
 //! A minimal MusicXML (partwise) reader that extracts sounding notes and measures.
 
 use super::endings::later_endings;
+use super::grace::{GraceGroup, add_grace_basses};
 use super::model::{KeySignature, Measure, Note, Offset, Score};
 use super::numbering::restore_stray_numbers;
 use crate::pitch::{Tpc, tpc_from_step};
@@ -86,7 +87,10 @@ pub fn parse_musicxml(text: &str) -> Result<Score, String> {
     let mut measures = merge_measures(&readings);
     restore_stray_numbers(&mut measures);
     let key_signatures = realign_key_signatures(&readings[0], &measures);
-    let notes: Vec<Note> = readings.into_iter().flat_map(|r| realign_notes(r, &measures)).collect();
+    let last_part: Vec<GraceGroup> = readings.last().map_or(Vec::new(), |part| part.lowest_graces());
+    let before_last: usize = readings.iter().rev().skip(1).map(|part| part.notes.len()).sum();
+    let mut notes: Vec<Note> = readings.into_iter().flat_map(|r| realign_notes(r, &measures)).collect();
+    add_grace_basses(&mut notes, before_last, &last_part);
     let fermata_ends = fermata_ends(&notes);
     let later_endings = later_endings(parts[0], &measures);
     Ok(Score { notes, measures, fermata_ends, key_signatures, later_endings })
@@ -108,6 +112,20 @@ struct PartReading {
     measures: Vec<Measure>,
     /// Each key signature with the index of the measure in which it appears.
     key_signatures: Vec<(usize, KeySignature)>,
+    /// The groups of grace notes, each with its staff.
+    graces: Vec<(u16, GraceGroup)>,
+    staves: u16,
+}
+
+impl PartReading {
+    /// Returns the groups of grace notes on the part's lowest staff.
+    fn lowest_graces(&self) -> Vec<GraceGroup> {
+        self.graces
+            .iter()
+            .filter(|(staff, _)| *staff == self.staves)
+            .map(|(_, group)| group.clone())
+            .collect()
+    }
 }
 
 /// Moves a part's notes onto the merged measure grid, in case the part's measures were shorter.
@@ -158,6 +176,10 @@ struct PartState {
     key_signatures: Vec<(usize, KeySignature)>,
     measure_index: usize,
     open_ties: HashMap<i32, usize>,
+    /// The grace notes read in each voice of the measure since its last other note.
+    open_graces: HashMap<u16, Vec<(Tpc, i32)>>,
+    graces: Vec<(u16, GraceGroup)>,
+    staves: u16,
 }
 
 fn read_part(part: Node, index: u16) -> PartReading {
@@ -174,6 +196,9 @@ fn read_part(part: Node, index: u16) -> PartReading {
         key_signatures: Vec::new(),
         measure_index: 0,
         open_ties: HashMap::new(),
+        open_graces: HashMap::new(),
+        graces: Vec::new(),
+        staves: 1,
     };
     let mut measures = Vec::new();
     for (index, measure) in part.children().filter(|n| n.has_tag_name("measure")).enumerate() {
@@ -185,12 +210,15 @@ fn read_part(part: Node, index: u16) -> PartReading {
         notes_measures: state.notes_measures,
         measures,
         key_signatures: state.key_signatures,
+        graces: state.graces,
+        staves: state.staves,
     }
 }
 
 fn read_measure(measure: Node, state: &mut PartState) -> Measure {
     let start = state.position;
     let mut reached = start;
+    state.open_graces.clear();
     for child in measure.children().filter(Node::is_element) {
         match child.tag_name().name() {
             "attributes" => read_attributes(child, state),
@@ -261,7 +289,15 @@ fn key_signature(key: Node, state: &PartState) -> Option<KeySignature> {
 }
 
 fn read_note(note: Node, state: &mut PartState) {
-    if child(note, "grace").is_some() || child(note, "cue").is_some() {
+    if child(note, "cue").is_some() {
+        return;
+    }
+    let pitch = child(note, "pitch").and_then(|p| sounding_pitch(p, state.transposition));
+    let voice = child_number(note, "voice").map_or(1, |v| v as u16);
+    let staff = child_number(note, "staff").map_or(1, |s| s as u16);
+    state.staves = state.staves.max(staff);
+    if child(note, "grace").is_some() {
+        state.open_graces.entry(voice).or_default().extend(pitch);
         return;
     }
     let duration = duration_of(note, state);
@@ -271,13 +307,16 @@ fn read_note(note: Node, state: &mut PartState) {
         state.last_onset = onset;
         state.position += duration;
     }
-    if let Some((tpc, midi)) = child(note, "pitch").and_then(|p| sounding_pitch(p, state.transposition)) {
+    let graces = if is_chord_member { None } else { state.open_graces.remove(&voice) };
+    if let Some((tpc, midi)) = pitch {
         let ties_back = note.children().any(|n| n.has_tag_name("tie") && n.attribute("type") == Some("stop"));
         let has_fermata = note.descendants().any(|n| n.has_tag_name("fermata"));
-        let voice = child_number(note, "voice").map_or(1, |v| v as u16);
         let part = state.part;
         let note =
             Note { onset, duration, tpc, midi, part, voice, tied_from_previous: ties_back, has_fermata };
+        if let Some(pitches) = graces.filter(|_| !ties_back) {
+            state.graces.push((staff, GraceGroup { main: state.notes.len(), pitches }));
+        }
         add_note(state, note);
     }
 }
