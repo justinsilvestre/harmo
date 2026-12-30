@@ -1,5 +1,6 @@
 //! The home key that goes on beneath a key visited: the music leaves a key for one or more of its degrees and comes back,
-//! or opens on another degree before its key is settled.
+//! or opens on another degree before its key is settled. The key on whose tonic the music opened is known as the main key when
+//! it closes, even after other keys have settled.
 //!
 //! This reads the chords ranked first as they follow one another and adds nothing to any score. It looks back over a stretch
 //! once a later chord shows what the stretch was, and from nothing later than that chord.
@@ -7,7 +8,9 @@
 mod closes;
 mod findings;
 mod listener;
+mod main_key;
 pub mod rules;
+mod stretch;
 
 use crate::readers::Finding;
 use crate::readers::tonicization::{Notation, Tonicization};
@@ -25,6 +28,8 @@ pub enum ShownBy {
     Return,
     /// The music opens in the key visited, and the home key is the first to be settled.
     Settling,
+    /// The key on whose tonic the music opened closes, whatever keys were settled meanwhile.
+    MainKey,
 }
 
 /// A stretch of chords in one key, heard within a home key that goes on beneath it.
@@ -62,8 +67,8 @@ impl Visit {
     }
 }
 
-/// Returns the stretches heard within a home key, in time order, each once. Where two chords show it in turn, the first is
-/// kept, since a listener has said it by then.
+/// Returns the stretches heard within a home key, in time order. A stretch can be heard within two, the one around it and the
+/// main key; within each it is told once, from the first chord that shows it.
 pub fn visits(chords: &[Label]) -> Vec<Visit> {
     let Some(first) = chords.first() else { return vec![] };
     let mut visits = Listener::opening(chords, first).listen();

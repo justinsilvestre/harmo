@@ -108,9 +108,10 @@ pub struct MomentOutput {
     /// The chord that goes on beneath the reading ranked first there, by its place in the list `beneath`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub beneath: Option<usize>,
-    /// The home key that goes on beneath the key of the reading ranked first there, by its place in the list `keys_beneath`.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub key_beneath: Option<usize>,
+    /// The home keys that go on beneath the key of the reading ranked first there, the one around it and the main key, by their
+    /// places in the list `keys_beneath`.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub keys_beneath: Vec<usize>,
     /// How many more readings were considered there and stopped at the moment itself, before any interpretation held them.
     pub others: usize,
 }
@@ -237,7 +238,8 @@ impl<'a> Tables<'a> {
         let others = rows.len() - shown.len() + heard.decisions(heard.now()).unentered.len();
         let experts = known.experts.iter().map(|label| self.reading(label)).collect();
         let beneath = self.output.beneath.iter().position(|found| found.covers(heard.now()));
-        let key_beneath = self.output.keys_beneath.iter().position(|found| found.covers(heard.now()));
+        let within = |&place: &usize| self.output.keys_beneath[place].covers(heard.now());
+        let keys_beneath = (0..self.output.keys_beneath.len()).filter(within).collect();
         let (slice, until, given) = (heard.now(), heard.last(), heard.given_through());
         self.output.moments.push(MomentOutput {
             slice,
@@ -246,7 +248,7 @@ impl<'a> Tables<'a> {
             rows: shown,
             experts,
             beneath,
-            key_beneath,
+            keys_beneath,
             others,
         });
     }

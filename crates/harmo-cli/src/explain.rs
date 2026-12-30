@@ -148,7 +148,7 @@ pub fn run(args: &Args) -> Result<(), String> {
     Ok(())
 }
 
-/// Says which chord goes on beneath the one ranked first at the moment, where that one only decorates it, and which home key
+/// Says which chord goes on beneath the one ranked first at the moment, where that one only decorates it, and which home keys
 /// beneath the key visited.
 fn print_beneath((score, search): (&harmo::score::model::Score, &ScoreSearch), at: usize, offer_lag: f64) {
     let config = OfferConfig { offer_lag, ..search.config.offers.clone() };
@@ -160,7 +160,7 @@ fn print_beneath((score, search): (&harmo::score::model::Score, &ScoreSearch), a
         println!();
     }
     let keys = keys_beneath_of(score, (&search.analysis, &search.slices), &config);
-    if let Some(found) = keys.iter().find(|found| found.covers(at)) {
+    for found in keys.iter().filter(|found| found.covers(at)) {
         println!("THE KEY BENEATH");
         crate::beneath::key_lines(found, at, music).iter().for_each(|line| println!("{line}"));
         println!();

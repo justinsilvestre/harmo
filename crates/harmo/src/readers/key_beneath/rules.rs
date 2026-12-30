@@ -85,6 +85,32 @@ pub const OPENS_AWAY_FROM_HOME: ReaderRule = ReaderRule {
     ],
 };
 
+pub const MAIN_KEY_CLOSES: ReaderRule = ReaderRule {
+    id: "key_beneath.main_key_closes",
+    summary: "The key on whose tonic triad the music opens is the main key once a root-position V or V7 and tonic close it, even \
+              where that first chord was read in another key and even where other keys settled first. The stretches since it \
+              last closed are then heard within it, each as a degree of it, whatever key came right before. A first chord that \
+              is a dominant and goes to the tonic of its key is no opening tonic, nor is an inverted triad read as another degree.",
+    citations: &[
+        Citation {
+            source: CAPLIN_2024,
+            locator: "p. 7 (with few exceptions a tonal work starts with the tonic of the home key)",
+        },
+        Citation {
+            source: ALDWELL_SCHACHTER_CADWALLADER_2019,
+            locator: "p. 119 (the opening tonic establishes the tonality and is the point of departure)",
+        },
+        Citation {
+            source: BURSTEIN_STRAUS_2016,
+            locator: "p. 387 (each key to which the music modulates is labeled by its relation to the main key, even if another key comes right before it)",
+        },
+        Citation {
+            source: ALDWELL_SCHACHTER_CADWALLADER_2019,
+            locator: "p. 246 (even firmly established key areas function as offshoots of the main key)",
+        },
+    ],
+};
+
 /// The reader's rules, in the order the rule catalog lists them.
 pub const KEY_BENEATH_RULES: &[ReaderRule] =
-    &[HOME_COMES_BACK, OWN_DOMINANT, ANOTHER_KEY_SETTLES, OPENS_AWAY_FROM_HOME];
+    &[HOME_COMES_BACK, OWN_DOMINANT, ANOTHER_KEY_SETTLES, OPENS_AWAY_FROM_HOME, MAIN_KEY_CLOSES];

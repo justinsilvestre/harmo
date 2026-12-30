@@ -118,7 +118,9 @@ fn from_home(visit: &Visit, heading: &Heading) -> ChordFromHome {
 
 fn sentence(visit: &Visit) -> String {
     let (key, home, degree) = (visit.key.in_words(), visit.home.in_words(), visit.degree());
-    format!(
-        "The music is in {key} here, within {home}, which goes on beneath it: {key} is the key of its {degree}."
-    )
+    let relation = match visit.shown_by {
+        ShownBy::MainKey => format!("The main key is {home}, in which the music opened"),
+        _ => format!("It is within {home}, which goes on beneath it"),
+    };
+    format!("The music is in {key} here. {relation}: {key} is the key of its {degree}.")
 }

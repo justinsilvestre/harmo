@@ -314,7 +314,7 @@ fn keys_beneath(run: &Context, heard: &mut Heard) {
             &found.chords,
             &found.trace,
         );
-        let kind = slice_kind("key beneath", found.slices.0);
+        let kind = slice_kind(&format!("key beneath in {}", found.home), found.slices.0);
         heard.insert((found.beam_slice, kind), format!("{told:?}"));
     }
 }

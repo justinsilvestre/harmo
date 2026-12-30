@@ -1,6 +1,6 @@
 //! What the reader's rules found, in words.
 
-use super::rules::{HOME_COMES_BACK, OPENS_AWAY_FROM_HOME, OWN_DOMINANT};
+use super::rules::{HOME_COMES_BACK, MAIN_KEY_CLOSES, OPENS_AWAY_FROM_HOME, OWN_DOMINANT};
 use super::{ShownBy, Visit};
 use crate::readers::Finding;
 use crate::theory::label::Label;
@@ -22,6 +22,13 @@ pub fn found(visit: &Visit, in_a_row: usize) -> Finding {
         ShownBy::Return => Finding::new(
             HOME_COMES_BACK.id,
             format!("{home} was heard before and comes back; {key} is the key of its {degree}{row}"),
+        ),
+        ShownBy::MainKey => Finding::new(
+            MAIN_KEY_CLOSES.id,
+            format!(
+                "the music opened on the tonic of {home}, and its dominant and tonic, both in root position, close \
+                 that key after other keys; {key} is the key of its {degree}"
+            ),
         ),
         ShownBy::Settling => Finding::new(
             OPENS_AWAY_FROM_HOME.id,

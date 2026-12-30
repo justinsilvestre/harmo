@@ -12,7 +12,8 @@ def statement(from_home, home="D", key="f#"):
 
 
 def verdict(name, *statements, asks="reading"):
-    return judge_key_beneath(moment(name, asks), statements)["verdict"]
+    told = [([said] if said else [], length) for said, length in statements]
+    return judge_key_beneath(moment(name, asks), told)["verdict"]
 
 
 class KeysBeneath(unittest.TestCase):
@@ -36,6 +37,10 @@ class KeysBeneath(unittest.TestCase):
 
     def test_what_is_said_for_the_longest_part_decides(self):
         self.assertEqual(verdict("iii in D", (statement("iii"), 1), (None, 2)), "silent")
+
+    def test_of_two_home_keys_the_one_nearer_to_the_author_counts(self):
+        both = [statement("iii"), statement("vi", home="A")]
+        self.assertEqual(judge_key_beneath(moment("vi in A"), [(both, 1)])["verdict"], "as the author")
 
 
 if __name__ == "__main__":

@@ -3,7 +3,7 @@
 use crate::rules::key::opening::tonic_triad;
 use crate::theory::chord::Quality;
 use crate::theory::diatonic::is_diatonic;
-use crate::theory::key::Key;
+use crate::theory::key::{Key, Mode};
 use crate::theory::label::Label;
 
 /// The keys that a dominant and tonic in root position have closed so far.
@@ -17,9 +17,7 @@ impl Closes {
     /// Hears the next chord. Returns whether its key had closed earlier and now goes on to a chord on another root. The tonic
     /// triad of the home key brings the music home and doesn't go on in the key that closed.
     pub fn hear(&mut self, chord: &Label, home: Key) -> bool {
-        let is_close = self.before.is_some_and(|before| {
-            before.key == chord.key && is_plain_dominant(&before) && is_tonic_in_root_position(chord)
-        });
+        let is_close = self.before.is_some_and(|before| is_close(&before, chord));
         self.before = Some(*chord);
         if is_close && !self.closed.contains(&chord.key) {
             self.closed.push(chord.key);
@@ -38,6 +36,11 @@ impl Closes {
     pub fn forget_others(&mut self, kept: Key) {
         self.closed.retain(|&key| key == kept);
     }
+}
+
+/// Reports whether two neighboring chords close a key: its V or V7 and its tonic triad, both in root position.
+pub fn is_close(before: &Label, chord: &Label) -> bool {
+    before.key == chord.key && is_plain_dominant(before) && is_tonic_in_root_position(chord)
 }
 
 /// Returns the first dominant by which chords that follow one another point to a key, in that key or applied to its tonic: a V
@@ -67,11 +70,23 @@ fn is_dominant_of(chord: &Label, key: Key) -> bool {
     chord.reference_key() == key && ((above_tonic == 1 && is_fifth) || (above_tonic == 5 && is_leading))
 }
 
+/// Reports whether a dominant triad or seventh chord, in any position, goes to the tonic triad of its key.
+pub fn is_dominant_to_tonic(chord: &Label, next: &Label) -> bool {
+    let is_dominant = chord.tonicized.is_none() && chord.root == chord.key.tonic + 1;
+    is_dominant && next.key == chord.key && is_tonic_triad(next)
+}
+
 fn is_plain_dominant(chord: &Label) -> bool {
     chord.tonicized.is_none()
         && chord.root == chord.key.tonic + 1
         && matches!(chord.quality, Quality::Major | Quality::DominantSeventh)
         && chord.inversion == 0
+}
+
+/// Returns the key whose tonic triad the chord is, whatever key it is read in.
+pub fn triad_key(chord: &Label) -> Option<Key> {
+    let keys = [Mode::Major, Mode::Minor].map(|mode| Key::new(chord.root, mode));
+    keys.into_iter().find(|&key| chord.chord() == tonic_triad(key))
 }
 
 /// Reports whether the chord is the tonic triad of its key.

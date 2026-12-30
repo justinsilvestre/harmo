@@ -154,3 +154,64 @@ fn a_key_on_whose_tonic_the_music_opens_is_not_called_visited() {
     let fifth_of_sixth = ("b", "F#", Quality::DominantSeventh, "F#");
     assert_eq!(found(&[sixth, DOMINANT, TONIC, SUBDOMINANT, fifth_of_sixth, DOMINANT]), []);
 }
+
+/// D major opens, and the key of its dominant settles.
+const TO_THE_DOMINANT: [Written; 5] = [
+    TONIC,
+    SUBDOMINANT,
+    ("A", "E", Quality::DominantSeventh, "E"),
+    ("A", "A", Quality::Major, "A"),
+    ("A", "F#", Quality::Minor, "F#"),
+];
+
+fn after_the_dominant(chords: &[Written]) -> Vec<Written> {
+    [&TO_THE_DOMINANT, chords].concat()
+}
+
+#[test]
+fn the_main_key_is_known_again_after_another_key_has_settled() {
+    let visit = first_visit(&after_the_dominant(&[DOMINANT, TONIC]));
+    assert_eq!(
+        (visit.key.name(), visit.home.name(), visit.shown_by),
+        ("A".into(), "D".into(), ShownBy::MainKey)
+    );
+}
+
+#[test]
+fn the_main_key_is_not_known_again_before_it_closes() {
+    assert_eq!(found(&after_the_dominant(&[TONIC, DOMINANT])), []);
+}
+
+#[test]
+fn the_chord_that_closes_the_main_key_is_the_one_that_shows_it() {
+    assert_eq!(first_visit(&after_the_dominant(&[DOMINANT, TONIC])).known_by, Some(6));
+}
+
+#[test]
+fn a_key_visited_within_another_is_heard_within_the_main_key_too() {
+    let second =
+        [("e", "B", Quality::DominantSeventh, "B"), SECOND, ("A", "E", Quality::DominantSeventh, "E")];
+    let chords = after_the_dominant(&[&second[..], &[DOMINANT, TONIC]].concat());
+    let homes: Vec<String> = visits(&line(&chords))
+        .iter()
+        .filter(|visit| visit.key == key("e"))
+        .map(|visit| visit.home.name())
+        .collect();
+    assert_eq!(homes, ["A", "D"]);
+}
+
+/// The first chord is the tonic of B minor, read as vi of D major, which settles first.
+#[test]
+fn an_opening_triad_read_in_another_key_is_the_tonic_of_the_main_key_once_that_key_closes() {
+    let sixth = ("D", "B", Quality::Minor, "B");
+    let close = [("b", "F#", Quality::Major, "F#"), ("b", "B", Quality::Minor, "B")];
+    assert_eq!(found(&[sixth, DOMINANT, TONIC, SUBDOMINANT, close[0], close[1]]), within(&[("D", "b")]));
+}
+
+/// The first chord is the dominant of D major. A major closes later, but isn't the main key.
+#[test]
+fn an_opening_dominant_that_goes_to_its_tonic_does_not_open_the_main_key() {
+    let triad = ("D", "A", Quality::Major, "A");
+    let chords = [&[triad][..], &TO_THE_DOMINANT, &[DOMINANT, TONIC]].concat();
+    assert!(visits(&line(&chords)).iter().all(|visit| visit.shown_by != ShownBy::MainKey));
+}
