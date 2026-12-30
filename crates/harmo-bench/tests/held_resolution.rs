@@ -24,22 +24,21 @@ struct Place {
 }
 
 /// Bach's chorale 343, m. 11, beat 2: B–D♯–F♯ over B moves to A, C♯ and E, and E minor, of which only B sounds,
-/// came in there; G, brought in by the applied chord before it, then stayed in play to m. 12, where vi in G was
-/// offered.
+/// came in there and was offered on that beat as i64 in E minor.
 const CHORALE_343: Place = Place {
     piece: "early-choral-bach-johann-sebastian-chorales-343",
     beat: 31.0,
     chord: ("E", Quality::Minor),
-    offered: (33.0, "G", "vi"),
+    offered: (31.0, "e", "i64"),
 };
 
-/// Bach's chorale 081, m. 8, beat 2: D and F over G♯ move to C♯ and E, and E major, which lacks the C♯, came in
-/// there; at m. 8, beat 3 it was offered as V6/iii in F.
+/// Bach's chorale 081, m. 7, beat 2: E and G over C move to E♭ and A, and F major, which lacks the E♭, came in there;
+/// it went on under the F7 of beat 3, and at beat 4, where D7 sounds, it was still offered as III in D minor.
 const CHORALE_081: Place = Place {
     piece: "early-choral-bach-johann-sebastian-chorales-081",
-    beat: 29.0,
-    chord: ("E", Quality::Major),
-    offered: (30.0, "F", "V6/iii"),
+    beat: 25.0,
+    chord: ("F", Quality::Major),
+    offered: (27.0, "d", "III"),
 };
 
 /// The places checked.

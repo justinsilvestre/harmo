@@ -12,6 +12,7 @@ bars: "1-8"                       # as the author numbers them
 score: {corpus: textbooks-kostka-stefan-tonal-harmony-ex18-4}
 # or {data: sources/…/score.mxl}, a file under data/ that is no piece of the manifest
 # or {file: kpa-18-4.musicxml}, written for this set from the printed notes
+score_unconfirmed: null             # or what of the score no independent source confirms; left out where all is confirmed
 bar_note: "bar 5 of the book is measure 6 of the file"     # or null
 kinds: [change of key, common chord]
 account: >                        # the author's reasoning from start to end, 1 to 4 sentences

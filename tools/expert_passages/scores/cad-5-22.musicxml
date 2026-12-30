@@ -83,9 +83,13 @@
           <octave>5</octave>
         </pitch>
         <duration>5040</duration>
+        <tie type="start" />
         <voice>1</voice>
         <type>eighth</type>
         <accidental>natural</accidental>
+        <notations>
+          <tied type="start" />
+        </notations>
       </note>
       <backup>
         <duration>30240</duration>
@@ -105,10 +109,16 @@
           <octave>5</octave>
         </pitch>
         <duration>30240</duration>
+        <tie type="stop" />
+        <tie type="start" />
         <voice>1</voice>
         <type>half</type>
         <dot />
         <accidental>natural</accidental>
+        <notations>
+          <tied type="start" />
+          <tied type="stop" />
+        </notations>
       </note>
       <backup>
         <duration>30240</duration>
@@ -128,9 +138,13 @@
           <octave>5</octave>
         </pitch>
         <duration>10080</duration>
+        <tie type="stop" />
         <voice>1</voice>
         <type>quarter</type>
         <accidental>natural</accidental>
+        <notations>
+          <tied type="stop" />
+        </notations>
       </note>
       <note>
         <pitch>

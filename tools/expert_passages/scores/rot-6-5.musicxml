@@ -72,7 +72,11 @@
           <octave>6</octave>
         </pitch>
         <duration>5040</duration>
+        <tie type="start" />
         <type>eighth</type>
+        <notations>
+          <tied type="start" />
+        </notations>
       </note>
     </measure>
     <!--========================= Measure 33 =========================-->
@@ -84,10 +88,12 @@
           <octave>6</octave>
         </pitch>
         <duration>30240</duration>
+        <tie type="stop" />
         <tie type="start" />
         <type>half</type>
         <dot />
         <notations>
+          <tied type="stop" />
           <tied type="start" />
         </notations>
       </note>

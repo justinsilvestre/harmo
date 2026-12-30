@@ -17,13 +17,18 @@ use harmo_bench::runner::{BenchPiece, EvalConfig, load_pieces, slice_values_by_f
 use rayon::prelude::*;
 use std::collections::{BTreeSet, HashMap};
 
-/// Pieces of a few chords, many of whose ways can be listed. `HARMO_WAYS_PIECES` names others, separated by commas.
-const PIECES: [&str; 5] = [
-    "textbooks-kostka-stefan-tonal-harmony-ex19-6",
+/// Pieces of a few chords, many of whose ways can be listed. The more readings the search holds, the fewer pieces these are:
+/// if too few readings are compared, name others here. `HARMO_WAYS_PIECES` names others, separated by commas.
+const PIECES: [&str; 9] = [
     "textbooks-kostka-stefan-tonal-harmony-ex19-4",
     "textbooks-reger-max-modulation-14",
-    "textbooks-reger-max-modulation-73",
-    "textbooks-reger-max-modulation-89",
+    "textbooks-reger-max-modulation-37",
+    "textbooks-reger-max-modulation-58",
+    "textbooks-reger-max-modulation-60",
+    "textbooks-reger-max-modulation-61",
+    "textbooks-reger-max-modulation-81",
+    "textbooks-rimsky-korsakov-nicolai-practical-manual-of-harmony-24a",
+    "textbooks-tchaikovsky-piotr-ilyich-guide-to-the-practical-study-of-harmony-173c",
 ];
 
 /// The most ways on one side of a moment, and the most readings of the piece, that are listed for a reading offered. One with

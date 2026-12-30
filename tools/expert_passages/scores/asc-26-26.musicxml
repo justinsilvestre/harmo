@@ -245,6 +245,9 @@
         <accidental>natural</accidental>
         <stem>down</stem>
         <beam number="1">begin</beam>
+        <notations>
+          <fermata type="upright" />
+        </notations>
       </note>
       <note>
         <pitch>
@@ -503,6 +506,9 @@
         <duration>5040</duration>
         <type>eighth</type>
         <accidental>natural</accidental>
+        <notations>
+          <fermata type="upright" />
+        </notations>
       </note>
       <note>
         <chord />
@@ -512,6 +518,9 @@
         </pitch>
         <duration>5040</duration>
         <type>eighth</type>
+        <notations>
+          <fermata type="upright" />
+        </notations>
       </note>
       <note>
         <chord />
@@ -521,6 +530,9 @@
         </pitch>
         <duration>5040</duration>
         <type>eighth</type>
+        <notations>
+          <fermata type="upright" />
+        </notations>
       </note>
       <note>
         <rest />
@@ -613,6 +625,9 @@
         </pitch>
         <duration>5040</duration>
         <type>eighth</type>
+        <notations>
+          <fermata type="upright" />
+        </notations>
       </note>
       <note>
         <rest />

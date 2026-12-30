@@ -5145,6 +5145,9 @@
         <duration>20160</duration>
         <voice>1</voice>
         <type>half</type>
+        <notations>
+          <fermata />
+        </notations>
       </note>
       <backup>
         <duration>40320</duration>
@@ -5348,6 +5351,9 @@
         <duration>20160</duration>
         <voice>2</voice>
         <type>half</type>
+        <notations>
+          <fermata />
+        </notations>
       </note>
       <note>
         <chord />
@@ -5359,6 +5365,9 @@
         <duration>20160</duration>
         <voice>2</voice>
         <type>half</type>
+        <notations>
+          <fermata />
+        </notations>
       </note>
       <note>
         <chord />
@@ -5369,6 +5378,9 @@
         <duration>20160</duration>
         <voice>2</voice>
         <type>half</type>
+        <notations>
+          <fermata />
+        </notations>
       </note>
     </measure>
   </part>
@@ -6342,6 +6354,9 @@
         <duration>20160</duration>
         <voice>2</voice>
         <type>half</type>
+        <notations>
+          <fermata />
+        </notations>
       </note>
       <backup>
         <duration>40320</duration>

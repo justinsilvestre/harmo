@@ -1233,6 +1233,9 @@
         <duration>20160</duration>
         <voice>1</voice>
         <type>half</type>
+        <notations>
+          <fermata />
+        </notations>
       </note>
       <note>
         <chord />
@@ -1245,6 +1248,9 @@
         <voice>1</voice>
         <type>half</type>
         <accidental>natural</accidental>
+        <notations>
+          <fermata />
+        </notations>
       </note>
       <note>
         <chord />
@@ -1255,6 +1261,9 @@
         <duration>20160</duration>
         <voice>1</voice>
         <type>half</type>
+        <notations>
+          <fermata />
+        </notations>
       </note>
       <note>
         <chord />
@@ -1265,6 +1274,9 @@
         <duration>20160</duration>
         <voice>1</voice>
         <type>half</type>
+        <notations>
+          <fermata />
+        </notations>
       </note>
       <note>
         <rest />
@@ -2496,6 +2508,9 @@
         </pitch>
         <duration>20160</duration>
         <type>half</type>
+        <notations>
+          <fermata />
+        </notations>
       </note>
       <note>
         <chord />
@@ -2507,6 +2522,9 @@
         <duration>20160</duration>
         <type>half</type>
         <accidental>natural</accidental>
+        <notations>
+          <fermata />
+        </notations>
       </note>
       <note>
         <chord />
@@ -2516,6 +2534,9 @@
         </pitch>
         <duration>20160</duration>
         <type>half</type>
+        <notations>
+          <fermata />
+        </notations>
       </note>
       <note>
         <chord />
@@ -2525,6 +2546,9 @@
         </pitch>
         <duration>20160</duration>
         <type>half</type>
+        <notations>
+          <fermata />
+        </notations>
       </note>
       <note>
         <rest />

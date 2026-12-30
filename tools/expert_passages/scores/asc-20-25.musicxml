@@ -128,6 +128,9 @@
         <duration>15120</duration>
         <type>quarter</type>
         <dot />
+        <notations>
+          <fermata type="upright" />
+        </notations>
       </note>
       <note>
         <rest />
@@ -350,6 +353,9 @@
         </pitch>
         <duration>5040</duration>
         <type>eighth</type>
+        <notations>
+          <fermata type="upright" />
+        </notations>
       </note>
       <note>
         <chord />
@@ -359,6 +365,9 @@
         </pitch>
         <duration>5040</duration>
         <type>eighth</type>
+        <notations>
+          <fermata type="upright" />
+        </notations>
       </note>
       <note>
         <chord />
@@ -368,6 +377,9 @@
         </pitch>
         <duration>5040</duration>
         <type>eighth</type>
+        <notations>
+          <fermata type="upright" />
+        </notations>
       </note>
       <note>
         <rest />
@@ -489,6 +501,7 @@
         <type>eighth</type>
         <notations>
           <tied type="stop" />
+          <fermata type="upright" />
         </notations>
       </note>
       <note>
@@ -502,6 +515,7 @@
         <type>eighth</type>
         <notations>
           <tied type="stop" />
+          <fermata type="upright" />
         </notations>
       </note>
       <note>
@@ -515,6 +529,7 @@
         <type>eighth</type>
         <notations>
           <tied type="stop" />
+          <fermata type="upright" />
         </notations>
       </note>
       <note>

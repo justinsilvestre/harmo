@@ -902,6 +902,9 @@
         </pitch>
         <duration>10080</duration>
         <type>quarter</type>
+        <notations>
+          <fermata />
+        </notations>
       </note>
       <note>
         <chord />
@@ -911,6 +914,9 @@
         </pitch>
         <duration>10080</duration>
         <type>quarter</type>
+        <notations>
+          <fermata />
+        </notations>
       </note>
       <note>
         <chord />
@@ -920,6 +926,9 @@
         </pitch>
         <duration>10080</duration>
         <type>quarter</type>
+        <notations>
+          <fermata />
+        </notations>
       </note>
       <note>
         <pitch>
@@ -2089,6 +2098,9 @@
         </pitch>
         <duration>10080</duration>
         <type>quarter</type>
+        <notations>
+          <fermata />
+        </notations>
       </note>
       <note>
         <chord />
@@ -2098,6 +2110,9 @@
         </pitch>
         <duration>10080</duration>
         <type>quarter</type>
+        <notations>
+          <fermata />
+        </notations>
       </note>
       <note>
         <rest />

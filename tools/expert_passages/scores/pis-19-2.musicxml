@@ -115,6 +115,7 @@
         <dot />
         <notations>
           <tied type="stop" />
+          <fermata />
         </notations>
       </note>
       <note>
@@ -262,6 +263,7 @@
         <dot />
         <notations>
           <tied type="stop" />
+          <fermata />
         </notations>
       </note>
       <note>
@@ -276,6 +278,7 @@
         <dot />
         <notations>
           <tied type="stop" />
+          <fermata />
         </notations>
       </note>
       <note>
@@ -290,6 +293,7 @@
         <dot />
         <notations>
           <tied type="stop" />
+          <fermata />
         </notations>
       </note>
       <note>
@@ -304,6 +308,7 @@
         <dot />
         <notations>
           <tied type="stop" />
+          <fermata />
         </notations>
       </note>
       <note>
@@ -797,6 +802,7 @@
         <accidental>flat</accidental>
         <notations>
           <tied type="stop" />
+          <fermata />
         </notations>
       </note>
       <note>
@@ -811,6 +817,7 @@
         <dot />
         <notations>
           <tied type="stop" />
+          <fermata />
         </notations>
       </note>
       <note>
@@ -827,6 +834,7 @@
         <accidental>flat</accidental>
         <notations>
           <tied type="stop" />
+          <fermata />
         </notations>
       </note>
       <note>
@@ -841,6 +849,7 @@
         <dot />
         <notations>
           <tied type="stop" />
+          <fermata />
         </notations>
       </note>
       <note>
@@ -857,6 +866,7 @@
         <accidental>flat</accidental>
         <notations>
           <tied type="stop" />
+          <fermata />
         </notations>
       </note>
       <note>
@@ -871,6 +881,7 @@
         <dot />
         <notations>
           <tied type="stop" />
+          <fermata />
         </notations>
       </note>
       <note>
@@ -982,6 +993,7 @@
         <dot />
         <notations>
           <tied type="stop" />
+          <fermata />
         </notations>
       </note>
       <note>
@@ -996,6 +1008,7 @@
         <dot />
         <notations>
           <tied type="stop" />
+          <fermata />
         </notations>
       </note>
       <note>
@@ -1010,6 +1023,7 @@
         <dot />
         <notations>
           <tied type="stop" />
+          <fermata />
         </notations>
       </note>
       <note>

@@ -39,8 +39,8 @@
           <fifths>-2</fifths>
         </key>
         <time>
-          <beats>4</beats>
-          <beat-type>4</beat-type>
+          <beats>2</beats>
+          <beat-type>2</beat-type>
         </time>
         <clef>
           <sign>G</sign>
@@ -603,8 +603,8 @@
           <fifths>-2</fifths>
         </key>
         <time>
-          <beats>4</beats>
-          <beat-type>4</beat-type>
+          <beats>2</beats>
+          <beat-type>2</beat-type>
         </time>
         <clef>
           <sign>F</sign>
