@@ -109,7 +109,10 @@ def _key_beneath(moments):
     for moment in asked:
         parted[moment["end"]["author"]["status"] == FIRST].append(moment["key_beneath"]["verdict"])
     return {
-        name: {"all": len(verdicts), **{verdict: verdicts.count(verdict) for verdict in keys_beneath.VERDICTS}}
+        name: {
+            "all": len(verdicts),
+            **{verdict: verdicts.count(verdict) for verdict in keys_beneath.VERDICTS},
+        }
         for name, verdicts in (("author first", parted[True]), ("author not first", parted[False]))
     }
 

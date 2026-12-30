@@ -136,7 +136,9 @@ def _keys_beneath(moment, document):
     """Returns what harmo says of the key at a moment, a list, each with the chord there named from home."""
     said = [document["keys_beneath"][place] for place in moment.get("keys_beneath", [])]
     names = ("key", "home", "says")
-    return [{**{name: one[name] for name in names}, "from_home": _chord_from_home(one, moment)} for one in said]
+    return [
+        {**{name: one[name] for name in names}, "from_home": _chord_from_home(one, moment)} for one in said
+    ]
 
 
 def _chord_from_home(said, moment):

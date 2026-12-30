@@ -41,7 +41,9 @@ def is_said(moment):
 def _said_longest(statements):
     """Returns for each home key what is said of it for longer than anything else, silence included."""
     homes = sorted({said["home"] for all_said, _ in statements for said in all_said or []})
-    longest = (_longest([(_of_home(all_said, home), length) for all_said, length in statements]) for home in homes)
+    longest = (
+        _longest([(_of_home(all_said, home), length) for all_said, length in statements]) for home in homes
+    )
     return [said for said in longest if said]
 
 
