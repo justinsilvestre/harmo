@@ -69,15 +69,13 @@ impl<K: PartialEq, T: Clone, const N: usize> ReadLast<K, T, N> {
     /// Returns what is kept under `key`, or builds it with `build` and keeps it in place of what was read longest ago. The lock
     /// is not held while it is built, so two threads may build the same; they build it alike.
     pub fn get_or_build(&self, key: K, build: impl FnOnce() -> T) -> T {
-        if let Some(found) = self.take(&key) {
-            // What is read again is kept as if just built: the moments of a bar all read the pool of its strong beat.
-            self.lock().push_back((key, found.clone()));
+        if let Some(found) = self.read_again(&key) {
             return found;
         }
         let built = build();
-        self.take(&key);
         let mut kept = self.lock();
-        if kept.len() == N {
+        kept.retain(|(other, _)| *other != key);
+        while kept.len() >= N {
             kept.pop_front();
         }
         kept.push_back((key, built.clone()));
@@ -89,10 +87,15 @@ impl<K: PartialEq, T: Clone, const N: usize> ReadLast<K, T, N> {
         self.lock().iter().find(|(other, _)| other == key).map(|(_, found)| found.clone())
     }
 
-    fn take(&self, key: &K) -> Option<T> {
+    /// Returns what is kept under `key`, and keeps it as if just built: the moments of a bar all read the pool of its strong beat.
+    /// The lock is held throughout, so that no other thread fills its place meanwhile and more than `N` are kept.
+    fn read_again(&self, key: &K) -> Option<T> {
         let mut kept = self.lock();
         let at = kept.iter().position(|(other, _)| other == key)?;
-        kept.remove(at).map(|(_, found)| found)
+        let read = kept.remove(at)?;
+        let found = read.1.clone();
+        kept.push_back(read);
+        Some(found)
     }
 
     fn lock(&self) -> std::sync::MutexGuard<'_, VecDeque<(K, T)>> {
@@ -183,5 +186,35 @@ impl SharedPools {
     /// The links between the hypotheses of the analysis that `heard` hears.
     pub(super) fn links(&self, heard: &Heard) -> Arc<Links> {
         Arc::clone(self.links.get_or_init(|| Arc::new(Links::of(&heard.to_the_end()))))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn what_was_read_longest_ago_gives_way() {
+        let kept: ReadLast<u32, u32, 2> = ReadLast::default();
+        for key in [1, 2, 1, 3] {
+            kept.get_or_build(key, || key);
+        }
+        assert_eq!([1, 2, 3].map(|key| kept.get(&key)), [Some(1), None, Some(3)]);
+    }
+
+    #[test]
+    fn no_more_are_kept_than_asked_for_however_many_threads_read() {
+        let kept: ReadLast<u32, u32, 4> = ReadLast::default();
+        std::thread::scope(|scope| {
+            for thread in 0..8 {
+                let kept = &kept;
+                scope.spawn(move || {
+                    for i in 0..20_000 {
+                        kept.get_or_build((i * 7 + thread) % 6, || i);
+                    }
+                });
+            }
+        });
+        assert!(kept.lock().len() <= 4, "{} kept", kept.lock().len());
     }
 }
