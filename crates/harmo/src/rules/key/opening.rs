@@ -86,7 +86,7 @@ fn is_broken_whole(tonic: Chord, from_first: &[Slice]) -> bool {
     tonic.members().all(|member| until_other().any(|slice| slice.notes.iter().any(|note| note.tpc == member)))
 }
 
-fn tonic_triad(key: Key) -> Chord {
+pub fn tonic_triad(key: Key) -> Chord {
     let quality = match key.mode {
         Mode::Major => Quality::Major,
         Mode::Minor => Quality::Minor,

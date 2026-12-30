@@ -118,7 +118,7 @@ kinds:
     note: >
       Every reading offered names the bass that it stands over, which proves nothing. These say why another note than
       the lowest is the bass, or that a reading is stopped by its bass.
-    for: [pool.borne_out.led_by_bass, pool.borne_out.under_a_line]
+    for: [pool.borne_out.led_by_bass, pool.borne_out.over_leading_bass, pool.borne_out.root_to_come, pool.borne_out.under_a_line]
     against:
       - {rule: pool.not_borne_out, words: the bass it names}
       - pool.another_bass
@@ -154,7 +154,7 @@ kinds:
     agrees: partly
     note: >
       The first says that a note is only one of a broken chord, the second that the bass struck earlier still holds.
-    for: [pool.borne_out.led_by_bass]
+    for: [pool.borne_out.led_by_bass, pool.borne_out.over_leading_bass]
     against: [pool.kept_out.figure_note]
   usual progression:
     agrees: partly

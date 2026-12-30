@@ -92,10 +92,11 @@ Where the readings offered for a span hold more than one key, an indented line s
 | Key | Contents |
 | --- | --- |
 | `offer_settings`, `sources` | The delays `lag` and `settled_lag`; the sources cited. |
-| `rules` | The rule catalog (topics `Chord`, `Key`, `Function`, `Cadence`, `Modulation`, `Tonicization`, `Chord beneath another`, `Memory`, `Order`, `Preference`), each rule with summary, citations, `location`, `hooks` and `principles` where it has them. |
+| `rules` | The rule catalog (topics `Chord`, `Key`, `Function`, `Cadence`, `Modulation`, `Tonicization`, `Chord beneath another`, `Key beneath another`, `Memory`, `Order`, `Preference`), each rule with summary, citations, `location`, `hooks` and `principles` where it has them. |
 | `segments` | The spans of the main line (below). |
 | `cadences`, `phrases`, `key_changes`, `tonicizations` | Events (below). |
 | `beneath` | The chords that only decorate another, which goes on beneath them ([the design](design/chord-beneath.md)), among the readings ranked first two bars on. Each has `slices` (its first, and one past its last), `start`, `end`, `measure`, `reading`, `main` (the chord beneath) and `main_start`, `how` (`passing`, `neighbor`, `incomplete_neighbor`, `over_held_bass` or `cadential_six_four`), `resolves` (whether it is a dominant that can as well be heard to go to that chord by work of its own), the relation in a sentence, `says`, `given_slice` and `given_at`, by which it can be said, and `trace`, the rules that decided it and what they `found`. |
+| `keys_beneath` | The stretches in a key that is heard within a home key, which goes on beneath it ([the design](design/key-beneath.md)), among the readings ranked first two bars on. Each has `slices`, `start`, `end`, `measure`, `key` (the one visited), `home`, `degree` (of the visited key in the home key, such as `iii`), `shown_by` (`return`, where the home key comes back, `settling`, where the music opened away from it, or `main_key`, where the key on whose tonic the music opened closes), `chords`, the relation in a sentence, `says`, `beam_slice`, `given_slice` and `given_at`, by which it can be said, and `trace`. A stretch is listed twice where the home key around it isn't the main key. Each chord has `slices`, `reading`, and `from_home`, its numeral in the home key, such as `V7/iii`. |
 | `slices` | Each slice's `start`, `end` (quarter notes) and `measure`, and `given_slice`, the last slice that must have been heard before what is read from the states held after this slice can be given: the entries of `moments`, the runs of slices in the `held` lists, and the places named `heard` among the events. A slice index anywhere in the document is a position in this list. |
 | `moments` | The main line as it stood after each slice (below). |
 | `held_starts` | The readings offered at each place where a segment held at some moment begins and no span of the main line does. |
@@ -287,6 +288,8 @@ The readings are those offered from the states held `settled_lag` quarter notes 
 
 **The chord beneath.** Where the reading ranked first two bars on only decorates another chord, the table says below which chord goes on beneath it, what shows it, by which pages, and from when it can be said ([the design](design/chord-beneath.md)). `explain` says the same.
 
+**The key beneath.** Where the key of that reading is heard within a home key, the table and `explain` say in the same way which key goes on beneath it, or which two, and what the chord is from there ([the design](design/key-beneath.md)).
+
 **Past judgements.** Where blind judges of past rounds were asked about a reading at the moment, the table marks it, `(judged wrong by 2 of 2)`, adds a row for it if it has none, and gives each judge's verdict and reason below. They are read from the folders of the rounds, `tools/practical`, or the folder that `--judgements DIR` names, each time the command runs, so a new round's verdicts show as soon as they are saved. A verdict on a chord or a key is given as such.
 
 | Option | Meaning |
@@ -302,7 +305,8 @@ The readings are those offered from the states held `settled_lag` quarter notes 
 - `preferences`: why readings are preferred, each with `rule`, `short` and `says`.
 - `judged`: what the judges of past rounds were asked about, with `subject` (`reading`, `chord` or `key`), `named` and `judgements` (`verdict`, `reason` and `by`, the judge's file). A row names those about its reading, chord or key in its own `judged`.
 - `beneath`: the chords that only decorate another, as in the [document of `analyze`](#the---json-document).
-- `moments`: `slice`, `until` (the slice whose states offer its readings), `given` (the last slice that must have been heard before they can be given), `rows` (`reading`, `rank` where it is offered, `preferred`, its place in `preferences`, where it is preferred, `reasons` in the order of the steps, and `through`, the reading that took the earlier steps), `experts` (their readings), `beneath`, where the chord there decorates another, its place in the list, and `others` (how many readings stopped at the moment itself and are left out).
+- `keys_beneath`: the stretches heard within a home key, likewise.
+- `moments`: `slice`, `until` (the slice whose states offer its readings), `given` (the last slice that must have been heard before they can be given), `rows` (`reading`, `rank` where it is offered, `preferred`, its place in `preferences`, where it is preferred, `reasons` in the order of the steps, and `through`, the reading that took the earlier steps), `experts` (their readings), `beneath`, where the chord there decorates another, its place in the list, `keys_beneath`, where the key there is heard within one home key or two, their places in that list, and `others` (how many readings stopped at the moment itself and are left out).
 
 So a count of readings by the step that let them in, a comparison of two runs with different `--params`, or a map of the reasons over a score needs only this file. In code, `harmo::considered::considered` returns the same rows with the reasons as the steps gave them.
 
@@ -470,7 +474,7 @@ harmo doubtful [RUN.json] [--set NAME]... [--piece TEXT] [--two-bars] [--limit N
 
 | Fault of the key | What tells it |
 | --- | --- |
-| named in a key to come | it is there by `offer.common_chord_before_sign`, which names a chord again in a key that some interpretation turns to within two bars; the cases tell whether any interpretation's own reading in that key is offered by then |
+| named in a key to come | it is there by `offer.common_chord_before_sign`, which names a chord again in a key that some interpretation turns to within two bars; the cases tell whether any interpretation's own reading in that key is offered by then. Or it is there by `offer.leads_to_dominant`, which names a chord in the key to whose dominant it leads |
 | another name for its chord | it answers another open question, such as a tonicized key named as a modulation |
 | the other mode | its key has the expert's tonic |
 | an old key is kept | an expert has heard the key since it came into play in the interpretation that has held it longest, and has left it; the cases tell whether the expert's key is in play beside it |

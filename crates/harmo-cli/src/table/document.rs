@@ -10,6 +10,7 @@ use harmo::considered::{Considered, Passed, Step};
 use harmo::engine::ruleset::RuleSet;
 use harmo::heard::Heard;
 use harmo::output::beneath::BeneathOutput;
+use harmo::output::key_beneath::KeyBeneathOutput;
 use harmo::output::offers::PreferredOutput;
 use harmo::pitch::tpc_name;
 use harmo::score::slicing::SliceNote;
@@ -107,6 +108,10 @@ pub struct MomentOutput {
     /// The chord that goes on beneath the reading ranked first there, by its place in the list `beneath`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub beneath: Option<usize>,
+    /// The home keys that go on beneath the key of the reading ranked first there, the one around it and the main key, by their
+    /// places in the list `keys_beneath`.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub keys_beneath: Vec<usize>,
     /// How many more readings were considered there and stopped at the moment itself, before any interpretation held them.
     pub others: usize,
 }
@@ -131,6 +136,9 @@ pub struct TableOutput {
     /// The chords that only decorate another, which goes on beneath them, among the readings ranked first once settled.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub beneath: Vec<BeneathOutput>,
+    /// The stretches in a key heard within a home key, which goes on beneath it, among the readings ranked first once settled.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub keys_beneath: Vec<KeyBeneathOutput>,
     pub moments: Vec<MomentOutput>,
 }
 
@@ -190,6 +198,7 @@ impl<'a> Tables<'a> {
             preferences: vec![],
             judged: vec![],
             beneath: vec![],
+            keys_beneath: vec![],
             moments: vec![],
         };
         let (reading_places, reason_places) = (HashMap::new(), HashMap::new());
@@ -199,6 +208,11 @@ impl<'a> Tables<'a> {
     /// Adds the chords that go on beneath others, of which each moment added later names its own.
     pub fn go_on_beneath(&mut self, found: Vec<BeneathOutput>) {
         self.output.beneath = found;
+    }
+
+    /// Adds the keys heard within a home key, of which each moment added later names its own.
+    pub fn go_on_within(&mut self, found: Vec<KeyBeneathOutput>) {
+        self.output.keys_beneath = found;
     }
 
     /// Adds the table of the moment heard, given the readings considered there and what is known of it. The readings `named`
@@ -224,8 +238,19 @@ impl<'a> Tables<'a> {
         let others = rows.len() - shown.len() + heard.decisions(heard.now()).unentered.len();
         let experts = known.experts.iter().map(|label| self.reading(label)).collect();
         let beneath = self.output.beneath.iter().position(|found| found.covers(heard.now()));
+        let within = |&place: &usize| self.output.keys_beneath[place].covers(heard.now());
+        let keys_beneath = (0..self.output.keys_beneath.len()).filter(within).collect();
         let (slice, until, given) = (heard.now(), heard.last(), heard.given_through());
-        self.output.moments.push(MomentOutput { slice, until, given, rows: shown, experts, beneath, others });
+        self.output.moments.push(MomentOutput {
+            slice,
+            until,
+            given,
+            rows: shown,
+            experts,
+            beneath,
+            keys_beneath,
+            others,
+        });
     }
 
     fn judged(&mut self, judged: &Judged) -> usize {

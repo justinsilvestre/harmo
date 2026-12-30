@@ -32,32 +32,27 @@ pub type Music = (usize, usize);
 /// What decides what is read of a moment: the slices read (by address), the moment and the last slice heard (`Heard::identity`).
 pub type At = (usize, usize, usize);
 
-/// What the moments read at the end of the piece all need and none changes, found once and kept with the music it is of.
-pub struct AtTheEnd<T>(Mutex<Option<(Music, Arc<T>)>>);
+/// The futures of the hypotheses for the music heard last, from an early slice on: what follows a hypothesis by the report point is the
+/// same at every moment, so one serves every later moment too (`Futures::of`).
+#[derive(Default)]
+pub struct FuturesHeard(Mutex<Option<(Music, usize, Arc<Futures>)>>);
 
-impl<T> Default for AtTheEnd<T> {
-    fn default() -> AtTheEnd<T> {
-        AtTheEnd(Mutex::new(None))
-    }
-}
-
-impl<T> AtTheEnd<T> {
-    /// Returns what is kept for the music heard, where that is the whole piece, or builds it with `build` and keeps it.
-    /// Before the end it is built for the moment alone.
-    pub fn get_or_build(&self, heard: &Heard, build: impl FnOnce() -> T) -> Arc<T> {
-        if !heard.is_over() {
-            return Arc::new(build());
-        }
-        let (slices, _, last) = heard.identity();
+impl FuturesHeard {
+    /// Returns the futures kept for the music heard, where they begin by the moment's slice, or builds them with `build` from a slice
+    /// on and keeps them: from the first slice at the end of the piece, where every moment is read, and otherwise from the moment's.
+    pub fn get_or_build(&self, heard: &Heard, build: impl FnOnce(usize) -> Futures) -> Arc<Futures> {
+        let (slices, now, last) = heard.identity();
         let mut kept = self.0.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
-        match kept.as_ref().filter(|(music, _)| *music == (slices, last)) {
-            Some((_, found)) => Arc::clone(found),
-            None => {
-                let found = Arc::new(build());
-                *kept = Some(((slices, last), Arc::clone(&found)));
-                found
-            }
+        if let Some((music, from, found)) = kept.as_ref()
+            && *music == (slices, last)
+            && *from <= now
+        {
+            return Arc::clone(found);
         }
+        let from = if heard.is_over() { 0 } else { now };
+        let found = Arc::new(build(from));
+        *kept = Some(((slices, last), from, Arc::clone(&found)));
+        found
     }
 }
 
@@ -156,7 +151,7 @@ pub struct SharedPools {
     /// The stretches that lead to the cadences heard (`offers::offered::before_look_back`).
     pub look_backs: ReadLast<(Music, OffersBy), Arc<LookBacks>>,
     /// The futures of the hypotheses (`Futures::of`).
-    pub(super) futures: AtTheEnd<Futures>,
+    pub(super) futures: FuturesHeard,
     /// The segments of the music, with how likely each key is there (`offers::order::KeyFits`).
     pub segments: ReadLast<Music, Arc<SegmentsHeard>>,
     /// The links between the hypotheses, found once for the analysis.

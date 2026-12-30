@@ -19,6 +19,7 @@ use crate::offers::added::tonicized_key::tonicized_key;
 use crate::offers::added::triad::triad_without_seventh;
 use crate::offers::beat_figure::triad_of;
 use crate::offers::config::OfferConfig;
+use crate::offers::evidence::notes::BassHeard;
 use crate::offers::layer::ChordName;
 use crate::offers::layer::heard::layer_offers_heard;
 use crate::offers::offer::pool::tonic_pedal;
@@ -69,6 +70,17 @@ pub struct OffersOutput {
     pub chords: Vec<ChordOfferOutput>,
 }
 
+/// A bass that a chord is heard over at a moment where it isn't the lowest note.
+#[derive(Serialize)]
+pub struct BassElsewhere {
+    /// Whether it comes after the moment, as the root of a six-four may.
+    pub is_to_come: bool,
+    /// Its name, without the octave.
+    pub name: String,
+    /// Where it was struck or last sounded, in quarter notes from the start of the piece.
+    pub onset: f64,
+}
+
 #[derive(Serialize)]
 pub struct JointOfferOutput {
     pub reading: ReadingOutput,
@@ -89,6 +101,10 @@ pub struct JointOfferOutput {
     /// the bass (`tonic_pedal`; decision 54).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub above_pedal: bool,
+    /// The bass over which the reading's chord is heard, where that isn't the lowest note at the moment but one that the chord
+    /// had before or comes to have (decisions 52, 55, 67 and 68).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bass_elsewhere: Option<BassElsewhere>,
     /// Where the reading's chord is told to begin (`told::chord_start`), and where the segment of that hypothesis that covers
     /// the slice ends as heard by then, in quarter notes.
     pub span: (f64, f64),
@@ -250,6 +266,13 @@ fn joint_offers(context: &OfferContext) -> Vec<JointOfferOutput> {
     for (offer, group) in offers.iter_mut().zip(ranks) {
         offer.rank = group + 1;
     }
+    for (offer, bass) in offers.iter_mut().zip(listing.basses_elsewhere()) {
+        offer.bass_elsewhere = bass.map(|(how, note)| BassElsewhere {
+            is_to_come: how == BassHeard::ToCome,
+            name: tpc_name(note.tpc()),
+            onset: context.heard.slices()[note.slice()].start,
+        });
+    }
     let reasons = preferred(context.heard, offered, context.config);
     for ((offer, given), why) in offers.iter_mut().zip(offered.iter()).zip(reasons) {
         offer.preferred = why.map(|why| PreferredOutput::of(&why, &given.label()));
@@ -282,6 +305,7 @@ fn labelled_offer(
         named_by_evidence,
         bass_at_moment,
         above_pedal,
+        bass_elsewhere: None,
         span: (heard.slices()[start].start, segment.end),
         findings: told_findings(context, &segment, start),
         following: following(context, hypothesis, &segment),

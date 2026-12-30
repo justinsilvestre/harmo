@@ -1,5 +1,5 @@
 //! What decides the readings offered for a moment: the pool of states they are offered from, the filter that leaves
-//! out a chord not yet in play, and the offer rule that names a common chord in the key its interpretation turns to.
+//! out a chord not yet in play, and the offer rules that name a chord in a key that comes after it.
 //! Only what is offered changes: the search and the readings it holds stay the same.
 
 pub mod common_chord;
@@ -7,7 +7,10 @@ pub mod filter;
 pub mod pool;
 
 use crate::engine::rule::Citation;
-use crate::rules::sources::{BURSTEIN_STRAUS_2016, KOSTKA_PAYNE_ALMEN_2023, TEMPERLEY_2001};
+use crate::rules::sources::{
+    ALDWELL_SCHACHTER_CADWALLADER_2019, BURSTEIN_STRAUS_2016, CAPLIN_2024, KOSTKA_PAYNE_ALMEN_2023,
+    TEMPERLEY_2001,
+};
 
 /// An offer rule: one kind of reading added to those that the states hold.
 pub struct OfferRule {
@@ -22,16 +25,34 @@ pub struct OfferRule {
 /// The offer rule that names a common chord before the sign of the key it turns to (`common_chord`).
 pub const COMMON_CHORD_BEFORE_SIGN: &str = "offer.common_chord_before_sign";
 
+/// The offer rule that names a chord in the key to whose dominant it leads (`offers::order::led_to`).
+pub const LEADS_TO_DOMINANT: &str = "offer.leads_to_dominant";
+
 /// Every offer rule.
-pub const OFFER_RULES: &[OfferRule] = &[OfferRule {
-    id: COMMON_CHORD_BEFORE_SIGN,
-    summary: "Offers the reading's chord in the key its interpretation turns to after the moment, where the \
-              moment's chord and every chord before the first chord heard in that key are diatonic in both keys: \
-              the change of key placed at a common chord before its sign.",
-    citations: &[
-        Citation { source: KOSTKA_PAYNE_ALMEN_2023, locator: "p. 304" },
-        Citation { source: BURSTEIN_STRAUS_2016, locator: "p. 371" },
-        Citation { source: TEMPERLEY_2001, locator: "p. 217" },
-    ],
-    provenance: "docs/design/listener-state.md, decision 6",
-}];
+pub const OFFER_RULES: &[OfferRule] = &[
+    OfferRule {
+        id: COMMON_CHORD_BEFORE_SIGN,
+        summary: "Offers the reading's chord in the key its interpretation turns to after the moment, where the \
+                  moment's chord and every chord before the first chord heard in that key are diatonic in both keys: \
+                  the change of key placed at a common chord before its sign.",
+        citations: &[
+            Citation { source: KOSTKA_PAYNE_ALMEN_2023, locator: "p. 304" },
+            Citation { source: BURSTEIN_STRAUS_2016, locator: "p. 371" },
+            Citation { source: TEMPERLEY_2001, locator: "p. 217" },
+        ],
+        provenance: "docs/design/listener-state.md, decision 6",
+    },
+    OfferRule {
+        id: LEADS_TO_DOMINANT,
+        summary: "Offers the chord in a key too whose dominant follows and has shown itself, by going to its tonic or VI, \
+                  after a six-four, or by a rest or a whole measure on it, where \
+                  the chord only interrupts music heard in that key, or comes just before the first of it, and the key \
+                  has every chord on the way.",
+        citations: &[
+            Citation { source: ALDWELL_SCHACHTER_CADWALLADER_2019, locator: "pp. 248–249" },
+            Citation { source: KOSTKA_PAYNE_ALMEN_2023, locator: "pp. 147, 256, 286, 304" },
+            Citation { source: CAPLIN_2024, locator: "p. 102" },
+        ],
+        provenance: "docs/design/listener-state.md, decision 66",
+    },
+];

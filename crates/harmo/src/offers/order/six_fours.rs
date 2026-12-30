@@ -4,7 +4,7 @@
 
 use crate::engine::listened::unrecorded;
 use crate::offers::beat::{BEAT_LEVEL, unit};
-use crate::pitch::pitch_class;
+use crate::pitch::{Tpc, pitch_class};
 use crate::rules::key::sign::slices_over_bass;
 use crate::score::slicing::Slice;
 use crate::theory::chord::Quality;
@@ -21,6 +21,11 @@ impl SixFours {
     pub fn at(slices: &[Slice], now: usize) -> SixFours {
         SixFours { pedal: pedal(&slices[..=now]), cadential: cadential(slices, now) }
     }
+}
+
+/// Reports whether the six-four on a root at slice `now` is cadential, so that it belongs to the dominant on its bass.
+pub fn is_cadential_on(root: Tpc, slices: &[Slice], now: usize) -> bool {
+    cadential(slices, now).iter().any(|&(of_six_four, _)| of_six_four == pitch_class(root))
 }
 
 /// The qualities a six-four has with each sixth above its bass, in semitones; its root lies a perfect fourth above.

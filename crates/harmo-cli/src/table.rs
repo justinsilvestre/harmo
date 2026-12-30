@@ -16,6 +16,7 @@ use harmo::considered::considered;
 use harmo::heard::Heard;
 use harmo::offers::config::OfferConfig;
 use harmo::output::beneath::{BeneathOutput, beneath_of};
+use harmo::output::key_beneath::{KeyBeneathOutput, keys_beneath_of};
 use harmo::score::model::Score;
 use harmo::score::musicxml::read_score;
 use harmo::theory::label::Label;
@@ -78,6 +79,9 @@ pub fn tables(
     let beneath = beneath_of(score, (&search.analysis, &search.slices), &search.config.offers);
     let is_asked = |found: &BeneathOutput| moments.iter().any(|&at| found.covers(at));
     tables.go_on_beneath(beneath.into_iter().filter(is_asked).collect());
+    let within = keys_beneath_of(score, (&search.analysis, &search.slices), &search.config.offers);
+    let is_asked = |found: &KeyBeneathOutput| moments.iter().any(|&at| found.covers(at));
+    tables.go_on_within(within.into_iter().filter(is_asked).collect());
     for (heard, rows, (named, known)) in &found {
         tables.add(heard, rows, (named, known, all));
     }

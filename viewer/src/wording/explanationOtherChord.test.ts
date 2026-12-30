@@ -2,7 +2,7 @@ import { expect, test } from "vitest";
 import type { JointOffer } from "../analysisDocument";
 import { offer, reading } from "../testing/documentBuilders";
 import type { Question } from "./explanationQuestions";
-import { functionHeading, whichChordSection } from "./explanationOtherChord";
+import { changeSection, functionHeading, whichChordSection } from "./explanationOtherChord";
 
 test.each([
   ["V7", "Mm7", "dominant seventh"],
@@ -52,5 +52,41 @@ test("says the notes form a chord only where they are the chord's notes, and oth
   );
   expect(second).toBe(
     "Heard as I⁶ in G, the notes form a G major triad in first inversion, with B in the bass.",
+  );
+});
+
+test("names the bass that a chord is offered over where another note is lowest at the moment", () => {
+  const over = (is_to_come: boolean): JointOffer => {
+    const elsewhere = { is_to_come, name: "C", onset: is_to_come ? 2 : 0 };
+    const heard = offer("C", "I", {
+      order: standings(["G", "C", "E"], [], []),
+      findings: bass("G3"),
+      bass_elsewhere: elsewhere,
+    });
+    heard.reading = reading("C", "I", { root: "C", quality: "M", inversion: 0 });
+    return heard;
+  };
+  expect(hearings([over(false), over(true)])).toEqual([
+    "Heard as I in C, the notes form a C major triad in root position, over the C that was in the bass.",
+    "Heard as I in C, the notes form a C major triad in root position, whose root, C, comes into the bass.",
+  ]);
+});
+
+test("says over which bass a chord goes on where another note is lowest at the moment", () => {
+  const goesOn = offer("C", "I", {
+    span: [0, 4],
+    findings: bass("G3"),
+    bass_elsewhere: { is_to_come: false, name: "C", onset: 1 },
+  });
+  const changes = offer("C", "V", { span: [2, 4], findings: bass("G3") });
+  const input = {
+    offers: [goesOn, changes],
+    inspected: 0,
+    beatOf: (time: number) => ({ measure: "1", beat: 1 + time }),
+    measureOf: () => "1",
+  };
+  const section = changeSection(input, { kind: "change", answers: [], pair: [0, 1] });
+  expect(section.sentences[0]!.text).toBe(
+    "Heard as I in C, the chord that began at m. 1, beat 1 goes on through m. 1, beat 3, over the C that was in the bass at m. 1, beat 2.",
   );
 });
