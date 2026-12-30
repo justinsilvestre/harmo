@@ -1123,39 +1123,51 @@
           <alter>-1</alter>
           <octave>3</octave>
         </pitch>
-        <duration>630</duration>
-        <type>64th</type>
+        <duration>1008</duration>
+        <type>32nd</type>
+        <time-modification>
+          <actual-notes>5</actual-notes>
+          <normal-notes>4</normal-notes>
+        </time-modification>
         <stem>up</stem>
         <beam number="1">begin</beam>
         <beam number="2">begin</beam>
         <beam number="3">begin</beam>
-        <beam number="4">begin</beam>
+        <notations>
+          <tuplet type="start" />
+        </notations>
       </note>
       <note>
         <pitch>
           <step>F</step>
           <octave>3</octave>
         </pitch>
-        <duration>630</duration>
-        <type>64th</type>
+        <duration>1008</duration>
+        <type>32nd</type>
+        <time-modification>
+          <actual-notes>5</actual-notes>
+          <normal-notes>4</normal-notes>
+        </time-modification>
         <stem>up</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
         <beam number="3">continue</beam>
-        <beam number="4">continue</beam>
       </note>
       <note>
         <pitch>
           <step>G</step>
           <octave>3</octave>
         </pitch>
-        <duration>630</duration>
-        <type>64th</type>
+        <duration>1008</duration>
+        <type>32nd</type>
+        <time-modification>
+          <actual-notes>5</actual-notes>
+          <normal-notes>4</normal-notes>
+        </time-modification>
         <stem>up</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
         <beam number="3">continue</beam>
-        <beam number="4">continue</beam>
       </note>
       <note>
         <pitch>
@@ -1163,13 +1175,16 @@
           <alter>-1</alter>
           <octave>3</octave>
         </pitch>
-        <duration>630</duration>
-        <type>64th</type>
+        <duration>1008</duration>
+        <type>32nd</type>
+        <time-modification>
+          <actual-notes>5</actual-notes>
+          <normal-notes>4</normal-notes>
+        </time-modification>
         <stem>up</stem>
         <beam number="1">continue</beam>
         <beam number="2">continue</beam>
-        <beam number="3">end</beam>
-        <beam number="4">end</beam>
+        <beam number="3">continue</beam>
       </note>
       <note>
         <pitch>
@@ -1177,11 +1192,19 @@
           <alter>-1</alter>
           <octave>3</octave>
         </pitch>
-        <duration>2520</duration>
-        <type>16th</type>
+        <duration>1008</duration>
+        <type>32nd</type>
+        <time-modification>
+          <actual-notes>5</actual-notes>
+          <normal-notes>4</normal-notes>
+        </time-modification>
         <stem>up</stem>
         <beam number="1">end</beam>
         <beam number="2">end</beam>
+        <beam number="3">end</beam>
+        <notations>
+          <tuplet type="stop" />
+        </notations>
       </note>
     </measure>
     <!--========================= Measure 20 =========================-->
