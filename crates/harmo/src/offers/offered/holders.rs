@@ -174,7 +174,8 @@ fn led_to_dominants(
     config: &OfferConfig,
 ) -> (Kept<Given, Affordable>, Vec<(Given, NotOffered)>) {
     let given = |label: &Label| kept.iter().map(|(given, _)| given).find(|given| given.label() == *label);
-    let named = led_to(heard, config).into_iter().filter(|(name, _, _)| given(name).is_none());
+    let readings: Vec<Label> = kept.iter().map(|(given, _)| given.label()).collect();
+    let named = led_to(heard, &readings, config).into_iter().filter(|(name, _, _)| given(name).is_none());
     let named: Vec<Given> = named
         .filter_map(|(name, renamed, led)| Some(given(&renamed)?.renamed(name, Question::LeadsTo(led))))
         .collect();

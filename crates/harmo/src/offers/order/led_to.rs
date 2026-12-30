@@ -17,6 +17,7 @@ use super::chords;
 use super::look_back::Ranked;
 use super::{key_index, look_back};
 use crate::engine::model::{Category, Function};
+use crate::offers::beat::BEAT_LEVEL;
 use crate::pitch::{Tpc, pitch_class};
 use crate::rules::function::vocabulary::interpret;
 use crate::rules::key::sign::is_dominant_of;
@@ -138,12 +139,12 @@ impl<'a, R: Fn(usize) -> Option<&'a Ranked>> Music<'a, R> {
     fn may_show(&self, last: usize) -> Vec<((u8, Mode), Shown)> {
         let mut found = Vec::new();
         let next = last + 1;
-        if next < self.slices.len() && self.is_same_phrase(next, last) {
+        if self.reaches_beat(next, last) {
             found.extend(self.falls_to(next).into_iter().map(|tonic| (tonic, Shown::Tonic(next))));
         }
         let Some(bass) = self.basses[last] else { return found };
         let tonic = pitch_class(bass - 1);
-        if next < self.slices.len() && self.is_same_phrase(next, last) {
+        if self.reaches_beat(next, last) {
             let rises_to = |mode: &Mode| {
                 let sixth = if *mode == Mode::Major { 9 } else { 8 };
                 self.basses[next].is_some_and(|bass| pitch_class(bass) == (tonic + sixth) % 12)
@@ -157,7 +158,9 @@ impl<'a, R: Fn(usize) -> Option<&'a Ranked>> Music<'a, R> {
             found.extend(modes.map(|mode| ((tonic, mode), Shown::Submediant(next))));
         }
         if last > 0 && self.basses[last - 1] == Some(bass) && self.is_same_phrase(last - 1, last) {
-            let has_six_four = self.is_heard(last - 1, tonic) && self.is_heard(last, tonic + 11);
+            // The tonic moves to the leading tone over the bass held.
+            let has = |at: usize| (self.is_heard(at, tonic), self.is_heard(at, tonic + 11));
+            let has_six_four = has(last - 1) == (true, false) && has(last) == (false, true);
             let modes = if has_six_four { self.modes_of(last - 1, tonic) } else { vec![] };
             found.extend(modes.into_iter().map(|tonic| (tonic, Shown::SixFour(last))));
         }
@@ -165,11 +168,22 @@ impl<'a, R: Fn(usize) -> Option<&'a Ranked>> Music<'a, R> {
         if self.rests_after(last) && held.any(|at| self.is_heard(at, tonic + 11)) {
             found.extend([Mode::Major, Mode::Minor].map(|mode| ((tonic, mode), Shown::Rest(last))));
         }
+        let is_over_dominant = |at: usize| self.basses[at].is_some_and(|bass| is_in_dominant(bass, tonic));
         let mut measure = self.measure_before(last + 1);
-        if self.ends_measure(last) && measure.any(|at| self.is_heard(at, tonic + 11)) {
+        if self.ends_measure(last)
+            && self.measure_before(last + 1).all(is_over_dominant)
+            && measure.any(|at| self.is_heard(at, tonic + 11))
+        {
             found.extend([Mode::Major, Mode::Minor].map(|mode| ((tonic, mode), Shown::Measure(last))));
         }
         found
+    }
+
+    /// Whether the slice is on a beat and goes on with the phrase of the one before.
+    fn reaches_beat(&self, at: usize, before: usize) -> bool {
+        at < self.slices.len()
+            && self.is_same_phrase(at, before)
+            && self.slices[at].metric_level >= BEAT_LEVEL
     }
 
     fn is_heard(&self, at: usize, class: u8) -> bool {
@@ -203,18 +217,20 @@ impl<'a, R: Fn(usize) -> Option<&'a Ranked>> Music<'a, R> {
     }
 
     /// The tonics, each a pitch class and a mode, whose triad may sound at the slice with a note of its dominant seventh in the bass
-    /// before it and the leading tone heard over that bass or another such note: only there can a dominant go to its tonic.
+    /// before it, the leading tone heard over that bass or another such note, and its own root or third in the bass: only there can
+    /// a dominant go to its tonic.
     fn falls_to(&self, at: usize) -> Vec<(u8, Mode)> {
         let Some(bass) = self.basses[at - 1] else { return vec![] };
-        let is_in_dominant =
-            |bass: Tpc, tonic: u8| [7, 11, 2, 5].contains(&((pitch_class(bass) + 12 - tonic) % 12));
         let is_after_dominant = |tonic: u8| {
             let is_over_it =
                 |&over: &usize| self.basses[over].is_some_and(|bass| is_in_dominant(bass, tonic));
             let mut dominant = (0..at).rev().take_while(is_over_it);
             is_in_dominant(bass, tonic) && dominant.any(|over| self.is_heard(over, tonic + 11))
         };
-        let tonics = (0..12).filter(|&tonic| self.is_heard(at, tonic) && is_after_dominant(tonic));
+        let is_bass = |tonic: u8, bass: Tpc| [0, 3, 4].contains(&((pitch_class(bass) + 12 - tonic) % 12));
+        let may_be_tonic =
+            |tonic: u8| self.is_heard(at, tonic) && self.basses[at].is_none_or(|bass| is_bass(tonic, bass));
+        let tonics = (0..12).filter(|&tonic| may_be_tonic(tonic) && is_after_dominant(tonic));
         tonics.flat_map(|tonic| self.modes_of(at, tonic)).collect()
     }
 
@@ -309,6 +325,11 @@ impl<'a, R: Fn(usize) -> Option<&'a Ranked>> Music<'a, R> {
         }
         (count == Some(1)).then(|| led(Place::JustBefore { after })).flatten()
     }
+}
+
+/// Whether the note belongs to the dominant seventh chord of the tonic.
+fn is_in_dominant(note: Tpc, tonic: u8) -> bool {
+    [7, 11, 2, 5].contains(&((pitch_class(note) + 12 - tonic) % 12))
 }
 
 /// Whether the root is the key's fifth degree, as that of a dominant that is no leading-tone chord is.

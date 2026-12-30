@@ -20,9 +20,12 @@ pub fn leading(heard: &Heard, keys: &KeyFits, config: &OfferConfig) -> Vec<LookB
 }
 
 /// The names of the chords of the moment heard in the keys to whose dominants they lead, each with the reading it renames
-/// (`offers::order::led_to`).
-pub fn led_to(heard: &Heard, config: &OfferConfig) -> Vec<(Label, Label, LedTo)> {
-    let rank = |at: usize| ranked(&heard.when(at, f64::INFINITY), config);
+/// (`offers::order::led_to`), where `readings` are those that `affordable_labels` gives the moment.
+pub fn led_to(heard: &Heard, readings: &[Label], config: &OfferConfig) -> Vec<(Label, Label, LedTo)> {
+    let rank = |at: usize| match at == heard.now() {
+        true => (!readings.is_empty()).then(|| Ranked::of(&Moment::alone(heard), readings)),
+        false => ranked(&heard.when(at, f64::INFINITY), config),
+    };
     look_backs(heard, config).led_to((heard.slices(), heard.now()), &rank)
 }
 
