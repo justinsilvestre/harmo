@@ -35,3 +35,5 @@ The degrees of a home key are the chords of its scale and those it borrows from 
 **Tonicizations are told as well.** The `tonicizations` of the analysis document say that one key was visited briefly and not confirmed. This says which key goes on, also through several keys in a row, and names the chords from there. The two often speak of the same stretch.
 
 **Where it goes wrong.** Harmo judges the keys that it ranks first, so where it ranks a wrong key first, what it says of the stretch is wrong as well. Between a minor key and its relative major, which of the two is home is often open, and harmo names the one that settled last, and later the one in which the music opened, if it closes. The same happens between a key and its dominant where the music closes in each in turn.
+
+**Known fault: the main key in a piece that opens away from its tonic.** Harmo takes the main key from the opening triad, so where a piece opens on the tonic triad of another key, and that key closes later, harmo can name that key as the main one. On `tune`, 6% of the music about which harmo names a main key gets another main key than the experts' (by duration, where they agree on one).
