@@ -1,7 +1,9 @@
 //! The readers that work after the search: they read the readings it holds, and the score,
-//! and name the cadences, phrase endings, key changes and tonicizations those readings imply.
+//! and name the cadences, phrase endings, key changes and tonicizations those readings imply, and the chords that only decorate
+//! another.
 //! Their rules cite their sources like the search's rules, but add nothing to any score.
 
+pub mod beneath;
 pub mod cadence;
 pub mod modulation;
 pub mod phrase;
@@ -53,5 +55,10 @@ pub const READERS: &[Reader] = &[
         topic: "Tonicization",
         reads: "the readings after the search",
         rules: tonicization::rules::TONICIZATION_RULES,
+    },
+    Reader {
+        topic: "Chord beneath another",
+        reads: "the readings ranked first, as they follow one another",
+        rules: beneath::rules::BENEATH_RULES,
     },
 ];

@@ -125,6 +125,7 @@ def decode(document, slices=None):
             "until": moment["until"],
             "given": moment.get("given", moment["until"]),
             "rows": [_row(row, document) for row in moment["rows"]],
+            "beneath": document["beneath"][moment["beneath"]] if "beneath" in moment else None,
         }
         for moment in wanted
     }

@@ -4,16 +4,21 @@ counts, so nothing here holds the name of a passage, a piece or a place."""
 import collections
 import random
 
+from lib.beneath import SILENT, VERDICTS, is_said
 from lib.standing import FIRST, LOWER, NAMELESS, STATUSES
 
 DRAWS = 2000
 FEWEST_ASIDE = 5  # Fewer passages than this could tell which they are.
 
 
-def passage_status(passage):
+def passage_status(passage, with_beneath=False):
     """Returns reached, partly, missed or no name, by the moments of which the collector was sure, or by all where there
-    is none. A moment that harmo has no name for isn't reached, but only where all are so is the passage called that."""
-    statuses = [moment["end"]["author"]["status"] for moment in _counted(passage)]
+    is none. A moment that harmo has no name for isn't reached, but only where all are so is the passage called that.
+    `with_beneath` counts a moment as reached, too, where harmo says that the author's main chord goes on beneath."""
+    statuses = [
+        FIRST if with_beneath and is_said(moment) else moment["end"]["author"]["status"]
+        for moment in _counted(passage)
+    ]
     firsts = [status == FIRST for status in statuses]
     if set(statuses) == {NAMELESS}:
         return NAMELESS
@@ -71,6 +76,27 @@ def tally(passages):
             **_places(_entries(moments, "argued"), lambda entry: entry),
             "above": sum(entry["above"] > 0.5 for entry in _entries(moments, "argued")),
         },
+        "beneath": _beneath(passages),
+    }
+
+
+def _beneath(passages):
+    """Counts what harmo says goes on beneath the chords that authors hear as decorating another, and how often it says
+    so of a chord that the author names without a word of that."""
+    moments = [moment for passage in passages for moment in _counted(passage)]
+    decorating = [moment for moment in moments if moment["decorates"]]
+    others = [moment for moment in moments if not moment["decorates"] and moment["asks"] == "reading"]
+    verdicts = collections.Counter(moment["beneath"]["verdict"] for moment in decorating)
+    reached = sum(passage_status(passage, with_beneath=True) == "reached" for passage in passages)
+    firsts = sum(is_said(moment) or moment["end"]["author"]["status"] == FIRST for moment in moments)
+    return {
+        "all": len(decorating),
+        **{verdict: verdicts[verdict] for verdict in VERDICTS},
+        "others": len(others),
+        "others said to decorate": sum(moment["beneath"]["verdict"] != SILENT for moment in others),
+        "others demoted": sum(moment["beneath"]["demotes"] for moment in others),
+        "passages reached with it": reached,
+        "moments reached with it": firsts,
     }
 
 
@@ -84,6 +110,7 @@ def _without_rare(found, passages, fewest):
     holders = {
         "also accepted": [p for p in passages if _entries(_counted(p), "others")],
         "decorating chord": [p for p in passages if any(moment["decorates"] for moment in _counted(p))],
+        "beneath": [p for p in passages if any(moment["decorates"] for moment in _counted(p))],
         "argued against": [p for p in passages if _entries(_counted(p), "argued")],
         "no name, by notes": [
             p for p in passages if any("by notes" in m["end"]["author"] for m in _counted(p))

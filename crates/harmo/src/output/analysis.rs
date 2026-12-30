@@ -1,6 +1,7 @@
 //! The analysis document: the main line, one reading for each chord span, the readings offered for it,
 //! and the rules behind each reading.
 
+use super::beneath::{BeneathOutput, beneath_output};
 use super::cadences::held::cadences_held_by_slice;
 use super::cadences::{CadenceContext, CadencesOutput, cadences_output};
 use super::committed_keys::{CommittedKeyContext, CommittedKeyOutput, committed_keys_output};
@@ -47,6 +48,8 @@ pub struct AnalysisOutput {
     /// The stretches that turn toward another key for a moment and are heard within the key around them,
     /// in the main line and in the main line as it stood after each slice.
     pub tonicizations: TonicizationsOutput,
+    /// The chords that only decorate another, which goes on beneath them, among the readings ranked first once settled.
+    pub beneath: Vec<BeneathOutput>,
     /// When each slice sounds. Slice indices elsewhere in the document are positions in this list.
     pub slices: Vec<SliceOutput>,
     /// The main line as it stood after each slice, one entry per slice.
@@ -150,6 +153,7 @@ pub fn build_output(
         phrases: phrases_output(&cadence_context, &offered),
         key_changes: key_changes_output(&cadence_context, &offered),
         tonicizations: tonicizations_output(&cadence_context, &offered),
+        beneath: beneath_output(&cadence_context, &offered),
         slices: slices_output(score, slices, analysis),
         moments: moments_output(&line, slices),
         held_starts: held_starts.into_iter().map(|at| held_start_output(at, &context)).collect(),

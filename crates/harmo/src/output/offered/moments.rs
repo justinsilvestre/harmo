@@ -31,6 +31,8 @@ pub struct OfferedMoment {
 #[derive(Debug)]
 pub struct HeardThere {
     pub hearer: OfferedHearer,
+    /// The reading itself, which `hearer` names.
+    pub label: Label,
     /// The cadences arriving at the moment: the one the reading hears, then those it may be heard to make in its
     /// place.
     pub cadences: Vec<CadencePlaceOutput>,
@@ -87,6 +89,7 @@ fn heard_there(
             key: hearing.label.key.name(),
             figure: hearing.label.figure(),
         },
+        label: hearing.label,
         cadences: hearing.cadences_now().map(|cadence| place(context, &cadence)).collect(),
         ends_phrase: hearing.ends_phrase,
         key_changes: key_changes_now(heard, &segments)
