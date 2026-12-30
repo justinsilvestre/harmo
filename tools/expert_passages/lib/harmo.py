@@ -126,9 +126,17 @@ def decode(document, slices=None):
             "given": moment.get("given", moment["until"]),
             "rows": [_row(row, document) for row in moment["rows"]],
             "beneath": document["beneath"][moment["beneath"]] if "beneath" in moment else None,
+            "key_beneath": _key_beneath(moment, document) if "key_beneath" in moment else None,
         }
         for moment in wanted
     }
+
+
+def _key_beneath(moment, document):
+    """Returns what harmo says of the key at a moment, with the chord there named from home."""
+    said = document["keys_beneath"][moment["key_beneath"]]
+    chord = next(c for c in said["chords"] if c["slices"][0] <= moment["slice"] < c["slices"][1])
+    return {**{name: said[name] for name in ("key", "home", "says")}, "from_home": chord["from_home"]}
 
 
 def _row(row, document):

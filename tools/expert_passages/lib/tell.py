@@ -1,5 +1,6 @@
 """Writes the counts of a run as lines of text, none longer than 100 characters."""
 
+from lib import keys_beneath
 from lib.beneath import ANOTHER, AS_AUTHOR, SILENT
 from lib.nearest import KINDS
 from lib.standing import ABSENT, FIRST, LOWER, NAMELESS, STATUSES
@@ -39,6 +40,8 @@ def _places(run):
             yield f"  {moment['at']:>7}  {' or '.join(moment['author'])}: {_told(moment['end']['author'])}"
             if moment["beneath"]["says"]:
                 yield f"{'':11}harmo, beside its readings: {moment['beneath']['says']}"
+            if moment["key_beneath"]["says"]:
+                yield f"{'':11}harmo, of the key: {moment['key_beneath']['says']} ({moment['key_beneath']['verdict']})"
             if "instead" in moment:
                 yield f"{'':11}harmo first: {' or '.join(moment['instead']['first'])}{_near(moment)}"
         for anew in passage["reconsiders"]:
@@ -100,7 +103,7 @@ def _overall(totals):
         ]
     if found["argued against"]["all"]:
         lines += [f"  argued against and yet above the author's: {found['argued against']['above']}"]
-    return [*lines, "", *_beneath(found), *_nearest(found["nearest"])]
+    return [*lines, "", *_beneath(found), *_key_beneath(found), *_nearest(found["nearest"])]
 
 
 def _beneath(found):
@@ -122,6 +125,14 @@ def _beneath(found):
         ),
         "",
     ]
+
+
+def _key_beneath(found):
+    lines = ["The home key that goes on beneath, which harmo says beside its readings"]
+    for name, counts in found["key beneath"].items():
+        said = ", ".join(f"{verdict} {counts[verdict]}" for verdict in keys_beneath.VERDICTS)
+        lines.append(f"  {name} ({counts['all']} moments): {said}")
+    return [*lines, ""]
 
 
 def _nearest(counts):

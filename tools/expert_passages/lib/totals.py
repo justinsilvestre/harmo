@@ -4,6 +4,7 @@ counts, so nothing here holds the name of a passage, a piece or a place."""
 import collections
 import random
 
+from lib import keys_beneath
 from lib.beneath import SILENT, VERDICTS, is_said
 from lib.standing import FIRST, LOWER, NAMELESS, STATUSES
 
@@ -77,6 +78,7 @@ def tally(passages):
             "above": sum(entry["above"] > 0.5 for entry in _entries(moments, "argued")),
         },
         "beneath": _beneath(passages),
+        "key beneath": _key_beneath(moments),
     }
 
 
@@ -97,6 +99,18 @@ def _beneath(passages):
         "others demoted": sum(moment["beneath"]["demotes"] for moment in others),
         "passages reached with it": reached,
         "moments reached with it": firsts,
+    }
+
+
+def _key_beneath(moments):
+    """Counts what harmo says of a home key beneath, where its first readings differ from the author and where they don't."""
+    asked = [moment for moment in moments if moment["asks"] != "chord"]
+    parted = {True: [], False: []}
+    for moment in asked:
+        parted[moment["end"]["author"]["status"] == FIRST].append(moment["key_beneath"]["verdict"])
+    return {
+        name: {"all": len(verdicts), **{verdict: verdicts.count(verdict) for verdict in keys_beneath.VERDICTS}}
+        for name, verdicts in (("author first", parted[True]), ("author not first", parted[False]))
     }
 
 

@@ -12,6 +12,7 @@ use harmo::offers::main_line::{LineChord, main_line};
 use harmo::output::analysis::AnalysisOutput;
 use harmo::output::analysis::{ReadingOutput, segment_document};
 use harmo::output::beneath::beneath_of;
+use harmo::output::key_beneath::keys_beneath_of;
 use harmo::output::offers::JointOfferOutput;
 use harmo::score::musicxml::read_score;
 use harmo::theory::label::Label;
@@ -147,14 +148,21 @@ pub fn run(args: &Args) -> Result<(), String> {
     Ok(())
 }
 
-/// Says which chord goes on beneath the one ranked first at the moment, where that one only decorates it.
+/// Says which chord goes on beneath the one ranked first at the moment, where that one only decorates it, and which home key
+/// beneath the key visited.
 fn print_beneath((score, search): (&harmo::score::model::Score, &ScoreSearch), at: usize, offer_lag: f64) {
     let config = OfferConfig { offer_lag, ..search.config.offers.clone() };
     let found = beneath_of(score, (&search.analysis, &search.slices), &config);
+    let music = trace::words::Music { score, slices: &search.slices };
     if let Some(found) = found.iter().find(|found| found.covers(at)) {
         println!("THE CHORD BENEATH");
-        let music = trace::words::Music { score, slices: &search.slices };
         crate::beneath::lines(found, music).iter().for_each(|line| println!("{line}"));
+        println!();
+    }
+    let keys = keys_beneath_of(score, (&search.analysis, &search.slices), &config);
+    if let Some(found) = keys.iter().find(|found| found.covers(at)) {
+        println!("THE KEY BENEATH");
+        crate::beneath::key_lines(found, at, music).iter().for_each(|line| println!("{line}"));
         println!();
     }
 }

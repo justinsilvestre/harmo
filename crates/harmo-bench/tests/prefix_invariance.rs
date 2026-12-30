@@ -37,6 +37,7 @@ use harmo::output::cadences::CadenceContext;
 use harmo::output::cadences::held::cadences_held_by_slice;
 use harmo::output::cadences::offers::readings_in_beam;
 use harmo::output::key::status::key_status_output;
+use harmo::output::key_beneath::keys_beneath_of;
 use harmo::output::offered::moments::offered_moment;
 use harmo::output::offers::{OfferContext, OffersOutput, offers_output};
 use harmo::readers::modulation::key_changes;
@@ -178,6 +179,7 @@ fn heard(score: &Score, setup: Setup) -> Run {
     figure_offers(&run, &mut heard);
     committed(&run, &mut heard);
     chords_beneath(&run, &mut heard);
+    keys_beneath(&run, &mut heard);
     heard_now(&run, &mut heard);
     let given_at = Moment::moments(&analysis, &slices, 0.0).map(|moment| moment.given_at()).collect();
     Run { given_at, slices, heard }
@@ -296,6 +298,23 @@ fn chords_beneath(run: &Context, heard: &mut Heard) {
     for found in beneath_of(run.score, (run.analysis, run.slices), run.config) {
         let kind = slice_kind("chord beneath", found.slices.0);
         let told = (&found.reading, &found.main, found.how, &found.trace);
+        heard.insert((found.beam_slice, kind), format!("{told:?}"));
+    }
+}
+
+/// The stretches heard within a home key, each by the slice whose states show it.
+fn keys_beneath(run: &Context, heard: &mut Heard) {
+    for found in keys_beneath_of(run.score, (run.analysis, run.slices), run.config) {
+        let told = (
+            &found.slices,
+            &found.key,
+            &found.home,
+            &found.degree,
+            found.shown_by,
+            &found.chords,
+            &found.trace,
+        );
+        let kind = slice_kind("key beneath", found.slices.0);
         heard.insert((found.beam_slice, kind), format!("{told:?}"));
     }
 }

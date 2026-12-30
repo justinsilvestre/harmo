@@ -1,10 +1,11 @@
 //! The readers that work after the search: they read the readings it holds, and the score,
-//! and name the cadences, phrase endings, key changes and tonicizations those readings imply, and the chords that only decorate
-//! another.
+//! and name the cadences, phrase endings, key changes and tonicizations those readings imply, the chords that only decorate
+//! another, and the home key that goes on beneath a key visited.
 //! Their rules cite their sources like the search's rules, but add nothing to any score.
 
 pub mod beneath;
 pub mod cadence;
+pub mod key_beneath;
 pub mod modulation;
 pub mod phrase;
 pub mod tonicization;
@@ -60,5 +61,10 @@ pub const READERS: &[Reader] = &[
         topic: "Chord beneath another",
         reads: "the readings ranked first, as they follow one another",
         rules: beneath::rules::BENEATH_RULES,
+    },
+    Reader {
+        topic: "Key beneath another",
+        reads: "the readings ranked first, as they follow one another",
+        rules: key_beneath::rules::KEY_BENEATH_RULES,
     },
 ];

@@ -55,7 +55,7 @@ pub struct NamedReading {
 }
 
 impl NamedReading {
-    fn of(label: &Label) -> NamedReading {
+    pub(super) fn of(label: &Label) -> NamedReading {
         NamedReading { key: label.key.name(), figure: label.figure() }
     }
 }
@@ -91,9 +91,9 @@ pub fn beneath_of(
 }
 
 /// A chord of the readings ranked first, with the slices it covers.
-struct Heading {
-    slices: (usize, usize),
-    chord: ChordHeard,
+pub(super) struct Heading {
+    pub slices: (usize, usize),
+    pub chord: ChordHeard,
 }
 
 /// Lists the chords that decorate another, in time order.
@@ -128,7 +128,7 @@ fn describe(context: &CadenceContext, line: &[Heading], found: &Decoration) -> B
 
 /// Joins the readings ranked first into chords. Where several share the first rank, the one that goes on from the slice
 /// before is taken, or else the first of them. A slice that offers no reading ends the chord before it.
-fn ranked_first(slices: &[Slice], offered: &[OfferedMoment]) -> Vec<Heading> {
+pub(super) fn ranked_first(slices: &[Slice], offered: &[OfferedMoment]) -> Vec<Heading> {
     let mut line: Vec<Heading> = Vec::new();
     for moment in offered {
         let at = moment.at.slice;

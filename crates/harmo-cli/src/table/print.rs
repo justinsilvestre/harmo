@@ -47,6 +47,11 @@ pub fn print(tables: &TableOutput, (score, slices): (&Score, &[Slice]), asked: &
         println!("\nThe chord beneath:");
         beneath::lines(&tables.beneath[place], music).iter().for_each(|line| println!("{line}"));
     }
+    if let Some(place) = moment.key_beneath {
+        println!("\nThe key beneath:");
+        let lines = beneath::key_lines(&tables.keys_beneath[place], moment.slice, music);
+        lines.iter().for_each(|line| println!("{line}"));
+    }
     print_judged(tables);
 }
 
