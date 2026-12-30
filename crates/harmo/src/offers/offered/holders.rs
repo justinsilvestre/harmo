@@ -20,6 +20,7 @@ use crate::offers::order::cost::{
 use crate::offers::order::{Moment, put_in_order};
 use crate::score::slicing::Slice;
 use crate::theory::label::Label;
+use std::sync::Arc;
 
 /// Returns the beam as it stood `lag` quarter notes after the slice `at` began, best first.
 pub fn lagged_beam(analysis: &Analysis, slices: &[Slice], at: usize, lag: f64) -> Option<Ranking<Function>> {
@@ -28,7 +29,62 @@ pub fn lagged_beam(analysis: &Analysis, slices: &[Slice], at: usize, lag: f64) -
 
 pub fn offered_at(analysis: &Analysis, slices: &[Slice], at: usize, config: &OfferConfig) -> Vec<Label> {
     let heard = Heard::at(analysis, slices, at, config.offer_lag);
-    OfferPool::for_offers(&heard, config).map_or(vec![], |pool| offered_from(&heard, &pool, config))
+    listing(&heard, config).map_or(vec![], |listing| listing.labels().collect())
+}
+
+/// The readings offered at a moment, in order, each with its rank, which readings that no comparison tells apart share.
+pub struct Listing {
+    given: Vec<Given>,
+    ranks: Vec<usize>,
+    /// The hypotheses of the pool they were chosen from, in its order.
+    pool: Box<[KeyHypothesisId]>,
+}
+
+impl Listing {
+    /// The readings, each with every hypothesis it is offered from and why.
+    pub fn given(&self) -> &[Given] {
+        &self.given
+    }
+
+    /// The readings, each with the first hypothesis it is offered from.
+    pub fn holders(&self) -> impl Iterator<Item = (KeyHypothesisId, Label)> + '_ {
+        self.given.iter().map(|given| (given.first(), given.label()))
+    }
+
+    pub fn labels(&self) -> impl Iterator<Item = Label> + '_ {
+        self.given.iter().map(Given::label)
+    }
+
+    pub fn pool(&self) -> &[KeyHypothesisId] {
+        &self.pool
+    }
+
+    pub fn ranks(&self) -> &[usize] {
+        &self.ranks
+    }
+
+    /// The readings that share the first rank.
+    pub fn ranked_first(&self) -> impl Iterator<Item = Label> + '_ {
+        self.labels().zip(&self.ranks).filter(|&(_, &rank)| rank == 0).map(|(label, _)| label)
+    }
+}
+
+/// Returns the readings offered of the slice heard now, found once for the analysis, or `None` if no state is held. They are
+/// put in order after they are chosen, and those too costly to believe left out (`listed`); no score has a part in choosing them.
+pub fn listing(heard: &Heard, config: &OfferConfig) -> Option<Arc<Listing>> {
+    heard.shared_pools().listings.get_or_find(heard, config, || {
+        let pool = OfferPool::for_offers(heard, config)?;
+        Some(Arc::new(listing_from(heard, &pool, config)))
+    })
+}
+
+fn listing_from(heard: &Heard, pool: &OfferPool, config: &OfferConfig) -> Listing {
+    let (listed, ranks, _) = listed((heard, pool), chosen(heard, pool, config).given, false, config);
+    let mut hypotheses: Vec<KeyHypothesisId> = pool.hypotheses().collect();
+    // Those that give the moment several readings come once for each.
+    hypotheses.dedup();
+    let given = listed.into_items().into_iter().map(|(given, _)| given).collect();
+    Listing { given, ranks, pool: hypotheses.into() }
 }
 
 /// Returns the readings that the states held give slice `at`, before the list is put in order and shortened (`listed`): what
@@ -81,23 +137,14 @@ pub fn offered_given_at(
     config: &OfferConfig,
 ) -> Vec<OfferedGiven> {
     let heard = Heard::at(analysis, slices, at, config.offer_lag);
-    let Some(pool) = OfferPool::for_offers(&heard, config) else { return vec![] };
-    let offered = offered_given(&heard, &pool, config);
-    let places = unsettled_places(&heard, &offered);
-    offered.into_iter().zip(places).collect()
-}
-
-/// Returns the readings offered of the slice heard now, each with every hypothesis it is offered from and why.
-/// The readings are put in order after they are chosen, and those too costly to believe left out (`listed`); no score has a
-/// part in choosing them.
-pub fn offered_given(heard: &Heard, pool: &OfferPool, config: &OfferConfig) -> Vec<Given> {
-    let (listed, _) = listed((heard, pool), chosen(heard, pool, config).given, false, config);
-    listed.into_items().into_iter().map(|(given, _)| given).collect()
+    let Some(listing) = listing(&heard, config) else { return vec![] };
+    let places = unsettled_places(&heard, listing.given());
+    listing.given().iter().cloned().zip(places).collect()
 }
 
 /// What the offering decided of the readings that the states held give a moment, past the pool (`OfferPool::left_out`).
 pub struct Offering {
-    /// The readings offered, as `offered_given` returns them, each with why the cheapest does not keep it out.
+    /// The readings offered, as `listing` gives them, each with why the cheapest does not keep it out.
     pub offered: Kept<Given, Affordable>,
     /// Those left out for a member of their chord that has not sounded, each with its hypothesis.
     pub lacking: Vec<((KeyHypothesisId, Label), Unheard)>,
@@ -105,10 +152,10 @@ pub struct Offering {
     pub not_listed: Vec<(Given, NotOffered)>,
 }
 
-/// Decides which readings to offer, as `offered_given` does, and returns those left out as well, each with why.
+/// Decides which readings to offer, as `listing` does, and returns those left out as well, each with why.
 pub fn offering(heard: &Heard, pool: &OfferPool, config: &OfferConfig) -> Offering {
     let ByStates { given, lacking } = chosen(heard, pool, config);
-    let (offered, not_listed) = listed((heard, pool), given, true, config);
+    let (offered, _, not_listed) = listed((heard, pool), given, true, config);
     Offering { offered, lacking, not_listed }
 }
 
@@ -140,21 +187,25 @@ impl Weighed {
     }
 }
 
+/// The readings listed (`listed`), in order, the rank of each, and those left out, each with the reason.
+type Listed = (Kept<Given, Affordable>, Vec<usize>, Vec<(Given, NotOffered)>);
+
 /// Leaves out the readings chosen that cost too much to believe beside the cheapest (`offers::order::cost`), then those in a key
 /// left behind (`left_behind`), and puts the others in order (`offers::order`). All is done once the readings are chosen, so that
-/// no score has a part in what is held. Where `tells` is set, returns those left out too, each with the reason.
+/// no score has a part in what is held. Those left out are returned only where `tells` is set.
 fn listed(
     (heard, pool): (&Heard, &OfferPool),
     chosen: Vec<Given>,
     tells: bool,
     config: &OfferConfig,
-) -> (Kept<Given, Affordable>, Vec<(Given, NotOffered)>) {
+) -> Listed {
     let _ordering = crate::engine::unscored::ordering();
     let (mut kept, not_listed) = affordable((heard, pool), chosen, tells);
-    if kept.len() > 1 {
-        put_in_order(&Moment::of(heard, config), kept.as_mut_slice(), |(given, _)| given.label());
-    }
-    (kept, not_listed)
+    let ranks = match kept.len() > 1 {
+        true => put_in_order(&Moment::of(heard, config), kept.as_mut_slice(), |(given, _)| given.label()),
+        false => vec![0; kept.len()],
+    };
+    (kept, ranks, not_listed)
 }
 
 /// The readings that `listed` lists, before they are put in order.
@@ -233,7 +284,11 @@ pub fn offered_holders(
     pool: &OfferPool,
     config: &OfferConfig,
 ) -> Vec<(KeyHypothesisId, Label)> {
-    offered_given(heard, pool, config).iter().map(|given| (given.first(), given.label())).collect()
+    // Only the pool from which readings are offered has futures (`OfferPool::for_offers`).
+    match pool.has_futures() {
+        true => listing(heard, config).map_or(vec![], |listing| listing.holders().collect()),
+        false => listing_from(heard, pool, config).holders().collect(),
+    }
 }
 
 /// Returns the label that the hypothesis `hypothesis` gives the slice `at`.

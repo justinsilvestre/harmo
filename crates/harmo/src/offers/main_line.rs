@@ -12,10 +12,7 @@
 pub mod events;
 
 use super::config::OfferConfig;
-use super::offer::pool::OfferPool;
-use super::offered::by_states::Given;
-use super::offered::holders::offered_given;
-use super::order::tied_groups;
+use super::offered::holders::listing;
 use crate::engine::bass::Bass;
 use crate::engine::model::{ChordSegment, Function, KeyHypothesisId, KeySegment};
 use crate::engine::path::SegmentReading;
@@ -137,20 +134,17 @@ impl Report {
 impl Choice {
     /// The reading ranked first at the moment heard goes on, or one that shares its rank; at the slice itself, any offered does.
     fn at(heard: &Heard, config: &OfferConfig) -> Choice {
-        let Some(pool) = OfferPool::for_offers(heard, config) else { return Choice::default() };
-        let given = offered_given(heard, &pool, config);
-        let mut going_on: Vec<Label> = given.iter().map(Given::label).collect();
-        if config.offer_lag > 0.0 {
-            going_on
-                .truncate(tied_groups(heard, &going_on, config).iter().filter(|&&rank| rank == 0).count());
-        }
-        Choice { first: given.first().map(|given| First::of(heard, given)), going_on }
+        let Some(listing) = listing(heard, config) else { return Choice::default() };
+        let going_on = match config.offer_lag > 0.0 {
+            true => listing.ranked_first().collect(),
+            false => listing.labels().collect(),
+        };
+        Choice { first: listing.holders().next().map(|first| First::of(heard, first)), going_on }
     }
 }
 
 impl First {
-    fn of(heard: &Heard, given: &Given) -> First {
-        let (label, hypothesis) = (given.label(), given.first());
+    fn of(heard: &Heard, (hypothesis, label): (KeyHypothesisId, Label)) -> First {
         First { label, segment: segment_named(heard.segment(hypothesis), &label), hypothesis }
     }
 }

@@ -12,6 +12,13 @@ pub type FastHashSet<T> = HashSet<T, BuildHasherDefault<FastHasher>>;
 
 const SEED: u64 = 0x51_7c_c1_b7_27_22_0a_95;
 
+/// Returns a word whose every bit tells of all the bits of `word`, for a hash of several small values packed into one: a map
+/// chooses the place of a key by the lowest bits, on which `FastHasher` lets only the lowest bits of the last word tell.
+pub fn folded(word: u64) -> u64 {
+    let mixed = word.wrapping_mul(SEED);
+    mixed ^ mixed >> 32
+}
+
 #[derive(Default, Clone, Copy)]
 pub struct FastHasher {
     hash: u64,

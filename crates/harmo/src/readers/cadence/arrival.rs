@@ -5,7 +5,7 @@
 
 use super::CadenceKind;
 use super::chords::{MAJOR_THIRD, cadential_dominant_key, dominant, is_root_triad, slices_in};
-use super::detector::{HEARD_AHEAD, Moment, detect};
+use super::detector::{self, HEARD_AHEAD, Moment, detect};
 use super::judgment::{Judgment, Role};
 use super::meter::{STRONG_BEAT, authentic_level};
 use super::reader::{Arrival, NOTHING_HEARD, kept_goals};
@@ -107,9 +107,10 @@ fn states_dominant(slices: &[Slice], chord: &KeySegment) -> bool {
         let member = chord.heard.chord.members().nth(index);
         member.is_some_and(|member| sounding.iter().flat_map(|slice| &slice.notes).any(|n| n.tpc == member))
     };
-    let voices: Vec<_> = sounding.iter().flat_map(|slice| &slice.notes).map(|n| (n.part, n.voice)).collect();
+    let mut voices = sounding.iter().flat_map(|slice| &slice.notes).map(|n| (n.part, n.voice));
+    let first = voices.next();
     let is_shared =
-        sounding.iter().any(|slice| slice.notes.len() > 1) || voices.iter().any(|v| *v != voices[0]);
+        sounding.iter().any(|slice| slice.notes.len() > 1) || voices.any(|voice| Some(voice) != first);
     is_shared && sounds(ROOT) && (sounds(THIRD) || sounds(SEVENTH))
 }
 
@@ -130,6 +131,17 @@ fn appears(slices: &[Slice], arrival: &KeySegment) -> bool {
             .find(|slice| !is_lone(slice))
             .is_some_and(|slice| holds(chord, &slice.notes));
     is_struck && is_over_root && states_chord
+}
+
+/// Whether `may_be_authentic` may hold, by what the two chords are, whenever the chord before began.
+pub fn may_follow_as_tonic(before: &KeySegment, arrival: &KeySegment) -> bool {
+    may_follow(before, arrival) && detector::are_dominant_and_tonic(before, arrival)
+}
+
+/// Whether `hear_arrival` may hear an authentic cadence at the last of a history's chords, by that chord and the one before it
+/// alone, whenever the history heard no first ending that a later one replaced by then.
+pub fn may_be_authentic(slices: &[Slice], before: &KeySegment, arrival: &KeySegment) -> bool {
+    may_arrive(slices, before, arrival) && detector::may_be_authentic(slices, before, arrival)
 }
 
 /// Hears whether the last chord of `path`, the chords that a history heard, arrives at a cadence, after the cadences

@@ -123,7 +123,8 @@ fn slice_keys(heard: &Heard, config: &EvalConfig) -> SliceKeys {
     let before = offered_from(heard, &pool, &without_pivot);
     let pivot = if before.len() == 1 { "pivot_alone" } else { "pivot_beside" };
     let base: Vec<Key> = Vec::new();
-    let (parallel, applied) = (parallel_key(heard, &pool), tonicized_key(heard, &pool));
+    let (parallel, applied) = (pool.hypotheses().next())
+        .map_or((None, None), |first| (parallel_key(heard, first), tonicized_key(heard, first)));
     let rule = |key: Key| -> Option<&'static str> {
         if base.contains(&key) || before.iter().any(|l| l.key == key) {
             return None;

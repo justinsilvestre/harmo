@@ -9,12 +9,13 @@ use crate::engine::fast_hash::{FastHashMap, FastHashSet};
 use crate::engine::model::{Function, KeyHypothesisId, KeySegment};
 use crate::heard::{Heard, lagged_slice};
 use crate::offers::config::OfferConfig;
-use crate::offers::offer::pool::OfferPool;
-use crate::offers::offered::holders::offered_from;
+use crate::offers::offered::holders::listing;
 use crate::offers::told::{goes_on, histories_before};
 use crate::pitch::Tpc;
 use crate::readers::cadence::CadenceKind;
-use crate::readers::cadence::arrival::{CadencesHeard, Music, hear_arrival, may_arrive, may_follow};
+use crate::readers::cadence::arrival::{
+    CadencesHeard, Music, hear_arrival, may_arrive, may_be_authentic, may_follow, may_follow_as_tonic,
+};
 use crate::readers::cadence::judgment::{Judgment, Role};
 use crate::readers::cadence::reader::prolongs_own_dominant;
 use crate::readers::cadence::repeats::{first_endings, is_replaced, replaced_by};
@@ -107,17 +108,16 @@ impl<'a> Histories<'a> {
             self.endings = Some((count, first_endings(heard.slices()).into()));
         }
         let endings = self.endings.as_ref().map(|(_, endings)| endings.clone()).expect("found above");
-        let is_authentic = |judgment: &Judgment| matches!(judgment.kind, CadenceKind::Pac | CadenceKind::Iac);
         let mut found = Vec::new();
         for before in self.chords_before(heard, hypothesis) {
             let opening = Opening { start: heard.now(), before };
-            found.extend(self.arrivals(heard, &endings, hypothesis, opening).find(is_authentic));
+            found.extend(self.arrivals(heard, &endings, hypothesis, opening).next());
         }
         found
     }
 
-    /// The cadences that the histories which began the chord of the moment at `opening` hear arrive there, for each chord they
-    /// heard before the one before it, and each beginning of that one.
+    /// The authentic cadences that the histories which began the chord of the moment at `opening` hear arrive there, for each
+    /// chord they heard before the one before it, and each beginning of that one.
     fn arrivals<'s>(
         &'s mut self,
         heard: &'s Heard,
@@ -127,19 +127,31 @@ impl<'a> Histories<'a> {
     ) -> impl Iterator<Item = Judgment> + 's {
         let Opening { start, before: last } = opening;
         let chord = sounded(heard, (start, heard.now() + 1), hypothesis);
-        let may_arrive_at = |last| may_follow(&heard.segment(last), &chord);
+        let has_replaced = !replaced_by(endings, start).is_empty();
+        let may_arrive_at = |last| match has_replaced {
+            true => may_follow(&heard.segment(last), &chord),
+            false => may_follow_as_tonic(&heard.segment(last), &chord),
+        };
         let may_be_heard = last != KeyHypothesisId::NONE && may_arrive_at(last);
         let earlier = if may_be_heard { self.openings(heard, last) } else { [].into() };
+        let music = self.music(heard, endings, start);
+        // The chord before, where a cadence may arrive after it, by where it began: few of the histories differ in that.
+        let mut begun: FastHashMap<usize, Option<KeySegment>> = FastHashMap::default();
         (0..earlier.len()).filter_map(move |index| {
             let earlier = earlier[index];
-            let before = sounded(heard, (earlier.start, start), last);
-            if !may_arrive(heard.slices(), &before, &chord) {
-                return None;
-            }
+            let before = *begun.entry(earlier.start).or_insert_with(|| {
+                let before = sounded(heard, (earlier.start, start), last);
+                let may_arrive = match has_replaced {
+                    true => may_arrive(heard.slices(), &before, &chord),
+                    false => may_be_authentic(music.slices, &before, &chord),
+                };
+                may_arrive.then_some(before)
+            });
+            let before = before?;
             let told = self.told(heard, endings, (earlier, last), before);
             let path = path(heard, endings, earlier.before, &[before, chord]);
-            let cadence = hear_arrival(self.music(heard, endings, start), &path, &told).0;
-            cadence.filter(|judgment| self.offers_dominant(heard, judgment))
+            let cadence = hear_arrival(music, &path, &told).0;
+            cadence.filter(is_authentic).filter(|judgment| self.offers_dominant(heard, judgment))
         })
     }
 
@@ -192,7 +204,9 @@ impl<'a> Histories<'a> {
             self.openings.insert(hypothesis, held.clone());
             return held;
         }
-        let (mut found, mut seen) = (Vec::new(), FastHashSet::default());
+        let most = parts.iter().map(|part| part.as_ref().map_or(1, |held| held.len())).max().unwrap_or(0);
+        let mut found = Vec::with_capacity(most);
+        let mut seen = FastHashSet::with_capacity_and_hasher(2 * most, Default::default());
         for part in &parts {
             for opening in part.as_deref().unwrap_or_else(std::slice::from_ref) {
                 if seen.insert((opening.start as u32, self.names.number(heard, opening.before))) {
@@ -252,12 +266,15 @@ impl<'a> Histories<'a> {
         (first..slices.partition_point(|slice| slice.start < end - 1e-6)).any(|at| {
             let offered = self.offered.entry(at).or_insert_with(|| {
                 let then = heard.when(at, self.config.settled_lag);
-                let pool = OfferPool::for_offers(&then, self.config);
-                pool.map_or(vec![], |pool| offered_from(&then, &pool, self.config))
+                listing(&then, self.config).map_or(vec![], |listing| listing.labels().collect())
             });
             offered.iter().any(is_dominant)
         })
     }
+}
+
+fn is_authentic(judgment: &Judgment) -> bool {
+    matches!(judgment.kind, CadenceKind::Pac | CadenceKind::Iac)
 }
 
 /// The chord that `last` holds, as heard from slice `from` up to slice `to`.

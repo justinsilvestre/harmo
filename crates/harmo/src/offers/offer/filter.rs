@@ -9,7 +9,7 @@ use crate::theory::chord::Quality;
 use crate::theory::label::Label;
 
 /// Whether alternatives are left out of the readings offered after the first.
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum OfferFilter {
     Off,
     /// An alternative whose chord is the first reading's triad with a seventh added, in any key and tonicization,

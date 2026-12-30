@@ -12,9 +12,8 @@ use crate::heard::Heard;
 use crate::offers::beat::{BEAT_LEVEL, unit};
 use crate::offers::config::OfferConfig;
 use crate::offers::evidence::notes::sounds_together;
-use crate::offers::offer::pool::OfferPool;
 use crate::offers::offered::by_states::Given;
-use crate::offers::offered::holders::offered_given;
+use crate::offers::offered::holders::listing;
 use crate::offers::order::cost::{Cost, KeyStanding, costs, key_standings, margin, unexplained_in_part};
 use crate::offers::order::{Moment, tied_groups};
 use crate::pitch::pitch_class;
@@ -160,10 +159,7 @@ impl Compared {
 /// The readings ranked first at an earlier slice, by all that has been heard now.
 fn ranked_first_at(heard: &Heard, at: usize, config: &OfferConfig) -> Vec<Label> {
     let heard = heard.when(at, f64::INFINITY);
-    let Some(pool) = OfferPool::for_offers(&heard, config) else { return vec![] };
-    let labels: Vec<Label> = offered_given(&heard, &pool, config).iter().map(Given::label).collect();
-    let ranks = tied_groups(&heard, &labels, config);
-    labels.into_iter().zip(ranks).take_while(|(_, rank)| *rank == 0).map(|(label, _)| label).collect()
+    listing(&heard, config).map_or(vec![], |listing| listing.ranked_first().collect())
 }
 
 fn holds_every_note(slice: &Slice, chord: Chord) -> bool {

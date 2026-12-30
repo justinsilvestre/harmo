@@ -11,8 +11,8 @@ use crate::args::Args;
 use harmo::engine::search::analyze;
 use harmo::engine::search::listener::watch::{self, SliceSeen, Target};
 use harmo::heard::{Heard, lagged_slice};
-use harmo::offers::offer::pool::{OfferPool, states_at_moment};
-use harmo::offers::offered::holders::offered_given;
+use harmo::offers::offer::pool::states_at_moment;
+use harmo::offers::offered::holders::listing;
 use harmo::rules::default_rules;
 use harmo::score::frames::frame_slices;
 use harmo::theory::label::Label;
@@ -96,14 +96,12 @@ pub fn run(args: &Args) -> Result<(), String> {
         let reports =
             wanted.iter().zip(places).zip(seen).map(|(((frame, reading, by_key), (at, until)), seen)| {
                 let heard = Heard::at(&analysis, slices, at, judged.offers.offer_lag);
-                let pool = OfferPool::for_offers(&heard, &judged.offers);
                 let every = states_at_moment(&heard);
                 let exact = |l: &Label| reading_text(l) == *reading;
                 let target = parse_reading(reading).expect("parsed above");
                 let loose = |l: &Label| is_loosely(l, &target, *by_key);
-                let offered = pool.as_ref().map_or_else(Vec::new, |pool| {
-                    offered_given(&heard, pool, &judged.offers)
-                        .into_iter()
+                let offered = listing(&heard, &judged.offers).map_or_else(Vec::new, |listing| {
+                    (listing.given().iter())
                         .map(|given| (reading_text(&given.label()), given.why().step()))
                         .collect()
                 });

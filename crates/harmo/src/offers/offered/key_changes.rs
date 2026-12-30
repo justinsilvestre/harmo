@@ -3,8 +3,7 @@
 use crate::engine::path::SegmentReading;
 use crate::heard::Heard;
 use crate::offers::config::OfferConfig;
-use crate::offers::offer::pool::OfferPool;
-use crate::offers::offered::holders::offered_holders;
+use crate::offers::offered::holders::listing;
 use crate::readers::modulation::{KeyChange, key_changes};
 use crate::readers::tonicization::{Notation, Tonicization, tonicizations};
 use crate::theory::key::Key;
@@ -26,9 +25,9 @@ pub fn offered_key_changes<'a>(
 ) -> Vec<OfferedKeyChange> {
     let mut offered = Vec::new();
     for heard in moments {
-        let Some(pool) = OfferPool::for_offers(&heard, config) else { continue };
+        let Some(listing) = listing(&heard, config) else { continue };
         let first = offered.len();
-        for (hypothesis, _) in offered_holders(&heard, &pool, config) {
+        for (hypothesis, _) in listing.holders() {
             for change in key_changes_now(&heard, &heard.segments_of(hypothesis)) {
                 let (from, to, now) = (change.from, change.to, heard.now());
                 let change = OfferedKeyChange { from, to, first: now, last: now };

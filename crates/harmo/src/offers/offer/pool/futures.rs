@@ -7,7 +7,7 @@
 //! followed it, the span of its chord, the members heard in it and how it came to be named, the keys in play by the
 //! report point and the chords that followed (`offer::common_chord`), is read along each future alike.
 
-use crate::engine::fast_hash::{FastHashMap, FastHashSet};
+use crate::engine::fast_hash::{FastHashMap, FastHashSet, FastHasher, folded};
 use crate::engine::model::KeyHypothesisId;
 use crate::heard::Heard;
 use crate::memory::key::play::Tonicized;
@@ -17,6 +17,8 @@ use crate::theory::diatonic::is_diatonic;
 use crate::theory::key::{Key, Mode};
 use crate::theory::label::Label;
 pub use links::Links;
+use std::hash::{Hash, Hasher};
+use std::ops::Range;
 use std::sync::{Arc, Mutex};
 
 mod links;
@@ -59,7 +61,7 @@ pub struct ChordEnd {
 pub type InPlay = Result<(), Tonics>;
 
 /// A `ChordEnd` as kept for each hypothesis: the label by its place in `Links`, with the tonic of its key.
-#[derive(Clone, Copy, PartialEq, Eq, Hash)]
+#[derive(Clone, Copy, PartialEq, Eq)]
 struct End {
     end: u32,
     label: u32,
@@ -68,21 +70,34 @@ struct End {
     key_in_play: bool,
 }
 
+impl Hash for End {
+    /// Hashes in one step what tells one end from another: the label's place tells the tonic.
+    fn hash<H: Hasher>(&self, state: &mut H) {
+        let rest = u64::from(self.members) << 1 | u64::from(self.key_in_play);
+        state.write_u64(folded(u64::from(self.end) << 41 ^ u64::from(self.label) << 9 ^ rest));
+    }
+}
+
 /// The ends of the chords of the hypotheses, as found so far.
 struct Ends {
     /// For each hypothesis from the first slice on, the place of its ends in `lists`, or `UNKNOWN`.
     of: Vec<u32>,
-    /// The lists of ends, each kept once: hypotheses on one run of a chord mostly share theirs.
-    lists: Vec<Arc<[End]>>,
-    places: FastHashMap<Arc<[End]>, u32>,
+    /// The lists of ends, one after another, and where in `all` each begins and ends. Hypotheses on one run of a chord mostly
+    /// share theirs.
+    all: Vec<End>,
+    lists: Vec<Range<usize>>,
+    /// The place of the last list kept with each hash.
+    places: FastHashMap<u64, u32>,
     /// For each list, the hypothesis that read it last, by which a list is read once for each.
     read_by: Vec<u32>,
+    /// Room to find a list in, to use again.
+    found: Vec<End>,
 }
 
 const UNKNOWN: u32 = u32::MAX;
 
 /// Up to how many ends of a chord are told apart by comparing each with every other, rather than by hashing.
-const FEW_ENDS: usize = 16;
+const FEW_ENDS: usize = 32;
 
 /// The keys that a hypothesis holds: the tonics of those in play and the keys it holds as key areas.
 #[derive(Clone, Copy, Default, PartialEq, Eq, Hash)]
@@ -170,9 +185,11 @@ impl Futures {
         let opened = lists.into_iter().map(|list| list.and_then(|(ahead, _)| ahead)).collect();
         let ends = Ends {
             of: vec![UNKNOWN; count],
+            all: Vec::new(),
             lists: Vec::new(),
             places: FastHashMap::default(),
             read_by: Vec::new(),
+            found: Vec::new(),
         };
         Futures { links, first, on_path, through, first_opened, opened, ends: Mutex::new(ends) }
     }
@@ -267,7 +284,7 @@ impl Futures {
                 false => Err(self.tonics_to(heard, at, *end, &ends)),
             },
         };
-        ends.lists[list as usize].iter().map(named).collect()
+        ends.list(list).iter().map(named).collect()
     }
 
     /// Returns the labels that the chord a hypothesis holds at its own slice has where it ends (`chord_ends`), each once and by
@@ -276,7 +293,7 @@ impl Futures {
         let mut ends = lock(&self.ends);
         let list = self.find_chord_ends(heard, self.index_on_path(hypothesis), &mut ends);
         let mut names: Vec<u32> = Vec::new();
-        for end in ends.lists[list as usize].iter() {
+        for end in ends.list(list) {
             if !names.contains(&end.label) {
                 names.push(end.label);
             }
@@ -305,7 +322,7 @@ impl Futures {
                     (other.end, other.label, other.key_in_play) == (end.end, end.label, false)
                         && other.members | own == members
                 };
-                let list = &ends.lists[ends.of[next] as usize];
+                let list = ends.list(ends.of[next]);
                 ahead.extend(list.iter().filter(is_it).map(|other| (next, other.members)));
             }
         }
@@ -334,7 +351,8 @@ impl Futures {
                 key_in_play: self.through[at].tonics.holds(tonic),
             }
         };
-        let mut found: Vec<End> = Vec::new();
+        let mut found = std::mem::take(&mut ends.found);
+        found.clear();
         let mut seen: FastHashSet<End> = FastHashSet::default();
         let mut add = |end: End| {
             let is_new = match found.len() < FEW_ENDS {
@@ -361,7 +379,7 @@ impl Futures {
             if std::mem::replace(&mut ends.read_by[list], at as u32) == at as u32 {
                 continue;
             }
-            for end in ends.lists[list].iter() {
+            for end in &ends.all[ends.lists[list].clone()] {
                 let key_in_play = end.key_in_play || in_play.holds(Tpc::from(end.tonic));
                 add(End { members: end.members | members, key_in_play, ..*end });
             }
@@ -372,7 +390,8 @@ impl Futures {
         if found.is_empty() {
             found.push(own());
         }
-        let list = ends.keep(found);
+        let list = ends.keep(&found);
+        ends.found = found;
         ends.of[at] = list;
         list
     }
@@ -518,16 +537,28 @@ impl TurnsFrom {
 }
 
 impl Ends {
-    /// Keeps a list of ends, once, and returns its place.
-    fn keep(&mut self, found: Vec<End>) -> u32 {
-        if let Some(&place) = self.places.get(&found[..]) {
+    /// The list at a place.
+    fn list(&self, place: u32) -> &[End] {
+        &self.all[self.lists[place as usize].clone()]
+    }
+
+    /// Keeps a list of ends, once, and returns its place. One whose hash another has too may be kept again: the lists are
+    /// kept once only to save time.
+    fn keep(&mut self, found: &[End]) -> u32 {
+        let mut hasher = FastHasher::default();
+        found.hash(&mut hasher);
+        let hash = hasher.finish();
+        if let Some(&place) = self.places.get(&hash)
+            && self.list(place) == found
+        {
             return place;
         }
-        let list: Arc<[End]> = found.into();
-        self.lists.push(Arc::clone(&list));
+        let begin = self.all.len();
+        self.all.extend_from_slice(found);
+        self.lists.push(begin..self.all.len());
         self.read_by.push(UNKNOWN);
         let place = self.lists.len() as u32 - 1;
-        self.places.insert(list, place);
+        self.places.insert(hash, place);
         place
     }
 }

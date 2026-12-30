@@ -26,9 +26,11 @@ pub fn leading(heard: &Heard, keys: &KeyFits, config: &OfferConfig) -> Vec<LookB
     look_backs.leading((heard.slices(), heard.now()), keys, &rank)
 }
 
-fn ranked(heard: &Heard, config: &OfferConfig) -> Option<Ranked> {
-    let pool = OfferPool::for_offers_once(heard, config)?;
-    let _ordering = crate::engine::unscored::ordering();
-    let labels = affordable_labels(heard, &pool, config);
-    (!labels.is_empty()).then(|| Ranked::of(&Moment::alone(heard), &labels))
+fn ranked(heard: &Heard, config: &OfferConfig) -> Option<Arc<Ranked>> {
+    heard.shared_pools().ranked.get_or_find(heard, config, || {
+        let pool = OfferPool::for_offers_once(heard, config)?;
+        let _ordering = crate::engine::unscored::ordering();
+        let labels = affordable_labels(heard, &pool, config);
+        (!labels.is_empty()).then(|| Arc::new(Ranked::of(&Moment::alone(heard), &labels)))
+    })
 }

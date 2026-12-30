@@ -73,6 +73,40 @@ fn judged(moment: &Moment) -> Result<Judgment, Option<Finding>> {
     }
 }
 
+/// Whether `may_be_authentic` may hold, by what the two chords are, whenever they began: the chord before is a dominant, with or
+/// without its seventh, of the key in which the arrival is the tonic.
+pub(super) fn are_dominant_and_tonic(before: &KeySegment, arrival: &KeySegment) -> bool {
+    let (chord, key) = (before.heard.chord, arrival.function.key);
+    arrival.function.tonicized.is_none()
+        && is_root_triad(arrival, key.tonic)
+        && chord.root == dominant_of(key)
+        && matches!(chord.quality, Quality::Major | Quality::DominantSeventh)
+}
+
+/// Whether the moment may complete an authentic cadence as the last of a reading's chords, by what the rules ask of it and of
+/// the chord before it alone. Where it may not, `detect` finds none, whatever chords come earlier.
+pub(super) fn may_be_authentic(slices: &[Slice], dominant: &KeySegment, arrival: &KeySegment) -> bool {
+    if !are_dominant_and_tonic(dominant, arrival) {
+        return false;
+    }
+    let segments = [*dominant, *arrival];
+    let moment = Moment { segments: &segments, index: 1, slices, heard_until: f64::INFINITY, endings: &[] };
+    confirmed_key(&moment, dominant, arrival).is_some_and(|(key, _)| {
+        arrival.function.key == key
+            && authentic_meter(slices, arrival, &settled(dominant, slices)).is_some()
+            && !begins_alone(slices, dominant, arrival)
+    })
+}
+
+/// Returns the key that the chord before the arrival would confirm as its dominant, if it can be one, and whether the music
+/// arrives in a new key there (`key_arrived_in`).
+fn confirmed_key(moment: &Moment, dominant: &KeySegment, arrival: &KeySegment) -> Option<(Key, bool)> {
+    match cadential_dominant_key(dominant, moment.slices) {
+        Some(own) => Some((own, false)),
+        None => key_arrived_in(moment, dominant, arrival).map(|new| (new, true)),
+    }
+}
+
 /// `cadence.cadential_dominant`, `cadence.prolonged_tonic`, `cadence.approach_in_key`,
 /// `cadence.lone_arrival`, `cadence.authentic_arrival`, `cadence.suspended_arrival`, `cadence.melodic_closure`,
 /// `cadence.deceptive_arrival` and `cadence.arrival_meter`. Fails with `None` when no cadential dominant
@@ -83,12 +117,10 @@ fn authentic_or_deceptive(
     before: &[KeySegment],
 ) -> Result<Judgment, Option<Finding>> {
     let (dominant, earlier) = before.split_last().ok_or(None)?;
-    let own = cadential_dominant_key(dominant, moment.slices);
-    let new = own.is_none().then(|| key_arrived_in(moment, dominant, arrival)).flatten();
-    let key = own.or(new).ok_or(None)?;
+    let (key, is_new) = confirmed_key(moment, dominant, arrival).ok_or(None)?;
     let dominant = &settled(dominant, moment.slices);
     let reject = |rule: &'static str, found: String| Err(Some(Finding::new(rule, found)));
-    let prolongs = |s: &&KeySegment| (new.is_some() || s.function.key == key) && is_root_triad(s, key.tonic);
+    let prolongs = |s: &&KeySegment| (is_new || s.function.key == key) && is_root_triad(s, key.tonic);
     if let Some(tonic) =
         earlier.last().filter(prolongs).filter(|_| !closes_under_fermata(moment, arrival, key))
     {
@@ -119,7 +151,7 @@ fn authentic_or_deceptive(
         [six_four] if is_cadential_six_four(six_four, key) => (None, Some(six_four)),
         _ => (earlier.last(), None),
     };
-    let belongs = |s: &KeySegment| s.function.key == key || new.is_some() && is_diatonic(s.heard.chord, key);
+    let belongs = |s: &KeySegment| s.function.key == key || is_new && is_diatonic(s.heard.chord, key);
     if let Some(approach) = preceding.filter(|s| !belongs(s)) {
         return reject(APPROACH_IN_KEY.id, format!("the dominant approached from {}", describe(approach)));
     }
