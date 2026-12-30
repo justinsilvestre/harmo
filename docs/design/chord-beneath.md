@@ -44,16 +44,18 @@ It reads the readings ranked first at each slice two bars on, as they follow one
 | --- | --- | --- |
 | the tonic on both sides of them | they are all in its key, and the music doesn't close before the tonic is back. Their number, names and weight don't matter. | Aldwell, Schachter and Cadwallader, pp. 156, 175, 177; Caplin 2024, pp. 23–24; Caplin 1998, p. 25 |
 | the chord on the fourth or second degree on both sides of a single chord | that chord stands on a weaker beat, lasts no longer, and its bass stays or moves by step on both sides. This may be a dominant in root position, too, since it goes to no tonic there. | Aldwell, Schachter and Cadwallader, pp. 172, 290 |
-| the dominant on both sides of a single chord | that chord is one that prepares the dominant (ii, IV, an augmented sixth, or a chord applied to the dominant), and lasts no longer than the first dominant. The dominant has come already, so the chord only leads back to it. | Aldwell, Schachter and Cadwallader, pp. 234, 286; Burstein and Straus, p. 418; Kostka, Payne and Almén, p. 389 |
+| the dominant on both sides of a single chord | that chord is one that prepares the dominant (ii, IV, an augmented sixth, or a chord applied to the dominant), and lasts no longer than the first dominant. The dominant has come already, so the chord only leads back to it. In V⁶–ii⁷–V–I it hasn't: V⁶ still belongs to the tonic before it, and the dominant in root position is the first that can make a cadence. | Aldwell, Schachter and Cadwallader, pp. 234, 286; Burstein and Straus, p. 418; Kostka, Payne and Almén, p. 389 |
 
-**The music closes** in one of two ways:
+**The music closes** in one of these ways:
 
-- a phrase or cadence ends on a chord between the two statements, unless one had ended on the first already;
-- a phrase or cadence ends on the returning tonic, which stands in root position and follows a dominant in root position. A dominant over another of its notes makes no authentic cadence, so after one the tonic goes on even where a phrase ends.
+- **A phrase or cadence ends on a chord between the two statements.** After a tonic at which a phrase had ended already, only a half cadence counts, on a dominant in root position (Caplin 2024, p. 187). Where an ending is heard on that tonic and on the chord after it, too, it is one ending.
+- **The dominant is made a goal by its own dominant,** both in root position, as in I–V/V–V–I (Aldwell, Schachter and Cadwallader, p. 248).
+- **A phrase or cadence ends on the returning tonic,** which stands in root position and follows a dominant in root position. A dominant over another of its notes makes no authentic cadence, so after one the tonic goes on even where a phrase ends.
+- **The returning tonic has all the chords of a cadence before it:** a chord that prepares the dominant, the dominant and the tonic, the last two in root position, as in I–ii⁶–V–I. A cadential progression is typically built so (Caplin 2024, pp. 23–24), and harmo doesn't hear every ending. The books do hear some of these as expanding the tonic within a phrase, so harmo stays silent there and says nothing against it.
 
 So the same I–V–I can expand the tonic at the beginning of a phrase and close it at its end (Caplin 2024, p. 24).
 
-**What counts as a statement of the tonic** is a tonic over its root or third. Over its fifth it mostly stands for the dominant.
+**What counts as a statement of the tonic** is a tonic over its root or third. Over its fifth it mostly stands for the dominant. A tonic that only follows such a six-four, on no stronger beat, is still part of it and states nothing either.
 
 **Where I and V alternate,** as in V–I–V–I, one of them must be the main chord. A dominant in root position on a stronger beat than the tonics on both sides, and no shorter, isn't said to lie within the tonic (Lerdahl and Jackendoff, p. 160).
 

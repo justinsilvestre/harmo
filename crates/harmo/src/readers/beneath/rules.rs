@@ -149,11 +149,13 @@ pub const FIFTH_TO_SIXTH: ReaderRule = ReaderRule {
 pub const TONIC_UNTIL_CLOSE: ReaderRule = ReaderRule {
     id: "beneath.tonic_until_close",
     summary: "A tonic goes on beneath the chords after it, whatever their number, names and weight, until it comes back in the \
-              same key, unless the music closes: a phrase or cadence ends on a chord between, and none had ended on the first \
-              tonic, or one ends on the returning tonic, in root position, after a dominant in root position. The chords between \
-              have work of their own at their own level. Only a tonic over its root or third counts as a statement of the \
-              tonic. Where a dominant in root position alternates with tonics, on a stronger beat than those on both sides \
-              of it and no shorter, the dominant is the main chord instead.",
+              same key, unless the music closes before or as it does. It closes before where a phrase or cadence ends on a chord \
+              between (after a tonic that had ended one, only a half cadence counts), or where the dominant is reached, root to \
+              root, from its own dominant. It closes on the returning tonic, in root position after a dominant in root position, \
+              where a phrase or cadence ends there or a chord prepared that dominant as at a cadence. The chords between \
+              have work of their own at their own level. A tonic over its fifth states no tonic, nor does one that only follows \
+              such a six-four on no stronger beat. Where a dominant in root position alternates with tonics, on a stronger beat \
+              than those on both sides of it and no shorter, the dominant is the main chord instead.",
     citations: &[
         Citation {
             source: ALDWELL_SCHACHTER_CADWALLADER_2019,
@@ -169,7 +171,15 @@ pub const TONIC_UNTIL_CLOSE: ReaderRule = ReaderRule {
         },
         Citation {
             source: CAPLIN_2024,
-            locator: "pp. 23–24 (a dominant that is inverted makes the progression prolongational, not cadential; I–V–I with V in root position is likely cadential at the end of a thematic unit, and prolongational at its beginning)",
+            locator: "pp. 23–24 (a dominant that is inverted makes the progression prolongational, not cadential; I–V–I with V in root position is likely cadential at the end of a thematic unit, and prolongational at its beginning; a chord that prepares the dominant typically belongs to a cadential progression)",
+        },
+        Citation {
+            source: CAPLIN_2024,
+            locator: "p. 187 (a half cadential progression ends on a dominant triad in root position)",
+        },
+        Citation {
+            source: ALDWELL_SCHACHTER_CADWALLADER_2019,
+            locator: "p. 248 (V sounds much more like a goal after a chord applied to it than after IV6)",
         },
         Citation {
             source: CAPLIN_1998,
@@ -202,7 +212,8 @@ pub const WITHIN_PREDOMINANT: ReaderRule = ReaderRule {
 pub const WITHIN_DOMINANT: ReaderRule = ReaderRule {
     id: "beneath.within_dominant",
     summary: "One chord that prepares the dominant (ii, IV, an augmented sixth or a chord applied to the dominant) lies within the \
-              dominant where it stands between two dominants of one key and lasts no longer than the first.",
+              dominant where it stands between two dominants of one key and lasts no longer than the first. It doesn't where it \
+              leads from an inverted dominant to one in root position, which is the first that can make a cadence.",
     citations: &[
         Citation {
             source: ALDWELL_SCHACHTER_CADWALLADER_2019,
