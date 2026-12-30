@@ -4,7 +4,7 @@ use super::groups::Group;
 use super::rules::{TONIC_UNTIL_CLOSE, WITHIN_DOMINANT, WITHIN_PREDOMINANT};
 use super::voice_leading::{
     is_applied_to, is_augmented_sixth, is_dominant, is_part_of, is_predominant, is_same_chord,
-    is_strong_dominant, is_tonic, moves_by_step,
+    is_strong_dominant, is_tonic, is_tonic_six_four, moves_by_step,
 };
 use super::{Decoration, How, LONGEST_BETWEEN, Music};
 use crate::readers::Finding;
@@ -14,7 +14,7 @@ use crate::theory::label::Label;
 /// (`rules::TONIC_UNTIL_CLOSE`). `from` is the last chord that states the tonic before them.
 pub(super) fn within_tonic(music: &Music, from: usize) -> Vec<Decoration> {
     let Some(around) = Tonics::around(music, from) else { return vec![] };
-    if music.closes_between(&around.before, &around.between)
+    if around.closes_before_return()
         || around.closes_on_return()
         || around.alternates_with_stronger_dominant()
     {
@@ -36,16 +36,17 @@ struct Tonics<'a> {
 
 impl<'a> Tonics<'a> {
     fn around(music: &'a Music, from: usize) -> Option<Tonics<'a>> {
-        let states = |chord: usize| states_tonic(music.label(chord));
+        let is_stable = |chord: usize| is_stable_tonic(music.label(chord));
         let is_same_key = |chord: usize| music.label(chord).key == music.label(from).key;
-        let to = (from + 1..music.chords.len()).find(|&chord| states(chord) || !is_same_key(chord))?;
-        let is_framed = states(from) && states(to) && is_same_key(to) && music.is_unbroken(from, to);
+        let to = (from + 1..music.chords.len()).find(|&chord| is_stable(chord) || !is_same_key(chord))?;
+        let is_stated = states_tonic(music, from) && states_tonic(music, to);
+        let is_framed = is_stated && is_same_key(to) && music.is_unbroken(from, to);
         let stands_between = (from + 1..to).any(|chord| !is_tonic(music.label(chord)));
         if !is_framed || !stands_between || music.time_between(from + 1, to) > LONGEST_BETWEEN {
             return None;
         }
         let (first, last) = (music.group_of(from).first, music.group_of(to).last);
-        let last = (to..=last).take_while(|&chord| states(chord)).last()?;
+        let last = (to..=last).take_while(|&chord| is_stable(chord)).last()?;
         let group = |first, last| Group::of(music.chords, first, last);
         Some(Tonics {
             music,
@@ -59,11 +60,43 @@ impl<'a> Tonics<'a> {
         self.between.members().map(|chord| self.music.label(chord))
     }
 
-    /// Whether a phrase or cadence ends on the tonic that comes back, over its root and from the root of its dominant.
+    /// Whether the music reaches a goal among the chords between: a phrase or cadence ends there, or the dominant is made a
+    /// goal by its own dominant. Where a phrase had ended on the first tonic, only a half cadence is a further goal. An ending
+    /// heard on the tonic and on the chord after it, too, is one ending.
+    fn closes_before_return(&self) -> bool {
+        let music = self.music;
+        let had_ended = music.is_ending(&self.before);
+        let is_half_cadence = |chord: usize| chord > self.between.first && is_strong(music.label(chord));
+        let is_goal = |chord: usize| music.chords[chord].is_ending && (!had_ended || is_half_cadence(chord));
+        self.between.members().any(is_goal) || self.reaches_dominant_by_its_own()
+    }
+
+    /// Whether the dominant is reached over its root from the root of its own dominant.
+    fn reaches_dominant_by_its_own(&self) -> bool {
+        let is_fifth = |label: &Label| label.tonicized.is_none() && label.root == label.key.tonic + 1;
+        let mut pairs = self.between().zip(self.between().skip(1));
+        pairs.any(|(chord, next)| {
+            is_applied_to(chord, chord.key.tonic + 1)
+                && is_strong_dominant(chord)
+                && is_fifth(next)
+                && next.inversion == 0
+        })
+    }
+
+    /// Whether the tonic that comes back, over its root and from the root of its dominant, ends a phrase or a cadence, or has
+    /// all the chords of a cadence before it.
     fn closes_on_return(&self) -> bool {
         self.is_reached_from_strong_dominant()
             && self.music.label(self.after.first).inversion == 0
-            && self.music.is_ending(&self.after)
+            && (self.music.is_ending(&self.after) || self.is_dominant_prepared())
+    }
+
+    /// Whether the dominant in root position that leads back to the tonic is prepared by the chord before it, or before the
+    /// six-four that delays it.
+    fn is_dominant_prepared(&self) -> bool {
+        let is_dominant_or_delay = |label: &&Label| is_strong(label) || is_tonic(label);
+        let labels: Vec<&Label> = self.between().collect();
+        labels.into_iter().rev().find(|label| !is_dominant_or_delay(label)).is_some_and(prepares)
     }
 
     fn is_reached_from_strong_dominant(&self) -> bool {
@@ -106,16 +139,34 @@ impl<'a> Tonics<'a> {
                 "though {dominant} leads there from its root, the tonic isn't over its own, as at a close"
             )
         } else {
-            format!("though {dominant} leads there from its root, no phrase or cadence ends with it")
+            format!(
+                "though {dominant} leads there from its root, no chord prepares it as at a cadence, and no phrase ends there"
+            )
         };
         format!("the music goes from {tonic} to {back} without leaving the key, and {nothing_closes}")
     }
 }
 
-/// Whether a chord is a tonic that can go on beneath others, over its root or its third. Over its fifth it mostly stands for
-/// the dominant, and over its seventh it leads on.
-fn states_tonic(label: &Label) -> bool {
+/// Whether a chord states a tonic that can go on beneath others. Where a six-four comes first, on no weaker beat, the tonic
+/// after it is still part of that six-four, which mostly stands for the dominant.
+fn states_tonic(music: &Music, chord: usize) -> bool {
+    let so_far = music.group_of(chord).first..=chord;
+    let level = |chord: usize| music.chords[chord].level;
+    let six_four = so_far.clone().take_while(|&at| is_tonic_six_four(music.label(at))).map(level).max();
+    let mut stable = so_far.filter(|&at| is_stable_tonic(music.label(at)));
+    is_stable_tonic(music.label(chord)) && stable.any(|at| six_four.is_none_or(|beat| level(at) > beat))
+}
+
+/// Whether a chord is a tonic over its root or its third. Over its fifth it mostly stands for the dominant, and over its
+/// seventh it leads on.
+fn is_stable_tonic(label: &Label) -> bool {
     is_tonic(label) && label.inversion < 2
+}
+
+/// Whether a chord prepares the dominant as at a cadence.
+fn prepares(label: &Label) -> bool {
+    let is_lowered_second = label.tonicized.is_none() && label.root == label.key.tonic - 5;
+    leads_to_dominant(label) || is_lowered_second
 }
 
 /// Whether a chord is the dominant of the key over its root.
@@ -136,7 +187,9 @@ pub(super) fn within_other_chord(music: &Music, main: usize) -> Vec<Decoration> 
     let (opens, closes) = (music.label(one.first), music.label(one.last));
     let is_smooth = moves_by_step(before, opens) && moves_by_step(closes, after);
     let is_within_predominant = is_predominant(before) && one.level < from.level && is_smooth;
-    let is_within_dominant = is_dominant(before) && opens.key == before.key && leads_to_dominant(opens);
+    let gains_root = is_strong(after) && !from.members().any(|chord| is_strong(music.label(chord)));
+    let is_within_dominant =
+        is_dominant(before) && opens.key == before.key && leads_to_dominant(opens) && !gains_root;
     let (rule, because) = match (is_within_predominant, is_within_dominant) {
         (true, _) => (WITHIN_PREDOMINANT, "on a weaker beat, no longer, and with its bass moving by step"),
         (_, true) => {

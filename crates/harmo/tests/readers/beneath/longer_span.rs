@@ -8,6 +8,7 @@ const SIXTH: Written = ("C", Quality::Major, "E", 2.0, 4);
 const SUPERTONIC: Written = ("D", Quality::Minor, "F", 1.0, 3);
 const DOMINANT: Written = ("G", Quality::Major, "G", 2.0, 3);
 const INVERTED: Written = ("G", Quality::DominantSeventh, "B", 1.0, 2);
+const SIX_FOUR: Written = ("C", Quality::Major, "G", 1.0, 4);
 
 fn with_endings(chords: &[Written], endings: &[usize]) -> Vec<ChordHeard> {
     let mut heard = line(chords);
@@ -67,9 +68,50 @@ fn a_tonic_at_which_a_phrase_had_ended_goes_on_beneath_a_further_ending() {
 }
 
 #[test]
+fn a_half_cadence_after_a_tonic_at_which_a_phrase_had_ended_closes() {
+    assert_eq!(within(&with_endings(&[TONIC, SUPERTONIC, DOMINANT, SIXTH], &[0, 2])), []);
+}
+
+#[test]
+fn a_dominant_reached_from_the_root_of_its_own_dominant_is_a_goal() {
+    let applied = ("D", Quality::Major, "D", 1.0, 2);
+    let mut chords = line(&[TONIC, applied, DOMINANT, SIXTH]);
+    chords[1].label = labelled(applied, Some("G"));
+    assert_eq!(within(&chords), []);
+}
+
+#[test]
+fn a_dominant_reached_from_its_own_inverted_dominant_is_no_goal() {
+    let applied = ("D", Quality::Major, "F#", 1.0, 2);
+    let mut chords = line(&[TONIC, applied, DOMINANT, SIXTH]);
+    chords[1].label = labelled(applied, Some("G"));
+    assert_eq!(within(&chords), [(1, 0), (2, 0)]);
+}
+
+#[test]
+fn a_dominant_in_root_position_prepared_as_at_a_cadence_closes_on_the_tonic_in_root_position() {
+    assert_eq!(within(&line(&[TONIC, SUPERTONIC, DOMINANT, TONIC])), []);
+    assert_eq!(within(&line(&[TONIC, SUPERTONIC, SIX_FOUR, DOMINANT, TONIC])), []);
+    assert_eq!(within(&line(&[TONIC, SUPERTONIC, DOMINANT, SIXTH])), [(1, 0), (2, 0)]);
+}
+
+#[test]
 fn a_tonic_six_four_states_no_tonic() {
-    let six_four = ("C", Quality::Major, "G", 1.0, 4);
-    assert_eq!(within(&line(&[TONIC, SUPERTONIC, six_four, DOMINANT])), []);
+    assert_eq!(within(&line(&[TONIC, SUPERTONIC, SIX_FOUR, DOMINANT])), []);
+}
+
+#[test]
+fn a_tonic_that_follows_a_six_four_on_a_stronger_beat_states_no_tonic() {
+    let light = ("C", Quality::Major, "E", 1.0, 2);
+    assert_eq!(within(&line(&[TONIC, SUPERTONIC, SIX_FOUR, light, DOMINANT])), []);
+    assert_eq!(within(&line(&[SIX_FOUR, light, SUPERTONIC, INVERTED, TONIC])), []);
+}
+
+#[test]
+fn a_tonic_stated_before_its_six_four_goes_on() {
+    let (weak_six_four, light) = (("C", Quality::Major, "G", 1.0, 3), ("C", Quality::Major, "E", 1.0, 2));
+    let chords = line(&[TONIC, weak_six_four, light, SUPERTONIC, INVERTED, TONIC]);
+    assert_eq!(within(&chords), [(3, 2), (4, 2)]);
 }
 
 #[test]
@@ -150,6 +192,11 @@ fn a_supertonic_between_two_dominants_lies_within_the_dominant() {
 fn a_supertonic_longer_than_the_dominant_before_it_does_not_lie_within_the_dominant() {
     let long = ("D", Quality::Minor, "F", 3.0, 3);
     assert_eq!(within(&line(&[DOMINANT, long, DOMINANT])), []);
+}
+
+#[test]
+fn a_supertonic_that_leads_from_an_inverted_dominant_to_one_in_root_position_does_not_lie_within_it() {
+    assert_eq!(within(&line(&[INVERTED, SUPERTONIC, DOMINANT])), []);
 }
 
 #[test]
