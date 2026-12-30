@@ -183,6 +183,12 @@ fn answers(
                         music.place(at)
                     )
                 }
+                Shown::Measure(at) => {
+                    format!(
+                        "The dominant of {key}, heard from {from}, fills the measure up to {}",
+                        music.place(at)
+                    )
+                }
                 Shown::Rest(at) => {
                     format!(
                         "The music comes to rest at {} on the dominant of {key}, heard from {from}",

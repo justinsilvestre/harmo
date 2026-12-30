@@ -295,6 +295,7 @@ A common chord is heard first in the key held and then "subsequently reinterpret
 - **Its dominant can be enough.** Its key may be heard at "the arrival of the V", as at the opening of the "Waldstein" (Lerdahl 2001, p. 203). The listener goes back from it, where it is heard first in X and in root position, in these cases too:
   - A six-four on the tonic of X goes to it: "the cadential I64 stands for the V that it is delaying" (KPA p. 286).
   - The music comes to rest on its triad: a new group begins after it, as after a half cadence (Caplin p. 102), or the music ends.
+  - It fills a measure, so that the music dwells on it. We infer this case.
 - **Between two places heard first in X,** the chords only interrupt it, whatever the key held there: a passage that "continues ... in the key of D and ends with an authentic cadence in that key" was in D all along (KPA p. 256).
 - **Where X wasn't heard before,** only the one chord before its first place is named in it, and only a chord of its own, the Neapolitan or an augmented sixth chord. We infer the limit: a borrowed chord belongs to the parallel key as much, and an applied chord makes its goal heard and not yet the key around it.
 - **What X must be able to name:** every chord on the way, as one of its own chords, the Neapolitan or an augmented sixth, a chord borrowed from the parallel minor by way of its sixth degree or as its tonic, or one applied to the dominant (KPA pp. 357–364, 382). At any other chord, and where a phrase begins, the listener stops.

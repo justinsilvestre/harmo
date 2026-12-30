@@ -44,6 +44,8 @@ pub enum Shown {
     SixFour(usize),
     /// The music comes to rest on it, up to the slice, the last at which it sounds before a new group begins or the music ends.
     Rest(usize),
+    /// It fills the measure that ends with the slice.
+    Measure(usize),
 }
 
 /// Where the chord stands in the music heard first in the key.
@@ -142,6 +144,10 @@ impl<'a, R: Fn(usize) -> Option<&'a Ranked>> Music<'a, R> {
         if self.rests_after(last) && held.any(|at| self.is_heard(at, tonic + 11)) {
             found.extend([Mode::Major, Mode::Minor].map(|mode| ((tonic, mode), Shown::Rest(last))));
         }
+        let mut measure = self.measure_before(last + 1);
+        if self.ends_measure(last) && measure.any(|at| self.is_heard(at, tonic + 11)) {
+            found.extend([Mode::Major, Mode::Minor].map(|mode| ((tonic, mode), Shown::Measure(last))));
+        }
         found
     }
 
@@ -153,6 +159,16 @@ impl<'a, R: Fn(usize) -> Option<&'a Ranked>> Music<'a, R> {
     fn rests_after(&self, last: usize) -> bool {
         let next = (last + 1..self.slices.len()).find(|&next| !self.slices[next].notes.is_empty());
         !self.slices[last].notes.is_empty() && next.map_or(self.is_over, |next| self.begins_group[next])
+    }
+
+    /// The slices of the measure that end before the slice `end`, from the last back.
+    fn measure_before(&self, end: usize) -> impl Iterator<Item = usize> {
+        let slices = self.slices;
+        (0..end).rev().take_while(move |&at| slices[at].measure == slices[end - 1].measure)
+    }
+
+    fn ends_measure(&self, last: usize) -> bool {
+        self.slices.get(last + 1).map_or(self.is_over, |next| next.measure != self.slices[last].measure)
     }
 
     /// The tonic with the mode told by the third that sounds at the slice, or with both if none does.
@@ -195,10 +211,11 @@ impl<'a, R: Fn(usize) -> Option<&'a Ranked>> Music<'a, R> {
             return vec![];
         }
         let Some(here) = (self.rank)(last) else { return vec![] };
-        let dominants = here.first_labels().filter(|label| {
+        let is_dominant = |label: &Label| {
             let is_dominant = label.tonicized.is_none() && is_dominant_of(label.chord(), label.key);
-            is_of(label.key) && is_dominant && label.inversion == 0 && is_on_fifth(label)
-        });
+            is_of(label.key) && is_dominant && is_on_fifth(label)
+        };
+        let dominants = here.first_labels().filter(|label| is_dominant(label) && label.inversion == 0);
         let is_shown = |label: &Label| match shown {
             Shown::Tonic(_) => {
                 goes_on.is_some_and(|goes_on| goes_on.first_labels().any(|tonic| is_tonic(tonic, label.key)))
@@ -210,6 +227,11 @@ impl<'a, R: Fn(usize) -> Option<&'a Ranked>> Music<'a, R> {
             }),
             // "With a seventh, the dominant wants to move on" (docs/design/listener-state.md).
             Shown::Rest(_) => label.quality == Quality::Major,
+            Shown::Measure(last) => self.measure_before(last + 1).all(|at| {
+                (self.rank)(at).is_some_and(|ranked| {
+                    ranked.first_labels().any(|other| other.key == label.key && is_dominant(other))
+                })
+            }),
         };
         let mut keys: Vec<Key> = dominants.filter(|label| is_shown(label)).map(|label| label.key).collect();
         keys.dedup();
