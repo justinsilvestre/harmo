@@ -171,7 +171,7 @@ impl<'a, R: Fn(usize) -> Option<&'a Ranked>> Music<'a, R> {
         let is_over_dominant = |at: usize| self.basses[at].is_some_and(|bass| is_in_dominant(bass, tonic));
         let mut measure = self.measure_before(last + 1);
         if self.ends_measure(last)
-            && self.measure_before(last + 1).all(is_over_dominant)
+            && self.measure_before(last + 1).last().is_some_and(is_over_dominant)
             && measure.any(|at| self.is_heard(at, tonic + 11))
         {
             found.extend([Mode::Major, Mode::Minor].map(|mode| ((tonic, mode), Shown::Measure(last))));
