@@ -181,22 +181,24 @@ impl<'a, R: Fn(usize) -> Option<&'a Ranked>> Music<'a, R> {
         modes.collect()
     }
 
-    /// The tonics, each a pitch class and a mode, whose triad may sound at the slice with the bass before it a fifth above its
-    /// root and the leading tone heard over that bass or another note of the dominant seventh: only there can a dominant in root
-    /// position go to its tonic.
+    /// The tonics, each a pitch class and a mode, whose triad may sound at the slice with a note of its dominant seventh in the bass
+    /// before it and the leading tone heard over that bass or another such note: only there can a dominant go to its tonic.
     fn falls_to(&self, at: usize) -> Vec<(u8, Mode)> {
         let Some(bass) = self.basses[at - 1] else { return vec![] };
-        let tonic = pitch_class(bass - 1);
-        let is_in_dominant = |bass: Tpc| [7, 11, 2, 5].contains(&((pitch_class(bass) + 12 - tonic) % 12));
-        let mut dominant = (0..at).rev().take_while(|&over| self.basses[over].is_some_and(is_in_dominant));
-        if !self.is_heard(at, tonic) || !dominant.any(|over| self.is_heard(over, tonic + 11)) {
-            return vec![];
-        }
-        self.modes_of(at, tonic)
+        let is_in_dominant =
+            |bass: Tpc, tonic: u8| [7, 11, 2, 5].contains(&((pitch_class(bass) + 12 - tonic) % 12));
+        let is_after_dominant = |tonic: u8| {
+            let is_over_it =
+                |&over: &usize| self.basses[over].is_some_and(|bass| is_in_dominant(bass, tonic));
+            let mut dominant = (0..at).rev().take_while(is_over_it);
+            is_in_dominant(bass, tonic) && dominant.any(|over| self.is_heard(over, tonic + 11))
+        };
+        let tonics = (0..12).filter(|&tonic| self.is_heard(at, tonic) && is_after_dominant(tonic));
+        tonics.flat_map(|tonic| self.modes_of(at, tonic)).collect()
     }
 
-    /// The keys on the tonic, in its mode, whose dominant in root position is heard first in the key at the slice `last`, and shown
-    /// to be that.
+    /// The keys on the tonic, in its mode, whose dominant is heard first in the key at the slice `last`, and shown to be that. It
+    /// is in root position on the fifth degree, unless it goes to its tonic.
     fn shows(&self, last: usize, (tonic, mode): (u8, Mode), shown: Shown) -> Vec<Key> {
         let is_of = |key: Key| (pitch_class(key.tonic), key.mode) == (tonic, mode);
         let is_tonic = |label: &Label, key: Key| label.key == key && is_tonic(label) && label.inversion != 2;
@@ -213,9 +215,13 @@ impl<'a, R: Fn(usize) -> Option<&'a Ranked>> Music<'a, R> {
         let Some(here) = (self.rank)(last) else { return vec![] };
         let is_dominant = |label: &Label| {
             let is_dominant = label.tonicized.is_none() && is_dominant_of(label.chord(), label.key);
-            is_of(label.key) && is_dominant && is_on_fifth(label)
+            is_of(label.key) && is_dominant
         };
-        let dominants = here.first_labels().filter(|label| is_dominant(label) && label.inversion == 0);
+        let on_fifth = |label: &Label| is_dominant(label) && is_on_fifth(label);
+        let dominants = here.first_labels().filter(|label| match shown {
+            Shown::Tonic(_) => is_dominant(label),
+            _ => on_fifth(label) && label.inversion == 0,
+        });
         let is_shown = |label: &Label| match shown {
             Shown::Tonic(_) => {
                 goes_on.is_some_and(|goes_on| goes_on.first_labels().any(|tonic| is_tonic(tonic, label.key)))
@@ -229,7 +235,7 @@ impl<'a, R: Fn(usize) -> Option<&'a Ranked>> Music<'a, R> {
             Shown::Rest(_) => label.quality == Quality::Major,
             Shown::Measure(last) => self.measure_before(last + 1).all(|at| {
                 (self.rank)(at).is_some_and(|ranked| {
-                    ranked.first_labels().any(|other| other.key == label.key && is_dominant(other))
+                    ranked.first_labels().any(|other| other.key == label.key && on_fifth(other))
                 })
             }),
         };
