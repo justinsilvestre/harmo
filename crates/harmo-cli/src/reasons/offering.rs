@@ -15,6 +15,7 @@ use harmo::offers::order::against::Reason;
 use harmo::offers::order::cost::{
     CostsMore, Distance, Item, LeftOver, NOTE, StaysOpen, Stretch, What, margin,
 };
+use harmo::offers::order::led_to::{Place, Shown};
 use harmo::rules::chord::condition::stray::{Stray, StrayBy, Unsuggested};
 use harmo::rules::chord::let_go::LetGo;
 use harmo::rules::grounds::HeardNote;
@@ -165,6 +166,54 @@ fn answers(
                  called V or vii°",
                 music.place(at)
             )
+        }
+        Question::LeadsTo(led) => {
+            let key = words::key(led.key);
+            let from = music.place(led.dominant);
+            let arrives = match led.shown {
+                Shown::Tonic(at) => {
+                    format!(
+                        "The dominant of {key}, heard from {from}, goes to its tonic at {}",
+                        music.place(at)
+                    )
+                }
+                Shown::Submediant(at) => {
+                    format!(
+                        "The dominant of {key}, heard from {from}, goes to VI in place of its tonic at {}",
+                        music.place(at)
+                    )
+                }
+                Shown::SixFour(at) => {
+                    format!(
+                        "The dominant of {key}, delayed from {from} by a six-four, arrives at {}",
+                        music.place(at)
+                    )
+                }
+                Shown::Measure(at) => {
+                    format!(
+                        "The dominant of {key}, heard from {from}, fills the measure up to {}",
+                        music.place(at)
+                    )
+                }
+                Shown::Rest(at) => {
+                    format!(
+                        "The music comes to rest at {} on the dominant of {key}, heard from {from}",
+                        music.place(at)
+                    )
+                }
+            };
+            let place = match led.place {
+                Place::Between { before, after } => format!(
+                    "The music is heard in {key} at {} and again at {}, and {key} has every chord between",
+                    music.place(before),
+                    music.place(after)
+                ),
+                Place::JustBefore { after } => format!(
+                    "The music is heard in {key} from {}, and this is the chord just before",
+                    music.place(after)
+                ),
+            };
+            format!("it is the chord of {other}. {arrives}. {place}. So the chord may be named in {key} too")
         }
         Question::ParallelMode => format!("it is the chord of {other}, named in the parallel key"),
         Question::CommonChord => {

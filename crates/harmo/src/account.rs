@@ -103,7 +103,7 @@ pub enum End {
     /// It is offered, at the place given in the list, from 0.
     /// `why` is `given.why()`, but with notes of the chord that every way to it hears while the chord lasts, where there are such.
     /// Where it names a common chord in the key that the music turns to next, `turns` is the chord by which it does.
-    Offered { place: usize, given: Given, why: LetIn, cost: Affordable, turns: Option<TurnsBy> },
+    Offered { place: usize, given: Box<Given>, why: LetIn, cost: Affordable, turns: Option<TurnsBy> },
     /// Interpretations give it, and the offering leaves it out from each of them: the reasons, those that came furthest
     /// first.
     LeftOut(Vec<LeftOutFrom>),
@@ -286,7 +286,8 @@ impl<'a> ChordAccounts<'a> {
         let mut offered = offering.offered.iter().enumerate();
         if let Some((place, (given, cost))) = offered.find(|(_, (given, _))| given.label() == *reading) {
             let turns = self.turns_by(given);
-            let end = End::Offered { place, given: given.clone(), why: given.why(), cost: *cost, turns };
+            let end =
+                End::Offered { place, given: Box::new(given.clone()), why: given.why(), cost: *cost, turns };
             return Some((given.givers(), end));
         }
         let mut reasons: Vec<(NotOffered, Vec<KeyHypothesisId>)> = Vec::new();

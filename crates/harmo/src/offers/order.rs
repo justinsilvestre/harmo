@@ -18,6 +18,7 @@ mod chords;
 mod closes;
 pub mod cost;
 pub mod least_cost;
+pub mod led_to;
 pub mod look_back;
 mod resolution;
 mod six_fours;
