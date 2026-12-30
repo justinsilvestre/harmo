@@ -18,6 +18,7 @@ pub const BURSTEIN_STRAUS_2016: &str = "burstein2016";
 pub const CAPLIN_2024: &str = "caplin2024";
 pub const ALDWELL_SCHACHTER_CADWALLADER_2019: &str = "aldwell2019";
 pub const KRUMHANSL_1990: &str = "krumhansl1990";
+pub const LERDAHL_2001: &str = "lerdahl2001";
 
 pub const SOURCES: &[Source] = &[
     Source {
@@ -59,5 +60,10 @@ pub const SOURCES: &[Source] = &[
         id: KRUMHANSL_1990,
         short: "Krumhansl",
         reference: "Krumhansl, Carol L. 1990. Cognitive Foundations of Musical Pitch. New York: Oxford University Press.",
+    },
+    Source {
+        id: LERDAHL_2001,
+        short: "Lerdahl",
+        reference: "Lerdahl, Fred. 2001. Tonal Pitch Space. New York: Oxford University Press.",
     },
 ];

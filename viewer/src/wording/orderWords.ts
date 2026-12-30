@@ -488,8 +488,10 @@ const arrivalPrinciples: Record<ArrivalAhead["by"], string> = {
 
 function displacing(offer: ExplanationInput["offers"][number]): Displacing | undefined {
   const standing = keyStanding(offer);
-  const { leads_to, resolves_before, displaces } = standing ?? {};
+  const { kept_by, leads_to, resolves_before, displaces } = standing ?? {};
   const key = keyWords(offer.reading.key);
+  if (kept_by !== undefined)
+    return { about: "kept", words: (input) => keptWords(input, key, kept_by) };
   if (leads_to !== undefined)
     return {
       about: arrivalPrinciples[leads_to.by],
@@ -542,6 +544,16 @@ function leadingWords(input: ExplanationInput, key: string, ahead: ArrivalAhead)
   };
   const arrival = place(ahead.arrival);
   return `${arrivalWords(key, ahead, arrival && ` at ${arrival}`)} ${beginsWords(key, ahead, place(ahead.from))} So nothing counts against ${key} there.${openWords(input, key, ahead)}`;
+}
+
+/**
+ * Says that the moment keeps the key in which it was first heard, and where its dominant goes to its tonic: "This moment was first heard in C major,
+ * and later music doesn't change that, because the dominant of C major goes to its tonic at m. 3, beat 1, both in root position."
+ */
+function keptWords(input: ExplanationInput, key: string, tonic: number): string {
+  const time = input.timeOf?.(tonic);
+  const at = time === undefined ? "" : ` at ${onsetsWords(input, [time], true)}`;
+  return `This moment was first heard in ${key}, and later music doesn't change that, because the dominant of ${key} goes to its tonic${at}, both in root position. So nothing counts against ${key} here.`;
 }
 
 /** What makes the key clear, and where (`at`). */

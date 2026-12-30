@@ -485,6 +485,16 @@ test.each([
   expect(textsOf([keyed("C", -14, { leads_to }), keyed("G", -10)], places)).toContain(text);
 });
 
+test("says which dominant and tonic showed the key that a moment keeps", () => {
+  const places = {
+    timeOf: (slice: number) => slice,
+    beatOf: (time: number) => ({ measure: "1", beat: time + 1 }),
+  };
+  expect(textsOf([keyed("C", -14, { kept_by: 2 }), keyed("G", -10)], places)).toContain(
+    "This moment was first heard in C major, and later music doesn't change that, because the dominant of C major goes to its tonic at m. 1, beat 3, both in root position. So nothing counts against C major here.",
+  );
+});
+
 test("says nothing of other keys where the key of a cadence is the only one offered", () => {
   const leads_to = { by: "cadence" as const, arrival: 2, from: 0, begins: "phrase" } as const;
   const texts = textsOf([keyed("C", -14, { leads_to }), keyed("C", -14, { leads_to })]);
