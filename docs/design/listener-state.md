@@ -293,6 +293,7 @@ A common chord is heard first in the key held and then "subsequently reinterpret
 
 <a id="a-chord-that-leads-to-a-dominant"></a>**A chord that leads to a dominant** (decision 68). A common chord isn't the only chord that a new key takes in afterwards. "The continuation makes us reinterpret in retrospect", and the chord to reinterpret is likely "the chord just before the first dominant in the new key" (ASC pp. 248–249); "Back up one chord" (KPA p. 304). So once a dominant of X, in any position or as its leading-tone chord, has gone to the tonic of X, though not to a six-four, and both are heard first in X, the listener goes back over the chords that led there and names them in X too, even where X wasn't in play as they sounded.
 - **Its dominant can be enough.** Its key may be heard at "the arrival of the V", as at the opening of the "Waldstein" (Lerdahl 2001, p. 203). The listener goes back from it, where it is heard first in X and in root position, in these cases too:
+  - It goes to VI, which takes the tonic's place (KPA p. 147): the listener expected X all the same.
   - A six-four on the tonic of X goes to it: "the cadential I64 stands for the V that it is delaying" (KPA p. 286).
   - The music comes to rest on its triad: a new group begins after it, as after a half cadence (Caplin p. 102), or the music ends.
   - It fills a measure, so that the music dwells on it. We infer this case.

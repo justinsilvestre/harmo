@@ -177,6 +177,12 @@ fn answers(
                         music.place(at)
                     )
                 }
+                Shown::Submediant(at) => {
+                    format!(
+                        "The dominant of {key}, heard from {from}, goes to VI in place of its tonic at {}",
+                        music.place(at)
+                    )
+                }
                 Shown::SixFour(at) => {
                     format!(
                         "The dominant of {key}, delayed from {from} by a six-four, arrives at {}",

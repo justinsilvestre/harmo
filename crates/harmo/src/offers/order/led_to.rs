@@ -40,6 +40,8 @@ pub struct LedTo {
 pub enum Shown {
     /// It goes to its tonic at the slice.
     Tonic(usize),
+    /// It goes to the triad on the sixth degree at the slice, in place of the tonic.
+    Submediant(usize),
     /// The six-four before it goes to it at the slice.
     SixFour(usize),
     /// The music comes to rest on it, up to the slice, the last at which it sounds before a new group begins or the music ends.
@@ -135,6 +137,19 @@ impl<'a, R: Fn(usize) -> Option<&'a Ranked>> Music<'a, R> {
         }
         let Some(bass) = self.basses[last] else { return found };
         let tonic = pitch_class(bass - 1);
+        if next < self.slices.len() && self.is_same_phrase(next, last) {
+            let rises_to = |mode: &Mode| {
+                let sixth = if *mode == Mode::Major { 9 } else { 8 };
+                self.basses[next].is_some_and(|bass| pitch_class(bass) == (tonic + sixth) % 12)
+            };
+            let has_leading_tone = (0..=last)
+                .rev()
+                .take_while(|&at| self.basses[at] == Some(bass))
+                .any(|at| self.is_heard(at, tonic + 11));
+            let modes =
+                [Mode::Major, Mode::Minor].into_iter().filter(|mode| has_leading_tone && rises_to(mode));
+            found.extend(modes.map(|mode| ((tonic, mode), Shown::Submediant(next))));
+        }
         if last > 0 && self.basses[last - 1] == Some(bass) && self.is_same_phrase(last - 1, last) {
             let has_six_four = self.is_heard(last - 1, tonic) && self.is_heard(last, tonic + 11);
             let modes = if has_six_four { self.modes_of(last - 1, tonic) } else { vec![] };
@@ -204,10 +219,10 @@ impl<'a, R: Fn(usize) -> Option<&'a Ranked>> Music<'a, R> {
         let is_tonic = |label: &Label, key: Key| label.key == key && is_tonic(label) && label.inversion != 2;
         // What follows is judged first, as the cheaper to rule out.
         let goes_on = match shown {
-            Shown::Tonic(at) => (self.rank)(at),
+            Shown::Tonic(at) | Shown::Submediant(at) => (self.rank)(at),
             _ => None,
         };
-        if let Shown::Tonic(_) = shown
+        if let Shown::Tonic(_) | Shown::Submediant(_) = shown
             && !goes_on.is_some_and(|here| here.first_labels().any(|label| is_of(label.key)))
         {
             return vec![];
@@ -226,6 +241,8 @@ impl<'a, R: Fn(usize) -> Option<&'a Ranked>> Music<'a, R> {
             Shown::Tonic(_) => {
                 goes_on.is_some_and(|goes_on| goes_on.first_labels().any(|tonic| is_tonic(tonic, label.key)))
             }
+            Shown::Submediant(_) => goes_on
+                .is_some_and(|goes_on| goes_on.first_labels().any(|other| is_submediant(other, label.key))),
             Shown::SixFour(at) => (self.rank)(at - 1).is_some_and(|before| {
                 before
                     .as_heard()
@@ -295,6 +312,18 @@ fn is_on_fifth(label: &Label) -> bool {
 
 fn is_tonic(label: &Label) -> bool {
     label.tonicized.is_none() && label.root == label.key.tonic && label.quality == triad_of(label.key.mode)
+}
+
+/// Whether the reading is the key's triad on the sixth degree, in root position, which holds two notes of the tonic.
+fn is_submediant(label: &Label, key: Key) -> bool {
+    let (root, quality) = match key.mode {
+        Mode::Major => (key.tonic + 3, Quality::Minor),
+        Mode::Minor => (key.tonic - 4, Quality::Major),
+    };
+    label.key == key
+        && label.tonicized.is_none()
+        && label.chord() == Chord::new(root, quality)
+        && label.inversion == 0
 }
 
 fn triad_of(mode: Mode) -> Quality {
