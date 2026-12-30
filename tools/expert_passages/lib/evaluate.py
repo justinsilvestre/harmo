@@ -36,7 +36,17 @@ def describe(passage):
     """Returns what the report needs to know of a passage."""
     kept = {
         name: passage.get(name)
-        for name in ("id", "source", "page", "piece", "kinds", "score", "seen_before", "pattern", "score_unconfirmed")
+        for name in (
+            "id",
+            "source",
+            "page",
+            "piece",
+            "kinds",
+            "score",
+            "seen_before",
+            "pattern",
+            "score_unconfirmed",
+        )
     }
     return {
         **kept,
