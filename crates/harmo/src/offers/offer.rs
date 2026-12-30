@@ -50,6 +50,6 @@ pub const OFFER_RULES: &[OfferRule] = &[
             Citation { source: ALDWELL_SCHACHTER_CADWALLADER_2019, locator: "pp. 248–249" },
             Citation { source: KOSTKA_PAYNE_ALMEN_2023, locator: "pp. 256, 304" },
         ],
-        provenance: "docs/design/listener-state.md, decision 66",
+        provenance: "docs/design/listener-state.md, decision 68",
     },
 ];

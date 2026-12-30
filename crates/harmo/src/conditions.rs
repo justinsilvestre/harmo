@@ -108,7 +108,7 @@ pub const fn rule_name(basis: Basis) -> &'static str {
         Basis::Decision(65) => {
             "the rule that a seventh chord goes on as a triad once its root or seventh has moved on"
         }
-        Basis::Decision(66) => "the rule that a chord is named in the key to whose dominant it leads",
+        Basis::Decision(68) => "the rule that a chord is named in the key to whose dominant it leads",
         Basis::Decision(49) => {
             "the rule that a chord may lack a member where no other accounts for the notes sounding"
         }
@@ -762,7 +762,7 @@ fn of_question(question: Question) -> Condition {
         Question::ParallelMode => PARALLEL_MODE,
         Question::LeadsTo(_) => condition(
             "a chord that leads to a key's dominant is named in that key once the dominant has gone to its tonic",
-            Basis::Decision(66),
+            Basis::Decision(68),
             Some("ASC pp. 248–249; KPA p. 304"),
             "offers::order::led_to",
         ),
