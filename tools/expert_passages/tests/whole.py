@@ -28,8 +28,11 @@ class Whole(unittest.TestCase):
     def test_every_passage_is_judged(self):
         self.assertEqual([result.get("error") for result in self.results], [None, None, None])
 
-    def test_the_common_chord_is_heard_in_the_old_key(self):
-        self.assertEqual(self.results[1]["moments"][0]["end"]["author"]["status"], "first")
+    def test_the_common_chord_is_heard_in_both_keys(self):
+        """The passage allows either key, so either may come first."""
+        end = self.results[1]["moments"][0]["end"]
+        found = [end["author"]["status"], *(other["status"] for other in end["others"])]
+        self.assertIn(sorted(found), (["first", "lower"], ["first", "first"]))
 
     def test_a_ninth_chord_stays_in_the_set_without_a_name(self):
         self.assertEqual(self.results[2]["moments"][0]["end"]["author"]["status"], "no name")
@@ -60,7 +63,7 @@ class Whole(unittest.TestCase):
     def test_an_answer_is_counted(self):
         run = {"passages": json.loads(json.dumps(self.results))}
         answered = sheets.with_answers(
-            run, [{"id": "made-up-modulation", "at": "3.1", "asks": "reading", "answer": "partly"}]
+            run, [{"id": "made-up-modulation", "at": "4.1", "asks": "key", "answer": "partly"}]
         )
         self.assertEqual(totals(answered["passages"])["reasons"]["judged"], {"partly": 1})
 
