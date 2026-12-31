@@ -399,6 +399,8 @@ export interface Standing {
   fifths?: number;
   lowest?: string;
   bass?: string;
+  /** `order.bass`: whether the bass has only moved on from the reading's bass through the notes of its chord, within the bar. */
+  is_arpeggiated?: boolean;
   /** `order.position`: whether the reading's chord is in inversion; if so, it comes later. */
   is_inverted?: boolean;
 }

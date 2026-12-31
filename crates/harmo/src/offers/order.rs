@@ -692,7 +692,9 @@ pub const BASS: Comparison = Comparison {
               placement, and the note at the beat's onset is the metrically strong one. A bass enharmonic with that \
               note counts as that note. Where no note sounds at the beat's onset, or only one line, in unison or \
               octaves, whose lowest note may be a melody note with no bass under it, it tells no readings apart. It \
-              comes before the preference against six-fours, which weighs a position the bass has decided.",
+              comes before the preference against six-fours, which weighs a position the bass has decided. Where \
+              the fifth of a chord is lowest and the bass has gone on to it from a lower note on a stronger beat of the \
+              bar, the chord taking in every bass since, that note counts as the bass of the beat too.",
     citations: &[
         Citation {
             source: KOSTKA_PAYNE_ALMEN_2023,
@@ -700,7 +702,8 @@ pub const BASS: Comparison = Comparison {
                       bass\"); p. 134 (\"your analysis of the 'real' bass note will depend on the context, taking into \
                       account such factors as metric placement, duration, and register\"); p. 115 (in a bass \
                       arpeggiation, the note at the start of the bar is \"the primary bass note\"; the other notes of \
-                      a fast figure \"are not part of the bass line\")",
+                      a fast figure \"are not part of the bass line\"); p. 134 (six-fours \"may come about through a bass \
+                      arpeggiation involving a root position triad\")",
         },
         Citation {
             source: TEMPERLEY_2001,
@@ -917,6 +920,9 @@ pub struct Standing {
     /// The reading's bass (`BASS`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub bass: Option<String>,
+    /// Whether the bass has only moved on from the reading's bass through the notes of its chord, within the bar (`BASS`).
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub is_arpeggiated: bool,
     /// Whether the reading's chord is in inversion, another note than its root in the bass (`POSITION`).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub is_inverted: bool,
@@ -971,6 +977,9 @@ pub struct BeatNotes {
     /// Whether they are those of the half bar or bar around the beat (`broken_chord_window`).
     is_broken: bool,
     lowest: Option<Tpc>,
+    /// The notes sounding lowest at the onsets of stronger beats of the bar before this one, and below its own lowest
+    /// (`primary_basses`).
+    primary: Vec<PrimaryBass>,
     /// Those of `notes` that sound in the beat only as passing or neighbour notes (`is_ornament`).
     ornaments: Vec<Tpc>,
     /// Those of `notes` that are not among `ornaments`, where there are ornaments and the others make up a triad
@@ -1044,6 +1053,7 @@ impl BeatNotes {
             notes.iter().copied().filter(|&note| goes_on_but_not_down(slices, (onset, end), note)).collect();
         let steps = notes.iter().flat_map(|&note| steps_on(slices, beat, note)).collect();
         let successions = successions(&slices[..end], onset);
+        let primary = lowest.map(|note| primary_basses(slices, beat, note)).unwrap_or_default();
         let lowest = lowest.map(|note| note.tpc);
         let before = if beat.is_held_into { Some(onset) } else { onset.checked_sub(1) };
         let before = before.map(|at| sounding(&slices[at..=at])).unwrap_or_default();
@@ -1053,6 +1063,7 @@ impl BeatNotes {
             is_struck: false,
             is_broken: false,
             lowest,
+            primary,
             ornaments,
             essential,
             leans,
@@ -1082,6 +1093,7 @@ impl BeatNotes {
             is_struck: false,
             is_broken: false,
             lowest,
+            primary: vec![],
             ornaments: vec![],
             essential: vec![],
             leans: vec![],
@@ -2216,6 +2228,48 @@ pub fn near_tonic(label: &Label) -> Standing {
     }
 }
 
+/// A note that begins a bass arpeggiation, if one chord takes in every bass that follows it.
+#[derive(Clone, Copy)]
+struct PrimaryBass {
+    note: Tpc,
+    /// The pitch classes lowest at the onsets of the beats from this note's to the moment's, as a bit set.
+    basses: u16,
+}
+
+/// The notes from which the bass may have been arpeggiated up to `lowest`, the lowest note at the onset of `beat`. In a bar
+/// whose bass moves through the notes of one chord, the note on its strong beat is "the primary bass note in the measure"
+/// (Kostka, Payne and Almén 2023, p. 115), and six-fours "may come about through a bass arpeggiation involving a root position
+/// triad" (p. 134). So the note comes earlier in the bar, on a stronger beat, and lies lower.
+fn primary_basses(slices: &[Slice], beat: Unit, lowest: &SliceNote) -> Vec<PrimaryBass> {
+    let mut basses = 1u16 << pitch_class(lowest.tpc);
+    let mut found = Vec::new();
+    for slice in
+        slices[..beat.onset].iter().rev().take_while(|slice| slice.measure == slices[beat.onset].measure)
+    {
+        if slice.metric_level < BEAT_LEVEL {
+            continue;
+        }
+        let Some(bass) = slice.bass() else { break };
+        basses |= 1 << pitch_class(bass.tpc);
+        if slice.metric_level > beat.level && bass.midi < lowest.midi && !slice.is_single_line() {
+            found.push(PrimaryBass { note: bass.tpc, basses });
+        }
+    }
+    found
+}
+
+/// Whether the bass has only gone on through the notes of the reading's chord from the reading's own bass to its fifth
+/// (`primary_basses`). Over the third an inversion is stable enough to be heard for itself.
+fn is_arpeggiated(notes: &BeatNotes, label: &Label) -> bool {
+    let members: Vec<u8> = label.chord().members().map(pitch_class).collect();
+    let is_over_fifth = notes.lowest.map(pitch_class) == members.get(2).copied();
+    let chord = members.iter().fold(0u16, |set, member| set | 1 << member);
+    let begins = |primary: &PrimaryBass| {
+        pitch_class(primary.note) == pitch_class(label.bass()) && primary.basses & !chord == 0
+    };
+    is_over_fifth && notes.primary.iter().any(begins)
+}
+
 /// Finds the note sounding lowest at the onset of the beat and the reading's bass: the finding and the quantity by
 /// which `BASS` decides, from the same code.
 pub fn bass(notes: &BeatNotes, label: &Label) -> Standing {
@@ -2224,6 +2278,7 @@ pub fn bass(notes: &BeatNotes, label: &Label) -> Standing {
         kind: "bass",
         lowest: notes.lowest.map(crate::pitch::tpc_name),
         bass: Some(crate::pitch::tpc_name(label.bass())),
+        is_arpeggiated: is_arpeggiated(notes, label),
         ..Standing::default()
     }
 }
@@ -2248,7 +2303,7 @@ pub fn position(uses: &SixFours, label: &Label) -> Standing {
 /// Whether the reading's bass is the note sounding lowest at the beat's onset, where one sounds there.
 fn on_the_bass(standing: &Standing) -> bool {
     let pc = |name: &Option<String>| name.as_deref().and_then(crate::pitch::tpc_from_name).map(pitch_class);
-    standing.lowest.is_none() || pc(&standing.lowest) == pc(&standing.bass)
+    standing.lowest.is_none() || standing.is_arpeggiated || pc(&standing.lowest) == pc(&standing.bass)
 }
 
 /// How each of the readings offered at a moment stands on each comparison, in the order they decide. A reading may stand
@@ -2640,6 +2695,7 @@ mod tests {
             is_broken: false,
             notes: vec![],
             lowest: None,
+            primary: vec![],
             ornaments: vec![],
             essential: vec![],
             leans: vec![],
@@ -3365,6 +3421,28 @@ mod tests {
         assert_eq!(chords_heard(&beats(&["G B D", "C E G"])), ["G B D", "C E G"]);
         let long = chords::heard(&beats(&["G B D", "G B D", "G B D", "G B D"]));
         assert_eq!(long.len(), 1, "nor does it count again in the next half bar");
+    }
+
+    /// C begins the bar in the bass, and E and G follow on weaker beats: I in C keeps its bass, and comes before I⁶₄. Where F
+    /// sounds in the bass between them, or G
+    /// begins the bar, the chord over C is not the one that goes on; and I⁶ over E is heard for itself.
+    #[test]
+    fn a_bass_that_moves_through_one_chord_goes_on_from_the_bars_strong_beat() {
+        let on = |basses: [&str; 3]| {
+            let mut slices =
+                moving(&basses.map(|bass| [bass, "C", "E", "G"].join(" ")).each_ref().map(String::as_str));
+            for (at, (slice, midi)) in slices.iter_mut().zip([36, 40, 43]).enumerate() {
+                slice.metric_level = if at == 0 { BEAT_LEVEL + 2 } else { BEAT_LEVEL };
+                slice.notes[0].midi = midi;
+            }
+            let beat = unit(&slices, 2, BEAT_LEVEL);
+            let notes = BeatNotes::in_window(&slices, beat);
+            on_the_bass(&bass(&notes, &label("C", Quality::Major, "C")))
+        };
+        assert!(on(["C", "E", "G"]));
+        assert!(!on(["C", "F", "G"]));
+        assert!(!on(["C", "G", "E"]));
+        assert!(!on(["G", "E", "G"]));
     }
 
     /// The slices of one beat, the second half of it off the beat, each chord's notes named from the lowest.
