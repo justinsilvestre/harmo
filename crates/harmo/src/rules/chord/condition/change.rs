@@ -34,6 +34,12 @@ use crate::score::lines::{Adjacent, previous_across_rest, previous_in_line};
 use crate::score::slicing::{Slice, SliceNote};
 use crate::theory::chord::{Chord, Quality};
 
+/// The metric level of a beat (`score::meter`).
+const BEAT: u8 = 2;
+
+/// A whole step, in semitones.
+const WHOLE_STEP: i32 = 2;
+
 /// The triads, by quality.
 const TRIADS: [Quality; 4] = [Quality::Major, Quality::Minor, Quality::Diminished, Quality::Augmented];
 
@@ -131,6 +137,9 @@ pub fn follow(
         };
     }
     let Some(stated) = stated_triads(at, chord, Struck::Here) else { return Ok(None) };
+    if outside_triads(at, chord, Struck::Here).is_none() && figure_leaps_from_root(context) {
+        return Ok(None);
+    }
     let fired = fires::is_on().then(|| fired_kind(at, chord)).flatten();
     if bass.attacked
         && let Err(ruled) = approach(context, bass, stated.first)
@@ -144,6 +153,25 @@ pub fn follow(
         fires::print_chord(&format!("{kind}_opens"), slice.start, chord);
     }
     Ok(Some(ChangeInPlay { bass: bass.midi, from_start: false, other: stated.members }))
+}
+
+/// Reports whether the slice's bass is a note of a figure that rose from the chord's root in the same beat: the root sounded
+/// lowest since the chord began, the bass lies more than a step above it, and a note sounding above the root there is held on.
+/// The root is then the bass still, and the other notes of the figure are "inner voices that are simply filling in the
+/// chords" (Kostka, Payne and Almén 2023, p. 115), so its silence states no triad without it.
+fn figure_leaps_from_root(context: &ChordSliceContext) -> bool {
+    let (slices, now) = (context.slices, context.slice);
+    let Some(bass) = now.bass().filter(|_| now.metric_level < BEAT) else { return false };
+    let is_on_beat = |at: &usize| slices[*at].metric_level >= BEAT || slices[*at].is_held_over(BEAT);
+    let onset = (context.start..context.index).rev().find(is_on_beat).unwrap_or(context.start);
+    let is_root = |note: &SliceNote| pitch_class(note.tpc) == pitch_class(context.chord.root);
+    slices[onset..context.index].iter().any(|slice| {
+        let is_held = |note: &SliceNote| {
+            !note.attacked && note.midi > bass.midi && slice.notes.iter().any(|root| root.midi == note.midi)
+        };
+        slice.bass().is_some_and(|led| is_root(led) && bass.midi > led.midi + WHOLE_STEP)
+            && now.notes.iter().any(is_held)
+    })
 }
 
 /// Names the setting through which alone the notes of the slice state another chord against the chord held, if
@@ -358,7 +386,8 @@ fn stated_triads(at: At, chord: Chord, struck: Struck) -> Option<Stated> {
 /// "neither root nor 7th can be omitted without losing the flavor of the seventh chord" (Kostka, Payne and Almén
 /// 2023, p. 224), so E–G–B over E with C silent states E minor, not C major seventh without its root (decision
 /// 38). The diminished triad on the chord's third, the leading-tone triad of V7 or the upper notes of a
-/// diminished seventh chord, is no change (decision 11). Where a note must be struck, a note of the triad is.
+/// diminished seventh chord, is no change (decision 11). Neither is a triad that a figure states on its way up from the root
+/// (`figure_leaps_from_root`). Where a note must be struck, a note of the triad is.
 fn rootless_triads(at: At, chord: Chord, struck: Struck) -> Option<Stated> {
     use Quality::*;
     let slice = at.slice();

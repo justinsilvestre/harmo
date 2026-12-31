@@ -128,7 +128,13 @@ fn bass_elsewhere(pool: &OfferPool, label: &Label) -> Option<BassElsewhere> {
     let is_same_chord = |other: &Label| ChordName::of(other) == ChordName::of(label);
     let is_elsewhere = |(bass, _): &BassElsewhere| match bass {
         BassHeard::AtMoment | BassHeard::TonicPedal => false,
-        BassHeard::LedChord | BassHeard::Leading | BassHeard::UnderLine | BassHeard::ToCome => true,
+        BassHeard::LedChord
+        | BassHeard::Leading
+        | BassHeard::UnderFigure
+        | BassHeard::UnderLine
+        | BassHeard::ToCome
+        | BassHeard::Entering
+        | BassHeard::Suspended => true,
     };
     borne_out(&|other| other == label).or_else(|| borne_out(&is_same_chord)).filter(is_elsewhere)
 }

@@ -12,6 +12,7 @@ use harmo::offers::config::OfferConfig;
 use harmo::offers::evidence::notes::{BassHeard, Lacking, MomentNotes, NotesFound, identifying_members};
 use harmo::offers::offer::filter::{OfferFilter, Unheard, lacks_identifying_member_heard};
 use harmo::offers::offer::pool::chord_bass::Basses;
+use harmo::offers::offer::pool::entering_bass::{entering, suspended};
 use harmo::offers::offer::pool::leading_bass::root_to_come;
 use harmo::offers::offer::pool::reasons::{ChordSpan, LeftOut, Offered};
 use harmo::offers::offer::pool::tonic_pedal;
@@ -198,7 +199,10 @@ impl Moment<'_, '_> {
                     BassHeard::AtMoment => "BorneOut",
                     BassHeard::LedChord => "BorneOut, led by its bass",
                     BassHeard::Leading => "BorneOut, over its leading bass",
+                    BassHeard::UnderFigure => "BorneOut, under a figure",
                     BassHeard::ToCome => "BorneOut, root to come",
+                    BassHeard::Entering => "BorneOut, over an entering bass",
+                    BassHeard::Suspended => "BorneOut, over a suspended bass",
                     BassHeard::UnderLine => "BorneOut, under a line",
                     BassHeard::TonicPedal => "BorneOut, above a pedal",
                 };
@@ -255,7 +259,7 @@ impl Moment<'_, '_> {
                 let slices = &self.only.hears(notes.notes().chain(line)).slices()[..=last];
                 Basses::of(slices, now, chord, first).still_heard(slices, now, chord, label.bass()).is_some()
             }
-            BassHeard::Leading => {
+            BassHeard::Leading | BassHeard::UnderFigure => {
                 // The rule compares the bass with every lowest note after it, by where each stands in its line.
                 // A note of a quick figure is known by the notes of its line from the one before it to the one after it.
                 let in_line = |note: HeardNote| {
@@ -272,7 +276,11 @@ impl Moment<'_, '_> {
                     line.filter(|other| is_same_line(other.note(all), of_line)).collect::<Vec<_>>()
                 };
                 let line = (notes.bass.slice()..=now).filter_map(lowest).flat_map(in_line);
-                let slices = &self.only.hears(notes.notes().chain(line)).slices()[..=last];
+                // A figure's bass sounds with the line that it accompanies.
+                let beside = sounding_at(all, notes.bass.slice())
+                    .into_iter()
+                    .filter(|_| bass == BassHeard::UnderFigure);
+                let slices = &self.only.hears(notes.notes().chain(line).chain(beside)).slices()[..=last];
                 Basses::of(slices, now, chord, notes.bass.slice())
                     .led(slices, now, chord, label.bass())
                     .is_some()
@@ -282,6 +290,16 @@ impl Moment<'_, '_> {
                 let line = (now..=notes.bass.slice()).filter_map(lowest).flat_map(goes_on);
                 let slices = &self.only.hears(notes.notes().chain(line)).slices()[..=last];
                 root_to_come(slices, (now, notes.bass.slice()), chord, label.bass()).is_some()
+            }
+            BassHeard::Entering | BassHeard::Suspended => {
+                // The bass is the first to come in, and its line is silent, or holds another note, until then.
+                let first = notes.notes().map(HeardNote::slice).fold(now, usize::min);
+                let line = (first..=notes.bass.slice()).filter_map(lowest).flat_map(goes_on);
+                let slices = &self.only.hears(notes.notes().chain(line)).slices()[..=last];
+                let span = (first, now, last.min(over.1));
+                entering(slices, span, chord, label.bass())
+                    .or_else(|| suspended(slices, span, chord, label.bass()))
+                    .is_some()
             }
             BassHeard::UnderLine => {
                 // The line is every note since the chord sounded under it, and those by which it goes on.
@@ -339,6 +357,13 @@ impl Moment<'_, '_> {
             }
             LeftOut::KeptOut(stray) => match stray.by {
                 StrayBy::ChordNotSuggested(_) => ("KeptOut, not suggested", self.is_stray(label, stray)),
+                StrayBy::UpperLine { entering: bass } => {
+                    let last = self.last;
+                    let slices = &self.only.all[..=last];
+                    let stands =
+                        entering(slices, (now, now, bass.slice()), label.chord(), bass.tpc()).is_some();
+                    ("KeptOut, upper line", stands)
+                }
                 StrayBy::FigureNote { lowest } => {
                     let slices = &self.only.hears(stray.notes()).slices()[..=self.last];
                     let basses =

@@ -83,7 +83,10 @@ impl Reason for Offered {
             Offered::BorneOut { bass: BassHeard::AtMoment, .. } => "pool.borne_out",
             Offered::BorneOut { bass: BassHeard::LedChord, .. } => "pool.borne_out.led_by_bass",
             Offered::BorneOut { bass: BassHeard::Leading, .. } => "pool.borne_out.over_leading_bass",
+            Offered::BorneOut { bass: BassHeard::UnderFigure, .. } => "pool.borne_out.under_a_figure",
             Offered::BorneOut { bass: BassHeard::ToCome, .. } => "pool.borne_out.root_to_come",
+            Offered::BorneOut { bass: BassHeard::Entering, .. } => "pool.borne_out.entering_bass",
+            Offered::BorneOut { bass: BassHeard::Suspended, .. } => "pool.borne_out.suspended_bass",
             Offered::BorneOut { bass: BassHeard::UnderLine, .. } => "pool.borne_out.under_a_line",
             Offered::BorneOut { bass: BassHeard::TonicPedal, .. } => "pool.borne_out.tonic_pedal",
             Offered::LeftOpen(_) => "pool.left_open",
@@ -103,6 +106,7 @@ impl Reason for LeftOut {
             LeftOut::KeptOut(stray) => match stray.why() {
                 Why::ChordNotSuggested => "pool.kept_out.chord_not_suggested",
                 Why::FigureNote => "pool.kept_out.figure_note",
+                Why::UpperLine => "pool.kept_out.upper_line",
             },
         }
     }

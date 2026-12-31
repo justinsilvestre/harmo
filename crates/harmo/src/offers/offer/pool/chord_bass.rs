@@ -19,6 +19,9 @@ pub(super) const FIFTH: usize = 2;
 /// The metric level of a beat (`score::meter`).
 const BEAT: u8 = 2;
 
+/// An octave, in semitones.
+const OCTAVE: i32 = 12;
+
 /// A member of a chord sounding lowest in a slice.
 pub(super) struct Lowest {
     pub note: HeardNote,
@@ -116,13 +119,24 @@ impl Basses {
 
     /// Returns the note of a figure that gives the chord the bass `bass`, if that is all it is, with the lowest bass that the chord
     /// has had: it has only been struck alone,
-    /// off the beat, and the chord has had a lower bass.
+    /// off the beat, and the chord has had a lower bass. A note set apart as the bass (`is_set_apart`) is no figure's note.
     pub fn figure_note(&self, bass: Tpc) -> Option<(HeardNote, HeardNote)> {
         let is_touched =
             |lowest: &Lowest| lowest.struck_at.is_none_or(|level| level < BEAT && lowest.is_alone);
         let struck = self.over(bass).rfind(|lowest| lowest.struck_at.is_some())?;
         let lowest = self.lowest()?.note;
-        (!self.is_lowest(bass) && self.over(bass).all(is_touched)).then_some((struck.note, lowest))
+        let is_only_touched = self.over(bass).all(is_touched) && !self.is_set_apart(bass);
+        (!self.is_lowest(bass) && is_only_touched).then_some((struck.note, lowest))
+    }
+
+    /// Reports whether `bass` was struck and the chord's next lowest note lay more than an octave above it. Only the bass lies so
+    /// far from its neighbor: the parts above it keep "within an octave of each other" (Kostka, Payne and Almén 2023, p. 72).
+    fn is_set_apart(&self, bass: Tpc) -> bool {
+        self.0.windows(2).any(|pair| {
+            pair[0].struck_at.is_some()
+                && pitch_class(pair[0].note.tpc()) == pitch_class(bass)
+                && pair[1].midi - pair[0].midi > OCTAVE
+        })
     }
 
     /// Reports whether the lowest bass the chord has had is a note of the pitch class of `bass`.
@@ -167,7 +181,7 @@ pub(super) fn is_member(chord: Chord, tpc: Tpc) -> bool {
 }
 
 /// Returns the lowest note of slice `at`, where it is a member of the chord.
-fn lowest(slices: &[Slice], at: usize, chord: Chord) -> Option<Lowest> {
+pub(super) fn lowest(slices: &[Slice], at: usize, chord: Chord) -> Option<Lowest> {
     let slice = &slices[at];
     let note = *slice.bass().filter(|note| is_member(chord, note.tpc))?;
     let mut struck = slice.notes.iter().filter(|other| other.attacked);
@@ -224,6 +238,15 @@ pub(super) mod tests {
         let arpeggio: [&[(&str, i32)]; 4] = [&[("C", 48)], &[("E", 52)], &[("G", 55)], &[("E", 52)]];
         assert_eq!(in_c_major(&arpeggio, "C"), (true, false));
         assert_eq!(in_c_major(&arpeggio, "E"), (false, true));
+    }
+
+    #[test]
+    fn a_note_more_than_an_octave_below_the_next_is_a_bass() {
+        let upbeat = |above: i32| -> (bool, bool) {
+            in_c_major(&[&[("C", 36)], &[("G", 43)], &[("E", above)], &[("C", above + 8)]], "G")
+        };
+        assert!(upbeat(52).1, "where the figure goes on close above it");
+        assert!(!upbeat(64).1, "where the other notes lie far above it");
     }
 
     #[test]

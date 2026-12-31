@@ -125,6 +125,13 @@ fn by_bass(bass: BassHeard, notes: &NotesFound, reading: &Label, music: Music) -
                 lowest_now(notes, reading, music)
             ),
         ),
+        BassHeard::UnderFigure => (
+            "over the bass its figure rises from",
+            format!(
+                "its chord, {members}, is broken upwards from the {lowest} struck at {at} after a rest, which stays its bass{}",
+                lowest_now(notes, reading, music)
+            ),
+        ),
         BassHeard::ToCome => {
             let fifth = notes.also.iter().next().map_or(String::new(), |note| {
                 format!(", the {} struck at {}", pitch(note.tpc()), music.place(note.slice()))
@@ -137,6 +144,19 @@ fn by_bass(bass: BassHeard, notes: &NotesFound, reading: &Label, music: Music) -
                 ),
             )
         }
+        BassHeard::Entering => (
+            "over a bass still to come",
+            format!(
+                "the bass line rests while the upper voices begin its chord, {members}, and comes in under them with {lowest} at {at}, \
+                 before the music leaves the chord"
+            ),
+        ),
+        BassHeard::Suspended => (
+            "over the note its bass resolves to",
+            format!(
+                "the bass still holds a note outside its chord, {members}, and goes from it by step to {lowest} at {at}"
+            ),
+        ),
         BassHeard::UnderLine => (
             "yes",
             format!(
@@ -683,6 +703,15 @@ fn kept_from_moment(stray: &Stray, condition: c::Condition, music: Music) -> Tol
                 ),
             )
         }
+        StrayBy::UpperLine { entering } => (
+            format!("{note} is no bass of its own"),
+            format!(
+                "its bass, the {note} struck at {place}, belongs to an upper voice while the bass line rests. That line comes in \
+                 under the same chord with {} at {}",
+                pitch(entering.tpc()),
+                music.place(entering.slice())
+            ),
+        ),
         StrayBy::FigureNote { lowest } => (
             format!("{note} is no bass of its own"),
             format!(
