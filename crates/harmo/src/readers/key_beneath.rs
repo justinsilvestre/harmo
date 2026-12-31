@@ -13,6 +13,7 @@ pub mod rules;
 mod stretch;
 
 use crate::readers::Finding;
+use crate::rules::function::vocabulary::interpret;
 use crate::rules::key::opening::{has_as_degree, tonic_triad};
 use crate::theory::key::Key;
 use crate::theory::label::Label;
@@ -66,6 +67,16 @@ impl Visit {
         }
     }
 
+    /// Names a chord of the stretch as `from_home` does, as a reading in the home key, where the readings have such a name: `iiø65/iii`
+    /// is none, since only dominants are applied.
+    pub fn read_from_home(&self, chord: &Label) -> Option<Label> {
+        let goal = (!self.is_named_by_home(chord)).then(|| chord.reference_key());
+        let has_name = |tonicized: Option<Key>| {
+            interpret(self.home, chord.chord()).iter().any(|function| function.tonicized == tonicized)
+        };
+        has_name(goal).then(|| Label::new(self.home, goal, chord.chord(), chord.bass()))
+    }
+
     /// Reports whether the chord has a plain numeral in the home key: one read or applied in that key, its tonic triad, or the
     /// tonic triad of the key visited.
     fn is_named_by_home(&self, chord: &Label) -> bool {
@@ -75,7 +86,7 @@ impl Visit {
     }
 }
 
-fn degree_of(home: Key, key: Key) -> String {
+pub fn degree_of(home: Key, key: Key) -> String {
     Label::new(home, None, tonic_triad(key), key.tonic).figure()
 }
 

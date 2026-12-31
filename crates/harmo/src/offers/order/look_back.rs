@@ -33,6 +33,8 @@
 //!
 //! Everything is judged from the readings as they are ranked before the listener goes back from any arrival.
 
+use super::applied_to::{self, AppliedTo};
+use super::by_resolution;
 use super::chords;
 use super::closes::scale;
 use super::least_cost::WholeCost;
@@ -235,6 +237,19 @@ impl Ranked {
     pub(super) fn over_each_bass<'a>(&'a self, heard: &'a Label) -> impl Iterator<Item = &'a Label> {
         let is_same = |one: &&Label| Label { inversion: heard.inversion, ..**one } == *heard;
         self.labels().filter(is_same)
+    }
+
+    /// The readings of the dominant `heard` in its key, over whichever bass, with its seventh or without. Whether the seventh is part of
+    /// the chord is a question of its own too.
+    pub(super) fn of_same_dominant<'a>(&'a self, heard: &'a Label) -> impl Iterator<Item = &'a Label> {
+        let is_same = |one: &&Label| {
+            let (one, other) = (one.chord(), heard.chord());
+            let is_on_fifth =
+                |chord: Chord| matches!(chord.quality, Quality::Major | Quality::DominantSeventh);
+            one == other || one.root == other.root && is_on_fifth(one) && is_on_fifth(other)
+        };
+        let in_same_key = |one: &&Label| (one.key, one.tonicized) == (heard.key, heard.tonicized);
+        self.readings.iter().map(|reading| &reading.label).filter(in_same_key).filter(is_same)
     }
 
     /// Whether a reading ranked first is in the key on the tonic.
@@ -479,19 +494,49 @@ impl LookBacks {
     }
 
     /// The names of the chords heard at the slice `now` in the keys to whose dominants they lead (`led_to`), where `rank` ranks the
-    /// readings at another slice, if any are offered there, and `own` are those at `now`. They aren't kept for other moments,
-    /// since they may come from another pool than the one readings are offered from.
+    /// readings at another slice, if any are offered there, and `own` are those at `now` (`ranked_beside`).
     pub fn led_to(
         &self,
         (slices, now): (&[Slice], usize),
         own: Option<&Ranked>,
         rank: &impl Fn(usize) -> Option<Arc<Ranked>>,
     ) -> Vec<(Label, Label, LedTo)> {
-        let ranked = |at: usize| match at == now {
+        self.music(slices, self.ranked_beside((now, own), rank)).names(now)
+    }
+
+    /// The names of the chords heard at the slice `now` as applied to the chords that they go to, in the keys in which those are heard
+    /// first (`applied_to`), where `rank` and `own` give the readings as for `led_to`.
+    pub fn applied_to(
+        &self,
+        (slices, now): (&[Slice], usize),
+        own: Option<&Ranked>,
+        rank: &impl Fn(usize) -> Option<Arc<Ranked>>,
+    ) -> Vec<(Label, Label, AppliedTo)> {
+        applied_to::names(slices, now, &self.ranked_beside((now, own), rank))
+    }
+
+    /// The names of the chords heard at the slice `now` that sound like others, by the chords that they go to (`by_resolution`), where
+    /// `rank` and `own` give the readings as for `led_to`.
+    pub fn by_resolution(
+        &self,
+        (slices, now): (&[Slice], usize),
+        own: Option<&Ranked>,
+        rank: &impl Fn(usize) -> Option<Arc<Ranked>>,
+    ) -> Vec<(Label, Label, AppliedTo)> {
+        by_resolution::names(slices, now, &self.ranked_beside((now, own), rank))
+    }
+
+    /// The readings at each slice, if any are offered there: `own` at the slice `now`, and at another those that `rank` ranks. Those of
+    /// `now` aren't kept for other moments, since they may come from another pool than the one readings are offered from.
+    fn ranked_beside<'a>(
+        &'a self,
+        (now, own): (usize, Option<&'a Ranked>),
+        rank: &'a impl Fn(usize) -> Option<Arc<Ranked>>,
+    ) -> impl Fn(usize) -> Option<&'a Ranked> {
+        move |at| match at == now {
             true => own,
             false => self.ranked[at].get_or_init(|| rank(at)).as_deref(),
-        };
-        self.music(slices, ranked).names(now)
+        }
     }
 
     /// The music as `led_to` reads it, where `rank` gives the readings at a slice.

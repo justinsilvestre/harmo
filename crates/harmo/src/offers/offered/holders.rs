@@ -15,10 +15,11 @@ use crate::offers::offer::pool::reasons::{LeftOut, Offered};
 use crate::offers::offered::before_look_back::{led_to, ranked_of};
 use crate::offers::offered::by_states::unsettled::unsettled_places;
 use crate::offers::offered::by_states::{ByStates, Given, given_by_states};
+use crate::offers::offered::from_home::named_from_home;
 use crate::offers::offered::left_behind::{LeftBehind, how_left, withhold};
-use crate::offers::offered::reasons::{NotOffered, Question};
+use crate::offers::offered::reasons::NotOffered;
 use crate::offers::order::cost::{
-    Affordable, ByCost, Cost, CostsMore, TooCostly, by_cost, costs, margin, reasons,
+    Affordable, ByCost, Cost, CostsMore, TooCostly, by_cost, costs, costs_from_home, margin, reasons,
 };
 use crate::offers::order::{Moment, put_in_order};
 use crate::rules::grounds::HeardNote;
@@ -86,13 +87,27 @@ impl Listing {
 /// put in order after they are chosen, and those too costly to believe left out (`listed`); no score has a part in choosing them.
 pub fn listing(heard: &Heard, config: &OfferConfig) -> Option<Arc<Listing>> {
     heard.shared_pools().listings.get_or_find(heard, config, || {
+        let before = listing_before_home(heard, config)?;
+        if named_from_home(heard, &before.given, config).is_empty() {
+            return Some(before);
+        }
         let pool = OfferPool::for_offers(heard, config)?;
-        Some(Arc::new(listing_from(heard, &pool, config)))
+        Some(Arc::new(listing_from(heard, &pool, true, config)))
     })
 }
 
-fn listing_from(heard: &Heard, pool: &OfferPool, config: &OfferConfig) -> Listing {
-    let (listed, ranks, _) = listed((heard, pool), chosen(heard, pool, config).given, false, config);
+/// Returns what `listing` does, before any chord is named from a home key that goes on beneath (`from_home`), which is found from
+/// these readings.
+pub fn listing_before_home(heard: &Heard, config: &OfferConfig) -> Option<Arc<Listing>> {
+    heard.shared_pools().listings_before_home.get_or_find(heard, config, || {
+        let pool = OfferPool::for_offers(heard, config)?;
+        Some(Arc::new(listing_from(heard, &pool, false, config)))
+    })
+}
+
+fn listing_from(heard: &Heard, pool: &OfferPool, from_home: bool, config: &OfferConfig) -> Listing {
+    let (listed, ranks, _) =
+        listed((heard, pool), chosen(heard, pool, config).given, (false, from_home), config);
     let mut hypotheses: Vec<KeyHypothesisId> = pool.hypotheses().collect();
     // Those that give the moment several readings come once for each.
     hypotheses.dedup();
@@ -186,7 +201,7 @@ pub struct Offering {
 /// Decides which readings to offer, as `listing` does, and returns those left out as well, each with why.
 pub fn offering(heard: &Heard, pool: &OfferPool, config: &OfferConfig) -> Offering {
     let ByStates { given, lacking } = chosen(heard, pool, config);
-    let (offered, _, not_listed) = listed((heard, pool), given, true, config);
+    let (offered, _, not_listed) = listed((heard, pool), given, (true, true), config);
     Offering { offered, lacking, not_listed }
 }
 
@@ -224,18 +239,28 @@ type Listed = (Kept<Given, Affordable>, Vec<usize>, Vec<(Given, NotOffered)>);
 
 /// Leaves out the readings chosen that cost too much to believe beside the cheapest (`offers::order::cost`), then those in a key
 /// left behind (`left_behind`), and puts the others in order (`offers::order`). All is done once the readings are chosen, so that
-/// no score has a part in what is held. Those left out are returned only where `tells` is set.
+/// no score has a part in what is held. Those left out are returned only where `tells` is set. Chords are named from home where
+/// `from_home` is.
 fn listed(
     (heard, pool): (&Heard, &OfferPool),
     chosen: Vec<Given>,
-    tells: bool,
+    (tells, from_home): (bool, bool),
     config: &OfferConfig,
 ) -> Listed {
     let _ordering = crate::engine::unscored::ordering();
     let (mut kept, mut not_listed) = affordable((heard, pool), chosen, tells);
-    let (led, too_costly) = led_to_dominants((heard, pool), &kept, tells, config);
+    let (led, mut too_costly) = led_to_dominants((heard, pool), &kept, tells, config);
     for (given, why) in led.into_items() {
         kept.add(given, why);
+    }
+    if from_home {
+        let given: Vec<Given> = kept.iter().map(|(given, _)| given.clone()).collect();
+        let named = named_from_home(heard, &given, config);
+        let (named, dearer) = affordable_names(heard, named, &kept, (tells, costs_from_home));
+        for (given, why) in named.into_items() {
+            kept.add(given, why);
+        }
+        too_costly.extend(dearer);
     }
     not_listed.retain(|(given, _)| !kept.iter().any(|(other, _)| other.label() == given.label()));
     not_listed.extend(too_costly);
@@ -246,7 +271,7 @@ fn listed(
     (kept, ranks, not_listed)
 }
 
-/// The chords of the readings kept, named in the keys to whose dominants they lead (`offers::order::led_to`), where that costs no more
+/// The chords of the readings kept, named in the keys to which they lead (`before_look_back::led_to`), where that costs no more
 /// beside the readings kept than those may; and those that cost more, where `tells` is set.
 fn led_to_dominants(
     (heard, pool): (&Heard, &OfferPool),
@@ -259,16 +284,31 @@ fn led_to_dominants(
     let own = ranked_of(heard, pool, &readings, config);
     let named = led_to(heard, &own, config).into_iter().filter(|(name, _, _)| given(name).is_none());
     let named: Vec<Given> = named
-        .filter_map(|(name, renamed, led)| Some(given(&renamed)?.renamed(name, Question::LeadsTo(led))))
+        .filter_map(|(name, renamed, question)| Some(given(&renamed)?.renamed(name, question)))
         .collect();
+    affordable_names(heard, named, kept, (tells, |moment, labels, _| costs(moment, labels)))
+}
+
+/// What each reading costs, given how many of them are new names for chords (`costs`).
+type CostsOf = fn(&Moment, &[Label], usize) -> Vec<Cost>;
+
+/// The new names for chords of the readings kept that cost no more beside those than they may, and those that cost more, where
+/// `tells` is set.
+fn affordable_names(
+    heard: &Heard,
+    named: Vec<Given>,
+    kept: &Kept<Given, Affordable>,
+    (tells, costs_of): (bool, CostsOf),
+) -> (Kept<Given, Affordable>, Vec<(Given, NotOffered)>) {
     if named.is_empty() {
         return (Decided::each(named, |_| Ok::<_, TooCostly>(Affordable { more: 0.0 })).kept, Vec::new());
     }
     let moment = Moment::alone(heard);
+    let count = named.len();
     let mut readings: Vec<Weighed> = named.into_iter().map(Weighed::Chosen).collect();
     readings.extend(kept.iter().map(|(given, _)| Weighed::Yardstick(given.label())));
     let labels: Vec<Label> = readings.iter().map(Weighed::label).collect();
-    let decided = by_cost(readings, costs(&moment, &labels));
+    let decided = by_cost(readings, costs_of(&moment, &labels, count));
     let told = if tells { reasons((heard, &moment), &decided, Weighed::label) } else { Vec::new() };
     let of_named = |(weighed, reason): (&Weighed, CostsMore)| match weighed {
         Weighed::Chosen(given) => Some((given.clone(), NotOffered::TooCostly(reason))),
@@ -357,7 +397,7 @@ pub fn offered_holders(
     // Only the pool from which readings are offered has futures (`OfferPool::for_offers`).
     match pool.has_futures() {
         true => listing(heard, config).map_or(vec![], |listing| listing.holders().collect()),
-        false => listing_from(heard, pool, config).holders().collect(),
+        false => listing_from(heard, pool, true, config).holders().collect(),
     }
 }
 
