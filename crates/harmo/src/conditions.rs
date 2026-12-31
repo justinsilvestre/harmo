@@ -120,6 +120,7 @@ pub const fn rule_name(basis: Basis) -> &'static str {
         Basis::Decision(67) => "the rule that the bass of the strongest beat leads a chord",
         Basis::Decision(68) => "the rule that a six-four may stand for the chord over its root to come",
         Basis::Decision(69) => "the rule that a dominant is named in the key of the chord to which it goes",
+        Basis::Decision(70) => "the rule that a chord in a key visited is named from home too",
         Basis::Decision(53) => "the rule that a note of a broken chord makes no inversion",
         Basis::Decision(54) => "the rule that a leading chord is heard above a tonic pedal",
         Basis::Decision(58) => "the rule that notes no chord accounts for end no interpretation",
@@ -797,6 +798,12 @@ fn of_question(question: Question) -> Condition {
             Basis::Decision(69),
             Some("KPA p. 256; ASC p. 248"),
             "offers::order::applied_to",
+        ),
+        Question::FromHome(_) => condition(
+            "a chord in a key visited is named from the home key too, once the music comes back to it",
+            Basis::Decision(70),
+            Some("ASC pp. 246, 252; KPA pp. 256, 289–290"),
+            "offers::offered::from_home",
         ),
         Question::CommonChord => condition(
             "a common chord is named in the new key once that key's sign is heard within the look-ahead",

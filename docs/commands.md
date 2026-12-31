@@ -288,7 +288,7 @@ The readings are those offered from the states held `settled_lag` quarter notes 
 
 **The chord beneath.** Where the reading ranked first two bars on decorates another chord, the table says below which chord goes on beneath it, what shows it, by which pages, and from when it can be said ([the design](design/chord-beneath.md)). `explain` says the same.
 
-**The key beneath.** Where the key of that reading is heard within a home key, the table and `explain` say in the same way which key goes on beneath it, or which two, and what the chord is from there ([the design](design/key-beneath.md)).
+**The key beneath.** Where the key of that reading is heard within a home key, the table and `explain` say in the same way which key goes on beneath it, or which two, and what the chord is from there ([the design](design/key-beneath.md)), which is offered as a reading too where the home key comes back.
 
 **Past judgements.** Where blind judges of past rounds were asked about a reading at the moment, the table marks it, `(judged wrong by 2 of 2)`, adds a row for it if it has none, and gives each judge's verdict and reason below. They are read from the folders of the rounds, `tools/practical`, or the folder that `--judgements DIR` names, each time the command runs, so a new round's verdicts show as soon as they are saved. A verdict on a chord or a key is given as such.
 

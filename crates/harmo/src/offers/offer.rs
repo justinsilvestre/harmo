@@ -30,6 +30,8 @@ pub const LEADS_TO_DOMINANT: &str = "offer.leads_to_dominant";
 
 /// The offer rule that names a chord as applied to the one it goes to, in that one's key (`offers::order::applied_to`).
 pub const LEADS_TO_CHORD: &str = "offer.leads_to_chord";
+/// The offer rule that names a chord from the home key that goes on beneath the key visited (`offers::offered::from_home`).
+pub const FROM_HOME: &str = "offer.from_home";
 
 /// Every offer rule.
 pub const OFFER_RULES: &[OfferRule] = &[
@@ -67,5 +69,16 @@ pub const OFFER_RULES: &[OfferRule] = &[
             Citation { source: ALDWELL_SCHACHTER_CADWALLADER_2019, locator: "p. 248" },
         ],
         provenance: "docs/design/listener-state.md, decision 69",
+    },
+    OfferRule {
+        id: FROM_HOME,
+        summary: "Offers the chord ranked first in a key visited in the home key too, once the music has come back to that key: it \
+                  went on beneath, and the key visited is that of one of its degrees.",
+        citations: &[
+            Citation { source: ALDWELL_SCHACHTER_CADWALLADER_2019, locator: "pp. 246, 252" },
+            Citation { source: BURSTEIN_STRAUS_2016, locator: "p. 386" },
+            Citation { source: KOSTKA_PAYNE_ALMEN_2023, locator: "pp. 256, 289–290" },
+        ],
+        provenance: "docs/design/listener-state.md, decision 70",
     },
 ];

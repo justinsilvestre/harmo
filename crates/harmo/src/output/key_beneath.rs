@@ -1,7 +1,7 @@
 //! The stretches of the analysis document in a key that is heard within a home key, which goes on beneath it.
 //!
-//! They are read from the readings ranked first at each slice once settled, as they follow one another. Neither the readings
-//! offered nor their order depend on them.
+//! They are read from the readings ranked first at each slice once settled, as they follow one another. Where the home key comes
+//! back, the chords are offered from home too (`offers::offered::from_home`).
 
 use super::beneath::{Heading, NamedReading, ranked_first};
 use super::cadences::CadenceContext;

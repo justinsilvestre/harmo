@@ -12,6 +12,7 @@ use crate::engine::model::KeyHypothesisId;
 use crate::heard::Heard;
 use crate::offers::config::{OfferConfig, OffersBy};
 use crate::offers::keys_since_opening::KeysSinceOpening;
+use crate::offers::offered::from_home::HomesHeard;
 use crate::offers::offered::holders::Listing;
 use crate::offers::order::look_back::{LookBacks, Ranked};
 use crate::offers::order::{Moment, SegmentsHeard};
@@ -148,6 +149,10 @@ pub struct SharedPools {
     /// The readings offered at each moment asked about, in order (`offers::offered::holders::listing`); none where no state is
     /// held.
     pub listings: FoundOnce<Option<Arc<Listing>>>,
+    /// Those before any chord is named from a home key that goes on beneath (`offers::offered::from_home`).
+    pub listings_before_home: FoundOnce<Option<Arc<Listing>>>,
+    /// The stretches heard so far within a home key that came back.
+    pub homes: ReadLast<(Music, OffersBy), Arc<HomesHeard>>,
     /// The readings offered at each moment asked about, as they are ranked before the listener goes back from any arrival
     /// (`offers::offered::before_look_back`), if any are offered.
     pub ranked: FoundOnce<Option<Arc<Ranked>>>,
