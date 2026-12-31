@@ -365,6 +365,10 @@ export interface Standing {
   /** `order.chord_tones`: the notes of `outside` that each time move on at once by step to a member of the chord. They count
    * for less than other notes outside it. */
   ornamental?: string[];
+  /** `order.chord_tones` and `order.complete`: the sixth above the bass (`note`) that comes in after the start of the beat in
+   * place of the chord's fifth (`member`), which does not sound, over the tonic or the dominant. The note counts as outside the
+   * chord still, but its fifth, though in `missing`, does not count as missing. */
+  in_place_of_fifth?: { note: string; member: string };
   missing?: string[];
   /** `order.six_four`: whether the reading's chord is a triad over its fifth; if so, it comes later, unless it stands
    * in one of the two uses below. */

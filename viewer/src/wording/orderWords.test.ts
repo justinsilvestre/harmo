@@ -507,3 +507,44 @@ test("says nothing of other keys where the key of a cadence is the only one offe
   const texts = textsOf([keyed("C", -14, { leads_to }), keyed("C", -14, { leads_to })]);
   expect(texts.join(" ")).not.toContain("matter of hearing");
 });
+
+/** V⁷ and iii⁶ in B♭ over F, A, E♭ and D, where D comes in place of the C of V⁷, or doesn't (Bach's chorale 59, m. 8). */
+function overF(in_place_of_fifth: Standing["in_place_of_fifth"], extent: Partial<Standing> = {}) {
+  const notes = ["F", "A", "Eb", "D"];
+  const five = offer("Bb", "V7", {
+    order: [
+      { comparison: "order.chord_tones", kind: "chord_tones", notes, outside: ["D"], ...extent },
+      { comparison: "order.complete", kind: "complete", missing: ["C"], in_place_of_fifth },
+    ],
+  });
+  const three = offer("Bb", "iii6", {
+    order: [
+      { comparison: "order.chord_tones", kind: "chord_tones", notes, outside: ["Eb"], ...extent },
+      { comparison: "order.complete", kind: "complete", missing: [] },
+    ],
+  });
+  return textsOf([five, three]);
+}
+
+const SIXTH = { note: "D", member: "C" };
+
+test("says that a sixth comes in place of the fifth, whose absence does not count", () => {
+  expect(overF(SIXTH).slice(1, 4)).toEqual([
+    "Heard as V⁷ in B♭, D is a note outside the chord.",
+    "Heard as iii⁶ in B♭, E♭ is a note outside the chord.",
+    "Heard as V⁷ in B♭, the chord lacks its fifth, C, but D, a sixth above the bass, comes in after the start of the beat in its place. So the missing C does not count against the chord.",
+  ]);
+  expect(overF(undefined).join(" ")).not.toContain("in its place");
+});
+
+test("says so too where the notes counted are those of the half bar", () => {
+  expect(overF(SIXTH, { is_broken: true })[0]).toContain(
+    "comes in after the start of the half bar or bar around this beat in its place",
+  );
+});
+
+test("calls the note the fifth raised where it is written so", () => {
+  expect(overF({ note: "C#", member: "C" }).join(" ")).toContain(
+    "the chord lacks its fifth, C, but C♯, that fifth raised, comes in after the start of the beat in its place.",
+  );
+});
