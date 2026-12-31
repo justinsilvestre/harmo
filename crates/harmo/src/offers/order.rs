@@ -691,11 +691,13 @@ pub const BASS: Comparison = Comparison {
               sounding lowest at the onset of the moment's beat: which note is the real bass depends on metric \
               placement, and the note at the beat's onset is the metrically strong one. A bass enharmonic with that \
               note counts as that note. Where no note sounds at the beat's onset, or only one line, in unison or \
-              octaves, whose lowest note may be a melody note with no bass under it, it tells no readings apart.",
+              octaves, whose lowest note may be a melody note with no bass under it, it tells no readings apart. It \
+              comes before the preference against six-fours, which weighs a position the bass has decided.",
     citations: &[
         Citation {
             source: KOSTKA_PAYNE_ALMEN_2023,
-            locator: "p. 134 (\"your analysis of the 'real' bass note will depend on the context, taking into \
+            locator: "p. 43 (an inversion \"is determined only by what member of the chord is in the \
+                      bass\"); p. 134 (\"your analysis of the 'real' bass note will depend on the context, taking into \
                       account such factors as metric placement, duration, and register\"); p. 115 (in a bass \
                       arpeggiation, the note at the start of the bar is \"the primary bass note\"; the other notes of \
                       a fast figure \"are not part of the bass line\")",
@@ -765,10 +767,10 @@ pub const COMPARISONS: &[Comparison] = &[
     KEY_FIT,
     NONCHORD_TONES,
     COMPLETE,
+    BASS,
     SIX_FOUR,
     ESSENTIAL_NOTES,
     NEAR_TONIC,
-    BASS,
     POSITION,
 ];
 
@@ -2269,10 +2271,10 @@ fn findings(moment: &Moment, label: &Label) -> Vec<Standing> {
         key_fit(&moment.keys, label),
         nonchord_tones(&moment.notes, label),
         complete(&moment.notes, label),
+        bass(&moment.notes, label),
         six_four(&moment.notes, &moment.six_fours, label),
         essential_notes(&moment.notes, label),
         near_tonic(label),
-        bass(&moment.notes, label),
         position(&moment.six_fours, label),
     ]
 }
@@ -2473,15 +2475,27 @@ mod tests {
         let moment = Moment { notes, spans: Spans::default(), keys: fits, six_fours: SixFours::default() };
         let five = findings(&moment, &label("D", Quality::Major, "D"));
         let six_four = findings(&moment, &label("G", Quality::Major, "D"));
-        assert!(six_four[4].is_six_four && !five[4].is_six_four);
+        assert!(six_four[5].is_six_four && !five[5].is_six_four);
         assert_eq!(compare(&five, &six_four), std::cmp::Ordering::Less);
         assert_eq!(deciding(&five, &six_four).map(|s| s.comparison), Some(SIX_FOUR.id));
         let six = findings(&moment, &label("B", Quality::Minor, "D"));
-        assert!(!six[4].is_six_four);
+        assert!(!six[5].is_six_four);
     }
 
     /// Mozart, K. 331, i, m. 8, beat 1, in G: over D, G and B move to F♯ and A, and C is added. I⁶₄ and iii⁶ each hear three
     /// notes outside the chord; iii⁶ comes as late as I⁶₄, whose root is the tonic, so I⁶₄ comes before it and after V.
+    #[test]
+    fn a_six_four_whose_bass_begins_the_beat_comes_before_its_root_position() {
+        let notes = BeatNotes::of_notes(&["D", "G", "B"].map(tpc));
+        let fits = fits_of_notes(&[1 << pitch_class(tpc("G"))], 0);
+        let moment = Moment { notes, spans: Spans::default(), keys: fits, six_fours: SixFours::default() };
+        let six_four = findings(&moment, &label("G", Quality::Major, "D"));
+        let five = findings(&moment, &label("G", Quality::Major, "G"));
+        assert!(six_four[5].is_six_four);
+        assert_eq!(compare(&six_four, &five), std::cmp::Ordering::Less);
+        assert_eq!(deciding(&six_four, &five).map(|s| s.comparison), Some(BASS.id));
+    }
+
     #[test]
     fn a_six_three_over_the_fifth_degree_comes_as_late_as_a_six_four() {
         let notes = BeatNotes::of_notes(&["D", "G", "B", "C", "F#", "A"].map(tpc));
@@ -2493,7 +2507,7 @@ mod tests {
         };
         let [five, six_four, three] = [("D", Quality::Major), ("G", Quality::Major), ("B", Quality::Minor)]
             .map(|(root, quality)| findings(&moment, &label(root, quality, "D")));
-        assert!(three[4].is_apparent_six_three && !six_four[4].is_apparent_six_three);
+        assert!(three[5].is_apparent_six_three && !six_four[5].is_apparent_six_three);
         assert_eq!(compare(&five, &six_four), std::cmp::Ordering::Less);
         assert_eq!(compare(&six_four, &three), std::cmp::Ordering::Less);
         assert_eq!(deciding(&six_four, &three).map(|s| s.comparison), Some(NEAR_TONIC.id));
@@ -2573,8 +2587,8 @@ mod tests {
         };
         let six = findings(&moment, &of("A", Quality::Major, "C#"));
         let three = findings(&moment, &of("C#", Quality::Minor, "C#"));
-        assert_eq!((six[6].placed_by.as_deref(), six[6].fifths), (Some("A"), Some(0)));
-        assert_eq!((three[6].placed_by.as_deref(), three[6].fifths), (Some("C#"), Some(4)));
+        assert_eq!((six[7].placed_by.as_deref(), six[7].fifths), (Some("A"), Some(0)));
+        assert_eq!((three[7].placed_by.as_deref(), three[7].fifths), (Some("C#"), Some(4)));
         assert_eq!(compare(&six, &three), std::cmp::Ordering::Less);
         assert_eq!(deciding(&six, &three).map(|s| s.comparison), Some(NEAR_TONIC.id));
     }
@@ -2616,8 +2630,8 @@ mod tests {
         let one = label("G", Quality::Major, "G");
         let six = label("G", Quality::Major, "B");
         let (a, b) = (findings(&moment, &one), findings(&moment, &six));
-        assert_eq!((a[7].lowest.as_deref(), a[7].bass.as_deref()), (Some("G"), Some("G")));
-        assert_eq!(b[7].bass.as_deref(), Some("B"));
+        assert_eq!((a[4].lowest.as_deref(), a[4].bass.as_deref()), (Some("G"), Some("G")));
+        assert_eq!(b[4].bass.as_deref(), Some("B"));
         assert_eq!(compare(&a, &b), std::cmp::Ordering::Less);
         assert_eq!(deciding(&a, &b).map(|s| s.comparison), Some(BASS.id));
         let silent = BeatNotes {
