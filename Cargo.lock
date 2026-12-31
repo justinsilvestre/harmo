@@ -146,7 +146,6 @@ dependencies = [
  "harmo-bench",
  "rayon",
  "serde",
- "serde_json",
 ]
 
 [[package]]

@@ -5,7 +5,6 @@ pub mod accounts;
 pub mod added_keys;
 pub mod cadences;
 pub mod chord_grounds;
-pub mod home_named;
 pub mod key_accounts;
 pub mod key_play;
 pub mod key_signs;

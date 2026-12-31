@@ -25,7 +25,6 @@ fn main() {
         Some("probe-cadences") => probe::cadences::run(&args),
         Some("probe-drops") => probe::drops::run(&args),
         Some("probe-added-keys") => probe::added_keys::run(&args),
-        Some("probe-home-named") => probe::home_named::run(&args),
         Some("probe-layer-offers") => probe::layer_offers::run(&args),
         Some("probe-accounts") => probe::accounts::run(&args),
         Some("probe-chord-grounds") => probe::chord_grounds::run(&args),
