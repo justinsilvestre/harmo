@@ -304,6 +304,15 @@ A common chord is heard first in the key held and then "subsequently reinterpret
 - **What X must be able to name:** every chord on the way, as one of its own chords, the Neapolitan or an augmented sixth, a chord borrowed from the parallel minor by way of its sixth degree or as its tonic, or one applied to the dominant (KPA pp. 357–364, 382). At any other chord, and where a phrase begins, the listener stops.
 - **Only the name is new.** The chord must be offered already, in another key, and be as well heard as that of the reading ranked first. The states held don't change, and the reading may cost no more than the others may ([the readings too costly to offer](#the-readings-too-costly-to-offer)).
 
+### The reading from home
+
+**When home comes back, the chords of the visit are named from home too** (decision 69). In D major, C♯ major is a dominant of F♯ minor and no chord of D, so once it sounds, no interpretation holds D major any more, and i in F♯ minor can't be heard as iii in D. But an analyst who hears D major return hears that it went on beneath: KPA name such chords iii and ii, each with a ii–V–i of its own (pp. 289–290), and say that a passage that returns to the first key immediately "might more properly be called a tonicization" (p. 256). An extended tonicization is labelled in relation to its goal chord (B&S p. 386).
+
+- **When it applies:** the home key was heard before the visit and comes back after it, by the rules of [the key that goes on beneath another](key-beneath.md). The name is added once the chord at which home comes back has settled, two bars after it begins.
+- **Only the name is new.** The chord must be offered in the key visited, as the reading ranked first there two bars on. The home key costs it nothing, since the music has shown that it goes on. The chord still pays for its distance from the tonic of home. The key visited keeps its own reading, and the states held don't change.
+- **Only names that the readings have:** degrees of home and dominants applied to them, but not iiø⁶₅/iii.
+- **Not where home is known in another way.** Where the main key closes after other keys have settled, or where the music opened away from home, harmo says which key goes on beneath but adds no reading. On `tune-order100`, naming those chords too would have brought about 2,560 doubtful frames of an eighth of a quarter note, with an acceptable reading won at 54.
+
 ### Applied chords, a return, relative and parallel keys
 
 - **An applied chord** is named in the key of the passage (KPA p. 256) and brings its goal into play as a local tonic. Its goal is an expectation open, "dominant of X, goal not yet heard"; a goal not heard contradicts nothing, since "deceptive resolutions of secondary functions certainly do occur" (p. 286). A diminished seventh points four ways (p. 407) and a dominant seventh two, as V7/IV or a German sixth (p. 406).
@@ -774,3 +783,8 @@ Explanations of the readings offered are for learners: they start with the music
     **Known faults** of decisions 67 and 68:
     - **A cadential six-four offered in root position.** In m. 19 of Louise Reichardt's "Nach Sevilla", B is struck alone in the bass, and E–G♯–B follows above it. On beat 2 only a D♯ sounds over the B before E comes in the bass of m. 20. The listener doesn't notice that the music has gone to the dominant, so it takes that E for the six-four's own root to come, and ranks I first and the expert's I⁶₄ second.
     - **A six-four ranked behind the root position.** The six-four is still offered, but no longer comes first. In Beethoven's op. 106, third movement, Piston (p. 415) hears a tonic six-four in G; harmo puts I first, since G comes into the bass a beat and a half later. In the Gavotte of Bach's French Suite no. 5, m. 4, beat 2, Temperley hears the G chord over D; harmo puts it first over the G struck on the downbeat.
+69. **When home comes back, the chords of the visit are named from home too** ([The reading from home](#the-reading-from-home)). In the slow movement of Tchaikovsky's Fifth Symphony, the F♯ minor triad and the dominant of E minor are offered as iii and V⁶₅/ii in D major once D major comes back.
+
+    **Finding** on `tune-order100`: an acceptable reading is offered at 94.00% of the music against 93.96%, and the experts' shared reading at 0.05 points more. There are 0.0014 more doubtful readings a moment, on 5.65, and nothing is lost. Of the music where a reading was added, by duration, the experts' labels accept 58% of the readings, 24% as the expert writes them. The readings two bars after each moment stay the same, since home comes back later than that.
+
+    **What it gets wrong:** where the expert keeps the key visited as a key of its own, and where harmo misreads the key visited or the home key. In Beethoven's op. 59 no. 3, first movement, m. 37, harmo names chords of D minor from C major.

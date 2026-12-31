@@ -25,7 +25,7 @@ pub fn lines(found: &BeneathOutput, music: Music) -> Vec<String> {
 /// it, by which sources, and from when it is known.
 pub fn key_lines(found: &KeyBeneathOutput, at: usize, music: Music) -> Vec<String> {
     let known = format!(
-        "This can be said once the music has been heard as far as {}. It changes neither the readings offered nor their order.",
+        "This can be said once the music has been heard as far as {}.",
         music.place(found.given_slice)
     );
     let named = |chord: &ChordFromHome| {

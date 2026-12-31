@@ -2,7 +2,7 @@
 
 Analysts often hear a passage in a key of its own and still within another key, which goes on beneath it. In D major the third and second degrees may each come with a dominant of their own, C♯–F♯ minor and B–E minor, before D major returns. An analyst can name F♯ minor there as i of F♯ minor, or from home as iii of D major. Harmo names the chords in the key that it ranks first, and beside it says which home key goes on beneath, which degree of home the visited key belongs to, what each chord is from home, and why.
 
-**It is a second level beside the readings,** as [the chord that goes on beneath another](chord-beneath.md) is. It changes neither the readings offered nor their order, and takes no side on whether the passage is a tonicization or a change of key. The sources draw no sharp line between the two (Burstein and Straus, p. 374; Kostka, Payne and Almén, pp. 298–299), and "even the most firmly established key areas function as offshoots of the main key" (Aldwell, Schachter and Cadwallader, p. 246).
+**It is a second level beside the readings,** as [the chord that goes on beneath another](chord-beneath.md) is. Only where the home key comes back does it add to the readings offered: the chord is then offered as it is named from home too ([listener-state.md](listener-state.md#the-reading-from-home)). It takes no side on whether the passage is a tonicization or a change of key. The sources draw no sharp line between the two (Burstein and Straus, p. 374; Kostka, Payne and Almén, pp. 298–299), and "even the most firmly established key areas function as offshoots of the main key" (Aldwell, Schachter and Cadwallader, p. 246).
 
 ## What it reads
 
