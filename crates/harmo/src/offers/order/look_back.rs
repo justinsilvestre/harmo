@@ -479,13 +479,19 @@ impl LookBacks {
     }
 
     /// The names of the chords heard at the slice `now` in the keys to whose dominants they lead (`led_to`), where `rank` ranks the
-    /// readings at a slice, if any are offered there.
+    /// readings at another slice, if any are offered there, and `own` are those at `now`. They aren't kept for other moments,
+    /// since they may come from another pool than the one readings are offered from.
     pub fn led_to(
         &self,
         (slices, now): (&[Slice], usize),
+        own: Option<&Ranked>,
         rank: &impl Fn(usize) -> Option<Arc<Ranked>>,
     ) -> Vec<(Label, Label, LedTo)> {
-        self.music(slices, |at| self.ranked[at].get_or_init(|| rank(at)).as_deref()).names(now)
+        let ranked = |at: usize| match at == now {
+            true => own,
+            false => self.ranked[at].get_or_init(|| rank(at)).as_deref(),
+        };
+        self.music(slices, ranked).names(now)
     }
 
     /// The music as `led_to` reads it, where `rank` gives the readings at a slice.
