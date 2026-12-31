@@ -17,6 +17,7 @@ use harmo::offers::order::cost::{
 };
 use harmo::offers::order::led_to::{Place, Shown};
 use harmo::pitch::pitch_class;
+use harmo::readers::key_beneath::ShownBy;
 use harmo::rules::chord::condition::stray::{Stray, StrayBy, Unsuggested};
 use harmo::rules::chord::let_go::LetGo;
 use harmo::rules::grounds::HeardNote;
@@ -274,13 +275,25 @@ fn answers(
             words::reading(&goes.goal)
         ),
         Question::FromHome(beneath) => {
-            let home = words::key(beneath.home);
+            let (home, key) = (words::key(beneath.home), words::key(beneath.key));
+            let back = music.place(beneath.back);
+            let comes = match beneath.opens_music {
+                true => format!("The music opens in {key} and goes to {home} at {back}"),
+                false => {
+                    format!("{home} was heard before {} and comes back at {back}", music.place(beneath.left))
+                }
+            };
+            let closes = beneath.known.map_or(String::new(), |at| format!(" at {}", music.place(at)));
+            let shown = match beneath.shown_by {
+                ShownBy::Return => String::new(),
+                ShownBy::Settling => format!(". {home} is the first key to be settled{closes}"),
+                ShownBy::MainKey => {
+                    format!(". The music opened on the tonic of {home}, and closes in it{closes}")
+                }
+            };
             format!(
-                "it is the chord of {other}. {home} was heard before {} and comes back at {}, and {} is the key of its {}. So {home} \
-                 goes on beneath, and the chord may be named in it too",
-                music.place(beneath.left),
-                music.place(beneath.back),
-                words::key(beneath.key),
+                "it is the chord of {other}. {comes}, and {key} is the key of its {}{shown}. So {home} goes on beneath, and the \
+                 chord may be named in it too",
                 beneath.degree()
             )
         }

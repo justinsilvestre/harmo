@@ -25,6 +25,11 @@ pub struct HomeBeneath {
     /// The slice at which the music goes to the key visited, and the one at which the home key comes back.
     pub left: usize,
     pub back: usize,
+    /// Whether the music opens in the key visited, so that the home key comes for the first time at `back`.
+    pub opens_music: bool,
+    pub shown_by: ShownBy,
+    /// The slice that showed which key is home, or `None` where the end of the music did.
+    pub known: Option<usize>,
 }
 
 impl HomeBeneath {
@@ -34,10 +39,17 @@ impl HomeBeneath {
     }
 }
 
-/// The chords ranked first in the music heard, each with its slices, and the stretches of them within a home key that has come back.
+/// The chords ranked first in the music heard, each with its slices, and the stretches of them within a home key.
 pub struct HomesHeard {
     line: Vec<((usize, usize), Label)>,
-    visits: Vec<Visit>,
+    within: Vec<WithinHome>,
+}
+
+/// A visit with the places of the first chord that belongs to it and of the chord at which the home key follows.
+struct WithinHome {
+    visit: Visit,
+    first: usize,
+    back: usize,
 }
 
 impl HomesHeard {
@@ -55,38 +67,65 @@ impl HomesHeard {
             }
         }
         let chords: Vec<Label> = line.iter().map(|(_, label)| *label).collect();
-        let mut visits = visits(&chords);
-        let within: Vec<Visit> = visits.clone();
-        visits.retain(|visit| visit.shown_by == ShownBy::Return || lies_within_home(&chords, visit, &within));
-        HomesHeard { line, visits }
+        let visits = visits(&chords);
+        let within = visits.iter().filter_map(|visit| within_home(&chords, visit, &visits)).collect();
+        HomesHeard { line, within }
     }
 
     /// The names from home of the chord ranked first at the slice, each with that chord and the home key.
     fn names(&self, now: usize) -> impl Iterator<Item = (Label, Label, HomeBeneath)> + '_ {
         let at = self.line.iter().position(|((first, end), _)| (*first..*end).contains(&now));
         at.into_iter().flat_map(move |at| {
-            let chord = self.line[at].1;
-            let covers = move |visit: &&Visit| (visit.first..=visit.last).contains(&at);
-            self.visits.iter().filter(covers).filter_map(move |visit| {
-                let left = self.line[visit.first].0.0;
-                let back = self.line[visit.known_by.unwrap_or(self.line.len() - 1)].0.0;
-                let beneath = HomeBeneath { home: visit.home, key: visit.key, left, back };
-                Some((visit.read_from_home(&chord)?, chord, beneath))
+            let ranked = self.line[at].1;
+            let covers = move |within: &&WithinHome| (within.first..=within.visit.last).contains(&at);
+            self.within.iter().filter(covers).filter_map(move |within| {
+                // A dominant before the stretch may be read as applied in another key. It is that of the key visited all the same.
+                let chord = match at < within.visit.first {
+                    true => Label::new(within.visit.key, None, ranked.chord(), ranked.bass()),
+                    false => ranked,
+                };
+                Some((within.visit.read_from_home(&chord)?, chord, self.beneath(within)))
             })
         })
     }
+
+    fn beneath(&self, WithinHome { visit, first, back }: &WithinHome) -> HomeBeneath {
+        let slice = |at: usize| self.line[at].0.0;
+        HomeBeneath {
+            home: visit.home,
+            key: visit.key,
+            left: slice(*first),
+            back: slice(*back),
+            opens_music: *first == 0,
+            shown_by: visit.shown_by,
+            known: visit.known_by.map(slice),
+        }
+    }
 }
 
-/// Whether the home key stands right after the visit, or after others that follow it, and right before it, unless the music opens
-/// with it.
-fn lies_within_home(chords: &[Label], visit: &Visit, visits: &[Visit]) -> bool {
+/// The visit as it lies within its home key: that key stands right after it, or after others that follow it, and right before it,
+/// unless the music opens with it. A home key that the listener learns of only later, by its close, may be far from the visit, and
+/// then no reading is named from it.
+fn within_home(chords: &[Label], visit: &Visit, visits: &[Visit]) -> Option<WithinHome> {
+    let first = first_of(chords, visit);
     let is_visited = |at: usize| {
-        visits.iter().any(|other| other.home == visit.home && (other.first..=other.last).contains(&at))
+        let covers = |other: &Visit| (first_of(chords, other)..=other.last).contains(&at);
+        visits.iter().any(|other| other.home == visit.home && covers(other))
     };
-    let after = (visit.last + 1..chords.len()).find(|&at| !is_visited(at));
-    let before = (0..visit.first).rev().find(|&at| !is_visited(at));
-    let is_home = |at: usize| chords[at].key == visit.home;
-    after.is_some_and(is_home) && before.is_none_or(is_home)
+    let is_home = |at: &usize| chords[*at].key == visit.home;
+    if let (ShownBy::Return, Some(back)) = (visit.shown_by, visit.known_by) {
+        return Some(WithinHome { visit: visit.clone(), first, back });
+    }
+    let back = (visit.last + 1..chords.len()).find(|&at| !is_visited(at)).filter(is_home)?;
+    let before = (0..first).rev().find(|&at| !is_visited(at));
+    before.as_ref().is_none_or(is_home).then(|| WithinHome { visit: visit.clone(), first, back })
+}
+
+/// The place of the first chord of a visit, with the dominants that point to its key right before it, in whatever key they are read:
+/// V⁶₅/♭VI in B♭ before a stretch in G♭ belongs to that stretch.
+fn first_of(chords: &[Label], visit: &Visit) -> usize {
+    let points_there = |at: &usize| chords[*at].tonicized == Some(visit.key);
+    (0..visit.first).rev().take_while(points_there).last().unwrap_or(visit.first)
 }
 
 /// Whether enough has been heard after a slice for its readings to stand as they do once settled.
