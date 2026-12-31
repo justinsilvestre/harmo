@@ -225,7 +225,7 @@ pub(super) fn is_figure_note(slices: &[Slice], at: usize, note: &SliceNote) -> b
 }
 
 /// Returns the notes that state the chord over a bass, from where that was struck up to slice `now`, if any do: the members that
-/// identify it sound together, or one after another with no note outside the chord between them, among all the notes or in the
+/// identify it sound together, or one after another with no note between them that doesn't resolve to the chord, among all the notes or in the
 /// line of the bass alone. The bass of a figure counts though a note outside the chord sounds with it or after it, where
 /// `is_figure` says that it is one: it is heard under the whole figure.
 fn stated_over(
@@ -254,6 +254,10 @@ fn stated_by(
     for at in bass.slice()..=now {
         let notes = &slices[at].notes;
         if notes.iter().any(|note| counts(note) && !is_member(chord, note.tpc)) {
+            // A note that only embellishes the chord doesn't come between its members.
+            if embellishes(slices, chord, at) {
+                continue;
+            }
             found.clear();
             found.extend(kept);
             continue;
@@ -280,6 +284,16 @@ fn stated_by(
         }
     }
     None
+}
+
+/// Reports whether the notes of slice `at` outside the chord only embellish it: each goes on by step to a member, and no other chord
+/// is struck whole with them. "In identifying the underlying harmony, these embellishing tones may be ignored" (Burstein and Straus
+/// 2016, p. 128).
+fn embellishes(slices: &[Slice], chord: Chord, at: usize) -> bool {
+    let notes = &slices[at].notes;
+    let is_struck = || notes.iter().any(|note| note.attacked && is_member(chord, note.tpc));
+    unresolved_notes(slices, chord, slices.len() - 1, at).is_empty()
+        && !(sounding::state_a_whole_chord(notes) && is_struck())
 }
 
 /// Returns the bass struck on a beat at slice `at`, where the chord is a seventh chord and that bass is not a figure's note or
@@ -329,6 +343,25 @@ mod tests {
         let after: [&[(&str, i32)]; 3] = [&[("C", 48)], &[("E", 52)], &[("E", 52), ("G", 55), ("C", 60)]];
         assert!(leads(&after, C_MAJOR, "C"));
         assert!(!leads(&after, C_MAJOR, "E"));
+    }
+
+    /// A passing B over E and G held makes the notes of E minor, but C major goes on.
+    #[test]
+    fn a_passing_tone_over_held_notes_of_the_chord_leaves_its_bass_in_the_lead() {
+        let line = |held: bool| {
+            let mut slices = slices(&[
+                &[("C", 48), ("C", 72)],
+                &[("E", 64), ("G", 67), ("C", 72)],
+                &[("E", 64), ("G", 67), ("C", 72)],
+                &[("E", 64), ("G", 67), ("B", 71)],
+                &[("E", 64), ("G", 67), ("C", 72)],
+            ]);
+            slices[3].notes.iter_mut().take(2).for_each(|note| note.attacked = !held);
+            let basses = Basses::of(&slices, 4, chord(C_MAJOR), 0);
+            basses.led(&slices, 4, chord(C_MAJOR), tpc_from_name("C").unwrap()).is_some()
+        };
+        assert!(line(true));
+        assert!(!line(false), "where the whole chord is struck");
     }
 
     #[test]

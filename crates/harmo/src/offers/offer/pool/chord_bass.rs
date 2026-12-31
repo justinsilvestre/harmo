@@ -157,7 +157,10 @@ impl Basses {
 /// of it (`unresolved_notes`), or that sounds with notes that state another chord whole. That other chord may also go by within
 /// this one, on a weaker beat than the bass of this chord struck on the strongest, `strongest`, and over the same bass, as at
 /// a pedal six-four (Kostka, Payne and Almén 2023, pp. 139–140). There it is the six-four that goes by, so a chord over its own
-/// fifth or seventh gives way to the other instead, as a cadential six-four does to the dominant.
+/// fifth or seventh gives way to the other instead, as a cadential six-four does to the dominant. Nor does the music leave the chord
+/// where only a passing or neighbor note is struck between the beats and members of the chord are held under it: what they make
+/// together is no chord of its own. "In identifying the underlying harmony, these embellishing tones may be ignored" (Burstein and
+/// Straus 2016, p. 128).
 pub(super) fn leaves(slices: &[Slice], chord: Chord, at: usize, strongest: Option<(u8, Tpc)>) -> bool {
     let slice = &slices[at];
     let goes_by = || {
@@ -166,8 +169,13 @@ pub(super) fn leaves(slices: &[Slice], chord: Chord, at: usize, strongest: Optio
             slice.metric_level < level && is_same(bass) && !is_unstable_over(chord, bass)
         })
     };
+    // A note struck between the beats over held members of the chord is a nonchord tone.
+    let only_embellishes = || {
+        slice.metric_level < BEAT
+            && !slice.notes.iter().any(|note| note.attacked && is_member(chord, note.tpc))
+    };
     slice.notes.iter().any(|note| note.attacked && !is_member(chord, note.tpc))
-        && (sounding::state_a_whole_chord(&slice.notes) && !goes_by()
+        && (sounding::state_a_whole_chord(&slice.notes) && !goes_by() && !only_embellishes()
             || !unresolved_notes(slices, chord, slices.len() - 1, at).is_empty())
 }
 
