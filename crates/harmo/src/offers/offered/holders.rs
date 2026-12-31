@@ -282,7 +282,7 @@ fn led_to_dominants(
     let given = |label: &Label| kept.iter().map(|(given, _)| given).find(|given| given.label() == *label);
     let readings: Vec<Label> = kept.iter().map(|(given, _)| given.label()).collect();
     let own = ranked_of(heard, pool, &readings, config);
-    let named = led_to(heard, &own, config).into_iter().filter(|(name, _, _)| given(name).is_none());
+    let named = led_to(heard, &own, tells, config).into_iter().filter(|(name, _, _)| given(name).is_none());
     let named: Vec<Given> = named
         .filter_map(|(name, renamed, question)| Some(given(&renamed)?.renamed(name, question)))
         .collect();

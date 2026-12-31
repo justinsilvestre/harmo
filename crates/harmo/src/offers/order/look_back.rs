@@ -214,7 +214,7 @@ impl Ranked {
         })
     }
 
-    fn labels(&self) -> impl Iterator<Item = &Label> {
+    pub fn labels(&self) -> impl Iterator<Item = &Label> {
         self.readings.iter().map(|reading| &reading.label)
     }
 
@@ -494,25 +494,28 @@ impl LookBacks {
     }
 
     /// The names of the chords heard at the slice `now` in the keys to whose dominants they lead (`led_to`), where `rank` ranks the
-    /// readings at another slice, if any are offered there, and `own` are those at `now` (`ranked_beside`).
+    /// readings at another slice, if any are offered there, and `own` are those at `now` (`ranked_beside`). Only the names that
+    /// `is_wanted` are looked for.
     pub fn led_to(
         &self,
         (slices, now): (&[Slice], usize),
         own: Option<&Ranked>,
         rank: &impl Fn(usize) -> Option<Arc<Ranked>>,
+        is_wanted: &impl Fn(&Label) -> bool,
     ) -> Vec<(Label, Label, LedTo)> {
-        self.music(slices, self.ranked_beside((now, own), rank)).names(now)
+        self.music(slices, self.ranked_beside((now, own), rank)).names(now, is_wanted)
     }
 
     /// The names of the chords heard at the slice `now` as applied to the chords that they go to, in the keys in which those are heard
-    /// first (`applied_to`), where `rank` and `own` give the readings as for `led_to`.
+    /// first (`applied_to`), where `rank`, `own` and `is_wanted` are as for `led_to`.
     pub fn applied_to(
         &self,
         (slices, now): (&[Slice], usize),
         own: Option<&Ranked>,
         rank: &impl Fn(usize) -> Option<Arc<Ranked>>,
+        is_wanted: &impl Fn(&Label) -> bool,
     ) -> Vec<(Label, Label, AppliedTo)> {
-        applied_to::names(slices, now, &self.ranked_beside((now, own), rank))
+        applied_to::Music { slices, rank: self.ranked_beside((now, own), rank) }.names(now, is_wanted)
     }
 
     /// The names of the chords heard at the slice `now` that sound like others, by the chords that they go to (`by_resolution`), where

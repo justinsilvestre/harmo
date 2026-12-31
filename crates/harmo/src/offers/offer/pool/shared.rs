@@ -33,13 +33,18 @@ pub type Music = (usize, usize);
 /// What decides what is read of a moment: the slices read (by address), the moment and the last slice heard (`Heard::identity`).
 pub type At = (usize, usize, usize);
 
-/// The futures of the hypotheses for the music heard last, from an early slice on: what follows a hypothesis by the report point is the
-/// same at every moment, so one serves every later moment too (`Futures::of`). Those for the end of the piece are kept apart, since a
+/// How many pieces of music heard last the futures are kept for on the way through the piece: that heard at the time and that heard once
+/// settled, which the readers of a moment ask about in turn.
+const ON_THE_WAY: usize = 2;
+
+/// The futures of the hypotheses for the music heard last, each from an early slice on: what follows a hypothesis by the report point is
+/// the same at every moment, so one serves every later moment too (`Futures::of`). Those for the end of the piece are kept apart, since a
 /// moment read there also asks how others were first heard (`offered::kept_key`).
 #[derive(Default)]
 pub struct FuturesHeard {
-    on_the_way: Mutex<Option<FuturesFrom>>,
-    at_the_end: Mutex<Option<FuturesFrom>>,
+    /// Latest last.
+    on_the_way: Mutex<VecDeque<FuturesFrom>>,
+    at_the_end: Mutex<VecDeque<FuturesFrom>>,
 }
 
 /// The music heard, the slice its futures begin at, and the futures.
@@ -50,17 +55,22 @@ impl FuturesHeard {
     /// on and keeps them: from the first slice at the end of the piece, where every moment is read, and otherwise from the moment's.
     pub fn get_or_build(&self, heard: &Heard, build: impl FnOnce(usize) -> Futures) -> Arc<Futures> {
         let (slices, now, last) = heard.identity();
-        let last_kept = if heard.is_over() { &self.at_the_end } else { &self.on_the_way };
-        let mut kept = last_kept.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
-        if let Some((music, from, found)) = kept.as_ref()
-            && *music == (slices, last)
-            && *from <= now
-        {
-            return Arc::clone(found);
+        let (kept, count) = match heard.is_over() {
+            true => (&self.at_the_end, 1),
+            false => (&self.on_the_way, ON_THE_WAY),
+        };
+        let mut kept = kept.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
+        let of_music = kept.iter().position(|(music, _, _)| *music == (slices, last));
+        let read = of_music.and_then(|at| kept.remove(at)).filter(|(_, from, _)| *from <= now);
+        let read = read.unwrap_or_else(|| {
+            let from = if heard.is_over() { 0 } else { now };
+            ((slices, last), from, Arc::new(build(from)))
+        });
+        let found = Arc::clone(&read.2);
+        while kept.len() >= count {
+            kept.pop_front();
         }
-        let from = if heard.is_over() { 0 } else { now };
-        let found = Arc::new(build(from));
-        *kept = Some(((slices, last), from, Arc::clone(&found)));
+        kept.push_back(read);
         found
     }
 }

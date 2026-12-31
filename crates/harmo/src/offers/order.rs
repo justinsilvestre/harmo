@@ -3511,6 +3511,33 @@ mod tests {
         }
     }
 
+    /// The key decides whether a chord's fifth counts as missing, so a chord may explain more notes in one key than in another, and never
+    /// more than as a dominant.
+    #[test]
+    fn a_chord_explains_the_most_notes_as_a_dominant() {
+        let notes = [&["F A F", "F A D"], &["F A Eb", "F A D"], &["F A C", "F A D"]];
+        let notes = notes.map(|chords| BeatNotes::in_window(&moving(chords), from_start(2, 2)));
+        let spans = notes.each_ref().map(|_| spans::Spans::of(&moving(&["F A F", "F A D"]), 1));
+        let mut differ = 0;
+        for quality in [Quality::Major, Quality::Minor, Quality::DominantSeventh] {
+            for (key, (notes, spans)) in
+                (-12..12).flat_map(|key| notes.iter().zip(&spans).map(move |of| (key, of)))
+            {
+                let label =
+                    |mode| Label::new(Key::new(key, mode), None, Chord::new(tpc("F"), quality), tpc("F"));
+                for label in [Mode::Major, Mode::Minor].map(label) {
+                    let judged = |label: &Label| spans::Judged::of(label, &chord_tones(notes, label));
+                    let (here, most) = (judged(&label), judged(&cost::as_dominant(&label)));
+                    for span in spans.iter() {
+                        assert!(most.unexplained(span) <= here.unexplained(span), "{label:?}");
+                        differ += usize::from(most.unexplained(span) < here.unexplained(span));
+                    }
+                }
+            }
+        }
+        assert!(differ > 0);
+    }
+
     /// It does so in a triad too, on the tonic as on the dominant, and the sixth may be minor.
     #[test]
     fn a_later_sixth_stands_in_place_of_the_fifth_of_a_triad() {
