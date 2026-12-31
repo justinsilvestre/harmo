@@ -7,7 +7,7 @@
 use super::chord_bass::{Basses, FIFTH, Lowest, is_member, is_unstable_over, leaves};
 use crate::offers::beat::{BEAT_LEVEL, unit};
 use crate::offers::evidence::notes::{NotesFound, identifying};
-use crate::offers::order::six_fours::is_cadential_on;
+use crate::offers::order::six_fours::{is_cadential_on, states_dominant_on};
 use crate::pitch::{Tpc, pitch_class};
 use crate::rules::chord::condition::stray::unresolved_notes;
 use crate::rules::chord::nonchord_tone::{Motion, motion};
@@ -99,6 +99,10 @@ pub fn root_to_come(
         })
     };
     let root = (now + 1..=end).take_while(|&at| !leaves(slices, chord, at, None)).find(has_root)?;
+    // A root after the dominant on the same bass is the goal of that dominant, not the delayed bass of the six-four.
+    if states_dominant_on(lowest.tpc, slices, (now, root)) {
+        return None;
+    }
     let onset = onset_index(slices, now, lowest);
     let fifth =
         HeardNote::find(slices, onset, |note| is_same_line(note, lowest) && note.midi == lowest.midi)?;

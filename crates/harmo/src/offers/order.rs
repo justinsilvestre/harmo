@@ -725,14 +725,24 @@ pub const POSITION: Comparison = Comparison {
     id: "order.position",
     summary: "Of readings that the comparisons before do not tell apart, lists first those whose chord is in root \
               position, its root in the bass: where a chord in root position and one in inversion can both be heard, \
-              the one in root position is usually the principal one. It decides last, since rhythm and melody can \
+              the one in root position is usually the principal one. The tonic of a cadential six-four, as \
+              order.six_four knows it, is listed first over its fifth instead: it belongs to the dominant on that bass \
+              and stands for no tonic in root position. It decides last, since rhythm and melody can \
               make the inversion the principal one, mostly where the beat begins without a bass.",
-    citations: &[Citation {
-        source: ALDWELL_SCHACHTER_CADWALLADER_2019,
-        locator: "p. 138 (\"In most cases where the 6/3 and 5/3 positions of a chord appear together or in close \
+    citations: &[
+        Citation {
+            source: ALDWELL_SCHACHTER_CADWALLADER_2019,
+            locator: "p. 138 (\"In most cases where the 6/3 and 5/3 positions of a chord appear together or in close \
                       conjunction, 5/3 is the principal chord, because of the stability of its perfect 5th. However, \
                       rhythmic and melodic factors may cause the reverse to be true\")",
-    }],
+        },
+        Citation {
+            source: KOSTKA_PAYNE_ALMEN_2023,
+            locator: "p. 135 (the cadential six-four \"does not represent a tonic triad, even though it contains all the \
+                      notes\"); pp. 143–144 (it \"should not be thought of as a substitute for a tonic triad in root \
+                      position\")",
+        },
+    ],
     principles: &[Principle {
         about: "position",
         text: "A chord is most stable in root position, so where nothing else tells the readings apart, one whose \
@@ -853,7 +863,8 @@ pub struct Standing {
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub is_pedal: bool,
     /// Whether that six-four is on the tonic and delays the dominant that follows over the same bass (`six_fours`); it does
-    /// not come later (`SIX_FOUR`).
+    /// not come later (`SIX_FOUR`). For `POSITION`, whether the reading's chord makes such a six-four there, over whatever
+    /// bass the reading has it: it is listed first over its fifth.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub is_cadential: bool,
     /// Whether the reading's chord is a triad in first inversion over the fifth degree or the tonic that the notes do not
@@ -2112,14 +2123,13 @@ pub fn six_four(notes: &BeatNotes, uses: &SixFours, label: &Label) -> Standing {
     let is_six_four = matches!(members[..], [_, _, fifth] if fifth == pitch_class(label.bass()));
     let is_among =
         |found: &[(u8, Quality)]| is_six_four && found.contains(&(pitch_class(label.root), label.quality));
-    let is_tonic = label.root == label.tonicized.unwrap_or(label.key).tonic;
     let is_apparent_six_three = is_apparent_six_three(notes, label);
     Standing {
         comparison: SIX_FOUR.id,
         kind: "six_four",
         is_six_four,
         is_pedal: is_among(&uses.pedal),
-        is_cadential: is_tonic && is_among(&uses.cadential),
+        is_cadential: is_on_tonic(label) && is_among(&uses.cadential),
         is_apparent_six_three,
         ..Standing::default()
     }
@@ -2216,11 +2226,21 @@ pub fn bass(notes: &BeatNotes, label: &Label) -> Standing {
     }
 }
 
-/// Finds whether the reading's chord is in inversion: the finding and the quantity by which `POSITION` decides, from the
+/// Whether the reading's chord is on the tonic of its key, or of the key it is applied to.
+fn is_on_tonic(label: &Label) -> bool {
+    label.root == label.tonicized.unwrap_or(label.key).tonic
+}
+
+/// Finds whether the reading's chord is in inversion, and whether it makes a cadential six-four: the finding and the quantity
+/// by which `POSITION` decides, from the
 /// same code.
-pub fn position(label: &Label) -> Standing {
+pub fn position(uses: &SixFours, label: &Label) -> Standing {
     let is_inverted = pitch_class(label.bass()) != pitch_class(label.root);
-    Standing { comparison: POSITION.id, kind: "position", is_inverted, ..Standing::default() }
+    let is_over_fifth = uses.bass == label.chord().members().nth(2).map(pitch_class);
+    let is_cadential = is_on_tonic(label)
+        && is_over_fifth
+        && uses.cadential.contains(&(pitch_class(label.root), label.quality));
+    Standing { comparison: POSITION.id, kind: "position", is_inverted, is_cadential, ..Standing::default() }
 }
 
 /// Whether the reading's bass is the note sounding lowest at the beat's onset, where one sounds there.
@@ -2253,7 +2273,7 @@ fn findings(moment: &Moment, label: &Label) -> Vec<Standing> {
         essential_notes(&moment.notes, label),
         near_tonic(label),
         bass(&moment.notes, label),
-        position(label),
+        position(&moment.six_fours, label),
     ]
 }
 
@@ -2269,7 +2289,10 @@ fn prefers(a: &Standing, b: &Standing) -> std::cmp::Ordering {
         "complete" => a.missing_members().cmp(&b.missing_members()),
         "six_four" => a.is_unstable().cmp(&b.is_unstable()),
         "essential_notes" => a.leaves_essential_notes().cmp(&b.leaves_essential_notes()),
-        "position" => a.is_inverted.cmp(&b.is_inverted),
+        "position" => {
+            let is_later = |standing: &Standing| standing.is_inverted != standing.is_cadential;
+            is_later(a).cmp(&is_later(b))
+        }
         "bass" => on_the_bass(b).cmp(&on_the_bass(a)),
         "near_tonic" => a.fifths.cmp(&b.fifths),
         "nonchord_tones" => a.outside.len().cmp(&b.outside.len()),
