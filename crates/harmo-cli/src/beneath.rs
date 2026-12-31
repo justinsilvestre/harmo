@@ -11,7 +11,7 @@ use harmo::rules::sources::SOURCES;
 /// Returns the lines that say which chord goes on beneath, what shows it, by which sources, and from when it is known.
 pub fn lines(found: &BeneathOutput, music: Music) -> Vec<String> {
     let known = format!(
-        "This can be said once the music has been heard as far as {}, since only the chord that follows shows it. It changes \
+        "This can be said once the music has been heard as far as {}, since only what follows shows it. It changes \
          neither the readings offered nor their order.",
         music.place(found.given_slice)
     );

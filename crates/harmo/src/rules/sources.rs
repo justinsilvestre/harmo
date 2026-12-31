@@ -15,6 +15,8 @@ pub const TEMPERLEY_2007: &str = "temperley2007";
 pub const KOSTKA_PAYNE_ALMEN_2023: &str = "kostka2023";
 pub const SCHULTZ_ET_AL_2018: &str = "schultz2018";
 pub const BURSTEIN_STRAUS_2016: &str = "burstein2016";
+pub const LERDAHL_JACKENDOFF_1983: &str = "lerdahl1983";
+pub const CAPLIN_1998: &str = "caplin1998";
 pub const CAPLIN_2024: &str = "caplin2024";
 pub const ALDWELL_SCHACHTER_CADWALLADER_2019: &str = "aldwell2019";
 pub const KRUMHANSL_1990: &str = "krumhansl1990";
@@ -45,6 +47,16 @@ pub const SOURCES: &[Source] = &[
         id: BURSTEIN_STRAUS_2016,
         short: "Burstein and Straus",
         reference: "Burstein, L. Poundie, and Joseph N. Straus. 2016. Concise Introduction to Tonal Harmony. New York: W. W. Norton.",
+    },
+    Source {
+        id: LERDAHL_JACKENDOFF_1983,
+        short: "Lerdahl and Jackendoff",
+        reference: "Lerdahl, Fred, and Ray Jackendoff. 1983. A Generative Theory of Tonal Music. Cambridge, MA: MIT Press.",
+    },
+    Source {
+        id: CAPLIN_1998,
+        short: "Caplin (1998)",
+        reference: "Caplin, William E. 1998. Classical Form: A Theory of Formal Functions for the Instrumental Music of Haydn, Mozart, and Beethoven. New York: Oxford University Press.",
     },
     Source {
         id: CAPLIN_2024,

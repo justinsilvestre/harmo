@@ -1,5 +1,5 @@
 //! The readers that work after the search: they read the readings it holds, and the score,
-//! and name the cadences, phrase endings, key changes and tonicizations those readings imply, the chords that only decorate
+//! and name the cadences, phrase endings, key changes and tonicizations those readings imply, the chords that decorate
 //! another, and the home key that goes on beneath a key visited.
 //! Their rules cite their sources like the search's rules, but add nothing to any score.
 

@@ -49,7 +49,7 @@ pub struct AnalysisOutput {
     /// The stretches that turn toward another key for a moment and are heard within the key around them,
     /// in the main line and in the main line as it stood after each slice.
     pub tonicizations: TonicizationsOutput,
-    /// The chords that only decorate another, which goes on beneath them, among the readings ranked first once settled.
+    /// The chords that decorate another, which goes on beneath them, among the readings ranked first once settled.
     pub beneath: Vec<BeneathOutput>,
     /// The stretches in a key heard within a home key, which goes on beneath it, among the readings ranked first once settled.
     pub keys_beneath: Vec<KeyBeneathOutput>,

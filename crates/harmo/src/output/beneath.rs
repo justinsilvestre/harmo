@@ -1,4 +1,4 @@
-//! The chords of the analysis document that only decorate another chord, which goes on beneath them.
+//! The chords of the analysis document that decorate another chord, which goes on beneath them.
 //!
 //! They are read from the readings ranked first at each slice once settled, as they follow one another. Neither the readings
 //! offered nor their order depend on them.
@@ -64,19 +64,21 @@ fn sentence(decorating: &Label, main: &Label, found: &Decoration) -> String {
     let same_key =
         if decorating.key == main.key { String::new() } else { format!(" in {}", decorating.key.name()) };
     let (figure, main_figure, how) = (decorating.figure(), main.figure(), found.how.in_words());
-    let (only, also) = match found.resolves {
-        true => (
-            "",
-            format!(
-                " It can as well be heard as a dominant with work of its own, which resolves to {main_figure}."
-            ),
-        ),
-        false => ("only ", String::new()),
-    };
     let key = main.key.name();
-    format!(
-        "{figure}{same_key} {only}decorates {main_figure} in {key}, which goes on beneath it: it is {how}.{also}"
-    )
+    let beneath = format!("decorates {main_figure} in {key}, which goes on beneath it");
+    if found.how == How::BetweenStatements {
+        return format!(
+            "{figure}{same_key} has work of its own from one chord to the next, and over a longer span it {beneath}: \
+             the music comes back to that chord afterwards, and nothing takes its place before."
+        );
+    }
+    if found.resolves {
+        return format!(
+            "{figure}{same_key} {beneath}: it is {how}. It can as well be heard as a dominant with work of its own, which \
+             resolves to {main_figure}."
+        );
+    }
+    format!("{figure}{same_key} only {beneath}: it is {how}.")
 }
 
 /// Lists the chords of a score that decorate another, where the rest of the document isn't wanted.
@@ -106,7 +108,9 @@ pub fn beneath_output(context: &CadenceContext, offered: &[OfferedMoment]) -> Ve
 fn describe(context: &CadenceContext, line: &[Heading], found: &Decoration) -> BeneathOutput {
     let (decorating, main) = (&line[found.chord], &line[found.main].chord);
     let lag = context.config.settled_lag;
-    let known = Heard::at(context.analysis, context.slices, line[found.known_by].slices.0, lag);
+    let music_over = context.slices.len() - 1;
+    let known_at = line.get(found.known_by).map_or(music_over, |heading| heading.slices.0);
+    let known = Heard::at(context.analysis, context.slices, known_at, lag);
     let measure = context.slices[decorating.slices.0].measure;
     BeneathOutput {
         slices: decorating.slices,
