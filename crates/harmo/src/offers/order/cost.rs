@@ -162,20 +162,93 @@ pub fn margin() -> f64 {
 
 /// What each reading costs to believe at the moment heard, compared with the others given.
 pub fn costs(moment: &Moment, labels: &[Label]) -> Vec<Cost> {
+    let mut costs = costs_without_waiving(moment, labels);
+    name_in_open_keys(&moment.keys, labels, &mut costs);
+    costs
+}
+
+/// What `costs` gives before the keys that stay open are taken into account.
+fn costs_without_waiving(moment: &Moment, labels: &[Label]) -> Vec<Cost> {
     crate::engine::unscored::touched("cost of a reading");
     let standings: Vec<Standing> = labels.iter().map(|label| chord_tones(&moment.notes, label)).collect();
     let chords: Vec<Judged> =
         labels.iter().zip(&standings).map(|(label, standing)| Judged::of(label, standing)).collect();
     let spans = span_costs(&moment.spans, labels, &chords);
     let keys = key_costs(&moment.keys, labels);
-    let cost = |(((label, standing), key), over_span): (((&Label, &Standing), _), _)| {
-        let on_beat =
-            standing.tones_against(NOTE).into_iter().filter(|against| against.times > 0.0).collect();
-        Cost { on_beat, over_span, key, steps: moment.keys.steps_of(label) }
+    let cost = |(((label, standing), key), over_span): (((&Label, &Standing), _), _)| Cost {
+        on_beat: on_beat(standing),
+        over_span,
+        key,
+        steps: moment.keys.steps_of(label),
     };
-    let mut costs: Vec<Cost> = labels.iter().zip(&standings).zip(keys).zip(spans).map(cost).collect();
-    name_in_open_keys(&moment.keys, labels, &mut costs);
-    costs
+    labels.iter().zip(&standings).zip(keys).zip(spans).map(cost).collect()
+}
+
+fn on_beat(standing: &Standing) -> Vec<Against> {
+    standing.tones_against(NOTE).into_iter().filter(|against| against.times > 0.0).collect()
+}
+
+/// What tells of a new name for the chord of a reading kept that it will cost too much beside those (`by_cost`), whichever other new
+/// names there turn out to be. To look for what would give the chord such a name is then in vain.
+pub struct Limit<'m> {
+    moment: &'m Moment,
+    /// How well the best key of the readings kept fits the passage, and the music around the moment.
+    passage: f64,
+    around: f64,
+    /// By how much a new name in another key could raise either.
+    rise: f64,
+    /// By span, how many notes the best chord of the readings kept leaves unexplained.
+    fewest: Vec<usize>,
+    /// What the cheapest of the readings kept costs at most, before `rise`.
+    least: f64,
+}
+
+impl<'m> Limit<'m> {
+    pub fn of(moment: &'m Moment, kept: &[Label]) -> Limit<'m> {
+        let judged = |label: &Label| Judged::of(label, &chord_tones(&moment.notes, label));
+        let chords: Vec<Judged> = kept.iter().map(judged).collect();
+        let fewest = |span| chords.iter().map(|chord| chord.unexplained(span)).min().unwrap_or(0);
+        let best = |fits: &[f64]| fits.iter().copied().fold(f64::NEG_INFINITY, f64::max);
+        let of_kept =
+            |fits: &[f64; KEYS]| best(&kept.iter().map(|label| fits[index(label)]).collect::<Vec<_>>());
+        let KeyFits { fits, around, .. } = &moment.keys;
+        let (passage, beside) = (of_kept(fits), of_kept(around));
+        let costs = costs_without_waiving(moment, kept);
+        Limit {
+            moment,
+            passage,
+            around: beside,
+            rise: (best(fits) - passage).max(best(around) - beside),
+            fewest: moment.spans.iter().map(fewest).collect(),
+            least: costs.iter().map(Cost::total).fold(f64::INFINITY, f64::min),
+        }
+    }
+
+    /// Whether the reading costs too much beside those kept, and is worse than some of them in each thing by which readings are
+    /// compared, so that to leave it out changes nothing for the others.
+    pub fn is_beyond(&self, label: &Label) -> bool {
+        let Moment { notes, spans, keys, .. } = self.moment;
+        let (fit, around) = (keys.fits[index(label)], keys.around[index(label)]);
+        if fit > self.passage || around > self.around || stays_open(keys, label, self.passage).is_some() {
+            return false;
+        }
+        let standing = chord_tones(notes, label);
+        let chord = Judged::of(label, &standing);
+        let more =
+            spans.iter().zip(&self.fewest).map(|(span, &fewest)| chord.unexplained(span).checked_sub(fewest));
+        let Some(more) = more.collect::<Option<Vec<usize>>>().and_then(|more| more.into_iter().min()) else {
+            return false;
+        };
+        let (amount, over) = ((self.passage - fit).min(self.around - around), Stretch::Passage);
+        let cost = Cost {
+            on_beat: on_beat(&standing),
+            over_span: Unexplained { more, fewest: 0, best: *label, span: "" },
+            key: KeyCost { amount, likeliest: label.key, over, waived: None },
+            steps: keys.steps_of(label),
+        };
+        let more = cost.total() - self.least - self.rise;
+        fails(more >= margin() + 1e-6, || TooCostly { more }).is_err()
+    }
 }
 
 /// What `costs` gives, where the first `count` readings name chords from a home key that is heard to go on beneath the key visited

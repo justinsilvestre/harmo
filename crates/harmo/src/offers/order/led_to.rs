@@ -28,7 +28,7 @@ use crate::theory::label::Label;
 use std::sync::OnceLock;
 
 /// How many fifths at most a key's tonic lies from the root of a chord it has, with room to spare.
-const REACH: Tpc = 14;
+pub(super) const REACH: Tpc = 14;
 
 /// The dominant to which a chord leads, and how.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -99,8 +99,9 @@ where
     R: Fn(usize) -> Option<&'a Ranked>,
     K: Fn(usize) -> Option<Option<&'a Ranked>>,
 {
-    /// The names, in the keys that the moment `now` leads to, of the chords heard there, each with the reading it renames.
-    pub fn names(&self, now: usize) -> Vec<(Label, Label, LedTo)> {
+    /// The names, in the keys that the moment `now` leads to, of the chords heard there, each with the reading it renames. Only those
+    /// that `is_wanted` are looked for.
+    pub fn names(&self, now: usize, is_wanted: &impl Fn(&Label) -> bool) -> Vec<(Label, Label, LedTo)> {
         let mut found: Vec<(Label, Label, LedTo)> = Vec::new();
         let later = (now + 1..self.slices.len()).take_while(|&last| self.is_same_phrase(last, now));
         let mut may_show = later
@@ -110,8 +111,18 @@ where
             return found;
         }
         let Some(ranked) = (self.rank)(now) else { return found };
-        for (last, tonic, shown) in may_show.filter(|&(_, tonic, _)| ranked.lacks_names_in(tonic)) {
-            if !self.may_lead(now, tonic, last) {
+        let mut wanted: Vec<((u8, Mode), bool)> = Vec::new();
+        let mut wants_name_in = |tonic: (u8, Mode)| match wanted.iter().find(|(other, _)| *other == tonic) {
+            Some(&(_, is_wanted)) => is_wanted,
+            None => {
+                let is_open =
+                    ranked.lacks_names_in(tonic) && names_in(tonic, ranked).any(|name| is_wanted(&name));
+                wanted.push((tonic, is_open));
+                is_open
+            }
+        };
+        for (last, tonic, shown) in may_show {
+            if !wants_name_in(tonic) || !self.may_lead(now, tonic, last) {
                 continue;
             }
             for key in self.shows(last, tonic, shown) {
@@ -358,6 +369,20 @@ where
     }
 }
 
+/// The names that the chords heard may have in the keys on the tonic, however it is spelled, as chords that lead to its dominant.
+fn names_in((tonic, mode): (u8, Mode), ranked: &Ranked) -> impl Iterator<Item = Label> + '_ {
+    let heard = ranked.as_heard().flat_map(|heard| ranked.over_each_bass(heard));
+    heard.flat_map(move |heard| {
+        let tonics =
+            (heard.root - REACH..=heard.root + REACH).filter(move |&other| pitch_class(other) == tonic);
+        tonics.filter_map(move |tonic| {
+            let key = Key::new(tonic, mode);
+            let (_, function) = has(heard.chord(), key)?;
+            Some(Label::new(key, function.tonicized, heard.chord(), heard.bass()))
+        })
+    })
+}
+
 /// The keys that have a chord as one that may lead to their dominant (`has`), as a bit set by `key_index`.
 pub(super) fn keys_having(chord: Chord) -> u32 {
     static BY_QUALITY: ByQuality = [const { OnceLock::new() }; _];
@@ -493,7 +518,7 @@ mod tests {
         let told = |(name, _, led): (Label, Label, LedTo)| {
             (format!("{} in {}", name.figure(), name.key.name()), led)
         };
-        music.names(now).into_iter().map(told).collect()
+        music.names(now, &|_| true).into_iter().map(told).collect()
     }
 
     fn close_in_e() -> [Vec<Label>; 2] {

@@ -201,6 +201,10 @@ impl Ranked {
         })
     }
 
+    pub fn labels(&self) -> impl Iterator<Item = &Label> {
+        self.readings.iter().map(|reading| &reading.label)
+    }
+
     /// The readings that share the first rank.
     pub(super) fn first_labels(&self) -> impl Iterator<Item = &Label> {
         self.first().map(|reading| &reading.label)
@@ -442,26 +446,30 @@ impl LookBacks {
     }
 
     /// The names of the chords heard at the slice `now` in the keys to whose dominants they lead (`led_to`), where `rank` ranks the
-    /// readings at a slice, if any are offered there.
+    /// readings at a slice, if any are offered there. Only the names that `is_wanted` are looked for.
     pub fn led_to(
         &self,
         (slices, now): (&[Slice], usize),
         rank: &impl Fn(usize) -> Option<Arc<Ranked>>,
+        is_wanted: &impl Fn(&Label) -> bool,
     ) -> Vec<(Label, Label, LedTo)> {
         let rank = |at: usize| self.ranked[at].get_or_init(|| rank(at)).as_deref();
         let known = |at: usize| self.ranked[at].get().map(Option::as_deref);
         let Self { basses, begins_group, is_over, .. } = self;
-        Music { slices, basses, begins_group, is_over: *is_over, rank, known }.names(now)
+        Music { slices, basses, begins_group, is_over: *is_over, rank, known }.names(now, is_wanted)
     }
 
     /// The names of the chords heard at the slice `now` as applied to the chords that they go to, in the keys in which those are heard
-    /// first (`applied_to`), where `rank` ranks the readings at a slice, if any are offered there.
+    /// first (`applied_to`), where `rank` ranks the readings at a slice, if any are offered there. Only the names that `is_wanted` are
+    /// looked for.
     pub fn applied_to(
         &self,
         (slices, now): (&[Slice], usize),
         rank: &impl Fn(usize) -> Option<Arc<Ranked>>,
+        is_wanted: &impl Fn(&Label) -> bool,
     ) -> Vec<(Label, Label, AppliedTo)> {
-        applied_to::names(slices, now, &|at| self.ranked[at].get_or_init(|| rank(at)).as_deref())
+        let rank = |at: usize| self.ranked[at].get_or_init(|| rank(at)).as_deref();
+        applied_to::Music { slices, rank }.names(now, is_wanted)
     }
 
     /// The names of the chords heard at the slice `now` that sound like others, by the chords that they go to (`by_resolution`), where
