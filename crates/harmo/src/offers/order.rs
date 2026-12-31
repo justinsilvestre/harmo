@@ -21,6 +21,7 @@ pub mod least_cost;
 pub mod led_to;
 pub mod look_back;
 mod resolution;
+pub mod returning;
 pub mod six_fours;
 mod spans;
 
@@ -28,6 +29,7 @@ use self::against::Against;
 use self::chords::{ChordInKey, HeardChord};
 use self::least_cost::{LEAST_COST, WholeCost, by_list, least_cost};
 use self::look_back::{ArrivalAhead, LookBack};
+use self::returning::Returning;
 use self::six_fours::SixFours;
 use self::spans::Spans;
 use crate::engine::fast_hash::FastHashMap;
@@ -36,7 +38,7 @@ use crate::heard::Heard;
 use crate::offers::beat::{BEAT_LEVEL, Unit, unit};
 use crate::offers::config::OfferConfig;
 use crate::offers::offer::pool::tonic_pedal;
-use crate::offers::offered::before_look_back::leading;
+use crate::offers::offered::before_look_back::{leading, returning_around};
 use crate::offers::offered::kept_key::{KeptKey, kept_key};
 use crate::pitch::{Tpc, pitch_class};
 use crate::rules::key::group_boundary::{LOOK_AHEAD, begins_group};
@@ -1693,6 +1695,8 @@ pub struct Moment {
     pub spans: Spans,
     pub keys: KeyFits,
     pub six_fours: SixFours,
+    /// The chord heard on both sides of the moment, if one is that the moment may only decorate.
+    pub returning: Option<Returning>,
 }
 
 impl Moment {
@@ -1703,11 +1707,12 @@ impl Moment {
             let alone = Moment::alone(heard);
             let leading = leading(heard, &alone.keys, config);
             let kept = if config.keeps_keys { kept_key(heard, config) } else { None };
-            match leading.is_empty() && kept.is_none() {
+            let returning = returning_around(heard, config);
+            match leading.is_empty() && kept.is_none() && returning.is_none() {
                 true => alone,
                 false => {
                     let keys = KeyFits { leading, kept, ..alone.keys.clone() };
-                    Arc::new(Moment { keys, ..(*alone).clone() })
+                    Arc::new(Moment { keys, returning, ..(*alone).clone() })
                 }
             }
         };
@@ -1722,6 +1727,7 @@ impl Moment {
             spans: Spans::of(heard.slices(), heard.now()),
             keys: KeyFits::of(heard),
             six_fours: SixFours::at(heard.slices(), heard.now()),
+            returning: None,
         };
         heard.shared_pools().moments.get_or_build(heard.identity(), || Arc::new(find()))
     }
@@ -2819,7 +2825,13 @@ mod tests {
     fn the_chord_tones_decide_before_the_key() {
         let notes = BeatNotes::of_notes(&[tpc("F#"), tpc("A"), tpc("D")]);
         let fits = fits_of_notes(&[1 << pitch_class(tpc("G")) | 1 << pitch_class(tpc("D"))], 0);
-        let moment = Moment { notes, spans: Spans::default(), keys: fits, six_fours: SixFours::default() };
+        let moment = Moment {
+            notes,
+            spans: Spans::default(),
+            keys: fits,
+            six_fours: SixFours::default(),
+            returning: None,
+        };
         let five = label("D", Quality::Major, "F#");
         let four = label("C", Quality::Major, "E");
         let in_d =
@@ -2835,7 +2847,13 @@ mod tests {
     fn readings_whose_chord_sounds_complete_come_first() {
         let notes = BeatNotes::of_notes(&[tpc("G"), tpc("B"), tpc("D")]);
         let fits = fits_of_notes(&[notes.notes.iter().fold(0u16, |set, &n| set | 1 << pitch_class(n))], 0);
-        let moment = Moment { notes, spans: Spans::default(), keys: fits, six_fours: SixFours::default() };
+        let moment = Moment {
+            notes,
+            spans: Spans::default(),
+            keys: fits,
+            six_fours: SixFours::default(),
+            returning: None,
+        };
         let one = label("G", Quality::Major, "G");
         let c_major = Some(Key::new(tpc("C"), Mode::Major));
         let dominant = Chord::new(tpc("G"), Quality::DominantSeventh);
@@ -2855,7 +2873,13 @@ mod tests {
     fn a_six_four_comes_after_a_chord_in_a_stable_position() {
         let notes = BeatNotes::of_notes(&[tpc("D"), tpc("G"), tpc("A")]);
         let fits = fits_of_notes(&[1 << pitch_class(tpc("D"))], 0);
-        let moment = Moment { notes, spans: Spans::default(), keys: fits, six_fours: SixFours::default() };
+        let moment = Moment {
+            notes,
+            spans: Spans::default(),
+            keys: fits,
+            six_fours: SixFours::default(),
+            returning: None,
+        };
         let five = findings(&moment, &label("D", Quality::Major, "D"));
         let six_four = findings(&moment, &label("G", Quality::Major, "D"));
         assert!(six_four[5].is_six_four && !five[5].is_six_four);
@@ -2871,7 +2895,13 @@ mod tests {
     fn a_six_four_whose_bass_begins_the_beat_comes_before_its_root_position() {
         let notes = BeatNotes::of_notes(&["D", "G", "B"].map(tpc));
         let fits = fits_of_notes(&[1 << pitch_class(tpc("G"))], 0);
-        let moment = Moment { notes, spans: Spans::default(), keys: fits, six_fours: SixFours::default() };
+        let moment = Moment {
+            notes,
+            spans: Spans::default(),
+            keys: fits,
+            six_fours: SixFours::default(),
+            returning: None,
+        };
         let six_four = findings(&moment, &label("G", Quality::Major, "D"));
         let five = findings(&moment, &label("G", Quality::Major, "G"));
         assert!(six_four[5].is_six_four);
@@ -2887,6 +2917,7 @@ mod tests {
             spans: Spans::default(),
             keys: fits_of_notes(&[1 << pitch_class(tpc("D"))], 0),
             six_fours: SixFours::default(),
+            returning: None,
         };
         let [five, six_four, three] = [("D", Quality::Major), ("G", Quality::Major), ("B", Quality::Minor)]
             .map(|(root, quality)| findings(&moment, &label(root, quality, "D")));
@@ -2967,6 +2998,7 @@ mod tests {
             notes: BeatNotes::of_notes(&[tpc("C#"), tpc("E")]),
             keys: fits_of_notes(&[1 << pitch_class(tpc("A"))], 0),
             six_fours: SixFours::default(),
+            returning: None,
         };
         let six = findings(&moment, &of("A", Quality::Major, "C#"));
         let three = findings(&moment, &of("C#", Quality::Minor, "C#"));
@@ -3009,7 +3041,13 @@ mod tests {
     fn readings_whose_bass_sounds_lowest_at_the_beats_onset_come_first() {
         let notes = BeatNotes::of_notes(&[tpc("G"), tpc("B"), tpc("D")]);
         let fits = fits_of_notes(&[notes.notes.iter().fold(0u16, |set, &n| set | 1 << pitch_class(n))], 0);
-        let moment = Moment { notes, spans: Spans::default(), keys: fits, six_fours: SixFours::default() };
+        let moment = Moment {
+            notes,
+            spans: Spans::default(),
+            keys: fits,
+            six_fours: SixFours::default(),
+            returning: None,
+        };
         let one = label("G", Quality::Major, "G");
         let six = label("G", Quality::Major, "B");
         let (a, b) = (findings(&moment, &one), findings(&moment, &six));
@@ -3054,6 +3092,7 @@ mod tests {
             notes: BeatNotes::of_notes(&names.iter().map(|name| tpc(name)).collect::<Vec<_>>()),
             keys: fits_of_notes(&[1 << pitch_class(tpc("G"))], 0),
             six_fours: SixFours::default(),
+            returning: None,
         };
         let line = moment(&["B"]);
         let (a, b) = (findings(&line, &one), findings(&line, &six));
@@ -3255,8 +3294,13 @@ mod tests {
     fn a_nondominant_seventh_that_only_decorates_its_triad_is_apparent() {
         let sounding = [tpc("A"), tpc("C#"), tpc("E"), tpc("G#")];
         let fits = || fits_of_notes(&[sounding.iter().fold(0u16, |set, &n| set | 1 << pitch_class(n))], 0);
-        let moment =
-            |notes| Moment { notes, spans: Spans::default(), keys: fits(), six_fours: SixFours::default() };
+        let moment = |notes| Moment {
+            notes,
+            spans: Spans::default(),
+            keys: fits(),
+            six_fours: SixFours::default(),
+            returning: None,
+        };
         let one = label("A", Quality::Major, "A");
         let one_seven = label("A", Quality::MajorSeventh, "A");
         for notes in [
@@ -3741,6 +3785,7 @@ mod tests {
             notes: BeatNotes::of_notes(&[tpc("G")]),
             keys: fits_of_notes(&[1 << pitch_class(tpc("G"))], 0),
             six_fours: SixFours::default(),
+            returning: None,
         };
         let found: Vec<&str> = super::standings(&moment, &[label("G", Quality::Major, "G")])[0]
             .iter()
@@ -3769,7 +3814,13 @@ mod tests {
         let sounding = [tpc("C"), tpc("G"), tpc("Bb"), tpc("F"), tpc("E"), tpc("D")];
         let notes = BeatNotes::with_unconvincing(&sounding, &[tpc("C"), tpc("G"), tpc("Bb")]);
         let fits = fits_of_notes(&[sounding.iter().fold(0u16, |set, &n| set | 1 << pitch_class(n))], 0);
-        let moment = Moment { notes, spans: Spans::default(), keys: fits, six_fours: SixFours::default() };
+        let moment = Moment {
+            notes,
+            spans: Spans::default(),
+            keys: fits,
+            six_fours: SixFours::default(),
+            returning: None,
+        };
         let b_flat = Key::new(tpc("Bb"), Mode::Major);
         let of = |root: &str, quality, bass: &str| {
             Label::new(b_flat, None, Chord::new(tpc(root), quality), tpc(bass))

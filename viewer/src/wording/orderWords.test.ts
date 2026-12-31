@@ -253,6 +253,21 @@ test("says what speaks against the chord of the first readings and against their
   ]);
 });
 
+test("says that another chord is heard before and after, and that a low note goes on as the bass", () => {
+  const texts = textsOf([
+    costing(["G", "V6"], { against: [against("returning", ["G", "B", "D"], 2)] }, []),
+    costing(["G", "I6"], { against: [against("bass", [])] }, [
+      { comparison: "order.bass", kind: "bass", lowest: "B", bass: "B", beneath: "G" },
+    ]),
+  ]).join(" ");
+  expect(texts).toContain(
+    "G, B and D are heard as one chord just before and again just after, so another chord here means a change of chord and a change back (5)",
+  );
+  expect(texts).toContain(
+    "its bass is B, though the chord began on G, a low note that still counts as its bass, since the higher notes after it only fill in the chord (2.5)",
+  );
+});
+
 test("says that a chord is unstable or leaves out an essential note", () => {
   const listed = [against("six_four", []), against("essential_notes", [])];
   const essential = { comparison: "order.essential_notes", kind: "essential_notes" };

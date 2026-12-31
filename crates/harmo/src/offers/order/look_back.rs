@@ -217,7 +217,7 @@ impl Ranked {
     }
 
     /// The readings that share the first rank.
-    pub(super) fn first_labels(&self) -> impl Iterator<Item = &Label> {
+    pub fn first_labels(&self) -> impl Iterator<Item = &Label> {
         self.first().map(|reading| &reading.label)
     }
 

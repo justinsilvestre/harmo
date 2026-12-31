@@ -261,6 +261,7 @@ export type AgainstReason =
   | "bass"
   | "around_outside"
   | "around_missing"
+  | "returning"
   | "steps";
 
 /** What speaks against a reading (`order.least_cost`), its chord and its key apart, as natural logarithms: a note that nothing

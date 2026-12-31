@@ -67,6 +67,8 @@ const WORDS: Record<Group, (against: Against, order: Standing[]) => string> = {
     `around the moment, notes outside it are heard ${timesWords(one.times)} on average`,
   around_missing: (one) =>
     `around the moment, ${decimal(one.times)} of its own notes ${one.times === 1 ? "is" : "are"} missing on average`,
+  returning: (one) =>
+    `${named(one)} are heard as one chord just before and again just after, so another chord here means a change of chord and a change back`,
   steps: ({ times, in_key }) => {
     const [key, place] = in_key!;
     const likeliest = `${keyWords(key)}, the likeliest key`;

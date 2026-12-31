@@ -7,6 +7,7 @@ use crate::offers::offer::pool::OfferPool;
 use crate::offers::offered::holders::affordable_labels;
 use crate::offers::order::led_to::LedTo;
 use crate::offers::order::look_back::{LookBack, LookBacks, Ranked};
+use crate::offers::order::returning::{Returning, returning};
 use crate::offers::order::{KeyFits, Moment, SegmentsHeard};
 use crate::rules::key::group_boundary::{LOOK_AHEAD, begins_group};
 use crate::theory::label::Label;
@@ -24,6 +25,22 @@ pub fn leading(heard: &Heard, keys: &KeyFits, config: &OfferConfig) -> Vec<LookB
 pub fn led_to(heard: &Heard, own: &Option<Arc<Ranked>>, config: &OfferConfig) -> Vec<(Label, Label, LedTo)> {
     let rank = |at: usize| ranked(&heard.when(at, f64::INFINITY), config);
     look_backs(heard, config).led_to((heard.slices(), heard.now()), own.as_deref(), &rank)
+}
+
+/// The chord heard on both sides of the moment heard that it may only decorate, if any (`offers::order::returning`), by the chord ranked
+/// first at each slice before the listener goes back. A slice before the moment counts as it was heard with no more music after it
+/// than has been heard after the moment now: at the longest of the delays at which readings are given that has passed since the moment.
+pub fn returning_around(heard: &Heard, config: &OfferConfig) -> Option<Returning> {
+    let (slices, now) = (heard.slices(), heard.now());
+    if now == heard.last() {
+        return None;
+    }
+    let has_passed = |lag: &f64| heard.is_over() || slices[now].start + lag < heard.end() - 1e-6;
+    let before = [config.offer_lag, config.settled_lag].into_iter().filter(has_passed).fold(0.0, f64::max);
+    let lag = |at: usize| if at < now { before } else { f64::INFINITY };
+    let chord_at =
+        |at: usize| ranked(&heard.when(at, lag(at)), config)?.first_labels().next().map(Label::chord);
+    returning(slices, now, chord_at)
 }
 
 fn look_backs(heard: &Heard, config: &OfferConfig) -> Arc<LookBacks> {
