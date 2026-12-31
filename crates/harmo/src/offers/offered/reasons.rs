@@ -3,7 +3,9 @@
 use crate::engine::decision::Reason;
 use crate::offers::offer::filter::Unheard;
 use crate::offers::offer::pool::reasons::{LeftOut, Offered};
-use crate::offers::offer::{COMMON_CHORD_BEFORE_SIGN, FROM_HOME, LEADS_TO_CHORD, LEADS_TO_DOMINANT};
+use crate::offers::offer::{
+    BY_RESOLUTION, COMMON_CHORD_BEFORE_SIGN, FROM_HOME, LEADS_TO_CHORD, LEADS_TO_DOMINANT,
+};
 use crate::offers::offered::from_home::HomeBeneath;
 use crate::offers::offered::left_behind::{HowLeft, LeftBehind};
 use crate::offers::order::applied_to::AppliedTo;
@@ -51,6 +53,8 @@ pub enum Question {
     LeadsTo(LedTo),
     /// Whether a chord is applied to the one that it goes to, in the key in which that one is heard.
     AppliedTo(AppliedTo),
+    /// Whether a chord is one that sounds like it and goes to the chord that follows.
+    ByResolution(AppliedTo),
     /// Whether a chord in a key visited is named from the home key that goes on beneath it.
     FromHome(HomeBeneath),
 }
@@ -109,6 +113,7 @@ impl Reason for Question {
             Question::CommonChord => COMMON_CHORD_BEFORE_SIGN,
             Question::LeadsTo(_) => LEADS_TO_DOMINANT,
             Question::AppliedTo(_) => LEADS_TO_CHORD,
+            Question::ByResolution(_) => BY_RESOLUTION,
             Question::FromHome(_) => FROM_HOME,
         }
     }

@@ -29,6 +29,7 @@
 //! Everything is judged from the readings as they are ranked before the listener goes back from any arrival.
 
 use super::applied_to::{self, AppliedTo};
+use super::by_resolution;
 use super::chords;
 use super::closes::scale;
 use super::least_cost::WholeCost;
@@ -461,6 +462,16 @@ impl LookBacks {
         rank: &impl Fn(usize) -> Option<Arc<Ranked>>,
     ) -> Vec<(Label, Label, AppliedTo)> {
         applied_to::names(slices, now, &|at| self.ranked[at].get_or_init(|| rank(at)).as_deref())
+    }
+
+    /// The names of the chords heard at the slice `now` that sound like others, by the chords that they go to (`by_resolution`), where
+    /// `rank` ranks the readings at a slice, if any are offered there.
+    pub fn by_resolution(
+        &self,
+        (slices, now): (&[Slice], usize),
+        rank: &impl Fn(usize) -> Option<Arc<Ranked>>,
+    ) -> Vec<(Label, Label, AppliedTo)> {
+        by_resolution::names(slices, now, &|at| self.ranked[at].get_or_init(|| rank(at)).as_deref())
     }
 
     /// The arrivals that could be heard at the slice `at`.

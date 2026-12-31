@@ -20,7 +20,7 @@ pub fn leading(heard: &Heard, keys: &KeyFits, config: &OfferConfig) -> Vec<LookB
 }
 
 /// The names of the chords of the moment heard in the keys to whose dominants they lead (`offers::order::led_to`), and as applied to the
-/// chords that they go to (`offers::order::applied_to`), each with the reading it renames, where `own` are the readings of the
+/// chords that they go to (`offers::order::applied_to`), or as others that sound like them (`offers::order::by_resolution`), each with the reading it renames, where `own` are the readings of the
 /// moment as `ranked_of` ranks them.
 pub fn led_to(
     heard: &Heard,
@@ -34,9 +34,13 @@ pub fn led_to(
     let (look_backs, place) = (look_backs(heard, config), (heard.slices(), heard.now()));
     let led = look_backs.led_to(place, &rank).into_iter();
     let mut named: Vec<_> = led.map(|(name, renamed, led)| (name, renamed, Question::LeadsTo(led))).collect();
-    for (name, renamed, goes) in look_backs.applied_to(place, &rank) {
+    let applied = look_backs.applied_to(place, &rank).into_iter();
+    let applied = applied.map(|(name, renamed, goes)| (name, renamed, Question::AppliedTo(goes)));
+    let resolved = look_backs.by_resolution(place, &rank).into_iter();
+    let resolved = resolved.map(|(name, renamed, goes)| (name, renamed, Question::ByResolution(goes)));
+    for (name, renamed, question) in applied.chain(resolved) {
         if !named.iter().any(|(other, _, _)| *other == name) {
-            named.push((name, renamed, Question::AppliedTo(goes)));
+            named.push((name, renamed, question));
         }
     }
     named

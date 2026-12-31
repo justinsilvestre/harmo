@@ -30,6 +30,9 @@ pub const LEADS_TO_DOMINANT: &str = "offer.leads_to_dominant";
 
 /// The offer rule that names a chord as applied to the one it goes to, in that one's key (`offers::order::applied_to`).
 pub const LEADS_TO_CHORD: &str = "offer.leads_to_chord";
+
+/// The offer rule that names a chord as another that sounds like it, by the chord it goes to (`offers::order::by_resolution`).
+pub const BY_RESOLUTION: &str = "offer.by_resolution";
 /// The offer rule that names a chord from the home key that goes on beneath the key visited (`offers::offered::from_home`).
 pub const FROM_HOME: &str = "offer.from_home";
 
@@ -69,6 +72,13 @@ pub const OFFER_RULES: &[OfferRule] = &[
             Citation { source: ALDWELL_SCHACHTER_CADWALLADER_2019, locator: "p. 248" },
         ],
         provenance: "docs/design/listener-state.md, decision 69",
+    },
+    OfferRule {
+        id: BY_RESOLUTION,
+        summary: "Offers a diminished or dominant seventh chord also as the diminished seventh or German sixth that sounds like it, where the \
+                  chord that follows is the goal of that one and not of the chord as it is written.",
+        citations: &[Citation { source: KOSTKA_PAYNE_ALMEN_2023, locator: "pp. 404–407" }],
+        provenance: "docs/design/listener-state.md, decision 71",
     },
     OfferRule {
         id: FROM_HOME,

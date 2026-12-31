@@ -22,7 +22,7 @@ use crate::theory::label::Label;
 pub struct AppliedTo {
     /// The reading of that chord, in the key in which the dominant is named.
     pub goal: Label,
-    /// The slice at which it begins.
+    /// The slice at which it is heard so.
     pub at: usize,
 }
 
@@ -93,7 +93,7 @@ fn is_heard(chord: Chord, ranked: &Ranked) -> bool {
 }
 
 /// The root of the chord to which a chord goes as its dominant or leading-tone chord, if it can be one.
-fn goal_of(chord: Chord) -> Option<Tpc> {
+pub(super) fn goal_of(chord: Chord) -> Option<Tpc> {
     match chord.quality {
         Quality::Major | Quality::DominantSeventh => Some(chord.root - 1),
         Quality::Diminished | Quality::DiminishedSeventh | Quality::HalfDiminishedSeventh => {

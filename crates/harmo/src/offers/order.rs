@@ -15,6 +15,7 @@
 
 pub mod against;
 pub mod applied_to;
+pub mod by_resolution;
 mod chords;
 mod closes;
 pub mod cost;

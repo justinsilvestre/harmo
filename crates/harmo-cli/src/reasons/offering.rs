@@ -260,6 +260,12 @@ fn answers(
                 words::reading(&goes.goal)
             )
         }
+        Question::ByResolution(goes) => format!(
+            "it sounds like {other}, but goes as this chord to the one at {}, {}. How the chord is spelled can't be heard, so it \
+             may be named by where it goes",
+            music.place(goes.at),
+            words::reading(&goes.goal)
+        ),
         Question::FromHome(beneath) => {
             let home = words::key(beneath.home);
             format!(
