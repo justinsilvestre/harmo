@@ -282,20 +282,21 @@ export interface WholeCost {
 /** The cadence that makes a key clear, and where the key begins because of it (`offers::order::look_back`). */
 export interface ArrivalAhead {
   /** Whether the music comes to a cadence there, to rest on the dominant, or from a dominant to its tonic: in any
-   * position, going on in the key, or in the other mode than the one heard before. */
-  by: "cadence" | "half_cadence" | "resolution" | "mode";
+   * position, going on in the key, in the other mode than the one heard before, or both heard first in the key without going back. */
+  by: "cadence" | "half_cadence" | "resolution" | "mode" | "dominant";
   /** The slice at which the chord that makes the key clear arrives. */
   arrival: number;
   /** The slice at which the key begins. */
   from: number;
-  /** Whether the key begins with the first chord that belongs to it and not to the key before, with the phrase or the piece, or
-   * only with the tonic of the cadence. */
-  begins: "chord" | "phrase" | "cadence";
+  /** Whether the key begins with the first chord that belongs to it and not to the key before, with the phrase or the piece,
+   * only with the tonic of the cadence, or with the chord that leads to its dominant. */
+  begins: "chord" | "phrase" | "cadence" | "leading";
   /** The notes, from the root, of the first chord that belongs to it and not to the key before. */
   chord?: string[];
-  /** The slice at which that chord is heard, where the key begins with the chord before it. */
+  /** The slice at which that chord is heard, where the key begins with the chord before it, or at which the dominant begins to which
+   * the chord leads. */
   turns_at?: number;
-  /** The key before, to which that chord doesn't belong. */
+  /** The key before, to which that chord doesn't belong, or in which the chord that leads to the dominant is heard first. */
   before?: string;
 }
 

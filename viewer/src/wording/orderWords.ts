@@ -484,6 +484,7 @@ const arrivalPrinciples: Record<ArrivalAhead["by"], string> = {
   half_cadence: "dominant",
   resolution: "dominant",
   mode: "mode",
+  dominant: "leading",
 };
 
 function displacing(offer: ExplanationInput["offers"][number]): Displacing | undefined {
@@ -558,6 +559,8 @@ function arrivalWords(key: string, ahead: ArrivalAhead, at: string): string {
       return `The dominant of ${key} moves to its tonic${at}, and the music goes on in ${key}.`;
     case "mode":
       return `The dominant moves to the tonic of ${key}${at}, and so shows to which mode it belongs.`;
+    case "dominant":
+      return `The dominant of ${key} moves to its tonic${at}, and ${key} is the key heard first for both.`;
     default:
       return `The music comes to a cadence in ${key}${at}, its dominant moving to its tonic, both in root position.`;
   }
@@ -577,6 +580,8 @@ function beginsWords(key: string, ahead: ArrivalAhead, from: string): string {
     }
     case "phrase":
       return `${lets} from the start of the ${ahead.from === 0 ? "piece" : "phrase"} on.`;
+    case "leading":
+      return `The chord here leads to that dominant, and ${key} has it too.`;
     case "cadence":
       return `That lets its tonic be heard in ${key}.`;
   }

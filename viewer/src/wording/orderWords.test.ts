@@ -482,6 +482,18 @@ test.each([
     },
     `The dominant moves to the tonic of C major at m. 1, beat 3, and so shows to which mode it belongs. That lets the dominant before it be heard in C major too. ${COUNTS} ${OTHERS}`,
   ],
+  [
+    "the chord that leads to its dominant, where that and its tonic are heard first in it",
+    {
+      by: "dominant" as const,
+      arrival: 2,
+      from: 0,
+      begins: "leading" as const,
+      turns_at: 1,
+      before: "D",
+    },
+    `The dominant of C major moves to its tonic at m. 1, beat 3, and C major is the key heard first for both. The chord here leads to that dominant, and C major has it too. ${COUNTS} ${OTHERS}`,
+  ],
 ])("says that the key of a cadence begins with %s", (_, leads_to, text) => {
   const places = {
     timeOf: (slice: number) => slice,
