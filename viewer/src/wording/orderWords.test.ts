@@ -403,6 +403,11 @@ test.each([
     { displaces: "G" },
     "The music last closed in C major, its dominant moving to its tonic, both in root position, and has kept to the notes of C major since, so C major counts as fitting no less well than G major, though G major fits the music heard so far better.",
   ],
+  [
+    "last closed in with a tonic without its third",
+    { displaces: "G", third_before: "E" },
+    "The music last closed in C major, its dominant moving to its tonic, both in root position. The tonic came without its third, so the last third heard before it, E, tells that the key is C major. The music has kept to the notes of C major since, so C major counts as fitting no less well than G major, though G major fits the music heard so far better.",
+  ],
 ])(
   "says that a key the music %s counts as fitting no less well than a likelier one",
   (_, found, text) => {

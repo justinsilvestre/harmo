@@ -488,7 +488,7 @@ const arrivalPrinciples: Record<ArrivalAhead["by"], string> = {
 
 function displacing(offer: ExplanationInput["offers"][number]): Displacing | undefined {
   const standing = keyStanding(offer);
-  const { leads_to, resolves_before, displaces } = standing ?? {};
+  const { leads_to, resolves_before, displaces, third_before } = standing ?? {};
   const key = keyWords(offer.reading.key);
   if (leads_to !== undefined)
     return {
@@ -497,6 +497,11 @@ function displacing(offer: ExplanationInput["offers"][number]): Displacing | und
     };
   if (resolves_before !== undefined)
     return { about: "resolving", words: () => resolvingWords(key, keyWords(resolves_before)) };
+  if (displaces !== undefined && third_before !== undefined)
+    return {
+      about: "bare_close",
+      words: () => bareCloseWords(key, keyWords(displaces), noteWords(third_before)),
+    };
   if (displaces !== undefined)
     return { about: "closed", words: () => closedWords(key, keyWords(displaces)) };
   return undefined;
@@ -590,6 +595,11 @@ function openWords(input: ExplanationInput, key: string, ahead: ArrivalAhead): s
 
 function closedWords(key: string, other: string): string {
   return `The music last closed in ${key}, its dominant moving to its tonic, both in root position, and has kept to the notes of ${key} since, so ${key} counts as fitting no less well than ${other}, though ${other} fits the music heard so far better.`;
+}
+
+/** The same where the tonic came without its third, `third` being the one heard last before it. */
+function bareCloseWords(key: string, other: string, third: string): string {
+  return `The music last closed in ${key}, its dominant moving to its tonic, both in root position. The tonic came without its third, so the last third heard before it, ${third}, tells that the key is ${key}. The music has kept to the notes of ${key} since, so ${key} counts as fitting no less well than ${other}, though ${other} fits the music heard so far better.`;
 }
 
 function resolvingWords(key: string, other: string): string {

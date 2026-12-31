@@ -382,6 +382,8 @@ export interface Standing {
   /** `order.key_fit`: the closely related key just before which the reading's key comes, since the music last closed in
    * the reading's key. */
   displaces?: string;
+  /** `order.key_fit`: where the tonic of that close came without its third, the third degree heard last before it. */
+  third_before?: string;
   /** `order.key_fit`: the closely related key just before which the reading's key comes, since the music is resolving into
    * the reading's key. */
   resolves_before?: string;

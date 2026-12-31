@@ -350,7 +350,9 @@ pub const KEY_FIT: Comparison = Comparison {
         },
         Citation {
             source: ALDWELL_SCHACHTER_CADWALLADER_2019,
-            locator: "p. 31 (the tritone's resolution to 1 and 3 \"creates a strong drive toward the tonic triad\"); p. 270 \
+            locator: "p. 27 (composers tend \"to end pieces on unisons or octaves\"; where \"we hear the bare 5th F-C, we understand \
+                      F as the root\"); pp. 99–100 (a triad without its 3rd lacks \"major or minor quality\"); \
+                      p. 31 (the tritone's resolution to 1 and 3 \"creates a strong drive toward the tonic triad\"); p. 270 \
                       (in iii the leading tone lies a fifth above the bass, \"an exceptionally stable interval. This \
                       stability helps to diminish the intense upward drive of 7\"); p. 127 (\"the ear tends to hear the \
                       repeated chord as an extension of the preceding one\"); p. 248 (\"the continuation makes us reinterpret in retrospect\"); p. 249 (the chord to reinterpret is likely \"the chord just before the first dominant in the new key\"); p. 584 (a major key and its parallel minor \"share the same dominant\"); p. 251 (\"Most modulations and many of the more extensive \
@@ -388,6 +390,14 @@ pub const KEY_FIT: Comparison = Comparison {
                    closely related key better.",
             citation: 2,
             pages: "pp. 145, 299–300",
+        },
+        Principle {
+            about: "bare_close",
+            text: "A bare octave or fifth can stand for the tonic at the end of a phrase: it is the most stable of sounds, and \
+                   listeners take the lower note of a fifth for the root. Only its third would say whether it is major or \
+                   minor, so its mode has to be heard from what came before.",
+            citation: 4,
+            pages: "pp. 27, 99–100",
         },
         Principle {
             about: "cadence",
@@ -443,7 +453,10 @@ pub const KEY_FIT: Comparison = Comparison {
                  comes back first, and applied diminished sevenths left out of the signs of minor: of the frames of `tune` where \
                  the raised third put the parallel minor before the experts' major, 281 left of 481; the chords that lead to \
                  a cadence, against main d4c9bad6: an acceptable whole reading expected first at 80.03% against 79.77%, the \
-                 readings offered the same at every moment, no order figure worse in any set or collection",
+                 readings offered the same at every moment, no order figure worse in any set or collection; a close on a tonic without its third, against main 2c8993cc: an \
+                 acceptable whole reading expected first at 80.31% against 80.28%, no figure worse in any set or collection; \
+                 in a blind sample of 40 places, two judges each, the reading put first was more apt than the one displaced at \
+                 27, less apt at 8 and alike at 5",
 };
 
 /// Notes outside the chord that behave as nonchord tones: weak, or moving on by step.
@@ -872,6 +885,9 @@ pub struct Standing {
     /// (`closes::displaced`; `KEY_FIT`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub displaces: Option<String>,
+    /// Where the tonic of that close arrived without its third, the third degree heard last before it, which tells the mode.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub third_before: Option<String>,
     /// The closely related key just before which the reading's key comes, since the music is resolving into the reading's key
     /// (`resolution::resolving`; `KEY_FIT`).
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -1680,6 +1696,9 @@ pub struct KeyFits {
     /// For each key, the closely related key just before which it comes, since the music last closed in it
     /// (`closes::displaced`).
     closed: [Option<usize>; KEYS],
+    /// For each such key, the third degree that told the mode of the close, where its tonic arrived without its third
+    /// (`closes::Closes::third_before`).
+    third_before: [Option<Tpc>; KEYS],
     /// For each key, the closely related key just before which it comes, since the music is resolving into it
     /// (`resolution::resolving`).
     resolving: [Option<usize>; KEYS],
@@ -1721,6 +1740,8 @@ impl KeyFits {
         let closes = closes::Closes::of(&slices[..=now]);
         keys.closed_in = closes.last();
         keys.closed = closes::displaced(&closes, &keys.fits);
+        keys.third_before =
+            std::array::from_fn(|key| closes.third_before(key).filter(|_| keys.closed[key].is_some()));
         let is_before = |a: usize, b: usize| keys.compare(a, b).is_lt();
         keys.resolving = resolution::resolving(slices, (now, end), chords, is_before);
         keys
@@ -1737,6 +1758,7 @@ impl KeyFits {
             main: (0..KEYS).max_by(|&a, &b| opening(a).total_cmp(&opening(b))).expect("some keys"),
             closed_in: None,
             closed: [None; KEYS],
+            third_before: [None; KEYS],
             resolving: [None; KEYS],
             leading: vec![],
             segments: (at + 1, segments.len()),
@@ -1930,6 +1952,7 @@ pub fn key_fit(keys: &KeyFits, label: &Label) -> Standing {
         fit: Some(keys.fits[key]),
         key_rank: Some(keys.rank(key)),
         displaces: keys.closed[key].map(name),
+        third_before: keys.third_before[key].map(crate::pitch::tpc_name),
         resolves_before: keys.resolving[key].map(name),
         leads_to: keys.cadence_ahead(label),
         segments: Some(keys.segments),
