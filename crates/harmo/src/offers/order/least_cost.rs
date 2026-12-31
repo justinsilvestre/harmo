@@ -20,7 +20,7 @@ use super::spans::Judged;
 use super::{CHORD_TONES, COMPLETE, Comparison, Moment, Standing, compare, key_index};
 use crate::engine::rule::{Citation, Principle};
 use crate::pitch::pitch_class;
-use crate::rules::sources::{KRUMHANSL_1990, TEMPERLEY_2001, TEMPERLEY_2007};
+use crate::rules::sources::{CAPLIN_2024, KRUMHANSL_1990, TEMPERLEY_2001, TEMPERLEY_2007};
 use crate::theory::label::Label;
 use serde::Serialize;
 
@@ -35,7 +35,8 @@ pub const LEAST_COST: Comparison = Comparison {
               ln 4, since the step names it, one of four, up or down by a semitone or a tone; each of those notes that is \
               strong and doesn't move on by step (order.nonchord_tones); each member that doesn't sound (order.complete); a \
               chord no more stable than a six-four (order.six_four); an essential note left out (order.essential_notes); and \
-              another bass than the lowest note at the beat's onset (order.bass). An inversion costs nothing by itself \
+              another bass than the lowest note at the beat's onset (order.bass). Another chord than one that is heard just \
+              before and again just after costs two notes, one for the change away and one for the change back. An inversion costs nothing by itself \
               (order.position). Each note left unexplained round the moment costs as much, on average over the part of the \
               beat, the beat, and the half bar, or the bar where it has two or three beats, since nothing says which of these \
               the chord lasts; a member that doesn't count as the chord's own on the beat doesn't count there either. So a \
@@ -77,6 +78,15 @@ pub const LEAST_COST: Comparison = Comparison {
             source: KRUMHANSL_1990,
             locator: "p. 56 (the dominant's root as the third overtone of the tonic)",
         },
+        Citation {
+            source: TEMPERLEY_2001,
+            locator: "for a chord that comes back: p. 149 (\"prefer to give each segment the same root as previous or following \
+                      segments\"), pp. 150 and 156 (each change of root counts against an analysis, the more so on a weak beat)",
+        },
+        Citation {
+            source: CAPLIN_2024,
+            locator: "pp. 23–24 (a harmony prolonged \"by means of one or more subordinate harmonies\")",
+        },
     ],
     principles: &[
         Principle {
@@ -99,6 +109,13 @@ pub const LEAST_COST: Comparison = Comparison {
             citation: 3,
             pages: "p. 150",
         },
+        Principle {
+            about: "returning",
+            text: "Where a chord is heard just before and again just after a short, weaker stretch, another chord there means two \
+                   changes of chord, and listeners prefer to hear few.",
+            citation: 5,
+            pages: "pp. 149–150",
+        },
     ],
     provenance: "measured by the expected order figures against the comparisons deciding in turn (main 1982c054) on tune, \
                  975 pieces: an acceptable whole reading first at 79.21% of the music against 78.01%, among the first two \
@@ -107,7 +124,10 @@ pub const LEAST_COST: Comparison = Comparison {
                  or collection; the readings offered the same at every moment. In a blind sample of 149 places, two judges \
                  each, taken before the key was kept from overruling a chord stated in full, the reading put first was \
                  wrong in 21% of the verdicts and the one displaced in 35%. At 22 places where the key had overruled a \
-                 chord stated in full, the judges put that chord ahead in 59% and the other in 25%",
+                 chord stated in full, the judges put that chord ahead in 59% and the other in 25%. The chord that comes back, \
+                 against joined-changes 1b9a2dd8: an acceptable whole reading first at 80.76% against 80.63%, the chord alone \
+                 first 0.15 points more often, the readings offered the same at every moment; worse in one collection of ten, \
+                 the preludes of the Well-Tempered Clavier, among the first two by 0.17 points",
 };
 
 /// Amounts closer than this are the same.
@@ -265,6 +285,7 @@ mod tests {
             spans: Spans::of(&slices, now),
             keys: KeyFits::of_slices(&slices, now, slices.len() - 1),
             six_fours: SixFours::default(),
+            returning: None,
         }
     }
 
