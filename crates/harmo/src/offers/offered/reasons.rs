@@ -3,7 +3,8 @@
 use crate::engine::decision::Reason;
 use crate::offers::offer::filter::Unheard;
 use crate::offers::offer::pool::reasons::{LeftOut, Offered};
-use crate::offers::offer::{COMMON_CHORD_BEFORE_SIGN, LEADS_TO_DOMINANT};
+use crate::offers::offer::{COMMON_CHORD_BEFORE_SIGN, FROM_HOME, LEADS_TO_DOMINANT};
+use crate::offers::offered::from_home::HomeBeneath;
 use crate::offers::offered::left_behind::{HowLeft, LeftBehind};
 use crate::offers::order::cost::{CostsMore, TOO_COSTLY};
 use crate::offers::order::led_to::LedTo;
@@ -47,6 +48,8 @@ pub enum Question {
     CommonChord,
     /// Whether a chord belongs to the key to whose dominant it leads.
     LeadsTo(LedTo),
+    /// Whether a chord in a key visited is named from the home key that goes on beneath it.
+    FromHome(HomeBeneath),
 }
 
 /// Why a reading that a hypothesis gives, or an answer to a question it leaves open, is not offered.
@@ -102,6 +105,7 @@ impl Reason for Question {
             Question::ParallelMode => "open.parallel_mode",
             Question::CommonChord => COMMON_CHORD_BEFORE_SIGN,
             Question::LeadsTo(_) => LEADS_TO_DOMINANT,
+            Question::FromHome(_) => FROM_HOME,
         }
     }
 }

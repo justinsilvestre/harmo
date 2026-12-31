@@ -89,6 +89,9 @@ impl Because {
                     KeySign::BarsAround => format!("{key} fits the bars around better"),
                     KeySign::StaysOpen(StaysOpen::MainKey) => format!("{key} is the main key"),
                     KeySign::StaysOpen(StaysOpen::LastClose) => format!("the music last closed in {key}"),
+                    KeySign::StaysOpen(StaysOpen::GoesOnBeneath) => {
+                        format!("the music comes back to {key}, which goes on beneath")
+                    }
                     KeySign::StaysOpen(StaysOpen::ParallelMajor) => {
                         format!("{key} is the major key on the same tonic, from which the minor may borrow")
                     }

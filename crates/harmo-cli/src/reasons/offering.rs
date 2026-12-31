@@ -251,6 +251,17 @@ fn answers(
             };
             format!("it is the chord of {other}. {arrives}. {place}. So the chord may be named in {key} too")
         }
+        Question::FromHome(beneath) => {
+            let home = words::key(beneath.home);
+            format!(
+                "it is the chord of {other}. {home} was heard before {} and comes back at {}, and {} is the key of its {}. So {home} \
+                 goes on beneath, and the chord may be named in it too",
+                music.place(beneath.left),
+                music.place(beneath.back),
+                words::key(beneath.key),
+                beneath.degree()
+            )
+        }
         Question::ParallelMode => format!("it is the chord of {other}, named in the parallel key"),
         Question::CommonChord => {
             let key = words::key(reading.key);
@@ -457,6 +468,7 @@ fn costs_more(costs: &CostsMore, reading: &Label, music: Music) -> String {
         let why = match open {
             StaysOpen::MainKey => "it is the key that best fits how the piece opens",
             StaysOpen::LastClose => "the music last closed in it",
+            StaysOpen::GoesOnBeneath => "the music left it and comes back to it, so it goes on beneath",
             StaysOpen::ParallelMajor => "it is the parallel major of the key that suits the music best",
         };
         says += &format!(

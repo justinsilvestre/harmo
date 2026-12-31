@@ -178,6 +178,17 @@ pub fn costs(moment: &Moment, labels: &[Label]) -> Vec<Cost> {
     costs
 }
 
+/// What `costs` gives, where the first `count` readings name chords from a home key that is heard to go on beneath the key visited
+/// (`offered::from_home`). That key costs them nothing.
+pub fn costs_from_home(moment: &Moment, labels: &[Label], count: usize) -> Vec<Cost> {
+    let mut costs = costs(moment, labels);
+    for cost in costs[..count].iter_mut().filter(|cost| cost.key.amount > 0.0) {
+        cost.key.waived = Some(StaysOpen::GoesOnBeneath);
+        cost.key.amount = 0.0;
+    }
+    costs
+}
+
 /// Takes away the cost of the key where a reading names the chord of the cheapest reading in a key that stays open beside
 /// the cheapest one's (`stays_open`): which key names a chord, the one visited or the one around it, is then for the listener
 /// to decide.
@@ -205,6 +216,8 @@ pub enum StaysOpen {
     MainKey,
     LastClose,
     ParallelMajor,
+    /// The music left it for this key and comes back to it (`offered::from_home`).
+    GoesOnBeneath,
 }
 
 /// Why a reading's key stays open whatever key the music visits, if it does: it is the main key or the key last closed in, within

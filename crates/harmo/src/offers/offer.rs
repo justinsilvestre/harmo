@@ -28,6 +28,9 @@ pub const COMMON_CHORD_BEFORE_SIGN: &str = "offer.common_chord_before_sign";
 /// The offer rule that names a chord in the key to whose dominant it leads (`offers::order::led_to`).
 pub const LEADS_TO_DOMINANT: &str = "offer.leads_to_dominant";
 
+/// The offer rule that names a chord from the home key that goes on beneath the key visited (`offers::offered::from_home`).
+pub const FROM_HOME: &str = "offer.from_home";
+
 /// Every offer rule.
 pub const OFFER_RULES: &[OfferRule] = &[
     OfferRule {
@@ -54,5 +57,16 @@ pub const OFFER_RULES: &[OfferRule] = &[
             Citation { source: CAPLIN_2024, locator: "p. 102" },
         ],
         provenance: "docs/design/listener-state.md, decision 66",
+    },
+    OfferRule {
+        id: FROM_HOME,
+        summary: "Offers the chord ranked first in a key visited in the home key too, once the music has come back to that key: it \
+                  went on beneath, and the key visited is that of one of its degrees.",
+        citations: &[
+            Citation { source: ALDWELL_SCHACHTER_CADWALLADER_2019, locator: "pp. 246, 252" },
+            Citation { source: BURSTEIN_STRAUS_2016, locator: "p. 386" },
+            Citation { source: KOSTKA_PAYNE_ALMEN_2023, locator: "pp. 256, 289–290" },
+        ],
+        provenance: "docs/design/listener-state.md, \"The reading from home\"",
     },
 ];

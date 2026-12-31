@@ -791,6 +791,12 @@ fn of_question(question: Question) -> Condition {
             Some("ASC pp. 248–249; KPA p. 304"),
             "offers::order::led_to",
         ),
+        Question::FromHome(_) => unnumbered(
+            "the rule that a chord in a key visited is named from home too",
+            "a chord in a key visited is named from the home key too, once the music comes back to it",
+            Some("ASC pp. 246, 252; KPA pp. 256, 289–290"),
+            "offers::offered::from_home",
+        ),
         Question::CommonChord => condition(
             "a common chord is named in the new key once that key's sign is heard within the look-ahead",
             Basis::Decision(6),
