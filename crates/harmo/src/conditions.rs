@@ -121,6 +121,9 @@ pub const fn rule_name(basis: Basis) -> &'static str {
         Basis::Decision(68) => "the rule that a six-four may stand for the chord over its root to come",
         Basis::Decision(69) => "the rule that a dominant is named in the key of the chord to which it goes",
         Basis::Decision(70) => "the rule that a chord in a key visited is named from home too",
+        Basis::Decision(72) => {
+            "the rule that a chord that prepares an applied dominant is named by way of the same degree"
+        }
         Basis::Decision(71) => {
             "the rule that a chord whose sound has several names is named by where it goes"
         }
@@ -807,6 +810,12 @@ fn of_question(question: Question) -> Condition {
             Basis::Decision(71),
             Some("KPA pp. 404–407"),
             "offers::order::by_resolution",
+        ),
+        Question::Prepares(_) => condition(
+            "a chord that prepares an applied dominant is named by way of the degree to which that one is applied",
+            Basis::Decision(72),
+            Some("KPA pp. 289–290, 297; B&S p. 386"),
+            "offers::order::preparing",
         ),
         Question::FromHome(_) => condition(
             "a chord in a key visited is named from the home key too, once the music comes back to it",

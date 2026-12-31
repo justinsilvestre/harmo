@@ -266,6 +266,13 @@ fn answers(
             music.place(goes.at),
             words::reading(&goes.goal)
         ),
+        Question::Prepares(goes) => format!(
+            "it is the chord of {other}. It isn't a chord of the scale of {}, and goes to the chord at {}, {}. It prepares that dominant, so \
+             it may be named by way of the same degree",
+            words::key(goes.goal.key),
+            music.place(goes.at),
+            words::reading(&goes.goal)
+        ),
         Question::FromHome(beneath) => {
             let home = words::key(beneath.home);
             format!(

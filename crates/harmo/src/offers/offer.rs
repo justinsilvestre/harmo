@@ -33,6 +33,8 @@ pub const LEADS_TO_CHORD: &str = "offer.leads_to_chord";
 
 /// The offer rule that names a chord as another that sounds like it, by the chord it goes to (`offers::order::by_resolution`).
 pub const BY_RESOLUTION: &str = "offer.by_resolution";
+/// The offer rule that names a chord by way of the degree whose dominant it prepares (`offers::order::preparing`).
+pub const PREPARES_APPLIED: &str = "offer.prepares_applied";
 /// The offer rule that names a chord from the home key that goes on beneath the key visited (`offers::offered::from_home`).
 pub const FROM_HOME: &str = "offer.from_home";
 
@@ -79,6 +81,16 @@ pub const OFFER_RULES: &[OfferRule] = &[
                   chord that follows is the goal of that one and not of the chord as it is written.",
         citations: &[Citation { source: KOSTKA_PAYNE_ALMEN_2023, locator: "pp. 404–407" }],
         provenance: "docs/design/listener-state.md, decision 71",
+    },
+    OfferRule {
+        id: PREPARES_APPLIED,
+        summary: "Offers a chord that the key doesn't have, and that goes to an applied dominant, by way of the degree to which that \
+                  one is applied: as its ii, its IV or its augmented sixth chord.",
+        citations: &[
+            Citation { source: KOSTKA_PAYNE_ALMEN_2023, locator: "pp. 289–290, 297" },
+            Citation { source: BURSTEIN_STRAUS_2016, locator: "p. 386" },
+        ],
+        provenance: "docs/design/listener-state.md, decision 72",
     },
     OfferRule {
         id: FROM_HOME,

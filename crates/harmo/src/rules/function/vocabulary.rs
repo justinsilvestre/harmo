@@ -171,6 +171,28 @@ pub fn interpret(key: Key, chord: Chord) -> Vec<Function> {
     readings
 }
 
+/// The readings of the chord by way of a degree of the key, whose triad is heard as a tonic for a while: iiø65/iii, IV/VI or V65/♭VI.
+/// The chord is one of those that `interpret` reads in the degree's own key, applied chords left out. The chords of such a passage
+/// "may include chords other than applied dominants", and "may be labeled in relation to the tonicized key" (Burstein and Straus
+/// 2016, p. 386); "secondary functions other than V, vii°, and vi also occur occasionally" (Kostka, Payne and Almén 2023, p. 297).
+/// The chord says nothing of the degree by itself, so that `interpret` leaves out those that it doesn't read as dominants of the
+/// degree: they hold only where the music is heard to visit it.
+pub fn interpret_within_degrees(key: Key, chord: Chord) -> Vec<Function> {
+    let goals = vocabulary_of(key).0.iter().filter_map(|&(offset, quality, category)| {
+        let mode = match quality {
+            Major => Mode::Major,
+            Minor => Mode::Minor,
+            _ => return None,
+        };
+        (offset != 0 && category != Chromatic).then_some(Key::new(key.tonic + offset, mode))
+    });
+    let reads = |goal: &Key| interpret(*goal, chord).iter().any(|function| function.tonicized.is_none());
+    goals
+        .filter(reads)
+        .map(|goal| Function { key, tonicized: Some(goal), category: Category::Applied })
+        .collect()
+}
+
 /// Reports whether `interpret` reads the chord as a diatonic chord of the key, without collecting its readings.
 pub fn reads_as_diatonic(key: Key, chord: Chord) -> bool {
     let root = chord.root - key.tonic;

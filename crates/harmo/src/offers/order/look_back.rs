@@ -34,6 +34,7 @@ use super::chords;
 use super::closes::scale;
 use super::least_cost::WholeCost;
 use super::led_to::{LedTo, Music, keys_having, keys_leading};
+use super::preparing;
 use super::resolution::essential;
 use super::{KEYS, KeyFits, Moment, SegmentsHeard, compare, groups, key_index, key_name, standings};
 use crate::offers::beat::{BEAT_LEVEL, unit};
@@ -472,6 +473,16 @@ impl LookBacks {
         rank: &impl Fn(usize) -> Option<Arc<Ranked>>,
     ) -> Vec<(Label, Label, AppliedTo)> {
         by_resolution::names(slices, now, &|at| self.ranked[at].get_or_init(|| rank(at)).as_deref())
+    }
+
+    /// The names of the chords heard at the slice `now` that prepare an applied dominant (`preparing`), where `rank` ranks the readings
+    /// at a slice, if any are offered there.
+    pub fn preparing(
+        &self,
+        (slices, now): (&[Slice], usize),
+        rank: &impl Fn(usize) -> Option<Arc<Ranked>>,
+    ) -> Vec<(Label, Label, AppliedTo)> {
+        preparing::names(slices, now, &|at| self.ranked[at].get_or_init(|| rank(at)).as_deref())
     }
 
     /// The arrivals that could be heard at the slice `at`.

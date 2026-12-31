@@ -22,6 +22,7 @@ pub mod cost;
 pub mod least_cost;
 pub mod led_to;
 pub mod look_back;
+pub mod preparing;
 mod resolution;
 pub mod six_fours;
 mod spans;
