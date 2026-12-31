@@ -370,7 +370,8 @@ export interface Standing {
   is_six_four?: boolean;
   /** `order.six_four`: whether that six-four is a pedal one, over a bass that stays from a triad in root position. */
   is_pedal?: boolean;
-  /** `order.six_four`: whether that six-four is on the tonic and delays the dominant that follows over the same bass. */
+  /** `order.six_four`: whether that six-four is on the tonic and delays the dominant that follows over the same bass.
+   * `order.position`: whether the reading's chord makes such a six-four there, so that it comes first over its fifth. */
   is_cadential?: boolean;
   /** `order.six_four`: whether the reading's chord is a triad in first inversion over the fifth degree or the tonic that the
    * notes do not set apart from the six-four over the same bass; if so, it comes as late as a six-four. */
@@ -401,6 +402,8 @@ export interface Standing {
   fifths?: number;
   lowest?: string;
   bass?: string;
+  /** `order.bass`: whether the bass has only moved on from the reading's bass through the notes of its chord, within the bar. */
+  is_arpeggiated?: boolean;
   /** `order.position`: whether the reading's chord is in inversion; if so, it comes later. */
   is_inverted?: boolean;
 }
