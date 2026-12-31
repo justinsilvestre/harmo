@@ -10,7 +10,7 @@
 use super::look_back::Ranked;
 use crate::engine::model::Function;
 use crate::pitch::{Tpc, pitch_class};
-use crate::rules::function::vocabulary::interpret;
+use crate::rules::function::vocabulary::{interpret, interpret_within_degrees};
 use crate::rules::key::sign::is_dominant_of;
 use crate::score::slicing::Slice;
 use crate::theory::chord::{Chord, Quality};
@@ -41,7 +41,8 @@ pub fn names<'a>(
         let chord = heard.chord();
         let Some((at, next)) = goal_ahead((slices, now), chord, rank) else { continue };
         let named = names(slices, at, rank);
-        let goals = next.first_labels().chain(named.iter().map(|(name, _, _)| name));
+        let borrowed = next.borrowed_beside_first();
+        let goals = next.first_labels().chain(borrowed).chain(named.iter().map(|(name, _, _)| name));
         let mut goals =
             goals.filter(|goal| !is_first_in(goal.key) && function_before(chord, goal).is_some()).peekable();
         // The chords between are judged last, as the dearest to rank.
@@ -110,7 +111,12 @@ fn function_before(chord: Chord, goal: &Label) -> Option<Function> {
         let goal_key = function.tonicized.unwrap_or(goal.key);
         goal_key.tonic == goal.root && is_dominant_of(chord, goal_key)
     };
-    interpret(goal.key, chord).into_iter().find(goes_there)
+    let own = interpret(goal.key, chord);
+    let to_borrowed = own
+        .iter()
+        .all(|function| function.tonicized.is_some())
+        .then(|| interpret_within_degrees(goal.key, chord));
+    own.into_iter().chain(to_borrowed.into_iter().flatten()).find(goes_there)
 }
 
 #[cfg(test)]

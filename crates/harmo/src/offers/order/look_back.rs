@@ -39,12 +39,14 @@ use super::chords;
 use super::closes::scale;
 use super::least_cost::WholeCost;
 use super::led_to::{LedTo, Music, Shown, common_chord, keys_having, keys_leading};
+use super::preparing;
 use super::resolution::essential;
 use super::{KEYS, KeyFits, Moment, SegmentsHeard, compare, groups, key_index, key_name, standings};
 use crate::offers::beat::{BEAT_LEVEL, unit};
 use crate::pitch::{Tpc, pitch_class, tpc_name};
 use crate::score::slicing::Slice;
 use crate::theory::chord::{Chord, Quality};
+use crate::theory::key::Key;
 use crate::theory::key::Mode;
 use crate::theory::label::Label;
 use serde::Serialize;
@@ -221,6 +223,19 @@ impl Ranked {
     /// The readings that share the first rank.
     pub(super) fn first_labels(&self) -> impl Iterator<Item = &Label> {
         self.first().map(|reading| &reading.label)
+    }
+
+    /// The readings of a chord ranked first in a minor key as borrowed in the major key on the same tonic, such as ♭VI beside VI.
+    pub(super) fn borrowed_beside_first(&self) -> impl Iterator<Item = &Label> {
+        let is_borrowed = |one: &&Label| {
+            one.key.mode == Mode::Major
+                && self.first_labels().any(|first| {
+                    first.key == Key::new(one.key.tonic, Mode::Minor)
+                        && first.tonicized.is_none()
+                        && (first.chord(), first.bass()) == (one.chord(), one.bass())
+                })
+        };
+        self.readings.iter().map(|reading| &reading.label).filter(is_borrowed)
     }
 
     /// The readings whose chord is as well heard as that of the reading ranked first.
@@ -548,6 +563,17 @@ impl LookBacks {
         let known = |at: usize| self.ranked[at].get().map(Option::as_deref);
         let Self { basses, begins_group, is_over, .. } = self;
         Music { slices, basses, begins_group, is_over: *is_over, rank, known }
+    }
+
+    /// The names of the chords heard at the slice `now` that prepare an applied dominant (`preparing`), where `rank` ranks the readings
+    /// at a slice, if any are offered there.
+    pub fn preparing(
+        &self,
+        (slices, now): (&[Slice], usize),
+        own: Option<&Ranked>,
+        rank: &impl Fn(usize) -> Option<Arc<Ranked>>,
+    ) -> Vec<(Label, Label, AppliedTo)> {
+        preparing::names(slices, now, &self.ranked_beside((now, own), rank))
     }
 
     /// The arrivals that could be heard at the slice `at`.

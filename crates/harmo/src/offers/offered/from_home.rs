@@ -56,7 +56,8 @@ impl HomesHeard {
         }
         let chords: Vec<Label> = line.iter().map(|(_, label)| *label).collect();
         let mut visits = visits(&chords);
-        visits.retain(|visit| visit.shown_by == ShownBy::Return);
+        let within: Vec<Visit> = visits.clone();
+        visits.retain(|visit| visit.shown_by == ShownBy::Return || lies_within_home(&chords, visit, &within));
         HomesHeard { line, visits }
     }
 
@@ -68,12 +69,24 @@ impl HomesHeard {
             let covers = move |visit: &&Visit| (visit.first..=visit.last).contains(&at);
             self.visits.iter().filter(covers).filter_map(move |visit| {
                 let left = self.line[visit.first].0.0;
-                let back = self.line[visit.known_by?].0.0;
+                let back = self.line[visit.known_by.unwrap_or(self.line.len() - 1)].0.0;
                 let beneath = HomeBeneath { home: visit.home, key: visit.key, left, back };
                 Some((visit.read_from_home(&chord)?, chord, beneath))
             })
         })
     }
+}
+
+/// Whether the home key stands right after the visit, or after others that follow it, and right before it, unless the music opens
+/// with it.
+fn lies_within_home(chords: &[Label], visit: &Visit, visits: &[Visit]) -> bool {
+    let is_visited = |at: usize| {
+        visits.iter().any(|other| other.home == visit.home && (other.first..=other.last).contains(&at))
+    };
+    let after = (visit.last + 1..chords.len()).find(|&at| !is_visited(at));
+    let before = (0..visit.first).rev().find(|&at| !is_visited(at));
+    let is_home = |at: usize| chords[at].key == visit.home;
+    after.is_some_and(is_home) && before.is_none_or(is_home)
 }
 
 /// Whether enough has been heard after a slice for its readings to stand as they do once settled.

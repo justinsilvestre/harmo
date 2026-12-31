@@ -36,7 +36,9 @@ pub fn led_to(
     let applied = applied.map(|(name, renamed, goes)| (name, renamed, Question::AppliedTo(goes)));
     let resolved = look_backs.by_resolution(place, own, &rank).into_iter();
     let resolved = resolved.map(|(name, renamed, goes)| (name, renamed, Question::ByResolution(goes)));
-    for (name, renamed, question) in applied.chain(resolved) {
+    let preparing = look_backs.preparing(place, own, &rank).into_iter();
+    let preparing = preparing.map(|(name, renamed, goes)| (name, renamed, Question::Prepares(goes)));
+    for (name, renamed, question) in applied.chain(resolved).chain(preparing) {
         if !named.iter().any(|(other, _, _)| *other == name) {
             named.push((name, renamed, question));
         }

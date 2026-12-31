@@ -317,6 +317,11 @@ A common chord is heard first in the key held and then "subsequently reinterpret
 - **Only where the whole chord sounds** within the beat.
 - **Only the name is new,** as for the chords above.
 
+**A chord that prepares an applied dominant** (decision 72). In G major, F–A–C before V⁶₅/IV is IV⁶/IV, and in E♭ major an Italian sixth before V/ii is It⁶/ii. "Secondary functions other than V, vii°, and vi also occur occasionally" (KPA p. 297), and in the slow movement of Tchaikovsky's Fifth Symphony "we can tell from the context that they are secondary iiø7 chords" (p. 289). An extended tonicization may include "Subdominant harmonies that relate to the goal chord" (B&S p. 386). So the chord is named by way of the degree to which the dominant is applied:
+- **As its ii, its IV or its augmented sixth chord,** where the chord that follows is ranked first as a dominant applied to that degree.
+- **Only where the chord isn't one of the key's own scale,** since such a chord has a plain numeral there.
+- **Only the name is new,** as for the chords above.
+
 ### The reading from home
 
 **When home comes back, the chords of the visit are named from home too** (decision 70). In D major, C♯ major is a dominant of F♯ minor and no chord of D, so once it sounds, no interpretation holds D major any more, and i in F♯ minor can't be heard as iii in D. But an analyst who hears D major return hears that it went on beneath: KPA name such chords iii and ii, each with a ii–V–i of its own (pp. 289–290), and say that a passage that returns to the first key immediately "might more properly be called a tonicization" (p. 256). An extended tonicization is labelled in relation to its goal chord (B&S p. 386).
@@ -877,3 +882,4 @@ Explanations of the readings offered are for learners: they start with the music
     **Known fault:** a German sixth takes over the bass of the seventh chord that it renames. In m. 16 of the first movement of Beethoven's op. 10 no. 2, it is offered over C too, although its bass is the F before and after.
 
     **Tried and left out:** carrying the new name on into what follows, as the reading of a listener who heard the chord so. That also changed the chords beside it. Two blind samples were wrong as often as they were right, and both judges called 11 and 12 of 24 wrong.
+72. **A chord that prepares an applied dominant is named by way of the same degree** ([A chord named by its resolution](#a-chord-named-by-its-resolution)). In the slow movement of Mozart's K. 545, m. 69, F–A–C before V⁶₅/IV in G major is offered as IV⁶/IV.

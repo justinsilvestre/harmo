@@ -57,7 +57,7 @@ pub fn names<'a>(
 
 /// The slices from `at` on over the bass that sounds there, until another is struck on a beat, with the readings at each. Where a suspension, an appoggiatura or a
 /// six-four delays a chord, its bass has come already.
-fn over_same_bass<'a>(
+pub(super) fn over_same_bass<'a>(
     (slices, at): (&[Slice], usize),
     rank: &impl Fn(usize) -> Option<&'a Ranked>,
 ) -> impl Iterator<Item = (usize, &'a Ranked)> {
@@ -79,7 +79,7 @@ fn sounds_whole(slices: &[Slice], now: usize, chord: Chord) -> bool {
 
 /// The slice after `now` in its phrase at which a chord is heard that has a note outside `chord`. A seventh that moves on before the rest
 /// leaves the triad under it.
-fn chord_after<'a>(
+pub(super) fn chord_after<'a>(
     (slices, now): (&[Slice], usize),
     chord: Chord,
     rank: &impl Fn(usize) -> Option<&'a Ranked>,
