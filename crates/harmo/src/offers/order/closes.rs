@@ -2,7 +2,7 @@
 //! it: a dominant that moves to its tonic, both in root position, the tonic arriving where a segment begins.
 
 use crate::offers::beat::BEAT_LEVEL;
-use crate::pitch::pitch_class;
+use crate::pitch::{Tpc, pitch_class};
 use crate::score::slicing::Slice;
 
 /// The steps of a major key's scale above the tonic, and those of a minor key's harmonic scale: the notes that a key
@@ -34,13 +34,19 @@ struct Close {
     at: usize,
     /// The pitch classes of the dominant and its tonic.
     notes: u16,
+    /// Where the tonic arrives without its third, the third degree heard last before it.
+    third_before: Option<Tpc>,
 }
 
 /// The last close heard in `key` among the slices, if any: a slice that sounds three or more notes of the key's V⁷, its
 /// root and the leading tone among them, over its root, then, with nothing outside the two chords between, one that
-/// sounds the tonic triad's root and third and nothing outside it, over its root, at the start of a unit above the
+/// sounds the tonic triad's root and nothing outside it, over its root, at the start of a unit above the
 /// beat, where the music arrives: "a tonic triad preceded by some form of V", "with both the V and I in root position"
 /// (Kostka, Payne and Almén 2023, p. 145).
+///
+/// The tonic may arrive as a bare octave or fifth: pieces tend "to end ... on unisons or octaves", and of the fifth F–C "we
+/// understand F as the root" (Aldwell, Schachter and Cadwallader 2019, p. 27). Such a tonic lacks "major or minor quality" (p. 99),
+/// so the third degree heard last before it tells the mode.
 fn last_close(slices: &[Slice], present: &[u16], key: usize) -> Option<Close> {
     let (tonic, third) = ((key / 2) as u8, if key % 2 == 1 { 3 } else { 4 });
     let dominant = set(tonic, &[7, 11, 2, 5]);
@@ -56,10 +62,15 @@ fn last_close(slices: &[Slice], present: &[u16], key: usize) -> Option<Close> {
             continue;
         }
         let Some(before) = heard else { continue };
-        let is_tonic = notes & !triad == 0 && notes & set(tonic, &[0, third]) == set(tonic, &[0, third]);
+        let arrives = slice.metric_level > BEAT_LEVEL;
+        let has_third = notes & set(tonic, &[third]) != 0;
+        let third_before =
+            (arrives && !has_third).then(|| third_told(&slices[..at], &present[..at], key)).flatten();
+        let is_tonic =
+            notes & !triad == 0 && notes & set(tonic, &[0]) != 0 && (has_third || third_before.is_some());
         if is_tonic {
-            if is_over(&slices[before], 7) && is_over(slice, 0) && slice.metric_level > BEAT_LEVEL {
-                last = Some(Close { at, notes: notes | present[before] });
+            if is_over(&slices[before], 7) && is_over(slice, 0) && arrives {
+                last = Some(Close { at, notes: notes | present[before], third_before });
             }
             heard = None;
         } else if notes & !(dominant | triad) != 0 {
@@ -67,6 +78,17 @@ fn last_close(slices: &[Slice], present: &[u16], key: usize) -> Option<Close> {
         }
     }
     last
+}
+
+/// The third of the key's tonic triad, if it is the last heard among the slices of the two that a major and a minor key have over
+/// the same tonic.
+fn third_told(slices: &[Slice], present: &[u16], key: usize) -> Option<Tpc> {
+    let tonic = (key / 2) as u8;
+    let own = set(tonic, &[if key % 2 == 1 { 3 } else { 4 }]);
+    let at = present.iter().rposition(|notes| notes & set(tonic, &[3, 4]) != 0)?;
+    let is_own = |note: &Tpc| own & 1 << pitch_class(*note) != 0;
+    let is_only = present[at] & set(tonic, &[3, 4]) == own;
+    slices[at].notes.iter().map(|note| note.tpc).find(is_own).filter(|_| is_only)
 }
 
 /// The last close heard in each key among the slices, with the pitch classes of each slice.
@@ -83,6 +105,11 @@ impl<const N: usize> Closes<N> {
             .collect();
         let closes = std::array::from_fn(|key| last_close(slices, &present, key));
         Closes { present, closes }
+    }
+
+    /// The third degree that told the mode of the last close in the key, if its tonic arrived without its third.
+    pub fn third_before(&self, key: usize) -> Option<Tpc> {
+        self.closes[key].and_then(|close| close.third_before)
     }
 
     /// The key the music last closed in, if it has closed.
@@ -175,6 +202,63 @@ mod tests {
         weak[1].metric_level = BEAT_LEVEL;
         assert!(displaced(&Closes::of(&weak), &[0.0; 24])[C_MINOR].is_none());
         assert!(last_close(&weak, &[0b1000_1010_0100, 0b1000_1001], C_MINOR).is_none());
+    }
+
+    const D_MAJOR: usize = 4;
+    const A_MAJOR: usize = 18;
+    const A_MINOR: usize = 19;
+
+    /// The closes heard in the chords given, one to each half bar.
+    fn closes_of(chords: &[&[&str]]) -> Closes<24> {
+        Closes::of(&chords.iter().enumerate().map(|(i, names)| slice(i, names)).collect::<Vec<_>>())
+    }
+
+    fn is_closed(key: usize, chords: &[&[&str]]) -> bool {
+        closes_of(chords).closes[key].is_some()
+    }
+
+    /// Haydn's op. 20 no. 4, iii, mm. 26–28: V in A major goes to A and E alone, after C♯ was heard. Without it nothing would tell the
+    /// mode, and after C it would be A minor.
+    #[test]
+    fn a_tonic_without_its_third_closes_in_the_mode_of_the_third_heard_last() {
+        let (five, bare): (&[&str], &[&str]) = (&["E", "G#", "B"], &["A", "E", "A"]);
+        let (major, minor): (&[&str], &[&str]) = (&["A", "C#", "E"], &["A", "C", "E"]);
+        let closed = |chords: &[&[&str]]| [A_MAJOR, A_MINOR].map(|key| is_closed(key, chords));
+        assert_eq!(closed(&[major, five, bare]), [true, false]);
+        assert_eq!(closed(&[minor, five, bare]), [false, true]);
+        assert_eq!(closed(&[minor, major, five, bare]), [true, false], "the last one tells");
+        assert_eq!(closed(&[major, five, &["A", "A"]]), [true, false], "an octave does as well as a fifth");
+        assert_eq!(closed(&[five, bare]), [false, false], "no third was heard");
+        assert_eq!(closed(&[&["A", "C", "C#"], five, bare]), [false, false], "both were heard at once");
+        let told = |chords: &[&[&str]]| closes_of(chords).third_before(A_MAJOR);
+        assert_eq!(told(&[major, five, bare]), tpc_from_name("C#"));
+        assert_eq!(told(&[major, five, major]), None, "the tonic has its own third");
+        let mut fits = [-20.0; 24];
+        fits[D_MAJOR] = -10.0;
+        let closes = closes_of(&[&["D", "F#", "A"], major, five, bare]);
+        assert_eq!(displaced(&closes, &fits)[A_MAJOR], Some(D_MAJOR));
+    }
+
+    #[test]
+    fn a_tonic_without_its_third_closes_only_where_a_unit_above_the_beat_begins() {
+        let mut slices = [&["A", "C#", "E"][..], &["E", "G#", "B"], &["A", "E", "A"]]
+            .into_iter()
+            .enumerate()
+            .map(|(i, names)| slice(i, names))
+            .collect::<Vec<_>>();
+        assert!(Closes::<24>::of(&slices).closes[A_MAJOR].is_some());
+        slices[2].metric_level = BEAT_LEVEL;
+        assert!(Closes::<24>::of(&slices).closes[A_MAJOR].is_none());
+    }
+
+    #[test]
+    fn a_tonic_without_its_third_closes_only_with_no_note_outside_its_triad() {
+        let (one, five): (&[&str], &[&str]) = (&["A", "C#", "E"], &["E", "G#", "B"]);
+        assert!(is_closed(A_MAJOR, &[one, five, &["A", "E"]]));
+        for foreign in ["B", "D", "F#", "G"] {
+            assert!(!is_closed(A_MAJOR, &[one, five, &["A", "E", foreign]]), "{foreign}");
+        }
+        assert!(!is_closed(A_MAJOR, &[one, five, &["E", "A"]]), "over its fifth it is a six-four");
     }
 
     /// Keys whose signatures differ by one sharp or flat at most are closely related; parallel keys are not.

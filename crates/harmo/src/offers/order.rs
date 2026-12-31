@@ -322,7 +322,7 @@ pub const KEY_FIT: Comparison = Comparison {
               there that belongs to only one of the two keys must belong to the key, and the music must not go straight back: of the \
               two, the key heard first must not be the next whose dominant goes to its tonic in the phrase, with a note that only it has, \
               unless a cadence in another key comes before that. The key begins with the chord before the first that belongs to it alone, \
-              if it has that chord too, or else with that first one; it reaches back past no note that only the key heard first \
+              if it has that chord too, as a chord of its scale or otherwise, or else with that first one; it reaches back past no note that only the key heard first \
               has, and only as far as the same analysis stays in the key after going into it within the phrase, but always over the \
               dominant itself. Where the key heard first is that of its dominant, and the tonic of that key has just been reached in root \
               position from its own dominant, that tonic stays one, and the key begins after it. \
@@ -330,7 +330,13 @@ pub const KEY_FIT: Comparison = Comparison {
               dominant and the tonic, if the last note before the tonic to tell the two modes apart is of that mode too; but a major \
               tonic belongs to the minor key, its third raised, where it ends the group or \
               where the next note to tell the two apart is the minor key's. \
-              The chords are those of the readings \
+              A chord that leads to a \
+              dominant or leading-tone chord and its tonic, both ranked first in their key, can be heard in that key in the same way \
+              where the key has it too, though the music doesn't go on in the key, unless it is the tonic of the key in which it is \
+              heard first. It is the one chord before the first that is ranked first in that key, or any chord between two such places in the phrase. Besides the chords of its scale, a key has the Neapolitan, the augmented sixth chords and those borrowed \
+              from its parallel minor. For these, and for every chord that leads to a dominant so, three limits hold: the two keys \
+              must not be a major key and its parallel minor; the chord must not be applied to the dominant; and it must not be a \
+              six-four. The chords are those of the readings \
               ranked first, and all this is judged as the readings were ranked before going back from any arrival. \
               The key in which a moment was first heard, two bars after it, comes before all these, whatever is heard later, where \
               it had shown itself in the stay around the moment, the music that was first heard in it without a break: its V or V⁷ \
@@ -360,7 +366,9 @@ pub const KEY_FIT: Comparison = Comparison {
                       p. 63 (VII in minor, \"sounding like the V in the key of the relative major\", and the minor v, which \"does not have a \
                       dominant function\"); p. 299 (what convinces the listener of a new key, \
                       among it \"the consistent use of accidentals that distinguish the second key from the first \
-                      key\"); p. 300 (closely related keys); pp. 256–257 (\"only major and minor triads can be \
+                      key\"); p. 300 (closely related keys; a move to the parallel key is \"change of mode, or mode mixture\" and no \
+                      modulation); p. 304 (\"Back up one chord\"); pp. 133–138 (the six-four, \"a much less stable sonority\", and its uses); pp. 357–364, 382 (borrowed \
+                      chords, the Neapolitan and augmented sixth chords); pp. 256–257 (\"only major and minor triads can be \
                       tonicized by secondary dominants\"); p. 273 (\"any chord that can be tonicized by a V(7) can also \
                       be tonicized by a vii°(7)\"); p. 359 (\"either viiø7/ or vii°7/ may be used to tonicize a major triad\"); pp. 357, 381 (the raised third in the tonic triad of a minor key, \"the Picardy third\", \
                       \"the only case in which a chord is 'borrowed' from the major mode for use in minor\")",
@@ -372,10 +380,12 @@ pub const KEY_FIT: Comparison = Comparison {
         },
         Citation {
             source: ALDWELL_SCHACHTER_CADWALLADER_2019,
-            locator: "p. 31 (the tritone's resolution to 1 and 3 \"creates a strong drive toward the tonic triad\"); p. 270 \
+            locator: "p. 27 (composers tend \"to end pieces on unisons or octaves\"; where \"we hear the bare 5th F-C, we understand \
+                      F as the root\"); pp. 99–100 (a triad without its 3rd lacks \"major or minor quality\"); \
+                      p. 31 (the tritone's resolution to 1 and 3 \"creates a strong drive toward the tonic triad\"); p. 270 \
                       (in iii the leading tone lies a fifth above the bass, \"an exceptionally stable interval. This \
                       stability helps to diminish the intense upward drive of 7\"); p. 127 (\"the ear tends to hear the \
-                      repeated chord as an extension of the preceding one\"); p. 248 (\"the continuation makes us reinterpret in retrospect\"); p. 249 (the chord to reinterpret is likely \"the chord just before the first dominant in the new key\"); p. 584 (a major key and its parallel minor \"share the same dominant\"); p. 251 (\"Most modulations and many of the more extensive \
+                      repeated chord as an extension of the preceding one\"); p. 248 (\"the continuation makes us reinterpret in retrospect\"); p. 249 (the chord to reinterpret is likely \"the chord just before the first dominant in the new key\"); p. 584 (a major key and its parallel minor \"share the same dominant\"); p. 488 (iv–V6–i in G minor in Bach's chorale 201, m. 2, though the music goes on in E-flat major); p. 251 (\"Most modulations and many of the more extensive \
                       tonicizations confirm the new tonic by means of an authentic cadence\"); p. 252 (the return from the key of the \
                       dominant, by restoring the fourth degree); pp. 184, 376 (accented notes that move on by step)",
         },
@@ -418,6 +428,14 @@ pub const KEY_FIT: Comparison = Comparison {
             pages: "pp. 145, 299–300",
         },
         Principle {
+            about: "bare_close",
+            text: "A bare octave or fifth can stand for the tonic at the end of a phrase: it is the most stable of sounds, and \
+                   listeners take the lower note of a fifth for the root. Only its third would say whether it is major or \
+                   minor, so its mode has to be heard from what came before.",
+            citation: 4,
+            pages: "pp. 27, 99–100",
+        },
+        Principle {
             about: "cadence",
             text: "Most modulations, and many of the longer tonicizations, confirm their tonic with an authentic cadence. Once it is \
                    heard, listeners can understand the chords that led to it in its key too, whichever of the two they take it for.",
@@ -431,6 +449,13 @@ pub const KEY_FIT: Comparison = Comparison {
                    only borrowed.",
             citation: 4,
             pages: "pp. 248–249, 252",
+        },
+        Principle {
+            about: "leading",
+            text: "Where a dominant and its tonic are heard in a key, listeners can understand a chord that leads there in that key \
+                   too, if it belongs to that key as well as to the one before.",
+            citation: 4,
+            pages: "pp. 248–249",
         },
         Principle {
             about: "mode",
@@ -478,7 +503,16 @@ pub const KEY_FIT: Comparison = Comparison {
                  comes back first, and applied diminished sevenths left out of the signs of minor: of the frames of `tune` where \
                  the raised third put the parallel minor before the experts' major, 281 left of 481; the chords that lead to \
                  a cadence, against main d4c9bad6: an acceptable whole reading expected first at 80.03% against 79.77%, the \
-                 readings offered the same at every moment, no order figure worse in any set or collection",
+                 readings offered the same at every moment, no order figure worse in any set or collection; a close on a tonic without its third, against main 2c8993cc: an \
+                 acceptable whole reading expected first at 80.31% against 80.28%, no figure worse in any set or collection; \
+                 in a blind sample of 40 places, two judges each, the reading put first was more apt than the one displaced at \
+                 27, less apt at 8 and alike at 5; \
+                 the chords before a \
+                dominant and its tonic heard in their key, and chords outside the scale where the key begins one chord back, against main 2c8993cc: \
+                an acceptable whole reading expected first at 80.31% against 80.28%, within chance, and among the first two at \
+                87.60% against 87.58%; no collection worse; in a first blind sample of 40 places, two judges each, the reading \
+                put first was preferred at 23 and the one displaced at 13, which missed the bar set beforehand, and in a second, \
+                after the limits it suggested, at 30 against 8",
 };
 
 /// Notes outside the chord that behave as nonchord tones: weak, or moving on by step.
@@ -529,28 +563,57 @@ pub const COMPLETE: Comparison = Comparison {
               class sounds, unless order.chord_tones finds that it only decorates the chord, and also where \
               order.chord_tones finds that a note outside the chord stands for it, moving on to it by step, if that is \
               the only such note. Where two or more notes stand for members, as in a cadential six-four, those members \
-              count as missing.",
-    citations: &[Citation {
-        source: KOSTKA_PAYNE_ALMEN_2023,
-        locator: "p. 82 (\"all members of the triad are usually present\"; in three parts \"complete triads are \
-                  commonly used; however, the 5th of the triad is often omitted\"); p. 121 (\"inverted triads are \
-                  usually complete in three-part writing\"); pp. 195–196 (a suspension \"holds on to, or suspends, a \
-                  chord tone\", which \"should not be present anywhere in the texture\" meanwhile); p. 135 (\"much \
-                  debate\" over what symbols to use for the cadential six-four, I⁶₄ or V⁶₄–⁵₃)",
-    }],
-    principles: &[Principle {
-        about: "complete",
-        text: "A chord is usually heard with all its notes present, so each note of its chord that is \
-               not heard speaks against a reading. A single chord note that is only \
-               delayed, by a note that moves on to it by step, counts as present.",
-        citation: 0,
-        pages: "pp. 82, 121, 195–196",
-    }],
+              count as missing. The fifth of a major or minor triad or a dominant seventh chord doesn't count as missing, \
+              on the beat or around it, where the root, the tonic or fifth degree of the key or of the key the chord is applied to, \
+              is the lowest note as the beat begins, the fifth doesn't sound in the beat, and the minor or major sixth above \
+              the root comes in after the beat has begun. The sixth is told by its sound, so a raised fifth \
+              is one too, and it still counts as a note outside the chord.",
+    citations: &[
+        Citation {
+            source: KOSTKA_PAYNE_ALMEN_2023,
+            locator: "p. 82 (\"all members of the triad are usually present\"; in three parts \"complete triads are \
+                      commonly used; however, the 5th of the triad is often omitted\"); p. 121 (\"inverted triads are \
+                      usually complete in three-part writing\"); pp. 195–196 (a suspension \"holds on to, or suspends, a \
+                      chord tone\", which \"should not be present anywhere in the texture\" meanwhile); p. 135 (\"much \
+                      debate\" over what symbols to use for the cadential six-four, I⁶₄ or V⁶₄–⁵₃)",
+        },
+        Citation {
+            source: ALDWELL_SCHACHTER_CADWALLADER_2019,
+            locator: "pp. 334–336 (6/3 chords \"can embellish or substitute for\" 5/3 chords \"on any degree of the scale\", \
+                      \"most significant in connection with the tonic and dominant degrees\", whose \"harmonic force can be \
+                      felt even when they do not support a 5/3 chord\"; over the tonic \"the 6th above the bass decorates the \
+                      5th\" or \"substitutes for the 5th\", p. 334; over the dominant a passing sixth makes \"not a iii⁶ but, \
+                      rather, part of an expanded dominant\", p. 335). They tell it of triads and ask for no moment at which the \
+                      sixth comes in: in Brahms's op. 15 it is there from the start. That it comes in after the beat has begun, \
+                      that the dominant may have its seventh, that an applied chord counts alike and that the absent fifth then \
+                      counts for nothing are our inferences",
+        },
+    ],
+    principles: &[
+        Principle {
+            about: "complete",
+            text: "A chord is usually heard with all its notes present, so each note of its chord that is \
+                   not heard speaks against a reading. A single chord note that is only \
+                   delayed, by a note that moves on to it by step, counts as present.",
+            citation: 0,
+            pages: "pp. 82, 121, 195–196",
+        },
+        Principle {
+            about: "in_place_of_fifth",
+            text: "The tonic and the dominant are such strong degrees that their chords can be heard over them even without the \
+                   fifth. A sixth above the bass can decorate the fifth or take its place.",
+            citation: 1,
+            pages: "pp. 334–336",
+        },
+    ],
     provenance: "measured by the expected order figures against order.chord_tones and order.key_fit on tune, 975 \
                  pieces: an acceptable whole reading first at 69.4% of the music against 66.1%, among the first two \
                  at 79.5% against 78.4%, the chord alone first at 78.5% against 75.4%, and 0.76 doubtful readings \
                  before the first acceptable one a moment against 0.83; every expected figure better or unchanged in \
-                 every set and collection, and the readings offered the same at every moment",
+                 every set and collection, and the readings offered the same at every moment; the sixth in place of the \
+                 fifth, against main 2c8993cc: an acceptable whole reading first at 80.31% against 80.28%, among the first \
+                 two at 87.61% against 87.58%, the chord alone first at 87.74% against 87.72%; in a blind sample of 40 places, \
+                 two judges each, the reading put first was more apt than the one displaced at 33, less apt at 5 and split at 2",
 };
 
 /// A chord in a stable position rather than a six-four outside its recognised uses, or rather than a six-three over the
@@ -894,6 +957,11 @@ pub struct Standing {
     /// (`CHORD_TONES`). They count as outside it, but cost less than other notes (`LEAST_COST`).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub ornamental: Vec<String>,
+    /// The sixth that comes in later in the beat in place of the chord's fifth, which does not sound, over the tonic or the
+    /// dominant (`later_sixth`; `CHORD_TONES`, `COMPLETE`). It still counts as outside the chord, but the fifth does not count
+    /// as missing.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub in_place_of_fifth: Option<StandIn>,
     /// The members of the reading's chord that no note of the beat sounds (`COMPLETE`), in the chord's order: root,
     /// third, fifth, seventh; one that sounds without counting as a member is in `apparent` or `decorating`. Empty
     /// where every member sounds.
@@ -927,6 +995,9 @@ pub struct Standing {
     /// (`closes::displaced`; `KEY_FIT`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub displaces: Option<String>,
+    /// Where the tonic of that close arrived without its third, the third degree heard last before it, which tells the mode.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub third_before: Option<String>,
     /// The closely related key just before which the reading's key comes, since the music is resolving into the reading's key
     /// (`resolution::resolving`; `KEY_FIT`).
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -982,7 +1053,8 @@ impl Standing {
 
     /// How many members of the reading's chord count as missing from the notes of the beat (`COMPLETE`).
     fn missing_members(&self) -> usize {
-        self.missing.len() - self.stands_for.len() + self.not_counted()
+        self.missing.len() - self.stands_for.len() - usize::from(self.in_place_of_fifth.is_some())
+            + self.not_counted()
     }
 
     /// How many notes count as outside the reading's chord, and whether it comes later among readings that hear as many,
@@ -1049,6 +1121,8 @@ pub struct BeatNotes {
     /// The pairs of pitch classes that sound in the beat only one after the other, a line stepping from the first to
     /// the second (`successions`).
     successions: Vec<(u8, u8)>,
+    /// Those of `notes` that do not sound as the beat begins.
+    later: Vec<Tpc>,
     /// The notes sounding just before the beat; none at the opening.
     before: Vec<Tpc>,
 }
@@ -1111,6 +1185,8 @@ impl BeatNotes {
         let steps = notes.iter().flat_map(|&note| steps_on(slices, beat, note)).collect();
         let successions = successions(&slices[..end], onset);
         let primary = lowest.map(|note| primary_basses(slices, beat, note)).unwrap_or_default();
+        let at_onset = pitch_classes(&sounding(&slices[onset..=onset]));
+        let later = notes.iter().copied().filter(|&note| at_onset & 1 << pitch_class(note) == 0).collect();
         let lowest = lowest.map(|note| note.tpc);
         let staying = staying_bass(slices, beat);
         let before = if beat.is_held_into { Some(onset) } else { onset.checked_sub(1) };
@@ -1132,6 +1208,7 @@ impl BeatNotes {
             unconvincing,
             onward,
             successions,
+            later,
             before,
         }
     }
@@ -1163,6 +1240,7 @@ impl BeatNotes {
             unconvincing: vec![],
             onward: vec![],
             successions: vec![],
+            later: vec![],
             before: vec![],
         }
     }
@@ -1777,6 +1855,9 @@ pub struct KeyFits {
     /// For each key, the closely related key just before which it comes, since the music last closed in it
     /// (`closes::displaced`).
     closed: [Option<usize>; KEYS],
+    /// For each such key, the third degree that told the mode of the close, where its tonic arrived without its third
+    /// (`closes::Closes::third_before`).
+    third_before: [Option<Tpc>; KEYS],
     /// For each key, the closely related key just before which it comes, since the music is resolving into it
     /// (`resolution::resolving`).
     resolving: [Option<usize>; KEYS],
@@ -1820,6 +1901,8 @@ impl KeyFits {
         let closes = closes::Closes::of(&slices[..=now]);
         keys.closed_in = closes.last();
         keys.closed = closes::displaced(&closes, &keys.fits);
+        keys.third_before =
+            std::array::from_fn(|key| closes.third_before(key).filter(|_| keys.closed[key].is_some()));
         let is_before = |a: usize, b: usize| keys.compare(a, b).is_lt();
         keys.resolving = resolution::resolving(slices, (now, end), chords, is_before);
         keys
@@ -1836,6 +1919,7 @@ impl KeyFits {
             main: (0..KEYS).max_by(|&a, &b| opening(a).total_cmp(&opening(b))).expect("some keys"),
             closed_in: None,
             closed: [None; KEYS],
+            third_before: [None; KEYS],
             resolving: [None; KEYS],
             leading: vec![],
             kept: None,
@@ -2041,6 +2125,7 @@ pub fn key_fit(keys: &KeyFits, label: &Label) -> Standing {
         fit: Some(keys.fits[key]),
         key_rank: Some(keys.rank(key)),
         displaces: keys.closed[key].map(name),
+        third_before: keys.third_before[key].map(crate::pitch::tpc_name),
         resolves_before: keys.resolving[key].map(name),
         leads_to: keys.cadence_ahead(label),
         kept_by: keys.kept_by(label),
@@ -2172,6 +2257,30 @@ fn substituted_sixth(notes: &BeatNotes, label: &Label) -> Option<StandIn> {
     })
 }
 
+/// The sixth above the tonic or the dominant in the bass, of the key or of the key a chord is applied to, that comes in later in the
+/// beat, where the fifth of the triad or dominant seventh chord over that bass does not sound. Such a sixth decorates the fifth or
+/// substitutes for it (Aldwell, Schachter and Cadwallader 2019, pp. 334–336), so the fifth's absence then says nothing against
+/// the chord. That the sixth has to come in after the beat has begun is our inference: the bass has then been heard first as a root.
+fn later_sixth(notes: &BeatNotes, label: &Label) -> Option<StandIn> {
+    let is_kind = matches!(label.quality, Quality::Major | Quality::Minor | Quality::DominantSeventh);
+    let root = pitch_class(label.root);
+    let degree = (root + 12 - pitch_class(label.tonicized.unwrap_or(label.key).tonic)) % 12;
+    let is_over_root =
+        pitch_class(label.bass()) == root && notes.lowest.is_some_and(|lowest| pitch_class(lowest) == root);
+    let fifth = label.chord().members().nth(2)?;
+    let sounds = notes.notes.iter().any(|&note| pitch_class(note) == pitch_class(fifth));
+    if !is_kind || !matches!(degree, 0 | 7) || !is_over_root || sounds {
+        return None;
+    }
+    let is_sixth = |note: &&Tpc| matches!((pitch_class(**note) + 12 - pitch_class(fifth)) % 12, 1 | 2);
+    let sixth = notes.later.iter().find(is_sixth)?;
+    Some(StandIn {
+        note: crate::pitch::tpc_name(*sixth),
+        member: crate::pitch::tpc_name(fifth),
+        is_sixth: false,
+    })
+}
+
 /// Finds which notes of the beat the reading hears outside its chord: the finding and the quantity by which
 /// `CHORD_TONES` decides, from the same code.
 pub fn chord_tones(notes: &BeatNotes, label: &Label) -> Standing {
@@ -2199,6 +2308,7 @@ pub fn chord_tones(notes: &BeatNotes, label: &Label) -> Standing {
         is_incomplete,
         unresolved: unresolved.map(crate::pitch::tpc_name).into_iter().collect(),
         ornamental: ornamental(notes, &members, &stands_for),
+        in_place_of_fifth: later_sixth(notes, label),
         stands_for,
         ..Standing::default()
     }
@@ -2245,6 +2355,8 @@ pub fn complete(notes: &BeatNotes, label: &Label) -> Standing {
         crate::pitch::tpc_from_name(member).is_some_and(|member| !sounding.contains(&pitch_class(member)))
     };
     stands_for.retain(|stand_in| is_silent(&stand_in.member));
+    let in_place_of_fifth = later_sixth(notes, label)
+        .filter(|sixth| !stands_for.iter().any(|stand_in| stand_in.member == sixth.member));
     Standing {
         comparison: COMPLETE.id,
         kind: "complete",
@@ -2252,6 +2364,7 @@ pub fn complete(notes: &BeatNotes, label: &Label) -> Standing {
         decorating: apparent.seventh.map(crate::pitch::tpc_name).into_iter().collect(),
         is_apart: apparent.is_apart,
         missing: missing.map(crate::pitch::tpc_name).collect(),
+        in_place_of_fifth,
         stands_for,
         ..Standing::default()
     }
@@ -2838,6 +2951,7 @@ mod tests {
             unconvincing: vec![],
             onward: vec![],
             successions: vec![],
+            later: vec![],
             before: vec![],
         };
         assert_eq!(prefers(&bass(&silent, &one), &bass(&silent, &six)), std::cmp::Ordering::Equal);
@@ -3325,6 +3439,110 @@ mod tests {
         assert_eq!(against(&held, "B", Quality::Diminished), (false, true));
         assert_eq!(against(&held, "E", Quality::DominantSeventh), (true, false));
         assert_eq!(against(&moving(&["E G C C", "C D F B"]), "G", Quality::DominantSeventh), (true, false));
+    }
+
+    /// The sixth that stands in place of the fifth of a chord over F, in a key and perhaps applied to another, where the slices given
+    /// make up one beat; and how many members count as missing.
+    fn over_f(
+        chords: &[&str],
+        quality: Quality,
+        (key, applied): (&str, Option<&str>),
+    ) -> (Option<StandIn>, usize) {
+        let major = |name: &str| Key::new(tpc(name), Mode::Major);
+        let label = Label::new(major(key), applied.map(major), Chord::new(tpc("F"), quality), tpc("F"));
+        let notes = BeatNotes::in_window(&moving(chords), from_start(chords.len(), 2));
+        let (tones, whole) = (chord_tones(&notes, &label), complete(&notes, &label));
+        assert_eq!(tones.in_place_of_fifth, whole.in_place_of_fifth);
+        (whole.in_place_of_fifth.clone(), whole.missing_members())
+    }
+
+    /// Bach's chorale 59, m. 8, beat 4, without its E♭: over F and A, D comes in later. In V in B♭ it comes in place of the fifth, C,
+    /// which does not count as missing, though it does not sound. The D still counts as outside the chord.
+    #[test]
+    fn a_sixth_that_comes_in_later_over_the_dominant_stands_in_place_of_the_fifth() {
+        assert_eq!(over_f(&["F A F", "F A D"], Quality::Major, ("Bb", None)), (Some(stand_in("D", "C")), 0));
+        let label = Label::new(
+            Key::new(tpc("Bb"), Mode::Major),
+            None,
+            Chord::new(tpc("F"), Quality::Major),
+            tpc("F"),
+        );
+        let notes = BeatNotes::in_window(&moving(&["F A F", "F A D"]), from_start(2, 2));
+        assert_eq!(chord_tones(&notes, &label).outside_chord().0, 1);
+        assert_eq!(complete(&notes, &label).missing, ["C"]);
+    }
+
+    /// Bach's chorale 59, m. 8, beat 4: F, A and E♭, then F, A and D. With the third and the seventh of V⁷ over its root, the D is the
+    /// substituted sixth of a dominant seventh chord, wherever in the beat it comes in: it isn't counted outside the chord either, and the
+    /// fifth that it replaces is discounted once.
+    #[test]
+    fn a_later_sixth_in_a_dominant_seventh_chord_is_its_substituted_sixth() {
+        let b_flat = Key::new(tpc("Bb"), Mode::Major);
+        let label = Label::new(b_flat, None, Chord::new(tpc("F"), Quality::DominantSeventh), tpc("F"));
+        for chords in [["F A Eb F", "F A D F"], ["F A D F", "F A Eb F"]] {
+            let notes = BeatNotes::in_window(&moving(&chords), from_start(2, 2));
+            let whole = complete(&notes, &label);
+            assert_eq!(whole.stands_for, [StandIn { is_sixth: true, ..stand_in("D", "C") }]);
+            assert_eq!(whole.in_place_of_fifth, None);
+            assert_eq!((chord_tones(&notes, &label).outside_chord().0, whole.missing_members()), (0, 0));
+        }
+    }
+
+    /// It does so in a triad too, on the tonic as on the dominant, and the sixth may be minor.
+    #[test]
+    fn a_later_sixth_stands_in_place_of_the_fifth_of_a_triad() {
+        let major = over_f(&["F A F", "F A D"], Quality::Major, ("F", None));
+        assert_eq!(major, (Some(stand_in("D", "C")), 0));
+        let minor = over_f(&["F Ab F", "F Ab Db"], Quality::Minor, ("F", None));
+        assert_eq!(minor, (Some(stand_in("Db", "C")), 0));
+    }
+
+    /// Over another degree than the first and fifth the fifth is missing, unless the chord is applied to a key of which the degree is one
+    /// of the two.
+    #[test]
+    fn a_later_sixth_stands_in_place_of_the_fifth_only_over_the_tonic_and_the_dominant() {
+        let in_key = |key| over_f(&["F A F", "F A D"], Quality::Major, key);
+        assert_eq!(in_key(("Eb", None)), (None, 1));
+        assert_eq!(in_key(("Eb", Some("Bb"))), (Some(stand_in("D", "C")), 0));
+    }
+
+    /// A sixth that sounds as the beat begins may be a member of the chord on that bass, such as iii⁶, so the fifth is missing.
+    #[test]
+    fn a_sixth_there_from_the_start_of_the_beat_does_not_stand_in_place_of_the_fifth() {
+        let found = over_f(&["F A D", "F A F"], Quality::Major, ("Bb", None));
+        assert_eq!(found, (None, 1));
+    }
+
+    /// Where the fifth sounds too, nothing stands in its place, and nothing is missing.
+    #[test]
+    fn nothing_stands_in_place_of_a_fifth_that_sounds() {
+        let found = over_f(&["F A Eb F", "F A D F", "F A C F"], Quality::DominantSeventh, ("Bb", None));
+        assert_eq!(found, (None, 0));
+    }
+
+    /// The fourth above the bass doesn't stand in place of the fifth.
+    #[test]
+    fn only_a_sixth_stands_in_place_of_the_fifth() {
+        let found = over_f(&["F A Eb F", "F A Bb F"], Quality::DominantSeventh, ("Bb", None));
+        assert_eq!(found, (None, 1));
+    }
+
+    /// Over A, the third of the chord, D is no sixth above the bass, whether the reading has A in its bass or F.
+    #[test]
+    fn a_later_sixth_stands_in_place_of_the_fifth_only_over_the_root() {
+        let b_flat = Key::new(tpc("Bb"), Mode::Major);
+        let notes = BeatNotes::in_window(&moving(&["A F Eb F", "A F D F"]), from_start(2, 2));
+        for bass in ["A", "F"] {
+            let label = Label::new(b_flat, None, Chord::new(tpc("F"), Quality::DominantSeventh), tpc(bass));
+            assert_eq!(complete(&notes, &label).in_place_of_fifth, None, "{bass} in the bass");
+        }
+    }
+
+    /// Only a major or minor triad or a dominant seventh chord is heard so without its fifth: a major seventh chord is not.
+    #[test]
+    fn a_later_sixth_does_not_stand_in_place_of_the_fifth_of_another_seventh_chord() {
+        let found = over_f(&["F A E F", "F A D F"], Quality::MajorSeventh, ("F", None));
+        assert_eq!(found, (None, 1));
     }
 
     /// How a chord, its root, quality and bass, stands on the essential notes of the first `end` of the slices given.
