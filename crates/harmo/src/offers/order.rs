@@ -792,7 +792,9 @@ pub const BASS: Comparison = Comparison {
               octaves, whose lowest note may be a melody note with no bass under it, it tells no readings apart. It \
               comes before the preference against six-fours, which weighs a position the bass has decided. Where \
               the fifth of a chord is lowest and the bass has gone on to it from a lower note on a stronger beat of the \
-              bar, the chord taking in every bass since, that note counts as the bass of the beat too.",
+              bar, the chord taking in every bass since, that note counts as the bass of the beat too. Where the lowest \
+              note lies a fifth or more above such a note, it belongs to the voices that fill in a broken chord, and only that \
+              note counts as the bass of a chord offered over it, also where one line sounds alone.",
     citations: &[
         Citation {
             source: KOSTKA_PAYNE_ALMEN_2023,
@@ -800,27 +802,44 @@ pub const BASS: Comparison = Comparison {
                       bass\"); p. 134 (\"your analysis of the 'real' bass note will depend on the context, taking into \
                       account such factors as metric placement, duration, and register\"); p. 115 (in a bass \
                       arpeggiation, the note at the start of the bar is \"the primary bass note\"; the other notes of \
-                      a fast figure \"are not part of the bass line\"); p. 134 (six-fours \"may come about through a bass \
+                      a fast figure, \"inner voices that are simply filling in the chords\", \"are not part of the bass \
+                      line\" and don't create inversions); p. 134 (six-fours \"may come about through a bass \
                       arpeggiation involving a root position triad\")",
         },
         Citation {
             source: TEMPERLEY_2001,
             locator: "p. 47 (Lerdahl and Jackendoff's metrical preference rule: \"prefer a metrically stable bass\")",
         },
+        Citation {
+            source: ALDWELL_SCHACHTER_CADWALLADER_2019,
+            locator: "p. 75 (\"large leaps (5ths, 6ths, and octaves) establish a new point of departure for the line in a \
+                      different register\")",
+        },
     ],
-    principles: &[Principle {
-        about: "bass",
-        text: "Listeners hear the note sounding lowest at the start of the beat, where the beat is strong, as the \
-               bass, so another bass speaks against a reading.",
-        citation: 0,
-        pages: "pp. 115, 134",
-    }],
+    principles: &[
+        Principle {
+            about: "bass",
+            text: "Listeners hear the note sounding lowest at the start of the beat, where the beat is strong, as the \
+                   bass, so another bass speaks against a reading.",
+            citation: 0,
+            pages: "pp. 115, 134",
+        },
+        Principle {
+            about: "beneath",
+            text: "Where a chord is broken up, the bass is the low note with which it begins. The higher notes that follow only fill \
+                   in the chord, so it does not change its position when one of them is the lowest for a while.",
+            citation: 0,
+            pages: "p. 115",
+        },
+    ],
     provenance: "measured by the expected order figures against order.chord_tones, order.key_fit, order.complete \
                  and the preference then in place of order.near_tonic, for a root close to that of the chord before, on tune, 975 pieces: an acceptable whole reading first at 70.8% of the music \
                  against 70.3%, among the first two at 79.9% against 79.8%, the chord alone first at 79.9% against \
                  79.5%, and 0.729 doubtful readings before the first acceptable one a moment against 0.737; every \
                  expected figure better or unchanged in every set and collection, and the readings offered the same \
-                 at every moment",
+                 at every moment; the low note beneath a broken chord, against joined-changes 1b9a2dd8: an acceptable \
+                 whole reading first at 80.72% against 80.63%, the chord alone first at 87.93% against 87.88%, no \
+                 collection worse",
 };
 
 /// A chord in root position rather than one in inversion.
@@ -1031,6 +1050,10 @@ pub struct Standing {
     /// The note sounding lowest at the onset of the moment's beat (`BASS`); none where no note sounds there.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub lowest: Option<String>,
+    /// The note of an earlier, stronger beat of the bar that goes on as the bass of the reading's chord beneath the moment, though a
+    /// higher note is the lowest now (`going_on_beneath`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub beneath: Option<String>,
     /// The reading's bass (`BASS`).
     /// The tonic that stays in the bass as a pedal point under the reading's chord (`BeatNotes::pedal_under`).
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -1098,6 +1121,9 @@ pub struct BeatNotes {
     /// The notes sounding lowest at the onsets of stronger beats of the bar before this one, and below its own lowest
     /// (`primary_basses`).
     primary: Vec<PrimaryBass>,
+    /// Where the lowest note at the onset lies in another register than the bass of a stronger beat of the bar, that note, and those
+    /// basses (`far_basses`).
+    far: Option<(Tpc, Vec<PrimaryBass>)>,
     /// The note that stays in the bass from before the beat to its end, held or struck again (`staying_bass`).
     staying: Option<Tpc>,
     /// Those of `notes` that sound in the beat only as passing or neighbour notes (`is_ornament`).
@@ -1185,6 +1211,10 @@ impl BeatNotes {
         let steps = notes.iter().flat_map(|&note| steps_on(slices, beat, note)).collect();
         let successions = successions(&slices[..end], onset);
         let primary = lowest.map(|note| primary_basses(slices, beat, note)).unwrap_or_default();
+        let far = slices[onset].bass().and_then(|lowest| {
+            let far = far_basses(slices, beat, lowest);
+            (!far.is_empty()).then_some((lowest.tpc, far))
+        });
         let at_onset = pitch_classes(&sounding(&slices[onset..=onset]));
         let later = notes.iter().copied().filter(|&note| at_onset & 1 << pitch_class(note) == 0).collect();
         let lowest = lowest.map(|note| note.tpc);
@@ -1198,6 +1228,7 @@ impl BeatNotes {
             is_broken: false,
             lowest,
             primary,
+            far,
             staying,
             ornaments,
             essential,
@@ -1230,6 +1261,7 @@ impl BeatNotes {
             is_broken: false,
             lowest,
             primary: vec![],
+            far: None,
             staying: None,
             ornaments: vec![],
             essential: vec![],
@@ -2483,26 +2515,54 @@ struct PrimaryBass {
     basses: u16,
 }
 
+impl PrimaryBass {
+    /// Whether the chord takes in this note and every bass that follows it.
+    fn is_of(&self, chord: Chord) -> bool {
+        self.basses & !chord.members().fold(0u16, |set, member| set | 1 << pitch_class(member)) == 0
+    }
+}
+
 /// The notes from which the bass may have been arpeggiated up to `lowest`, the lowest note at the onset of `beat`. In a bar
 /// whose bass moves through the notes of one chord, the note on its strong beat is "the primary bass note in the measure"
 /// (Kostka, Payne and Almén 2023, p. 115), and six-fours "may come about through a bass arpeggiation involving a root position
 /// triad" (p. 134). So the note comes earlier in the bar, on a stronger beat, and lies lower.
 fn primary_basses(slices: &[Slice], beat: Unit, lowest: &SliceNote) -> Vec<PrimaryBass> {
+    let stronger = basses_before(slices, beat, lowest);
+    stronger.filter(|(slice, _)| !slice.is_single_line()).map(|(_, primary)| primary).collect()
+}
+
+/// The bass notes of stronger beats of the bar so far from which `lowest`, the lowest note at the onset of `beat`, lies a fifth or more
+/// up. A leap so large sets off "in a different register" (Aldwell, Schachter and Cadwallader 2019, p. 75): the note belongs to the
+/// voices above, and the bass goes on beneath it.
+fn far_basses(slices: &[Slice], beat: Unit, lowest: &SliceNote) -> Vec<PrimaryBass> {
+    let is_far = |slice: &Slice| slice.bass().is_some_and(|bass| lowest.midi - bass.midi >= FIFTH);
+    let stronger = basses_before(slices, beat, lowest);
+    stronger.filter(|(slice, _)| is_far(slice)).map(|(_, primary)| primary).collect()
+}
+
+/// A perfect fifth, in semitones.
+const FIFTH: i32 = 7;
+
+/// The slices on stronger beats earlier in the bar than `beat` whose lowest note lies below `lowest`, from the last back, each with that
+/// note.
+fn basses_before<'s>(
+    slices: &'s [Slice],
+    beat: Unit,
+    lowest: &SliceNote,
+) -> impl Iterator<Item = (&'s Slice, PrimaryBass)> {
+    let (measure, midi) = (slices[beat.onset].measure, lowest.midi);
     let mut basses = 1u16 << pitch_class(lowest.tpc);
-    let mut found = Vec::new();
-    for slice in
-        slices[..beat.onset].iter().rev().take_while(|slice| slice.measure == slices[beat.onset].measure)
-    {
-        if slice.metric_level < BEAT_LEVEL {
-            continue;
-        }
-        let Some(bass) = slice.bass() else { break };
+    let beats = slices[..beat.onset]
+        .iter()
+        .rev()
+        .take_while(move |slice| slice.measure == measure)
+        .filter(|slice| slice.metric_level >= BEAT_LEVEL);
+    let heard = beats.map_while(|slice| Some((slice, slice.bass()?)));
+    heard.filter_map(move |(slice, bass)| {
         basses |= 1 << pitch_class(bass.tpc);
-        if slice.metric_level > beat.level && bass.midi < lowest.midi && !slice.is_single_line() {
-            found.push(PrimaryBass { note: bass.tpc, basses });
-        }
-    }
-    found
+        let is_before = slice.metric_level > beat.level && bass.midi < midi;
+        is_before.then_some((slice, PrimaryBass { note: bass.tpc, basses }))
+    })
 }
 
 /// Whether the bass has only gone on through the notes of the reading's chord from the reading's own bass to its fifth
@@ -2510,11 +2570,28 @@ fn primary_basses(slices: &[Slice], beat: Unit, lowest: &SliceNote) -> Vec<Prima
 fn is_arpeggiated(notes: &BeatNotes, label: &Label) -> bool {
     let members: Vec<u8> = label.chord().members().map(pitch_class).collect();
     let is_over_fifth = notes.lowest.map(pitch_class) == members.get(2).copied();
-    let chord = members.iter().fold(0u16, |set, member| set | 1 << member);
     let begins = |primary: &PrimaryBass| {
-        pitch_class(primary.note) == pitch_class(label.bass()) && primary.basses & !chord == 0
+        pitch_class(primary.note) == pitch_class(label.bass()) && primary.is_of(label.chord())
     };
     is_over_fifth && notes.primary.iter().any(begins)
+}
+
+/// The bass that goes on beneath the moment, where the reading's chord has taken in every bass since it was heard, and the lowest note
+/// now lies in a register of its own above it (`far_basses`). In a chord that is broken up so, only the note that begins is "the real
+/// bass"; the others are "inner voices that are simply filling in the chords", and don't create inversions (Kostka, Payne and
+/// Almén 2023, p. 115). It tells the positions of one chord apart, so it is the bass of the reading or of another of `labels`, the
+/// readings compared, that names the same chord in the same key; of several, the reading's own, or else the last heard.
+fn going_on_beneath(notes: &BeatNotes, label: &Label, labels: &[Label]) -> Option<Tpc> {
+    let (lowest, far) = notes.far.as_ref()?;
+    let is_over =
+        |label: &Label, primary: &PrimaryBass| pitch_class(primary.note) == pitch_class(label.bass());
+    let is_same = |other: &&Label| Label { inversion: label.inversion, ..**other } == *label;
+    let begins = |primary: &&PrimaryBass| {
+        pitch_class(primary.note) != pitch_class(*lowest) && primary.is_of(label.chord())
+    };
+    let own = far.iter().filter(begins).find(|primary| is_over(label, primary));
+    let is_offered = |primary: &&PrimaryBass| labels.iter().filter(is_same).any(|one| is_over(one, primary));
+    own.or_else(|| far.iter().filter(begins).find(is_offered)).map(|primary| primary.note)
 }
 
 /// Finds the note sounding lowest at the onset of the beat and the reading's bass: the finding and the quantity by
@@ -2547,10 +2624,12 @@ pub fn position(uses: &SixFours, label: &Label) -> Standing {
     Standing { comparison: POSITION.id, kind: "position", is_inverted, is_cadential, ..Standing::default() }
 }
 
-/// Whether the reading's bass is the note sounding lowest at the beat's onset, where one sounds there.
+/// Whether the reading's bass is the note that goes on beneath the moment, or else the note sounding lowest at the beat's onset, where
+/// one sounds there.
 fn on_the_bass(standing: &Standing) -> bool {
-    let pc = |name: &Option<String>| name.as_deref().and_then(crate::pitch::tpc_from_name).map(pitch_class);
-    standing.lowest.is_none() || standing.is_arpeggiated || pc(&standing.lowest) == pc(&standing.bass)
+    let pc = |name: &String| crate::pitch::tpc_from_name(name).map(pitch_class);
+    let lowest = standing.beneath.as_ref().or(standing.lowest.as_ref());
+    standing.is_arpeggiated || lowest.is_none_or(|lowest| pc(lowest) == standing.bass.as_ref().and_then(pc))
 }
 
 /// How each of the readings offered at a moment stands on each comparison, in the order they decide. A reading may stand
@@ -2558,6 +2637,8 @@ fn on_the_bass(standing: &Standing) -> bool {
 pub fn standings(moment: &Moment, labels: &[Label]) -> Vec<Vec<Standing>> {
     let stand = |label: &Label| {
         let mut found = findings(moment, label);
+        let beneath = going_on_beneath(&moment.notes, label, labels).map(crate::pitch::tpc_name);
+        found.iter_mut().filter(|found| found.kind == "bass").for_each(|bass| bass.beneath = beneath.clone());
         found.insert(0, least_cost(moment, label, &found));
         found
     };
@@ -2943,6 +3024,7 @@ mod tests {
             notes: vec![],
             lowest: None,
             primary: vec![],
+            far: None,
             staying: None,
             ornaments: vec![],
             essential: vec![],
@@ -3830,6 +3912,29 @@ mod tests {
         assert_eq!(long.len(), 1, "nor does it count again in the next half bar");
     }
 
+    /// Schubert, "Ständchen", m. 44: B begins the bar and D, F♯ and B are struck a tenth above it on the second beat. They fill in the
+    /// chord over B, so B minor over D is charged for its bass. A third above, the bass has gone on to D itself, and where G sounds
+    /// low in between, the chord over B is over.
+    #[test]
+    fn a_low_note_goes_on_as_the_bass_beneath_a_broken_chord() {
+        let beneath = |low: i32, between: &str, offered: &[&str]| {
+            let mut slices = moving(&["B F# B D", &format!("{between} F# B D"), "D F# B D"]);
+            for (at, (slice, midi)) in slices.iter_mut().zip([low, 45, 50]).enumerate() {
+                slice.metric_level = if at == 0 { BEAT_LEVEL + 2 } else { BEAT_LEVEL };
+                slice.notes[0].midi = midi;
+            }
+            let notes = BeatNotes::in_window(&slices, unit(&slices, 2, BEAT_LEVEL));
+            let offered: Vec<Label> = offered.iter().map(|bass| label("B", Quality::Minor, bass)).collect();
+            let found = offered.iter().map(|one| going_on_beneath(&notes, one, &offered));
+            found.collect::<Vec<_>>()
+        };
+        let b = Some(tpc("B"));
+        assert_eq!(beneath(35, "D", &["B", "D"]), [b, b]);
+        assert_eq!(beneath(35, "D", &["D"]), [None], "no reading over B to prefer");
+        assert_eq!(beneath(47, "D", &["B", "D"]), [None, None]);
+        assert_eq!(beneath(35, "G", &["B", "D"]), [None, None]);
+    }
+
     /// C begins the bar in the bass, and E and G follow on weaker beats: I in C keeps its bass, and comes before I⁶₄. Where F
     /// sounds in the bass between them, or G
     /// begins the bar, the chord over C is not the one that goes on; and I⁶ over E is heard for itself.
@@ -3838,7 +3943,7 @@ mod tests {
         let on = |basses: [&str; 3]| {
             let mut slices =
                 moving(&basses.map(|bass| [bass, "C", "E", "G"].join(" ")).each_ref().map(String::as_str));
-            for (at, (slice, midi)) in slices.iter_mut().zip([36, 40, 43]).enumerate() {
+            for (at, (slice, midi)) in slices.iter_mut().zip([36, 38, 40]).enumerate() {
                 slice.metric_level = if at == 0 { BEAT_LEVEL + 2 } else { BEAT_LEVEL };
                 slice.notes[0].midi = midi;
             }
