@@ -85,10 +85,27 @@ impl Listing {
 /// Returns the readings offered of the slice heard now, found once for the analysis, or `None` if no state is held. They are
 /// put in order after they are chosen, and those too costly to believe left out (`listed`); no score has a part in choosing them.
 pub fn listing(heard: &Heard, config: &OfferConfig) -> Option<Arc<Listing>> {
-    heard.shared_pools().listings.get_or_find(heard, config, || {
+    heard.shared_pools().listings.get_or_find(heard, config.offers(), || {
         let pool = OfferPool::for_offers(heard, config)?;
         Some(Arc::new(listing_from(heard, &pool, config)))
     })
+}
+
+/// Returns the readings that would share the first rank among those `listing` gives if the moment didn't keep the key in which it was
+/// first heard, or `None` if no state is held. Where the moment's readings are being put in order, they need not be found again.
+pub fn ranked_first_unkept(heard: &Heard, config: &OfferConfig) -> Option<Vec<Label>> {
+    let unkept = config.unkept();
+    let unordered = heard.shared_pools().unordered.get(&(heard.identity(), config.readings()));
+    let Some(labels) = unordered else {
+        return listing(heard, &unkept).map(|listing| listing.ranked_first().collect());
+    };
+    let mut labels = labels.to_vec();
+    if labels.len() > 1 {
+        let _ordering = crate::engine::unscored::ordering();
+        let ranks = put_in_order(&Moment::of(heard, &unkept), &mut labels, |label| *label);
+        labels.truncate(ranks.partition_point(|&rank| rank == 0));
+    }
+    Some(labels)
 }
 
 fn listing_from(heard: &Heard, pool: &OfferPool, config: &OfferConfig) -> Listing {
@@ -239,6 +256,11 @@ fn listed(
     }
     not_listed.retain(|(given, _)| !kept.iter().any(|(other, _)| other.label() == given.label()));
     not_listed.extend(too_costly);
+    // Only the pool from which readings are offered has futures (`OfferPool::for_offers`).
+    if config.keeps_keys && pool.has_futures() {
+        let labels = || kept.iter().map(|(given, _)| given.label()).collect();
+        heard.shared_pools().unordered.get_or_build((heard.identity(), config.readings()), labels);
+    }
     let ranks = match kept.len() > 1 {
         true => put_in_order(&Moment::of(heard, config), kept.as_mut_slice(), |(given, _)| given.label()),
         false => vec![0; kept.len()],

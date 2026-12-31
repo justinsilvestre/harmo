@@ -10,13 +10,15 @@ use super::{Futures, OfferPool};
 use crate::engine::fast_hash::FastHashMap;
 use crate::engine::model::KeyHypothesisId;
 use crate::heard::Heard;
-use crate::offers::config::{OfferConfig, OffersBy};
+use crate::offers::config::{OffersBy, ReadingsBy};
 use crate::offers::keys_since_opening::KeysSinceOpening;
 use crate::offers::offered::holders::Listing;
 use crate::offers::order::look_back::{LookBacks, Ranked};
 use crate::offers::order::{Moment, SegmentsHeard};
 use crate::offers::told::{ChordOpenings, LikeliestHistories, Opened};
+use crate::theory::label::Label;
 use std::collections::VecDeque;
+use std::hash::Hash;
 use std::sync::{Arc, Mutex, OnceLock};
 
 /// What decides a pool: the slices read (by address), the moment, the last slice heard, whether every past is
@@ -111,36 +113,34 @@ impl<K: PartialEq, T: Clone, const N: usize> ReadLast<K, T, N> {
     }
 }
 
-/// What was found of each moment of an analysis asked about, kept for good: for what is small.
-pub struct FoundOnce<T>(Mutex<FastHashMap<(At, OffersBy), T>>);
+/// What was found of each moment of an analysis asked about, with the settings that decide it, kept for good: for what is small.
+pub struct FoundOnce<By, T>(Mutex<FastHashMap<(At, By), T>>);
 
-impl<T> Default for FoundOnce<T> {
-    fn default() -> FoundOnce<T> {
+impl<By, T> Default for FoundOnce<By, T> {
+    fn default() -> FoundOnce<By, T> {
         FoundOnce(Mutex::default())
     }
 }
 
-impl<T: Clone> FoundOnce<T> {
+impl<By: Eq + Hash, T: Clone> FoundOnce<By, T> {
     /// Returns what was found of the moment heard with these settings, if it was asked about.
-    pub fn get(&self, heard: &Heard, config: &OfferConfig) -> Option<T> {
-        self.lock().get(&(heard.identity(), config.offers())).cloned()
-    }
-
-    pub fn keep(&self, heard: &Heard, config: &OfferConfig, found: T) {
-        self.lock().insert((heard.identity(), config.offers()), found);
+    pub fn get(&self, heard: &Heard, by: By) -> Option<T> {
+        self.lock().get(&(heard.identity(), by)).cloned()
     }
 
     /// Returns what was found of the moment, or finds it with `find` and keeps it. The lock is not held meanwhile, since finding
     /// it may ask about other moments.
-    pub fn get_or_find(&self, heard: &Heard, config: &OfferConfig, find: impl FnOnce() -> T) -> T {
-        self.get(heard, config).unwrap_or_else(|| {
-            let found = find();
-            self.keep(heard, config, found.clone());
-            found
-        })
+    pub fn get_or_find(&self, heard: &Heard, by: By, find: impl FnOnce() -> T) -> T {
+        let key = (heard.identity(), by);
+        if let Some(found) = self.lock().get(&key) {
+            return found.clone();
+        }
+        let found = find();
+        self.lock().insert(key, found.clone());
+        found
     }
 
-    fn lock(&self) -> std::sync::MutexGuard<'_, FastHashMap<(At, OffersBy), T>> {
+    fn lock(&self) -> std::sync::MutexGuard<'_, FastHashMap<(At, By), T>> {
         self.0.lock().unwrap_or_else(|poisoned| poisoned.into_inner())
     }
 }
@@ -155,12 +155,15 @@ pub struct SharedPools {
     pub moments_looked_back: ReadLast<(At, OffersBy), Arc<Moment>>,
     /// The readings offered at each moment asked about, in order (`offers::offered::holders::listing`); none where no state is
     /// held.
-    pub listings: FoundOnce<Option<Arc<Listing>>>,
+    pub listings: FoundOnce<OffersBy, Option<Arc<Listing>>>,
+    /// The readings to be listed at a moment, before they are put in order, for the reader that ranks them another way while they are
+    /// (`offers::offered::holders::ranked_first_unkept`).
+    pub unordered: ReadLast<(At, ReadingsBy), Arc<[Label]>>,
     /// The readings offered at each moment asked about, as they are ranked before the listener goes back from any arrival
     /// (`offers::offered::before_look_back`), if any are offered.
-    pub ranked: FoundOnce<Option<Arc<Ranked>>>,
+    pub ranked: FoundOnce<ReadingsBy, Option<Arc<Ranked>>>,
     /// The stretches that lead to the cadences heard (`offers::offered::before_look_back`).
-    pub look_backs: ReadLast<(Music, OffersBy), Arc<LookBacks>>,
+    pub look_backs: ReadLast<(Music, ReadingsBy), Arc<LookBacks>>,
     /// The futures of the hypotheses (`Futures::of`).
     pub(super) futures: FuturesHeard,
     /// The segments of the music, with how likely each key is there (`offers::order::KeyFits`).
