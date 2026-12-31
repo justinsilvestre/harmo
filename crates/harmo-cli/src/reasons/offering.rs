@@ -251,6 +251,15 @@ fn answers(
             };
             format!("it is the chord of {other}. {arrives}. {place}. So the chord may be named in {key} too")
         }
+        Question::AppliedTo(goes) => {
+            let key = words::key(goes.goal.key);
+            format!(
+                "it is the chord of {other}. It goes as a dominant to the chord at {}, which is heard in {key} as {}. So it may be \
+                 named in {key} too",
+                music.place(goes.at),
+                words::reading(&goes.goal)
+            )
+        }
         Question::ParallelMode => format!("it is the chord of {other}, named in the parallel key"),
         Question::CommonChord => {
             let key = words::key(reading.key);

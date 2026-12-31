@@ -304,6 +304,12 @@ A common chord is heard first in the key held and then "subsequently reinterpret
 - **What X must be able to name:** every chord on the way, as one of its own chords, the Neapolitan or an augmented sixth, a chord borrowed from the parallel minor by way of its sixth degree or as its tonic, or one applied to the dominant (KPA pp. 357–364, 382). At any other chord, and where a phrase begins, the listener stops.
 - **Only the name is new.** The chord must be offered already, in another key, and be as well heard as that of the reading ranked first. The states held don't change, and the reading may cost no more than the others may ([the readings too costly to offer](#the-readings-too-costly-to-offer)).
 
+<a id="a-chord-that-leads-to-a-chord-of-another-key"></a>**A chord that leads to a chord of another key** (decision 69). A dominant may sound before the key that it belongs to is heard. At the opening of a piece in C major, C–E–G–B♭ is a dominant seventh in F, and only the F major chord after it, heard as IV, shows it to be V⁷/IV. "A change of tonic has not taken place" with an applied chord (KPA p. 256), so it is named in the key of the passage. So where a chord goes, as a dominant or leading-tone chord, to one ranked first in X, the listener names it in X too: applied to the degree that it goes to, or as X's own dominant where it goes to the tonic of X, in whichever mode that tonic sounds.
+- **The next chord decides.** The goal is the chord heard next in the phrase, not any later one.
+- **A series of dominants,** each going to the next, is named in the key that its last one leads to: KPA (p. 283) name such a circle of fifths in B♭ major as V⁷/vi, V⁷/ii, V⁷/V and V⁷.
+- **With its seventh or without.** Whether the seventh belongs to the chord is a question of its own, so where harmo offers the dominant both ways, it names both.
+- **Only the name is new,** as for a chord that leads to a dominant, and it may cost no more than the others.
+
 ### Applied chords, a return, relative and parallel keys
 
 - **An applied chord** is named in the key of the passage (KPA p. 256) and brings its goal into play as a local tonic. Its goal is an expectation open, "dominant of X, goal not yet heard"; a goal not heard contradicts nothing, since "deceptive resolutions of secondary functions certainly do occur" (p. 286). A diminished seventh points four ways (p. 407) and a dominant seventh two, as V7/IV or a German sixth (p. 406).
@@ -774,3 +780,16 @@ Explanations of the readings offered are for learners: they start with the music
     **Known faults** of decisions 67 and 68:
     - **A cadential six-four offered in root position.** In m. 19 of Louise Reichardt's "Nach Sevilla", B is struck alone in the bass, and E–G♯–B follows above it. On beat 2 only a D♯ sounds over the B before E comes in the bass of m. 20. The listener doesn't notice that the music has gone to the dominant, so it takes that E for the six-four's own root to come, and ranks I first and the expert's I⁶₄ second.
     - **A six-four ranked behind the root position.** The six-four is still offered, but no longer comes first. In Beethoven's op. 106, third movement, Piston (p. 415) hears a tonic six-four in G; harmo puts I first, since G comes into the bass a beat and a half later. In the Gavotte of Bach's French Suite no. 5, m. 4, beat 2, Temperley hears the G chord over D; harmo puts it first over the G struck on the downbeat.
+69. **A dominant is named in the key of the chord to which it goes** ([A chord that leads to a chord of another key](#a-chord-that-leads-to-a-chord-of-another-key)). In Mozart's K. 281, third movement, the upbeat to m. 1 leads to G–B–D, which goes to C minor. That was offered as V⁶ in C and as I⁶ in G. Once C minor is heard as ii in B♭, it is offered as V⁶/ii in B♭ too.
+
+    **Finding** on 100 pieces of `tune` (`tune-order100`): an acceptable reading is offered at 0.01 points more of the music (95% interval 0.00 to 0.01), and the experts' shared reading at 0.04 points more (0.00 to 0.14). Nothing is lost, and there are 0.0022 more doubtful readings a moment (0.0010 to 0.0037), on 5.65. The change in how often an acceptable reading is the one ranked first is within chance.
+
+    The experts' labels accept 41% of the readings added. Two samples of 26 were judged blind, each by two judges. Of 104 verdicts, 49 were "good", 33 "possible" and 22 "wrong", against 42 "wrong" of 52 for readings already offered at the same places.
+
+    **Why the goal must be ranked first in the key.** Counted on all of `tune` without building it, names in a key in which the next chord is only offered lower are what the expert wrote at no more than 5% of the places, against 21% to 34% where it is ranked first.
+
+    **Known faults:**
+    - **A key that only passes, or comes later.** In m. 23 of Schubert's "Ständchen", A⁷ goes to D major, in which the phrase ends. It is offered as V⁷/V in G too. In m. 8 of Brahms's "Der Jäger", D goes to G at the close of a phrase in G. It is offered as V/V in C, which starts only afterwards.
+    - **A bass or a seventh taken over.** The name is new, but not the chord, so a dominant that was offered over a doubtful bass is now offered so in another key too.
+
+    **What it doesn't reach:** a dominant whose goal is never ranked first in the author's key.

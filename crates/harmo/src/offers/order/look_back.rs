@@ -28,6 +28,7 @@
 //!
 //! Everything is judged from the readings as they are ranked before the listener goes back from any arrival.
 
+use super::applied_to::{self, AppliedTo};
 use super::chords;
 use super::closes::scale;
 use super::least_cost::WholeCost;
@@ -218,6 +219,19 @@ impl Ranked {
     pub(super) fn over_each_bass<'a>(&'a self, heard: &'a Label) -> impl Iterator<Item = &'a Label> {
         let is_same = |one: &&Label| Label { inversion: heard.inversion, ..**one } == *heard;
         self.readings.iter().map(|reading| &reading.label).filter(is_same)
+    }
+
+    /// The readings of the dominant `heard` in its key, over whichever bass, with its seventh or without. Whether the seventh is part of
+    /// the chord is a question of its own too.
+    pub(super) fn of_same_dominant<'a>(&'a self, heard: &'a Label) -> impl Iterator<Item = &'a Label> {
+        let is_same = |one: &&Label| {
+            let (one, other) = (one.chord(), heard.chord());
+            let is_on_fifth =
+                |chord: Chord| matches!(chord.quality, Quality::Major | Quality::DominantSeventh);
+            one == other || one.root == other.root && is_on_fifth(one) && is_on_fifth(other)
+        };
+        let in_same_key = |one: &&Label| (one.key, one.tonicized) == (heard.key, heard.tonicized);
+        self.readings.iter().map(|reading| &reading.label).filter(in_same_key).filter(is_same)
     }
 
     /// Whether a reading ranked first is in the key on the tonic.
@@ -437,6 +451,16 @@ impl LookBacks {
         let known = |at: usize| self.ranked[at].get().map(Option::as_deref);
         let Self { basses, begins_group, is_over, .. } = self;
         Music { slices, basses, begins_group, is_over: *is_over, rank, known }.names(now)
+    }
+
+    /// The names of the chords heard at the slice `now` as applied to the chords that they go to, in the keys in which those are heard
+    /// first (`applied_to`), where `rank` ranks the readings at a slice, if any are offered there.
+    pub fn applied_to(
+        &self,
+        (slices, now): (&[Slice], usize),
+        rank: &impl Fn(usize) -> Option<Arc<Ranked>>,
+    ) -> Vec<(Label, Label, AppliedTo)> {
+        applied_to::names(slices, now, &|at| self.ranked[at].get_or_init(|| rank(at)).as_deref())
     }
 
     /// The arrivals that could be heard at the slice `at`.

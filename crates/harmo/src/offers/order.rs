@@ -14,6 +14,7 @@
 //! reason from the same code that decides.
 
 pub mod against;
+pub mod applied_to;
 mod chords;
 mod closes;
 pub mod cost;

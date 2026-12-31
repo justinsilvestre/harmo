@@ -28,6 +28,9 @@ pub const COMMON_CHORD_BEFORE_SIGN: &str = "offer.common_chord_before_sign";
 /// The offer rule that names a chord in the key to whose dominant it leads (`offers::order::led_to`).
 pub const LEADS_TO_DOMINANT: &str = "offer.leads_to_dominant";
 
+/// The offer rule that names a chord as applied to the one it goes to, in that one's key (`offers::order::applied_to`).
+pub const LEADS_TO_CHORD: &str = "offer.leads_to_chord";
+
 /// Every offer rule.
 pub const OFFER_RULES: &[OfferRule] = &[
     OfferRule {
@@ -54,5 +57,15 @@ pub const OFFER_RULES: &[OfferRule] = &[
             Citation { source: CAPLIN_2024, locator: "p. 102" },
         ],
         provenance: "docs/design/listener-state.md, decision 66",
+    },
+    OfferRule {
+        id: LEADS_TO_CHORD,
+        summary: "Offers the chord in the key too in which the one that it goes to as a dominant is ranked first, as that key's dominant or applied to the degree, \
+                  whether or not that key was in play when it sounded.",
+        citations: &[
+            Citation { source: KOSTKA_PAYNE_ALMEN_2023, locator: "pp. 256, 283" },
+            Citation { source: ALDWELL_SCHACHTER_CADWALLADER_2019, locator: "p. 248" },
+        ],
+        provenance: "docs/design/listener-state.md, decision 69",
     },
 ];

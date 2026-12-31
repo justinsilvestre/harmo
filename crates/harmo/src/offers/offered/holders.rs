@@ -16,7 +16,7 @@ use crate::offers::offered::before_look_back::{led_to, ranked_of};
 use crate::offers::offered::by_states::unsettled::unsettled_places;
 use crate::offers::offered::by_states::{ByStates, Given, given_by_states};
 use crate::offers::offered::left_behind::{LeftBehind, how_left, withhold};
-use crate::offers::offered::reasons::{NotOffered, Question};
+use crate::offers::offered::reasons::NotOffered;
 use crate::offers::order::cost::{
     Affordable, ByCost, Cost, CostsMore, TooCostly, by_cost, costs, margin, reasons,
 };
@@ -246,7 +246,7 @@ fn listed(
     (kept, ranks, not_listed)
 }
 
-/// The chords of the readings kept, named in the keys to whose dominants they lead (`offers::order::led_to`), where that costs no more
+/// The chords of the readings kept, named in the keys to which they lead (`before_look_back::led_to`), where that costs no more
 /// beside the readings kept than those may; and those that cost more, where `tells` is set.
 fn led_to_dominants(
     (heard, pool): (&Heard, &OfferPool),
@@ -259,7 +259,7 @@ fn led_to_dominants(
     let own = ranked_of(heard, pool, &readings, config);
     let named = led_to(heard, &own, config).into_iter().filter(|(name, _, _)| given(name).is_none());
     let named: Vec<Given> = named
-        .filter_map(|(name, renamed, led)| Some(given(&renamed)?.renamed(name, Question::LeadsTo(led))))
+        .filter_map(|(name, renamed, question)| Some(given(&renamed)?.renamed(name, question)))
         .collect();
     if named.is_empty() {
         return (Decided::each(named, |_| Ok::<_, TooCostly>(Affordable { more: 0.0 })).kept, Vec::new());

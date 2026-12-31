@@ -5,7 +5,7 @@ use crate::heard::Heard;
 use crate::offers::config::OfferConfig;
 use crate::offers::offer::pool::OfferPool;
 use crate::offers::offered::holders::affordable_labels;
-use crate::offers::order::led_to::LedTo;
+use crate::offers::offered::reasons::Question;
 use crate::offers::order::look_back::{LookBack, LookBacks, Ranked};
 use crate::offers::order::{KeyFits, Moment, SegmentsHeard};
 use crate::rules::key::group_boundary::{LOOK_AHEAD, begins_group};
@@ -19,14 +19,27 @@ pub fn leading(heard: &Heard, keys: &KeyFits, config: &OfferConfig) -> Vec<LookB
     look_backs(heard, config).leading((heard.slices(), heard.now()), keys, &rank)
 }
 
-/// The names of the chords of the moment heard in the keys to whose dominants they lead, each with the reading it renames
-/// (`offers::order::led_to`), where `own` are the readings of the moment as `ranked_of` ranks them.
-pub fn led_to(heard: &Heard, own: &Option<Arc<Ranked>>, config: &OfferConfig) -> Vec<(Label, Label, LedTo)> {
+/// The names of the chords of the moment heard in the keys to whose dominants they lead (`offers::order::led_to`), and as applied to the
+/// chords that they go to (`offers::order::applied_to`), each with the reading it renames, where `own` are the readings of the
+/// moment as `ranked_of` ranks them.
+pub fn led_to(
+    heard: &Heard,
+    own: &Option<Arc<Ranked>>,
+    config: &OfferConfig,
+) -> Vec<(Label, Label, Question)> {
     let rank = |at: usize| match at == heard.now() {
         true => own.clone(),
         false => ranked(&heard.when(at, f64::INFINITY), config),
     };
-    look_backs(heard, config).led_to((heard.slices(), heard.now()), &rank)
+    let (look_backs, place) = (look_backs(heard, config), (heard.slices(), heard.now()));
+    let led = look_backs.led_to(place, &rank).into_iter();
+    let mut named: Vec<_> = led.map(|(name, renamed, led)| (name, renamed, Question::LeadsTo(led))).collect();
+    for (name, renamed, goes) in look_backs.applied_to(place, &rank) {
+        if !named.iter().any(|(other, _, _)| *other == name) {
+            named.push((name, renamed, Question::AppliedTo(goes)));
+        }
+    }
+    named
 }
 
 fn look_backs(heard: &Heard, config: &OfferConfig) -> Arc<LookBacks> {
