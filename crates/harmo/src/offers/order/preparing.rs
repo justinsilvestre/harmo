@@ -49,3 +49,59 @@ fn prepared(chord: Chord, dominant: &Label) -> Option<Key> {
     let is_before_dominant = matches!(from_tonic, -1 | 2 | 6);
     (is_read && is_before_dominant && !reads_as_diatonic(dominant.key, chord)).then_some(degree)
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::offers::order::cost::testing::{C, beats, reading};
+    use crate::offers::order::look_back::testing::first_of;
+    use crate::theory::chord::Quality;
+    use crate::theory::key::Mode;
+
+    const F: (&str, Mode) = ("F", Mode::Major);
+    const A_MINOR: (&str, Mode) = ("A", Mode::Minor);
+
+    /// The names that the first of the chords is given, each chord given with its notes, lowest first, and its reading.
+    fn names_of_first(chords: &[(&[&str], Label)]) -> Vec<String> {
+        let notes: Vec<&[&str]> = chords.iter().map(|(notes, _)| *notes).collect();
+        let slices = beats(&notes);
+        let ranked: Vec<Ranked> = chords.iter().map(|(_, label)| first_of(&[*label])).collect();
+        let named = names(&slices, 0, &|at| ranked.get(at)).into_iter();
+        named.map(|(name, _, _)| format!("{} in {}", name.figure(), name.key.name())).collect()
+    }
+
+    const B_FLAT: &[&str] = &["Bb", "D", "F"];
+
+    fn b_flat() -> Label {
+        reading(F, None, ("Bb", Quality::Major))
+    }
+
+    fn applied(root: &str, goal: (&str, Mode)) -> Label {
+        reading(C, Some(goal), (root, Quality::DominantSeventh))
+    }
+
+    #[test]
+    fn a_chord_before_an_applied_dominant_is_named_by_way_of_the_same_degree() {
+        let c7 = (["C", "E", "G", "Bb"].as_slice(), applied("C", F));
+        assert_eq!(names_of_first(&[(B_FLAT, b_flat()), c7]), ["IV/IV in C"]);
+    }
+
+    #[test]
+    fn a_chord_of_the_scale_keeps_its_own_numeral() {
+        let d_minor = (["D", "F", "A"].as_slice(), reading(C, None, ("D", Quality::Minor)));
+        let e7 = (["E", "G#", "B", "D"].as_slice(), applied("E", A_MINOR));
+        assert_eq!(names_of_first(&[d_minor, e7]), Vec::<String>::new());
+    }
+
+    #[test]
+    fn a_chord_that_the_degree_has_on_another_step_is_not_named_by_way_of_it() {
+        let e7 = (["E", "G#", "B", "D"].as_slice(), applied("E", A_MINOR));
+        assert_eq!(names_of_first(&[(B_FLAT, b_flat()), e7]), Vec::<String>::new());
+    }
+
+    #[test]
+    fn a_chord_before_a_dominant_of_the_key_is_named_by_way_of_nothing() {
+        let g7 = (["G", "B", "D", "F"].as_slice(), reading(C, None, ("G", Quality::DominantSeventh)));
+        assert_eq!(names_of_first(&[(B_FLAT, b_flat()), g7]), Vec::<String>::new());
+    }
+}
