@@ -41,6 +41,7 @@ use crate::offers::beat::{BEAT_LEVEL, unit};
 use crate::pitch::{Tpc, pitch_class, tpc_name};
 use crate::score::slicing::Slice;
 use crate::theory::chord::{Chord, Quality};
+use crate::theory::key::Key;
 use crate::theory::key::Mode;
 use crate::theory::label::Label;
 use serde::Serialize;
@@ -205,6 +206,19 @@ impl Ranked {
     /// The readings that share the first rank.
     pub(super) fn first_labels(&self) -> impl Iterator<Item = &Label> {
         self.first().map(|reading| &reading.label)
+    }
+
+    /// The readings of a chord ranked first in a minor key as borrowed in the major key on the same tonic, such as ♭VI beside VI.
+    pub(super) fn borrowed_beside_first(&self) -> impl Iterator<Item = &Label> {
+        let is_borrowed = |one: &&Label| {
+            one.key.mode == Mode::Major
+                && self.first_labels().any(|first| {
+                    first.key == Key::new(one.key.tonic, Mode::Minor)
+                        && first.tonicized.is_none()
+                        && (first.chord(), first.bass()) == (one.chord(), one.bass())
+                })
+        };
+        self.readings.iter().map(|reading| &reading.label).filter(is_borrowed)
     }
 
     /// The readings whose chord is as well heard as that of the reading ranked first.

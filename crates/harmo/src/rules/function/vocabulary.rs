@@ -178,13 +178,13 @@ pub fn interpret(key: Key, chord: Chord) -> Vec<Function> {
 /// The chord says nothing of the degree by itself, so that `interpret` leaves out those that it doesn't read as dominants of the
 /// degree: they hold only where the music is heard to visit it.
 pub fn interpret_within_degrees(key: Key, chord: Chord) -> Vec<Function> {
-    let goals = vocabulary_of(key).0.iter().filter_map(|&(offset, quality, category)| {
+    let goals = vocabulary_of(key).0.iter().filter_map(|&(offset, quality, _)| {
         let mode = match quality {
             Major => Mode::Major,
             Minor => Mode::Minor,
             _ => return None,
         };
-        (offset != 0 && category != Chromatic).then_some(Key::new(key.tonic + offset, mode))
+        (offset != 0).then_some(Key::new(key.tonic + offset, mode))
     });
     let reads = |goal: &Key| interpret(*goal, chord).iter().any(|function| function.tonicized.is_none());
     goals
