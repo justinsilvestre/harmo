@@ -310,6 +310,24 @@ test("does not count a member that a note stands for against a reading", () => {
   expect(textsOf([one, costing(["C", "V"], {}, [])])).toContain("Nothing speaks against I in C.");
 });
 
+test("says what a pedal point and a sixth in place of the fifth count for under a dominant", () => {
+  const having = (offered: JointOffer, found: Partial<Standing>) => ({
+    ...offered,
+    order: offered.order?.map((standing) => ({ ...standing, ...found })),
+  });
+  const stands_for = [{ note: "C", member: "Bb", is_sixth: true }];
+  const texts = textsOf([
+    having(standing("V7", ["G"]), { pedal: "G" }),
+    having(standing("V65", ["C"]), { stands_for }),
+  ]);
+  expect(texts).toContain(
+    "Heard as V⁷ in G, G is a note outside the chord; G stays in the bass as a pedal point, so it need not move on by step, and it is not the chord's bass.",
+  );
+  expect(texts).toContain(
+    "Heard as V⁶₅ in G, C, a sixth above the root, takes the place of the fifth, B♭, so it is not counted outside the chord.",
+  );
+});
+
 test("says what a key counts for, and when the key decides", () => {
   const there = Math.log(0.998 / (0.002 / 23));
   const offers = [

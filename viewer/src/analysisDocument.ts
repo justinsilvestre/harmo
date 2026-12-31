@@ -359,8 +359,12 @@ export interface Standing {
    * the same bass, as a suspension does; they do not count as outside the chord. `order.complete`: that note where it is
    * the only one, so that its member, though in `missing`, does not count as missing. `order.essential_notes`: all the
    * notes of `outside`, where each is an appoggiatura or a suspension to the chord, so that the reading does not come
-   * later. */
-  stands_for?: { note: string; member: string }[];
+   * later. `is_sixth`: the note is the sixth above a dominant's root, which takes the place of its fifth without having to
+   * move there. */
+  stands_for?: { note: string; member: string; is_sixth?: boolean }[];
+  /** `order.chord_tones`: the tonic that stays in the bass as a pedal point under the reading's chord, a dominant or
+   * leading-tone chord. It is among the notes `outside`, but need not move on by step, and is not the chord's bass. */
+  pedal?: string;
   /** `order.chord_tones`: the notes of `outside` that each time move on at once by step to a member of the chord. They count
    * for less than other notes outside it. */
   ornamental?: string[];

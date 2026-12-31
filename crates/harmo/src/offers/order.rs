@@ -35,6 +35,7 @@ use crate::engine::rule::{Citation, Principle};
 use crate::heard::Heard;
 use crate::offers::beat::{BEAT_LEVEL, Unit, unit};
 use crate::offers::config::OfferConfig;
+use crate::offers::offer::pool::tonic_pedal;
 use crate::offers::offered::before_look_back::leading;
 use crate::offers::offered::kept_key::{KeptKey, kept_key};
 use crate::pitch::{Tpc, pitch_class};
@@ -145,6 +146,8 @@ pub const CHORD_TONES: Comparison = Comparison {
                       to the next chord\"; but for the 9–8, \"the note of resolution should not be present anywhere in the \
                       texture when a suspension occurs\"; \"consonant suspensions do occur\"); p. 198 (the retardation, \"a \
                       suspension with an upward resolution\"); p. 205 (appoggiaturas are accented and left by step); \
+                      p. 210 (a pedal point \"becomes an NCT as the harmonies around it change\"); pp. 419–420 (\"the 6th above \
+                      the root is substituted for the 5th\" in a dominant in root position); \
                       p. 237 (\"Incomplete chords must contain at least the root and the 7th\"); p. 133 (\"the instability of the \
                       six-four\", \"not used as a substitute for the more stable root-position or first-inversion \
                       sonorities\"); p. 137 (the passing six-four \"usually falls on a weak beat\", and has a \"weak \
@@ -206,6 +209,21 @@ pub const CHORD_TONES: Comparison = Comparison {
                    does not count against that chord.",
             citation: 2,
             pages: "pp. 195–198",
+        },
+        Principle {
+            about: "substituted_sixth",
+            text: "In a dominant chord in root position, the sixth above the root may take the place of the fifth. The notes are \
+                   then those of the mediant triad in first inversion, but the chord works as a dominant.",
+            citation: 2,
+            pages: "pp. 419–420",
+        },
+        Principle {
+            about: "pedal",
+            text: "A tonic that stays in the bass while the chords above it change is a pedal point. It is a nonchord tone of \
+                   the dominant and leading-tone chords above it, but it need not move on by step, and it is not \
+                   their bass.",
+            citation: 2,
+            pages: "p. 210",
         },
         Principle {
             about: "incomplete",
@@ -800,6 +818,10 @@ pub struct StandIn {
     pub note: String,
     /// The member, as the chord spells it.
     pub member: String,
+    /// Whether the note is the sixth above a dominant's root, which takes the place of its fifth without having to move there
+    /// (`substituted_sixth`).
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub is_sixth: bool,
 }
 
 /// What a comparison found in one reading.
@@ -939,6 +961,9 @@ pub struct Standing {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub lowest: Option<String>,
     /// The reading's bass (`BASS`).
+    /// The tonic that stays in the bass as a pedal point under the reading's chord (`BeatNotes::pedal_under`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pedal: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub bass: Option<String>,
     /// Whether the bass has only moved on from the reading's bass through the notes of its chord, within the bar (`BASS`).
@@ -1001,6 +1026,8 @@ pub struct BeatNotes {
     /// The notes sounding lowest at the onsets of stronger beats of the bar before this one, and below its own lowest
     /// (`primary_basses`).
     primary: Vec<PrimaryBass>,
+    /// The note that stays in the bass from before the beat to its end, held or struck again (`staying_bass`).
+    staying: Option<Tpc>,
     /// Those of `notes` that sound in the beat only as passing or neighbour notes (`is_ornament`).
     ornaments: Vec<Tpc>,
     /// Those of `notes` that are not among `ornaments`, where there are ornaments and the others make up a triad
@@ -1054,6 +1081,15 @@ impl BeatNotes {
         BeatNotes { is_part, is_struck, is_broken, ..BeatNotes::in_window(slices, window) }
     }
 
+    /// The pedal point above which the reading's chord is heard, if it is: the bass stays on the tonic of its key, or of the
+    /// key it is applied to, and the chord is
+    /// the dominant seventh or a leading-tone chord. A pedal point "becomes an NCT as the harmonies around it change" (Kostka,
+    /// Payne and Almén 2023, p. 210). It counts as a note outside the chord, but unlike other nonchord tones it need not move on by
+    /// step, since it ends by staying until the harmony agrees with it again, and it is not the chord's bass.
+    fn pedal_under(&self, label: &Label) -> Option<Tpc> {
+        self.staying.filter(|&bass| tonic_pedal::is_pedal_of(label, bass))
+    }
+
     /// The notes of the beat, or part of it, `slices[onset..end]`, given the slices heard.
     fn in_window(slices: &[Slice], beat: Unit) -> BeatNotes {
         let (onset, end) = beat.window();
@@ -1076,6 +1112,7 @@ impl BeatNotes {
         let successions = successions(&slices[..end], onset);
         let primary = lowest.map(|note| primary_basses(slices, beat, note)).unwrap_or_default();
         let lowest = lowest.map(|note| note.tpc);
+        let staying = staying_bass(slices, beat);
         let before = if beat.is_held_into { Some(onset) } else { onset.checked_sub(1) };
         let before = before.map(|at| sounding(&slices[at..=at])).unwrap_or_default();
         BeatNotes {
@@ -1085,6 +1122,7 @@ impl BeatNotes {
             is_broken: false,
             lowest,
             primary,
+            staying,
             ornaments,
             essential,
             leans,
@@ -1115,6 +1153,7 @@ impl BeatNotes {
             is_broken: false,
             lowest,
             primary: vec![],
+            staying: None,
             ornaments: vec![],
             essential: vec![],
             leans: vec![],
@@ -1386,6 +1425,15 @@ fn is_held_onto_a_beat(slices: &[Slice], at: usize, note: &SliceNote) -> bool {
     let mut after = slices[at + 1..].iter().take_while(is_held);
     slices[at].is_held_over(BEAT_LEVEL)
         || after.any(|slice| slice.metric_level >= BEAT_LEVEL || slice.is_held_over(BEAT_LEVEL))
+}
+
+/// The bass note that sounds, held or struck again, from the slice before the beat to the beat's end, if one does.
+fn staying_bass(slices: &[Slice], beat: Unit) -> Option<Tpc> {
+    let (onset, end) = beat.window();
+    let before = if beat.is_held_into { onset } else { onset.checked_sub(1)? };
+    let bass = slices[onset].bass()?;
+    let stays = |slice: &Slice| slice.bass().is_some_and(|other| other.midi == bass.midi);
+    slices[before..end].iter().all(stays).then_some(bass.tpc)
 }
 
 /// Whether every note of the pitch class of `note` that sounds in the beat `slices[beat.0..beat.1]` is followed at once in
@@ -2086,18 +2134,49 @@ fn stand_ins(notes: &BeatNotes, label: &Label) -> Vec<StandIn> {
     let found: Vec<StandIn> = outside
         .filter_map(|note| {
             let member = crate::pitch::tpc_name(member_for(note)?);
-            Some(StandIn { note: crate::pitch::tpc_name(note), member })
+            Some(StandIn { note: crate::pitch::tpc_name(note), member, is_sixth: false })
         })
         .collect();
     let is_over_root = notes.lowest.is_some_and(|lowest| pitch_class(lowest) == pitch_class(label.root));
     let at_most = if is_over_root { 2 } else { 1 };
-    if found.len() <= at_most { found } else { vec![] }
+    match found.len() {
+        0 => substituted_sixth(notes, label).into_iter().collect(),
+        several if several > at_most => vec![],
+        _ => found,
+    }
+}
+
+/// The sixth above the root of the reading's dominant seventh chord, where it takes the place of the fifth: "the dominant chord in
+/// root position with a substituted 6th" holds the notes of iii⁶, "but the function is clearly dominant. To analyze the cadence
+/// ... as iii⁶–I would certainly be an error" (Kostka, Payne and Almén 2023, pp. 419–420). The root must sound lowest and the
+/// third and the seventh sound too, since they are what makes the chord a dominant, and no other note may lie outside the chord:
+/// with the fourth above the root, the sixth makes a six-four.
+fn substituted_sixth(notes: &BeatNotes, label: &Label) -> Option<StandIn> {
+    if label.quality != Quality::DominantSeventh {
+        return None;
+    }
+    let [root, third, fifth, seventh] = label.chord().members().collect::<Vec<Tpc>>()[..] else {
+        return None;
+    };
+    let sounds = |member: Tpc| notes.notes.iter().any(|&note| pitch_class(note) == pitch_class(member));
+    let is_over_root = notes.lowest.is_some_and(|lowest| pitch_class(lowest) == pitch_class(root));
+    let is_sixth = |note: &Tpc| matches!((pitch_class(*note) + 12 - pitch_class(root)) % 12, 8 | 9);
+    let is_member =
+        |note: Tpc| label.chord().members().any(|member| pitch_class(member) == pitch_class(note));
+    let mut outside = notes.notes.iter().copied().filter(|&note| !is_member(note));
+    let sixth = outside.next().filter(is_sixth).filter(|_| outside.next().is_none())?;
+    (is_over_root && sounds(third) && sounds(seventh)).then(|| StandIn {
+        note: crate::pitch::tpc_name(sixth),
+        member: crate::pitch::tpc_name(fifth),
+        is_sixth: true,
+    })
 }
 
 /// Finds which notes of the beat the reading hears outside its chord: the finding and the quantity by which
 /// `CHORD_TONES` decides, from the same code.
 pub fn chord_tones(notes: &BeatNotes, label: &Label) -> Standing {
     let members: Vec<u8> = label.chord().members().map(pitch_class).collect();
+    let pedal = notes.pedal_under(label);
     let outside = notes.notes.iter().filter(|&&note| !members.contains(&pitch_class(note)));
     let stands_for = stand_ins(notes, label);
     let apparent = apparent_member(notes, label);
@@ -2112,6 +2191,7 @@ pub fn chord_tones(notes: &BeatNotes, label: &Label) -> Standing {
         is_part: notes.is_part,
         is_struck: notes.is_struck,
         is_broken: notes.is_broken,
+        pedal: pedal.map(crate::pitch::tpc_name),
         outside: outside.map(|&n| crate::pitch::tpc_name(n)).collect(),
         apparent: apparent.root.map(crate::pitch::tpc_name).into_iter().collect(),
         decorating: apparent.seventh.map(crate::pitch::tpc_name).into_iter().collect(),
@@ -2138,7 +2218,11 @@ fn ornamental(notes: &BeatNotes, members: &[u8], stands_for: &[StandIn]) -> Vec<
 /// quantity by which `NONCHORD_TONES` decides, from the same code.
 pub fn nonchord_tones(notes: &BeatNotes, label: &Label) -> Standing {
     let members: Vec<u8> = label.chord().members().map(pitch_class).collect();
-    let outside = notes.unconvincing.iter().filter(|&&note| !members.contains(&pitch_class(note)));
+    let pedal = notes.pedal_under(label);
+    let outside = notes
+        .unconvincing
+        .iter()
+        .filter(|&&note| !members.contains(&pitch_class(note)) && Some(note) != pedal);
     Standing {
         comparison: NONCHORD_TONES.id,
         kind: "nonchord_tones",
@@ -2155,7 +2239,12 @@ pub fn complete(notes: &BeatNotes, label: &Label) -> Standing {
     let apparent = apparent_member(notes, label);
     // Two notes or more that delay members make a chord of their own, such as the cadential six-four, which some analysts
     // name for itself (Kostka, Payne and Almén 2023, p. 135), so only a single one counts as its member.
-    let stands_for = Some(stand_ins(notes, label)).filter(|found| found.len() == 1).unwrap_or_default();
+    let mut stands_for = Some(stand_ins(notes, label)).filter(|found| found.len() == 1).unwrap_or_default();
+    // The fifth may sound too, before the sixth or after it.
+    let is_silent = |member: &String| {
+        crate::pitch::tpc_from_name(member).is_some_and(|member| !sounding.contains(&pitch_class(member)))
+    };
+    stands_for.retain(|stand_in| is_silent(&stand_in.member));
     Standing {
         comparison: COMPLETE.id,
         kind: "complete",
@@ -2233,7 +2322,11 @@ pub fn essential_notes(notes: &BeatNotes, label: &Label) -> Standing {
             .iter()
             .filter(|lean| lean.note == note && !(lean.is_up && is_in_key(label.key, note)));
         let to = leans.find_map(|lean| member(lean.to))?;
-        Some(StandIn { note: crate::pitch::tpc_name(note), member: crate::pitch::tpc_name(to) })
+        Some(StandIn {
+            note: crate::pitch::tpc_name(note),
+            member: crate::pitch::tpc_name(to),
+            is_sixth: false,
+        })
     };
     let is_on_the_bass = notes.lowest.is_none_or(|lowest| pitch_class(lowest) == pitch_class(label.bass()));
     let leaning: Option<Vec<StandIn>> = outside.iter().map(|&note| leans_to(note)).collect();
@@ -2315,7 +2408,7 @@ pub fn bass(notes: &BeatNotes, label: &Label) -> Standing {
     Standing {
         comparison: BASS.id,
         kind: "bass",
-        lowest: notes.lowest.map(crate::pitch::tpc_name),
+        lowest: notes.lowest.filter(|_| notes.pedal_under(label).is_none()).map(crate::pitch::tpc_name),
         bass: Some(crate::pitch::tpc_name(label.bass())),
         is_arpeggiated: is_arpeggiated(notes, label),
         ..Standing::default()
@@ -2735,6 +2828,7 @@ mod tests {
             notes: vec![],
             lowest: None,
             primary: vec![],
+            staying: None,
             ornaments: vec![],
             essential: vec![],
             leans: vec![],
@@ -3125,7 +3219,7 @@ mod tests {
     }
 
     fn stand_in(note: &str, member: &str) -> StandIn {
-        StandIn { note: note.to_string(), member: member.to_string() }
+        StandIn { note: note.to_string(), member: member.to_string(), is_sixth: false }
     }
 
     /// Over C held in the bass, A falls to G (6–5): it stands for G, so I hears no note outside its chord and lacks none,
@@ -3196,6 +3290,41 @@ mod tests {
         assert_eq!(whole.missing_members(), 2);
         let (_, one) = standing_first(&chords, &label("C", Quality::Major, "G"));
         assert_eq!(prefers(&one, &whole), std::cmp::Ordering::Less);
+    }
+
+    /// Chopin's op. 28 no. 20, m. 2, beat 3: over E♭, C sounds with G and D♭, in place of the fifth of V⁷ in A♭. Without the
+    /// seventh the notes are only those of vi in first inversion, and with another note in the bass C is a plain note outside.
+    #[test]
+    fn a_sixth_above_the_root_takes_the_place_of_the_fifth_of_a_dominant() {
+        let five = label("Eb", Quality::DominantSeventh, "Eb");
+        let found = |notes: &[&str]| {
+            let notes: Vec<Tpc> = notes.iter().map(|name| tpc(name)).collect();
+            let notes = BeatNotes::of_notes(&notes);
+            (chord_tones(&notes, &five).outside_chord().0, complete(&notes, &five).missing_members())
+        };
+        assert_eq!(found(&["Eb", "Db", "G", "C"]), (0, 0));
+        assert_eq!(found(&["Eb", "Db", "G", "C", "Bb"]), (0, 0), "the fifth sounds after it");
+        assert_eq!(found(&["Eb", "G", "C"]), (1, 2), "no seventh");
+        assert_eq!(found(&["G", "Eb", "Db", "C"]), (1, 1), "no root in the bass");
+    }
+
+    /// Over a C that stays in the bass, V⁷ and vii° in C hear it as one note outside them, which need not move on, and no other
+    /// bass is asked for; under V⁷ of A it is none. Where the C comes in with the chord, it is no pedal point.
+    #[test]
+    fn a_tonic_that_stays_in_the_bass_is_a_pedal_point_under_a_dominant() {
+        let against = |slices: &[Slice], root: &str, quality: Quality| {
+            let beat = Unit { onset: 1, end: 2, is_held_into: false, level: slices[1].metric_level };
+            let chord = Label::new(c_major(), None, Chord::new(tpc(root), quality), tpc(root));
+            let notes = BeatNotes::in_window(slices, beat);
+            let is_unconvincing = nonchord_tones(&notes, &chord).outside.contains(&"C".to_string());
+            assert!(chord_tones(&notes, &chord).outside.contains(&"C".to_string()));
+            (is_unconvincing, on_the_bass(&bass(&notes, &chord)))
+        };
+        let held = moving(&["C E G G", "C D F B"]);
+        assert_eq!(against(&held, "G", Quality::DominantSeventh), (false, true));
+        assert_eq!(against(&held, "B", Quality::Diminished), (false, true));
+        assert_eq!(against(&held, "E", Quality::DominantSeventh), (true, false));
+        assert_eq!(against(&moving(&["E G C C", "C D F B"]), "G", Quality::DominantSeventh), (true, false));
     }
 
     /// How a chord, its root, quality and bass, stands on the essential notes of the first `end` of the slices given.

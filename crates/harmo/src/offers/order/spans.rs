@@ -209,7 +209,8 @@ mod tests {
     #[test]
     fn a_note_that_stands_for_a_member_counts_as_that_member() {
         let spans = Spans::of(&beats(&[&["G", "C", "E"], &["G", "B", "D"]]), 0);
-        let stand_in = |note: &str, member: &str| StandIn { note: note.into(), member: member.into() };
+        let stand_in =
+            |note: &str, member: &str| StandIn { note: note.into(), member: member.into(), is_sixth: false };
         let standing =
             Standing { stands_for: vec![stand_in("C", "B"), stand_in("E", "D")], ..Standing::default() };
         let five = reading(C, None, ("G", Quality::Major));

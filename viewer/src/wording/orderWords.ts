@@ -57,6 +57,7 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
       .concat(standing?.is_incomplete ? ["incomplete"] : [])
       .concat(standing?.unresolved?.length ? [`unresolved ${standing.unresolved.join(" ")}`] : [])
       .concat((standing?.stands_for ?? []).map(({ note, member }) => `${note} for ${member}`))
+      .concat(standing?.pedal ? [`pedal ${standing.pedal}`] : [])
       .join("|");
     const same = groups.find((group) => group.outside === outside);
     if (same) same.offers.push(offer);
@@ -81,14 +82,21 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
     const standing = standings[group.offers[0]!];
     return !!standing?.unresolved?.length && !standing.apparent?.length;
   });
+  const isSixth = (group: { offers: number[] }) =>
+    !!standings[group.offers[0]!]?.stands_for?.some((standIn) => standIn.is_sixth);
   const standIn = input.principle?.(CHORD_TONES, "stands_for");
   const firstStandIn = groups.findIndex(
     (group, index) =>
       !!standings[group.offers[0]!]?.stands_for?.length &&
+      !isSixth(group) &&
       ![firstApparent, firstDecorating, firstApart, firstIncomplete, firstUnresolved].includes(
         index,
       ),
   );
+  const sixth = input.principle?.(CHORD_TONES, "substituted_sixth");
+  const firstSixth = groups.findIndex(isSixth);
+  const pedal = input.principle?.(CHORD_TONES, "pedal");
+  const firstPedal = groups.findIndex((group) => !!standings[group.offers[0]!]?.pedal);
   const special = (index: number) =>
     index === firstApparent && apparent
       ? apparent
@@ -100,9 +108,13 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
             ? incomplete
             : index === firstUnresolved && unresolved
               ? unresolved
-              : index === firstStandIn && standIn
-                ? standIn
-                : undefined;
+              : index === firstPedal && pedal
+                ? pedal
+                : index === firstSixth && sixth
+                  ? sixth
+                  : index === firstStandIn && standIn
+                    ? standIn
+                    : undefined;
   const firstPlain = groups.findIndex((_, index) => !special(index));
   const sentences = groups.map((group, index): Sentence => {
     const names = namesWords(
@@ -643,7 +655,10 @@ function heardWords(
           ? `not every note of the seventh chord sounds, ${counting("two more notes")}`
           : "";
   const delaying = standIns.length ? standInWords(standIns, completeness) : "";
-  const root = [delaying, only, unresolved].filter((words) => words !== "").join("; ");
+  const pedal = standing?.pedal
+    ? `${noteWords(standing.pedal)} stays in the bass as a pedal point, so it need not move on by step, and it is not the chord's bass`
+    : "";
+  const root = [pedal, delaying, only, unresolved].filter((words) => words !== "").join("; ");
   if (
     outside.length === 0 &&
     root !== "" &&
@@ -663,9 +678,12 @@ function heardWords(
 
 /** Says which notes stand for which members of the chord, and that a member so delayed counts as sounding, if it does. */
 function standInWords(
-  standIns: { note: string; member: string }[],
+  standIns: { note: string; member: string; is_sixth?: boolean }[],
   completeness: Standing | undefined,
 ): string {
+  const sixth = standIns.find((standIn) => standIn.is_sixth);
+  if (sixth)
+    return `${noteWords(sixth.note)}, a sixth above the root, takes the place of the fifth, ${noteWords(sixth.member)}, so it is not counted outside the chord`;
   const notes = listWords(standIns.map(({ note }) => noteWords(note)));
   const members = listWords([...new Set(standIns.map(({ member }) => noteWords(member)))]);
   if (standIns.length > 1)

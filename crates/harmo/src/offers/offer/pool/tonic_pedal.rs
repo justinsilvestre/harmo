@@ -57,6 +57,13 @@ pub fn may_be_under(slices: &[Slice], now: usize, label: &Label) -> bool {
     is_leading_chord(label) && slices[now].bass().is_some_and(|bass| above_tonic(label, bass.tpc) == 0)
 }
 
+/// Whether `bass` is the tonic of a reading's key, or of the key its chord is applied to, and the chord a leading one there, which
+/// lacks that tonic.
+pub fn is_pedal_of(label: &Label, bass: Tpc) -> bool {
+    let within = Label { key: label.tonicized.unwrap_or(label.key), tonicized: None, ..*label };
+    is_leading_chord(&within) && above_tonic(&within, bass) == 0
+}
+
 /// Reports whether the chord of a reading that a history gives the moment, begun where that history's chord began, is heard
 /// there above a tonic pedal.
 pub fn is_under_reading(heard: &Heard, hypothesis: KeyHypothesisId, label: &Label) -> bool {
