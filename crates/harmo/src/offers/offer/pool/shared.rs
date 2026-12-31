@@ -33,10 +33,14 @@ pub type Music = (usize, usize);
 /// What decides what is read of a moment: the slices read (by address), the moment and the last slice heard (`Heard::identity`).
 pub type At = (usize, usize, usize);
 
-/// The futures of the hypotheses for the music heard last, from an early slice on: what follows a hypothesis by the report point is the
-/// same at every moment, so one serves every later moment too (`Futures::of`).
+/// How many pieces of music heard last the futures are kept for: that heard at the time, that heard once settled and the whole piece,
+/// which the readers of a moment ask about in turn.
+const MUSICS: usize = 3;
+
+/// The futures of the hypotheses for the music heard last, each from an early slice on: what follows a hypothesis by the report point is
+/// the same at every moment, so one serves every later moment too (`Futures::of`). Latest last.
 #[derive(Default)]
-pub struct FuturesHeard(Mutex<Option<(Music, usize, Arc<Futures>)>>);
+pub struct FuturesHeard(Mutex<VecDeque<(Music, usize, Arc<Futures>)>>);
 
 impl FuturesHeard {
     /// Returns the futures kept for the music heard, where they begin by the moment's slice, or builds them with `build` from a slice
@@ -44,15 +48,17 @@ impl FuturesHeard {
     pub fn get_or_build(&self, heard: &Heard, build: impl FnOnce(usize) -> Futures) -> Arc<Futures> {
         let (slices, now, last) = heard.identity();
         let mut kept = self.0.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
-        if let Some((music, from, found)) = kept.as_ref()
-            && *music == (slices, last)
-            && *from <= now
-        {
-            return Arc::clone(found);
+        let of_music = kept.iter().position(|(music, _, _)| *music == (slices, last));
+        let read = of_music.and_then(|at| kept.remove(at)).filter(|(_, from, _)| *from <= now);
+        let read = read.unwrap_or_else(|| {
+            let from = if heard.is_over() { 0 } else { now };
+            ((slices, last), from, Arc::new(build(from)))
+        });
+        let found = Arc::clone(&read.2);
+        while kept.len() >= MUSICS {
+            kept.pop_front();
         }
-        let from = if heard.is_over() { 0 } else { now };
-        let found = Arc::new(build(from));
-        *kept = Some(((slices, last), from, Arc::clone(&found)));
+        kept.push_back(read);
         found
     }
 }
