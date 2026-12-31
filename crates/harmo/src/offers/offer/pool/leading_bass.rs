@@ -268,9 +268,7 @@ fn stated_by(
         if identifying(chord).all(|member| is_found(&found, member)) {
             return Some(HeardNotes::found(found.into_iter()));
         }
-        if super::entering_bass::trial('D')
-            && is_heard_without_third(chord, |member| is_found(&found, member))
-        {
+        if is_heard_without_third(chord, |member| is_found(&found, member)) {
             let fifth = chord.members().nth(FIFTH);
             let is_fifth =
                 |note: &SliceNote| counts(note) && fifth.is_some_and(|fifth| is_same_pitch(note.tpc, fifth));

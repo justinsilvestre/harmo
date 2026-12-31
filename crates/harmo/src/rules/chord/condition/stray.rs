@@ -42,10 +42,6 @@ pub enum StrayBy {
     FigureNote {
         lowest: HeardNote,
     },
-    /// The note with which the bass line comes in later under the chord.
-    UpperLine {
-        entering: HeardNote,
-    },
 }
 
 /// What tells that a note outside a chord speaks for another.
@@ -66,7 +62,6 @@ impl Stray {
         match self.by {
             StrayBy::ChordNotSuggested(_) => Why::ChordNotSuggested,
             StrayBy::FigureNote { .. } => Why::FigureNote,
-            StrayBy::UpperLine { .. } => Why::UpperLine,
         }
     }
 
@@ -77,7 +72,6 @@ impl Stray {
                 member.into_iter().chain([with]).chain(texture.iter()).chain(next).collect()
             }
             StrayBy::FigureNote { lowest } => vec![lowest],
-            StrayBy::UpperLine { entering } => vec![entering],
         };
         [self.note].into_iter().chain(others).collect()
     }
@@ -90,8 +84,6 @@ pub enum Why {
     ChordNotSuggested,
     /// It is the bass that gives the chord its inversion, and only a note of a broken chord over a lower bass (decision 53).
     FigureNote,
-    /// It gives the chord its inversion only while the bass line rests, which then comes in under the chord (decision 73).
-    UpperLine,
 }
 
 /// Returns the note sounding at slice `now` that keeps `chord`, begun at slice `start` and ending at slice `end`, from
@@ -164,10 +156,8 @@ pub fn unresolved_notes(slices: &[Slice], chord: Chord, end: usize, now: usize) 
         match next_in_line(slices, onset, note, heard_until(slices)) {
             Adjacent::Note { slice, index } => {
                 is_step_to_member(slices, chord, note, (slice, index), end)
-                    || crate::offers::offer::pool::entering_bass::trial('r')
-                        && passes_to_member(slices, chord, note, (slice, index), end)
-                    || crate::offers::offer::pool::entering_bass::trial('n')
-                        && surrounds_member(slices, chord, note, (slice, index), end)
+                    || passes_to_member(slices, chord, note, (slice, index), end)
+                    || surrounds_member(slices, chord, note, (slice, index), end)
             }
             Adjacent::Silence | Adjacent::Beyond => false,
         }

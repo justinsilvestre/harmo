@@ -703,15 +703,6 @@ fn kept_from_moment(stray: &Stray, condition: c::Condition, music: Music) -> Tol
                 ),
             )
         }
-        StrayBy::UpperLine { entering } => (
-            format!("{note} is no bass of its own"),
-            format!(
-                "its bass, the {note} struck at {place}, belongs to an upper voice while the bass line rests. That line comes in \
-                 under the same chord with {} at {}",
-                pitch(entering.tpc()),
-                music.place(entering.slice())
-            ),
-        ),
         StrayBy::FigureNote { lowest } => (
             format!("{note} is no bass of its own"),
             format!(

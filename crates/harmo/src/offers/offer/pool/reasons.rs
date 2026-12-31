@@ -6,6 +6,7 @@ use crate::offers::offer::pool::futures::Tonics;
 use crate::rules::chord::condition::stray::{Stray, Why};
 use crate::rules::chord::let_go::LetGo;
 use crate::rules::grounds::HeardNotes;
+use crate::theory::chord::Chord;
 
 /// The first and last slice of a chord, as one history hears it along one way the music goes on.
 pub type ChordSpan = (usize, usize);
@@ -60,6 +61,11 @@ impl Offered {
     pub fn is_borne_out(&self) -> bool {
         matches!(self, Offered::BorneOut { .. })
     }
+
+    /// Reports whether the notes bear out `chord`, a dominant seventh, only without its third.
+    pub fn lacks_third(&self, chord: Chord) -> bool {
+        matches!(self, Offered::BorneOut { notes, .. } if notes.lack_third(chord))
+    }
 }
 
 impl LeftOut {
@@ -106,7 +112,6 @@ impl Reason for LeftOut {
             LeftOut::KeptOut(stray) => match stray.why() {
                 Why::ChordNotSuggested => "pool.kept_out.chord_not_suggested",
                 Why::FigureNote => "pool.kept_out.figure_note",
-                Why::UpperLine => "pool.kept_out.upper_line",
             },
         }
     }

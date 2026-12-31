@@ -665,15 +665,6 @@ pub const ENTERING_BASS: Condition = condition(
     "offer::pool::entering_bass",
 );
 
-/// A reading is left out as an inversion that an upper line makes while the bass line rests.
-pub const UPPER_LINE: Condition = condition(
-    "a note of the upper voices is no bass while the bass line rests, so it makes no inversion of a chord under which that line \
-     then comes in",
-    Basis::Decision(73),
-    Some("KPA pp. 115, 134; Caplin, Cadence, p. 212"),
-    "offer::pool::judge::over_upper_lines",
-);
-
 /// A reading is offered over the note to which one held over in the bass resolves.
 pub const SUSPENDED_BASS: Condition = condition(
     "where the bass holds a note outside a chord as the chord begins and goes from it by step to a note of the chord, the chord is \
@@ -803,7 +794,6 @@ pub fn of_not_offered(why: &NotOffered) -> Condition {
         NotOffered::Pool(LeftOut::KeptOut(stray)) => match stray.why() {
             Why::ChordNotSuggested => CHORD_NOT_SUGGESTED,
             Why::FigureNote => FIGURE_NOTE,
-            Why::UpperLine => UPPER_LINE,
         },
         NotOffered::LacksMember(_) => IDENTIFYING_MEMBER,
         NotOffered::TooCostly(_) => TOO_COSTLY,

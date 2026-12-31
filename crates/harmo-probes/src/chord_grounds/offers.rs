@@ -357,13 +357,6 @@ impl Moment<'_, '_> {
             }
             LeftOut::KeptOut(stray) => match stray.by {
                 StrayBy::ChordNotSuggested(_) => ("KeptOut, not suggested", self.is_stray(label, stray)),
-                StrayBy::UpperLine { entering: bass } => {
-                    let last = self.last;
-                    let slices = &self.only.all[..=last];
-                    let stands =
-                        entering(slices, (now, now, bass.slice()), label.chord(), bass.tpc()).is_some();
-                    ("KeptOut, upper line", stands)
-                }
                 StrayBy::FigureNote { lowest } => {
                     let slices = &self.only.hears(stray.notes()).slices()[..=self.last];
                     let basses =

@@ -221,21 +221,30 @@ fn chosen(heard: &Heard, pool: &OfferPool, config: &OfferConfig) -> ByStates {
 /// accounted for.
 enum Weighed {
     Chosen(Given),
-    Yardstick(Label),
+    Yardstick { label: Label, sets_limit: bool },
 }
 
 impl Weighed {
     fn label(&self) -> Label {
         match self {
             Weighed::Chosen(given) => given.label(),
-            Weighed::Yardstick(label) => *label,
+            Weighed::Yardstick { label, .. } => *label,
+        }
+    }
+
+    /// Whether other readings are left out for costing more than this one. None is for costing more than a dominant heard without
+    /// its third, which itself asks the listener to suppose a note.
+    fn sets_limit(&self) -> bool {
+        match self {
+            Weighed::Chosen(given) => !given.lacks_third(),
+            Weighed::Yardstick { sets_limit, .. } => *sets_limit,
         }
     }
 
     fn chosen(self) -> Option<Given> {
         match self {
             Weighed::Chosen(given) => Some(given),
-            Weighed::Yardstick(_) => None,
+            Weighed::Yardstick { .. } => None,
         }
     }
 }
@@ -312,13 +321,19 @@ fn affordable_names(
     let moment = Moment::alone(heard);
     let count = named.len();
     let mut readings: Vec<Weighed> = named.into_iter().map(Weighed::Chosen).collect();
-    readings.extend(kept.iter().map(|(given, _)| Weighed::Yardstick(given.label())));
+    let yardstick =
+        |given: &Given| Weighed::Yardstick { label: given.label(), sets_limit: !given.lacks_third() };
+    readings.extend(kept.iter().map(|(given, _)| yardstick(given)));
     let labels: Vec<Label> = readings.iter().map(Weighed::label).collect();
-    let decided = by_cost(readings, costs_of(&moment, &labels, count));
-    let told = if tells { reasons((heard, &moment), &decided, Weighed::label) } else { Vec::new() };
+    let decided = by_cost(readings, costs_of(&moment, &labels, count), Weighed::sets_limit);
+    let told = if tells {
+        reasons((heard, &moment), &decided, Weighed::label, Weighed::sets_limit)
+    } else {
+        Vec::new()
+    };
     let of_named = |(weighed, reason): (&Weighed, CostsMore)| match weighed {
         Weighed::Chosen(given) => Some((given.clone(), NotOffered::TooCostly(reason))),
-        Weighed::Yardstick(_) => None,
+        Weighed::Yardstick { .. } => None,
     };
     let too_costly = told.into_iter().filter_map(of_named).collect();
     (decided.kept.filter_map(|(weighed, _)| weighed.chosen()), too_costly)
@@ -344,10 +359,14 @@ fn affordable(
     let yardsticks = yardsticks(pool, &chosen);
     let readings = chosen.into_iter().map(Weighed::Chosen);
     let decided = decided_by_cost(&moment, readings.collect(), yardsticks);
-    let told = if tells { reasons((heard, &moment), &decided, Weighed::label) } else { Vec::new() };
+    let told = if tells {
+        reasons((heard, &moment), &decided, Weighed::label, Weighed::sets_limit)
+    } else {
+        Vec::new()
+    };
     let of_chosen = |(weighed, reason): (&Weighed, CostsMore)| match weighed {
         Weighed::Chosen(given) => Some((given.clone(), NotOffered::TooCostly(reason))),
-        Weighed::Yardstick(_) => None,
+        Weighed::Yardstick { .. } => None,
     };
     let mut not_listed: Vec<(Given, NotOffered)> = told.into_iter().filter_map(of_chosen).collect();
     let decided = withhold(heard, decided.kept.filter_map(|(weighed, _)| weighed.chosen()));
@@ -376,7 +395,7 @@ fn yardsticks(pool: &OfferPool, chosen: &[Given]) -> Vec<Label> {
 /// cheapest of those chosen.
 fn decided_by_cost(moment: &Moment, mut readings: Vec<Weighed>, yardsticks: Vec<Label>) -> ByCost<Weighed> {
     let count = readings.len();
-    readings.extend(yardsticks.into_iter().map(Weighed::Yardstick));
+    readings.extend(yardsticks.into_iter().map(|label| Weighed::Yardstick { label, sets_limit: true }));
     let labels: Vec<Label> = readings.iter().map(Weighed::label).collect();
     let mut costs = costs(moment, &labels);
     let total = |costs: &[Cost]| costs.iter().map(Cost::total).fold(f64::INFINITY, f64::min);
@@ -384,7 +403,7 @@ fn decided_by_cost(moment: &Moment, mut readings: Vec<Weighed>, yardsticks: Vec<
         readings.truncate(count);
         costs.truncate(count);
     }
-    by_cost(readings, costs)
+    by_cost(readings, costs, Weighed::sets_limit)
 }
 
 /// Returns the distinct readings of the slice heard now that `pool` offers.

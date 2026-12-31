@@ -2,7 +2,7 @@
 
 use super::futures::InPlay;
 use super::reasons::{LeftOut, Offered, Outcome, telling};
-use super::{Basses, entering_bass, key_in_play, tonic_pedal};
+use super::{Basses, key_in_play, tonic_pedal};
 use crate::engine::decision::fails;
 use crate::engine::fast_hash::{FastHashMap, folded};
 use crate::engine::model::KeyHypothesisId;
@@ -13,8 +13,6 @@ use crate::rules::chord::condition::stray::{Stray, StrayBy, stray_note, unresolv
 use crate::rules::chord::let_go::{self, LetGo};
 use crate::rules::chord::sounding;
 use crate::rules::grounds::HeardNote;
-use crate::score::lines::is_same_line;
-use crate::score::slicing::Slice;
 use crate::theory::chord::Chord;
 use crate::theory::diatonic::is_diatonic;
 use crate::theory::label::Label;
@@ -146,9 +144,6 @@ pub fn judge(heard: &Heard, mut entries: Vec<Reading>) -> Vec<Judged> {
         false => (Vec::new(), borne),
     };
     leave_out_over_figure_notes(heard, &cases.each, &mut outcomes);
-    if entering_bass::trial('w') {
-        leave_out_over_upper_lines(heard.slices(), &cases.each, &mut outcomes);
-    }
     if outcomes.iter().any(Outcome::is_ok) {
         offer_left_open((heard, &notes), &cases.each, &strays, &mut outcomes);
     } else {
@@ -393,6 +388,7 @@ fn leave_out_over_figure_notes(heard: &Heard, cases: &[Case], outcomes: &mut [Ou
     let standing: Vec<(Label, usize)> = standing.collect();
     let mut basses: FastHashMap<Chord, Option<Basses>> = FastHashMap::default();
     let mut notes: FastHashMap<Label, Option<Stray>> = FastHashMap::default();
+    let slices = heard.slices();
     for (case, outcome) in cases.iter().zip(outcomes).filter(|(_, outcome)| outcome.is_ok()) {
         let label = case.label;
         let note = *notes.entry(label).or_insert_with(|| {
@@ -401,38 +397,13 @@ fn leave_out_over_figure_notes(heard: &Heard, cases: &[Case], outcomes: &mut [Ou
             figure_note(label, basses.as_ref()?, &standing)
         });
         let Some(note) = note else { continue };
-        if let Err(why) = fails(true, || LeftOut::KeptOut(note)) {
-            *outcome = Err(why);
-        }
-    }
-}
-
-/// Leaves out each reading that stands, as an inversion that a note of an upper voice makes while the bass line rests, where that line
-/// comes in under the same chord in the same key (`entering_bass::entering`; decision 73). Which note is the bass depends on
-/// "register" among other things (Kostka, Payne and Almén 2023, p. 134), and the upper voices are above a bass that is "delayed"
-/// (Aldwell, Schachter and Cadwallader 2019, p. 355). `outcomes` says which cases stand.
-fn leave_out_over_upper_lines(slices: &[Slice], cases: &[Case], outcomes: &mut [Outcome]) {
-    let entering = cases.iter().zip(&*outcomes).filter_map(|(case, outcome)| match outcome {
-        Ok(Offered::BorneOut { bass: BassHeard::Entering, notes, .. }) => Some((case.label, notes.bass)),
-        _ => None,
-    });
-    let entering: Vec<(Label, HeardNote)> = entering.collect();
-    for (case, outcome) in cases.iter().zip(outcomes) {
-        let Ok(Offered::BorneOut { bass: BassHeard::AtMoment, notes, .. } | Offered::GoesOnAs(_, notes)) =
-            outcome
-        else {
+        let StrayBy::FigureNote { lowest } = note.by else { continue };
+        // The bass that bears the reading out may be another note of the same name, below all those of the figure.
+        let is_below = |bass: HeardNote| bass.note(slices).midi < lowest.note(slices).midi;
+        if matches!(outcome, Ok(Offered::BorneOut { notes, .. }) if is_below(notes.bass)) {
             continue;
-        };
-        let own = notes.bass.note(slices);
-        let is_above = |(label, bass): &&(Label, HeardNote)| {
-            let bass = bass.note(slices);
-            (label.key, label.chord()) == (case.label.key, case.label.chord())
-                && bass.midi < own.midi
-                && !is_same_line(bass, own)
-        };
-        let Some((_, bass)) = entering.iter().find(is_above) else { continue };
-        let by = StrayBy::UpperLine { entering: *bass };
-        if let Err(why) = fails(true, || LeftOut::KeptOut(Stray { note: notes.bass, by })) {
+        }
+        if let Err(why) = fails(true, || LeftOut::KeptOut(note)) {
             *outcome = Err(why);
         }
     }
@@ -473,7 +444,11 @@ fn offer_left_open(
         let is_resolved = resolved.entry((end, chord));
         *is_resolved.or_insert_with(|| unresolved_notes(slices, chord, end, heard.now()).is_empty())
     };
-    if cases.iter().zip(&*outcomes).any(|(case, outcome)| outcome.is_ok() && leaves_none(case)) {
+    // A dominant heard without its third has a silent member itself, so it doesn't tell against another chord that has one.
+    let is_whole = |case: &Case, outcome: &Outcome| {
+        outcome.is_ok_and(|offered| !offered.lacks_third(case.label.chord()))
+    };
+    if cases.iter().zip(&*outcomes).any(|(case, outcome)| is_whole(case, outcome) && leaves_none(case)) {
         return;
     }
     let is_open = |case: &Case| sounding::leave_open(sounding, case.label.chord(), case.label.bass());
@@ -506,7 +481,7 @@ mod tests {
     use crate::offers::offer::pool::{readings_along, states_at_moment};
     use crate::rules::default_rules;
     use crate::score::musicxml::read_score;
-    use crate::score::slicing::slice_score;
+    use crate::score::slicing::{Slice, slice_score};
     use std::path::Path;
 
     /// Judges the readings of a moment.
