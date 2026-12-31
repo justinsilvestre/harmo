@@ -790,6 +790,7 @@ Explanations of the readings offered are for learners: they start with the music
 
     **Known faults:**
     - **A key that only passes, or comes later.** In m. 23 of Schubert's "Ständchen", A⁷ goes to D major, in which the phrase ends. It is offered as V⁷/V in G too. In m. 8 of Brahms's "Der Jäger", D goes to G at the close of a phrase in G. It is offered as V/V in C, which starts only afterwards.
+    - **A series that goes on past the author's key.** In the circle of fifths of Mozart's K. 550 (KPA p. 283), the three dominants before F⁷ are now offered in B♭, as the authors name them. But the series goes on beyond F⁷, which is now ranked first as V⁷/ii in A♭, and the authors' V⁷ in B♭ falls from first to second.
     - **A bass or a seventh taken over.** The name is new, but not the chord, so a dominant that was offered over a doubtful bass is now offered so in another key too.
 
     **What it doesn't reach:** a dominant whose goal is never ranked first in the author's key.
