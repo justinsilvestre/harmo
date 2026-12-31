@@ -42,11 +42,21 @@ pub fn offered(
 
 /// Why the pool of the moment offers a reading that an interpretation gives.
 pub fn borne_out(why: &Offered, (reading, latest): (&Label, Option<usize>), music: Music) -> Told {
-    let condition = c::of_let_in(&LetIn::Held(*why));
+    let silent_third = reading.chord().members().nth(1).filter(|_| why.lacks_third(reading.chord()));
+    let condition = match silent_third {
+        Some(_) => c::WITHOUT_THIRD,
+        None => c::of_let_in(&LetIn::Held(*why)),
+    };
     let told = |short: &str, says: String| Told::new(short, says, condition);
     match why {
         Offered::BorneOut { bass, notes, .. } => {
             let (short, mut says) = by_bass(*bass, notes, reading, music);
+            if let Some(third) = silent_third {
+                says += &format!(
+                    ". Its third, {}, is silent; the music goes on to the tonic, so the chord is heard as the dominant",
+                    pitch(third)
+                );
+            }
             let first = notes.members.iter().map(HeardNote::slice).min();
             if let Some(latest) = latest.filter(|_| *bass == BassHeard::AtMoment && first < latest) {
                 says += &format!(

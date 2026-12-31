@@ -613,6 +613,7 @@ mod tests {
     use super::*;
     use crate::engine::test_layers::slice_of;
     use crate::pitch::tpc_from_name;
+    use crate::theory::key::Key;
 
     fn window(names: &[&str]) -> Window {
         let spelled: Vec<Tpc> = names.iter().map(|name| tpc_from_name(name).unwrap()).collect();
@@ -685,5 +686,33 @@ mod tests {
         assert_eq!(places, [(0, 43), (1, 59)]);
         let silent = identifying_members(&slices, (0, 1), seventh).unwrap_err();
         assert_eq!(silent.iter().collect::<Vec<_>>(), [tpc_from_name("F").unwrap()]);
+    }
+
+    #[test]
+    fn a_dominant_seventh_is_found_by_its_fifth_where_its_third_is_silent() {
+        let slices = [slice_of(0.0, &[("G", 43), ("F", 65)]), slice_of(1.0, &[("D", 62)])];
+        let lacks_third = |quality| {
+            let chord = chord("G", quality);
+            let members = identifying_members(&slices, (0, 1), chord).ok()?;
+            let bass = HeardNote::lowest(&slices, 0)?;
+            Some(NotesFound { bass, members, also: HeardNotes::default() }.lack_third(chord))
+        };
+        assert_eq!(lacks_third(Quality::DominantSeventh), Some(true));
+        assert_eq!(lacks_third(Quality::MinorSeventh), None);
+        assert!(identifying_members(&slices[..1], (0, 0), chord("G", Quality::DominantSeventh)).is_err());
+    }
+
+    #[test]
+    fn a_dominant_goes_to_the_tonic_where_that_and_its_third_sound_next() {
+        let dominant = slice_of(0.0, &[("G", 43), ("D", 62), ("F", 65)]);
+        let goes = |next: &[(&str, i32)]| {
+            let c = Key::parse("C", "major").unwrap();
+            let label =
+                Label::new(c, None, chord("G", Quality::DominantSeventh), tpc_from_name("G").unwrap());
+            goes_to_tonic(&[dominant.clone(), slice_of(1.0, next)], &label, 0)
+        };
+        assert!(goes(&[("C", 48), ("E", 64)]));
+        assert!(goes(&[("A", 45), ("C", 60), ("E", 64)]), "in a deceptive cadence");
+        assert!(!goes(&[("C", 48), ("F", 65), ("A", 69)]));
     }
 }

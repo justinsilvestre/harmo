@@ -84,3 +84,27 @@ fn a_note_that_goes_on_by_step_only_once_the_chord_has_ended_is_unresolved() {
     let slices = b_over_c_major(("C", 72, 4, true));
     assert_eq!(unresolved_notes(&slices, chord("C", Quality::Major), 0, 0).len(), 1);
 }
+
+/// Whether every note of the first beat belongs to C major or resolves in it, where a line above it takes the notes given.
+fn line_stays_in_c_major(line: &[(&'static str, i32)]) -> bool {
+    let beats: Vec<Vec<Spec>> = line
+        .iter()
+        .map(|&(name, midi)| vec![("C", 48, 1, false), ("E", 64, 2, false), (name, midi, 3, true)])
+        .collect();
+    let specs: Vec<(f64, &[Spec])> =
+        beats.iter().enumerate().map(|(at, notes)| (at as f64, notes.as_slice())).collect();
+    unresolved_notes(&slices(&specs), chord("C", Quality::Major), line.len() - 1, 0).is_empty()
+}
+
+#[test]
+fn a_run_of_passing_tones_resolves_where_it_reaches_a_chord_tone() {
+    assert!(line_stays_in_c_major(&[("A", 69), ("B", 71), ("C", 72)]));
+    assert!(!line_stays_in_c_major(&[("A", 69), ("B", 71), ("A", 69)]), "where the line turns back");
+    assert!(!line_stays_in_c_major(&[("A", 69), ("B", 71), ("E", 76)]), "where the line leaps");
+}
+
+#[test]
+fn a_neighbor_group_resolves_to_the_note_it_surrounds() {
+    assert!(line_stays_in_c_major(&[("D", 74), ("B", 71), ("C", 72)]));
+    assert!(!line_stays_in_c_major(&[("D", 74), ("B", 71), ("G", 67)]), "where the line goes elsewhere");
+}

@@ -589,6 +589,15 @@ pub const BORNE_OUT: Condition = condition(
     "offer::pool::judge",
 );
 
+/// A dominant seventh is offered though its third is silent.
+pub const WITHOUT_THIRD: Condition = condition(
+    "the dominant seventh of a key is heard though its third is silent, where its root, fifth and seventh sound, every note of the \
+     moment belongs to it or resolves within it, and the music goes on to the tonic",
+    Basis::Decision(49),
+    Some("KPA pp. 224–225; ASC p. 446"),
+    "offers::evidence::notes",
+);
+
 /// A reading is left out at a moment where a note struck on a beat stays while its chord is hardly heard.
 pub const CHORD_NOT_SUGGESTED: Condition = condition(
     "a note struck on a beat that stays for a beat, while fewer than two notes of a chord that lacks it sound, is a note of \
@@ -659,9 +668,9 @@ pub const ROOT_TO_COME: Condition = condition(
 /// A reading is offered over the note with which the bass line comes in under its chord.
 pub const ENTERING_BASS: Condition = condition(
     "where the bass line rests as the upper voices begin a chord, the chord is offered over the note with which that line comes in \
-     under them, before the music leaves the chord",
+     under them on a beat, before the music leaves the chord",
     Basis::Decision(73),
-    Some("Caplin, Cadence, p. 212; ASC p. 355"),
+    Some("ASC p. 355; Temperley 2001, p. 150"),
     "offer::pool::entering_bass",
 );
 
@@ -670,7 +679,7 @@ pub const SUSPENDED_BASS: Condition = condition(
     "where the bass holds a note outside a chord as the chord begins and goes from it by step to a note of the chord, the chord is \
      offered over that note",
     Basis::Decision(73),
-    Some("KPA pp. 195, 198; ASC p. 394"),
+    Some("KPA p. 196; ASC p. 392"),
     "offer::pool::entering_bass",
 );
 

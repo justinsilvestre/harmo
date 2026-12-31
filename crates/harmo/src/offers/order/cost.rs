@@ -573,6 +573,18 @@ mod tests {
     }
 
     #[test]
+    fn a_reading_that_sets_no_limit_leaves_no_other_out() {
+        let kept = |sets_limit: fn(&&str) -> bool| {
+            by_cost(vec!["cheap", "dear"], vec![cost(0, 0, 0.0, 0), cost(9, 9, 30.0, 5)], sets_limit)
+                .kept
+                .len()
+        };
+        assert_eq!(kept(|_| true), 1);
+        assert_eq!(kept(|reading| *reading == "dear"), 2);
+        assert_eq!(kept(|_| false), 1, "unless none does");
+    }
+
+    #[test]
     fn a_reading_left_out_for_its_cost_is_kept_with_that_rule_switched_off() {
         let decide =
             || by_cost(vec!["cheap", "dear"], vec![cost(0, 0, 0.0, 0), cost(9, 9, 30.0, 5)], |_| true);

@@ -83,3 +83,79 @@ pub fn suspended(
     let held = HeardNote::find(slices, onset, |note| note.midi == lowest.midi);
     Some(NotesFound { bass: note, members, also: HeardNotes::found(held.into_iter()) })
 }
+
+#[cfg(test)]
+mod tests {
+    use super::super::chord_bass::tests::slices;
+    use super::*;
+    use crate::pitch::tpc_from_name;
+    use crate::theory::chord::Quality;
+
+    type Notes<'a> = &'a [(&'a str, i32)];
+
+    /// Slices an eighth note long from a downbeat of 4/4, the notes below middle C in a line of their own.
+    fn over_a_bass_line(specs: &[Notes]) -> Vec<Slice> {
+        let mut slices = slices(specs);
+        for note in slices.iter_mut().flat_map(|slice| &mut slice.notes) {
+            note.voice = if note.midi < 60 { 9 } else { note.voice };
+        }
+        slices
+    }
+
+    fn of(root: &str, quality: Quality) -> Chord {
+        Chord::new(tpc_from_name(root).unwrap(), quality)
+    }
+
+    /// Whether F minor, begun at slice `start`, is heard there over the A♭ with which the bass line comes in.
+    fn comes_in_with_a_flat(specs: &[Notes], start: usize) -> bool {
+        let (slices, chord) = (over_a_bass_line(specs), of("F", Quality::Minor));
+        entering(&slices, (start, start, slices.len() - 1), chord, tpc_from_name("Ab").unwrap()).is_some()
+    }
+
+    const ALONE: Notes = &[("C", 72)];
+    const WHOLE: Notes = &[("Ab", 44), ("C", 60), ("F", 65)];
+
+    #[test]
+    fn a_chord_is_heard_over_the_note_with_which_the_bass_line_comes_in() {
+        assert!(comes_in_with_a_flat(&[ALONE, ALONE, WHOLE], 0));
+        assert!(
+            !comes_in_with_a_flat(&[ALONE, &[("D", 62), ("B", 71)], WHOLE], 0),
+            "once the music has left the chord"
+        );
+        assert!(
+            !comes_in_with_a_flat(&[&[("F", 53), ("C", 72)], ALONE, WHOLE], 0),
+            "where the bass line had begun"
+        );
+    }
+
+    #[test]
+    fn a_bass_comes_in_on_a_beat_no_stronger_than_the_chord_has_had() {
+        assert!(!comes_in_with_a_flat(&[ALONE, WHOLE], 0), "off the beat");
+        assert!(!comes_in_with_a_flat(&[ALONE, ALONE, ALONE, ALONE, WHOLE], 2), "on a stronger beat");
+    }
+
+    #[test]
+    fn a_line_alone_has_its_bass_from_the_next_beat_at_the_latest() {
+        let late = |upper: Notes| comes_in_with_a_flat(&[upper, upper, upper, upper, WHOLE], 0);
+        assert!(!late(ALONE));
+        assert!(late(&[("C", 60), ("F", 65)]));
+    }
+
+    #[test]
+    fn a_bass_that_comes_in_alone_is_a_note_of_the_line() {
+        assert!(!comes_in_with_a_flat(&[ALONE, ALONE, &[("Ab", 44)]], 0));
+    }
+
+    #[test]
+    fn a_chord_is_heard_over_the_note_to_which_a_held_bass_resolves() {
+        let held: Notes = &[("C", 48), ("D", 62), ("G", 67)];
+        let resolves = |next: Notes, start| {
+            let slices = over_a_bass_line(&[&[("B", 47), ("D", 62), ("G", 67)], held, next]);
+            suspended(&slices, (start, 1, 2), of("G", Quality::Major), tpc_from_name("B").unwrap()).is_some()
+        };
+        let resolved: Notes = &[("B", 47), ("D", 62), ("G", 67)];
+        assert!(resolves(resolved, 1));
+        assert!(!resolves(resolved, 0), "where the chord has had a bass");
+        assert!(!resolves(&[("E", 52), ("D", 62), ("G", 67)], 1), "where the bass goes elsewhere");
+    }
+}
