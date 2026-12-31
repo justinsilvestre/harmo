@@ -386,9 +386,15 @@ impl MomentNotes {
 /// - It goes on to its tonic.
 fn is_heard_as_dominant(heard: &Heard, label: &Label, (_, end): (usize, usize)) -> bool {
     let slices = &heard.slices()[..=heard.last()];
-    label.tonicized.is_none()
+    is_own_dominant(label)
         && unresolved_notes(slices, label.chord(), end, heard.now()).is_empty()
         && goes_to_tonic(slices, label, end)
+}
+
+/// Reports whether a reading's chord stands on the fifth degree of its key, and isn't applied to another.
+fn is_own_dominant(label: &Label) -> bool {
+    let degree = (pitch_class(label.chord().root) + 12 - pitch_class(label.key.tonic)) % 12;
+    label.tonicized.is_none() && degree == 7
 }
 
 /// Reports whether the music goes on from a dominant that lasts to slice `end` to the tonic of its key: the tonic and its third
@@ -700,6 +706,17 @@ mod tests {
         assert_eq!(lacks_third(Quality::DominantSeventh), Some(true));
         assert_eq!(lacks_third(Quality::MinorSeventh), None);
         assert!(identifying_members(&slices[..1], (0, 0), chord("G", Quality::DominantSeventh)).is_err());
+    }
+
+    /// The seventh chord on the fourth degree of E minor has the notes of a dominant seventh, but is no dominant there.
+    #[test]
+    fn a_dominant_seventh_on_another_degree_is_not_the_dominant_of_its_key() {
+        let on = |root: &str, tonic: &str| {
+            let chord = chord(root, Quality::DominantSeventh);
+            is_own_dominant(&Label::new(Key::parse(tonic, "minor").unwrap(), None, chord, chord.root))
+        };
+        assert!(on("A", "D"));
+        assert!(!on("A", "E"));
     }
 
     #[test]
