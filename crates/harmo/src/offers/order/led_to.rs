@@ -102,15 +102,48 @@ where
     /// The names, in the keys that the moment `now` leads to, of the chords heard there, each with the reading it renames.
     pub fn names(&self, now: usize) -> Vec<(Label, Label, LedTo)> {
         let mut found: Vec<(Label, Label, LedTo)> = Vec::new();
+        for led in self.dominants(now, |_| true, Ranked::lacks_names_in) {
+            let Some(ranked) = (self.rank)(now) else { continue };
+            for heard in ranked.as_heard().flat_map(|heard| ranked.over_each_bass(heard)) {
+                let has = has(heard.chord(), led.key).filter(|&(has, _)| self.is_heard_so(ranked, has, &led));
+                let Some((_, function)) = has else { continue };
+                let name = Label::new(led.key, function.tonicized, heard.chord(), heard.bass());
+                if !found.iter().any(|(other, _, _)| *other == name) {
+                    found.push((name, *heard, led));
+                }
+            }
+        }
+        found
+    }
+
+    /// The dominants that go to their tonic, both ranked first in their key, to which the moment `now` leads, though it is heard first
+    /// in another key. Only the keys that `is_open` lets in, given by their index, are looked for.
+    pub fn resolved(&self, now: usize, is_open: impl Fn(usize) -> bool) -> Vec<LedTo> {
+        let is_tonic = |shown| matches!(shown, Shown::Tonic(_));
+        self.dominants(now, is_tonic, |ranked, tonic| {
+            is_open(key_index(tonic.0, tonic.1)) && !ranked.is_first_in(tonic)
+        })
+    }
+
+    /// The dominants to which the moment `now` leads, where they are shown as `is_meant` asks and `is_open` tells that their tonic, a
+    /// pitch class and a mode, still matters to the readings of the moment.
+    fn dominants(
+        &self,
+        now: usize,
+        is_meant: impl Fn(Shown) -> bool,
+        is_open: impl Fn(&Ranked, (u8, Mode)) -> bool,
+    ) -> Vec<LedTo> {
+        let mut found: Vec<LedTo> = Vec::new();
         let later = (now + 1..self.slices.len()).take_while(|&last| self.is_same_phrase(last, now));
         let mut may_show = later
             .flat_map(|last| self.may_show(last).into_iter().map(move |(tonic, shown)| (last, tonic, shown)))
+            .filter(|&(_, _, shown)| is_meant(shown))
             .peekable();
         if may_show.peek().is_none() {
             return found;
         }
         let Some(ranked) = (self.rank)(now) else { return found };
-        for (last, tonic, shown) in may_show.filter(|&(_, tonic, _)| ranked.lacks_names_in(tonic)) {
+        for (last, tonic, shown) in may_show.filter(|&(_, tonic, _)| is_open(ranked, tonic)) {
             if !self.may_lead(now, tonic, last) {
                 continue;
             }
@@ -121,15 +154,7 @@ where
                     (self.rank)(at).is_some_and(|ranked| ranked.as_heard().any(is_dominant))
                 };
                 let struck = (dominant..=last).find(is_struck).unwrap_or(last);
-                let led = LedTo { key, dominant, struck, shown, place };
-                for heard in ranked.as_heard().flat_map(|heard| ranked.over_each_bass(heard)) {
-                    let has = has(heard.chord(), key).filter(|&(has, _)| self.is_heard_so(ranked, has, &led));
-                    let Some((_, function)) = has else { continue };
-                    let name = Label::new(key, function.tonicized, heard.chord(), heard.bass());
-                    if !found.iter().any(|(other, _, _)| *other == name) {
-                        found.push((name, *heard, led));
-                    }
-                }
+                found.push(LedTo { key, dominant, struck, shown, place });
             }
         }
         found
@@ -374,6 +399,32 @@ pub(super) fn keys_leading(chord: Chord) -> u32 {
     })
 }
 
+/// The chord of a reading, heard in the key `before`, if the key that it leads into has it too, each key given by its index
+/// (docs/design/listener-state.md, "Which chords the new key takes in"). None where
+/// - the two keys share their tonic: "the term change of mode, or mode mixture, is used instead" of modulation (Kostka, Payne and
+///   Almén 2023, p. 300), and the tonic tells the mode (`look_back::Arrival::Mode`);
+/// - the chord is a six-four, which mostly decorates the chord around it or its bass (pp. 134–138);
+/// - the key has it only as applied to its dominant, which "has not taken place" as a change of tonic (p. 256): it is as good a
+///   dominant of its own goal.
+///
+/// A diminished seventh chord sounds alike on each of its notes, and is given on the one that the key has as its root.
+pub(super) fn common_chord(label: &Label, before: usize, key: usize) -> Option<Chord> {
+    if before == look_back::parallel(key) || look_back::is_triad(label.quality) && label.inversion == 2 {
+        return None;
+    }
+    let roots = if label.quality == Quality::DiminishedSeventh { 4 } else { 1 };
+    let mut alike = (0..roots).map(|at| Chord::new(label.root - 3 * at, label.quality));
+    alike.find(|&chord| keys_owning(chord) >> key & 1 == 1)
+}
+
+/// The keys that have a chord otherwise than as one applied to their dominant (`has`), as a bit set by `key_index`.
+fn keys_owning(chord: Chord) -> u32 {
+    static BY_QUALITY: ByQuality = [const { OnceLock::new() }; _];
+    keys_where(chord, &BY_QUALITY, |chord, key| {
+        has(chord, key).is_some_and(|(has, _)| has != Has::OfDominant)
+    })
+}
+
 /// The keys found for the chord of each quality on the root 0.
 type ByQuality = [OnceLock<u32>; Quality::Other as usize + 1];
 
@@ -590,6 +641,45 @@ mod tests {
         let mut music = after(c_major, &[f_sharp], close);
         music.push(vec![reading(E, None, ("E", Quality::Minor))]);
         assert_eq!(names(&music, 1), []);
+    }
+
+    /// The chord of a reading in the key `before` that the key `key` has too.
+    fn shared(label: Label, before: (&str, Mode), key: (&str, Mode)) -> Option<Chord> {
+        let index = |(tonic, mode): (&str, Mode)| key_index(pitch_class(tpc_from_name(tonic).unwrap()), mode);
+        common_chord(&label, index(before), index(key))
+    }
+
+    #[test]
+    fn a_chord_may_be_borrowed_in_the_key_it_leads_into() {
+        let f_minor = reading(("Ab", Mode::Major), None, ("F", Quality::Minor));
+        assert_eq!(shared(f_minor, ("Ab", Mode::Major), C), Some(f_minor.chord()));
+    }
+
+    #[test]
+    fn a_change_of_mode_has_no_common_chord() {
+        assert_eq!(shared(reading(E, None, ("A", Quality::Minor)), E, E_MAJOR), None);
+    }
+
+    #[test]
+    fn a_six_four_is_no_common_chord() {
+        let a_minor = reading(C, None, ("A", Quality::Minor));
+        let over = |inversion| shared(Label { inversion, ..a_minor }, C, E);
+        assert_eq!([0, 1, 2].map(|inversion| over(inversion).is_some()), [true, true, false]);
+    }
+
+    #[test]
+    fn a_chord_applied_to_the_dominant_is_no_common_chord() {
+        let f_sharp = reading(("B", Mode::Minor), None, ("F#", Quality::Major));
+        assert_eq!(shared(f_sharp, ("B", Mode::Minor), E), None);
+    }
+
+    /// F𝄪–A♯–C♯–E in G♯ minor is A♯–C♯–E–G♮ in B major.
+    #[test]
+    fn a_diminished_seventh_is_common_on_the_note_that_is_its_root_in_the_key_it_leads_into() {
+        let (g_sharp, b) = (("G#", Mode::Minor), ("B", Mode::Major));
+        let leading = reading(g_sharp, None, ("F##", Quality::DiminishedSeventh));
+        let root = shared(leading, g_sharp, b).map(|chord| chord.root);
+        assert_eq!(root, tpc_from_name("A#"));
     }
 
     #[test]

@@ -109,6 +109,9 @@ fn leading(ahead: &ArrivalAhead, reading: &Label, music: Music) -> String {
                 ),
             }
         }
+        ("leading", _) => {
+            "the chord here, which leads to that dominant and belongs to that key too,".to_string()
+        }
         ("phrase", _) if ahead.from == 0 => "the chords from the start of the piece on".to_string(),
         ("phrase", _) => "the chords from the start of the phrase on".to_string(),
         _ => "its tonic".to_string(),
@@ -119,6 +122,11 @@ fn leading(ahead: &ArrivalAhead, reading: &Label, music: Music) -> String {
             format!("the dominant of {key} goes to its tonic at {arrival}, and the music goes on in {key}")
         }
         "mode" => format!("the tonic that the dominant goes to at {arrival} is that of {key}"),
+        "dominant" => {
+            format!(
+                "the dominant of {key} goes to its tonic at {arrival}, {key} being the key heard first for both"
+            )
+        }
         _ => format!("the music comes to a cadence in {key} at {arrival}"),
     };
     format!("{comes}, which lets {from} be heard in {key}, so nothing counts against that key")

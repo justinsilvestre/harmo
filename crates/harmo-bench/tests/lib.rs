@@ -3,6 +3,7 @@
 mod bass_after_rest;
 mod bootstrap;
 mod cadence;
+mod chord_before_dominant;
 mod closure;
 mod common;
 mod compare_runs;

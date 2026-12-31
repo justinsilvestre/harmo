@@ -303,7 +303,7 @@ pub const KEY_FIT: Comparison = Comparison {
               there that belongs to only one of the two keys must belong to the key, and the music must not go straight back: of the \
               two, the key heard first must not be the next whose dominant goes to its tonic in the phrase, with a note that only it has, \
               unless a cadence in another key comes before that. The key begins with the chord before the first that belongs to it alone, \
-              if it has that chord too, or else with that first one; it reaches back past no note that only the key heard first \
+              if it has that chord too, as a chord of its scale or otherwise, or else with that first one; it reaches back past no note that only the key heard first \
               has, and only as far as the same analysis stays in the key after going into it within the phrase, but always over the \
               dominant itself. Where the key heard first is that of its dominant, and the tonic of that key has just been reached in root \
               position from its own dominant, that tonic stays one, and the key begins after it. \
@@ -311,7 +311,13 @@ pub const KEY_FIT: Comparison = Comparison {
               dominant and the tonic, if the last note before the tonic to tell the two modes apart is of that mode too; but a major \
               tonic belongs to the minor key, its third raised, where it ends the group or \
               where the next note to tell the two apart is the minor key's. \
-              The chords are those of the readings \
+              A chord that leads to a \
+              dominant or leading-tone chord and its tonic, both ranked first in their key, can be heard in that key in the same way \
+              where the key has it too, though the music doesn't go on in the key, unless it is the tonic of the key in which it is \
+              heard first. It is the one chord before the first that is ranked first in that key, or any chord between two such places in the phrase. Besides the chords of its scale, a key has the Neapolitan, the augmented sixth chords and those borrowed \
+              from its parallel minor. For these, and for every chord that leads to a dominant so, three limits hold: the two keys \
+              must not be a major key and its parallel minor; the chord must not be applied to the dominant; and it must not be a \
+              six-four. The chords are those of the readings \
               ranked first, and all this is judged as the readings were ranked before going back from any arrival. Whether the music \
               moves to that key or only touches on it stays open: readings in both keys go on being offered.",
     citations: &[
@@ -338,7 +344,9 @@ pub const KEY_FIT: Comparison = Comparison {
                       p. 63 (VII in minor, \"sounding like the V in the key of the relative major\", and the minor v, which \"does not have a \
                       dominant function\"); p. 299 (what convinces the listener of a new key, \
                       among it \"the consistent use of accidentals that distinguish the second key from the first \
-                      key\"); p. 300 (closely related keys); pp. 256–257 (\"only major and minor triads can be \
+                      key\"); p. 300 (closely related keys; a move to the parallel key is \"change of mode, or mode mixture\" and no \
+                      modulation); p. 304 (\"Back up one chord\"); pp. 133–138 (the six-four, \"a much less stable sonority\", and its uses); pp. 357–364, 382 (borrowed \
+                      chords, the Neapolitan and augmented sixth chords); pp. 256–257 (\"only major and minor triads can be \
                       tonicized by secondary dominants\"); p. 273 (\"any chord that can be tonicized by a V(7) can also \
                       be tonicized by a vii°(7)\"); p. 359 (\"either viiø7/ or vii°7/ may be used to tonicize a major triad\"); pp. 357, 381 (the raised third in the tonic triad of a minor key, \"the Picardy third\", \
                       \"the only case in which a chord is 'borrowed' from the major mode for use in minor\")",
@@ -353,7 +361,7 @@ pub const KEY_FIT: Comparison = Comparison {
             locator: "p. 31 (the tritone's resolution to 1 and 3 \"creates a strong drive toward the tonic triad\"); p. 270 \
                       (in iii the leading tone lies a fifth above the bass, \"an exceptionally stable interval. This \
                       stability helps to diminish the intense upward drive of 7\"); p. 127 (\"the ear tends to hear the \
-                      repeated chord as an extension of the preceding one\"); p. 248 (\"the continuation makes us reinterpret in retrospect\"); p. 249 (the chord to reinterpret is likely \"the chord just before the first dominant in the new key\"); p. 584 (a major key and its parallel minor \"share the same dominant\"); p. 251 (\"Most modulations and many of the more extensive \
+                      repeated chord as an extension of the preceding one\"); p. 248 (\"the continuation makes us reinterpret in retrospect\"); p. 249 (the chord to reinterpret is likely \"the chord just before the first dominant in the new key\"); p. 584 (a major key and its parallel minor \"share the same dominant\"); p. 488 (iv–V6–i in G minor in Bach's chorale 201, m. 2, though the music goes on in E-flat major); p. 251 (\"Most modulations and many of the more extensive \
                       tonicizations confirm the new tonic by means of an authentic cadence\"); p. 252 (the return from the key of the \
                       dominant, by restoring the fourth degree); pp. 184, 376 (accented notes that move on by step)",
         },
@@ -405,6 +413,13 @@ pub const KEY_FIT: Comparison = Comparison {
             pages: "pp. 248–249, 252",
         },
         Principle {
+            about: "leading",
+            text: "Where a dominant and its tonic are heard in a key, listeners can understand a chord that leads there in that key \
+                   too, if it belongs to that key as well as to the one before.",
+            citation: 4,
+            pages: "pp. 248–249",
+        },
+        Principle {
             about: "mode",
             text: "A major key and the minor key on the same tonic share their dominant, so only the tonic that follows tells \
                    listeners to which of the two it belongs.",
@@ -443,7 +458,12 @@ pub const KEY_FIT: Comparison = Comparison {
                  comes back first, and applied diminished sevenths left out of the signs of minor: of the frames of `tune` where \
                  the raised third put the parallel minor before the experts' major, 281 left of 481; the chords that lead to \
                  a cadence, against main d4c9bad6: an acceptable whole reading expected first at 80.03% against 79.77%, the \
-                 readings offered the same at every moment, no order figure worse in any set or collection",
+                 readings offered the same at every moment, no order figure worse in any set or collection; the chords before a \
+                dominant and its tonic heard in their key, and chords outside the scale where the key begins one chord back, against main 2c8993cc: \
+                an acceptable whole reading expected first at 80.31% against 80.28%, within chance, and among the first two at \
+                87.60% against 87.58%; no collection worse; in a first blind sample of 40 places, two judges each, the reading \
+                put first was preferred at 23 and the one displaced at 13, which missed the bar set beforehand, and in a second, \
+                after the limits it suggested, at 30 against 8",
 };
 
 /// Notes outside the chord that behave as nonchord tones: weak, or moving on by step.
