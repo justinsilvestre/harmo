@@ -36,11 +36,12 @@ use crate::heard::Heard;
 use crate::offers::beat::{BEAT_LEVEL, Unit, unit};
 use crate::offers::config::OfferConfig;
 use crate::offers::offered::before_look_back::leading;
+use crate::offers::offered::kept_key::{KeptKey, kept_key};
 use crate::pitch::{Tpc, pitch_class};
 use crate::rules::key::group_boundary::{LOOK_AHEAD, begins_group};
 use crate::rules::sources::{
     ALDWELL_SCHACHTER_CADWALLADER_2019, BURSTEIN_STRAUS_2016, KOSTKA_PAYNE_ALMEN_2023, KRUMHANSL_1990,
-    TEMPERLEY_2001, TEMPERLEY_2007,
+    LERDAHL_2001, TEMPERLEY_2001, TEMPERLEY_2007,
 };
 use crate::score::lines::{Adjacent, is_same_line, next_in_line};
 use crate::score::slicing::{Slice, SliceNote};
@@ -312,7 +313,10 @@ pub const KEY_FIT: Comparison = Comparison {
               tonic belongs to the minor key, its third raised, where it ends the group or \
               where the next note to tell the two apart is the minor key's. \
               The chords are those of the readings \
-              ranked first, and all this is judged as the readings were ranked before going back from any arrival. Whether the music \
+              ranked first, and all this is judged as the readings were ranked before going back from any arrival. \
+              The key in which a moment was first heard, two bars after it, comes before all these, whatever is heard later, where \
+              it had shown itself in the stay around the moment, the music that was first heard in it without a break: its V or V⁷ \
+              goes to its tonic triad, both in root position, at the moment or after it. Whether the music \
               moves to that key or only touches on it stays open: readings in both keys go on being offered.",
     citations: &[
         Citation {
@@ -361,6 +365,12 @@ pub const KEY_FIT: Comparison = Comparison {
             source: BURSTEIN_STRAUS_2016,
             locator: "p. 399 (a minor key's tonic triad with its third raised \"at the end of a phrase\"; in the middle of one, it \
                       \"usually forms part of an applied chord to IV\")",
+        },
+        Citation {
+            source: LERDAHL_2001,
+            locator: "p. 202 (keys are \"provisionally settled upon at phrase boundaries\", and revising one there later \"is \
+                      jolting, for it means changing what was already fixed\"; that two bars settle it, and that a dominant going to its \
+                      tonic does, is our inference)",
         },
     ],
     principles: &[
@@ -417,6 +427,13 @@ pub const KEY_FIT: Comparison = Comparison {
                    goes to its tonic. Where both point to the same key, listeners hear the music resolving into it.",
             citation: 2,
             pages: "pp. 145, 299",
+        },
+        Principle {
+            about: "kept",
+            text: "Listeners settle on a key as the music goes, and changing one already settled is jolting. So a key that has \
+                   shown itself keeps its chords, though later music would fit another key better.",
+            citation: 6,
+            pages: "p. 202",
         },
     ],
     provenance: "measured by the order figures against order.chord_tones alone on tune, 975 pieces: an acceptable \
@@ -880,6 +897,10 @@ pub struct Standing {
     /// because of it (`look_back`; `KEY_FIT`). Nothing then speaks against the key.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub leads_to: Option<ArrivalAhead>,
+    /// The slice of the tonic to which the dominant of the reading's key goes, where the key comes before every other because the
+    /// moment was first heard in it and keeps it (`kept_key`; `KEY_FIT`). Nothing then speaks against the key.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub kept_by: Option<usize>,
     /// The segments heard that the analysis takes in, the moment's segment first counted from 1 (`KEY_FIT`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub segments: Option<(usize, usize)>,
@@ -1497,10 +1518,13 @@ impl Moment {
     pub fn of(heard: &Heard, config: &OfferConfig) -> Arc<Moment> {
         let find = || {
             let alone = Moment::alone(heard);
-            match leading(heard, &alone.keys, config) {
-                leading if leading.is_empty() => alone,
-                leading => {
-                    Arc::new(Moment { keys: KeyFits { leading, ..alone.keys.clone() }, ..(*alone).clone() })
+            let leading = leading(heard, &alone.keys, config);
+            let kept = if config.keeps_keys { kept_key(heard, config) } else { None };
+            match leading.is_empty() && kept.is_none() {
+                true => alone,
+                false => {
+                    let keys = KeyFits { leading, kept, ..alone.keys.clone() };
+                    Arc::new(Moment { keys, ..(*alone).clone() })
                 }
             }
         };
@@ -1534,7 +1558,7 @@ const STAY: f64 = 0.998;
 /// The 24 keys, a key's index being twice its tonic's pitch class, plus one for minor.
 const KEYS: usize = 24;
 
-fn key_index(tonic: u8, mode: Mode) -> usize {
+pub(super) fn key_index(tonic: u8, mode: Mode) -> usize {
     usize::from(tonic) * 2 + usize::from(mode == Mode::Minor)
 }
 
@@ -1686,6 +1710,8 @@ pub struct KeyFits {
     /// The stretches in which the moment lies that lead to a cadence heard since (`look_back`). Nothing speaks against their keys,
     /// which come before every other.
     leading: Vec<LookBack>,
+    /// The key in which the moment was first heard, where it keeps that key whatever comes later (`offered::kept_key`).
+    kept: Option<KeptKey>,
     segments: (usize, usize),
     /// The chords that come in in the moment's segment; where none does, the last before it, if every note heard in
     /// the segment belongs to it.
@@ -1739,6 +1765,7 @@ impl KeyFits {
             closed: [None; KEYS],
             resolving: [None; KEYS],
             leading: vec![],
+            kept: None,
             segments: (at + 1, segments.len()),
             chords: segments[at].chords.clone(),
             raised: None,
@@ -1750,11 +1777,16 @@ impl KeyFits {
         self.leading.iter().find(|stretch| stretch.key == key)
     }
 
-    /// Which of two keys comes first: the one in which the moment leads to a cadence, or else the one that `compare_by_fit` puts
-    /// first.
+    /// Whether the moment keeps the key, in which it was first heard (`kept_key`).
+    fn keeps(&self, key: usize) -> bool {
+        self.kept.is_some_and(|kept| kept.key == key)
+    }
+
+    /// Which of two keys comes first: the one that the moment keeps, or else the one in which it leads to a cadence, or else the
+    /// one that `compare_by_fit` puts first.
     fn compare(&self, a: usize, b: usize) -> std::cmp::Ordering {
-        let is_leading = |key: usize| self.leads_to(key).is_some();
-        is_leading(b).cmp(&is_leading(a)).then_with(|| self.compare_by_fit(a, b))
+        let given = |key: usize| (self.keeps(key), self.leads_to(key).is_some());
+        given(b).cmp(&given(a)).then_with(|| self.compare_by_fit(a, b))
     }
 
     /// Which of two keys comes first: the likelier, but a key into which the music is resolving, or else in which it last
@@ -1771,9 +1803,9 @@ impl KeyFits {
         (fit, is_likelier, self.resolving[key].is_none())
     }
 
-    /// What speaks against the key: nothing where the moment leads to a cadence in it, and else what `shortfall_by_fit` gives.
+    /// What speaks against the key: nothing where the moment keeps it or leads to a cadence in it, and else what `shortfall_by_fit` gives.
     fn shortfall(&self, key: usize) -> f64 {
-        if self.leads_to(key).is_some() { 0.0 } else { self.shortfall_by_fit(key) }
+        if self.keeps(key) || self.leads_to(key).is_some() { 0.0 } else { self.shortfall_by_fit(key) }
     }
 
     /// How much less likely the key makes the music heard than the likeliest key, as a difference of
@@ -1792,11 +1824,17 @@ impl KeyFits {
     }
 
     /// The cadence to which the key of a reading owes its place, as a finding tells it: the one to which the moment leads in the
-    /// key, where by its fit the key wouldn't come first.
+    /// key, where by its fit the key wouldn't come first and the moment doesn't keep it anyway.
     pub fn cadence_ahead(&self, label: &Label) -> Option<ArrivalAhead> {
         let key = key_index(pitch_class(label.key.tonic), label.key.mode);
-        let owed = self.leads_to(key).filter(|_| !self.is_first_by_fit(key));
+        let owed = self.leads_to(key).filter(|_| !self.is_first_by_fit(key) && !self.keeps(key));
         owed.map(|stretch| stretch.told(label.key.tonic))
+    }
+
+    /// The slice of the tonic that showed the key of a reading as the moment was first heard, where the moment keeps it.
+    pub fn kept_by(&self, label: &Label) -> Option<usize> {
+        let key = key_index(pitch_class(label.key.tonic), label.key.mode);
+        self.kept.filter(|kept| kept.key == key).map(|kept| kept.tonic)
     }
 
     /// The key that fits the music best (`compare_by_fit`). A cadence to which the moment leads doesn't change it, so that it
@@ -1932,6 +1970,7 @@ pub fn key_fit(keys: &KeyFits, label: &Label) -> Standing {
         displaces: keys.closed[key].map(name),
         resolves_before: keys.resolving[key].map(name),
         leads_to: keys.cadence_ahead(label),
+        kept_by: keys.kept_by(label),
         segments: Some(keys.segments),
         chords: keys.chords.iter().map(|chord| chords::in_key(chord, label.key)).collect(),
         ..Standing::default()

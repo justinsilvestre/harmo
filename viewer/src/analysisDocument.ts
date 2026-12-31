@@ -311,7 +311,7 @@ export interface ArrivalAhead {
  * those segments (the moment's, counted from 1, and the number heard), what the chords around the moment are in the key, and
  * how many keys come before it; the likelier comes first, and a key in which the music last closed, or into which it is
  * resolving, comes just before the closely related key it displaces. The key of a cadence to which the moment leads comes
- * before every other (`leads_to`). For
+ * before every other (`leads_to`), and the key that a moment keeps from when it was first heard comes before that (`kept_by`). For
  * `order.nonchord_tones`, the notes outside its chord that sound at the beat's onset and do not each time move on by step
  * (`outside`); the reading that has fewer comes first. For `order.complete`, the members of the reading's
  * chord that no note of the beat sounds; the reading that lacks fewer comes first. For `order.essential_notes`, the notes of
@@ -387,6 +387,9 @@ export interface Standing {
   resolves_before?: string;
   /** `order.key_fit`: the cadence in the reading's key to which the moment leads, where the key owes its place to it. */
   leads_to?: ArrivalAhead;
+  /** `order.key_fit`: the slice of the tonic to which the dominant of the reading's key goes, where the moment keeps that key from
+   * when it was first heard. */
+  kept_by?: number;
   segments?: [number, number];
   /** `order.key_fit`: what the chords that come in around the moment are in the reading's key, in the order heard. */
   chords?: ChordInKey[];
