@@ -103,8 +103,10 @@ impl Standing {
             }
             "nonchord_tones" => vec![of_notes(Reason::Unconvincing, &self.outside)],
             "complete" => {
-                let is_missing =
-                    |note: &&String| !self.stands_for.iter().any(|stand_in| stand_in.member == **note);
+                let is_missing = |note: &&String| {
+                    let mut stand_ins = self.stands_for.iter().chain(&self.in_place_of_fifth);
+                    !stand_ins.any(|stand_in| stand_in.member == **note)
+                };
                 let missing: Vec<String> = self.missing.iter().filter(is_missing).cloned().collect();
                 vec![
                     of_notes(Reason::Missing, &missing),

@@ -143,7 +143,14 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
         },
       ]
     : [];
-  const sentencesInOrder = [opening, ...sentences, ...costSentences(input), ranked, ...ties];
+  const sentencesInOrder = [
+    opening,
+    ...sentences,
+    ...inPlaceOfFifthSentences(input),
+    ...costSentences(input),
+    ranked,
+    ...ties,
+  ];
   // The notes counted are those of the half bar or bar around the beat, or of a part of a beat whose notes one chord could take in,
   // so what is said of the beat's notes would not be true.
   const isNotOfTheBeat = !!first?.is_broken || !!first?.is_struck;
@@ -158,6 +165,36 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
     title: "Why the readings come in this order",
     sentences: isBeat ? told : told.map((sentence) => startingAt(sentence, stretch)),
   };
+}
+
+/**
+ * Says of the readings whose chord lacks its fifth, but has a sixth above the bass come in where the fifth would be, that the fifth
+ * does not count as missing: "Heard as V⁷ in B♭, the chord lacks its fifth, C, but D, a sixth above the bass, comes in after the start of
+ * the beat in its place. So the missing C does not count against the chord." Readings with the same two notes share a sentence.
+ */
+function inPlaceOfFifthSentences(input: ExplanationInput): Sentence[] {
+  const groups = new Map<string, { note: string; member: string; offers: number[] }>();
+  input.offers.forEach((offer, index) => {
+    const sixth = found(offer, COMPLETE)?.in_place_of_fifth;
+    if (sixth === undefined) return;
+    const key = `${sixth.note} ${sixth.member}`;
+    const group = groups.get(key) ?? { ...sixth, offers: [] };
+    group.offers.push(index);
+    groups.set(key, group);
+  });
+  const principle = input.principle?.(COMPLETE, "in_place_of_fifth");
+  return [...groups.values()].map(({ note, member, offers }, index) => {
+    const names = namesWords(offers.map((offer) => readingName(input.offers[offer]!.reading)));
+    const [sixth, fifth] = [noteWords(note), noteWords(member)];
+    // The sixth is told by its sound; written on the same letter as the fifth, it is the fifth raised, as C♯ over F.
+    const isRaised = note[0] === member[0];
+    return {
+      text: `Heard as ${names}, the chord lacks its fifth, ${fifth}, but ${sixth}, ${isRaised ? "that fifth raised" : "a sixth above the bass"}, comes in after the start of the beat in its place. So the missing ${fifth} does not count against the chord.`,
+      sources: offers.map((offer) => ({ kind: "order" as const, offer, comparison: COMPLETE })),
+      notes: [],
+      why: index === 0 && principle ? { ...principle, rule: COMPLETE } : undefined,
+    };
+  });
 }
 
 /** What a change of key counts against a reading in the key model: ln(.998 ÷ (.002 ÷ 23)) (`order::cost::margin`). */
