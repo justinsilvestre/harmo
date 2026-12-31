@@ -130,7 +130,11 @@ impl Judged {
         Judged {
             chord: label.chord().members().fold(0, |set, note| set | 1 << pitch_class(note)),
             stand_ins: set(&mut standing.stands_for.iter().map(|stand_in| &stand_in.note)),
-            stood_for: set(&mut standing.stands_for.iter().map(|stand_in| &stand_in.member)),
+            stood_for: set(&mut standing
+                .stands_for
+                .iter()
+                .chain(&standing.in_place_of_fifth)
+                .map(|stand_in| &stand_in.member)),
         }
     }
 
@@ -209,12 +213,26 @@ mod tests {
     #[test]
     fn a_note_that_stands_for_a_member_counts_as_that_member() {
         let spans = Spans::of(&beats(&[&["G", "C", "E"], &["G", "B", "D"]]), 0);
-        let stand_in = |note: &str, member: &str| StandIn { note: note.into(), member: member.into() };
+        let stand_in =
+            |note: &str, member: &str| StandIn { note: note.into(), member: member.into(), is_sixth: false };
         let standing =
             Standing { stands_for: vec![stand_in("C", "B"), stand_in("E", "D")], ..Standing::default() };
         let five = reading(C, None, ("G", Quality::Major));
         let count = |standing: &Standing| Judged::of(&five, standing).unexplained(spans.part());
         assert_eq!((count(&Standing::default()), count(&standing)), (4, 0));
+    }
+
+    /// Over F, A and E♭, D comes in where the C of V⁷ in B♭ would be: C isn't missing, and D still lies outside the chord.
+    #[test]
+    fn a_fifth_with_a_sixth_in_its_place_is_not_missing_around_the_moment() {
+        let spans = Spans::of(&beats(&[&["F", "A", "Eb"], &["F", "A", "D"]]), 1);
+        let five = reading(C, None, ("F", Quality::DominantSeventh));
+        let in_place_of_fifth = Some(StandIn { note: "D".into(), member: "C".into(), is_sixth: false });
+        let standing = Standing { in_place_of_fifth, ..Standing::default() };
+        let count = |standing: &Standing| spans.unexplained_on_average(&Judged::of(&five, standing));
+        let (without, with) = (count(&Standing::default()), count(&standing));
+        assert!(without.missing > with.missing);
+        assert_eq!(without.outside, with.outside);
     }
 
     /// D minor passes on the second beat of a bar in C major: it explains its own beat, and C major the half bar and the bar better.

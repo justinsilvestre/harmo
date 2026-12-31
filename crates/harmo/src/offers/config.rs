@@ -23,17 +23,20 @@ pub struct OfferConfig {
     /// hypotheses, which carries no preference (docs/measures.md, "Keeping a change"). `None` keeps the pool's own
     /// order.
     pub pool_order: Option<u64>,
+    /// Whether a moment keeps the key in which it was first heard where that key had shown itself (`offered::kept_key`). Always on; no
+    /// setting names it. `kept_key` turns it off to hear how later music alone would order the keys.
+    pub keeps_keys: bool,
 }
 
 /// The default delay, in quarter notes, at which the readings offered count as settled: two bars of 4/4.
 pub const SETTLED_LAG: f64 = 8.0;
 
 /// The settings that decide which readings are offered at a moment and in which order they are found, once the search is over.
-pub type OffersBy = (OfferFilter, bool, Option<u64>);
+pub type OffersBy = (OfferFilter, bool, Option<u64>, bool);
 
 impl OfferConfig {
     pub fn offers(&self) -> OffersBy {
-        (self.offer_filter, self.common_chord_before_sign, self.pool_order)
+        (self.offer_filter, self.common_chord_before_sign, self.pool_order, self.keeps_keys)
     }
 
     /// Returns the configuration that offers readings as they stand once settled, `settled_lag` quarter notes
@@ -52,6 +55,7 @@ impl Default for OfferConfig {
             offer_filter: OfferFilter::UnheardRootOrSeventhInPlace,
             common_chord_before_sign: true,
             pool_order: None,
+            keeps_keys: true,
         }
     }
 }

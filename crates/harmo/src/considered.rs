@@ -71,13 +71,15 @@ pub enum Passed {
     },
     BorneOut(Offered),
     /// Its rank among the readings offered, from 1, why it is offered, how much more than the cheapest it costs, why it is
-    /// preferred, if it is, and the cadence to which its key owes its place in the order, if it does.
+    /// preferred, if it is, and the cadence to which its key owes its place in the order, or the
+    /// tonic that showed that key where the moment keeps it, if either does.
     Offered {
         rank: usize,
         why: LetIn,
         more: f64,
         preferred: Option<Because>,
         leads_to: Option<Box<ArrivalAhead>>,
+        kept_by: Option<usize>,
     },
 }
 
@@ -209,7 +211,9 @@ fn offered((heard, config): (&Heard, &OfferConfig), offering: &Offering, paths: 
         |(((given, affordable), group), preferred): ((&(Given, Affordable), usize), Option<Because>)| {
             let (rank, why, more) = (group + 1, given.why(), affordable.more);
             let leads_to = moment.keys.cadence_ahead(&given.label());
-            let passed = Passed::Offered { rank, why, more, preferred, leads_to: leads_to.map(Box::new) };
+            let kept_by = moment.keys.kept_by(&given.label());
+            let passed =
+                Passed::Offered { rank, why, more, preferred, leads_to: leads_to.map(Box::new), kept_by };
             given_row(heard, given, paths, (Some(passed), None))
         };
     let ranked = offering.offered.iter().zip(tied_groups(heard, &labels, config));

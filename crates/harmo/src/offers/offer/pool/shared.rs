@@ -33,16 +33,24 @@ pub type Music = (usize, usize);
 pub type At = (usize, usize, usize);
 
 /// The futures of the hypotheses for the music heard last, from an early slice on: what follows a hypothesis by the report point is the
-/// same at every moment, so one serves every later moment too (`Futures::of`).
+/// same at every moment, so one serves every later moment too (`Futures::of`). Those for the end of the piece are kept apart, since a
+/// moment read there also asks how others were first heard (`offered::kept_key`).
 #[derive(Default)]
-pub struct FuturesHeard(Mutex<Option<(Music, usize, Arc<Futures>)>>);
+pub struct FuturesHeard {
+    on_the_way: Mutex<Option<FuturesFrom>>,
+    at_the_end: Mutex<Option<FuturesFrom>>,
+}
+
+/// The music heard, the slice its futures begin at, and the futures.
+type FuturesFrom = (Music, usize, Arc<Futures>);
 
 impl FuturesHeard {
     /// Returns the futures kept for the music heard, where they begin by the moment's slice, or builds them with `build` from a slice
     /// on and keeps them: from the first slice at the end of the piece, where every moment is read, and otherwise from the moment's.
     pub fn get_or_build(&self, heard: &Heard, build: impl FnOnce(usize) -> Futures) -> Arc<Futures> {
         let (slices, now, last) = heard.identity();
-        let mut kept = self.0.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
+        let last_kept = if heard.is_over() { &self.at_the_end } else { &self.on_the_way };
+        let mut kept = last_kept.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
         if let Some((music, from, found)) = kept.as_ref()
             && *music == (slices, last)
             && *from <= now

@@ -3,6 +3,7 @@
 pub mod bass_line;
 pub mod endings;
 pub mod frames;
+mod grace;
 pub mod lines;
 pub mod meter;
 pub mod model;

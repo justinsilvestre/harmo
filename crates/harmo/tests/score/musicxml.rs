@@ -64,3 +64,69 @@ fn key_signature_of_a_transposing_part_is_read_at_sounding_pitch() {
 fn fermata_ends_are_read_from_notations() {
     assert_eq!(parse_musicxml(FERMATA_SCORE).unwrap().fermata_ends, vec![4.0]);
 }
+
+/// The pitches sounding at the start of a piano part whose lower staff holds the notes given, under an A4 in the upper.
+fn over_lower_staff(notes_xml: &str) -> Vec<i32> {
+    let text = format!(
+        r#"<score-partwise><part id="P1"><measure number="1"><attributes><divisions>1</divisions></attributes>
+        <note><pitch><step>A</step><octave>4</octave></pitch><duration>4</duration><voice>1</voice><staff>1</staff></note>
+        <backup><duration>4</duration></backup>{notes_xml}</measure></part></score-partwise>"#
+    );
+    let mut sounding: Vec<i32> =
+        parse_musicxml(&text).unwrap().notes.iter().filter(|n| n.onset == 0.0).map(|n| n.midi).collect();
+    sounding.sort();
+    sounding
+}
+
+fn low_note(step: &str, octave: i32, length: &str) -> String {
+    format!(
+        "<note>{length}<pitch><step>{step}</step><octave>{octave}</octave></pitch><voice>5</voice><staff>2</staff></note>"
+    )
+}
+
+const GRACE: &str = "<grace/>";
+const WHOLE: &str = "<duration>4</duration>";
+
+#[test]
+fn a_grace_note_below_the_chord_it_leaps_to_is_its_bass() {
+    // As in Schumann's op. 16 no. 5, m. 52: a low G before B flat and D.
+    let notes = low_note("G", 2, GRACE) + &low_note("B", 3, WHOLE);
+    assert_eq!(over_lower_staff(&notes), vec![43, 59, 69]);
+}
+
+#[test]
+fn a_slide_from_below_gives_no_bass() {
+    let notes = low_note("G", 3, GRACE) + &low_note("A", 3, GRACE) + &low_note("B", 3, WHOLE);
+    assert_eq!(over_lower_staff(&notes), vec![59, 69]);
+}
+
+#[test]
+fn a_turn_around_a_note_gives_no_bass() {
+    let notes = low_note("C", 3, GRACE) + &low_note("E", 3, GRACE) + &low_note("D", 3, WHOLE);
+    assert_eq!(over_lower_staff(&notes), vec![50, 69]);
+}
+
+#[test]
+fn a_grace_note_above_the_bass_is_left_out() {
+    let notes = low_note("E", 3, GRACE) + &low_note("C", 3, WHOLE);
+    assert_eq!(over_lower_staff(&notes), vec![48, 69]);
+}
+
+/// As in Schubert's "Die Wetterfahne", m. 8, where the piano plays the melody in octaves.
+#[test]
+fn a_grace_note_before_a_line_in_octaves_gives_no_bass() {
+    let notes = low_note("F", 2, GRACE) + &low_note("A", 2, WHOLE);
+    assert_eq!(over_lower_staff(&notes), vec![45, 69]);
+}
+
+#[test]
+fn a_low_grace_note_of_the_upper_staff_is_left_out() {
+    let text = r#"<score-partwise><part id="P1"><measure number="1"><attributes><divisions>1</divisions></attributes>
+        <note><grace/><pitch><step>E</step><octave>4</octave></pitch><voice>1</voice><staff>1</staff></note>
+        <note><pitch><step>B</step><octave>4</octave></pitch><duration>2</duration><voice>1</voice><staff>1</staff></note>
+        <backup><duration>2</duration></backup>
+        <note><rest/><duration>1</duration><voice>5</voice><staff>2</staff></note>
+        <note><pitch><step>G</step><octave>3</octave></pitch><duration>1</duration><voice>5</voice><staff>2</staff></note>
+        </measure></part></score-partwise>"#;
+    assert_eq!(parse_musicxml(text).unwrap().notes.len(), 2);
+}

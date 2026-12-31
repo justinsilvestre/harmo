@@ -66,12 +66,14 @@ moments:
   accepts:
   - reading: G maj / D
     stands: chosen
+  - reading: G maj / G
+    stands: chosen
   argued_against:
   - D maj / D
   stated: words
   sure: false
   doubt: the author says only that the eighth note should not have the root D by itself; the G chord around it is
-    read from the figure
+    read from the figure, which gives its root and not its bass, so it may go on in root position under the passing D
   reasons:
   - kind: length
     says: a single eighth note is too short to be given a root of its own

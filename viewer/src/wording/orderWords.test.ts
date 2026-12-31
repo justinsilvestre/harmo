@@ -310,6 +310,24 @@ test("does not count a member that a note stands for against a reading", () => {
   expect(textsOf([one, costing(["C", "V"], {}, [])])).toContain("Nothing speaks against I in C.");
 });
 
+test("says what a pedal point and a sixth in place of the fifth count for under a dominant", () => {
+  const having = (offered: JointOffer, found: Partial<Standing>) => ({
+    ...offered,
+    order: offered.order?.map((standing) => ({ ...standing, ...found })),
+  });
+  const stands_for = [{ note: "C", member: "Bb", is_sixth: true }];
+  const texts = textsOf([
+    having(standing("V7", ["G"]), { pedal: "G" }),
+    having(standing("V65", ["C"]), { stands_for }),
+  ]);
+  expect(texts).toContain(
+    "Heard as V⁷ in G, G is a note outside the chord; G stays in the bass as a pedal point, so it need not move on by step, and it is not the chord's bass.",
+  );
+  expect(texts).toContain(
+    "Heard as V⁶₅ in G, C, a sixth above the root, stands for the fifth, B♭, so it is not counted outside the chord.",
+  );
+});
+
 test("says what a key counts for, and when the key decides", () => {
   const there = Math.log(0.998 / (0.002 / 23));
   const offers = [
@@ -403,6 +421,11 @@ test.each([
     { displaces: "G" },
     "The music last closed in C major, its dominant moving to its tonic, both in root position, and has kept to the notes of C major since, so C major counts as fitting no less well than G major, though G major fits the music heard so far better.",
   ],
+  [
+    "last closed in with a tonic without its third",
+    { displaces: "G", third_before: "E" },
+    "The music last closed in C major, its dominant moving to its tonic, both in root position. The tonic came without its third, so the last third heard before it, E, tells that the key is C major. The music has kept to the notes of C major since, so C major counts as fitting no less well than G major, though G major fits the music heard so far better.",
+  ],
 ])(
   "says that a key the music %s counts as fitting no less well than a likelier one",
   (_, found, text) => {
@@ -477,6 +500,18 @@ test.each([
     },
     `The dominant moves to the tonic of C major at m. 1, beat 3, and so shows to which mode it belongs. That lets the dominant before it be heard in C major too. ${COUNTS} ${OTHERS}`,
   ],
+  [
+    "the chord that leads to its dominant, where that and its tonic are heard first in it",
+    {
+      by: "dominant" as const,
+      arrival: 2,
+      from: 0,
+      begins: "leading" as const,
+      turns_at: 1,
+      before: "D",
+    },
+    `The dominant of C major moves to its tonic at m. 1, beat 3, and C major is the key heard first for both. The chord here leads to that dominant, and C major has it too. ${COUNTS} ${OTHERS}`,
+  ],
 ])("says that the key of a cadence begins with %s", (_, leads_to, text) => {
   const places = {
     timeOf: (slice: number) => slice,
@@ -485,8 +520,59 @@ test.each([
   expect(textsOf([keyed("C", -14, { leads_to }), keyed("G", -10)], places)).toContain(text);
 });
 
+test("says which dominant and tonic showed the key that a moment keeps", () => {
+  const places = {
+    timeOf: (slice: number) => slice,
+    beatOf: (time: number) => ({ measure: "1", beat: time + 1 }),
+  };
+  expect(textsOf([keyed("C", -14, { kept_by: 2 }), keyed("G", -10)], places)).toContain(
+    "This moment was first heard in C major, and later music doesn't change that, because the dominant of C major goes to its tonic at m. 1, beat 3, both in root position. So nothing counts against C major here.",
+  );
+});
+
 test("says nothing of other keys where the key of a cadence is the only one offered", () => {
   const leads_to = { by: "cadence" as const, arrival: 2, from: 0, begins: "phrase" } as const;
   const texts = textsOf([keyed("C", -14, { leads_to }), keyed("C", -14, { leads_to })]);
   expect(texts.join(" ")).not.toContain("matter of hearing");
+});
+
+/** V⁷ and iii⁶ in B♭ over F, A, E♭ and D, where D comes in place of the C of V⁷, or doesn't (Bach's chorale 59, m. 8). */
+function overF(in_place_of_fifth: Standing["in_place_of_fifth"], extent: Partial<Standing> = {}) {
+  const notes = ["F", "A", "Eb", "D"];
+  const five = offer("Bb", "V7", {
+    order: [
+      { comparison: "order.chord_tones", kind: "chord_tones", notes, outside: ["D"], ...extent },
+      { comparison: "order.complete", kind: "complete", missing: ["C"], in_place_of_fifth },
+    ],
+  });
+  const three = offer("Bb", "iii6", {
+    order: [
+      { comparison: "order.chord_tones", kind: "chord_tones", notes, outside: ["Eb"], ...extent },
+      { comparison: "order.complete", kind: "complete", missing: [] },
+    ],
+  });
+  return textsOf([five, three]);
+}
+
+const SIXTH = { note: "D", member: "C" };
+
+test("says that a sixth comes in place of the fifth, whose absence does not count", () => {
+  expect(overF(SIXTH).slice(1, 4)).toEqual([
+    "Heard as V⁷ in B♭, D is a note outside the chord.",
+    "Heard as iii⁶ in B♭, E♭ is a note outside the chord.",
+    "Heard as V⁷ in B♭, the chord lacks its fifth, C, but D, a sixth above the bass, comes in after the start of the beat in its place. So the missing C does not count against the chord.",
+  ]);
+  expect(overF(undefined).join(" ")).not.toContain("in its place");
+});
+
+test("says so too where the notes counted are those of the half bar", () => {
+  expect(overF(SIXTH, { is_broken: true })[0]).toContain(
+    "comes in after the start of the half bar or bar around this beat in its place",
+  );
+});
+
+test("calls the note the fifth raised where it is written so", () => {
+  expect(overF({ note: "C#", member: "C" }).join(" ")).toContain(
+    "the chord lacks its fifth, C, but C♯, that fifth raised, comes in after the start of the beat in its place.",
+  );
 });

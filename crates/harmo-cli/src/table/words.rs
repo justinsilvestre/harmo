@@ -67,11 +67,16 @@ pub fn passed(
             silent: vec![],
         },
         Passed::BorneOut(why) => borne_out(why, (reading, None), music),
-        Passed::Offered { leads_to: Some(cadence), rank, why, more, preferred } => {
+        Passed::Offered { leads_to, kept_by, rank, why, more, preferred }
+            if leads_to.is_some() || kept_by.is_some() =>
+        {
             let (rank, why, more, preferred) = (*rank, *why, *more, *preferred);
-            let offered = Passed::Offered { leads_to: None, rank, why, more, preferred };
+            let offered = Passed::Offered { leads_to: None, kept_by: None, rank, why, more, preferred };
             let told = self::passed(&offered, reading, (at, until), (music, rules));
-            Told { says: format!("{}; {}", told.says, leading(cadence, reading, music)), ..told }
+            let led = leads_to.iter().map(|cadence| leading(cadence, reading, music));
+            let kept = kept_by.iter().map(|&tonic| keeping(tonic, reading, music));
+            let says = std::iter::once(told.says.clone()).chain(led).chain(kept);
+            Told { says: says.collect::<Vec<_>>().join("; "), ..told }
         }
         Passed::Offered { rank, why: LetIn::Held(_), more, .. } => {
             let says = match *more < 0.05 {
@@ -109,6 +114,9 @@ fn leading(ahead: &ArrivalAhead, reading: &Label, music: Music) -> String {
                 ),
             }
         }
+        ("leading", _) => {
+            "the chord here, which leads to that dominant and belongs to that key too,".to_string()
+        }
         ("phrase", _) if ahead.from == 0 => "the chords from the start of the piece on".to_string(),
         ("phrase", _) => "the chords from the start of the phrase on".to_string(),
         _ => "its tonic".to_string(),
@@ -119,9 +127,22 @@ fn leading(ahead: &ArrivalAhead, reading: &Label, music: Music) -> String {
             format!("the dominant of {key} goes to its tonic at {arrival}, and the music goes on in {key}")
         }
         "mode" => format!("the tonic that the dominant goes to at {arrival} is that of {key}"),
+        "dominant" => {
+            format!(
+                "the dominant of {key} goes to its tonic at {arrival}, {key} being the key heard first for both"
+            )
+        }
         _ => format!("the music comes to a cadence in {key} at {arrival}"),
     };
     format!("{comes}, which lets {from} be heard in {key}, so nothing counts against that key")
+}
+
+/// Tells why the moment keeps the key of a reading, in which it was first heard: at `tonic` the key's dominant has gone to its tonic.
+fn keeping(tonic: usize, reading: &Label, music: Music) -> String {
+    let (key, tonic) = (words::key(reading.key), music.place(tonic));
+    format!(
+        "the moment was first heard in {key} and keeps it, since the dominant of {key} goes to its tonic at {tonic}, both in root position, so nothing counts against that key"
+    )
 }
 
 /// Tells why a chord may begin in its key and, where it `began` before, at what place.

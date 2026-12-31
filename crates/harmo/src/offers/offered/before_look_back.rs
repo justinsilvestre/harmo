@@ -22,11 +22,8 @@ pub fn leading(heard: &Heard, keys: &KeyFits, config: &OfferConfig) -> Vec<LookB
 /// The names of the chords of the moment heard in the keys to whose dominants they lead, each with the reading it renames
 /// (`offers::order::led_to`), where `own` are the readings of the moment as `ranked_of` ranks them.
 pub fn led_to(heard: &Heard, own: &Option<Arc<Ranked>>, config: &OfferConfig) -> Vec<(Label, Label, LedTo)> {
-    let rank = |at: usize| match at == heard.now() {
-        true => own.clone(),
-        false => ranked(&heard.when(at, f64::INFINITY), config),
-    };
-    look_backs(heard, config).led_to((heard.slices(), heard.now()), &rank)
+    let rank = |at: usize| ranked(&heard.when(at, f64::INFINITY), config);
+    look_backs(heard, config).led_to((heard.slices(), heard.now()), own.as_deref(), &rank)
 }
 
 fn look_backs(heard: &Heard, config: &OfferConfig) -> Arc<LookBacks> {

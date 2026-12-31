@@ -57,6 +57,7 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
       .concat(standing?.is_incomplete ? ["incomplete"] : [])
       .concat(standing?.unresolved?.length ? [`unresolved ${standing.unresolved.join(" ")}`] : [])
       .concat((standing?.stands_for ?? []).map(({ note, member }) => `${note} for ${member}`))
+      .concat(standing?.pedal ? [`pedal ${standing.pedal}`] : [])
       .join("|");
     const same = groups.find((group) => group.outside === outside);
     if (same) same.offers.push(offer);
@@ -81,14 +82,21 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
     const standing = standings[group.offers[0]!];
     return !!standing?.unresolved?.length && !standing.apparent?.length;
   });
+  const isSixth = (group: { offers: number[] }) =>
+    !!standings[group.offers[0]!]?.stands_for?.some((standIn) => standIn.is_sixth);
   const standIn = input.principle?.(CHORD_TONES, "stands_for");
   const firstStandIn = groups.findIndex(
     (group, index) =>
       !!standings[group.offers[0]!]?.stands_for?.length &&
+      !isSixth(group) &&
       ![firstApparent, firstDecorating, firstApart, firstIncomplete, firstUnresolved].includes(
         index,
       ),
   );
+  const sixth = input.principle?.(CHORD_TONES, "substituted_sixth");
+  const firstSixth = groups.findIndex(isSixth);
+  const pedal = input.principle?.(CHORD_TONES, "pedal");
+  const firstPedal = groups.findIndex((group) => !!standings[group.offers[0]!]?.pedal);
   const special = (index: number) =>
     index === firstApparent && apparent
       ? apparent
@@ -100,9 +108,13 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
             ? incomplete
             : index === firstUnresolved && unresolved
               ? unresolved
-              : index === firstStandIn && standIn
-                ? standIn
-                : undefined;
+              : index === firstPedal && pedal
+                ? pedal
+                : index === firstSixth && sixth
+                  ? sixth
+                  : index === firstStandIn && standIn
+                    ? standIn
+                    : undefined;
   const firstPlain = groups.findIndex((_, index) => !special(index));
   const sentences = groups.map((group, index): Sentence => {
     const names = namesWords(
@@ -143,7 +155,14 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
         },
       ]
     : [];
-  const sentencesInOrder = [opening, ...sentences, ...costSentences(input), ranked, ...ties];
+  const sentencesInOrder = [
+    opening,
+    ...sentences,
+    ...inPlaceOfFifthSentences(input),
+    ...costSentences(input),
+    ranked,
+    ...ties,
+  ];
   // The notes counted are those of the half bar or bar around the beat, or of a part of a beat whose notes one chord could take in,
   // so what is said of the beat's notes would not be true.
   const isNotOfTheBeat = !!first?.is_broken || !!first?.is_struck;
@@ -158,6 +177,36 @@ export function orderSection(input: ExplanationInput): ExplanationSection | null
     title: "Why the readings come in this order",
     sentences: isBeat ? told : told.map((sentence) => startingAt(sentence, stretch)),
   };
+}
+
+/**
+ * Says of the readings whose chord lacks its fifth, but has a sixth above the bass come in where the fifth would be, that the fifth
+ * does not count as missing: "Heard as V⁷ in B♭, the chord lacks its fifth, C, but D, a sixth above the bass, comes in after the start of
+ * the beat in its place. So the missing C does not count against the chord." Readings with the same two notes share a sentence.
+ */
+function inPlaceOfFifthSentences(input: ExplanationInput): Sentence[] {
+  const groups = new Map<string, { note: string; member: string; offers: number[] }>();
+  input.offers.forEach((offer, index) => {
+    const sixth = found(offer, COMPLETE)?.in_place_of_fifth;
+    if (sixth === undefined) return;
+    const key = `${sixth.note} ${sixth.member}`;
+    const group = groups.get(key) ?? { ...sixth, offers: [] };
+    group.offers.push(index);
+    groups.set(key, group);
+  });
+  const principle = input.principle?.(COMPLETE, "in_place_of_fifth");
+  return [...groups.values()].map(({ note, member, offers }, index) => {
+    const names = namesWords(offers.map((offer) => readingName(input.offers[offer]!.reading)));
+    const [sixth, fifth] = [noteWords(note), noteWords(member)];
+    // The sixth is told by its sound; written on the same letter as the fifth, it is the fifth raised, as C♯ over F.
+    const isRaised = note[0] === member[0];
+    return {
+      text: `Heard as ${names}, the chord lacks its fifth, ${fifth}, but ${sixth}, ${isRaised ? "that fifth raised" : "a sixth above the bass"}, comes in after the start of the beat in its place. So the missing ${fifth} does not count against the chord.`,
+      sources: offers.map((offer) => ({ kind: "order" as const, offer, comparison: COMPLETE })),
+      notes: [],
+      why: index === 0 && principle ? { ...principle, rule: COMPLETE } : undefined,
+    };
+  });
 }
 
 /** What a change of key counts against a reading in the key model: ln(.998 ÷ (.002 ÷ 23)) (`order::cost::margin`). */
@@ -484,12 +533,15 @@ const arrivalPrinciples: Record<ArrivalAhead["by"], string> = {
   half_cadence: "dominant",
   resolution: "dominant",
   mode: "mode",
+  dominant: "leading",
 };
 
 function displacing(offer: ExplanationInput["offers"][number]): Displacing | undefined {
   const standing = keyStanding(offer);
-  const { leads_to, resolves_before, displaces } = standing ?? {};
+  const { kept_by, leads_to, resolves_before, displaces, third_before } = standing ?? {};
   const key = keyWords(offer.reading.key);
+  if (kept_by !== undefined)
+    return { about: "kept", words: (input) => keptWords(input, key, kept_by) };
   if (leads_to !== undefined)
     return {
       about: arrivalPrinciples[leads_to.by],
@@ -497,6 +549,11 @@ function displacing(offer: ExplanationInput["offers"][number]): Displacing | und
     };
   if (resolves_before !== undefined)
     return { about: "resolving", words: () => resolvingWords(key, keyWords(resolves_before)) };
+  if (displaces !== undefined && third_before !== undefined)
+    return {
+      about: "bare_close",
+      words: () => bareCloseWords(key, keyWords(displaces), noteWords(third_before)),
+    };
   if (displaces !== undefined)
     return { about: "closed", words: () => closedWords(key, keyWords(displaces)) };
   return undefined;
@@ -544,6 +601,16 @@ function leadingWords(input: ExplanationInput, key: string, ahead: ArrivalAhead)
   return `${arrivalWords(key, ahead, arrival && ` at ${arrival}`)} ${beginsWords(key, ahead, place(ahead.from))} So nothing counts against ${key} there.${openWords(input, key, ahead)}`;
 }
 
+/**
+ * Says that the moment keeps the key in which it was first heard, and where its dominant goes to its tonic: "This moment was first heard in C major,
+ * and later music doesn't change that, because the dominant of C major goes to its tonic at m. 3, beat 1, both in root position."
+ */
+function keptWords(input: ExplanationInput, key: string, tonic: number): string {
+  const time = input.timeOf?.(tonic);
+  const at = time === undefined ? "" : ` at ${onsetsWords(input, [time], true)}`;
+  return `This moment was first heard in ${key}, and later music doesn't change that, because the dominant of ${key} goes to its tonic${at}, both in root position. So nothing counts against ${key} here.`;
+}
+
 /** What makes the key clear, and where (`at`). */
 function arrivalWords(key: string, ahead: ArrivalAhead, at: string): string {
   switch (ahead.by) {
@@ -553,6 +620,8 @@ function arrivalWords(key: string, ahead: ArrivalAhead, at: string): string {
       return `The dominant of ${key} moves to its tonic${at}, and the music goes on in ${key}.`;
     case "mode":
       return `The dominant moves to the tonic of ${key}${at}, and so shows to which mode it belongs.`;
+    case "dominant":
+      return `The dominant of ${key} moves to its tonic${at}, and ${key} is the key heard first for both.`;
     default:
       return `The music comes to a cadence in ${key}${at}, its dominant moving to its tonic, both in root position.`;
   }
@@ -572,6 +641,8 @@ function beginsWords(key: string, ahead: ArrivalAhead, from: string): string {
     }
     case "phrase":
       return `${lets} from the start of the ${ahead.from === 0 ? "piece" : "phrase"} on.`;
+    case "leading":
+      return `The chord here leads to that dominant, and ${key} has it too.`;
     case "cadence":
       return `That lets its tonic be heard in ${key}.`;
   }
@@ -590,6 +661,11 @@ function openWords(input: ExplanationInput, key: string, ahead: ArrivalAhead): s
 
 function closedWords(key: string, other: string): string {
   return `The music last closed in ${key}, its dominant moving to its tonic, both in root position, and has kept to the notes of ${key} since, so ${key} counts as fitting no less well than ${other}, though ${other} fits the music heard so far better.`;
+}
+
+/** The same where the tonic came without its third, `third` being the one heard last before it. */
+function bareCloseWords(key: string, other: string, third: string): string {
+  return `The music last closed in ${key}, its dominant moving to its tonic, both in root position. The tonic came without its third, so the last third heard before it, ${third}, tells that the key is ${key}. The music has kept to the notes of ${key} since, so ${key} counts as fitting no less well than ${other}, though ${other} fits the music heard so far better.`;
 }
 
 function resolvingWords(key: string, other: string): string {
@@ -631,7 +707,10 @@ function heardWords(
           ? `not every note of the seventh chord sounds, ${counting("two more notes")}`
           : "";
   const delaying = standIns.length ? standInWords(standIns, completeness) : "";
-  const root = [delaying, only, unresolved].filter((words) => words !== "").join("; ");
+  const pedal = standing?.pedal
+    ? `${noteWords(standing.pedal)} stays in the bass as a pedal point, so it need not move on by step, and it is not the chord's bass`
+    : "";
+  const root = [pedal, delaying, only, unresolved].filter((words) => words !== "").join("; ");
   if (
     outside.length === 0 &&
     root !== "" &&
@@ -651,9 +730,12 @@ function heardWords(
 
 /** Says which notes stand for which members of the chord, and that a member so delayed counts as sounding, if it does. */
 function standInWords(
-  standIns: { note: string; member: string }[],
+  standIns: { note: string; member: string; is_sixth?: boolean }[],
   completeness: Standing | undefined,
 ): string {
+  const sixth = standIns.find((standIn) => standIn.is_sixth);
+  if (sixth)
+    return `${noteWords(sixth.note)}, a sixth above the root, stands for the fifth, ${noteWords(sixth.member)}, so it is not counted outside the chord`;
   const notes = listWords(standIns.map(({ note }) => noteWords(note)));
   const members = listWords([...new Set(standIns.map(({ member }) => noteWords(member)))]);
   if (standIns.length > 1)

@@ -282,20 +282,21 @@ export interface WholeCost {
 /** The cadence that makes a key clear, and where the key begins because of it (`offers::order::look_back`). */
 export interface ArrivalAhead {
   /** Whether the music comes to a cadence there, to rest on the dominant, or from a dominant to its tonic: in any
-   * position, going on in the key, or in the other mode than the one heard before. */
-  by: "cadence" | "half_cadence" | "resolution" | "mode";
+   * position, going on in the key, in the other mode than the one heard before, or both heard first in the key without going back. */
+  by: "cadence" | "half_cadence" | "resolution" | "mode" | "dominant";
   /** The slice at which the chord that makes the key clear arrives. */
   arrival: number;
   /** The slice at which the key begins. */
   from: number;
-  /** Whether the key begins with the first chord that belongs to it and not to the key before, with the phrase or the piece, or
-   * only with the tonic of the cadence. */
-  begins: "chord" | "phrase" | "cadence";
+  /** Whether the key begins with the first chord that belongs to it and not to the key before, with the phrase or the piece,
+   * only with the tonic of the cadence, or with the chord that leads to its dominant. */
+  begins: "chord" | "phrase" | "cadence" | "leading";
   /** The notes, from the root, of the first chord that belongs to it and not to the key before. */
   chord?: string[];
-  /** The slice at which that chord is heard, where the key begins with the chord before it. */
+  /** The slice at which that chord is heard, where the key begins with the chord before it, or at which the dominant begins to which
+   * the chord leads. */
   turns_at?: number;
-  /** The key before, to which that chord doesn't belong. */
+  /** The key before, to which that chord doesn't belong, or in which the chord that leads to the dominant is heard first. */
   before?: string;
 }
 
@@ -311,7 +312,7 @@ export interface ArrivalAhead {
  * those segments (the moment's, counted from 1, and the number heard), what the chords around the moment are in the key, and
  * how many keys come before it; the likelier comes first, and a key in which the music last closed, or into which it is
  * resolving, comes just before the closely related key it displaces. The key of a cadence to which the moment leads comes
- * before every other (`leads_to`). For
+ * before every other (`leads_to`), and the key that a moment keeps from when it was first heard comes before that (`kept_by`). For
  * `order.nonchord_tones`, the notes outside its chord that sound at the beat's onset and do not each time move on by step
  * (`outside`); the reading that has fewer comes first. For `order.complete`, the members of the reading's
  * chord that no note of the beat sounds; the reading that lacks fewer comes first. For `order.essential_notes`, the notes of
@@ -359,18 +360,27 @@ export interface Standing {
    * the same bass, as a suspension does; they do not count as outside the chord. `order.complete`: that note where it is
    * the only one, so that its member, though in `missing`, does not count as missing. `order.essential_notes`: all the
    * notes of `outside`, where each is an appoggiatura or a suspension to the chord, so that the reading does not come
-   * later. */
-  stands_for?: { note: string; member: string }[];
+   * later. `is_sixth`: the note is the sixth above a dominant's root, which takes the place of its fifth without having to
+   * move there. */
+  stands_for?: { note: string; member: string; is_sixth?: boolean }[];
+  /** `order.chord_tones`: the tonic that stays in the bass as a pedal point under the reading's chord, a dominant or
+   * leading-tone chord. It is among the notes `outside`, but need not move on by step, and is not the chord's bass. */
+  pedal?: string;
   /** `order.chord_tones`: the notes of `outside` that each time move on at once by step to a member of the chord. They count
    * for less than other notes outside it. */
   ornamental?: string[];
+  /** `order.chord_tones` and `order.complete`: the sixth above the bass (`note`) that comes in after the start of the beat in
+   * place of the chord's fifth (`member`), which does not sound, over the tonic or the dominant. The note counts as outside the
+   * chord still, but its fifth, though in `missing`, does not count as missing. */
+  in_place_of_fifth?: { note: string; member: string };
   missing?: string[];
   /** `order.six_four`: whether the reading's chord is a triad over its fifth; if so, it comes later, unless it stands
    * in one of the two uses below. */
   is_six_four?: boolean;
   /** `order.six_four`: whether that six-four is a pedal one, over a bass that stays from a triad in root position. */
   is_pedal?: boolean;
-  /** `order.six_four`: whether that six-four is on the tonic and delays the dominant that follows over the same bass. */
+  /** `order.six_four`: whether that six-four is on the tonic and delays the dominant that follows over the same bass.
+   * `order.position`: whether the reading's chord makes such a six-four there, so that it comes first over its fifth. */
   is_cadential?: boolean;
   /** `order.six_four`: whether the reading's chord is a triad in first inversion over the fifth degree or the tonic that the
    * notes do not set apart from the six-four over the same bass; if so, it comes as late as a six-four. */
@@ -382,11 +392,16 @@ export interface Standing {
   /** `order.key_fit`: the closely related key just before which the reading's key comes, since the music last closed in
    * the reading's key. */
   displaces?: string;
+  /** `order.key_fit`: where the tonic of that close came without its third, the third degree heard last before it. */
+  third_before?: string;
   /** `order.key_fit`: the closely related key just before which the reading's key comes, since the music is resolving into
    * the reading's key. */
   resolves_before?: string;
   /** `order.key_fit`: the cadence in the reading's key to which the moment leads, where the key owes its place to it. */
   leads_to?: ArrivalAhead;
+  /** `order.key_fit`: the slice of the tonic to which the dominant of the reading's key goes, where the moment keeps that key from
+   * when it was first heard. */
+  kept_by?: number;
   segments?: [number, number];
   /** `order.key_fit`: what the chords that come in around the moment are in the reading's key, in the order heard. */
   chords?: ChordInKey[];
@@ -398,6 +413,8 @@ export interface Standing {
   fifths?: number;
   lowest?: string;
   bass?: string;
+  /** `order.bass`: whether the bass has only moved on from the reading's bass through the notes of its chord, within the bar. */
+  is_arpeggiated?: boolean;
   /** `order.position`: whether the reading's chord is in inversion; if so, it comes later. */
   is_inverted?: boolean;
 }

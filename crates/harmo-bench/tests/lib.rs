@@ -1,8 +1,10 @@
 //! The tests of the harmo-bench crate, laid out as its source: the tests of `src/a/b.rs` are in `a/b.rs`.
 
+mod bare_tonic;
 mod bass_after_rest;
 mod bootstrap;
 mod cadence;
+mod chord_before_dominant;
 mod closure;
 mod common;
 mod compare_runs;
@@ -32,6 +34,7 @@ mod run_comparison;
 mod search_census;
 mod settings;
 mod shared_reading;
+mod sixth_for_fifth;
 mod surface;
 mod sweep;
 mod texture_analysis_properties;
