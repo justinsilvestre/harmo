@@ -19,9 +19,9 @@ pub fn leading(heard: &Heard, keys: &KeyFits, config: &OfferConfig) -> Vec<LookB
     look_backs(heard, config).leading((heard.slices(), heard.now()), keys, &rank)
 }
 
-/// The names of the chords of the moment heard in the keys to whose dominants they lead (`offers::order::led_to`), and as applied to the
-/// chords that they go to (`offers::order::applied_to`), or as others that sound like them (`offers::order::by_resolution`), each with the reading it renames, where `own` are the readings of the
-/// moment as `ranked_of` ranks them.
+/// The names of the chords of the moment heard in the keys to whose dominants they lead (`offers::order::led_to`), as applied to the
+/// chords that they go to (`offers::order::applied_to`), or as others that sound like them (`offers::order::by_resolution`). Each comes
+/// with the reading it renames, where `own` are the readings of the moment as `ranked_of` ranks them.
 pub fn led_to(
     heard: &Heard,
     own: &Option<Arc<Ranked>>,
