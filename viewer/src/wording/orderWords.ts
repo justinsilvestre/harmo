@@ -735,7 +735,7 @@ function standInWords(
 ): string {
   const sixth = standIns.find((standIn) => standIn.is_sixth);
   if (sixth)
-    return `${noteWords(sixth.note)}, a sixth above the root, takes the place of the fifth, ${noteWords(sixth.member)}, so it is not counted outside the chord`;
+    return `${noteWords(sixth.note)}, a sixth above the root, stands for the fifth, ${noteWords(sixth.member)}, so it is not counted outside the chord`;
   const notes = listWords(standIns.map(({ note }) => noteWords(note)));
   const members = listWords([...new Set(standIns.map(({ member }) => noteWords(member)))]);
   if (standIns.length > 1)

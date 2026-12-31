@@ -212,10 +212,10 @@ pub const CHORD_TONES: Comparison = Comparison {
         },
         Principle {
             about: "substituted_sixth",
-            text: "In a dominant chord in root position, the sixth above the root may take the place of the fifth. The notes are \
-                   then those of the mediant triad in first inversion, but the chord works as a dominant.",
+            text: "In a dominant chord in root position, the sixth above the root may decorate the fifth or take its place. The \
+                   notes are then those of the mediant triad in first inversion, but the chord works as a dominant.",
             citation: 2,
-            pages: "pp. 419–420",
+            pages: "pp. 419–423",
         },
         Principle {
             about: "pedal",
@@ -2231,26 +2231,28 @@ fn stand_ins(notes: &BeatNotes, label: &Label) -> Vec<StandIn> {
     }
 }
 
-/// The sixth above the root of the reading's dominant seventh chord, where it takes the place of the fifth: "the dominant chord in
-/// root position with a substituted 6th" holds the notes of iii⁶, "but the function is clearly dominant. To analyze the cadence
-/// ... as iii⁶–I would certainly be an error" (Kostka, Payne and Almén 2023, pp. 419–420). The root must sound lowest and the
-/// third and the seventh sound too, since they are what makes the chord a dominant, and no other note may lie outside the chord:
-/// with the fourth above the root, the sixth makes a six-four.
+/// The sixth above the root of the reading's dominant chord, where it takes the place of the fifth: "a V or V7 chord in which the
+/// 6th above the root (3̂) is used instead of the 5th of the chord" (Kostka, Payne and Almén 2023, p. 423). It holds the notes of
+/// iii⁶, "but the function is clearly dominant. To analyze the cadence ... as iii6–I would certainly be an error" (p. 420). The
+/// root must sound lowest and the third and the seventh sound too, since they are what makes the chord a dominant, and no note
+/// outside V⁷ but the sixth: with the fourth above the root, the sixth makes a six-four. The fifth may sound before or after the
+/// sixth, which then "decorates the 5th" (Aldwell, Schachter and Cadwallader 2019, pp. 334–335). V hears the seventh as a note outside
+/// it, but over the same notes the sixth does for it what it does for V⁷.
 fn substituted_sixth(notes: &BeatNotes, label: &Label) -> Option<StandIn> {
-    if label.quality != Quality::DominantSeventh {
+    let root = pitch_class(label.root);
+    let is_dominant_triad =
+        label.quality == Quality::Major && (root + 5) % 12 == pitch_class(label.reference_key().tonic);
+    if !is_dominant_triad && label.quality != Quality::DominantSeventh {
         return None;
     }
-    let [root, third, fifth, seventh] = label.chord().members().collect::<Vec<Tpc>>()[..] else {
-        return None;
-    };
-    let sounds = |member: Tpc| notes.notes.iter().any(|&note| pitch_class(note) == pitch_class(member));
-    let is_over_root = notes.lowest.is_some_and(|lowest| pitch_class(lowest) == pitch_class(root));
-    let is_sixth = |note: &Tpc| matches!((pitch_class(*note) + 12 - pitch_class(root)) % 12, 8 | 9);
-    let is_member =
-        |note: Tpc| label.chord().members().any(|member| pitch_class(member) == pitch_class(note));
-    let mut outside = notes.notes.iter().copied().filter(|&note| !is_member(note));
-    let sixth = outside.next().filter(is_sixth).filter(|_| outside.next().is_none())?;
-    (is_over_root && sounds(third) && sounds(seventh)).then(|| StandIn {
+    let above = |note: Tpc| (pitch_class(note) + 12 - root) % 12;
+    let sounds = |interval: u8| notes.notes.iter().any(|&note| above(note) == interval);
+    let is_over_root = notes.lowest.is_some_and(|lowest| above(lowest) == 0);
+    let mut outside = notes.notes.iter().copied().filter(|&note| !matches!(above(note), 0 | 4 | 7 | 10));
+    let sixth =
+        outside.next().filter(|&note| matches!(above(note), 8 | 9)).filter(|_| outside.next().is_none())?;
+    let fifth = label.chord().members().nth(2)?;
+    (is_over_root && sounds(4) && sounds(10)).then(|| StandIn {
         note: crate::pitch::tpc_name(sixth),
         member: crate::pitch::tpc_name(fifth),
         is_sixth: true,
@@ -3420,6 +3422,25 @@ mod tests {
         assert_eq!(found(&["Eb", "Db", "G", "C", "Bb"]), (0, 0), "the fifth sounds after it");
         assert_eq!(found(&["Eb", "G", "C"]), (1, 2), "no seventh");
         assert_eq!(found(&["G", "Eb", "Db", "C"]), (1, 1), "no root in the bass");
+    }
+
+    /// Over A♭, C and G♭, F takes the place of E♭ in V of D♭ as it does in V⁷, which hears the G♭ too. I in A♭ is no dominant.
+    #[test]
+    fn a_sixth_takes_the_place_of_the_fifth_in_v_as_in_v7() {
+        let notes = BeatNotes::of_notes(&["Ab", "Gb", "C", "F"].map(tpc));
+        let found = |tonic: &str, quality: Quality| {
+            let key = Key { tonic: tpc(tonic), mode: Mode::Major };
+            let chord = Label::new(key, None, Chord::new(tpc("Ab"), quality), tpc("Ab"));
+            let standing = chord_tones(&notes, &chord);
+            (
+                standing.stands_for.len(),
+                standing.outside_chord().0,
+                complete(&notes, &chord).missing_members(),
+            )
+        };
+        assert_eq!(found("Db", Quality::DominantSeventh), (1, 0, 0));
+        assert_eq!(found("Db", Quality::Major), (1, 1, 0));
+        assert_eq!(found("Ab", Quality::Major), (0, 2, 1));
     }
 
     /// Over a C that stays in the bass, V⁷ and vii° in C hear it as one note outside them, which need not move on, and no other

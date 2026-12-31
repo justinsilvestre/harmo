@@ -324,7 +324,7 @@ test("says what a pedal point and a sixth in place of the fifth count for under 
     "Heard as V⁷ in G, G is a note outside the chord; G stays in the bass as a pedal point, so it need not move on by step, and it is not the chord's bass.",
   );
   expect(texts).toContain(
-    "Heard as V⁶₅ in G, C, a sixth above the root, takes the place of the fifth, B♭, so it is not counted outside the chord.",
+    "Heard as V⁶₅ in G, C, a sixth above the root, stands for the fifth, B♭, so it is not counted outside the chord.",
   );
 });
 
