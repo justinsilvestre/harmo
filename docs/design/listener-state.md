@@ -307,6 +307,7 @@ A common chord is heard first in the key held and then "subsequently reinterpret
 <a id="a-chord-that-leads-to-a-chord-of-another-key"></a>**A chord that leads to a chord of another key** (decision 69). A dominant may sound before the key that it belongs to is heard. At the opening of a piece in C major, C–E–G–B♭ is a dominant seventh in F, and only the F major chord after it, heard as IV, shows it to be V⁷/IV. "A change of tonic has not taken place" with an applied chord (KPA p. 256), so it is named in the key of the passage. So where a chord goes, as a dominant or leading-tone chord, to one ranked first in X, the listener names it in X too: applied to the degree that it goes to, or as X's own dominant where it goes to the tonic of X, in whichever mode that tonic sounds.
 - **The next chord decides.** The goal is the chord heard next in the phrase, not any later one.
 - **A series of dominants,** each going to the next, is named in the key that its last one leads to: KPA (p. 283) name such a circle of fifths in B♭ major as V⁷/vi, V⁷/ii, V⁷/V and V⁷.
+- **A borrowed degree can be the goal too** (decision 73). In the first movement of Haydn's op. 9 no. 2, where B♭ major borrows from the minor, D♭–F–A♭–C♭ before G♭ major is V⁶₅/♭VI (KPA pp. 362–363). The listener often hears such a goal first in the minor key on the same tonic, as VI in B♭ minor. The dominant is then named in B♭ major too, where harmo offers the goal there as a borrowed chord.
 - **With its seventh or without.** Whether the seventh belongs to the chord is a question of its own, so where harmo offers the dominant both ways, it names both.
 - **Only the name is new,** as for a chord that leads to a dominant, and it may cost no more than the others.
 
@@ -319,17 +320,21 @@ A common chord is heard first in the key held and then "subsequently reinterpret
 
 **A chord that prepares an applied dominant** (decision 72). In G major, F–A–C before V⁶₅/IV is IV⁶/IV, and in E♭ major an Italian sixth before V/ii is It⁶/ii. "Secondary functions other than V, vii°, and vi also occur occasionally" (KPA p. 297), and in the slow movement of Tchaikovsky's Fifth Symphony "we can tell from the context that they are secondary iiø7 chords" (p. 289). An extended tonicization may include "Subdominant harmonies that relate to the goal chord" (B&S p. 386). So the chord is named by way of the degree to which the dominant is applied:
 - **As its ii, its IV or its augmented sixth chord,** where the chord that follows is ranked first as a dominant applied to that degree.
-- **Only where the chord isn't one of the key's own scale,** since such a chord has a plain numeral there.
+- **As the six-four on its tonic,** where that delays the dominant over the same bass: in C major, a six-four over D that goes to V/V is I⁶₄/V.
+- **Only where the plain numeral wouldn't do.** In C major, A–C–E before V⁷/V is vi, and harmo doesn't offer it as ii/V too. A minor triad on the second degree of a minor key isn't taken for its ii either.
 - **Only the name is new,** as for the chords above.
 
 ### The reading from home
 
 **When home comes back, the chords of the visit are named from home too** (decision 70). In D major, C♯ major is a dominant of F♯ minor and no chord of D, so once it sounds, no interpretation holds D major any more, and i in F♯ minor can't be heard as iii in D. But an analyst who hears D major return hears that it went on beneath: KPA name such chords iii and ii, each with a ii–V–i of its own (pp. 289–290), and say that a passage that returns to the first key immediately "might more properly be called a tonicization" (p. 256). An extended tonicization is labelled in relation to its goal chord (B&S p. 386).
 
-- **When it applies:** the home key was heard before the visit and comes back after it, by the rules of [the key that goes on beneath another](key-beneath.md). The name is added once the chord at which home comes back has settled, two bars after it begins.
+- **When it applies:** in most cases the home key was heard before the visit and comes back after it, by the rules of [the key that goes on beneath another](key-beneath.md). The name is added once the chord at which home comes back has settled, two bars after it begins.
 - **Only the name is new.** The chord must be offered in the key visited, as the reading ranked first there two bars on. The home key costs it nothing, since the music has shown that it goes on. The chord still pays for its distance from the tonic of home. The key visited keeps its own reading, and the states held don't change.
-- **Only names that the readings have:** degrees of home and dominants applied to them, but not iiø⁶₅/iii.
-- **Not where home is known in another way.** Where the main key closes after other keys have settled, or where the music opened away from home, harmo says which key goes on beneath but adds no reading. On `tune-order100`, naming those chords too would have brought about 2,560 doubtful frames of an eighth of a quarter note, with an acceptable reading won at 54.
+- **How the chord is named:** by its own numeral in the home key, or by way of the degree visited. The chords named by way of a degree are its dominants, V and vii°, and the chords that prepare them: its ii, IV and vi, and its augmented sixth chords. KPA name IV⁶/IV (p. 288), iiø⁶₅/iii (p. 289) and VI/vi (pp. 286–287) so. Harmo doesn't name a chord as the I, III or VII of a degree, since the books don't.
+- **The dominant before the visit belongs to it.** Where the listener hears it as applied in a third key, as V⁶₅/♭VI in B♭ before a visit to G♭ within E♭, it is named from E♭ as V⁶₅/♭III all the same.
+- **The six-four that delays the dominant of the key visited** is named by way of the degree too: in a visit to G major within C major, D–G–B before D major is I⁶₄/V.
+- **The tonic triad of home within a visit** is named both ways: C major in a visit to G is I, and IV/V.
+- **Where the listener learns of the home key in another way,** harmo names the chords from it as well: where the music opened away from home, and where the main key closes after other keys. The home key need not stand right before or after the visit, since other visits may come between.
 
 ### Applied chords, a return, relative and parallel keys
 

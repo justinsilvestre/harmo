@@ -131,7 +131,7 @@ mod tests {
 
     /// The names that the first of the chords is given, each chord given with its readings, the first ranked first.
     fn names_of_first(chords: &[Vec<Label>]) -> Vec<String> {
-        let slices = beats(&vec![["C", "F", "G", "B", "D", "Bb"].as_slice(); chords.len()]);
+        let slices = beats(&vec![["C", "F", "G", "B", "D", "Bb", "Ab"].as_slice(); chords.len()]);
         let ranked: Vec<Ranked> = chords.iter().map(|labels| first_of(labels)).collect();
         let named = names(&slices, 0, &|at| ranked.get(at)).into_iter();
         named.map(|(name, _, _)| format!("{} in {}", name.figure(), name.key.name())).collect()
@@ -157,6 +157,24 @@ mod tests {
         let first = seventh(("G", Mode::Major), "D");
         let chords = [first, seventh(C, "G"), seventh(F, "C"), vec![reading(F, None, ("F", Quality::Major))]];
         assert_eq!(names_of_first(&chords), ["V7/V in C", "V7/ii in F"]);
+    }
+
+    /// The names of a dominant before a chord ranked first in C minor and offered in C major too.
+    fn names_before_a_chord_of_c_minor(dominant: &str, goal: (&str, Quality)) -> Vec<String> {
+        let dominant = reading(C_MINOR, None, (dominant, Quality::DominantSeventh));
+        names_of_first(&[vec![dominant], vec![reading(C_MINOR, None, goal), reading(C, None, goal)]])
+    }
+
+    #[test]
+    fn a_dominant_is_applied_to_a_borrowed_degree() {
+        let names = names_before_a_chord_of_c_minor("Eb", ("Ab", Quality::Major));
+        assert!(names.contains(&"V7/bVI in C".into()), "{names:?}");
+    }
+
+    #[test]
+    fn the_dominant_that_both_modes_share_is_no_borrowed_degree() {
+        let names = names_before_a_chord_of_c_minor("D", ("G", Quality::Major));
+        assert!(names.iter().all(|name| !name.ends_with(" in C")), "{names:?}");
     }
 
     #[test]

@@ -2,7 +2,7 @@
 
 Analysts often hear a passage in a key of its own and still within another key, which goes on beneath it. In D major the third and second degrees may each come with a dominant of their own, C♯–F♯ minor and B–E minor, before D major returns. An analyst can name F♯ minor there as i of F♯ minor, or from home as iii of D major. Harmo names the chords in the key that it ranks first, and beside it says which home key goes on beneath, which degree of home the visited key belongs to, what each chord is from home, and why.
 
-**It is a second level beside the readings,** as [the chord that goes on beneath another](chord-beneath.md) is. Only where the home key comes back does it add to the readings offered: the chord is then offered as it is named from home too ([listener-state.md](listener-state.md#the-reading-from-home)). It takes no side on whether the passage is a tonicization or a change of key. The sources draw no sharp line between the two (Burstein and Straus, p. 374; Kostka, Payne and Almén, pp. 298–299), and "even the most firmly established key areas function as offshoots of the main key" (Aldwell, Schachter and Cadwallader, p. 246).
+**It is a second level beside the readings,** as [the chord that goes on beneath another](chord-beneath.md) is. Once the listener knows which home key goes on, harmo offers each chord as it is named from home too ([listener-state.md](listener-state.md#the-reading-from-home)). It takes no side on whether the passage is a tonicization or a change of key. The sources draw no sharp line between the two (Burstein and Straus, p. 374; Kostka, Payne and Almén, pp. 298–299), and "even the most firmly established key areas function as offshoots of the main key" (Aldwell, Schachter and Cadwallader, p. 246).
 
 ## What it reads
 
@@ -24,7 +24,7 @@ The degrees of a home key are the chords of its scale and those it borrows from 
 
 **Why the opening tonic.** Among the 712 pieces of `tune` whose experts begin and end in one key, the opening triad is the tonic of that key in 85%, and the first key to settle is that key in 72%. Where the key of the opening triad closes only after another key has settled, it is the experts' key in about nine of ten pieces, and the key that settled first is almost always a visited one. A first chord that is a dominant and goes to its tonic isn't taken for an opening tonic, nor is an inverted triad that is read as another degree.
 
-**Chords named from home.** The tonic triad of the key visited is a degree of home, `iii`. Any other chord is named by way of that degree, `V7/iii`. A chord applied to a degree of the key visited is named by the degree of home that it goes to: `V7/iv` in the key of vi is `V7/ii` from home. The tonic triad of home keeps its own name, `I`.
+**Chords named from home.** The tonic triad of the key visited is a degree of home, `iii`. Any other chord is named by way of that degree, `V7/iii`. A chord applied to a degree of the key visited is named by the degree of home that it goes to: `V7/iv` in the key of vi is `V7/ii` from home. The tonic triad of home keeps its own name, `I`; among the readings offered it is also named by way of the degree, `IV/V`.
 
 ## What it leaves out
 

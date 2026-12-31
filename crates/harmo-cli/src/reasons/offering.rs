@@ -267,33 +267,44 @@ fn answers(
             music.place(goes.at),
             words::reading(&goes.goal)
         ),
-        Question::Prepares(goes) => format!(
-            "it is the chord of {other}. It isn't a chord of the scale of {}, and goes to the chord at {}, {}. It prepares that dominant, so \
-             it may be named by way of the same degree",
-            words::key(goes.goal.key),
-            music.place(goes.at),
-            words::reading(&goes.goal)
-        ),
-        Question::FromHome(beneath) => {
-            let (home, key) = (words::key(beneath.home), words::key(beneath.key));
-            let back = music.place(beneath.back);
-            let comes = match beneath.opens_music {
-                true => format!("The music opens in {key} and goes to {home} at {back}"),
+        Question::Prepares(goes) => {
+            let (dominant, at) = (words::reading(&goes.goal), music.place(goes.at));
+            let prepares = match goes.goal.tonicized.is_some_and(|degree| degree.tonic == reading.root) {
+                true => {
+                    format!("It goes over the same bass to {dominant} at {at}, as a six-four that delays it")
+                }
                 false => {
-                    format!("{home} was heard before {} and comes back at {back}", music.place(beneath.left))
+                    let key = words::key(reading.key);
+                    format!(
+                        "It isn't a chord of the scale of {key}. It goes to {dominant} at {at}, and prepares it"
+                    )
                 }
             };
-            let closes = beneath.known.map_or(String::new(), |at| format!(" at {}", music.place(at)));
+            format!("it is the chord of {other}. {prepares}. So it may be named by way of the same degree")
+        }
+        Question::FromHome(beneath) => {
+            let (home, key) = (words::key(beneath.home), words::key(beneath.key));
+            let at = beneath.known.map(|at| music.place(at));
+            let when =
+                |at: Option<String>| at.map_or("at the end of the music".into(), |at| format!("at {at}"));
             let shown = match beneath.shown_by {
-                ShownBy::Return => String::new(),
-                ShownBy::Settling => format!(". {home} is the first key to be settled{closes}"),
+                ShownBy::Return => {
+                    format!(
+                        "{home} was heard before {} and comes back {}",
+                        music.place(beneath.left),
+                        when(at)
+                    )
+                }
+                ShownBy::Settling => {
+                    format!("{home} is the first key in which the music closes, {}", when(at))
+                }
                 ShownBy::MainKey => {
-                    format!(". The music opened on the tonic of {home}, and closes in it{closes}")
+                    format!("The music opened on the tonic of {home}, and closes in {home} {}", when(at))
                 }
             };
             format!(
-                "it is the chord of {other}. {comes}, and {key} is the key of its {}{shown}. So {home} goes on beneath, and the \
-                 chord may be named in it too",
+                "it is the chord of {other}. {shown}, and {key} is the key of its {}. So {home} goes on beneath, and the chord may be \
+                 named in it too",
                 beneath.degree()
             )
         }

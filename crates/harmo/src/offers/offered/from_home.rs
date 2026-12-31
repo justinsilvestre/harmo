@@ -13,6 +13,9 @@ use crate::offers::offered::by_states::Given;
 use crate::offers::offered::holders::listing_before_home;
 use crate::offers::offered::reasons::Question;
 use crate::readers::key_beneath::{ShownBy, Visit, degree_of, visits};
+use crate::rules::function::vocabulary::interpret_within_degrees;
+use crate::rules::key::opening::tonic_triad;
+use crate::rules::key::sign::is_dominant_of;
 use crate::theory::key::Key;
 use crate::theory::label::Label;
 use std::sync::Arc;
@@ -22,11 +25,8 @@ use std::sync::Arc;
 pub struct HomeBeneath {
     pub home: Key,
     pub key: Key,
-    /// The slice at which the music goes to the key visited, and the one at which the home key comes back.
+    /// The slice at which the music goes to the key visited.
     pub left: usize,
-    pub back: usize,
-    /// Whether the music opens in the key visited, so that the home key comes for the first time at `back`.
-    pub opens_music: bool,
     pub shown_by: ShownBy,
     /// The slice that showed which key is home, or `None` where the end of the music did.
     pub known: Option<usize>,
@@ -42,14 +42,8 @@ impl HomeBeneath {
 /// The chords ranked first in the music heard, each with its slices, and the stretches of them within a home key.
 pub struct HomesHeard {
     line: Vec<((usize, usize), Label)>,
-    within: Vec<WithinHome>,
-}
-
-/// A visit with the places of the first chord that belongs to it and of the chord at which the home key follows.
-struct WithinHome {
-    visit: Visit,
-    first: usize,
-    back: usize,
+    /// Each stretch with the place of the first chord that belongs to it (`first_of`).
+    within: Vec<(usize, Visit)>,
 }
 
 impl HomesHeard {
@@ -67,8 +61,7 @@ impl HomesHeard {
             }
         }
         let chords: Vec<Label> = line.iter().map(|(_, label)| *label).collect();
-        let visits = visits(&chords);
-        let within = visits.iter().filter_map(|visit| within_home(&chords, visit, &visits)).collect();
+        let within = visits(&chords).into_iter().map(|visit| (first_of(&chords, &visit), visit)).collect();
         HomesHeard { line, within }
     }
 
@@ -77,48 +70,47 @@ impl HomesHeard {
         let at = self.line.iter().position(|((first, end), _)| (*first..*end).contains(&now));
         at.into_iter().flat_map(move |at| {
             let ranked = self.line[at].1;
-            let covers = move |within: &&WithinHome| (within.first..=within.visit.last).contains(&at);
-            self.within.iter().filter(covers).filter_map(move |within| {
+            let covers = move |(first, visit): &&(usize, Visit)| (*first..=visit.last).contains(&at);
+            self.within.iter().filter(covers).flat_map(move |(first, visit)| {
+                let Visit { home, key, .. } = *visit;
                 // A dominant before the stretch may be read as applied in another key. It is that of the key visited all the same.
-                let chord = match at < within.visit.first {
-                    true => Label::new(within.visit.key, None, ranked.chord(), ranked.bass()),
+                let chord = match at < visit.first {
+                    true => Label::new(key, None, ranked.chord(), ranked.bass()),
                     false => ranked,
                 };
-                Some((within.visit.read_from_home(&chord)?, chord, self.beneath(within)))
+                let of_degree = Label::new(home, Some(key), chord.chord(), chord.bass());
+                let is_so_named = self.delays_dominant(at, key) || is_home_tonic_in(key, home, &chord);
+                let named = visit.read_from_home(&chord).into_iter().chain(is_so_named.then_some(of_degree));
+                named.map(move |name| (name, chord, self.beneath(*first, visit)))
             })
         })
     }
 
-    fn beneath(&self, WithinHome { visit, first, back }: &WithinHome) -> HomeBeneath {
+    /// Whether the chord at a place of the line is the tonic six-four of the key and delays its dominant, which follows over the same
+    /// bass. By its plain numeral in another key, such as V⁶₄, nothing would be said of that.
+    fn delays_dominant(&self, at: usize, key: Key) -> bool {
+        let (six_four, next) = (self.line[at].1, self.line.get(at + 1).map(|(_, next)| next));
+        let is_dominant = |next: &Label| {
+            next.reference_key() == key && next.inversion == 0 && is_dominant_of(next.chord(), key)
+        };
+        let is_over_same_bass = |next: &Label| next.bass() == six_four.bass();
+        six_four.chord() == tonic_triad(key)
+            && six_four.inversion == 2
+            && next.is_some_and(|next| is_dominant(next) && is_over_same_bass(next))
+    }
+
+    fn beneath(&self, first: usize, visit: &Visit) -> HomeBeneath {
         let slice = |at: usize| self.line[at].0.0;
-        HomeBeneath {
-            home: visit.home,
-            key: visit.key,
-            left: slice(*first),
-            back: slice(*back),
-            opens_music: *first == 0,
-            shown_by: visit.shown_by,
-            known: visit.known_by.map(slice),
-        }
+        let (left, known) = (slice(first), visit.known_by.map(slice));
+        HomeBeneath { home: visit.home, key: visit.key, left, shown_by: visit.shown_by, known }
     }
 }
 
-/// The visit as it lies within its home key: that key stands right after it, or after others that follow it, and right before it,
-/// unless the music opens with it. A home key that the listener learns of only later, by its close, may be far from the visit, and
-/// then no reading is named from it.
-fn within_home(chords: &[Label], visit: &Visit, visits: &[Visit]) -> Option<WithinHome> {
-    let first = first_of(chords, visit);
-    let is_visited = |at: usize| {
-        let covers = |other: &Visit| (first_of(chords, other)..=other.last).contains(&at);
-        visits.iter().any(|other| other.home == visit.home && covers(other))
-    };
-    let is_home = |at: &usize| chords[*at].key == visit.home;
-    if let (ShownBy::Return, Some(back)) = (visit.shown_by, visit.known_by) {
-        return Some(WithinHome { visit: visit.clone(), first, back });
-    }
-    let back = (visit.last + 1..chords.len()).find(|&at| !is_visited(at)).filter(is_home)?;
-    let before = (0..first).rev().find(|&at| !is_visited(at));
-    before.as_ref().is_none_or(is_home).then(|| WithinHome { visit: visit.clone(), first, back })
+/// Whether the chord is the tonic triad of home, read in the key visited as another degree there, such as IV/V beside I.
+fn is_home_tonic_in(key: Key, home: Key, chord: &Label) -> bool {
+    let by_way_of_key =
+        |chord| interpret_within_degrees(home, chord).iter().any(|function| function.tonicized == Some(key));
+    chord.reference_key() == key && chord.chord() == tonic_triad(home) && by_way_of_key(chord.chord())
 }
 
 /// The place of the first chord of a visit, with the dominants that point to its key right before it, in whatever key they are read:
@@ -153,4 +145,29 @@ pub fn named_from_home(heard: &Heard, offered: &[Given], config: &OfferConfig) -
         }
     }
     named
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::pitch::tpc_from_name;
+    use crate::theory::chord::{Chord, Quality};
+    use crate::theory::key::Mode;
+
+    fn is_home_tonic(root: &str, quality: Quality) -> bool {
+        let major_key = |tonic| Key::new(tpc_from_name(tonic).unwrap(), Mode::Major);
+        let root = tpc_from_name(root).unwrap();
+        let chord = Label::new(major_key("G"), None, Chord { root, quality }, root);
+        is_home_tonic_in(major_key("G"), major_key("C"), &chord)
+    }
+
+    #[test]
+    fn the_tonic_of_home_is_the_fourth_degree_of_its_dominant() {
+        assert!(is_home_tonic("C", Quality::Major));
+    }
+
+    #[test]
+    fn another_chord_of_the_key_visited_is_no_tonic_of_home() {
+        assert!(!is_home_tonic("A", Quality::Minor));
+    }
 }

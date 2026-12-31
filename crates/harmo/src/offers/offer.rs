@@ -84,8 +84,8 @@ pub const OFFER_RULES: &[OfferRule] = &[
     },
     OfferRule {
         id: PREPARES_APPLIED,
-        summary: "Offers a chord that the key doesn't have, and that goes to an applied dominant, by way of the degree to which that \
-                  one is applied: as its ii, its IV or its augmented sixth chord.",
+        summary: "Offers a chord that goes to an applied dominant by way of the degree to which that one is applied too: as its ii, \
+                  its IV or its augmented sixth chord, or as the six-four on its tonic that delays the dominant over the same bass.",
         citations: &[
             Citation { source: KOSTKA_PAYNE_ALMEN_2023, locator: "pp. 289–290, 297" },
             Citation { source: BURSTEIN_STRAUS_2016, locator: "p. 386" },
@@ -94,7 +94,7 @@ pub const OFFER_RULES: &[OfferRule] = &[
     },
     OfferRule {
         id: FROM_HOME,
-        summary: "Offers the chord ranked first in a key visited in the home key too, once the music has come back to that key: it \
+        summary: "Offers the chord ranked first in a key visited in the home key too, once the listener knows which key that is: it \
                   went on beneath, and the key visited is that of one of its degrees.",
         citations: &[
             Citation { source: ALDWELL_SCHACHTER_CADWALLADER_2019, locator: "pp. 246, 252" },

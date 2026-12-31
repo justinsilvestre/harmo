@@ -44,6 +44,7 @@ use super::resolution::essential;
 use super::{KEYS, KeyFits, Moment, SegmentsHeard, compare, groups, key_index, key_name, standings};
 use crate::offers::beat::{BEAT_LEVEL, unit};
 use crate::pitch::{Tpc, pitch_class, tpc_name};
+use crate::rules::function::vocabulary::reads_as_diatonic;
 use crate::score::slicing::Slice;
 use crate::theory::chord::{Chord, Quality};
 use crate::theory::key::Key;
@@ -225,10 +226,13 @@ impl Ranked {
         self.first().map(|reading| &reading.label)
     }
 
-    /// The readings of a chord ranked first in a minor key as borrowed in the major key on the same tonic, such as ♭VI beside VI.
+    /// The readings of a chord ranked first in a minor key as a borrowed degree of the major key on the same tonic, such as ♭VI beside VI.
     pub(super) fn borrowed_beside_first(&self) -> impl Iterator<Item = &Label> {
         let is_borrowed = |one: &&Label| {
             one.key.mode == Mode::Major
+                // The dominant belongs to both modes, and the tonic of the minor key is no other degree.
+                && one.root != one.key.tonic
+                && !reads_as_diatonic(one.key, one.chord())
                 && self.first_labels().any(|first| {
                     first.key == Key::new(one.key.tonic, Mode::Minor)
                         && first.tonicized.is_none()
