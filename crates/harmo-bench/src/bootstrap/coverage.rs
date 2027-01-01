@@ -104,6 +104,7 @@ pub(crate) mod tests {
             practical: Default::default(),
             judged: ByPoint { at_end, two_bars: Default::default() },
             thin: vec![],
+            paired_frames: vec![],
             timing: Default::default(),
         }
     }
