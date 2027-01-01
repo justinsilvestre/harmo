@@ -5,7 +5,7 @@ use crate::offers::offer::filter::Unheard;
 use crate::offers::offer::pool::reasons::{LeftOut, Offered};
 use crate::offers::offer::{
     BARE_ROOT, BY_RESOLUTION, COMMON_CHORD_BEFORE_SIGN, FROM_HOME, GOES_ON, LEADS_TO_CHORD,
-    LEADS_TO_DOMINANT, REAL_BASS,
+    LEADS_TO_DOMINANT, PREPARES_APPLIED, REAL_BASS,
 };
 use crate::offers::offered::from_home::HomeBeneath;
 use crate::offers::offered::left_behind::{HowLeft, LeftBehind};
@@ -63,6 +63,8 @@ pub enum Question {
     AppliedTo(AppliedTo),
     /// Whether a chord is one that sounds like it and goes to the chord that follows.
     ByResolution(AppliedTo),
+    /// Whether a chord prepares the applied dominant that follows, and is named by way of the same degree.
+    Prepares(AppliedTo),
     /// Whether a chord in a key visited is named from the home key that goes on beneath it.
     FromHome(HomeBeneath),
     /// Over which of its notes a chord is heard.
@@ -128,6 +130,7 @@ impl Reason for Question {
             Question::LeadsTo(_) => LEADS_TO_DOMINANT,
             Question::AppliedTo(_) => LEADS_TO_CHORD,
             Question::ByResolution(_) => BY_RESOLUTION,
+            Question::Prepares(_) => PREPARES_APPLIED,
             Question::FromHome(_) => FROM_HOME,
             Question::RealBass(_) => REAL_BASS,
             Question::GoesOn(_) => GOES_ON,

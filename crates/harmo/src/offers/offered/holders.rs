@@ -9,6 +9,7 @@ use crate::heard::{Heard, lagged_slice};
 use crate::offers::config::OfferConfig;
 use crate::offers::evidence::notes::BassHeard;
 use crate::offers::layer::ChordName;
+use crate::offers::offer::PREPARES_APPLIED;
 use crate::offers::offer::filter::Unheard;
 use crate::offers::offer::pool::OfferPool;
 use crate::offers::offer::pool::reasons::{LeftOut, Offered};
@@ -81,6 +82,16 @@ impl Listing {
     pub fn ranked_first(&self) -> impl Iterator<Item = Label> + '_ {
         self.labels().zip(&self.ranks).filter(|&(_, &rank)| rank == 0).map(|(label, _)| label)
     }
+
+    /// The readings that rank first once those that only name a chord by the applied dominant after it are left aside: ii°6/VII in
+    /// B♭ minor says which chord comes next, and doesn't take the listener out of A♭ major, where the chord is ii°6.
+    pub fn first_besides_preparing(&self) -> impl Iterator<Item = Label> + '_ {
+        let is_such_name =
+            |given: &Given| given.from().iter().all(|(_, let_in)| let_in.step() == PREPARES_APPLIED);
+        let others = || self.given.iter().zip(&self.ranks).filter(move |(given, _)| !is_such_name(given));
+        let first = others().map(|(_, rank)| *rank).min();
+        others().filter(move |&(_, &rank)| Some(rank) == first).map(|(given, _)| given.label())
+    }
 }
 
 /// Returns the readings offered of the slice heard now, found once for the analysis, or `None` if no state is held. They are
@@ -110,20 +121,50 @@ pub fn listing_before_home(heard: &Heard, config: &OfferConfig) -> Option<Arc<Li
 pub fn ranked_first_unkept(heard: &Heard, config: &OfferConfig) -> Option<Vec<Label>> {
     let unkept = config.unkept();
     let unordered = heard.shared_pools().unordered.get(&(heard.identity(), config.readings()));
-    let Some(labels) = unordered else {
+    let Some(unordered) = unordered else {
         return listing(heard, &unkept).map(|listing| listing.ranked_first().collect());
     };
+    let _ordering = crate::engine::unscored::ordering();
+    let mut labels: Vec<(Label, bool)> =
+        unordered.iter().map(|one| (one.label, one.is_over_bass_around)).collect();
     // A name from home may be added to them yet (`listing`).
-    if !names_from_home(heard, &labels, config).is_empty() {
-        return listing(heard, &unkept).map(|listing| listing.ranked_first().collect());
-    }
-    let mut labels = labels.to_vec();
+    labels.extend(affordable_from_home(heard, &unordered, config).into_iter().map(|label| (label, false)));
     if labels.len() > 1 {
-        let _ordering = crate::engine::unscored::ordering();
-        let ranks = put_in_order(&Moment::of(heard, &unkept), &mut labels, |label| (*label, false));
+        let ranks = put_in_order(&Moment::of(heard, &unkept), &mut labels, |label| *label);
         labels.truncate(ranks.partition_point(|&rank| rank == 0));
     }
-    Some(labels)
+    Some(labels.into_iter().map(|(label, _)| label).collect())
+}
+
+/// A reading to be listed, before it is put in order.
+#[derive(Clone, Copy, Debug)]
+pub struct ToList {
+    label: Label,
+    /// Whether its chord's third is silent (`Given::lacks_third`).
+    lacks_third: bool,
+    /// Whether only the music around the moment shows its bass (`Given::is_over_bass_around`).
+    is_over_bass_around: bool,
+}
+
+/// The chords of the readings `kept`, named from a home key as `listed` names them.
+fn affordable_from_home(heard: &Heard, kept: &[ToList], config: &OfferConfig) -> Vec<Label> {
+    let labels: Vec<Label> = kept.iter().map(|one| one.label).collect();
+    let named = names_from_home(heard, &labels, config);
+    if named.is_empty() {
+        return Vec::new();
+    }
+    let lacks_third = |chord: &Label| kept.iter().any(|one| one.label == *chord && one.lacks_third);
+    let names = named.iter().map(|(name, chord, _)| ToList {
+        label: *name,
+        lacks_third: lacks_third(chord),
+        is_over_bass_around: false,
+    });
+    let readings: Vec<(usize, ToList)> = names.chain(kept.iter().copied()).enumerate().collect();
+    let labels: Vec<Label> = readings.iter().map(|(_, one)| one.label).collect();
+    let costs = costs_from_home(&Moment::alone(heard), &labels, named.len());
+    let decided = by_cost(readings, costs, |(_, one)| !one.lacks_third);
+    let kept = decided.kept.iter().map(|((reading, _), _)| reading);
+    kept.filter(|(at, _)| *at < named.len()).map(|(_, one)| one.label).collect()
 }
 
 fn listing_from(heard: &Heard, pool: &OfferPool, from_home: bool, config: &OfferConfig) -> Listing {
@@ -289,6 +330,19 @@ fn listed(
     for (given, why) in led.into_items() {
         kept.add(given, why);
     }
+    // Only the pool from which readings are offered has futures (`OfferPool::for_offers`).
+    if config.keeps_keys && pool.has_futures() {
+        let labels = || {
+            kept.iter()
+                .map(|(given, _)| ToList {
+                    label: given.label(),
+                    lacks_third: given.lacks_third(),
+                    is_over_bass_around: given.is_over_bass_around(),
+                })
+                .collect()
+        };
+        heard.shared_pools().unordered.get_or_build((heard.identity(), config.readings()), labels);
+    }
     if from_home {
         let given: Vec<Given> = kept.iter().map(|(given, _)| given.clone()).collect();
         let named = named_from_home(heard, &given, config);
@@ -300,11 +354,6 @@ fn listed(
     }
     not_listed.retain(|(given, _)| !kept.iter().any(|(other, _)| other.label() == given.label()));
     not_listed.extend(too_costly);
-    // Only the pool from which readings are offered has futures (`OfferPool::for_offers`).
-    if config.keeps_keys && pool.has_futures() {
-        let labels = || kept.iter().map(|(given, _)| given.label()).collect();
-        heard.shared_pools().unordered.get_or_build((heard.identity(), config.readings()), labels);
-    }
     let ranks = match kept.len() > 1 {
         true => put_in_order(&Moment::of(heard, config), kept.as_mut_slice(), |(given, _)| {
             (given.label(), given.is_over_bass_around())

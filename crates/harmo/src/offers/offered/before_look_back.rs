@@ -54,6 +54,8 @@ pub fn led_to(
     let applied = applied.map(|(name, renamed, goes)| (name, renamed, Question::AppliedTo(goes)));
     let resolved = resolved.into_iter();
     let resolved = resolved.map(|(name, renamed, goes)| (name, renamed, Question::ByResolution(goes)));
+    let preparing = look_backs.preparing(place, own, &rank, &is_wanted).into_iter();
+    let preparing = preparing.map(|(name, renamed, goes)| (name, renamed, Question::Prepares(goes)));
     let around = ranked_around(heard, config);
     let beside = |at: usize| if at == place.1 { readings.clone() } else { around(at) };
     let real = real_bass::names(place.0, place.1, &beside).into_iter().filter(|(name, _, _)| is_wanted(name));
@@ -66,7 +68,8 @@ pub fn led_to(
         Some((bare_root::bare_triad(first.key, moment_now)?, *first, Question::BareRoot))
     });
     let bare = bare.filter(|(name, _, _)| is_wanted(name));
-    for (name, renamed, question) in applied.chain(resolved).chain(real).chain(goes_on).chain(bare) {
+    let others = real.chain(goes_on).chain(bare);
+    for (name, renamed, question) in applied.chain(resolved).chain(preparing).chain(others) {
         if !named.iter().any(|(other, _, _)| *other == name) {
             named.push((name, renamed, question));
         }
@@ -125,7 +128,10 @@ pub fn ranked_of(
     debug_assert!(
         !pool.has_futures() || {
             let roots = heard.shared_pools().roots_held(heard)[heard.now()];
-            labels.iter().all(|label| roots.may_offer(label.chord()))
+            labels.iter().all(|label| {
+                roots.may_offer(label.chord())
+                    && label.tonicized.is_none_or(|degree| roots.may_have_applied_to(degree, label.key))
+            })
         }
     );
     let rank = || (!labels.is_empty()).then(|| Arc::new(Ranked::of(&Moment::alone(heard), labels)));

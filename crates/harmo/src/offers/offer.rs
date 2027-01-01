@@ -33,6 +33,8 @@ pub const LEADS_TO_CHORD: &str = "offer.leads_to_chord";
 
 /// The offer rule that names a chord as another that sounds like it, by the chord it goes to (`offers::order::by_resolution`).
 pub const BY_RESOLUTION: &str = "offer.by_resolution";
+/// The offer rule that names a chord by way of the degree whose dominant it prepares (`offers::order::preparing`).
+pub const PREPARES_APPLIED: &str = "offer.prepares_applied";
 /// The offer rule that names a chord from the home key that goes on beneath the key visited (`offers::offered::from_home`).
 pub const FROM_HOME: &str = "offer.from_home";
 
@@ -90,6 +92,16 @@ pub const OFFER_RULES: &[OfferRule] = &[
         provenance: "docs/design/listener-state.md, decision 71",
     },
     OfferRule {
+        id: PREPARES_APPLIED,
+        summary: "Offers a chord that goes to an applied dominant by way of the degree to which that one is applied too: as its ii, \
+                  its IV or its augmented sixth chord, or as the six-four on its tonic that delays the dominant over the same bass.",
+        citations: &[
+            Citation { source: KOSTKA_PAYNE_ALMEN_2023, locator: "pp. 289–290, 297" },
+            Citation { source: BURSTEIN_STRAUS_2016, locator: "p. 386" },
+        ],
+        provenance: "docs/design/listener-state.md, decision 76",
+    },
+    OfferRule {
         id: REAL_BASS,
         summary: "Offers the chord ranked first over its real bass too: where it goes on while its bass moves through its notes, over the \
                   lowest of them, and over its root where that is struck on the strongest beat and sounds longest; where it is a \
@@ -99,7 +111,7 @@ pub const OFFER_RULES: &[OfferRule] = &[
             Citation { source: KOSTKA_PAYNE_ALMEN_2023, locator: "pp. 115, 134, 139–140, 210" },
             Citation { source: BURSTEIN_STRAUS_2016, locator: "p. 338" },
         ],
-        provenance: "docs/design/listener-state.md, decisions 76 and 77",
+        provenance: "docs/design/listener-state.md, decisions 78 and 79",
     },
     OfferRule {
         id: GOES_ON,
@@ -110,7 +122,7 @@ pub const OFFER_RULES: &[OfferRule] = &[
             Citation { source: BURSTEIN_STRAUS_2016, locator: "pp. 331, 338" },
             Citation { source: TEMPERLEY_2001, locator: "pp. 151, 153" },
         ],
-        provenance: "docs/design/listener-state.md, decision 78",
+        provenance: "docs/design/listener-state.md, decision 80",
     },
     OfferRule {
         id: BARE_ROOT,
@@ -121,11 +133,11 @@ pub const OFFER_RULES: &[OfferRule] = &[
             Citation { source: KOSTKA_PAYNE_ALMEN_2023, locator: "p. 222" },
             Citation { source: TEMPERLEY_2001, locator: "p. 159" },
         ],
-        provenance: "docs/design/listener-state.md, decision 79",
+        provenance: "docs/design/listener-state.md, decision 81",
     },
     OfferRule {
         id: FROM_HOME,
-        summary: "Offers the chord ranked first in a key visited in the home key too, once the music has come back to that key: it \
+        summary: "Offers the chord ranked first in a key visited in the home key too, once the listener knows which key that is: it \
                   went on beneath, and the key visited is that of one of its degrees.",
         citations: &[
             Citation { source: ALDWELL_SCHACHTER_CADWALLADER_2019, locator: "pp. 246, 252" },

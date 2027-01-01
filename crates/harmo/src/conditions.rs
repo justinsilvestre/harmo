@@ -129,10 +129,13 @@ pub const fn rule_name(basis: Basis) -> &'static str {
             "the rule that the low note from which a figure rises after a rest is its bass"
         }
         Basis::Decision(73) => "the rule that a chord's bass may come in after its other notes",
-        Basis::Decision(76) => "the rule that a chord that goes on is named over its real bass",
-        Basis::Decision(77) => "the rule that a six-four over a pedal is named without its inversion",
-        Basis::Decision(78) => "the rule that a chord goes on while notes may only embellish it",
-        Basis::Decision(79) => "the rule that the root of the tonic or dominant alone states its triad",
+        Basis::Decision(76) => {
+            "the rule that a chord that prepares an applied dominant is named by way of the same degree"
+        }
+        Basis::Decision(78) => "the rule that a chord that goes on is named over its real bass",
+        Basis::Decision(79) => "the rule that a six-four over a pedal is named without its inversion",
+        Basis::Decision(80) => "the rule that a chord goes on while notes may only embellish it",
+        Basis::Decision(81) => "the rule that the root of the tonic or dominant alone states its triad",
         Basis::Decision(53) => "the rule that a note of a broken chord makes no inversion",
         Basis::Decision(54) => "the rule that a leading chord is heard above a tonic pedal",
         Basis::Decision(58) => "the rule that notes no chord accounts for end no interpretation",
@@ -857,6 +860,12 @@ fn of_question(question: Question) -> Condition {
             Some("KPA pp. 404–407"),
             "offers::order::by_resolution",
         ),
+        Question::Prepares(_) => condition(
+            "a chord that prepares an applied dominant is named by way of the degree to which that one is applied",
+            Basis::Decision(76),
+            Some("KPA pp. 289–290, 297; B&S p. 386"),
+            "offers::order::preparing",
+        ),
         Question::FromHome(_) => condition(
             "a chord in a key visited is named from the home key too, once the music comes back to it",
             Basis::Decision(70),
@@ -865,31 +874,31 @@ fn of_question(question: Question) -> Condition {
         ),
         Question::RealBass(RealBass { shown: ShownBy::Pedal, .. }) => condition(
             "a triad over its fifth is named without its inversion where that bass sounds on from another chord to another",
-            Basis::Decision(77),
+            Basis::Decision(79),
             Some("KPA pp. 139–140, 210"),
             "offers::order::real_bass",
         ),
         Question::RealBass(RealBass { shown: ShownBy::Held, .. }) => condition(
             "a chord heard first over its root, and offered since, is named over that root under another chord",
-            Basis::Decision(76),
+            Basis::Decision(78),
             Some("KPA pp. 115, 134; B&S p. 338"),
             "offers::order::real_bass",
         ),
         Question::RealBass(_) => condition(
             "a chord that goes on while its bass moves through its notes is named over its real bass",
-            Basis::Decision(76),
+            Basis::Decision(78),
             Some("KPA pp. 115, 134"),
             "offers::order::real_bass",
         ),
         Question::GoesOn(_) => condition(
             "a chord heard on the beat, or before a moment and after it, goes on where the notes may only embellish it",
-            Basis::Decision(78),
+            Basis::Decision(80),
             Some("B&S pp. 331, 338; Temperley 2001, pp. 151, 153"),
             "offers::order::goes_on",
         ),
         Question::BareRoot => condition(
             "the root of the tonic or dominant, alone or with its fifth, states its triad",
-            Basis::Decision(79),
+            Basis::Decision(81),
             Some("Caplin pp. 114–115; KPA p. 222; Temperley 2001, p. 159"),
             "offers::order::bare_root",
         ),

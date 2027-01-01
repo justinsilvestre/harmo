@@ -13,12 +13,11 @@ use crate::heard::Heard;
 use crate::offers::config::{OffersBy, ReadingsBy};
 use crate::offers::keys_since_opening::KeysSinceOpening;
 use crate::offers::offered::from_home::HomesHeard;
-use crate::offers::offered::holders::Listing;
+use crate::offers::offered::holders::{Listing, ToList};
 use crate::offers::order::look_back::{LookBacks, Ranked};
 use crate::offers::order::roots_held::RootsHeld;
 use crate::offers::order::{Moment, SegmentsHeard};
 use crate::offers::told::{ChordOpenings, LikeliestHistories, Opened};
-use crate::theory::label::Label;
 use std::collections::VecDeque;
 use std::hash::Hash;
 use std::sync::{Arc, Mutex, OnceLock};
@@ -172,9 +171,10 @@ pub struct SharedPools {
     pub listings_before_home: FoundOnce<OffersBy, Option<Arc<Listing>>>,
     /// The stretches heard so far within a home key that came back.
     pub homes: ReadLast<(Music, ReadingsBy), Arc<HomesHeard>>,
-    /// The readings to be listed at a moment, before they are put in order, for the reader that ranks them another way while they are
+    /// The readings to be listed at a moment, before any chord is named from home and
+    /// before they are put in order: for the reader that ranks them another way while they are
     /// (`offers::offered::holders::ranked_first_unkept`).
-    pub unordered: ReadLast<(At, ReadingsBy), Arc<[Label]>>,
+    pub unordered: ReadLast<(At, ReadingsBy), Arc<[ToList]>>,
     /// The readings offered at each moment asked about, as they are ranked before the listener goes back from any arrival
     /// (`offers::offered::before_look_back`), if any are offered.
     pub ranked: FoundOnce<ReadingsBy, Option<Arc<Ranked>>>,
