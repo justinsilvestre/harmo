@@ -15,7 +15,7 @@ use crate::offers::offer::pool::reasons::{LeftOut, Offered};
 use crate::offers::offered::before_look_back::{led_to, ranked_of};
 use crate::offers::offered::by_states::unsettled::unsettled_places;
 use crate::offers::offered::by_states::{ByStates, Given, given_by_states};
-use crate::offers::offered::from_home::named_from_home;
+use crate::offers::offered::from_home::{named_from_home, names_from_home};
 use crate::offers::offered::left_behind::{LeftBehind, how_left, withhold};
 use crate::offers::offered::reasons::NotOffered;
 use crate::offers::order::cost::{
@@ -86,7 +86,7 @@ impl Listing {
 /// Returns the readings offered of the slice heard now, found once for the analysis, or `None` if no state is held. They are
 /// put in order after they are chosen, and those too costly to believe left out (`listed`); no score has a part in choosing them.
 pub fn listing(heard: &Heard, config: &OfferConfig) -> Option<Arc<Listing>> {
-    heard.shared_pools().listings.get_or_find(heard, config, || {
+    heard.shared_pools().listings.get_or_find(heard, config.offers(), || {
         let before = listing_before_home(heard, config)?;
         if named_from_home(heard, &before.given, config).is_empty() {
             return Some(before);
@@ -99,10 +99,31 @@ pub fn listing(heard: &Heard, config: &OfferConfig) -> Option<Arc<Listing>> {
 /// Returns what `listing` does, before any chord is named from a home key that goes on beneath (`from_home`), which is found from
 /// these readings.
 pub fn listing_before_home(heard: &Heard, config: &OfferConfig) -> Option<Arc<Listing>> {
-    heard.shared_pools().listings_before_home.get_or_find(heard, config, || {
+    heard.shared_pools().listings_before_home.get_or_find(heard, config.offers(), || {
         let pool = OfferPool::for_offers(heard, config)?;
         Some(Arc::new(listing_from(heard, &pool, false, config)))
     })
+}
+
+/// Returns the readings that would share the first rank among those `listing` gives if the moment didn't keep the key in which it was
+/// first heard, or `None` if no state is held. Where the moment's readings are being put in order, they need not be found again.
+pub fn ranked_first_unkept(heard: &Heard, config: &OfferConfig) -> Option<Vec<Label>> {
+    let unkept = config.unkept();
+    let unordered = heard.shared_pools().unordered.get(&(heard.identity(), config.readings()));
+    let Some(labels) = unordered else {
+        return listing(heard, &unkept).map(|listing| listing.ranked_first().collect());
+    };
+    // A name from home may be added to them yet (`listing`).
+    if !names_from_home(heard, &labels, config).is_empty() {
+        return listing(heard, &unkept).map(|listing| listing.ranked_first().collect());
+    }
+    let mut labels = labels.to_vec();
+    if labels.len() > 1 {
+        let _ordering = crate::engine::unscored::ordering();
+        let ranks = put_in_order(&Moment::of(heard, &unkept), &mut labels, |label| *label);
+        labels.truncate(ranks.partition_point(|&rank| rank == 0));
+    }
+    Some(labels)
 }
 
 fn listing_from(heard: &Heard, pool: &OfferPool, from_home: bool, config: &OfferConfig) -> Listing {
@@ -264,6 +285,11 @@ fn listed(
     }
     not_listed.retain(|(given, _)| !kept.iter().any(|(other, _)| other.label() == given.label()));
     not_listed.extend(too_costly);
+    // Only the pool from which readings are offered has futures (`OfferPool::for_offers`).
+    if config.keeps_keys && pool.has_futures() {
+        let labels = || kept.iter().map(|(given, _)| given.label()).collect();
+        heard.shared_pools().unordered.get_or_build((heard.identity(), config.readings()), labels);
+    }
     let ranks = match kept.len() > 1 {
         true => put_in_order(&Moment::of(heard, config), kept.as_mut_slice(), |(given, _)| given.label()),
         false => vec![0; kept.len()],
@@ -282,7 +308,7 @@ fn led_to_dominants(
     let given = |label: &Label| kept.iter().map(|(given, _)| given).find(|given| given.label() == *label);
     let readings: Vec<Label> = kept.iter().map(|(given, _)| given.label()).collect();
     let own = ranked_of(heard, pool, &readings, config);
-    let named = led_to(heard, &own, config).into_iter().filter(|(name, _, _)| given(name).is_none());
+    let named = led_to(heard, &own, tells, config).into_iter().filter(|(name, _, _)| given(name).is_none());
     let named: Vec<Given> = named
         .filter_map(|(name, renamed, question)| Some(given(&renamed)?.renamed(name, question)))
         .collect();

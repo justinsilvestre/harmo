@@ -6,6 +6,7 @@
 
 use super::applied_to::{AppliedTo, goal_of};
 use super::look_back::Ranked;
+use super::roots_held::RootsHeld;
 use super::six_fours::is_cadential_on;
 use crate::engine::model::Function;
 use crate::offers::beat::{BEAT_LEVEL, unit};
@@ -16,9 +17,9 @@ use crate::theory::chord::{Chord, Quality};
 use crate::theory::label::Label;
 
 /// The names that the chords heard at the slice `now` are given by the chord that follows, each with the reading it renames; `rank` ranks
-/// the readings at a slice, if any are offered there.
+/// the readings at a slice, if any are offered there, and `roots` are those that the chords offered at each may have.
 pub fn names<'a>(
-    slices: &[Slice],
+    (slices, roots): (&[Slice], &[RootsHeld]),
     now: usize,
     rank: &impl Fn(usize) -> Option<&'a Ranked>,
 ) -> Vec<(Label, Label, AppliedTo)> {
@@ -32,11 +33,13 @@ pub fn names<'a>(
             continue;
         }
         judged.push(chord);
-        let Some(at) = chord_after((slices, now), chord, rank) else { continue };
-        if leads_as_written((slices, at), chord, rank) {
-            continue;
-        }
-        for (at, next) in over_same_bass((slices, at), rank) {
+        // Few chords go to one that could name them anew. Only for those are the readings at later slices ranked, which takes long.
+        let goals = goals_of(chord);
+        let may_rename = |at: usize| goals.iter().any(|&goal| may_be_offered(goal, (slices, at), roots[at]));
+        let Some(at) = chord_after((slices, now), chord, &may_rename, rank) else { continue };
+        let renaming = |at: &usize| may_rename(*at);
+        let mut named = Vec::new();
+        for (at, next) in over_same_bass(slices, at).filter(renaming).filter_map(|at| Some((at, rank(at)?))) {
             for goal in next.first_labels() {
                 let Some((function, meant)) = meant_before(chord, goal, (slices, at)) else { continue };
                 for over in ranked.over_each_bass(heard) {
@@ -45,26 +48,45 @@ pub fn names<'a>(
                         continue;
                     };
                     let name = Label::new(goal.key, function.tonicized, meant, bass);
-                    if !found.iter().any(|(other, _, _)| *other == name) {
-                        found.push((name, *over, AppliedTo { goal: *goal, at }));
+                    let is_new = |known: &[(Label, Label, AppliedTo)]| {
+                        known.iter().all(|(other, _, _)| *other != name)
+                    };
+                    if is_new(&found) && is_new(&named) {
+                        named.push((name, *over, AppliedTo { goal: *goal, at }));
                     }
                 }
             }
+        }
+        if !named.is_empty() && !leads_as_written((slices, at), chord, rank) {
+            found.extend(named);
         }
     }
     found
 }
 
-/// The slices from `at` on over the bass that sounds there, until another is struck on a beat, with the readings at each. Where a suspension, an appoggiatura or a
+/// The roots of the chords to which the chord may go under another name (`meant_before`): a semitone above each other note of a diminished
+/// seventh, or a semitone below the root of a dominant seventh.
+fn goals_of(chord: Chord) -> Vec<Tpc> {
+    match chord.quality {
+        Quality::DiminishedSeventh => chord.members().skip(1).map(|leading| leading - 5).collect(),
+        _ => vec![chord.root + 5],
+    }
+}
+
+/// Whether a chord on the root `goal`, or a cadential six-four over it, may be offered at a slice, given the roots that the chords offered
+/// there may have.
+fn may_be_offered(goal: Tpc, (slices, at): (&[Slice], usize), roots: RootsHeld) -> bool {
+    let tonic = goal - 1;
+    roots.may_have_goal(goal) || roots.may_have_goal(tonic) && is_cadential_on(tonic, slices, at)
+}
+
+/// The slices from `at` on over the bass that sounds there, until another is struck on a beat. Where a suspension, an appoggiatura or a
 /// six-four delays a chord, its bass has come already.
-fn over_same_bass<'a>(
-    (slices, at): (&[Slice], usize),
-    rank: &impl Fn(usize) -> Option<&'a Ranked>,
-) -> impl Iterator<Item = (usize, &'a Ranked)> {
+fn over_same_bass(slices: &[Slice], at: usize) -> impl Iterator<Item = usize> + '_ {
     let bass_at = |i: usize| slices[i].bass().map(|note| note.midi);
     let stays = move |i: usize| bass_at(i) == bass_at(at);
     let lasts = (at..slices.len()).take_while(move |&i| stays(i) || slices[i].metric_level < BEAT_LEVEL);
-    lasts.filter(move |&i| stays(i)).filter_map(move |i| Some((i, rank(i)?)))
+    lasts.filter(move |&i| stays(i))
 }
 
 /// Whether every note of the chord sounds in the beat of the slice `now`.
@@ -78,14 +100,20 @@ fn sounds_whole(slices: &[Slice], now: usize, chord: Chord) -> bool {
 }
 
 /// The slice after `now` in its phrase at which a chord is heard that has a note outside `chord`. A seventh that moves on before the rest
-/// leaves the triad under it.
+/// leaves the triad under it. None is given where that slice can't be one over whose bass the chord may be renamed (`may_rename`).
 fn chord_after<'a>(
     (slices, now): (&[Slice], usize),
     chord: Chord,
+    may_rename: &impl Fn(usize) -> bool,
     rank: &impl Fn(usize) -> Option<&'a Ranked>,
 ) -> Option<usize> {
+    if !(now + 1..slices.len()).any(may_rename) {
+        return None;
+    }
     let later = (now + 1..slices.len()).take_while(|&at| slices[at].phrase == slices[now].phrase);
-    let mut ranked = later.filter(|&at| !slices[at].notes.is_empty()).map_while(|at| Some((at, rank(at)?)));
+    let sounding: Vec<usize> = later.filter(|&at| !slices[at].notes.is_empty()).collect();
+    let last = sounding.iter().rposition(|&at| over_same_bass(slices, at).any(may_rename))?;
+    let mut ranked = sounding[..=last].iter().map_while(|&at| Some((at, rank(at)?)));
     let is_part =
         |other: &Label| other.chord().members().all(|member| chord.member_index_enharmonic(member).is_some());
     ranked.find(|(_, ranked)| !ranked.as_heard().any(is_part)).map(|(at, _)| at)
@@ -102,7 +130,7 @@ fn leads_as_written<'a>(
         let is_six_four = label.inversion == 2 && matches!(label.quality, Quality::Major | Quality::Minor);
         pitch_class(label.root) == goal || is_six_four && pitch_class(label.bass()) == goal
     };
-    over_same_bass((slices, at), rank).any(|(_, ranked)| ranked.as_heard().any(is_goal))
+    over_same_bass(slices, at).filter_map(rank).any(|ranked| ranked.as_heard().any(is_goal))
 }
 
 /// The chord that sounds as `chord` does and goes to `goal`, heard at slice `at`, with its function there: the leading-tone seventh of the
@@ -156,7 +184,9 @@ mod tests {
         let notes: Vec<&[&str]> = chords.iter().map(|(notes, _)| *notes).collect();
         let slices = beats(&notes);
         let ranked: Vec<Ranked> = chords.iter().map(|(_, label)| first_of(&[*label])).collect();
-        let named = names(&slices, 0, &|at| ranked.get(at)).into_iter();
+        let roots: Vec<RootsHeld> =
+            chords.iter().map(|(_, label)| RootsHeld::of([label.chord()].into_iter())).collect();
+        let named = names((&slices, &roots), 0, &|at| ranked.get(at)).into_iter();
         named.map(|(name, _, _)| format!("{} in {}", name.figure(), name.key.name())).collect()
     }
 

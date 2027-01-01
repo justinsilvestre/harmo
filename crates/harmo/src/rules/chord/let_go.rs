@@ -85,7 +85,7 @@ pub fn goes_on_as(label: &Label, let_go: &LetGo, slice: &Slice) -> Option<Label>
 }
 
 /// Returns the triad of a seventh chord's third, fifth and seventh.
-fn upper_triad(chord: Chord) -> Option<Chord> {
+pub fn upper_triad(chord: Chord) -> Option<Chord> {
     let quality = match chord.quality {
         Quality::MinorSeventh => Quality::Major,
         Quality::MajorSeventh | Quality::HalfDiminishedSeventh => Quality::Minor,

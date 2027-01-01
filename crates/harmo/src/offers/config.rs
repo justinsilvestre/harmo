@@ -34,12 +34,26 @@ pub const OFFER_LAG: f64 = 2.0;
 /// The default delay, in quarter notes, at which the readings offered count as settled: two bars of 4/4.
 pub const SETTLED_LAG: f64 = 8.0;
 
-/// The settings that decide which readings are offered at a moment and in which order they are found, once the search is over.
-pub type OffersBy = (OfferFilter, bool, Option<u64>, bool);
+/// The settings that decide which readings are offered at a moment, once the search is over.
+pub type ReadingsBy = (OfferFilter, bool, Option<u64>);
+
+/// The settings that decide which readings are offered at a moment and in which order, with whether a moment keeps its key.
+pub type OffersBy = (ReadingsBy, bool);
 
 impl OfferConfig {
     pub fn offers(&self) -> OffersBy {
-        (self.offer_filter, self.common_chord_before_sign, self.pool_order, self.keeps_keys)
+        (self.readings(), self.keeps_keys)
+    }
+
+    /// What decides the readings offered, and how they are ranked before the listener goes back: the key that a moment keeps has no
+    /// part in either.
+    pub fn readings(&self) -> ReadingsBy {
+        (self.offer_filter, self.common_chord_before_sign, self.pool_order)
+    }
+
+    /// Returns the configuration with which no moment keeps the key in which it was first heard.
+    pub fn unkept(&self) -> OfferConfig {
+        OfferConfig { keeps_keys: false, ..self.clone() }
     }
 
     /// Returns the configuration that offers readings as they stand once settled, `settled_lag` quarter notes

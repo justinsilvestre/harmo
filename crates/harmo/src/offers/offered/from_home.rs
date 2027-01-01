@@ -43,6 +43,8 @@ pub struct HomesHeard {
 impl HomesHeard {
     fn of(heard: &Heard, config: &OfferConfig) -> HomesHeard {
         let mut line: Vec<((usize, usize), Label)> = Vec::new();
+        // Each slice is read as it was first heard once settled, so it has no key from then to keep.
+        let config = &OfferConfig { keeps_keys: true, ..config.clone() };
         for at in (0..heard.slices().len()).take_while(|&at| is_settled(heard, at, config)) {
             let then = heard.when(at, config.settled_lag);
             let Some(listing) = listing_before_home(&then, config) else { continue };
@@ -85,19 +87,32 @@ fn is_settled(heard: &Heard, at: usize, config: &OfferConfig) -> bool {
 /// The chord of the moment named from each home key that has been heard to go on beneath, where the readings `offered` have that
 /// chord in the key visited, and lack the name.
 pub fn named_from_home(heard: &Heard, offered: &[Given], config: &OfferConfig) -> Vec<Given> {
+    let labels: Vec<Label> = offered.iter().map(Given::label).collect();
+    let named = names_from_home(heard, &labels, config).into_iter();
+    let given = |label: Label| offered.iter().find(|given| given.label() == label);
+    named
+        .filter_map(|(name, chord, beneath)| Some(given(chord)?.renamed(name, Question::FromHome(beneath))))
+        .collect()
+}
+
+/// Those names, each with the chord that it names and the home key.
+pub fn names_from_home(
+    heard: &Heard,
+    offered: &[Label],
+    config: &OfferConfig,
+) -> Vec<(Label, Label, HomeBeneath)> {
     // The home key comes back after the moment, and is known to once its chord there is settled.
     let next = heard.now() + 1;
     if next >= heard.slices().len() || !is_settled(heard, next, config) {
         return Vec::new();
     }
-    let key = (heard.music(), config.offers());
+    let key = (heard.music(), config.readings());
     let homes = heard.shared_pools().homes.get_or_build(key, || Arc::new(HomesHeard::of(heard, config)));
-    let given = |label: Label| offered.iter().find(|given| given.label() == label);
-    let mut named: Vec<Given> = Vec::new();
+    let mut named: Vec<(Label, Label, HomeBeneath)> = Vec::new();
     for (name, chord, beneath) in homes.names(heard.now()) {
-        let is_new = given(name).is_none() && !named.iter().any(|other| other.label() == name);
-        if let Some(chord) = given(chord).filter(|_| is_new) {
-            named.push(chord.renamed(name, Question::FromHome(beneath)));
+        let is_new = !offered.contains(&name) && !named.iter().any(|(other, _, _)| *other == name);
+        if is_new && offered.contains(&chord) {
+            named.push((name, chord, beneath));
         }
     }
     named

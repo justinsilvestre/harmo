@@ -6,11 +6,13 @@ use crate::offers::config::{OFFER_LAG, OfferConfig};
 use crate::offers::offer::pool::OfferPool;
 use crate::offers::offered::holders::affordable_labels;
 use crate::offers::offered::reasons::Question;
+use crate::offers::order::cost::Limit;
 use crate::offers::order::look_back::{LookBack, LookBacks, Ranked};
 use crate::offers::order::returning::{Returning, returning};
 use crate::offers::order::{KeyFits, Moment, SegmentsHeard};
 use crate::rules::key::group_boundary::{LOOK_AHEAD, begins_group};
 use crate::theory::label::Label;
+use std::cell::OnceCell;
 use std::sync::Arc;
 
 /// The stretches in which the moment heard lies that lead to a cadence heard since, or at the moment itself, in the order of the
@@ -22,20 +24,32 @@ pub fn leading(heard: &Heard, keys: &KeyFits, config: &OfferConfig) -> Vec<LookB
 
 /// The names of the chords of the moment heard in the keys to whose dominants they lead (`offers::order::led_to`), as applied to the
 /// chords that they go to (`offers::order::applied_to`), or as others that sound like them (`offers::order::by_resolution`). Each comes
-/// with the reading it renames, where `own` are the readings of the moment as `ranked_of` ranks them.
+/// with the reading it renames, where `own` are the readings of the moment as `ranked_of` ranks them. Unless `every` is set, names are
+/// left out that would be dropped in the end: those among `own` already, and those that cost too much beside them (`Limit`).
 pub fn led_to(
     heard: &Heard,
     own: &Option<Arc<Ranked>>,
+    every: bool,
     config: &OfferConfig,
 ) -> Vec<(Label, Label, Question)> {
     let rank = |at: usize| ranked(&heard.when(at, f64::INFINITY), config);
     let (look_backs, place) = (look_backs(heard, config), (heard.slices(), heard.now()));
     let own = own.as_deref();
-    let led = look_backs.led_to(place, own, &rank).into_iter();
+    let resolved = look_backs.by_resolution(place, own, &rank);
+    let kept: Vec<Label> = own.iter().flat_map(|own| own.labels()).copied().collect();
+    let (moment, limit) = (OnceCell::new(), OnceCell::new());
+    // A chord that sounds like another may leave fewer notes unexplained than any kept, which changes what the others cost.
+    let every = every || !resolved.is_empty();
+    let is_beyond = |name: &Label| {
+        let moment = moment.get_or_init(|| Moment::alone(heard));
+        limit.get_or_init(|| Limit::of(moment, &kept)).is_beyond(name)
+    };
+    let is_wanted = |name: &Label| every || !kept.contains(name) && !is_beyond(name);
+    let led = look_backs.led_to(place, own, &rank, &is_wanted).into_iter();
     let mut named: Vec<_> = led.map(|(name, renamed, led)| (name, renamed, Question::LeadsTo(led))).collect();
-    let applied = look_backs.applied_to(place, own, &rank).into_iter();
+    let applied = look_backs.applied_to(place, own, &rank, &is_wanted).into_iter();
     let applied = applied.map(|(name, renamed, goes)| (name, renamed, Question::AppliedTo(goes)));
-    let resolved = look_backs.by_resolution(place, own, &rank).into_iter();
+    let resolved = resolved.into_iter();
     let resolved = resolved.map(|(name, renamed, goes)| (name, renamed, Question::ByResolution(goes)));
     for (name, renamed, question) in applied.chain(resolved) {
         if !named.iter().any(|(other, _, _)| *other == name) {
@@ -69,9 +83,13 @@ fn look_backs(heard: &Heard, config: &OfferConfig) -> Arc<LookBacks> {
         let slices = heard.slices();
         let is_judged = |at: usize| heard.is_over() || slices[at].start + LOOK_AHEAD <= heard.end() + 1e-6;
         let groups = (0..slices.len()).map(|at| is_judged(at) && begins_group(slices, at)).collect();
-        Arc::new(LookBacks::new(SegmentsHeard::shared(heard), basses, (groups, heard.is_over())))
+        Arc::new(LookBacks::new(
+            SegmentsHeard::shared(heard),
+            (basses, heard.shared_pools().roots_held(heard)),
+            (groups, heard.is_over()),
+        ))
     };
-    heard.shared_pools().look_backs.get_or_build((heard.music(), config.offers()), find)
+    heard.shared_pools().look_backs.get_or_build((heard.music(), config.readings()), find)
 }
 
 /// The readings `labels` of the moment heard, which are those that `affordable_labels` gives it from `pool`, as they are ranked
@@ -83,16 +101,23 @@ pub fn ranked_of(
     labels: &[Label],
     config: &OfferConfig,
 ) -> Option<Arc<Ranked>> {
+    // The roots are judged of the pool that readings are offered from, which has futures.
+    debug_assert!(
+        !pool.has_futures() || {
+            let roots = heard.shared_pools().roots_held(heard)[heard.now()];
+            labels.iter().all(|label| roots.may_offer(label.chord()))
+        }
+    );
     let rank = || (!labels.is_empty()).then(|| Arc::new(Ranked::of(&Moment::alone(heard), labels)));
     match pool.has_futures() {
-        true => heard.shared_pools().ranked.get_or_find(heard, config, rank),
+        true => heard.shared_pools().ranked.get_or_find(heard, config.readings(), rank),
         false => rank(),
     }
 }
 
 /// The readings of the moment heard, as they are ranked before the listener goes back, if any are offered.
 fn ranked(heard: &Heard, config: &OfferConfig) -> Option<Arc<Ranked>> {
-    if let Some(kept) = heard.shared_pools().ranked.get(heard, config) {
+    if let Some(kept) = heard.shared_pools().ranked.get(heard, config.readings()) {
         return kept;
     }
     let pool = OfferPool::for_offers_once(heard, config)?;
