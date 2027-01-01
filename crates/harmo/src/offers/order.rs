@@ -2841,15 +2841,19 @@ pub fn standings_named(moment: &Moment, labels: &[Label], from_around: &[bool]) 
 /// For each reading, the note in the bass at the moment, where its chord is named both over that note and over another that only the
 /// music around the moment shows as its bass. An inversion is "determined only by what member of the chord is in the bass" (Kostka,
 /// Payne and Almén 2023, p. 43), and a listener hears a note as the bass where others sound above it. So the chord is heard over that note
-/// first, and the music around tells what else its bass may be. A note that sounds alone is no bass yet, and then the others decide.
+/// first, and the music around tells what else its bass may be. This holds for the chord in every key that names it, or else the key in
+/// which the other bass happens to be named would come first for that. A note that sounds alone is no bass yet, and then the others decide.
 fn sounding_beside(notes: &BeatNotes, labels: &[Label], from_around: &[bool]) -> Vec<Option<Tpc>> {
     let mut beside = vec![None; labels.len()];
     let Some(sounding) = notes.sounding else { return beside };
     let is_over = |label: &Label| pitch_class(label.bass()) == pitch_class(sounding);
-    for (at, label) in labels.iter().enumerate().filter(|&(at, label)| from_around[at] && !is_over(label)) {
-        let is_same = |other: &Label| Label { inversion: label.inversion, ..*other } == *label;
-        if let Some(other) = labels.iter().position(|other| is_same(other) && is_over(other)) {
-            (beside[at], beside[other]) = (Some(sounding), Some(sounding));
+    let is_around = |at: usize| from_around[at] && !is_over(&labels[at]);
+    let around = (0..labels.len()).filter(|&at| is_around(at));
+    for chord in around.map(|at| labels[at].chord()).collect::<Vec<Chord>>() {
+        let named = (0..labels.len()).filter(|&at| labels[at].chord() == chord);
+        let named: Vec<usize> = named.filter(|&at| is_around(at) || is_over(&labels[at])).collect();
+        if named.iter().any(|&at| is_over(&labels[at])) {
+            named.iter().for_each(|&at| beside[at] = Some(sounding));
         }
     }
     beside
@@ -4267,6 +4271,25 @@ mod tests {
         assert_eq!(beneath(35, "D", &["D"]), [None], "no reading over B to prefer");
         assert_eq!(beneath(47, "D", &["B", "D"]), [None, None]);
         assert_eq!(beneath(35, "G", &["B", "D"]), [None, None]);
+    }
+
+    /// Mozart, K. 310, iii, m. 90: G, B and F sound over G after B on the beat. The chord over B is named in A minor alone, as it goes on
+    /// from the beat. The G that sounds speaks for the chord over G in C major too.
+    #[test]
+    fn the_bass_that_sounds_speaks_for_the_chord_in_every_key() {
+        let name = |tonic, mode, bass| {
+            Label::new(
+                Key::new(tpc(tonic), mode),
+                None,
+                Chord::new(tpc("G"), Quality::DominantSeventh),
+                tpc(bass),
+            )
+        };
+        let (major, minor) = (Mode::Major, Mode::Minor);
+        let labels = [name("C", major, "G"), name("A", minor, "G"), name("A", minor, "B")];
+        let notes = BeatNotes { sounding: Some(tpc("G")), ..BeatNotes::of_notes(&["B", "G", "F"].map(tpc)) };
+        assert_eq!(sounding_beside(&notes, &labels, &[false, false, true]), [Some(tpc("G")); 3]);
+        assert_eq!(sounding_beside(&notes, &labels, &[false; 3]), [None; 3]);
     }
 
     /// Mozart, K. 457, i, m. 63: the left hand breaks E♭ major into the eighths E♭–B♭–G–B♭ under E♭. The E♭ begins the bar and lies lowest,
