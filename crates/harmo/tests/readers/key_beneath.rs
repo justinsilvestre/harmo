@@ -238,3 +238,21 @@ fn the_tonic_triad_of_home_is_named_as_such() {
     );
     assert_eq!(first_visit(&VISIT).from_home(&sixth), "I");
 }
+
+/// How a chord of F♯ minor is written as a reading in D major, where the readings have such a name.
+fn read_from_home(root: &str, quality: Quality) -> Option<String> {
+    let root = tpc_from_name(root).unwrap();
+    let chord = Label::new(key("f#"), None, Chord::new(root, quality), root);
+    Some(first_visit(&VISIT).read_from_home(&chord)?.figure())
+}
+
+#[test]
+fn a_chord_that_prepares_the_dominant_of_the_degree_visited_is_read_by_way_of_it() {
+    assert_eq!(read_from_home("G#", Quality::HalfDiminishedSeventh).as_deref(), Some("iiø7/iii"));
+    assert_eq!(read_from_home("B", Quality::Minor).as_deref(), Some("iv/iii"));
+}
+
+#[test]
+fn a_chord_that_the_books_name_by_way_of_no_degree_has_no_reading_from_home() {
+    assert_eq!(read_from_home("A", Quality::Major), None);
+}

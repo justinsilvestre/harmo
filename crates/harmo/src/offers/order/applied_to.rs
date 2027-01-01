@@ -12,7 +12,7 @@ use super::look_back::Ranked;
 use super::roots_held::RootsHeld;
 use crate::engine::model::Function;
 use crate::pitch::{Tpc, pitch_class};
-use crate::rules::function::vocabulary::interpret;
+use crate::rules::function::vocabulary::{interpret, interpret_within_degrees};
 use crate::rules::key::sign::is_dominant_of;
 use crate::score::slicing::Slice;
 use crate::theory::chord::{Chord, Quality};
@@ -78,7 +78,8 @@ where
             let of_goal =
                 |heard: &Label| if goal_of(chord) == Some(heard.root) { keys.clone() } else { vec![] };
             let named = self.names_where(at, &of_goal);
-            let goals = next.first_labels().chain(named.iter().map(|(name, _, _)| name));
+            let borrowed = next.borrowed_beside_first();
+            let goals = next.first_labels().chain(borrowed).chain(named.iter().map(|(name, _, _)| name));
             let mut goals = goals
                 .filter(|goal| keys.contains(&goal.key) && !is_first_in(goal.key))
                 .filter(|goal| function_before(chord, (goal.key, goal.root)).is_some())
@@ -151,7 +152,10 @@ fn function_before(chord: Chord, (key, goal): (Key, Tpc)) -> Option<Function> {
         let goal_key = function.tonicized.unwrap_or(key);
         goal_key.tonic == goal && is_dominant_of(chord, goal_key)
     };
-    interpret(key, chord).into_iter().find(goes_there)
+    let own = interpret(key, chord);
+    let to_borrowed =
+        own.iter().all(|function| function.tonicized.is_some()).then(|| interpret_within_degrees(key, chord));
+    own.into_iter().chain(to_borrowed.into_iter().flatten()).find(goes_there)
 }
 
 /// The chord of a reading named in the key, where it goes to a chord on the root `goal` as a dominant.
@@ -177,10 +181,10 @@ mod tests {
 
     /// The names that the first of the chords is given, each chord given with its readings, the first ranked first.
     fn names_of_first(chords: &[Vec<Label>]) -> Vec<String> {
-        let slices = beats(&vec![["C", "F", "G", "B", "D", "Bb"].as_slice(); chords.len()]);
+        let slices = beats(&vec![["C", "F", "G", "B", "D", "Bb", "Ab"].as_slice(); chords.len()]);
         let ranked: Vec<Ranked> = chords.iter().map(|labels| first_of(labels)).collect();
         let roots: Vec<RootsHeld> =
-            chords.iter().map(|labels| RootsHeld::of(labels.iter().map(Label::chord))).collect();
+            chords.iter().map(|labels| RootsHeld::of(labels.iter().copied())).collect();
         let rank = |at: usize| ranked.get(at);
         let music = Music { slices: &slices, roots: &roots, rank, known: |at| Some(rank(at)) };
         let named = music.names(0, &|_| true).into_iter();
@@ -207,6 +211,24 @@ mod tests {
         let first = seventh(("G", Mode::Major), "D");
         let chords = [first, seventh(C, "G"), seventh(F, "C"), vec![reading(F, None, ("F", Quality::Major))]];
         assert_eq!(names_of_first(&chords), ["V7/V in C", "V7/ii in F"]);
+    }
+
+    /// The names of a dominant before a chord ranked first in C minor and offered in C major too.
+    fn names_before_a_chord_of_c_minor(dominant: &str, goal: (&str, Quality)) -> Vec<String> {
+        let dominant = reading(C_MINOR, None, (dominant, Quality::DominantSeventh));
+        names_of_first(&[vec![dominant], vec![reading(C_MINOR, None, goal), reading(C, None, goal)]])
+    }
+
+    #[test]
+    fn a_dominant_is_applied_to_a_borrowed_degree() {
+        let names = names_before_a_chord_of_c_minor("Eb", ("Ab", Quality::Major));
+        assert!(names.contains(&"V7/bVI in C".into()), "{names:?}");
+    }
+
+    #[test]
+    fn the_dominant_that_both_modes_share_is_no_borrowed_degree() {
+        let names = names_before_a_chord_of_c_minor("D", ("G", Quality::Major));
+        assert!(names.iter().all(|name| !name.ends_with(" in C")), "{names:?}");
     }
 
     #[test]

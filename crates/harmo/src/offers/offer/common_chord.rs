@@ -63,6 +63,10 @@ pub fn common_chord_readings(
         Own::Turns(_) | Own::Late => return Vec::new(),
         Own::HeldOn(passed) => passed,
     };
+    // A chord foreign to the key held is common to no two keys with it, so none need be looked for.
+    if !passed.iter().all(|&chord| is_diatonic(chord, first.key)) {
+        return Vec::new();
+    }
     let mut found: Vec<Label> = Vec::new();
     for key in pool.turns(heard, *holder, first.key).into_iter().filter(|&key| is_common(&passed, first, key))
     {

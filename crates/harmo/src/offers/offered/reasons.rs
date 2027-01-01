@@ -4,13 +4,16 @@ use crate::engine::decision::Reason;
 use crate::offers::offer::filter::Unheard;
 use crate::offers::offer::pool::reasons::{LeftOut, Offered};
 use crate::offers::offer::{
-    BY_RESOLUTION, COMMON_CHORD_BEFORE_SIGN, FROM_HOME, LEADS_TO_CHORD, LEADS_TO_DOMINANT,
+    BARE_ROOT, BY_RESOLUTION, COMMON_CHORD_BEFORE_SIGN, FROM_HOME, GOES_ON, LEADS_TO_CHORD,
+    LEADS_TO_DOMINANT, PREPARES_APPLIED, REAL_BASS,
 };
 use crate::offers::offered::from_home::HomeBeneath;
 use crate::offers::offered::left_behind::{HowLeft, LeftBehind};
 use crate::offers::order::applied_to::AppliedTo;
 use crate::offers::order::cost::{CostsMore, TOO_COSTLY};
+use crate::offers::order::goes_on::GoesOn;
 use crate::offers::order::led_to::LedTo;
+use crate::offers::order::real_bass::RealBass;
 use crate::theory::label::Label;
 
 /// Why a reading is offered from a hypothesis.
@@ -60,8 +63,16 @@ pub enum Question {
     AppliedTo(AppliedTo),
     /// Whether a chord is one that sounds like it and goes to the chord that follows.
     ByResolution(AppliedTo),
+    /// Whether a chord prepares the applied dominant that follows, and is named by way of the same degree.
+    Prepares(AppliedTo),
     /// Whether a chord in a key visited is named from the home key that goes on beneath it.
     FromHome(HomeBeneath),
+    /// Over which of its notes a chord is heard.
+    RealBass(RealBass),
+    /// Whether a chord heard on the beat, or before the moment and after it, goes on at the moment.
+    GoesOn(GoesOn),
+    /// Whether the root of the tonic or dominant alone states its triad.
+    BareRoot,
 }
 
 /// Why a reading that a hypothesis gives, or an answer to a question it leaves open, is not offered.
@@ -119,7 +130,11 @@ impl Reason for Question {
             Question::LeadsTo(_) => LEADS_TO_DOMINANT,
             Question::AppliedTo(_) => LEADS_TO_CHORD,
             Question::ByResolution(_) => BY_RESOLUTION,
+            Question::Prepares(_) => PREPARES_APPLIED,
             Question::FromHome(_) => FROM_HOME,
+            Question::RealBass(_) => REAL_BASS,
+            Question::GoesOn(_) => GOES_ON,
+            Question::BareRoot => BARE_ROOT,
         }
     }
 }

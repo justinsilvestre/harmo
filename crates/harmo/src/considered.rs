@@ -267,7 +267,7 @@ fn add_not_borne_out(
     paths: &[Path],
     rows: &mut Vec<Considered>,
 ) {
-    let by_pool = pool.left_out().iter().map(|((_, label), why)| (*label, NotOffered::Pool(*why)));
+    let by_pool = pool.left_out().map(|((_, label), why)| (label, NotOffered::Pool(why)));
     let lacking =
         offering.lacking.iter().map(|((_, label), member)| (*label, NotOffered::LacksMember(*member)));
     let mut left_out: Vec<(Label, NotOffered)> = Vec::new();

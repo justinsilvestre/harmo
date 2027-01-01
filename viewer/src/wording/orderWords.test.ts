@@ -268,6 +268,20 @@ test("says that another chord is heard before and after, and that a low note goe
   );
 });
 
+test("says that a chord is heard over the bass that sounds before another that the music around it shows", () => {
+  const texts = textsOf([
+    costing(["G", "V65"], {}, [
+      { comparison: "order.bass", kind: "bass", bass: "F#", sounding: "F#" },
+    ]),
+    costing(["G", "V7"], { against: [against("bass", [])] }, [
+      { comparison: "order.bass", kind: "bass", bass: "D", sounding: "F#" },
+    ]),
+  ]).join(" ");
+  expect(texts).toContain(
+    "its bass is D, which only the music around the moment shows to be the bass, while F♯ is in the bass now, and the chord can be heard over that note too (2.5)",
+  );
+});
+
 test("says that a chord is unstable or leaves out an essential note", () => {
   const listed = [against("six_four", []), against("essential_notes", [])];
   const essential = { comparison: "order.essential_notes", kind: "essential_notes" };

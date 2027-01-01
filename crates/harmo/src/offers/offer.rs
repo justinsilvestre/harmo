@@ -33,8 +33,19 @@ pub const LEADS_TO_CHORD: &str = "offer.leads_to_chord";
 
 /// The offer rule that names a chord as another that sounds like it, by the chord it goes to (`offers::order::by_resolution`).
 pub const BY_RESOLUTION: &str = "offer.by_resolution";
+/// The offer rule that names a chord by way of the degree whose dominant it prepares (`offers::order::preparing`).
+pub const PREPARES_APPLIED: &str = "offer.prepares_applied";
 /// The offer rule that names a chord from the home key that goes on beneath the key visited (`offers::offered::from_home`).
 pub const FROM_HOME: &str = "offer.from_home";
+
+/// The offer rule that names a chord over its real bass, where the lowest note of the moment may not be it (`offers::order::real_bass`).
+pub const REAL_BASS: &str = "offer.real_bass";
+
+/// The offer rule that names a chord that goes on through the one heard first (`offers::order::goes_on`).
+pub const GOES_ON: &str = "offer.goes_on";
+
+/// The offer rule that names a tonic or dominant triad by its root alone (`offers::order::bare_root`).
+pub const BARE_ROOT: &str = "offer.bare_root";
 
 /// Every offer rule.
 pub const OFFER_RULES: &[OfferRule] = &[
@@ -81,8 +92,52 @@ pub const OFFER_RULES: &[OfferRule] = &[
         provenance: "docs/design/listener-state.md, decision 71",
     },
     OfferRule {
+        id: PREPARES_APPLIED,
+        summary: "Offers a chord that goes to an applied dominant by way of the degree to which that one is applied too: as its ii, \
+                  its IV or its augmented sixth chord, or as the six-four on its tonic that delays the dominant over the same bass.",
+        citations: &[
+            Citation { source: KOSTKA_PAYNE_ALMEN_2023, locator: "pp. 289–290, 297" },
+            Citation { source: BURSTEIN_STRAUS_2016, locator: "p. 386" },
+        ],
+        provenance: "docs/design/listener-state.md, decision 76",
+    },
+    OfferRule {
+        id: REAL_BASS,
+        summary: "Offers the chord ranked first over its real bass too: where it goes on while its bass moves through its notes, over the \
+                  lowest of them, and over its root where that is struck on the strongest beat and sounds longest; where it is a \
+                  six-four over a pedal point, in root position. A chord that was ranked first over its root and may still be held \
+                  under the one ranked first now is offered over that root.",
+        citations: &[
+            Citation { source: KOSTKA_PAYNE_ALMEN_2023, locator: "pp. 115, 134, 139–140, 210" },
+            Citation { source: BURSTEIN_STRAUS_2016, locator: "p. 338" },
+        ],
+        provenance: "docs/design/listener-state.md, decisions 78 and 79",
+    },
+    OfferRule {
+        id: GOES_ON,
+        summary: "Offers a chord that is ranked first on the beat in which the moment lies, or before the moment and after it with \
+                  chords on weaker beats between, where the notes of the moment belong to it or go on by step to its notes: they \
+                  may only embellish it.",
+        citations: &[
+            Citation { source: BURSTEIN_STRAUS_2016, locator: "pp. 331, 338" },
+            Citation { source: TEMPERLEY_2001, locator: "pp. 151, 153" },
+        ],
+        provenance: "docs/design/listener-state.md, decision 80",
+    },
+    OfferRule {
+        id: BARE_ROOT,
+        summary: "Offers the tonic or dominant triad of the key ranked first where only its root sounds, or its root and its fifth: a \
+                  line alone or in octaves, or an incomplete chord, states it so.",
+        citations: &[
+            Citation { source: CAPLIN_2024, locator: "pp. 114–115" },
+            Citation { source: KOSTKA_PAYNE_ALMEN_2023, locator: "p. 222" },
+            Citation { source: TEMPERLEY_2001, locator: "p. 159" },
+        ],
+        provenance: "docs/design/listener-state.md, decision 81",
+    },
+    OfferRule {
         id: FROM_HOME,
-        summary: "Offers the chord ranked first in a key visited in the home key too, once the music has come back to that key: it \
+        summary: "Offers the chord ranked first in a key visited in the home key too, once the listener knows which key that is: it \
                   went on beneath, and the key visited is that of one of its degrees.",
         citations: &[
             Citation { source: ALDWELL_SCHACHTER_CADWALLADER_2019, locator: "pp. 246, 252" },
