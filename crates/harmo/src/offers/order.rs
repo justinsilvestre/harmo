@@ -45,7 +45,9 @@ use crate::offers::offer::pool::tonic_pedal;
 use crate::offers::offered::before_look_back::{leading, returning_around};
 use crate::offers::offered::kept_key::{KeptKey, kept_key};
 use crate::pitch::{Tpc, pitch_class};
+use crate::rules::function::vocabulary::reads_as_diatonic;
 use crate::rules::key::group_boundary::{LOOK_AHEAD, begins_group};
+use crate::rules::key::sign::is_dominant_of;
 use crate::rules::sources::{
     ALDWELL_SCHACHTER_CADWALLADER_2019, BURSTEIN_STRAUS_2016, KOSTKA_PAYNE_ALMEN_2023, KRUMHANSL_1990,
     LERDAHL_2001, TEMPERLEY_2001, TEMPERLEY_2007,
@@ -885,6 +887,30 @@ pub const POSITION: Comparison = Comparison {
                  every moment",
 };
 
+/// A chord's own numeral in the key rather than its name by way of a degree.
+pub const NUMERAL: Comparison = Comparison {
+    id: "order.numeral",
+    summary: "Of readings of one chord in one key that the comparisons before do not tell apart, lists first the one that gives the \
+              chord its own numeral in the key, then the one that names it as the dominant or leading-tone chord of a degree, then \
+              one that names it by way of a degree otherwise: I before IV/V, and vii°/IV before ii°/ii. The names of a \
+              chord outside the key's scale that has a numeral of its own, such as ♭VII and IV/IV, stay together. So do VII and \
+              V/III in minor, since that chord is mostly heard as the dominant of III.",
+    citations: &[Citation {
+        source: KOSTKA_PAYNE_ALMEN_2023,
+        locator: "p. 257 (in minor, \"V/VI ... would usually be analyzed as III instead of as a secondary dominant\", while V/III is \
+                  \"usable\", because VII \"usually function[s]\" as the dominant of III anyway); p. 297 (\"Secondary functions other \
+                  than V, vii°, and vi also occur occasionally\")",
+    }],
+    principles: &[Principle {
+        about: "numeral",
+        text: "A chord of the key's own scale is usually named by its numeral there, and not by way of another degree, so where \
+               nothing else tells the two names apart, its own numeral is listed first.",
+        citation: 0,
+        pages: "p. 257",
+    }],
+    provenance: "docs/design/listener-state.md, \"The comparisons\"",
+};
+
 /// Every comparison, in the order in which they decide: the first that tells two readings apart decides. The first adds up
 /// what the others find.
 pub const COMPARISONS: &[Comparison] = &[
@@ -898,6 +924,7 @@ pub const COMPARISONS: &[Comparison] = &[
     ESSENTIAL_NOTES,
     NEAR_TONIC,
     POSITION,
+    NUMERAL,
 ];
 
 /// A note outside a reading's chord that sounds in place of a member of it and moves on to that member (`stand_ins`).
@@ -1072,6 +1099,19 @@ pub struct Standing {
     /// Whether the reading's chord is in inversion, another note than its root in the bass (`POSITION`).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub is_inverted: bool,
+    /// How the reading names its chord by way of a degree, where another reading names the same chord in the same key (`NUMERAL`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub by_way: Option<ByWay>,
+}
+
+/// How a chord is named by way of a degree of the key, the name that comes first before the other.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ByWay {
+    /// As the degree's dominant or leading-tone chord.
+    Dominant,
+    /// As another chord in the degree's key.
+    Other,
 }
 
 impl Standing {
@@ -2643,6 +2683,29 @@ pub fn position(uses: &SixFours, label: &Label) -> Standing {
     Standing { comparison: POSITION.id, kind: "position", is_inverted, is_cadential, ..Standing::default() }
 }
 
+/// Finds whether the reading names its chord by way of a degree where another of the readings `labels` names the same chord, over the same
+/// bass, in the same key: the finding and the quantity by which `NUMERAL` decides, from the same code. Where the chord's own numeral is
+/// that of a chord outside the key's scale, the names stay together.
+pub fn numeral(label: &Label, labels: &[Label]) -> Standing {
+    let chord = label.chord();
+    let is_same =
+        |other: &&Label| (other.key, other.chord(), other.bass()) == (label.key, chord, label.bass());
+    let mut names = labels.iter().filter(is_same).filter(|other| *other != label).peekable();
+    let has_other_name = names.peek().is_some();
+    let has_chromatic_numeral =
+        names.any(|other| other.tonicized.is_none()) && !reads_as_diatonic(label.key, chord);
+    let by_way = label.tonicized.filter(|_| has_other_name && !has_chromatic_numeral).and_then(|degree| {
+        // The chord on the seventh degree of minor "usually function[s]" as the dominant of III (Kostka, Payne and Almén 2023, p. 257).
+        let is_relative_major = label.key.mode == Mode::Minor && degree.tonic == label.key.tonic - 3;
+        match is_dominant_of(chord, degree) {
+            true if is_relative_major => None,
+            true => Some(ByWay::Dominant),
+            false => Some(ByWay::Other),
+        }
+    });
+    Standing { comparison: NUMERAL.id, kind: "numeral", by_way, ..Standing::default() }
+}
+
 /// Whether the reading's bass is the note that goes on beneath the moment, or else the note sounding lowest at the beat's onset, where
 /// one sounds there.
 fn on_the_bass(standing: &Standing) -> bool {
@@ -2659,6 +2722,7 @@ pub fn standings(moment: &Moment, labels: &[Label]) -> Vec<Vec<Standing>> {
         let beneath = going_on_beneath(&moment.notes, label, labels).map(crate::pitch::tpc_name);
         found.iter_mut().filter(|found| found.kind == "bass").for_each(|bass| bass.beneath = beneath.clone());
         found.insert(0, least_cost(moment, label, &found));
+        found.push(numeral(label, labels));
         found
     };
     let mut standings: Vec<Vec<Standing>> = labels.iter().map(stand).collect();
@@ -2699,6 +2763,7 @@ fn prefers(a: &Standing, b: &Standing) -> std::cmp::Ordering {
         }
         "bass" => on_the_bass(b).cmp(&on_the_bass(a)),
         "near_tonic" => a.fifths.cmp(&b.fifths),
+        "numeral" => a.by_way.cmp(&b.by_way),
         "nonchord_tones" => a.outside.len().cmp(&b.outside.len()),
         _ => a.outside_chord().cmp(&b.outside_chord()),
     }
@@ -3832,6 +3897,41 @@ mod tests {
             .map(|s| s.comparison)
             .collect();
         assert_eq!(found, COMPARISONS.iter().map(|c| c.id).collect::<Vec<_>>());
+    }
+
+    /// The names of a chord on a root in a key, by its own numeral and by way of the degrees, in the order in which `numeral` puts them.
+    fn by_numeral(
+        key: (&str, Mode),
+        (root, quality): (&str, Quality),
+        degrees: &[(&str, Mode)],
+    ) -> Vec<String> {
+        let key_of = |(tonic, mode): (&str, Mode)| Key::new(tpc(tonic), mode);
+        let name = |degree| Label::new(key_of(key), degree, Chord::new(tpc(root), quality), tpc(root));
+        let mut labels: Vec<Label> = degrees.iter().map(|&degree| name(Some(key_of(degree)))).collect();
+        labels.push(name(None));
+        let found: Vec<Standing> = labels.iter().map(|label| numeral(label, &labels)).collect();
+        let mut order: Vec<usize> = (0..labels.len()).collect();
+        order.sort_by(|&a, &b| prefers(&found[a], &found[b]));
+        order.into_iter().map(|at| labels[at].figure()).collect()
+    }
+
+    #[test]
+    fn a_chord_with_its_own_numeral_is_named_by_way_of_a_degree_after_it() {
+        let degrees = [("G", Mode::Major), ("F", Mode::Major)];
+        let names = by_numeral(("C", Mode::Major), ("C", Quality::Major), &degrees);
+        assert_eq!(names, ["I", "V/IV", "IV/V"]);
+    }
+
+    #[test]
+    fn the_seventh_degree_of_minor_may_as_well_be_the_dominant_of_the_third() {
+        let names = by_numeral(("A", Mode::Minor), ("G", Quality::Major), &[("C", Mode::Major)]);
+        assert_eq!(names, ["V/III", "VII"]);
+    }
+
+    #[test]
+    fn a_chord_outside_the_scale_keeps_its_two_names_together() {
+        let names = by_numeral(("G", Mode::Major), ("F", Quality::Major), &[("C", Mode::Major)]);
+        assert_eq!(names, ["IV/IV", "bVII"]);
     }
 
     /// A half-diminished seventh chord on the leading tone counts with the dominants, one on the second degree does not.

@@ -420,6 +420,9 @@ export interface Standing {
   is_arpeggiated?: boolean;
   /** `order.position`: whether the reading's chord is in inversion; if so, it comes later. */
   is_inverted?: boolean;
+  /** `order.numeral`: where another reading names the same chord in the same key, whether this one names it by way of a degree, as its
+   * dominant or otherwise; the chord's own numeral comes first, then the dominant. */
+  by_way?: "dominant" | "other";
 }
 
 /**
