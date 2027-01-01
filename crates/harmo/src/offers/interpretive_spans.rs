@@ -1,4 +1,4 @@
-//! Whether `analyze` marks a span of the main line as open to interpretation (`?`).
+//! Whether `analyze` marks a span of the main line with `?`, for other readings offered.
 //!
 //! A span is marked where the readings offered for its first slice are more than one: an open question answered both
 //! ways, or readings held apart. What the states hold marks the span.

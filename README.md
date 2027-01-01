@@ -10,7 +10,7 @@ The core algorithm aims to model how a listener's understanding of musical struc
 
 Harmonic analysis names the chords of a piece and the role each plays in its key. The usual notation is the Roman numeral: in C major, a G major chord is `V`, the chord on the fifth degree of the scale, called the dominant. The same G major chord is `I`, the tonic or home chord, in G major. A full label also says which chord note is in the bass (the inversion, as in `V6`) and whether the chord's role belongs to another key: `V/V` in C major is a D major chord acting as the dominant of G.
 
-Experts often disagree. A passage can be heard as a brief excursion toward another key or as a real change of key, and a chord can be heard as a chord in its own right or as part of the one around it. For this reason, harmo doesn't give only one reading. It offers the readings that fit the music about equally well and marks the places open to interpretation. For every reading it shows the rules that support it, with the music theory textbook or study that each rule is taken from.
+Experts often disagree. A passage can be heard as a brief excursion toward another key or as a real change of key, and a chord can be heard as a chord in its own right or as part of the one around it. For this reason, harmo doesn't give only one reading. It offers the readings that fit the music about equally well and marks the places where it offers more than one. For every reading it shows the rules that support it, with the music theory textbook or study that each rule is taken from.
 
 
 ## Terms
@@ -41,7 +41,7 @@ All musical judgments are written as rules or conditions, not in the rest of the
 uv run tools/prepare_corpus.py            # once: fetch the scores and expert analyses into data/ (about 5 minutes)
 cargo build --release
 
-./target/release/harmo analyze score.mxl          # readings, with "?" marking spans open to interpretation
+./target/release/harmo analyze score.mxl          # readings, with "?" marking spans for which other readings are offered
 ./target/release/harmo analyze score.mxl --json   # full document: offered readings, cadences, key changes, what the rules found
 ./target/release/harmo view score.mxl --out page.html   # a page showing the score with its analysis, for a browser
 ./target/release/harmo bench --set tune --label my-change   # judge the readings offered against expert analyses
