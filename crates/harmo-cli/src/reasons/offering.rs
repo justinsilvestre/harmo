@@ -17,6 +17,7 @@ use harmo::offers::order::cost::{
 };
 use harmo::offers::order::led_to::{Place, Shown};
 use harmo::pitch::pitch_class;
+use harmo::readers::key_beneath::ShownBy;
 use harmo::rules::chord::condition::stray::{Stray, StrayBy, Unsuggested};
 use harmo::rules::chord::let_go::LetGo;
 use harmo::rules::grounds::HeardNote;
@@ -296,14 +297,44 @@ fn answers(
             music.place(goes.at),
             words::reading(&goes.goal)
         ),
+        Question::Prepares(goes) => {
+            let (dominant, at) = (words::reading(&goes.goal), music.place(goes.at));
+            let prepares = match goes.goal.tonicized.is_some_and(|degree| degree.tonic == reading.root) {
+                true => {
+                    format!("It goes over the same bass to {dominant} at {at}, as a six-four that delays it")
+                }
+                false => {
+                    let key = words::key(reading.key);
+                    format!(
+                        "It isn't a chord of the scale of {key}. It goes to {dominant} at {at}, and prepares it"
+                    )
+                }
+            };
+            format!("it is the chord of {other}. {prepares}. So it may be named by way of the same degree")
+        }
         Question::FromHome(beneath) => {
-            let home = words::key(beneath.home);
+            let (home, key) = (words::key(beneath.home), words::key(beneath.key));
+            let at = beneath.known.map(|at| music.place(at));
+            let when =
+                |at: Option<String>| at.map_or("at the end of the music".into(), |at| format!("at {at}"));
+            let shown = match beneath.shown_by {
+                ShownBy::Return => {
+                    format!(
+                        "{home} was heard before {} and comes back {}",
+                        music.place(beneath.left),
+                        when(at)
+                    )
+                }
+                ShownBy::Settling => {
+                    format!("{home} is the first key in which the music closes, {}", when(at))
+                }
+                ShownBy::MainKey => {
+                    format!("The music opened on the tonic of {home}, and closes in {home} {}", when(at))
+                }
+            };
             format!(
-                "it is the chord of {other}. {home} was heard before {} and comes back at {}, and {} is the key of its {}. So {home} \
-                 goes on beneath, and the chord may be named in it too",
-                music.place(beneath.left),
-                music.place(beneath.back),
-                words::key(beneath.key),
+                "it is the chord of {other}. {shown}, and {key} is the key of its {}. So {home} goes on beneath, and the chord may be \
+                 named in it too",
                 beneath.degree()
             )
         }

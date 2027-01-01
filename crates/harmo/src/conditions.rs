@@ -128,6 +128,9 @@ pub const fn rule_name(basis: Basis) -> &'static str {
             "the rule that the low note from which a figure rises after a rest is its bass"
         }
         Basis::Decision(73) => "the rule that a chord's bass may come in after its other notes",
+        Basis::Decision(76) => {
+            "the rule that a chord that prepares an applied dominant is named by way of the same degree"
+        }
         Basis::Decision(53) => "the rule that a note of a broken chord makes no inversion",
         Basis::Decision(54) => "the rule that a leading chord is heard above a tonic pedal",
         Basis::Decision(58) => "the rule that notes no chord accounts for end no interpretation",
@@ -851,6 +854,12 @@ fn of_question(question: Question) -> Condition {
             Basis::Decision(71),
             Some("KPA pp. 404–407"),
             "offers::order::by_resolution",
+        ),
+        Question::Prepares(_) => condition(
+            "a chord that prepares an applied dominant is named by way of the degree to which that one is applied",
+            Basis::Decision(76),
+            Some("KPA pp. 289–290, 297; B&S p. 386"),
+            "offers::order::preparing",
         ),
         Question::FromHome(_) => condition(
             "a chord in a key visited is named from the home key too, once the music comes back to it",
