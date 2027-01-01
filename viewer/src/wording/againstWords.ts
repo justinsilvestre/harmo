@@ -71,6 +71,12 @@ const WORDS: Record<Group, (against: Against, order: Standing[]) => string> = {
     `around the moment, ${decimal(one.times)} of its own notes ${one.times === 1 ? "is" : "are"} missing on average`,
   returning: (one) =>
     `${named(one)} are heard as one chord just before and again just after, so another chord here means a change of chord and a change back`,
+  over_dominant: (one) =>
+    `the dominant, ${named(one)}, is heard elsewhere over this bass note, its root, so another chord here means a change of chord and a change back`,
+  cadence_dominant: (one) =>
+    `the bass goes on from here to the tonic, as at a cadence, where the dominant, ${named(one)}, stands over its root, so another chord here means a change of chord and a change back`,
+  cadence_tonic: (one) =>
+    `the dominant has just gone to ${named(one)} in the bass, as at a cadence, where the tonic chord follows, so another chord here means a change of chord and a change back`,
   steps: ({ times, in_key }) => {
     const [key, place] = in_key!;
     const likeliest = `${keyWords(key)}, the likeliest key`;

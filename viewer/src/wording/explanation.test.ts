@@ -163,7 +163,7 @@ test("each moment's questions are headed as a teacher would ask them", () => {
     ]),
   );
   expect(titles).toEqual({
-    k545: ["Tonic or mediant?"],
+    k545: ["Tonic or dominant?", "First inversion or second inversion?"],
     chorale003: ["Tonic or submediant seventh?"],
     chorale007: ["Tonic six-four or dominant?"],
     pivot: ["Mediant or dominant?"],
@@ -206,7 +206,7 @@ test("the key so far names the key each moment's inspected reading holds, where 
     ]),
   );
   expect(texts).toEqual({
-    k545: "Up to this chord, the listener has held G major since m. 12, beat 1, after C major, the home key, not yet confirmed by a clear authentic cadence, or by a phrase ending on its tonic or dominant.",
+    k545: "Up to this chord, the listener has held C major since the opening, confirmed by the phrase ending on m. 12, beat 3.",
     chorale003:
       "Up to this chord, the opening may still be heard in A major, A minor or E major; this reading hears it in A minor.",
     chorale007:
