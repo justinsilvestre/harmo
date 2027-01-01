@@ -50,15 +50,15 @@ pub fn check(
     }
     let futures = states_at_moment(&heard).map(|(_, futures)| futures);
     for ((hypothesis, label), why) in pool.left_out() {
-        match (why, &futures) {
+        match (&why, &futures) {
             (LeftOut::KeyNotInPlay { in_play, until }, Some(futures)) => {
-                let through = futures.tonics_through(*hypothesis);
+                let through = futures.tonics_through(hypothesis);
                 let is_all =
                     in_play.iter().next().is_some() && in_play.iter().all(|tonic| through.holds(tonic));
                 let stands = is_all && !in_play.holds(label.key.tonic) && *until == heard.last();
-                checked.count("KeyNotInPlay", stands, || describe(now, label, why));
+                checked.count("KeyNotInPlay", stands, || describe(now, &label, &why));
             }
-            _ => moment.check_left_out(label, why, checked),
+            _ => moment.check_left_out(&label, &why, checked),
         }
     }
     let offering = offering(&heard, &pool, config);

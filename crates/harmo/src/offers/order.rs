@@ -1825,6 +1825,9 @@ pub(super) fn key_index(tonic: u8, mode: Mode) -> usize {
     usize::from(tonic) * 2 + usize::from(mode == Mode::Minor)
 }
 
+/// The closes heard in the keys up to a moment.
+pub type Closes = closes::Closes<KEYS>;
+
 /// The name of the key with index `key`, its tonic spelled as close as can be on the line of fifths to `near`.
 fn key_name(key: usize, near: Tpc) -> String {
     let same = (near - 6..=near + 5).find(|&tonic| usize::from(pitch_class(tonic)) == key / 2);
@@ -1991,16 +1994,23 @@ impl KeyFits {
         crate::engine::unscored::touched("key fit");
         let slices = heard.slices();
         let segments = SegmentsHeard::shared(heard);
-        KeyFits::at(slices, &segments, (heard.now(), phrase_end(heard)))
+        let now = heard.now();
+        let find = || Arc::new(Closes::of(&slices[..=now]));
+        let closes = heard.shared_pools().closes.get_or_build((heard.music().0, now), find);
+        KeyFits::at(slices, (&segments, &closes), (now, phrase_end(heard)))
     }
 
     #[cfg(test)]
     fn of_slices(slices: &[Slice], now: usize, end: usize) -> KeyFits {
-        KeyFits::at(slices, &SegmentsHeard::of(slices), (now, end))
+        KeyFits::at(slices, (&SegmentsHeard::of(slices), &Closes::of(&slices[..=now])), (now, end))
     }
 
-    /// The fits given the slices heard and their segments, the moment's slice being `now` and the last of its phrase `end`.
-    fn at(slices: &[Slice], heard: &SegmentsHeard, (now, end): (usize, usize)) -> KeyFits {
+    /// The fits given the slices heard, their segments and the closes up to the moment, the moment's slice being `now` and the last of its phrase `end`.
+    fn at(
+        slices: &[Slice],
+        (heard, closes): (&SegmentsHeard, &Closes),
+        (now, end): (usize, usize),
+    ) -> KeyFits {
         let SegmentsHeard { chords, firsts, segments, likelihoods } = heard;
         let at = firsts.partition_point(|first| *first <= now) - 1;
         let mut keys = KeyFits::at_segment(segments, likelihoods, at);
@@ -2010,9 +2020,8 @@ impl KeyFits {
         }
         let raised = chords.iter().find(|heard| heard.is_raised_at(now));
         keys.raised = raised.map(|heard| pitch_class(heard.chord.root));
-        let closes = closes::Closes::of(&slices[..=now]);
         keys.closed_in = closes.last();
-        keys.closed = closes::displaced(&closes, &keys.fits);
+        keys.closed = closes::displaced(closes, &keys.fits);
         keys.third_before =
             std::array::from_fn(|key| closes.third_before(key).filter(|_| keys.closed[key].is_some()));
         let is_before = |a: usize, b: usize| keys.compare(a, b).is_lt();
