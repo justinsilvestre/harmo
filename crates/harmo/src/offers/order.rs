@@ -2103,6 +2103,11 @@ impl KeyFits {
         owed.map(|stretch| stretch.told(label.key.tonic))
     }
 
+    /// Whether the moment keeps the key in which it was first heard.
+    pub fn keeps_key(&self) -> bool {
+        self.kept.is_some()
+    }
+
     /// The slice of the tonic that showed the key of a reading as the moment was first heard, where the moment keeps it.
     pub fn kept_by(&self, label: &Label) -> Option<WhyKept> {
         let key = key_index(pitch_class(label.key.tonic), label.key.mode);
