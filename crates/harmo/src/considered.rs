@@ -17,6 +17,7 @@ use crate::offers::offer::pool::OfferPool;
 use crate::offers::offer::pool::reasons::Offered;
 use crate::offers::offered::by_states::Given;
 use crate::offers::offered::holders::{Offering, offering};
+use crate::offers::offered::kept_key::WhyKept;
 use crate::offers::offered::reasons::{LetIn, NotOffered};
 use crate::offers::order::cost::Affordable;
 use crate::offers::order::look_back::ArrivalAhead;
@@ -79,7 +80,7 @@ pub enum Passed {
         more: f64,
         preferred: Option<Because>,
         leads_to: Option<Box<ArrivalAhead>>,
-        kept_by: Option<usize>,
+        kept_by: Option<WhyKept>,
     },
 }
 
