@@ -24,6 +24,7 @@ pub mod goes_on;
 pub mod least_cost;
 pub mod led_to;
 pub mod look_back;
+pub mod over_its_root;
 pub mod preparing;
 pub mod real_bass;
 mod resolution;
@@ -36,6 +37,7 @@ use self::against::Against;
 use self::chords::{ChordInKey, HeardChord};
 use self::least_cost::{LEAST_COST, WholeCost, by_list, least_cost};
 use self::look_back::{ArrivalAhead, LookBack};
+use self::over_its_root::OverItsRoot;
 use self::returning::Returning;
 use self::six_fours::SixFours;
 use self::spans::Spans;
@@ -45,7 +47,7 @@ use crate::heard::Heard;
 use crate::offers::beat::{BEAT_LEVEL, Unit, unit};
 use crate::offers::config::OfferConfig;
 use crate::offers::offer::pool::tonic_pedal;
-use crate::offers::offered::before_look_back::{leading, returning_around};
+use crate::offers::offered::before_look_back::{goes_on_over_root, leading, returning_around};
 use crate::offers::offered::kept_key::{KeptKey, kept_key};
 use crate::pitch::{Tpc, pitch_class};
 use crate::rules::function::vocabulary::reads_as_diatonic;
@@ -1756,6 +1758,8 @@ pub struct Moment {
     pub six_fours: SixFours,
     /// The chord heard on both sides of the moment, if one is that the moment may only decorate.
     pub returning: Option<Returning>,
+    /// The dominant, or the tonic that a cadence brings, if it is heard to go on over its root in the bass.
+    pub over_its_root: Option<OverItsRoot>,
 }
 
 impl Moment {
@@ -1776,11 +1780,12 @@ impl Moment {
             let alone = Moment::alone(heard);
             let leading = leading(heard, &alone.keys, config);
             let returning = returning_around(heard, config);
-            match leading.is_empty() && returning.is_none() {
+            let over_its_root = goes_on_over_root(heard, config);
+            match leading.is_empty() && returning.is_none() && over_its_root.is_none() {
                 true => alone,
                 false => {
                     let keys = KeyFits { leading, ..alone.keys.clone() };
-                    Arc::new(Moment { keys, returning, ..(*alone).clone() })
+                    Arc::new(Moment { keys, returning, over_its_root, ..(*alone).clone() })
                 }
             }
         };
@@ -1796,6 +1801,7 @@ impl Moment {
             keys: KeyFits::of(heard),
             six_fours: SixFours::at(heard.slices(), heard.now()),
             returning: None,
+            over_its_root: None,
         };
         heard.shared_pools().moments.get_or_build(heard.identity(), || Arc::new(find()))
     }
@@ -2974,6 +2980,7 @@ mod tests {
             keys: fits,
             six_fours: SixFours::default(),
             returning: None,
+            over_its_root: None,
         };
         let five = label("D", Quality::Major, "F#");
         let four = label("C", Quality::Major, "E");
@@ -2996,6 +3003,7 @@ mod tests {
             keys: fits,
             six_fours: SixFours::default(),
             returning: None,
+            over_its_root: None,
         };
         let one = label("G", Quality::Major, "G");
         let c_major = Some(Key::new(tpc("C"), Mode::Major));
@@ -3022,6 +3030,7 @@ mod tests {
             keys: fits,
             six_fours: SixFours::default(),
             returning: None,
+            over_its_root: None,
         };
         let five = findings(&moment, &label("D", Quality::Major, "D"));
         let six_four = findings(&moment, &label("G", Quality::Major, "D"));
@@ -3044,6 +3053,7 @@ mod tests {
             keys: fits,
             six_fours: SixFours::default(),
             returning: None,
+            over_its_root: None,
         };
         let six_four = findings(&moment, &label("G", Quality::Major, "D"));
         let five = findings(&moment, &label("G", Quality::Major, "G"));
@@ -3061,6 +3071,7 @@ mod tests {
             keys: fits_of_notes(&[1 << pitch_class(tpc("D"))], 0),
             six_fours: SixFours::default(),
             returning: None,
+            over_its_root: None,
         };
         let [five, six_four, three] = [("D", Quality::Major), ("G", Quality::Major), ("B", Quality::Minor)]
             .map(|(root, quality)| findings(&moment, &label(root, quality, "D")));
@@ -3142,6 +3153,7 @@ mod tests {
             keys: fits_of_notes(&[1 << pitch_class(tpc("A"))], 0),
             six_fours: SixFours::default(),
             returning: None,
+            over_its_root: None,
         };
         let six = findings(&moment, &of("A", Quality::Major, "C#"));
         let three = findings(&moment, &of("C#", Quality::Minor, "C#"));
@@ -3190,6 +3202,7 @@ mod tests {
             keys: fits,
             six_fours: SixFours::default(),
             returning: None,
+            over_its_root: None,
         };
         let one = label("G", Quality::Major, "G");
         let six = label("G", Quality::Major, "B");
@@ -3237,6 +3250,7 @@ mod tests {
             keys: fits_of_notes(&[1 << pitch_class(tpc("G"))], 0),
             six_fours: SixFours::default(),
             returning: None,
+            over_its_root: None,
         };
         let line = moment(&["B"]);
         let (a, b) = (findings(&line, &one), findings(&line, &six));
@@ -3444,6 +3458,7 @@ mod tests {
             keys: fits(),
             six_fours: SixFours::default(),
             returning: None,
+            over_its_root: None,
         };
         let one = label("A", Quality::Major, "A");
         let one_seven = label("A", Quality::MajorSeventh, "A");
@@ -3957,6 +3972,7 @@ mod tests {
             keys: fits_of_notes(&[1 << pitch_class(tpc("G"))], 0),
             six_fours: SixFours::default(),
             returning: None,
+            over_its_root: None,
         };
         let found: Vec<&str> = super::standings(&moment, &[label("G", Quality::Major, "G")])[0]
             .iter()
@@ -4026,6 +4042,7 @@ mod tests {
             keys: fits,
             six_fours: SixFours::default(),
             returning: None,
+            over_its_root: None,
         };
         let b_flat = Key::new(tpc("Bb"), Mode::Major);
         let of = |root: &str, quality, bass: &str| {

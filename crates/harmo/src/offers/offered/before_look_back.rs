@@ -8,6 +8,7 @@ use crate::offers::offered::holders::affordable_labels;
 use crate::offers::offered::reasons::Question;
 use crate::offers::order::cost::Limit;
 use crate::offers::order::look_back::{LookBack, LookBacks, Ranked};
+use crate::offers::order::over_its_root::{OverItsRoot, over_its_root};
 use crate::offers::order::returning::{Returning, returning};
 use crate::offers::order::{KeyFits, Moment, SegmentsHeard};
 use crate::offers::order::{bare_root, goes_on, real_bass};
@@ -84,9 +85,20 @@ pub fn returning_around(heard: &Heard, config: &OfferConfig) -> Option<Returning
     if now == heard.last() {
         return None;
     }
+    let first_at = first_around(heard, config);
+    returning(slices, now, |at| first_at(at).map(|label| label.chord()))
+}
+
+/// The dominant, or the tonic that a cadence brings, that is heard to go on over its root in the bass at the moment heard, if any
+/// (`offers::order::over_its_root`), by the reading ranked first at each slice (`ranked_around`).
+pub fn goes_on_over_root(heard: &Heard, config: &OfferConfig) -> Option<OverItsRoot> {
+    over_its_root(heard.slices(), heard.now(), first_around(heard, config))
+}
+
+/// The reading ranked first at each slice around the moment heard (`ranked_around`).
+fn first_around(heard: &Heard, config: &OfferConfig) -> impl Fn(usize) -> Option<Label> {
     let around = ranked_around(heard, config);
-    let chord_at = |at: usize| around(at)?.first_labels().next().map(Label::chord);
-    returning(slices, now, chord_at)
+    move |at| around(at)?.first_labels().next().copied()
 }
 
 /// The readings at each slice around the moment heard, as they are ranked before the listener goes back. A slice before the moment

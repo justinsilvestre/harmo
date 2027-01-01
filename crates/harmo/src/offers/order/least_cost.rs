@@ -20,7 +20,9 @@ use super::spans::Judged;
 use super::{CHORD_TONES, COMPLETE, Comparison, Moment, Standing, compare, key_index};
 use crate::engine::rule::{Citation, Principle};
 use crate::pitch::pitch_class;
-use crate::rules::sources::{CAPLIN_2024, KRUMHANSL_1990, TEMPERLEY_2001, TEMPERLEY_2007};
+use crate::rules::sources::{
+    ALDWELL_SCHACHTER_CADWALLADER_2019, CAPLIN_2024, KRUMHANSL_1990, TEMPERLEY_2001, TEMPERLEY_2007,
+};
 use crate::theory::label::Label;
 use serde::Serialize;
 
@@ -87,6 +89,17 @@ pub const LEAST_COST: Comparison = Comparison {
             source: CAPLIN_2024,
             locator: "pp. 23–24 (a harmony prolonged \"by means of one or more subordinate harmonies\")",
         },
+        Citation {
+            source: ALDWELL_SCHACHTER_CADWALLADER_2019,
+            locator: "for the dominant and the tonic over their roots: p. 335 (\"1̂ and 5̂ are such strong scale degrees that their \
+                      harmonic force can be felt even when they do not support a ⁵₃ chord\"; iii⁶ \"can function as a decoration \
+                      of or substitute for V\")",
+        },
+        Citation {
+            source: CAPLIN_2024,
+            locator: "pp. 59–60 (at a cadence the dominant \"must initially appear, and then remain, in root position\", and the \
+                      last tonic is \"a consonant triad in root position\")",
+        },
     ],
     principles: &[
         Principle {
@@ -116,6 +129,27 @@ pub const LEAST_COST: Comparison = Comparison {
             citation: 5,
             pages: "pp. 149–150",
         },
+        Principle {
+            about: "over_dominant",
+            text: "While the bass stays on the root of the dominant, listeners go on hearing the dominant, and other notes above \
+                   it mostly decorate it.",
+            citation: 7,
+            pages: "p. 335",
+        },
+        Principle {
+            about: "cadence_dominant",
+            text: "At a cadence the dominant stands over its root in the bass just before the tonic, so a listener who hears the \
+                   bass go to the tonic hears the dominant there.",
+            citation: 8,
+            pages: "pp. 59–60",
+        },
+        Principle {
+            about: "cadence_tonic",
+            text: "A cadence ends with the tonic chord over its root, so a listener who has heard the dominant go to the tonic in \
+                   the bass hears the tonic chord there.",
+            citation: 8,
+            pages: "p. 60",
+        },
     ],
     provenance: "measured by the expected order figures against the comparisons deciding in turn (main 1982c054) on tune, \
                  975 pieces: an acceptable whole reading first at 79.21% of the music against 78.01%, among the first two \
@@ -127,7 +161,9 @@ pub const LEAST_COST: Comparison = Comparison {
                  chord stated in full, the judges put that chord ahead in 59% and the other in 25%. The chord that comes back, \
                  against joined-changes 1b9a2dd8: an acceptable whole reading first at 80.76% against 80.63%, the chord alone \
                  first 0.15 points more often, the readings offered the same at every moment; worse in one collection of ten, \
-                 the preludes of the Well-Tempered Clavier, among the first two by 0.17 points",
+                 the preludes of the Well-Tempered Clavier, among the first two by 0.17 points. The dominant and the tonic of a cadence over their roots, against main \
+                 d077440e: an acceptable whole reading first 0.06 points more often, the chord alone first 0.07 points; in a \
+                 blind sample of 40 places the reading put first was better at 32 and the one displaced at 5",
 };
 
 /// Amounts closer than this are the same.
@@ -286,6 +322,7 @@ mod tests {
             keys: KeyFits::of_slices(&slices, now, slices.len() - 1),
             six_fours: SixFours::default(),
             returning: None,
+            over_its_root: None,
         }
     }
 
