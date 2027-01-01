@@ -15,7 +15,7 @@ use crate::offers::offer::pool::reasons::{LeftOut, Offered};
 use crate::offers::offered::before_look_back::{led_to, ranked_of};
 use crate::offers::offered::by_states::unsettled::unsettled_places;
 use crate::offers::offered::by_states::{ByStates, Given, given_by_states};
-use crate::offers::offered::from_home::{named_from_home, names_from_home};
+use crate::offers::offered::from_home::named_from_home;
 use crate::offers::offered::left_behind::{LeftBehind, how_left, withhold};
 use crate::offers::offered::reasons::NotOffered;
 use crate::offers::order::cost::{
@@ -41,15 +41,44 @@ pub fn offered_at(analysis: &Analysis, slices: &[Slice], at: usize, config: &Off
 pub struct Listing {
     given: Vec<Given>,
     ranks: Vec<usize>,
+    /// The place of each among them as they were chosen, before they were put in order. Those that no comparison tells apart stay in
+    /// that order.
+    chosen_at: Box<[usize]>,
     /// The hypotheses of the pool they were chosen from, in its order.
     pool: Box<[KeyHypothesisId]>,
     basses_elsewhere: Box<[Option<BassElsewhere>]>,
+}
+
+/// What a listing takes from the pool that its readings were chosen from: its hypotheses, and the bass of each reading where that isn't
+/// the lowest note at the moment.
+struct PoolRead {
+    pool: Box<[KeyHypothesisId]>,
+    basses_elsewhere: Vec<Option<BassElsewhere>>,
 }
 
 /// A bass that a chord is heard over at a moment where it isn't the lowest note, and how.
 pub type BassElsewhere = (BassHeard, HeardNote);
 
 impl Listing {
+    /// Puts the readings of the moment heard, which come as they were chosen, in order.
+    fn in_order(heard: &Heard, chosen: Vec<Given>, from: PoolRead, config: &OfferConfig) -> Listing {
+        let mut given: Vec<(usize, Given)> = chosen.into_iter().enumerate().collect();
+        let ranks = ranks_in_order(heard, &mut given, |(_, given)| given, config);
+        let (chosen_at, given): (Vec<usize>, Vec<Given>) = given.into_iter().unzip();
+        let PoolRead { pool, basses_elsewhere: of_chosen } = from;
+        let basses_elsewhere = chosen_at.iter().map(|&at| of_chosen[at]).collect();
+        Listing { given, ranks, chosen_at: chosen_at.into(), pool, basses_elsewhere }
+    }
+
+    /// The readings as they were chosen, before they were put in order, and what was read of the pool for them.
+    fn as_chosen(&self) -> (Vec<Given>, PoolRead) {
+        let mut places: Vec<usize> = (0..self.given.len()).collect();
+        places.sort_by_key(|&place| self.chosen_at[place]);
+        let basses_elsewhere = places.iter().map(|&place| self.basses_elsewhere[place]).collect();
+        let given = places.iter().map(|&place| self.given[place].clone()).collect();
+        (given, PoolRead { pool: self.pool.clone(), basses_elsewhere })
+    }
+
     /// The readings, each with every hypothesis it is offered from and why.
     pub fn given(&self) -> &[Given] {
         &self.given
@@ -96,12 +125,26 @@ impl Listing {
 /// put in order after they are chosen, and those too costly to believe left out (`listed`); no score has a part in choosing them.
 pub fn listing(heard: &Heard, config: &OfferConfig) -> Option<Arc<Listing>> {
     heard.shared_pools().listings.get_or_find(heard, config.offers(), || {
+        if config.keeps_keys {
+            return Some(keeping_key(heard, listing(heard, &config.unkept())?, config));
+        }
         let before = listing_before_home(heard, config)?;
-        if named_from_home(heard, &before.given, config).is_empty() {
+        let named = named_from_home(heard, &before.given, config);
+        if named.is_empty() {
+            return Some(before);
+        }
+        let _ordering = crate::engine::unscored::ordering();
+        let (mut given, mut from) = before.as_chosen();
+        let (named, _) = affordable_names(heard, named, given.iter(), (false, costs_from_home));
+        if named.is_empty() {
             return Some(before);
         }
         let pool = OfferPool::for_offers(heard, config)?;
-        Some(Arc::new(listing_from(heard, &pool, true, config)))
+        for (name, _) in named.into_items() {
+            from.basses_elsewhere.push(bass_elsewhere(&pool, &name.label()));
+            given.push(name);
+        }
+        Some(Arc::new(Listing::in_order(heard, given, from, config)))
     })
 }
 
@@ -109,71 +152,40 @@ pub fn listing(heard: &Heard, config: &OfferConfig) -> Option<Arc<Listing>> {
 /// these readings.
 pub fn listing_before_home(heard: &Heard, config: &OfferConfig) -> Option<Arc<Listing>> {
     heard.shared_pools().listings_before_home.get_or_find(heard, config.offers(), || {
+        if config.keeps_keys {
+            return Some(keeping_key(heard, listing_before_home(heard, &config.unkept())?, config));
+        }
         let pool = OfferPool::for_offers(heard, config)?;
         Some(Arc::new(listing_from(heard, &pool, false, config)))
     })
 }
 
-/// Returns the readings that would share the first rank among those `listing` gives if the moment didn't keep the key in which it was
-/// first heard, or `None` if no state is held. Where the moment's readings are being put in order, they need not be found again.
-pub fn ranked_first_unkept(heard: &Heard, config: &OfferConfig) -> Option<Vec<Label>> {
-    let unkept = config.unkept();
-    let unordered = heard.shared_pools().unordered.get(&(heard.identity(), config.readings()));
-    let Some(unordered) = unordered else {
-        return listing(heard, &unkept).map(|listing| listing.ranked_first().collect());
-    };
+/// Puts the readings of `unkept`, which are in the order that they have where no key is kept, in the order in which the moment offers
+/// them. That is the same order unless the moment keeps the key in which it was first heard.
+fn keeping_key(heard: &Heard, unkept: Arc<Listing>, config: &OfferConfig) -> Arc<Listing> {
     let _ordering = crate::engine::unscored::ordering();
-    let mut labels: Vec<(Label, bool)> =
-        unordered.iter().map(|one| (one.label, one.is_over_bass_around)).collect();
-    // A name from home may be added to them yet (`listing`).
-    labels.extend(affordable_from_home(heard, &unordered, config).into_iter().map(|label| (label, false)));
-    if labels.len() > 1 {
-        let ranks = put_in_order(&Moment::of(heard, &unkept), &mut labels, |label| *label);
-        labels.truncate(ranks.partition_point(|&rank| rank == 0));
+    if unkept.given.len() < 2 || !Moment::of(heard, config).keys.keeps_key() {
+        return unkept;
     }
-    Some(labels.into_iter().map(|(label, _)| label).collect())
+    let (chosen, from) = unkept.as_chosen();
+    Arc::new(Listing::in_order(heard, chosen, from, config))
 }
 
-/// A reading to be listed, before it is put in order.
-#[derive(Clone, Copy, Debug)]
-pub struct ToList {
-    label: Label,
-    /// Whether its chord's third is silent (`Given::lacks_third`).
-    lacks_third: bool,
-    /// Whether only the music around the moment shows its bass (`Given::is_over_bass_around`).
-    is_over_bass_around: bool,
-}
-
-/// The chords of the readings `kept`, named from a home key as `listed` names them.
-fn affordable_from_home(heard: &Heard, kept: &[ToList], config: &OfferConfig) -> Vec<Label> {
-    let labels: Vec<Label> = kept.iter().map(|one| one.label).collect();
-    let named = names_from_home(heard, &labels, config);
-    if named.is_empty() {
-        return Vec::new();
-    }
-    let lacks_third = |chord: &Label| kept.iter().any(|one| one.label == *chord && one.lacks_third);
-    let names = named.iter().map(|(name, chord, _)| ToList {
-        label: *name,
-        lacks_third: lacks_third(chord),
-        is_over_bass_around: false,
-    });
-    let readings: Vec<(usize, ToList)> = names.chain(kept.iter().copied()).enumerate().collect();
-    let labels: Vec<Label> = readings.iter().map(|(_, one)| one.label).collect();
-    let costs = costs_from_home(&Moment::alone(heard), &labels, named.len());
-    let decided = by_cost(readings, costs, |(_, one)| !one.lacks_third);
-    let kept = decided.kept.iter().map(|((reading, _), _)| reading);
-    kept.filter(|(at, _)| *at < named.len()).map(|(_, one)| one.label).collect()
+/// Returns the readings that would share the first rank among those `listing` gives if the moment didn't keep the key in which it was
+/// first heard, or `None` if no state is held.
+pub fn ranked_first_unkept(heard: &Heard, config: &OfferConfig) -> Option<Vec<Label>> {
+    listing(heard, &config.unkept()).map(|listing| listing.ranked_first().collect())
 }
 
 fn listing_from(heard: &Heard, pool: &OfferPool, from_home: bool, config: &OfferConfig) -> Listing {
-    let (listed, ranks, _) =
-        listed((heard, pool), chosen(heard, pool, config).given, (false, from_home), config);
+    let chosen = chosen(heard, pool, config).given;
+    let (listed, _) = listed((heard, pool), chosen, (false, from_home), config);
     let mut hypotheses: Vec<KeyHypothesisId> = pool.hypotheses().collect();
     // Those that give the moment several readings come once for each.
     hypotheses.dedup();
     let given: Vec<Given> = listed.into_items().into_iter().map(|(given, _)| given).collect();
     let basses_elsewhere = given.iter().map(|given| bass_elsewhere(pool, &given.label())).collect();
-    Listing { given, ranks, pool: hypotheses.into(), basses_elsewhere }
+    Listing::in_order(heard, given, PoolRead { pool: hypotheses.into(), basses_elsewhere }, config)
 }
 
 /// Returns the bass that a reading is offered over, where the pool offers it, or the same chord named in another key, over one
@@ -267,7 +279,8 @@ pub struct Offering {
 /// Decides which readings to offer, as `listing` does, and returns those left out as well, each with why.
 pub fn offering(heard: &Heard, pool: &OfferPool, config: &OfferConfig) -> Offering {
     let ByStates { given, lacking } = chosen(heard, pool, config);
-    let (offered, _, not_listed) = listed((heard, pool), given, (true, true), config);
+    let (mut offered, not_listed) = listed((heard, pool), given, (true, true), config);
+    ranks_in_order(heard, offered.as_mut_slice(), |(given, _)| given, config);
     Offering { offered, lacking, not_listed }
 }
 
@@ -309,13 +322,13 @@ impl Weighed {
     }
 }
 
-/// The readings listed (`listed`), in order, the rank of each, and those left out, each with the reason.
-type Listed = (Kept<Given, Affordable>, Vec<usize>, Vec<(Given, NotOffered)>);
+/// The readings listed (`listed`) and those left out, each with the reason.
+type Listed = (Kept<Given, Affordable>, Vec<(Given, NotOffered)>);
 
 /// Leaves out the readings chosen that cost too much to believe beside the cheapest (`offers::order::cost`), then those in a key
-/// left behind (`left_behind`), and puts the others in order (`offers::order`). All is done once the readings are chosen, so that
-/// no score has a part in what is held. Those left out are returned only where `tells` is set. Chords are named from home where
-/// `from_home` is.
+/// left behind (`left_behind`). All is done once the readings are chosen, so that no score has a part in what is held. Those left out are
+/// returned only where `tells` is set. Chords are named from home where `from_home` is. The others are still to be put in order
+/// (`ranks_in_order`).
 fn listed(
     (heard, pool): (&Heard, &OfferPool),
     chosen: Vec<Given>,
@@ -328,23 +341,10 @@ fn listed(
     for (given, why) in led.into_items() {
         kept.add(given, why);
     }
-    // Only the pool from which readings are offered has futures (`OfferPool::for_offers`).
-    if config.keeps_keys && pool.has_futures() {
-        let labels = || {
-            kept.iter()
-                .map(|(given, _)| ToList {
-                    label: given.label(),
-                    lacks_third: given.lacks_third(),
-                    is_over_bass_around: given.is_over_bass_around(),
-                })
-                .collect()
-        };
-        heard.shared_pools().unordered.get_or_build((heard.identity(), config.readings()), labels);
-    }
     if from_home {
         let given: Vec<Given> = kept.iter().map(|(given, _)| given.clone()).collect();
         let named = named_from_home(heard, &given, config);
-        let (named, dearer) = affordable_names(heard, named, &kept, (tells, costs_from_home));
+        let (named, dearer) = affordable_names(heard, named, givens(&kept), (tells, costs_from_home));
         for (given, why) in named.into_items() {
             kept.add(given, why);
         }
@@ -352,13 +352,28 @@ fn listed(
     }
     not_listed.retain(|(given, _)| !kept.iter().any(|(other, _)| other.label() == given.label()));
     not_listed.extend(too_costly);
-    let ranks = match kept.len() > 1 {
-        true => put_in_order(&Moment::of(heard, config), kept.as_mut_slice(), |(given, _)| {
-            (given.label(), given.is_over_bass_around())
-        }),
-        false => vec![0; kept.len()],
-    };
-    (kept, ranks, not_listed)
+    (kept, not_listed)
+}
+
+fn givens(kept: &Kept<Given, Affordable>) -> impl Iterator<Item = &Given> {
+    kept.iter().map(|(given, _)| given)
+}
+
+/// Puts the readings of the moment heard in order (`offers::order`), and returns the rank of each.
+fn ranks_in_order<T>(
+    heard: &Heard,
+    readings: &mut [T],
+    given: impl Fn(&T) -> &Given,
+    config: &OfferConfig,
+) -> Vec<usize> {
+    if readings.len() < 2 {
+        return vec![0; readings.len()];
+    }
+    let _ordering = crate::engine::unscored::ordering();
+    put_in_order(&Moment::of(heard, config), readings, |reading| {
+        let given = given(reading);
+        (given.label(), given.is_over_bass_around())
+    })
 }
 
 /// The chords of the readings kept, named in the keys to which they lead (`before_look_back::led_to`), where that costs no more
@@ -376,7 +391,7 @@ fn led_to_dominants(
     let named: Vec<Given> = named
         .filter_map(|(name, renamed, question)| Some(given(&renamed)?.renamed(name, question)))
         .collect();
-    affordable_names(heard, named, kept, (tells, |moment, labels, _| costs(moment, labels)))
+    affordable_names(heard, named, givens(kept), (tells, |moment, labels, _| costs(moment, labels)))
 }
 
 /// What each reading costs, given how many of them are new names for chords (`costs`).
@@ -384,10 +399,10 @@ type CostsOf = fn(&Moment, &[Label], usize) -> Vec<Cost>;
 
 /// The new names for chords of the readings kept that cost no more beside those than they may, and those that cost more, where
 /// `tells` is set.
-fn affordable_names(
+fn affordable_names<'a>(
     heard: &Heard,
     named: Vec<Given>,
-    kept: &Kept<Given, Affordable>,
+    kept: impl Iterator<Item = &'a Given>,
     (tells, costs_of): (bool, CostsOf),
 ) -> (Kept<Given, Affordable>, Vec<(Given, NotOffered)>) {
     if named.is_empty() {
@@ -398,7 +413,7 @@ fn affordable_names(
     let mut readings: Vec<Weighed> = named.into_iter().map(Weighed::Chosen).collect();
     let yardstick =
         |given: &Given| Weighed::Yardstick { label: given.label(), sets_limit: !given.lacks_third() };
-    readings.extend(kept.iter().map(|(given, _)| yardstick(given)));
+    readings.extend(kept.map(yardstick));
     let labels: Vec<Label> = readings.iter().map(Weighed::label).collect();
     let decided = by_cost(readings, costs_of(&moment, &labels, count), Weighed::sets_limit);
     let told = if tells {
