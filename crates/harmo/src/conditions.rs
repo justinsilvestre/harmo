@@ -898,9 +898,9 @@ fn of_question(question: Question) -> Condition {
             "offers::order::goes_on",
         ),
         Question::BareRoot(_) => condition(
-            "the root of the tonic or dominant, alone or with its fifth, states its triad",
+            "the root of the tonic or dominant, alone or with its fifth, states its triad, and so does the tonic's third in the bass after the dominant",
             Basis::Decision(81),
-            Some("Caplin pp. 114–115; KPA p. 222; Temperley 2001, p. 159"),
+            Some("Caplin pp. 114–115; KPA pp. 122, 222; Temperley 2001, p. 159"),
             "offers::order::bare_root",
         ),
         Question::CommonChord => condition(

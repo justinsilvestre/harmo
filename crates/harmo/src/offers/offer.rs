@@ -130,10 +130,11 @@ pub const OFFER_RULES: &[OfferRule] = &[
         id: BARE_ROOT,
         summary: "Offers the tonic or dominant triad of the key ranked first where only its root sounds, or its root and its fifth: a \
                   line alone or in octaves, or an incomplete chord, states it so. It may last from a stronger beat, as long as the \
-                  notes go on by step to its notes. Right after the dominant of another key, that key's tonic is offered so too.",
+                  notes go on by step to its notes. Right after the dominant of another key, that key's tonic is offered so too. After a dominant, the \
+                  tonic is also offered over its third where its root is silent.",
         citations: &[
             Citation { source: CAPLIN_2024, locator: "pp. 114–115" },
-            Citation { source: KOSTKA_PAYNE_ALMEN_2023, locator: "p. 222" },
+            Citation { source: KOSTKA_PAYNE_ALMEN_2023, locator: "pp. 122, 222" },
             Citation { source: TEMPERLEY_2001, locator: "p. 159" },
         ],
         provenance: "docs/design/listener-state.md, decision 81",

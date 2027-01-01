@@ -413,6 +413,11 @@ fn answers(
                     "only its root sounds, or its root and its fifth, right after the dominant of its key at {}. {often}",
                     music.place(at)
                 ),
+                BareRoot::ThirdAfterDominant(at) => format!(
+                    "its third comes into the bass without the root, and only notes of the chord have sounded since the dominant of its key at \
+                     {}. A listener expects the tonic after the dominant, and hears it here even so",
+                    music.place(at)
+                ),
             }
         }
         Question::ParallelMode => format!("it is the chord of {other}, named in the parallel key"),

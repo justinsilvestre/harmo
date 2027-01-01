@@ -41,3 +41,20 @@ fn a_tonic_alone_states_its_triad_after_its_dominant() {
     let readings = offered("tps-5-13", 43.0, f64::INFINITY);
     assert!(is_bare(&readings, "i in f#"), "{readings:?}");
 }
+
+/// On beat 4 of m. 2 of kpa-8-14, only D and F sound, over D, after the dominant of B♭ major. The authors hear I⁶ there, without its root.
+#[test]
+fn the_tonic_after_its_dominant_is_heard_without_its_root() {
+    let readings = offered("kpa-8-14", 7.0, f64::INFINITY);
+    assert!(is_bare(&readings, "I6 in Bb"), "{readings:?}");
+    assert_eq!(readings[0].0, "I6 in Bb", "{readings:?}");
+}
+
+/// In m. 3 of cad-7-77b, E sounds under B and D after the C♯–E that stated the tonic: B and D are no notes of it.
+#[test]
+fn the_tonic_without_its_root_lasts_only_while_its_notes_sound() {
+    let readings = offered("cad-7-77b", 3.0, f64::INFINITY);
+    assert!(is_bare(&readings, "I6 in A"), "{readings:?}");
+    let readings = offered("cad-7-77b", 3.5, f64::INFINITY);
+    assert!(!is_bare(&readings, "I6 in A"), "{readings:?}");
+}
