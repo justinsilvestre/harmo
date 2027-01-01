@@ -5,13 +5,14 @@
 //! lasts it is offered over the note that led it, though that note no longer sounds, and a note that its figure only touches
 //! makes no inversion.
 
-use crate::offers::evidence::notes::{NotesFound, identifying_members, members_sounding};
+use crate::offers::evidence::notes::{BassHeard, NotesFound, identifying_members, members_sounding};
 use crate::pitch::{Tpc, pitch_class};
-use crate::rules::chord::condition::stray::unresolved_notes;
+use crate::rules::chord::condition::stray::every_note_resolves;
 use crate::rules::chord::sounding;
 use crate::rules::grounds::{HeardNote, HeardNotes};
 use crate::score::slicing::Slice;
 use crate::theory::chord::Chord;
+use std::cell::OnceCell;
 
 /// The place of a chord's fifth among its members, counted from its root.
 pub(super) const FIFTH: usize = 2;
@@ -33,7 +34,11 @@ pub(super) struct Lowest {
 }
 
 /// The members of a chord that have sounded lowest, slice by slice, since the music last left the chord.
-pub struct Basses(Vec<Lowest>);
+pub struct Basses {
+    basses: Vec<Lowest>,
+    /// Over what bass the chord is led, and by which notes, once asked for (`Basses::led`).
+    pub(super) leading: OnceCell<Option<(BassHeard, NotesFound)>>,
+}
 
 impl Basses {
     /// Returns the basses of a chord held since slice `start`, up to slice `now`. `slices` are those heard by the report
@@ -54,12 +59,13 @@ impl Basses {
                 strongest = Some((level, bass.tpc));
             }
         }
-        Basses((from..=now).filter_map(|at| lowest(slices, at, chord)).collect())
+        let basses = (from..=now).filter_map(|at| lowest(slices, at, chord)).collect();
+        Basses { basses, leading: OnceCell::new() }
     }
 
     /// The basses, slice by slice.
     pub(super) fn iter(&self) -> impl Iterator<Item = &Lowest> {
-        self.0.iter()
+        self.basses.iter()
     }
 
     /// Returns the notes by which the chord is still heard at the moment over `bass`, a note that need not sound there any more,
@@ -72,7 +78,7 @@ impl Basses {
         let last = self.over(bass).next_back()?.note;
         let strongest = self.over(bass).max_by_key(|lowest| lowest.struck_at)?;
         let is_heard = self.is_lowest(bass)
-            && Some(strongest.struck_at) == self.0.iter().map(|lowest| lowest.struck_at).max()
+            && Some(strongest.struck_at) == self.basses.iter().map(|lowest| lowest.struck_at).max()
             && sounding::holds_every_note(notes, chord)
             && !sounding::state_a_whole_chord(notes);
         if !is_heard {
@@ -132,7 +138,7 @@ impl Basses {
     /// Reports whether `bass` was struck and the chord's next lowest note lay more than an octave above it. Only the bass lies so
     /// far from its neighbor: the parts above it keep "within an octave of each other" (Kostka, Payne and Almén 2023, p. 72).
     fn is_set_apart(&self, bass: Tpc) -> bool {
-        self.0.windows(2).any(|pair| {
+        self.basses.windows(2).any(|pair| {
             pair[0].struck_at.is_some()
                 && pitch_class(pair[0].note.tpc()) == pitch_class(bass)
                 && pair[1].midi - pair[0].midi > OCTAVE
@@ -145,16 +151,16 @@ impl Basses {
     }
 
     fn lowest(&self) -> Option<&Lowest> {
-        self.0.iter().min_by_key(|lowest| lowest.midi)
+        self.basses.iter().min_by_key(|lowest| lowest.midi)
     }
 
     fn over(&self, bass: Tpc) -> impl DoubleEndedIterator<Item = &Lowest> {
-        self.0.iter().filter(move |lowest| pitch_class(lowest.note.tpc()) == pitch_class(bass))
+        self.basses.iter().filter(move |lowest| pitch_class(lowest.note.tpc()) == pitch_class(bass))
     }
 }
 
 /// Reports whether the music leaves the chord at slice `at`: a note outside it is struck that does not go on by step to a member
-/// of it (`unresolved_notes`), or that sounds with notes that state another chord whole. That other chord may also go by within
+/// of it (`every_note_resolves`), or that sounds with notes that state another chord whole. That other chord may also go by within
 /// this one, on a weaker beat than the bass of this chord struck on the strongest, `strongest`, and over the same bass, as at
 /// a pedal six-four (Kostka, Payne and Almén 2023, pp. 139–140). There it is the six-four that goes by, so a chord over its own
 /// fifth or seventh gives way to the other instead, as a cadential six-four does to the dominant. Nor does the music leave the chord
@@ -176,7 +182,7 @@ pub(super) fn leaves(slices: &[Slice], chord: Chord, at: usize, strongest: Optio
     };
     slice.notes.iter().any(|note| note.attacked && !is_member(chord, note.tpc))
         && (sounding::state_a_whole_chord(&slice.notes) && !goes_by() && !only_embellishes()
-            || !unresolved_notes(slices, chord, slices.len() - 1, at).is_empty())
+            || !every_note_resolves(slices, chord, slices.len() - 1, at))
 }
 
 /// Reports whether the chord is unstable over `bass`: that is its fifth or its seventh.

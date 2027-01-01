@@ -9,7 +9,7 @@ use crate::offers::beat::{BEAT_LEVEL, unit};
 use crate::offers::evidence::notes::{BassHeard, NotesFound, identifying, is_heard_without_third};
 use crate::offers::order::six_fours::{is_cadential_on, states_dominant_on};
 use crate::pitch::{Tpc, pitch_class};
-use crate::rules::chord::condition::stray::unresolved_notes;
+use crate::rules::chord::condition::stray::every_note_resolves;
 use crate::rules::chord::nonchord_tone::{Motion, motion};
 use crate::rules::chord::sounding;
 use crate::rules::grounds::{HeardNote, HeardNotes};
@@ -24,11 +24,8 @@ const ROOT: usize = 0;
 const EPSILON: f64 = 1e-6;
 
 impl Basses {
-    /// Returns the notes by which the chord is heard at the moment over `bass`, if that is the bass that leads it: that bass
-    /// where it was struck, the members that stated the chord over it, and the lowest note at the moment
-    /// (`NotesFound::also`). A note of the moment outside the chord must go on by step to a member, the harmony must not have
-    /// moved on (`moves_on`), and a cadential six-four belongs to the dominant on its own bass, so no earlier one leads it.
-    /// Where no bass struck on a beat leads, that from which a figure rises may (`figure_bass`).
+    /// Returns what `leading` does, if `bass` is the bass that leads the chord. `slices`, `now` and `chord` are those the basses were
+    /// found for.
     pub fn led(
         &self,
         slices: &[Slice],
@@ -36,13 +33,20 @@ impl Basses {
         chord: Chord,
         bass: Tpc,
     ) -> Option<(BassHeard, NotesFound)> {
+        let leading = self.leading.get_or_init(|| self.leading(slices, now, chord));
+        leading.filter(|(_, notes)| is_same_pitch(notes.bass.tpc(), bass))
+    }
+
+    /// Returns the notes by which the chord is heard at the moment over the bass that leads it, if it is: that bass
+    /// where it was struck, the members that stated the chord over it, and the lowest note at the moment
+    /// (`NotesFound::also`). A note of the moment outside the chord must go on by step to a member, the harmony must not have
+    /// moved on (`moves_on`), and a cadential six-four belongs to the dominant on its own bass, so no earlier one leads it.
+    /// Where no bass struck on a beat leads, that from which a figure rises may (`figure_bass`).
+    fn leading(&self, slices: &[Slice], now: usize, chord: Chord) -> Option<(BassHeard, NotesFound)> {
         let before = self.figure_bass_before(slices, chord);
         let (leader, how) = self.leader(slices, chord, before.as_ref())?;
-        if !is_same_pitch(leader.note.tpc(), bass) {
-            return None;
-        }
         let (leader, is_figure) = (leader.note, how == BassHeard::UnderFigure);
-        if !unresolved_notes(slices, chord, slices.len() - 1, now).is_empty()
+        if !every_note_resolves(slices, chord, slices.len() - 1, now)
             || is_cadential_on(chord.root, slices, now)
             || (leader.slice() + 1..=now).any(|at| moves_on(slices, at, chord, leader.note(slices)))
         {
@@ -167,7 +171,10 @@ pub fn root_to_come(
             note.attacked && is_same_pitch(note.tpc, bass) && (note.midi < lowest.midi || is_on_beat())
         })
     };
-    let root = (now + 1..=end).take_while(|&at| !leaves(slices, chord, at, None)).find(has_root)?;
+    let root = (now + 1..=end).find(has_root)?;
+    if (now + 1..=root).any(|at| leaves(slices, chord, at, None)) {
+        return None;
+    }
     // A root after the dominant on the same bass is the goal of that dominant, not the delayed bass of the six-four.
     if states_dominant_on(lowest.tpc, slices, (now, root)) {
         return None;
@@ -292,7 +299,7 @@ fn stated_by(
 fn embellishes(slices: &[Slice], chord: Chord, at: usize) -> bool {
     let notes = &slices[at].notes;
     let is_struck = || notes.iter().any(|note| note.attacked && is_member(chord, note.tpc));
-    unresolved_notes(slices, chord, slices.len() - 1, at).is_empty()
+    every_note_resolves(slices, chord, slices.len() - 1, at)
         && !(sounding::state_a_whole_chord(notes) && is_struck())
 }
 

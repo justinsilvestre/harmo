@@ -27,8 +27,16 @@ pub fn state(notes: &[SliceNote], chord: Chord) -> bool {
 
 /// Reports whether three or more pitches sound that together state a chord, whichever it is.
 pub fn state_a_whole_chord(notes: &[SliceNote]) -> bool {
-    let on = |root: Tpc| QUALITIES.iter().any(|&quality| state(notes, Chord::new(root, quality)));
-    count_pitches(notes) >= 3 && notes.iter().any(|note| on(note.tpc))
+    let sounding = classes_of(notes);
+    let is_stated = |chord: Chord| {
+        let set = |fifth: bool| {
+            let members = chord.members().enumerate().filter(|&(member, _)| fifth || member != FIFTH);
+            members.fold(0u16, |set, (_, tpc)| set | 1 << pitch_class(tpc))
+        };
+        set(false) & !sounding == 0 && sounding & !set(true) == 0
+    };
+    let on = |root: Tpc| QUALITIES.iter().any(|&quality| is_stated(Chord::new(root, quality)));
+    sounding.count_ones() >= 3 && notes.iter().any(|note| on(note.tpc))
 }
 
 /// Reports whether the notes sounding leave a chord over a bass open, though members of it may be silent. Every note is a
@@ -56,10 +64,9 @@ pub fn leave_open(notes: &[SliceNote], chord: Chord, bass: Tpc) -> bool {
     is_open && members.len() >= 2 && holds_every_note(notes, chord)
 }
 
-/// How many different pitch classes the notes hold.
-fn count_pitches(notes: &[SliceNote]) -> usize {
-    let classes = notes.iter().fold(0u16, |set, note| set | 1 << pitch_class(note.tpc));
-    classes.count_ones() as usize
+/// The pitch classes sounding, as a bit set.
+fn classes_of(notes: &[SliceNote]) -> u16 {
+    notes.iter().fold(0, |set, note| set | 1 << pitch_class(note.tpc))
 }
 
 /// Returns the members of the chord that sound, by their place from the root, each once.
