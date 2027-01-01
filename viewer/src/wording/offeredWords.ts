@@ -19,7 +19,7 @@ export const OFFERED_MEANING =
 /** Says whether the readings offered at a place agree on what some of them hear there, as a sentence after another. */
 export function offeredStatusSentence(status: Status): string {
   return status === "Interpretive"
-    ? " Not every reading offered there hears it, so it is open to interpretation."
+    ? " Not every reading offered there hears it."
     : " Every reading offered there hears it.";
 }
 

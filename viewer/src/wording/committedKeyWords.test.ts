@@ -22,7 +22,7 @@ test.each(SENTENCES)("%s is well formed", (_, said) => {
 
 test("the hover text of a leading key says that the listener stays in the committed key", () => {
   expect(leadingKeyHint("G", "C")).toBe(
-    "C major is slightly ahead here, but not clearly, so the listener stays in G major.",
+    "The listener also hears C major here, but some reading held is still in G major, so the listener stays in it.",
   );
 });
 
@@ -35,5 +35,5 @@ test("a rival key over a short stretch is named by its letter", () => {
 });
 
 test("the hover text of an open key names both keys and no mark", () => {
-  expect(keyOpenHint("G", "D")).toBe("The key is open here: G major or D major");
+  expect(keyOpenHint("G", "D")).toBe("Readings in G major and in D major are offered here");
 });

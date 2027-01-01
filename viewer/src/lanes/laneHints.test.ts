@@ -10,7 +10,7 @@ type Standing = [string, { isOpen: boolean; isFoundLater: boolean }, string];
 /** The ways a cadence or an ending may stand, with what the hover text adds for each. */
 const STANDINGS: Standing[] = [
   ["settled", { isOpen: false, isFoundLater: false }, ""],
-  ["open", { isOpen: true, isFoundLater: false }, " It is open to interpretation."],
+  ["open", { isOpen: true, isFoundLater: false }, " Other readings of it are offered."],
   [
     "found later",
     { isOpen: false, isFoundLater: true },
@@ -19,7 +19,7 @@ const STANDINGS: Standing[] = [
   [
     "open and found later",
     { isOpen: true, isFoundLater: true },
-    " It is open to interpretation. It was not heard as a {what} at the time, only later.",
+    " Other readings of it are offered. It was not heard as a {what} at the time, only later.",
   ],
 ];
 

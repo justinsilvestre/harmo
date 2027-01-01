@@ -39,7 +39,7 @@ fn status(open: bool) -> KeyStatusOutput {
 fn an_open_key_names_the_rivalry_and_both_readings() {
     assert_eq!(
         key_status_line(&status(true), "G").unwrap(),
-        "key open, tonicization or modulation: V7/IV in G, or V7 in C (since m14)"
+        "two keys offered, tonicization or modulation: V7/IV in G, or V7 in C (since m14)"
     );
 }
 
@@ -47,7 +47,7 @@ fn an_open_key_names_the_rivalry_and_both_readings() {
 fn the_key_of_the_span_reading_comes_first() {
     assert_eq!(
         key_status_line(&status(true), "C").unwrap(),
-        "key open, tonicization or modulation: V7 in C, or V7/IV in G (since m14)"
+        "two keys offered, tonicization or modulation: V7 in C, or V7/IV in G (since m14)"
     );
 }
 

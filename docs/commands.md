@@ -4,7 +4,7 @@
 uv run tools/prepare_corpus.py            # once: fetch corpora into data/ (about 5 minutes on a fresh checkout)
 cargo build --release
 
-./target/release/harmo analyze score.mxl          # readings, with "?" marking the spans open to interpretation
+./target/release/harmo analyze score.mxl          # readings, with "?" marking the spans for which other readings are offered
 ./target/release/harmo analyze score.mxl --json   # full document: readings offered, findings, what the listener held after each slice
 ./target/release/harmo view score.mxl --out page.html   # a page that shows the score with its analysis
 ./target/release/harmo view data/sources/.../score.mxl --out page.html --expert   # the same, with the piece's expert analyses and where harmo differs
@@ -74,11 +74,11 @@ harmo analyze SCORE [--json]
 
 `SCORE` is a MusicXML or compressed MusicXML file. It takes the options and settings above.
 
-**Span lines.** Each line gives the measure, the start in quarter notes, the key and Roman numeral of the main line, a `?` where the span is open to interpretation (more than one reading is offered for its first slice), and up to three other readings offered for the span at the time, from the states `offer_lag` quarter notes after it begins, as `KEY: FIGURE`. After `once settled:` come the readings offered at `settled_lag`, or `none` where only the span's own reading is left. `(at the beat)` marks a reading that is the chord as sounding at the beat; `(named by the notes)` marks a chord or key that fits the notes but has another name in the interpretation that holds it. From Mozart's K. 279/i:
+**Span lines.** Each line gives the measure, the start in quarter notes, the key and Roman numeral of the main line, a `?` where more than one reading is offered for the span's first slice, and up to three other readings offered for the span at the time, from the states `offer_lag` quarter notes after it begins, as `KEY: FIGURE`. After `once settled:` come the readings offered at `settled_lag`, or `none` where only the span's own reading is left. `(at the beat)` marks a reading that is the chord as sounding at the beat; `(named by the notes)` marks a chord or key that fits the notes but has another name in the interpretation that holds it. From Mozart's K. 279/i:
 
 ```
 m1        0.00  C    I         ? G: IV, e: VI, a: III; once settled: C: I7
-            key open, common chord: I in C, or IV in G (since m1)
+            two keys offered, common chord: I in C, or IV in G (since m1)
 m1        3.75  C    I6        ? C: V2, C: iii, C: ii6
 m2        4.00  C    ii6       ? C: ii65, C: IV, C: viio64
 ```
@@ -141,19 +141,19 @@ The page contains everything it needs except the program that draws the score: t
 
 ### The page
 
-- **Map:** key areas (hatched where the key is open), tonicizations, cadences and phrase endings for the whole piece.
+- **Map:** key areas (hatched where another key is also offered), tonicizations, cadences and phrase endings for the whole piece.
 - **Strip:** the score as one system that scrolls sideways. Repeats are drawn as written, not played out. Chord symbols and analysis labels in the score file are left out.
 - **Lanes,** aligned to the notes:
   - **Phrases:** a bracket for each phrase.
   - **Cadences:** a box from the first chord the detector used to the arrival.
-  - **Key:** a band for each stretch in one key, with the rival key hatched beneath it where the key is open; a box under a pivot chord with its Roman numeral in both keys (`pivot C: IV = G: I`); a dashed `also e` box for any other key in which a shown Roman numeral is written; a white `→ V` box inside the band for a tonicization.
+  - **Key:** a band for each stretch in one key, with another key hatched beneath it where one is also offered; a box under a pivot chord with its Roman numeral in both keys (`pivot C: IV = G: I`); a dashed `also e` box for any other key in which a shown Roman numeral is written; a white `→ V` box inside the band for a tonicization.
   - **Chords:** the chord of each span as a symbol (`G7`, `C/E`), readings that differ only in key shown once, others stacked in offer order.
-  - **Roman numerals:** a stack of readings for each span, in offer order, from the readings offered two bars on. A heavier outline marks a span open to interpretation.
+  - **Roman numerals:** a stack of readings for each span, in offer order, from the readings offered two bars on. A heavier outline marks a span where other readings are offered.
 
-  A `?` on a box marks a cadence or phrase ending open to interpretation. Double-outlined boxes show what the readings offered contain that the reading shown does not (`HC in G`, `end`, `G`, `→ V`).
+  A `?` on a box marks a cadence or phrase ending of which other readings are offered. Double-outlined boxes show what the readings offered contain that the reading shown does not (`HC in G`, `end`, `G`, `→ V`).
 - **Playhead:** shows what the listener can report as the piece goes on, from `slices`, `moments`, `held_starts`, `committed_keys` and the `held` lists. Click or drag on the score to move it, or use the keys below. The lanes stop a little before the playhead, since a reading is shown only [once the music that it depends on has been heard](engine.md#when-the-readings-can-be-given). At the end they show the final reading.
 - **Table** (the button in the top bar, or `r`): the readings considered at the playhead, as [`harmo table`](#table) prints them. Pressing a cell shows its reason in full and marks in the score the notes that the reason mentions. Where a note that a chord needs is silent, the marked notes are those that sound. The table gives the readings once settled, and its heading says by which place the music that they depend on has been heard. With `--expert`, a tag marks the expert's reading and any that past rounds' judges were asked about; pressing it shows their reasons.
-- **Inspector:** opens on a selected label (a click, or Enter for the reading at the playhead) and follows the playhead. It names the chord, says whether the span is settled, and gives the readings offered, those [preferred](design/preferred-readings.md) before those only possible, key changes and tonicizations the chord belongs to, what each rule found with its sources, and when the listener first heard the event in this way. Where the readings have `findings`, it opens with an explanation (`viewer/src/wording/explanation*.ts`), the same text that `harmo explain` prints.
+- **Inspector:** opens on a selected label (a click, or Enter for the reading at the playhead) and follows the playhead. It names the chord, says which other readings harmo offers, and gives the readings offered, those [preferred](design/preferred-readings.md) before those only possible, key changes and tonicizations the chord belongs to, what each rule found with its sources, and when the listener first heard the event in this way. Where the readings have `findings`, it opens with an explanation (`viewer/src/wording/explanation*.ts`), the same text that `harmo explain` prints.
 
 With the playhead on a slice, the page shows only what was known then: music after the playhead is dimmed, the Key lane shows the committed key, and no label says that it will be revised. The **Whole piece** switch shows the main line in every lane; a chord where another reading was ranked first at the time has a folded corner and a dashed underline.
 
@@ -178,7 +178,7 @@ Each lane is compared with its own expert, while the checks and `inspect` use th
 - `P` `p`: To the phrase ending before or after
 - `K` `k`: To the key change before or after
 - `T` `t`: To the tonicization before or after
-- `O` `o`: To the place open to interpretation before or after
+- `O` `o`: To the place before or after where other readings are offered
 - `Home` `End`: To the start or end of the piece
 - `Space`: Play or pause
 - `m`: Sound on or off

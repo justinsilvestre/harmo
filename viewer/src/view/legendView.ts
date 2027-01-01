@@ -11,10 +11,10 @@ export function legendView(hasPlayhead: boolean, hasExpert = false): HTMLElement
   return el("p", "legend", [
     el("span", "", [
       el("i", "swatch swatch-block"),
-      " chords or readings joined in one block: open to interpretation between them",
+      " chords or readings joined in one block: all are offered for the same music",
     ]),
-    el("span", "", [el("span", "q-tab q-tab-legend", "?"), " open to interpretation"]),
-    el("span", "", [el("i", "swatch swatch-hatched"), " key open between two keys"]),
+    el("span", "", [el("span", "q-tab q-tab-legend", "?"), " other readings are offered here"]),
+    el("span", "", [el("i", "swatch swatch-hatched"), " another key is also offered"]),
     el("span", "", [
       el("i", "swatch swatch-dashed", "also e"),
       " another key in which some readings shown there are written",

@@ -66,7 +66,7 @@ function cadenceBox(
   foundLater: boolean,
 ): LaneBox {
   const uncertain = cadence.status === "Interpretive";
-  const status = uncertain ? " It is open to interpretation." : "";
+  const status = uncertain ? " Other readings of it are offered." : "";
   const later = foundLater ? " It was not heard as a cadence at the time, only later." : "";
   return {
     start: cadence.chords[0]?.time ?? cadence.time,

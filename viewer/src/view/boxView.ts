@@ -38,7 +38,7 @@ function endFlashWhenDone(element: HTMLElement): void {
 }
 
 /**
- * Reports whether a box that is open to interpretation needs a mark of its own.
+ * Reports whether a box where other readings are offered needs a mark of its own.
  * Readings joined in one block show it by their form, so only a box that stands alone needs one.
  */
 function needsTab(box: LaneBox): boolean {
@@ -46,11 +46,11 @@ function needsTab(box: LaneBox): boolean {
 }
 
 /**
- * Builds the mark of a box that is open to interpretation: a tab on the corner of its outline,
+ * Builds the mark of a box where other readings are offered: a tab on the corner of its outline,
  * which belongs to the box as a whole and takes no room from its label.
  */
 function openTab(row: HTMLElement, element: HTMLElement): HTMLElement {
-  const words = "Open to interpretation";
+  const words = "Other readings are offered here";
   const tab = el("span", "q-tab", "?", { title: words, role: "img", "aria-label": words });
   tab.addEventListener("click", () => element.click());
   row.append(tab);
