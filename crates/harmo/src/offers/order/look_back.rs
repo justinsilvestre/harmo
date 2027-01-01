@@ -33,11 +33,14 @@
 //!
 //! Everything is judged from the readings as they are ranked before the listener goes back from any arrival.
 
+use super::applied_to::{self, AppliedTo};
+use super::by_resolution;
 use super::chords;
 use super::closes::scale;
 use super::least_cost::WholeCost;
 use super::led_to::{LedTo, Music, Shown, common_chord, keys_having, keys_leading};
 use super::resolution::essential;
+use super::roots_held::RootsHeld;
 use super::{KEYS, KeyFits, Moment, SegmentsHeard, compare, groups, key_index, key_name, standings};
 use crate::offers::beat::{BEAT_LEVEL, unit};
 use crate::pitch::{Tpc, pitch_class, tpc_name};
@@ -212,7 +215,7 @@ impl Ranked {
         })
     }
 
-    fn labels(&self) -> impl Iterator<Item = &Label> {
+    pub fn labels(&self) -> impl Iterator<Item = &Label> {
         self.readings.iter().map(|reading| &reading.label)
     }
 
@@ -235,6 +238,19 @@ impl Ranked {
     pub(super) fn over_each_bass<'a>(&'a self, heard: &'a Label) -> impl Iterator<Item = &'a Label> {
         let is_same = |one: &&Label| Label { inversion: heard.inversion, ..**one } == *heard;
         self.labels().filter(is_same)
+    }
+
+    /// The readings of the dominant `heard` in its key, over whichever bass, with its seventh or without. Whether the seventh is part of
+    /// the chord is a question of its own too.
+    pub(super) fn of_same_dominant<'a>(&'a self, heard: &'a Label) -> impl Iterator<Item = &'a Label> {
+        let is_same = |one: &&Label| {
+            let (one, other) = (one.chord(), heard.chord());
+            let is_on_fifth =
+                |chord: Chord| matches!(chord.quality, Quality::Major | Quality::DominantSeventh);
+            one == other || one.root == other.root && is_on_fifth(one) && is_on_fifth(other)
+        };
+        let in_same_key = |one: &&Label| (one.key, one.tonicized) == (heard.key, heard.tonicized);
+        self.readings.iter().map(|reading| &reading.label).filter(in_same_key).filter(is_same)
     }
 
     /// Whether a reading ranked first is in the key on the tonic.
@@ -342,6 +358,8 @@ pub struct LookBacks {
     segments: Arc<SegmentsHeard>,
     /// The note held as the bass at each slice, if any, whether it sounds there or is remembered (`memory::bass`).
     basses: Vec<Option<Tpc>>,
+    /// The roots that the chords offered at each slice may have.
+    roots: Arc<[RootsHeld]>,
     /// Whether a new group is heard to begin at each slice (`group_boundary::begins_group`).
     begins_group: Vec<bool>,
     /// Whether the music has ended.
@@ -381,7 +399,7 @@ struct Listening<'a, R> {
 impl LookBacks {
     pub fn new(
         segments: Arc<SegmentsHeard>,
-        basses: Vec<Option<Tpc>>,
+        (basses, roots): (Vec<Option<Tpc>>, Arc<[RootsHeld]>),
         (begins_group, is_over): (Vec<bool>, bool),
     ) -> LookBacks {
         LookBacks {
@@ -390,6 +408,7 @@ impl LookBacks {
             ranked: basses.iter().map(|_| OnceLock::new()).collect(),
             by_arrival: basses.iter().map(|_| OnceLock::new()).collect(),
             basses,
+            roots,
             begins_group,
             is_over,
         }
@@ -479,19 +498,53 @@ impl LookBacks {
     }
 
     /// The names of the chords heard at the slice `now` in the keys to whose dominants they lead (`led_to`), where `rank` ranks the
-    /// readings at another slice, if any are offered there, and `own` are those at `now`. They aren't kept for other moments,
-    /// since they may come from another pool than the one readings are offered from.
+    /// readings at another slice, if any are offered there, and `own` are those at `now` (`ranked_beside`). Only the names that
+    /// `is_wanted` are looked for.
     pub fn led_to(
         &self,
         (slices, now): (&[Slice], usize),
         own: Option<&Ranked>,
         rank: &impl Fn(usize) -> Option<Arc<Ranked>>,
+        is_wanted: &impl Fn(&Label) -> bool,
     ) -> Vec<(Label, Label, LedTo)> {
-        let ranked = |at: usize| match at == now {
+        self.music(slices, self.ranked_beside((now, own), rank)).names(now, is_wanted)
+    }
+
+    /// The names of the chords heard at the slice `now` as applied to the chords that they go to, in the keys in which those are heard
+    /// first (`applied_to`), where `rank`, `own` and `is_wanted` are as for `led_to`.
+    pub fn applied_to(
+        &self,
+        (slices, now): (&[Slice], usize),
+        own: Option<&Ranked>,
+        rank: &impl Fn(usize) -> Option<Arc<Ranked>>,
+        is_wanted: &impl Fn(&Label) -> bool,
+    ) -> Vec<(Label, Label, AppliedTo)> {
+        let rank = self.ranked_beside((now, own), rank);
+        applied_to::Music { slices, roots: &self.roots, rank, known: self.known() }.names(now, is_wanted)
+    }
+
+    /// The names of the chords heard at the slice `now` that sound like others, by the chords that they go to (`by_resolution`), where
+    /// `rank` and `own` give the readings as for `led_to`.
+    pub fn by_resolution(
+        &self,
+        (slices, now): (&[Slice], usize),
+        own: Option<&Ranked>,
+        rank: &impl Fn(usize) -> Option<Arc<Ranked>>,
+    ) -> Vec<(Label, Label, AppliedTo)> {
+        by_resolution::names((slices, &self.roots), now, &self.ranked_beside((now, own), rank))
+    }
+
+    /// The readings at each slice, if any are offered there: `own` at the slice `now`, and at another those that `rank` ranks. Those of
+    /// `now` aren't kept for other moments, since they may come from another pool than the one readings are offered from.
+    fn ranked_beside<'a>(
+        &'a self,
+        (now, own): (usize, Option<&'a Ranked>),
+        rank: &'a impl Fn(usize) -> Option<Arc<Ranked>>,
+    ) -> impl Fn(usize) -> Option<&'a Ranked> {
+        move |at| match at == now {
             true => own,
             false => self.ranked[at].get_or_init(|| rank(at)).as_deref(),
-        };
-        self.music(slices, ranked).names(now)
+        }
     }
 
     /// The music as `led_to` reads it, where `rank` gives the readings at a slice.
@@ -500,9 +553,13 @@ impl LookBacks {
         slices: &'a [Slice],
         rank: R,
     ) -> Music<'a, R, impl Fn(usize) -> Option<Option<&'a Ranked>>> {
-        let known = |at: usize| self.ranked[at].get().map(Option::as_deref);
         let Self { basses, begins_group, is_over, .. } = self;
-        Music { slices, basses, begins_group, is_over: *is_over, rank, known }
+        Music { slices, basses, begins_group, is_over: *is_over, rank, known: self.known() }
+    }
+
+    /// The readings at a slice, if any are offered there, where they have been ranked already.
+    fn known<'a>(&'a self) -> impl Fn(usize) -> Option<Option<&'a Ranked>> {
+        |at| self.ranked[at].get().map(Option::as_deref)
     }
 
     /// The arrivals that could be heard at the slice `at`.
@@ -953,7 +1010,9 @@ mod tests {
         let keys =
             KeyFits { fits: std::array::from_fn(|key| -(key as f64)), ..KeyFits::of_slices(slices, 0, 0) };
         let groups = (0..slices.len()).map(|at| Some(at) == group).collect();
-        let found = LookBacks::new(Arc::new(SegmentsHeard::of(slices)), basses, (groups, true));
+        let roots = (0..slices.len()).map(|at| RootsHeld::of(rank(at).labels().map(Label::chord))).collect();
+        let segments = Arc::new(SegmentsHeard::of(slices));
+        let found = LookBacks::new(segments, (basses, roots), (groups, true));
         found.leading((slices, now), &keys, &|at| Some(Arc::new(rank(at))))
     }
 

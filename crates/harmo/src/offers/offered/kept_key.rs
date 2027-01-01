@@ -2,7 +2,7 @@
 
 use crate::heard::Heard;
 use crate::offers::config::OfferConfig;
-use crate::offers::offered::holders::{Listing, listing};
+use crate::offers::offered::holders::{Listing, listing, ranked_first_unkept};
 use crate::offers::order::key_index;
 use crate::pitch::pitch_class;
 use crate::theory::chord::Quality;
@@ -26,8 +26,7 @@ pub fn kept_key(heard: &Heard, config: &OfferConfig) -> Option<KeptKey> {
         return None;
     }
     let key = first.only_key(now)?;
-    let unkept = OfferConfig { keeps_keys: false, ..config.clone() };
-    if is_first(&*listing(heard, &unkept)?, key) {
+    if ranked_first_unkept(heard, config)?.iter().any(|label| key_of(label) == key) {
         return None;
     }
     first.cadence(key).map(|tonic| KeptKey { key, tonic })

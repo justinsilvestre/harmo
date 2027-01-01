@@ -14,6 +14,8 @@
 //! reason from the same code that decides.
 
 pub mod against;
+pub mod applied_to;
+pub mod by_resolution;
 mod chords;
 mod closes;
 pub mod cost;
@@ -21,6 +23,7 @@ pub mod least_cost;
 pub mod led_to;
 pub mod look_back;
 mod resolution;
+pub mod roots_held;
 pub mod six_fours;
 mod spans;
 
@@ -1668,13 +1671,22 @@ impl Moment {
     /// found once for those who ask for it together.
     pub fn of(heard: &Heard, config: &OfferConfig) -> Arc<Moment> {
         let find = || {
+            if config.keeps_keys {
+                let unkept = Moment::of(heard, &config.unkept());
+                return match kept_key(heard, config) {
+                    None => unkept,
+                    kept => {
+                        let keys = KeyFits { kept, ..unkept.keys.clone() };
+                        Arc::new(Moment { keys, ..(*unkept).clone() })
+                    }
+                };
+            }
             let alone = Moment::alone(heard);
             let leading = leading(heard, &alone.keys, config);
-            let kept = if config.keeps_keys { kept_key(heard, config) } else { None };
-            match leading.is_empty() && kept.is_none() {
+            match leading.is_empty() {
                 true => alone,
                 false => {
-                    let keys = KeyFits { leading, kept, ..alone.keys.clone() };
+                    let keys = KeyFits { leading, ..alone.keys.clone() };
                     Arc::new(Moment { keys, ..(*alone).clone() })
                 }
             }
@@ -2648,7 +2660,7 @@ pub fn tied_groups(heard: &Heard, ordered: &[Label], config: &OfferConfig) -> Ve
     if ordered.len() < 2 {
         return vec![0; ordered.len()];
     }
-    let listed = heard.shared_pools().listings.get(heard, config).flatten();
+    let listed = heard.shared_pools().listings.get(heard, config.offers()).flatten();
     if let Some(listing) = listed.filter(|listing| listing.labels().eq(ordered.iter().copied())) {
         return listing.ranks().to_vec();
     }
@@ -3507,6 +3519,33 @@ mod tests {
             assert_eq!(whole.in_place_of_fifth, None);
             assert_eq!((chord_tones(&notes, &label).outside_chord().0, whole.missing_members()), (0, 0));
         }
+    }
+
+    /// The key decides whether a chord's fifth counts as missing, so a chord may explain more notes in one key than in another, and never
+    /// more than as a dominant.
+    #[test]
+    fn a_chord_explains_the_most_notes_as_a_dominant() {
+        let notes = [&["F A F", "F A D"], &["F A Eb", "F A D"], &["F A C", "F A D"]];
+        let notes = notes.map(|chords| BeatNotes::in_window(&moving(chords), from_start(2, 2)));
+        let spans = notes.each_ref().map(|_| spans::Spans::of(&moving(&["F A F", "F A D"]), 1));
+        let mut differ = 0;
+        for quality in [Quality::Major, Quality::Minor, Quality::DominantSeventh] {
+            for (key, (notes, spans)) in
+                (-12..12).flat_map(|key| notes.iter().zip(&spans).map(move |of| (key, of)))
+            {
+                let label =
+                    |mode| Label::new(Key::new(key, mode), None, Chord::new(tpc("F"), quality), tpc("F"));
+                for label in [Mode::Major, Mode::Minor].map(label) {
+                    let judged = |label: &Label| spans::Judged::of(label, &chord_tones(notes, label));
+                    let (here, most) = (judged(&label), judged(&cost::as_dominant(&label)));
+                    for span in spans.iter() {
+                        assert!(most.unexplained(span) <= here.unexplained(span), "{label:?}");
+                        differ += usize::from(most.unexplained(span) < here.unexplained(span));
+                    }
+                }
+            }
+        }
+        assert!(differ > 0);
     }
 
     /// It does so in a triad too, on the tonic as on the dominant, and the sixth may be minor.

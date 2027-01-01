@@ -10,13 +10,17 @@ use super::{Futures, OfferPool};
 use crate::engine::fast_hash::FastHashMap;
 use crate::engine::model::KeyHypothesisId;
 use crate::heard::Heard;
-use crate::offers::config::{OfferConfig, OffersBy};
+use crate::offers::config::{OffersBy, ReadingsBy};
 use crate::offers::keys_since_opening::KeysSinceOpening;
+use crate::offers::offered::from_home::HomesHeard;
 use crate::offers::offered::holders::Listing;
 use crate::offers::order::look_back::{LookBacks, Ranked};
+use crate::offers::order::roots_held::RootsHeld;
 use crate::offers::order::{Moment, SegmentsHeard};
 use crate::offers::told::{ChordOpenings, LikeliestHistories, Opened};
+use crate::theory::label::Label;
 use std::collections::VecDeque;
+use std::hash::Hash;
 use std::sync::{Arc, Mutex, OnceLock};
 
 /// What decides a pool: the slices read (by address), the moment, the last slice heard, whether every past is
@@ -32,13 +36,18 @@ pub type Music = (usize, usize);
 /// What decides what is read of a moment: the slices read (by address), the moment and the last slice heard (`Heard::identity`).
 pub type At = (usize, usize, usize);
 
-/// The futures of the hypotheses for the music heard last, from an early slice on: what follows a hypothesis by the report point is the
-/// same at every moment, so one serves every later moment too (`Futures::of`). Those for the end of the piece are kept apart, since a
+/// How many pieces of music heard last the futures are kept for on the way through the piece: that heard at the time and that heard once
+/// settled, which the readers of a moment ask about in turn.
+const ON_THE_WAY: usize = 2;
+
+/// The futures of the hypotheses for the music heard last, each from an early slice on: what follows a hypothesis by the report point is
+/// the same at every moment, so one serves every later moment too (`Futures::of`). Those for the end of the piece are kept apart, since a
 /// moment read there also asks how others were first heard (`offered::kept_key`).
 #[derive(Default)]
 pub struct FuturesHeard {
-    on_the_way: Mutex<Option<FuturesFrom>>,
-    at_the_end: Mutex<Option<FuturesFrom>>,
+    /// Latest last.
+    on_the_way: Mutex<VecDeque<FuturesFrom>>,
+    at_the_end: Mutex<VecDeque<FuturesFrom>>,
 }
 
 /// The music heard, the slice its futures begin at, and the futures.
@@ -49,17 +58,22 @@ impl FuturesHeard {
     /// on and keeps them: from the first slice at the end of the piece, where every moment is read, and otherwise from the moment's.
     pub fn get_or_build(&self, heard: &Heard, build: impl FnOnce(usize) -> Futures) -> Arc<Futures> {
         let (slices, now, last) = heard.identity();
-        let last_kept = if heard.is_over() { &self.at_the_end } else { &self.on_the_way };
-        let mut kept = last_kept.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
-        if let Some((music, from, found)) = kept.as_ref()
-            && *music == (slices, last)
-            && *from <= now
-        {
-            return Arc::clone(found);
+        let (kept, count) = match heard.is_over() {
+            true => (&self.at_the_end, 1),
+            false => (&self.on_the_way, ON_THE_WAY),
+        };
+        let mut kept = kept.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
+        let of_music = kept.iter().position(|(music, _, _)| *music == (slices, last));
+        let read = of_music.and_then(|at| kept.remove(at)).filter(|(_, from, _)| *from <= now);
+        let read = read.unwrap_or_else(|| {
+            let from = if heard.is_over() { 0 } else { now };
+            ((slices, last), from, Arc::new(build(from)))
+        });
+        let found = Arc::clone(&read.2);
+        while kept.len() >= count {
+            kept.pop_front();
         }
-        let from = if heard.is_over() { 0 } else { now };
-        let found = Arc::new(build(from));
-        *kept = Some(((slices, last), from, Arc::clone(&found)));
+        kept.push_back(read);
         found
     }
 }
@@ -111,36 +125,34 @@ impl<K: PartialEq, T: Clone, const N: usize> ReadLast<K, T, N> {
     }
 }
 
-/// What was found of each moment of an analysis asked about, kept for good: for what is small.
-pub struct FoundOnce<T>(Mutex<FastHashMap<(At, OffersBy), T>>);
+/// What was found of each moment of an analysis asked about, with the settings that decide it, kept for good: for what is small.
+pub struct FoundOnce<By, T>(Mutex<FastHashMap<(At, By), T>>);
 
-impl<T> Default for FoundOnce<T> {
-    fn default() -> FoundOnce<T> {
+impl<By, T> Default for FoundOnce<By, T> {
+    fn default() -> FoundOnce<By, T> {
         FoundOnce(Mutex::default())
     }
 }
 
-impl<T: Clone> FoundOnce<T> {
+impl<By: Eq + Hash, T: Clone> FoundOnce<By, T> {
     /// Returns what was found of the moment heard with these settings, if it was asked about.
-    pub fn get(&self, heard: &Heard, config: &OfferConfig) -> Option<T> {
-        self.lock().get(&(heard.identity(), config.offers())).cloned()
-    }
-
-    pub fn keep(&self, heard: &Heard, config: &OfferConfig, found: T) {
-        self.lock().insert((heard.identity(), config.offers()), found);
+    pub fn get(&self, heard: &Heard, by: By) -> Option<T> {
+        self.lock().get(&(heard.identity(), by)).cloned()
     }
 
     /// Returns what was found of the moment, or finds it with `find` and keeps it. The lock is not held meanwhile, since finding
     /// it may ask about other moments.
-    pub fn get_or_find(&self, heard: &Heard, config: &OfferConfig, find: impl FnOnce() -> T) -> T {
-        self.get(heard, config).unwrap_or_else(|| {
-            let found = find();
-            self.keep(heard, config, found.clone());
-            found
-        })
+    pub fn get_or_find(&self, heard: &Heard, by: By, find: impl FnOnce() -> T) -> T {
+        let key = (heard.identity(), by);
+        if let Some(found) = self.lock().get(&key) {
+            return found.clone();
+        }
+        let found = find();
+        self.lock().insert(key, found.clone());
+        found
     }
 
-    fn lock(&self) -> std::sync::MutexGuard<'_, FastHashMap<(At, OffersBy), T>> {
+    fn lock(&self) -> std::sync::MutexGuard<'_, FastHashMap<(At, By), T>> {
         self.0.lock().unwrap_or_else(|poisoned| poisoned.into_inner())
     }
 }
@@ -155,12 +167,19 @@ pub struct SharedPools {
     pub moments_looked_back: ReadLast<(At, OffersBy), Arc<Moment>>,
     /// The readings offered at each moment asked about, in order (`offers::offered::holders::listing`); none where no state is
     /// held.
-    pub listings: FoundOnce<Option<Arc<Listing>>>,
+    pub listings: FoundOnce<OffersBy, Option<Arc<Listing>>>,
+    /// Those before any chord is named from a home key that goes on beneath (`offers::offered::from_home`).
+    pub listings_before_home: FoundOnce<OffersBy, Option<Arc<Listing>>>,
+    /// The stretches heard so far within a home key that came back.
+    pub homes: ReadLast<(Music, ReadingsBy), Arc<HomesHeard>>,
+    /// The readings to be listed at a moment, before they are put in order, for the reader that ranks them another way while they are
+    /// (`offers::offered::holders::ranked_first_unkept`).
+    pub unordered: ReadLast<(At, ReadingsBy), Arc<[Label]>>,
     /// The readings offered at each moment asked about, as they are ranked before the listener goes back from any arrival
     /// (`offers::offered::before_look_back`), if any are offered.
-    pub ranked: FoundOnce<Option<Arc<Ranked>>>,
+    pub ranked: FoundOnce<ReadingsBy, Option<Arc<Ranked>>>,
     /// The stretches that lead to the cadences heard (`offers::offered::before_look_back`).
-    pub look_backs: ReadLast<(Music, OffersBy), Arc<LookBacks>>,
+    pub look_backs: ReadLast<(Music, ReadingsBy), Arc<LookBacks>>,
     /// The futures of the hypotheses (`Futures::of`).
     pub(super) futures: FuturesHeard,
     /// The segments of the music, with how likely each key is there (`offers::order::KeyFits`).
@@ -173,6 +192,8 @@ pub struct SharedPools {
     chord_openings: ChordOpenings,
     /// The keys held since the opening at each slice of the analysis.
     since_opening: OnceLock<KeysSinceOpening>,
+    /// The roots that the chords offered at each slice of the analysis may have.
+    roots_held: OnceLock<Arc<[RootsHeld]>>,
 }
 
 impl SharedPools {
@@ -189,6 +210,11 @@ impl SharedPools {
     /// The keys held since the opening at each slice of the analysis that `heard` hears.
     pub fn keys_since_opening(&self, heard: &Heard) -> &KeysSinceOpening {
         self.since_opening.get_or_init(|| KeysSinceOpening::of(&heard.to_the_end()))
+    }
+
+    /// The roots that the chords offered at each slice of the analysis that `heard` hears may have.
+    pub fn roots_held(&self, heard: &Heard) -> Arc<[RootsHeld]> {
+        Arc::clone(self.roots_held.get_or_init(|| RootsHeld::at_each_slice(heard).into()))
     }
 
     /// The links between the hypotheses of the analysis that `heard` hears.
