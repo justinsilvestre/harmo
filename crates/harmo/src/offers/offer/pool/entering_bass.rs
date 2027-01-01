@@ -58,7 +58,8 @@ fn is_bass_of_upper_voices(slices: &[Slice], (start, now): (usize, usize), at: u
 
 /// Returns the notes by which a chord held to slice `end` is heard at the moment over `bass`, though the bass line still holds a note
 /// outside the chord there, if it is: the line goes from that note by step to the chord's bass before the music leaves the chord,
-/// and no note of the chord has been its bass since slice `start`, where it began.
+/// and no note of the chord has been its bass since slice `start`, where it began. The note it goes to falls on no stronger beat than
+/// the chord has had, since suspensions "almost always fall on accented beats" (Kostka, Payne and Almén 2023, p. 195).
 pub fn suspended(
     slices: &[Slice],
     (start, now, end): (usize, usize, usize),
@@ -75,7 +76,8 @@ pub fn suspended(
     let Adjacent::Note { slice, .. } = next_in_line(slices, now, lowest, until) else { return None };
     let note =
         HeardNote::lowest(slices, slice).filter(|note| pitch_class(note.tpc()) == pitch_class(bass))?;
-    if slice > end || (now + 1..=slice).any(|at| leaves(slices, chord, at, None)) {
+    let is_stronger = slices[start..=now].iter().all(|other| other.metric_level < slices[slice].metric_level);
+    if is_stronger || slice > end || (now + 1..=slice).any(|at| leaves(slices, chord, at, None)) {
         return None;
     }
     let members = identifying_members(slices, (start, end), chord).ok()?;
@@ -149,13 +151,15 @@ mod tests {
     #[test]
     fn a_chord_is_heard_over_the_note_to_which_a_held_bass_resolves() {
         let held: Notes = &[("C", 48), ("D", 62), ("G", 67)];
-        let resolves = |next: Notes, start| {
-            let slices = over_a_bass_line(&[&[("B", 47), ("D", 62), ("G", 67)], held, next]);
+        let resolves = |next: Notes, start, held_on| {
+            let mut slices = over_a_bass_line(&[&[("B", 47), ("D", 62), ("G", 67)], held, next]);
+            slices[1].metric_level = held_on;
             suspended(&slices, (start, 1, 2), of("G", Quality::Major), tpc_from_name("B").unwrap()).is_some()
         };
         let resolved: Notes = &[("B", 47), ("D", 62), ("G", 67)];
-        assert!(resolves(resolved, 1));
-        assert!(!resolves(resolved, 0), "where the chord has had a bass");
-        assert!(!resolves(&[("E", 52), ("D", 62), ("G", 67)], 1), "where the bass goes elsewhere");
+        assert!(resolves(resolved, 1, 3));
+        assert!(!resolves(resolved, 1, 1), "where it resolves on a stronger beat");
+        assert!(!resolves(resolved, 0, 3), "where the chord has had a bass");
+        assert!(!resolves(&[("E", 52), ("D", 62), ("G", 67)], 1, 3), "where the bass goes elsewhere");
     }
 }
