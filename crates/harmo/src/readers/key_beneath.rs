@@ -13,7 +13,7 @@ pub mod rules;
 mod stretch;
 
 use crate::readers::Finding;
-use crate::rules::function::vocabulary::interpret;
+use crate::rules::function::vocabulary::{interpret, interpret_within_degrees};
 use crate::rules::key::opening::{has_as_degree, tonic_triad};
 use crate::theory::key::Key;
 use crate::theory::label::Label;
@@ -67,14 +67,23 @@ impl Visit {
         }
     }
 
-    /// Names a chord of the stretch as `from_home` does, as a reading in the home key, where the readings have such a name: `iiø65/iii`
-    /// is none, since only dominants are applied.
+    /// Names a chord of the stretch as `from_home` does, as a reading in the home key, by its own numeral there or by way of one degree
+    /// of home. A chord that `from_home` names by way of two, `V7/V/iii`, has no such reading.
     pub fn read_from_home(&self, chord: &Label) -> Option<Label> {
-        let goal = (!self.is_named_by_home(chord)).then(|| chord.reference_key());
-        let has_name = |tonicized: Option<Key>| {
-            interpret(self.home, chord.chord()).iter().any(|function| function.tonicized == tonicized)
+        let own = interpret(self.home, chord.chord());
+        let by_way_of = |goal: Key| {
+            let within = interpret_within_degrees(self.home, chord.chord());
+            let applied =
+                own.iter().filter_map(|function| function.tonicized).find(|own| own.tonic == goal.tonic);
+            applied.or_else(|| {
+                within.iter().filter_map(|function| function.tonicized).find(|other| *other == goal)
+            })
         };
-        has_name(goal).then(|| Label::new(self.home, goal, chord.chord(), chord.bass()))
+        let tonicized = match self.is_named_by_home(chord) {
+            true => own.iter().any(|function| function.tonicized.is_none()).then_some(None)?,
+            false => Some(by_way_of(chord.reference_key())?),
+        };
+        Some(Label::new(self.home, tonicized, chord.chord(), chord.bass()))
     }
 
     /// Reports whether the chord has a plain numeral in the home key: one read or applied in that key, its tonic triad, or the

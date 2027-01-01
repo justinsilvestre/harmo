@@ -207,7 +207,7 @@ impl<'a> ChordAccounts<'a> {
         let pool = OfferPool::for_offers(heard, config);
         let offering = pool.as_deref().map(|pool| offering(heard, pool, config));
         let by_pool = pool.iter().flat_map(|pool| pool.left_out());
-        let by_pool = by_pool.map(|((from, label), why)| (*label, NotOffered::Pool(*why), *from));
+        let by_pool = by_pool.map(|((from, label), why)| (label, NotOffered::Pool(why), from));
         let lacking = offering.iter().flat_map(|offering| &offering.lacking);
         let lacking = lacking.map(|((from, label), why)| (*label, NotOffered::LacksMember(*why), *from));
         let left_out = by_pool.chain(lacking).collect();

@@ -16,6 +16,7 @@ use harmo::engine::search::taken::SlicesAgain;
 use harmo::heard::Heard;
 use harmo::offers::offer::pool::OfferPool;
 use harmo::offers::offered::holders::{Offering, offering};
+use harmo::rules::function::vocabulary::interpret_within_degrees;
 use harmo::score::model::Score;
 use harmo::theory::chord::QUALITIES;
 use harmo::theory::label::Label;
@@ -193,7 +194,8 @@ pub fn labels_bearing(name: &str, default: Label, (search, weighed): (&ScoreSear
     let interpreters = &search.rules.key.interpreters;
     let mut found: Vec<Label> = Vec::new();
     for chord in chords {
-        let functions = interpreters.iter().flat_map(|interpret| interpret(key, chord));
+        let own = interpreters.iter().flat_map(|interpret| interpret(key, chord));
+        let functions = own.chain(interpret_within_degrees(key, chord));
         for function in functions.filter(|function| function.key == key) {
             for bass in chord.members() {
                 let label = Label::new(function.key, function.tonicized, chord, bass);

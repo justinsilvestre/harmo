@@ -36,6 +36,14 @@ pub fn is_cadential_on(root: Tpc, slices: &[Slice], now: usize) -> bool {
     all_cadential(slices, now).iter().any(|&(of_six_four, _)| of_six_four == pitch_class(root))
 }
 
+/// Cadential six-fours, each by the pitch class of its root and its quality.
+pub type CadentialOn = Vec<(u8, Quality)>;
+
+/// The cadential six-fours at slice `now`, by which `is_cadential_on` decides.
+pub fn cadential_at(slices: &[Slice], now: usize) -> CadentialOn {
+    all_cadential(slices, now)
+}
+
 /// Reports whether a beat from the one of slice `now` up to before slice `end` states the dominant on the bass `fifth`: its
 /// third sounds over that bass, and neither the fourth nor the sixth of the six-four does.
 pub fn states_dominant_on(fifth: Tpc, slices: &[Slice], (now, end): (usize, usize)) -> bool {

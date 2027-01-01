@@ -171,6 +171,36 @@ pub fn interpret(key: Key, chord: Chord) -> Vec<Function> {
     readings
 }
 
+/// Chords named by way of a degree besides its dominants, as fifths above the degree: its ii, IV, vi and VI, and its augmented sixths.
+/// Its own triad has a numeral in the key. The books give no other: III and VII of a degree, or a minor v.
+const BESIDE_DOMINANTS: &[i32] = &[2, -1, 3, -4, 6];
+
+/// The readings of the chord by way of a degree of the key, whose triad is heard as a tonic for a while: iiø65/iii, IV/VI or V65/♭VI.
+/// The chord is a dominant or one of `BESIDE_DOMINANTS` that `interpret` reads in the degree's own key. The chords of such a passage
+/// "may include chords other than applied dominants", and "may be labeled in relation to the tonicized key" (Burstein and Straus
+/// 2016, p. 386); "secondary functions other than V, vii°, and vi also occur occasionally" (Kostka, Payne and Almén 2023, p. 297).
+/// The chord says nothing of the degree by itself, so that `interpret` leaves out those that it doesn't read as dominants of the
+/// degree: they hold only where the music is heard to visit it.
+pub fn interpret_within_degrees(key: Key, chord: Chord) -> Vec<Function> {
+    let goals = vocabulary_of(key).0.iter().filter_map(|&(offset, quality, _)| {
+        let mode = match quality {
+            Major => Mode::Major,
+            Minor => Mode::Minor,
+            _ => return None,
+        };
+        (offset != 0).then_some(Key::new(key.tonic + offset, mode))
+    });
+    let is_named = |goal: &Key| {
+        let root = chord.root - goal.tonic;
+        APPLIED.contains(&(root, chord.quality)) || BESIDE_DOMINANTS.contains(&root)
+    };
+    let is_read = |goal: &Key| interpret(*goal, chord).iter().any(|function| function.tonicized.is_none());
+    goals
+        .filter(|goal| is_named(goal) && is_read(goal))
+        .map(|goal| Function { key, tonicized: Some(goal), category: Category::Applied })
+        .collect()
+}
+
 /// Reports whether `interpret` reads the chord as a diatonic chord of the key, without collecting its readings.
 pub fn reads_as_diatonic(key: Key, chord: Chord) -> bool {
     let root = chord.root - key.tonic;
@@ -178,6 +208,17 @@ pub fn reads_as_diatonic(key: Key, chord: Chord) -> bool {
         .0
         .iter()
         .any(|&(r, q, category)| r == root && q == chord.quality && category == Diatonic)
+}
+
+/// The keys in which `interpret` may read a chord as applied to the degree.
+pub fn keys_that_tonicize(degree: Key) -> impl Iterator<Item = Key> {
+    let of_mode = move |mode: Mode| {
+        let targets = vocabulary_of(Key::new(degree.tonic, mode)).1.iter();
+        targets
+            .filter(move |(_, target)| *target == degree.mode)
+            .map(move |(offset, _)| Key::new(degree.tonic - offset, mode))
+    };
+    [Mode::Major, Mode::Minor].into_iter().flat_map(of_mode)
 }
 
 /// The chords of the vocabulary in the key's mode, and the degrees that may be tonicized.
