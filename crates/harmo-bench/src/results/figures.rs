@@ -23,12 +23,12 @@ const WHOLE_LABEL: usize = 5;
 /// counted as it counts them, in percent, on the labels as published rather than as corrected here. It comes from a
 /// separate run made on this date, because the bench no longer holds the published labels
 /// (`tools/prepare_corpus.py --data DIR --no-corrections` writes them).
-pub const PUBLISHED_LABELS_FIGURE: f64 = 47.1;
+pub const PUBLISHED_LABELS_FIGURE: f64 = 50.1;
 /// The same figure on the corrected labels in that run. Its difference from the one above is how far the label
-/// corrections alone move the figure, which "about level" may not be stricter than. Once the figure on the corrected labels
-/// has moved from it by as much, the run no longer speaks for the engine and is made again.
-const CORRECTED_LABELS_FIGURE: f64 = 49.1;
-pub const PUBLISHED_LABELS_DATE: &str = "26 December 2026";
+/// corrections alone move the figure, and harmo is called ahead only where it leads by more than that. Once the figure
+/// on the corrected labels has moved from it by as much, make the run again.
+const CORRECTED_LABELS_FIGURE: f64 = 52.6;
+pub const PUBLISHED_LABELS_DATE: &str = "1 January 2027";
 
 /// The smallest unexplained share of the readings offered that "some are doubtful" may describe.
 const SOME_DOUBTFUL: f64 = 10.0;
@@ -36,6 +36,9 @@ const SOME_DOUBTFUL: f64 = 10.0;
 /// The largest difference between the end of the piece and two bars after each moment, in points of the music where a
 /// reading offered is acceptable, that "about as well at both" may describe.
 const ABOUT_AS_WELL: f64 = 1.0;
+
+/// How far from half of the music, in points, "about half" may be.
+const ABOUT_HALF: f64 = 10.0;
 
 const UNEXPLAINED: usize = Category::Unexplained as usize;
 
@@ -264,8 +267,8 @@ impl Figures {
                 "\"It does about as well at both\": it offers a good reading more often at one of the two points",
             ),
             (
-                self.both_offered[2] < 50.0,
-                "\"it often offers only one of their readings\": it offers both whole labels for half the music or more",
+                (self.both_offered[2] - 50.0).abs() <= ABOUT_HALF,
+                "\"both their readings for only about half\": it offers both whole labels for far more or far less of the music",
             ),
             (
                 self.both_offered.iter().all(|c| c.is_finite()),
@@ -294,10 +297,9 @@ impl Figures {
             ),
             (
                 self.six.augmentednet.is_some_and(|a| {
-                    (PUBLISHED_LABELS_FIGURE - a[0]).abs()
-                        <= CORRECTED_LABELS_FIGURE - PUBLISHED_LABELS_FIGURE
+                    PUBLISHED_LABELS_FIGURE - a[0] > CORRECTED_LABELS_FIGURE - PUBLISHED_LABELS_FIGURE
                 }),
-                "\"the two are about level\": on the published labels they differ by more than the label corrections do",
+                "\"still ahead of AugmentedNet\": on the published labels it leads by no more than the corrections add",
             ),
             (
                 (self.six.harmo[0] - CORRECTED_LABELS_FIGURE).abs()
