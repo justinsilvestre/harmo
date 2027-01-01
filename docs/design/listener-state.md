@@ -322,7 +322,7 @@ A common chord is heard first in the key held and then "subsequently reinterpret
 - **As its ii, its IV or its augmented sixth chord,** where the chord that follows is ranked first as a dominant applied to that degree.
 - **As the six-four on its tonic,** where that delays the dominant over the same bass: in C major, a six-four over D that goes to V/V is I⁶₄/V.
 - **Only where the plain numeral wouldn't do.** In C major, A–C–E before V⁷/V is vi, and harmo doesn't offer it as ii/V too. A minor triad on the second degree of a minor key isn't taken for its ii either.
-- **Only the name is new,** as for the chords above.
+- **Only the name is new,** as for the chords above. Harmo doesn't take the key of such a name for one that the listener has gone to or come back from. In A♭ major, B♭–D♭–F♭ before V⁷ may be ranked first as ii°⁶/VII in B♭ minor after a visit there, and A♭ major has come back all the same.
 
 ### The reading from home
 

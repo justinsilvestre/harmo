@@ -3,12 +3,14 @@
 
 use harmo::engine::ruleset::{Overrides, RuleSet};
 use harmo::engine::search::analyze;
+use harmo::engine::test_layers::slice_of;
 use harmo::heard::Heard;
 use harmo::offers::config::OfferConfig;
 use harmo::offers::offered::holders::listing;
 use harmo::rules::default_rules;
 use harmo::score::musicxml::read_score;
-use harmo::score::slicing::slice_score;
+use harmo::score::slicing::{Slice, slice_score};
+use harmo::theory::label::Label;
 use std::path::Path;
 
 /// When F♯ minor arrives, at bar 4 of the file, in quarter notes.
@@ -43,4 +45,39 @@ fn nothing_is_named_from_home_before_home_comes_back() {
     let readings = offered(THIRD, OfferConfig::default().settled_lag);
     assert!(readings.iter().any(|(name, _)| name == "i in f#"), "{readings:?}");
     assert!(readings.iter().all(|(_, step)| *step != "offer.from_home"), "{readings:?}");
+}
+
+/// Half notes that go through G major as the slow movement of Mozart's K. 545 does in mm. 69–70: F–A–C, then V65/IV and IV.
+fn by_way_of_the_subdominant() -> Vec<Slice> {
+    let tonic = vec![("G", 43), ("G", 55), ("B", 59), ("D", 62)];
+    let dominant = vec![("D", 50), ("F#", 54), ("A", 57), ("C", 60)];
+    let chords = [
+        tonic.clone(),
+        dominant.clone(),
+        tonic.clone(),
+        vec![("A", 45), ("F", 53), ("C", 60), ("F", 65)],
+        vec![("B", 47), ("F", 53), ("G", 55), ("D", 62)],
+        vec![("C", 48), ("E", 52), ("G", 55), ("C", 60)],
+        dominant,
+        tonic,
+    ];
+    let slice = |(at, notes): (usize, &Vec<(&str, i32)>)| {
+        let metric_level = if at % 2 == 0 { 4 } else { 3 };
+        Slice { duration: 2.0, metric_level, measure: at / 2, ..slice_of(2.0 * at as f64, notes) }
+    };
+    chords.iter().enumerate().map(slice).collect()
+}
+
+/// IV6/IV says which chord comes next. Which keys the listener hears come and go is read from the other names.
+#[test]
+fn the_keys_heard_are_read_from_no_name_by_the_dominant_that_follows() {
+    let slices = by_way_of_the_subdominant();
+    let rules = RuleSet::new(default_rules(), &Overrides::new()).unwrap();
+    let config = OfferConfig::default();
+    let analysis = analyze(&slices, &rules, &config.engine);
+    let listing = listing(&Heard::at(&analysis, &slices, 3, f64::INFINITY), &config).unwrap();
+    let is_named_so = |label: Label| label.figure() == "IV6/IV";
+    assert!(listing.ranked_first().any(is_named_so), "{:?}", listing.labels().collect::<Vec<_>>());
+    assert!(!listing.first_besides_preparing().any(is_named_so));
+    assert!(listing.first_besides_preparing().next().is_some());
 }

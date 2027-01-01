@@ -53,8 +53,8 @@ impl HomesHeard {
             let then = heard.when(at, config.settled_lag);
             let Some(listing) = listing_before_home(&then, config) else { continue };
             let held = line.last().filter(|((_, end), _)| *end == at).map(|(_, label)| *label);
-            let held = held.filter(|held| listing.ranked_first().any(|first| first == *held));
-            let Some(first) = held.or_else(|| listing.ranked_first().next()) else { continue };
+            let held = held.filter(|held| listing.first_besides_preparing().any(|first| first == *held));
+            let Some(first) = held.or_else(|| listing.first_besides_preparing().next()) else { continue };
             match line.last_mut().filter(|_| held.is_some()) {
                 Some(((_, end), _)) => *end = at + 1,
                 None => line.push(((at, at + 1), first)),

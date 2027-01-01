@@ -9,6 +9,7 @@ use crate::heard::{Heard, lagged_slice};
 use crate::offers::config::OfferConfig;
 use crate::offers::evidence::notes::BassHeard;
 use crate::offers::layer::ChordName;
+use crate::offers::offer::PREPARES_APPLIED;
 use crate::offers::offer::filter::Unheard;
 use crate::offers::offer::pool::OfferPool;
 use crate::offers::offer::pool::reasons::{LeftOut, Offered};
@@ -80,6 +81,16 @@ impl Listing {
     /// The readings that share the first rank.
     pub fn ranked_first(&self) -> impl Iterator<Item = Label> + '_ {
         self.labels().zip(&self.ranks).filter(|&(_, &rank)| rank == 0).map(|(label, _)| label)
+    }
+
+    /// The readings that rank first once those that only name a chord by the applied dominant after it are left aside: ii°6/VII in
+    /// B♭ minor says which chord comes next, and doesn't take the listener out of A♭ major, where the chord is ii°6.
+    pub fn first_besides_preparing(&self) -> impl Iterator<Item = Label> + '_ {
+        let is_such_name =
+            |given: &Given| given.from().iter().all(|(_, let_in)| let_in.step() == PREPARES_APPLIED);
+        let others = || self.given.iter().zip(&self.ranks).filter(move |(given, _)| !is_such_name(given));
+        let first = others().map(|(_, rank)| *rank).min();
+        others().filter(move |&(_, &rank)| Some(rank) == first).map(|(given, _)| given.label())
     }
 }
 
