@@ -18,6 +18,7 @@ pub use shared::SharedPools;
 use std::sync::Arc;
 
 pub mod chord_bass;
+pub mod entering_bass;
 pub mod futures;
 mod judge;
 mod key_in_play;

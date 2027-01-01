@@ -42,11 +42,21 @@ pub fn offered(
 
 /// Why the pool of the moment offers a reading that an interpretation gives.
 pub fn borne_out(why: &Offered, (reading, latest): (&Label, Option<usize>), music: Music) -> Told {
-    let condition = c::of_let_in(&LetIn::Held(*why));
+    let silent_third = reading.chord().members().nth(1).filter(|_| why.lacks_third(reading.chord()));
+    let condition = match silent_third {
+        Some(_) => c::WITHOUT_THIRD,
+        None => c::of_let_in(&LetIn::Held(*why)),
+    };
     let told = |short: &str, says: String| Told::new(short, says, condition);
     match why {
         Offered::BorneOut { bass, notes, .. } => {
             let (short, mut says) = by_bass(*bass, notes, reading, music);
+            if let Some(third) = silent_third {
+                says += &format!(
+                    ". Its third, {}, is silent; the music goes on to the tonic, so the chord is heard as the dominant",
+                    pitch(third)
+                );
+            }
             let first = notes.members.iter().map(HeardNote::slice).min();
             if let Some(latest) = latest.filter(|_| *bass == BassHeard::AtMoment && first < latest) {
                 says += &format!(
@@ -125,6 +135,13 @@ fn by_bass(bass: BassHeard, notes: &NotesFound, reading: &Label, music: Music) -
                 lowest_now(notes, reading, music)
             ),
         ),
+        BassHeard::UnderFigure => (
+            "over the bass its figure rises from",
+            format!(
+                "its chord, {members}, is broken upwards from the {lowest} struck at {at} after a rest, which stays its bass{}",
+                lowest_now(notes, reading, music)
+            ),
+        ),
         BassHeard::ToCome => {
             let fifth = notes.also.iter().next().map_or(String::new(), |note| {
                 format!(", the {} struck at {}", pitch(note.tpc()), music.place(note.slice()))
@@ -137,6 +154,19 @@ fn by_bass(bass: BassHeard, notes: &NotesFound, reading: &Label, music: Music) -
                 ),
             )
         }
+        BassHeard::Entering => (
+            "over a bass still to come",
+            format!(
+                "the bass line rests while the upper voices begin its chord, {members}, and comes in under them with {lowest} at {at}, \
+                 before the music leaves the chord"
+            ),
+        ),
+        BassHeard::Suspended => (
+            "over the note its bass resolves to",
+            format!(
+                "the bass still holds a note outside its chord, {members}, and goes from it by step to {lowest} at {at}"
+            ),
+        ),
         BassHeard::UnderLine => (
             "yes",
             format!(

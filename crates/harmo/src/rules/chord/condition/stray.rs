@@ -154,12 +154,68 @@ pub fn unresolved_notes(slices: &[Slice], chord: Chord, end: usize, now: usize) 
         let is_struck = |&at: &usize| holds_on(&slices[at], note, true);
         let Some(onset) = (0..=now).rev().find(is_struck) else { return false };
         match next_in_line(slices, onset, note, heard_until(slices)) {
-            Adjacent::Note { slice, index } => is_step_to_member(slices, chord, note, (slice, index), end),
+            Adjacent::Note { slice, index } => {
+                is_step_to_member(slices, chord, note, (slice, index), end)
+                    || passes_to_member(slices, chord, note, (slice, index), end)
+                    || surrounds_member(slices, chord, note, (slice, index), end)
+            }
             Adjacent::Silence | Adjacent::Beyond => false,
         }
     };
     let outside = slices[now].notes.iter().filter(|note| !is_member(chord, note));
     outside.filter(|note| !resolves(note)).copied().collect()
+}
+
+/// Reports whether a note and the next of its line, at `(slice, place)`, are the neighbours on both sides of a member to which the line then
+/// goes: "a neighbor group embellishes a single pitch by sounding its upper and lower neighbors in succession" (Kostka, Payne and
+/// Almén 2023, p. 216).
+fn surrounds_member(
+    slices: &[Slice],
+    chord: Chord,
+    note: &SliceNote,
+    (next, at): (usize, usize),
+    end: usize,
+) -> bool {
+    let second = slices[next].notes[at];
+    let Adjacent::Note { slice, index } = next_in_line(slices, next, &second, heard_until(slices)) else {
+        return false;
+    };
+    let goal = slices[slice].notes[index];
+    let is_beside = |other: &SliceNote| matches!(motion(other, &goal), Motion::Step(_));
+    slice <= end
+        && is_member(chord, &goal)
+        && is_beside(note)
+        && is_beside(&second)
+        && (note.midi < goal.midi) != (second.midi < goal.midi)
+}
+
+/// Reports whether a line goes on from a note, whose next is at `(slice, place)`, by steps in one direction to a member of a chord that lasts to
+/// slice `end`: chord tones "a P4 apart, are connected by two passing tones" (Kostka, Payne and Almén 2023, p. 187).
+fn passes_to_member(
+    slices: &[Slice],
+    chord: Chord,
+    note: &SliceNote,
+    (next, at): (usize, usize),
+    end: usize,
+) -> bool {
+    let (mut from, mut to) = (*note, (next, at));
+    let upwards = slices[next].notes[at].midi > note.midi;
+    loop {
+        let next_note = slices[to.0].notes[to.1];
+        let is_step = matches!(motion(&from, &next_note), Motion::Step(_));
+        if !is_step || to.0 > end || (next_note.midi > from.midi) != upwards {
+            return false;
+        }
+        if is_member(chord, &next_note) {
+            return true;
+        }
+        from = next_note;
+        let Adjacent::Note { slice, index } = next_in_line(slices, to.0, &next_note, heard_until(slices))
+        else {
+            return false;
+        };
+        to = (slice, index);
+    }
 }
 
 /// Reports whether a line goes by step from a note to its next, at `(slice, place)`, a member of a chord that lasts to slice `end`.

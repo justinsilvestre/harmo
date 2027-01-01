@@ -85,6 +85,14 @@ impl Given {
         self.from.iter().map(of_giver).fold((now, now), wider)
     }
 
+    /// Reports whether every hypothesis that it is offered from hears a dominant seventh chord whose third is silent.
+    pub fn lacks_third(&self) -> bool {
+        self.from.iter().all(|(_, why)| match why {
+            LetIn::Held(held) => held.lacks_third(self.label.chord()),
+            LetIn::Answer { reading, held, .. } => held.lacks_third(reading.chord()),
+        })
+    }
+
     fn is_given_by(&self, hypothesis: KeyHypothesisId) -> bool {
         self.from.iter().any(|(giver, _)| *giver == hypothesis)
     }
@@ -109,7 +117,10 @@ pub fn given_by_states(heard: &Heard, pool: &OfferPool, config: &OfferConfig) ->
         offered.push(Given { label: *label, from: holders[label].clone() });
         for &(holder, why) in &holders[label] {
             for (answer, question) in open_answers(heard, (config, pool), (holder, *label)) {
-                if holders.contains_key(&answer) {
+                // The leading-tone chord is built on that third, and it is the third that makes a chord an applied dominant.
+                let needs_third = question == Question::Dominant || answer.tonicized.is_some();
+                let lacks_third = needs_third && why.held().lacks_third(label.chord());
+                if holders.contains_key(&answer) || lacks_third {
                     continue;
                 }
                 let why = why.answered(question, *label);

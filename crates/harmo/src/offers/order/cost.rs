@@ -433,11 +433,16 @@ impl Reason for TooCostly {
 /// Readings with what each costs, decided by whether they can compete with the cheapest.
 pub type ByCost<T> = Decided<(T, Cost), Affordable, TooCostly>;
 
-/// Decides which readings can compete with the cheapest: those that cost at most a change of key more.
-pub fn by_cost<T>(readings: Vec<T>, costs: Vec<Cost>) -> ByCost<T> {
-    let least = costs.iter().map(Cost::total).fold(f64::INFINITY, f64::min);
+/// Decides which readings can compete with the cheapest of those for which `sets_limit` holds, or of all where it holds for none: those
+/// that cost at most a change of key more.
+pub fn by_cost<T>(readings: Vec<T>, costs: Vec<Cost>, sets_limit: impl Fn(&T) -> bool) -> ByCost<T> {
+    let least_of = |is_of: &dyn Fn(&T) -> bool| {
+        let of = readings.iter().zip(&costs).filter(|(reading, _)| is_of(reading));
+        of.map(|(_, cost)| cost.total()).min_by(f64::total_cmp)
+    };
+    let least = least_of(&sets_limit).or_else(|| least_of(&|_| true)).unwrap_or(f64::INFINITY);
     Decided::each(readings.into_iter().zip(costs), |(_, cost)| {
-        let more = cost.total() - least;
+        let more = (cost.total() - least).max(0.0);
         fails(more >= margin(), || TooCostly { more })?;
         Ok(Affordable { more })
     })
@@ -503,11 +508,15 @@ pub fn reasons<'d, T>(
     (heard, moment): (&Heard, &Moment),
     decided: &'d ByCost<T>,
     label: impl Fn(&T) -> Label,
+    sets_limit: impl Fn(&T) -> bool,
 ) -> Vec<(&'d T, CostsMore)> {
-    let kept = decided.kept.iter().map(|((reading, cost), _)| (label(reading), cost));
-    let Some((cheapest, least)) = kept.min_by(|a, b| a.1.total().total_cmp(&b.1.total())) else {
+    let kept = || decided.kept.iter().map(|((reading, cost), _)| (reading, cost));
+    let cheapest = |a: &(&T, &Cost), b: &(&T, &Cost)| a.1.total().total_cmp(&b.1.total());
+    let of_limit = kept().filter(|(reading, _)| sets_limit(reading)).min_by(cheapest);
+    let Some((cheapest, least)) = of_limit.or_else(|| kept().min_by(cheapest)) else {
         return vec![];
     };
+    let cheapest = label(cheapest);
     let items = |label: &Label, cost: &Cost| items((heard, moment), label, cost);
     let against_cheapest = items(&cheapest, least);
     let reason = |((reading, cost), TooCostly { more }): &'d ((T, Cost), TooCostly)| {
@@ -640,7 +649,12 @@ mod tests {
         assert!((margin() - 9.348).abs() < 0.001);
         let kept = |costs: Vec<Cost>| {
             let places = (0..costs.len()).collect();
-            by_cost(places, costs).kept.into_items().into_iter().map(|((place, _), _)| place).collect()
+            by_cost(places, costs, |_| true)
+                .kept
+                .into_items()
+                .into_iter()
+                .map(|((place, _), _)| place)
+                .collect()
         };
         let readings: Vec<usize> =
             kept(vec![cost(3, 3, 0.0, 2), cost(5, 4, 0.0, 2), cost(5, 5, 0.0, 2), cost(3, 3, 9.4, 2)]);
@@ -649,8 +663,21 @@ mod tests {
     }
 
     #[test]
+    fn a_reading_that_sets_no_limit_leaves_no_other_out() {
+        let kept = |sets_limit: fn(&&str) -> bool| {
+            by_cost(vec!["cheap", "dear"], vec![cost(0, 0, 0.0, 0), cost(9, 9, 30.0, 5)], sets_limit)
+                .kept
+                .len()
+        };
+        assert_eq!(kept(|_| true), 1);
+        assert_eq!(kept(|reading| *reading == "dear"), 2);
+        assert_eq!(kept(|_| false), 1, "unless none does");
+    }
+
+    #[test]
     fn a_reading_left_out_for_its_cost_is_kept_with_that_rule_switched_off() {
-        let decide = || by_cost(vec!["cheap", "dear"], vec![cost(0, 0, 0.0, 0), cost(9, 9, 30.0, 5)]);
+        let decide =
+            || by_cost(vec!["cheap", "dear"], vec![cost(0, 0, 0.0, 0), cost(9, 9, 30.0, 5)], |_| true);
         assert_eq!(decide().left_out.len(), 1);
         assert_eq!(switch::without(TOO_COSTLY.id, decide).kept.len(), 2);
     }

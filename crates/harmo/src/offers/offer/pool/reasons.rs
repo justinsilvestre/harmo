@@ -6,6 +6,7 @@ use crate::offers::offer::pool::futures::Tonics;
 use crate::rules::chord::condition::stray::{Stray, Why};
 use crate::rules::chord::let_go::LetGo;
 use crate::rules::grounds::HeardNotes;
+use crate::theory::chord::Chord;
 
 /// The first and last slice of a chord, as one history hears it along one way the music goes on.
 pub type ChordSpan = (usize, usize);
@@ -60,6 +61,11 @@ impl Offered {
     pub fn is_borne_out(&self) -> bool {
         matches!(self, Offered::BorneOut { .. })
     }
+
+    /// Reports whether the notes bear out `chord`, a dominant seventh, only without its third.
+    pub fn lacks_third(&self, chord: Chord) -> bool {
+        matches!(self, Offered::BorneOut { notes, .. } if notes.lack_third(chord))
+    }
 }
 
 impl LeftOut {
@@ -83,7 +89,10 @@ impl Reason for Offered {
             Offered::BorneOut { bass: BassHeard::AtMoment, .. } => "pool.borne_out",
             Offered::BorneOut { bass: BassHeard::LedChord, .. } => "pool.borne_out.led_by_bass",
             Offered::BorneOut { bass: BassHeard::Leading, .. } => "pool.borne_out.over_leading_bass",
+            Offered::BorneOut { bass: BassHeard::UnderFigure, .. } => "pool.borne_out.under_a_figure",
             Offered::BorneOut { bass: BassHeard::ToCome, .. } => "pool.borne_out.root_to_come",
+            Offered::BorneOut { bass: BassHeard::Entering, .. } => "pool.borne_out.entering_bass",
+            Offered::BorneOut { bass: BassHeard::Suspended, .. } => "pool.borne_out.suspended_bass",
             Offered::BorneOut { bass: BassHeard::UnderLine, .. } => "pool.borne_out.under_a_line",
             Offered::BorneOut { bass: BassHeard::TonicPedal, .. } => "pool.borne_out.tonic_pedal",
             Offered::LeftOpen(_) => "pool.left_open",
