@@ -1670,13 +1670,22 @@ impl Moment {
     /// found once for those who ask for it together.
     pub fn of(heard: &Heard, config: &OfferConfig) -> Arc<Moment> {
         let find = || {
+            if config.keeps_keys {
+                let unkept = Moment::of(heard, &config.unkept());
+                return match kept_key(heard, config) {
+                    None => unkept,
+                    kept => {
+                        let keys = KeyFits { kept, ..unkept.keys.clone() };
+                        Arc::new(Moment { keys, ..(*unkept).clone() })
+                    }
+                };
+            }
             let alone = Moment::alone(heard);
             let leading = leading(heard, &alone.keys, config);
-            let kept = if config.keeps_keys { kept_key(heard, config) } else { None };
-            match leading.is_empty() && kept.is_none() {
+            match leading.is_empty() {
                 true => alone,
                 false => {
-                    let keys = KeyFits { leading, kept, ..alone.keys.clone() };
+                    let keys = KeyFits { leading, ..alone.keys.clone() };
                     Arc::new(Moment { keys, ..(*alone).clone() })
                 }
             }
@@ -2650,7 +2659,7 @@ pub fn tied_groups(heard: &Heard, ordered: &[Label], config: &OfferConfig) -> Ve
     if ordered.len() < 2 {
         return vec![0; ordered.len()];
     }
-    let listed = heard.shared_pools().listings.get(heard, config).flatten();
+    let listed = heard.shared_pools().listings.get(heard, config.offers()).flatten();
     if let Some(listing) = listed.filter(|listing| listing.labels().eq(ordered.iter().copied())) {
         return listing.ranks().to_vec();
     }

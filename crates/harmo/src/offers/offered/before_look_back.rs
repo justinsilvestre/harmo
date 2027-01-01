@@ -67,7 +67,7 @@ fn look_backs(heard: &Heard, config: &OfferConfig) -> Arc<LookBacks> {
         let groups = (0..slices.len()).map(|at| is_judged(at) && begins_group(slices, at)).collect();
         Arc::new(LookBacks::new(SegmentsHeard::shared(heard), basses, (groups, heard.is_over())))
     };
-    heard.shared_pools().look_backs.get_or_build((heard.music(), config.offers()), find)
+    heard.shared_pools().look_backs.get_or_build((heard.music(), config.readings()), find)
 }
 
 /// The readings `labels` of the moment heard, which are those that `affordable_labels` gives it from `pool`, as they are ranked
@@ -81,14 +81,14 @@ pub fn ranked_of(
 ) -> Option<Arc<Ranked>> {
     let rank = || (!labels.is_empty()).then(|| Arc::new(Ranked::of(&Moment::alone(heard), labels)));
     match pool.has_futures() {
-        true => heard.shared_pools().ranked.get_or_find(heard, config, rank),
+        true => heard.shared_pools().ranked.get_or_find(heard, config.readings(), rank),
         false => rank(),
     }
 }
 
 /// The readings of the moment heard, as they are ranked before the listener goes back, if any are offered.
 fn ranked(heard: &Heard, config: &OfferConfig) -> Option<Arc<Ranked>> {
-    if let Some(kept) = heard.shared_pools().ranked.get(heard, config) {
+    if let Some(kept) = heard.shared_pools().ranked.get(heard, config.readings()) {
         return kept;
     }
     let pool = OfferPool::for_offers_once(heard, config)?;
