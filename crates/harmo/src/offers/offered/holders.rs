@@ -81,6 +81,14 @@ impl Listing {
     pub fn ranked_first(&self) -> impl Iterator<Item = Label> + '_ {
         self.labels().zip(&self.ranks).filter(|&(_, &rank)| rank == 0).map(|(label, _)| label)
     }
+
+    /// The readings that rank first once those are left aside that only the music around lets in (`Given::is_from_around`). They name
+    /// another bass or a chord that goes on beside the chord heard at the moment, from which the listener hears the keys come and go.
+    pub fn first_in_itself(&self) -> impl Iterator<Item = Label> + '_ {
+        let others = || self.given.iter().zip(&self.ranks).filter(|(given, _)| !given.is_from_around());
+        let first = others().map(|(_, rank)| *rank).min();
+        others().filter(move |&(_, &rank)| Some(rank) == first).map(|(given, _)| given.label())
+    }
 }
 
 /// Returns the readings offered of the slice heard now, found once for the analysis, or `None` if no state is held. They are

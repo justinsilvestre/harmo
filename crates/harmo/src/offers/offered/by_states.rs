@@ -47,8 +47,19 @@ impl Given {
 
     /// Whether only the music around the moment shows the bass over which its chord is named (`offers::order::real_bass`).
     pub fn is_over_bass_around(&self) -> bool {
-        let is_shown = |question: &Question| matches!(question, Question::RealBass(_));
-        self.from.iter().all(|(_, why)| matches!(why, LetIn::Answer { question, .. } if is_shown(question)))
+        self.comes_only_from(|question| matches!(question, Question::RealBass(_)))
+    }
+
+    /// Whether only the music around the moment lets it in, over a real bass or as a chord that goes on, or the root of a triad that stands
+    /// for it (`offers::order::{real_bass, goes_on, bare_root}`).
+    pub fn is_from_around(&self) -> bool {
+        self.comes_only_from(|question| {
+            matches!(question, Question::RealBass(_) | Question::GoesOn(_) | Question::BareRoot)
+        })
+    }
+
+    fn comes_only_from(&self, is_it: impl Fn(&Question) -> bool) -> bool {
+        self.from.iter().all(|(_, why)| matches!(why, LetIn::Answer { question, .. } if is_it(question)))
     }
 
     pub fn label(&self) -> Label {
