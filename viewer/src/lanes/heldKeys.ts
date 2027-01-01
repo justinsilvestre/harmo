@@ -8,7 +8,7 @@ export interface KeyStretch {
   end: number;
   /** The committed key: the key the listener holds. */
   key: string;
-  /** The key of the strongest reading at the time, which is another key while it does not lead clearly. */
+  /** The key of the first reading held at the time, which may differ from the committed key. */
   leading: string;
   /** The first slice of the stretch. */
   slice: number;

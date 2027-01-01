@@ -24,18 +24,18 @@ function readingStatus(others: ReturnType<typeof offer>[]): string {
 }
 
 const READING_CASES: [string, string][] = [
-  ["settled", "Settled: no other Roman-numeral reading comes close."],
+  ["settled", "Settled: no other Roman-numeral reading is offered."],
   [
     "open between two readings",
-    "Open to interpretation: the Roman-numeral readings V7/IV in G and V7 in C are close.",
+    "Open to interpretation between the Roman-numeral readings V7/IV in G and V7 in C.",
   ],
   [
     "open between three readings",
-    "Open to interpretation: the Roman-numeral readings V7/IV in G, V7 in C and I in F are close.",
+    "Open to interpretation between the Roman-numeral readings V7/IV in G, V7 in C and I in F.",
   ],
   [
-    "open with no close reading listed",
-    "Open to interpretation: another Roman-numeral reading comes close.",
+    "open with no other reading listed",
+    "Open to interpretation: another Roman-numeral reading is offered.",
   ],
 ];
 
@@ -96,12 +96,12 @@ test.each(CADENCE_CASES)("the status of a cadence open to a %s is well formed", 
 
 test("a settled cadence says so", () => {
   expect(cadenceStatusSentence(cadence(4, 2))).toBe(
-    "Settled: no other reading of this cadence comes close.",
+    "Settled: no other reading of this cadence is offered.",
   );
 });
 
 test("a phrase ending open to interpretation says so", () => {
   expect(phraseStatusSentence(phraseEnding(8, { status: "Interpretive" }))).toBe(
-    "Open to interpretation: another reading of where the phrase ends is nearly as good.",
+    "Open to interpretation: the phrase may end elsewhere.",
   );
 });

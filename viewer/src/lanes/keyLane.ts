@@ -27,12 +27,12 @@ import { pivotBoxes } from "./pivotBoxes";
 /**
  * Builds the key lane: a band per stretch in one key, inside the bands the tonicizations,
  * which turn toward another key without leaving the key around them, in a third row the rival key
- * wherever another key is close, in a fourth row the pivot chords of the key changes, then every other key
+ * wherever another key is also heard, in a fourth row the pivot chords of the key changes, then every other key
  * in which a Roman numeral shown is written, and below them the key changes
  * and tonicizations that the readings offered hear and the reading shown does not.
  * For the reading ranked first at the end the bands are its keys.
- * For the listener at a moment the bands are the committed key, which changes only when another key
- * leads it clearly, and the rival is the key that leads at the time or the one that keeps the key open.
+ * For the listener at a moment the bands are the committed key, which changes only when no reading
+ * held is in it any longer, and the rival is the key of the first reading held or the one that keeps the key open.
  * The other keys come from the stacks of Roman numerals that the page shows from the same point of view,
  * so that every key a Roman numeral is written in is shown as possible over its chord.
  */
@@ -116,7 +116,7 @@ function committedBand(band: KeyBand): LaneBox {
   };
 }
 
-/** Builds a box wherever another key led at the time without leading clearly, so that the listener kept the band's key. */
+/** Builds a box wherever the first reading held was in another key, and the listener kept the band's key. */
 function leadingKeyBoxes(bands: KeyBand[]): LaneBox[] {
   return bands.flatMap((band) =>
     band.stretches

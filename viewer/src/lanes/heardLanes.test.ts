@@ -16,7 +16,7 @@ test("the first row shows the reading as heard up to the playhead", () => {
 
 test("a segment that later music revises says only how the listener hears it at the playhead", () => {
   expect(at(rowsOf(51, "numerals")[0]!, 39)?.hint).toBe(
-    "V7 in C, m. 14 (open to interpretation: these readings are close)",
+    "V7 in C, m. 14 (open to interpretation: other readings are offered here)",
   );
 });
 
@@ -139,7 +139,7 @@ test("the final view marks a chord that the listener heard otherwise at the time
 
 test("the final view says how a revised chord was heard at the time", () => {
   expect(at(finalNumerals, 39)?.hint).toBe(
-    "V7/IV in G, m. 14. Ranked first at the time: V7 in C. Open to interpretation: these readings are close.",
+    "V7/IV in G, m. 14. Ranked first at the time: V7 in C. Open to interpretation: other readings are offered here.",
   );
 });
 

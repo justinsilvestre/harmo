@@ -25,7 +25,7 @@ export function heldKeyInspector(context: InspectorContext, slice: number): Node
     el("h2", "", keyWords(band.key)),
     el("p", "insp-place", `The key the listener holds ${lasted}`),
     el("p", "insp-status", arrivalSentence(band, bands[index - 1])),
-    section("Where another key is ahead", leadingRows(band, placeAt)),
+    section("Where another key is also heard", leadingRows(band, placeAt)),
     section("What the key shown here is", [el("p", "", COMMITTED_KEY_MEANING)]),
   ];
 }
@@ -34,10 +34,10 @@ export function heldKeyInspector(context: InspectorContext, slice: number): Node
 function arrivalSentence(band: KeyBand, before: KeyBand | undefined): string {
   const key = keyWords(band.key);
   if (!before) return `${key} is the first key the listener hears, and the listener keeps it.`;
-  return `The listener was in ${keyWords(before.key)} before. ${key} took over here, once it was clearly ahead.`;
+  return `The listener was in ${keyWords(before.key)} before. ${key} took over here, once no reading held was in ${keyWords(before.key)} any longer.`;
 }
 
-/** Lists the stretches of a band in which another key led without leading clearly. */
+/** Lists the stretches of a band in which another key was heard without taking over. */
 function leadingRows(band: KeyBand, placeAt: (time: number) => string): HTMLElement[] {
   const rows = band.stretches
     .filter((stretch) => stretch.leading !== stretch.key)
@@ -49,5 +49,5 @@ function leadingRows(band: KeyBand, placeAt: (time: number) => string): HTMLElem
       ),
     );
   if (rows.length > 0) return rows;
-  return [el("p", "insp-note", `No other key is ahead of ${keyWords(band.key)} in this stretch.`)];
+  return [el("p", "insp-note", `No other key is marked in this stretch.`)];
 }

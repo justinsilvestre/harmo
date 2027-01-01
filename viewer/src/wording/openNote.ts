@@ -7,13 +7,13 @@ export type Joined = "readings" | "chords";
  */
 export function withOpenNote(hint: string, joined: Joined): string {
   return hint.endsWith(".")
-    ? `${hint} Open to interpretation: these ${joined} are close.`
-    : `${hint} (open to interpretation: these ${joined} are close)`;
+    ? `${hint} Open to interpretation: other ${joined} are offered here.`
+    : `${hint} (open to interpretation: other ${joined} are offered here)`;
 }
 
 /** Takes the note that a label is open to interpretation off a hover text. */
 export function withoutOpenNote(hint: string, joined: Joined): string {
   return hint
-    .replace(` Open to interpretation: these ${joined} are close.`, "")
-    .replace(` (open to interpretation: these ${joined} are close)`, "");
+    .replace(` Open to interpretation: other ${joined} are offered here.`, "")
+    .replace(` (open to interpretation: other ${joined} are offered here)`, "");
 }

@@ -73,12 +73,12 @@ export function heldBeatInspector(context: InspectorContext, start: number, inde
 function statusSentence({ segment, place }: HeldChord): string {
   const held = "This is how the listener hears the chord at this point.";
   if (!place) return held;
-  const close = offersBeside(place.offered, segment.reading).filter(({ offer }) =>
+  const others = offersBeside(place.offered, segment.reading).filter(({ offer }) =>
     keepsOpen(offer),
   );
-  if (close.length === 0) return `${held} No other Roman-numeral reading comes close.`;
-  const names = [segment.reading, ...close.map(({ offer }) => offer.reading)].map(readingInKey);
-  return `${held} Open to interpretation: the Roman-numeral readings ${listWords(names)} are close.`;
+  if (others.length === 0) return `${held} No other Roman-numeral reading is offered.`;
+  const names = [segment.reading, ...others.map(({ offer }) => offer.reading)].map(readingInKey);
+  return `${held} Open to interpretation between the Roman-numeral readings ${listWords(names)}.`;
 }
 
 function otherSentence(held: Reading): string {
