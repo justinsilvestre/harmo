@@ -35,5 +35,5 @@ test("a rival key over a short stretch is named by its letter", () => {
 });
 
 test("the hover text of an open key names both keys and no mark", () => {
-  expect(keyOpenHint("G", "D")).toBe("The key is open here: G major or D major");
+  expect(keyOpenHint("G", "D")).toBe("Readings in G major and in D major are offered here");
 });

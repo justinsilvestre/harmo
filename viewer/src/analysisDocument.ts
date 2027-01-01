@@ -538,8 +538,8 @@ export interface KeyRival {
   key: string;
   reading: Reading;
   rivalry: "scope" | "common_chord" | "same_chord" | "different_chord";
-  parted: number;
-  parted_measure: string;
+  parted: number | null;
+  parted_measure: string | null;
 }
 
 export interface KeyStatus {

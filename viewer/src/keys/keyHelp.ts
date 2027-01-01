@@ -23,7 +23,7 @@ const PLAYHEAD: KeyHelpGroup = {
       keys: ["T", "t"],
       does: "To the tonicization before or after: a brief turn toward another key",
     },
-    { keys: ["O", "o"], does: "To the place open to interpretation before or after" },
+    { keys: ["O", "o"], does: "To the place before or after where other readings are offered" },
     { keys: ["Home", "End"], does: "To the start or the end of the piece" },
     { keys: ["Space"], does: "Play or pause, at the score's tempo" },
     { keys: ["m"], does: "Turn the sound of playing off or on" },

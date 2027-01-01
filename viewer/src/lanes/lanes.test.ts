@@ -79,7 +79,7 @@ test("every reading offered and held now is as strong as the one ranked first", 
 
 test("the hover text of an offered reading says that other readings are offered", () => {
   expect(numeralsOf(document, undefined).rows[2]?.[0]?.hint).toBe(
-    "I in G (open to interpretation: other readings are offered here)",
+    "I in G (other readings are offered here)",
   );
 });
 

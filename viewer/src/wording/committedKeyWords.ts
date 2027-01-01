@@ -32,9 +32,9 @@ export function leadingKeyHint(committed: string, leading: string): string {
   return `The listener also hears ${keyWords(leading)} here, but some reading held is still in ${keyWords(committed)}, so the listener stays in it.`;
 }
 
-/** Says what the box of a rival key shows where the key is open, for its hint. */
+/** Says what the box of a rival key shows where two keys are offered, for its hint. */
 export function keyOpenHint(shown: string, rival: string): string {
-  return `The key is open here: ${keyWords(shown)} or ${keyWords(rival)}`;
+  return `Readings in ${keyWords(shown)} and in ${keyWords(rival)} are offered here`;
 }
 
 /** Says where another key was heard without taking over from a committed key. */

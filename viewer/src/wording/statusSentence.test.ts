@@ -24,19 +24,13 @@ function readingStatus(others: ReturnType<typeof offer>[]): string {
 }
 
 const READING_CASES: [string, string][] = [
-  ["settled", "Settled: no other Roman-numeral reading is offered."],
-  [
-    "open between two readings",
-    "Open to interpretation between the Roman-numeral readings V7/IV in G and V7 in C.",
-  ],
+  ["settled", "No other Roman-numeral reading is offered."],
+  ["open between two readings", "Here harmo also offers this Roman-numeral reading: V7 in C."],
   [
     "open between three readings",
-    "Open to interpretation between the Roman-numeral readings V7/IV in G, V7 in C and I in F.",
+    "Here harmo also offers these Roman-numeral readings: V7 in C and I in F.",
   ],
-  [
-    "open with no other reading listed",
-    "Open to interpretation: another Roman-numeral reading is offered.",
-  ],
+  ["open with no other reading listed", "No other Roman-numeral reading is offered."],
 ];
 
 function readingCase(name: string): string {
@@ -65,19 +59,13 @@ test("another reading names the main line's", () => {
 });
 
 const CADENCE_CASES: [string | null, string][] = [
-  [
-    "PAC",
-    "Open to interpretation: this arrival could also be heard as a perfect authentic cadence in C.",
-  ],
-  [
-    "IAC",
-    "Open to interpretation: this arrival could also be heard as an imperfect authentic cadence in C.",
-  ],
-  ["HC", "Open to interpretation: this arrival could also be heard as a half cadence in C."],
-  ["DC", "Open to interpretation: this arrival could also be heard as a deceptive cadence in C."],
-  ["EC", "Open to interpretation: this arrival could also be heard as an evaded cadence in C."],
-  ["PC", "Open to interpretation: this arrival could also be heard as a plagal cadence in C."],
-  [null, "Open to interpretation: this arrival could also be heard as no cadence at all."],
+  ["PAC", "At this arrival harmo also offers a perfect authentic cadence in C."],
+  ["IAC", "At this arrival harmo also offers an imperfect authentic cadence in C."],
+  ["HC", "At this arrival harmo also offers a half cadence in C."],
+  ["DC", "At this arrival harmo also offers a deceptive cadence in C."],
+  ["EC", "At this arrival harmo also offers an evaded cadence in C."],
+  ["PC", "At this arrival harmo also offers a plagal cadence in C."],
+  [null, "At this arrival harmo also offers hearing no cadence."],
 ];
 
 function openCadence(kind: string | null): Cadence {
@@ -95,13 +83,11 @@ test.each(CADENCE_CASES)("the status of a cadence open to a %s is well formed", 
 });
 
 test("a settled cadence says so", () => {
-  expect(cadenceStatusSentence(cadence(4, 2))).toBe(
-    "Settled: no other reading of this cadence is offered.",
-  );
+  expect(cadenceStatusSentence(cadence(4, 2))).toBe("No other reading of this cadence is offered.");
 });
 
 test("a phrase ending open to interpretation says so", () => {
   expect(phraseStatusSentence(phraseEnding(8, { status: "Interpretive" }))).toBe(
-    "Open to interpretation: the phrase may end elsewhere.",
+    "Another placement of this phrase ending is offered.",
   );
 });

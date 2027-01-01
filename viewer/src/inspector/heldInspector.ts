@@ -4,8 +4,8 @@ import type { Heard } from "../lanes/heard";
 import { keepsOpen, offersBeside } from "../lanes/numeralStack";
 import { type OfferedPlace, offeredBy, segmentAt } from "../listening/listening";
 import { detailSentence } from "../wording/detailWords";
-import { listWords } from "../wording/grammar";
 import { isSameReading, readingInKey } from "../wording/readingWords";
+import { namedReadings } from "../wording/statusSentence";
 import { beatFigureSections } from "./beatFigureInspector";
 import type { InspectorContext } from "./inspectorContext";
 import { keySection } from "./numeralInspector";
@@ -77,8 +77,7 @@ function statusSentence({ segment, place }: HeldChord): string {
     keepsOpen(offer),
   );
   if (others.length === 0) return `${held} No other Roman-numeral reading is offered.`;
-  const names = [segment.reading, ...others.map(({ offer }) => offer.reading)].map(readingInKey);
-  return `${held} Open to interpretation between the Roman-numeral readings ${listWords(names)}.`;
+  return `${held} Here harmo also offers ${namedReadings(others.map(({ offer }) => offer.reading))}.`;
 }
 
 function otherSentence(held: Reading): string {

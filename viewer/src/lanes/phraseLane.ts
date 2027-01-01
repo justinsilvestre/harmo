@@ -110,7 +110,7 @@ function phraseBox(
 ): LaneBox {
   const uncertain = ending.status === "Interpretive";
   const favour = phraseFavourWords(ending);
-  const status = uncertain ? " It is open to interpretation." : "";
+  const status = uncertain ? " Other readings of it are offered." : "";
   const later = foundLater ? " It was not heard as a phrase ending at the time, only later." : "";
   return {
     start,
