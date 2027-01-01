@@ -457,10 +457,10 @@ fn yardsticks(pool: &OfferPool, chosen: &[Given]) -> Vec<Label> {
     let mut labels: Vec<Label> = Vec::new();
     for ((_, label), why) in pool.left_out() {
         if matches!(why, LeftOut::LetGo(_))
-            && !labels.contains(label)
-            && !chosen.iter().any(|given| given.label() == *label)
+            && !labels.contains(&label)
+            && !chosen.iter().any(|given| given.label() == label)
         {
-            labels.push(*label);
+            labels.push(label);
         }
     }
     labels

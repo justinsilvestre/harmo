@@ -41,7 +41,7 @@ pub struct Judged {
     cases: Rc<Cases>,
 }
 
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, PartialEq, Eq)]
 pub struct Span {
     pub start: usize,
     /// The latest slice at which a history that came to the state began the chord (`Futures::starts`).
@@ -101,6 +101,9 @@ pub fn judge(heard: &Heard, mut entries: Vec<Reading>) -> Vec<Judged> {
     let notes = MomentNotes::of(heard);
     write_without_inversion_over_pedals(heard, &mut entries);
     let mut cases = Cases::default();
+    cases.of_spans.reserve(entries.iter().map(|entry| entry.spans.len()).sum());
+    cases.places.reserve(entries.len());
+    cases.stretches.reserve(entries.len());
     entries.iter().for_each(|entry| cases.add(heard, entry));
     let mut let_go = let_go(heard, &cases);
     let triads = triads_gone_on_as(heard, &entries, (&cases, &let_go));
@@ -199,6 +202,8 @@ struct Cases {
     stretch_of: Vec<u32>,
     /// The place in `each` of the case of each span of each reading, the spans of one reading after those of the one before.
     of_spans: Vec<u32>,
+    /// The place in `of_spans` of the first span of the reading added last.
+    last_added: usize,
     /// What became of each, once judged.
     outcomes: Vec<Outcome>,
 }
@@ -206,7 +211,9 @@ struct Cases {
 impl Cases {
     /// Adds the cases of a reading's spans.
     fn add(&mut self, heard: &Heard, reading: &Reading) {
-        for span in &reading.spans {
+        let first = self.of_spans.len();
+        let before = std::mem::replace(&mut self.last_added, first);
+        for (at, span) in reading.spans.iter().enumerate() {
             let case = Case {
                 label: reading.label,
                 start: span.start,
@@ -216,6 +223,12 @@ impl Cases {
                 over_pedal: reading.over_pedal,
                 goes_on_from: reading.goes_on_from,
             };
+            // Most readings share their cases with the one before, in the same order.
+            let same = self.of_spans[..first].get(before + at).copied();
+            if let Some(same) = same.filter(|&same| self.each[same as usize] == case) {
+                self.of_spans.push(same);
+                continue;
+            }
             let place = *self.places.entry(case).or_insert_with(|| {
                 let next = self.stretches.len() as u32;
                 let stretch = self.stretches.entry((case.start, case.end, case.label));

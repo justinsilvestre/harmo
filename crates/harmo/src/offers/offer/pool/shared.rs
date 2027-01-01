@@ -6,7 +6,8 @@
 //! thousands of hypotheses for every slice and every lag at once.
 
 use super::futures::Links;
-use super::{Futures, OfferPool};
+use super::reach::Reach;
+use super::{Futures, OfferPool, ToldForGood};
 use crate::engine::fast_hash::FastHashMap;
 use crate::engine::model::KeyHypothesisId;
 use crate::heard::Heard;
@@ -16,7 +17,7 @@ use crate::offers::offered::from_home::HomesHeard;
 use crate::offers::offered::holders::{Listing, ToList};
 use crate::offers::order::look_back::{LookBacks, Ranked};
 use crate::offers::order::roots_held::RootsHeld;
-use crate::offers::order::{Moment, SegmentsHeard};
+use crate::offers::order::{Closes, Moment, SegmentsHeard};
 use crate::offers::told::{ChordOpenings, LikeliestHistories, Opened};
 use std::collections::VecDeque;
 use std::hash::Hash;
@@ -94,13 +95,18 @@ impl<K: PartialEq, T: Clone, const N: usize> ReadLast<K, T, N> {
             return found;
         }
         let built = build();
+        self.keep(key, built.clone());
+        built
+    }
+
+    /// Keeps what was built under `key` in place of what was read longest ago.
+    pub fn keep(&self, key: K, built: T) {
         let mut kept = self.lock();
         kept.retain(|(other, _)| *other != key);
         while kept.len() >= N {
             kept.pop_front();
         }
-        kept.push_back((key, built.clone()));
-        built
+        kept.push_back((key, built));
     }
 
     /// Returns what is kept under `key`, if anything is.
@@ -110,7 +116,7 @@ impl<K: PartialEq, T: Clone, const N: usize> ReadLast<K, T, N> {
 
     /// Returns what is kept under `key`, and keeps it as if just built: the moments of a bar all read the pool of its strong beat.
     /// The lock is held throughout, so that no other thread fills its place meanwhile and more than `N` are kept.
-    fn read_again(&self, key: &K) -> Option<T> {
+    pub fn read_again(&self, key: &K) -> Option<T> {
         let mut kept = self.lock();
         let at = kept.iter().position(|(other, _)| other == key)?;
         let read = kept.remove(at)?;
@@ -160,6 +166,12 @@ impl<By: Eq + Hash, T: Clone> FoundOnce<By, T> {
 #[derive(Default)]
 pub struct SharedPools {
     pub(super) pools: ReadLast<PoolKey, Option<Arc<OfferPool>>>,
+    /// What the notes tell for good of the readings of each moment, as last judged, by the slices read (by address) and the moment.
+    pub(super) told_for_good: ReadLast<(usize, usize), Arc<ToldForGood>, 128>,
+    /// How much music must have been heard for that.
+    reach: OnceLock<Reach>,
+    /// The closes heard up to a moment, by the slices read (by address) and the moment.
+    pub closes: ReadLast<(usize, usize), Arc<Closes>, 128>,
     /// What the readings of a moment are compared on, by `Heard::identity`.
     pub moments: ReadLast<At, Arc<Moment>, 32>,
     /// The same once the listener has gone back from the cadences heard (`Moment::of`).
@@ -215,6 +227,11 @@ impl SharedPools {
     /// The roots that the chords offered at each slice of the analysis that `heard` hears may have.
     pub fn roots_held(&self, heard: &Heard) -> Arc<[RootsHeld]> {
         Arc::clone(self.roots_held.get_or_init(|| RootsHeld::at_each_slice(heard).into()))
+    }
+
+    /// How much music must be heard to tell how the notes at each slice of the analysis that `heard` hears go on.
+    pub(super) fn reach(&self, heard: &Heard) -> &Reach {
+        self.reach.get_or_init(|| Reach::of(heard.to_the_end().slices()))
     }
 
     /// The links between the hypotheses of the analysis that `heard` hears.
