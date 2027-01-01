@@ -280,7 +280,7 @@ impl MomentNotes {
 
     /// Returns the members that identify a chord where they sound in the moment's slice, its beat, the last slice before a rest,
     /// or the span of the chord, the first of these that has them all, or else the first that lacks only the third of a dominant
-    /// seventh; or those silent in the last of them.
+    /// seventh, or the third or fifth of a diminished seventh; or those silent in the last of them.
     fn members_near(
         &self,
         heard: &Heard,
@@ -296,8 +296,8 @@ impl MomentNotes {
         if let Some((span, _)) = whole {
             return identifying_members(slices, span, chord);
         }
-        let may_lack_third = chord.quality == Quality::DominantSeventh;
-        let without_third =
+        let may_lack_one = matches!(chord.quality, Quality::DominantSeventh | Quality::DiminishedSeventh);
+        let without_one =
             || spans.clone().find_map(|(span, _)| identifying_members(slices, span, chord).ok());
         let silent = || {
             let classes = spans.clone().last().map_or(0, |(_, classes)| classes);
@@ -309,7 +309,7 @@ impl MomentNotes {
                 .for_each(|(place, member)| *place = Some(member).filter(is_silent));
             Silent(silent)
         };
-        may_lack_third.then(without_third).flatten().ok_or_else(silent)
+        may_lack_one.then(without_one).flatten().ok_or_else(silent)
     }
 
     /// The pitch classes sounding from the first slice of a span to its last.
@@ -532,6 +532,9 @@ pub fn identifying_members_among(
     let (first, last) = over;
     members_among(slices, over, chord, &counts).or_else(|(found, silent)| {
         let is_heard = |member| silent.iter().all(|other| other != member);
+        if is_heard_incomplete(chord, is_heard) {
+            return Ok(found);
+        }
         let fifth = chord.members().nth(2).filter(|_| is_heard_without_third(chord, is_heard));
         let is_fifth = |note: &SliceNote| {
             counts(note) && fifth.is_some_and(|fifth| pitch_class(note.tpc) == pitch_class(fifth))
@@ -572,6 +575,14 @@ pub fn is_heard_without_third(chord: Chord, is_heard: impl Fn(Tpc) -> bool) -> b
     let is_third = |member: Tpc| chord.members().nth(1) == Some(member);
     chord.quality == Quality::DominantSeventh
         && identifying(chord).all(|member| is_third(member) || is_heard(member))
+}
+
+/// Reports whether a diminished seventh chord is heard though its third or its fifth is silent, where `is_heard` says which of its
+/// members sound: an incomplete seventh chord "must contain at least the root and the 7th" (Kostka, Payne and Almén 2023, p. 237), and
+/// the third or the fifth sounds with them.
+pub fn is_heard_incomplete(chord: Chord, is_heard: impl Fn(Tpc) -> bool) -> bool {
+    let heard: Vec<bool> = chord.members().map(is_heard).collect();
+    chord.quality == Quality::DiminishedSeventh && heard[0] && heard[3] && (heard[1] || heard[2])
 }
 
 /// Returns a note for each member of a chord that sounds from the first to the last slice given.
@@ -741,6 +752,20 @@ mod tests {
         assert_eq!(lacks_third(Quality::DominantSeventh), Some(true));
         assert_eq!(lacks_third(Quality::MinorSeventh), None);
         assert!(identifying_members(&slices[..1], (0, 0), chord("G", Quality::DominantSeventh)).is_err());
+    }
+
+    /// In m. 56 of the first movement of Mozart's K. 457, A, G♭ and E♭ sound without the C of the diminished seventh chord.
+    #[test]
+    fn a_diminished_seventh_may_lack_its_third_or_its_fifth() {
+        let is_found = |notes: &[(&str, i32)], quality| {
+            identifying_members(&[slice_of(0.0, notes)], (0, 0), chord("A", quality)).is_ok()
+        };
+        let (root, third, fifth, seventh) = (("A", 45), ("C", 60), ("Eb", 63), ("Gb", 66));
+        assert!(is_found(&[root, fifth, seventh], Quality::DiminishedSeventh));
+        assert!(is_found(&[root, third, seventh], Quality::DiminishedSeventh));
+        assert!(!is_found(&[root, seventh], Quality::DiminishedSeventh));
+        assert!(!is_found(&[third, fifth, seventh], Quality::DiminishedSeventh));
+        assert!(!is_found(&[root, fifth, seventh], Quality::HalfDiminishedSeventh));
     }
 
     /// The seventh chord on the fourth degree of E minor has the notes of a dominant seventh, but is no dominant there.

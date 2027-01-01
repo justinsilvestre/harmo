@@ -6,7 +6,9 @@
 
 use super::chord_bass::{Basses, FIFTH, Lowest, is_member, is_unstable_over, leaves, lowest};
 use crate::offers::beat::{BEAT_LEVEL, unit};
-use crate::offers::evidence::notes::{BassHeard, NotesFound, identifying, is_heard_without_third};
+use crate::offers::evidence::notes::{
+    BassHeard, NotesFound, identifying, is_heard_incomplete, is_heard_without_third,
+};
 use crate::offers::order::six_fours::{is_cadential_on, states_dominant_on};
 use crate::pitch::{Tpc, pitch_class};
 use crate::rules::chord::condition::stray::every_note_resolves;
@@ -276,7 +278,9 @@ fn stated_by(
                 found.extend(HeardNote::find(slices, at, is_it));
             }
         }
-        if identifying(chord).all(|member| is_found(&found, member)) {
+        if identifying(chord).all(|member| is_found(&found, member))
+            || is_heard_incomplete(chord, |member| is_found(&found, member))
+        {
             return Some(HeardNotes::found(found.into_iter()));
         }
         if is_heard_without_third(chord, |member| is_found(&found, member)) {
