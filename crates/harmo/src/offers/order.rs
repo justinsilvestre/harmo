@@ -2603,12 +2603,21 @@ struct PrimaryBass {
     basses: u16,
     /// The pitch classes sounding as this note is struck, as a bit set.
     with: u16,
+    /// Where it begins a quick figure, every pitch class lowest from it to the moment's beat, as a bit set (`far_basses`).
+    figure: Option<u16>,
+    /// Whether the moment's lowest note lies a fifth or more above it.
+    is_far: bool,
 }
 
 impl PrimaryBass {
     /// Whether the chord takes in this note and every bass that follows it.
     fn is_of(&self, chord: Chord) -> bool {
         self.basses & !members_of(chord) == 0
+    }
+
+    /// Whether it begins a quick figure of which the chord takes in every lowest note.
+    fn begins_figure_of(&self, chord: Chord) -> bool {
+        self.figure.is_some_and(|basses| basses & !members_of(chord) == 0)
     }
 
     /// Whether another chord is stated with this note: the notes struck with it make up a triad that this chord doesn't take in.
@@ -2623,16 +2632,40 @@ impl PrimaryBass {
 /// triad" (p. 134). So the note comes earlier in the bar, on a stronger beat, and lies lower.
 fn primary_basses(slices: &[Slice], beat: Unit, lowest: &SliceNote) -> Vec<PrimaryBass> {
     let stronger = basses_before(slices, beat, lowest);
-    stronger.filter(|(slice, _)| !slice.is_single_line()).map(|(_, primary)| primary).collect()
+    stronger.filter(|&(at, _)| !slices[at].is_single_line()).map(|(_, primary)| primary).collect()
 }
 
 /// The bass notes of stronger beats of the bar so far from which `lowest`, the lowest note at the onset of `beat`, lies a fifth or more
 /// up. A leap so large sets off "in a different register" (Aldwell, Schachter and Cadwallader 2019, p. 75): the note belongs to the
 /// voices above, and the bass goes on beneath it.
+///
+/// Nearer notes belong to the voices above too, where the bass note is struck and left within its beat for a higher note, `lowest` begins
+/// a later beat with other notes above it and lasts no longer than the bass note did, and the chord takes in each lowest note between. In
+/// such "faster arpeggiations" of an accompaniment (Kostka, Payne and Almén 2023, p. 115), "metric placement, duration, and register"
+/// (p. 134) all point to the note that begins. A bass that goes on from beat to beat is a line, which gives "the bass some variety"
+/// (p. 115).
 fn far_basses(slices: &[Slice], beat: Unit, lowest: &SliceNote) -> Vec<PrimaryBass> {
-    let is_far = |slice: &Slice| slice.bass().is_some_and(|bass| lowest.midi - bass.midi >= FIFTH);
+    let length = |at: usize, midi: i32| -> f64 {
+        let is_held = |slice: &&Slice| slice.notes.iter().any(|note| note.midi == midi && !note.attacked);
+        slices[at].duration
+            + slices[at + 1..].iter().take_while(is_held).map(|slice| slice.duration).sum::<f64>()
+    };
+    let is_left_in_beat = |at: usize, midi: i32| {
+        let rest = slices[at + 1..].iter().take_while(|slice| slice.metric_level < BEAT_LEVEL);
+        let mut basses = rest.filter_map(Slice::bass);
+        basses.any(|note| note.midi > midi) && length(beat.onset, lowest.midi) <= length(at, midi) + 1e-6
+    };
+    let is_on_beat_in_chord = beat.level >= BEAT_LEVEL && !slices[beat.onset].is_single_line();
     let stronger = basses_before(slices, beat, lowest);
-    stronger.filter(|(slice, _)| is_far(slice)).map(|(_, primary)| primary).collect()
+    let goes_on = |(at, primary): (usize, PrimaryBass)| {
+        let bass = slices[at].bass()?;
+        let since = slices[at..beat.onset].iter().filter_map(Slice::bass);
+        let basses = since.fold(primary.basses, |set, note| set | 1 << pitch_class(note.tpc));
+        let is_figure = is_on_beat_in_chord && bass.attacked && is_left_in_beat(at, bass.midi);
+        let figure = is_figure.then_some(basses);
+        (is_figure || primary.is_far).then_some(PrimaryBass { figure, ..primary })
+    };
+    stronger.filter_map(goes_on).collect()
 }
 
 /// A perfect fifth, in semitones.
@@ -2644,20 +2677,24 @@ fn basses_before<'s>(
     slices: &'s [Slice],
     beat: Unit,
     lowest: &SliceNote,
-) -> impl Iterator<Item = (&'s Slice, PrimaryBass)> {
+) -> impl Iterator<Item = (usize, PrimaryBass)> + 's {
     let (measure, midi) = (slices[beat.onset].measure, lowest.midi);
     let mut basses = 1u16 << pitch_class(lowest.tpc);
     let beats = slices[..beat.onset]
         .iter()
+        .enumerate()
         .rev()
-        .take_while(move |slice| slice.measure == measure)
-        .filter(|slice| slice.metric_level >= BEAT_LEVEL);
-    let heard = beats.map_while(|slice| Some((slice, slice.bass()?)));
-    heard.filter_map(move |(slice, bass)| {
+        .take_while(move |(_, slice)| slice.measure == measure)
+        .filter(|(_, slice)| slice.metric_level >= BEAT_LEVEL);
+    let heard = beats.map_while(|(at, slice)| Some((at, slice, slice.bass()?)));
+    heard.filter_map(move |(at, slice, bass)| {
         basses |= 1 << pitch_class(bass.tpc);
         let is_before = slice.metric_level > beat.level && bass.midi < midi;
         let with = slice.notes.iter().fold(0, |set, note| set | 1 << pitch_class(note.tpc));
-        is_before.then_some((slice, PrimaryBass { note: bass.tpc, basses, with }))
+        is_before.then_some((
+            at,
+            PrimaryBass { note: bass.tpc, basses, with, figure: None, is_far: midi - bass.midi >= FIFTH },
+        ))
     })
 }
 
@@ -2677,19 +2714,19 @@ fn is_arpeggiated(notes: &BeatNotes, label: &Label) -> bool {
 /// bass"; the others are "inner voices that are simply filling in the chords", and don't create inversions (Kostka, Payne and
 /// Almén 2023, p. 115). It tells the positions of one chord apart, so it is the bass of the reading or of another of `labels`, the
 /// readings compared, that names the same chord in the same key; of several, the reading's own, or else the last heard.
-fn going_on_beneath(notes: &BeatNotes, label: &Label, labels: &[Label]) -> Option<Tpc> {
+fn going_on_beneath<'a>(notes: &'a BeatNotes, label: &Label, labels: &[Label]) -> Option<&'a PrimaryBass> {
     let (lowest, far) = notes.far.as_ref()?;
     let is_over =
         |label: &Label, primary: &PrimaryBass| pitch_class(primary.note) == pitch_class(label.bass());
     let is_same = |other: &&Label| Label { inversion: label.inversion, ..**other } == *label;
     let begins = |primary: &&PrimaryBass| {
         pitch_class(primary.note) != pitch_class(*lowest)
-            && primary.is_of(label.chord())
+            && (primary.is_far && primary.is_of(label.chord()) || primary.begins_figure_of(label.chord()))
             && !primary.states_another(label.chord())
     };
     let own = far.iter().filter(begins).find(|primary| is_over(label, primary));
     let is_offered = |primary: &&PrimaryBass| labels.iter().filter(is_same).any(|one| is_over(one, primary));
-    own.or_else(|| far.iter().filter(begins).find(is_offered)).map(|primary| primary.note)
+    own.or_else(|| far.iter().filter(begins).find(is_offered))
 }
 
 /// Finds the note sounding lowest at the onset of the beat and the reading's bass: the finding and the quantity by
@@ -2768,7 +2805,10 @@ pub fn standings_named(moment: &Moment, labels: &[Label], from_around: &[bool]) 
     let beside = sounding_beside(&moment.notes, labels, from_around);
     let stand = |(label, sounding): (&Label, Option<Tpc>)| {
         let mut found = findings(moment, label);
-        let beneath = going_on_beneath(&moment.notes, label, labels).map(crate::pitch::tpc_name);
+        let beneath = going_on_beneath(&moment.notes, label, labels);
+        // In a quick figure, place in the bar, length and register all speak for the note that begins it, before the one that sounds.
+        let sounding = sounding.filter(|_| !beneath.is_some_and(|bass| bass.begins_figure_of(label.chord())));
+        let beneath = beneath.map(|bass| crate::pitch::tpc_name(bass.note));
         for bass in found.iter_mut().filter(|found| found.kind == "bass") {
             bass.beneath = beneath.clone();
             bass.sounding = sounding.map(crate::pitch::tpc_name);
@@ -4191,7 +4231,8 @@ mod tests {
             }
             let notes = BeatNotes::in_window(&slices, unit(&slices, 2, BEAT_LEVEL));
             let offered: Vec<Label> = offered.iter().map(|bass| label("B", Quality::Minor, bass)).collect();
-            let found = offered.iter().map(|one| going_on_beneath(&notes, one, &offered));
+            let found =
+                offered.iter().map(|one| going_on_beneath(&notes, one, &offered).map(|bass| bass.note));
             found.collect::<Vec<_>>()
         };
         let b = Some(tpc("B"));
@@ -4199,6 +4240,29 @@ mod tests {
         assert_eq!(beneath(35, "D", &["D"]), [None], "no reading over B to prefer");
         assert_eq!(beneath(47, "D", &["B", "D"]), [None, None]);
         assert_eq!(beneath(35, "G", &["B", "D"]), [None, None]);
+    }
+
+    /// Mozart, K. 457, i, m. 63: the left hand breaks E♭ major into the eighths E♭–B♭–G–B♭ under E♭. The E♭ begins the bar and lies lowest,
+    /// so it goes on as the bass on the second beat, where G is lowest. In quarters, the bass would have gone on to G itself.
+    #[test]
+    fn a_quick_broken_chord_keeps_the_bass_that_begins_it() {
+        let over = ["Eb", "G"].map(|bass| label("Eb", Quality::Major, bass));
+        let beneath = |notes: &[&str], basses: &[i32], levels: &[u8]| {
+            let mut slices = moving(notes);
+            for ((slice, midi), level) in slices.iter_mut().zip(basses).zip(levels) {
+                slice.metric_level = *level;
+                slice.notes[0].midi = *midi;
+            }
+            let now = slices.len() - 1;
+            let notes = BeatNotes::in_window(&slices, unit(&slices, now, BEAT_LEVEL));
+            going_on_beneath(&notes, &over[1], &over).map(|bass| bass.note)
+        };
+        let (downbeat, beat, off) = (BEAT_LEVEL + 2, BEAT_LEVEL, BEAT_LEVEL - 1);
+        assert_eq!(
+            beneath(&["Eb Eb", "Bb Eb", "G Eb"], &[51, 58, 55], &[downbeat, off, beat]),
+            Some(tpc("Eb"))
+        );
+        assert_eq!(beneath(&["Eb Eb", "G Eb"], &[51, 55], &[downbeat, beat]), None);
     }
 
     /// Mozart, K. 281, iii, m. 13: E♭, G and B♭ sound on the downbeat, and F and D a ninth above that E♭ on the third beat. The E♭ belongs
@@ -4213,7 +4277,7 @@ mod tests {
             }
             let notes = BeatNotes::in_window(&slices, unit(&slices, 1, BEAT_LEVEL));
             let over = ["Eb", "F"].map(|bass| label("F", Quality::DominantSeventh, bass));
-            going_on_beneath(&notes, &over[1], &over)
+            going_on_beneath(&notes, &over[1], &over).map(|bass| bass.note)
         };
         assert_eq!(beneath("Eb G Bb"), None);
         assert_eq!(beneath("Eb A C"), Some(tpc("Eb")));
