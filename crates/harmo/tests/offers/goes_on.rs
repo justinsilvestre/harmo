@@ -51,6 +51,16 @@ fn a_chord_goes_on_in_held_notes() {
     assert!(goes_on(&readings, "V in g"), "{readings:?}");
 }
 
+/// In m. 17 of cad-9-29, F♯ begins the bar in the bass, and D follows on beat 2 under D major. Harmo also offers the chord over that F♯
+/// there, but the bass that sounds names the chord first.
+#[test]
+fn a_chord_is_heard_over_the_bass_that_sounds_before_the_one_it_had() {
+    let readings = offered("cad-9-29", 9.0, f64::INFINITY);
+    let at = |name: &str| readings.iter().position(|(reading, _)| reading == name);
+    assert!(goes_on(&readings, "V6 in g"), "{readings:?}");
+    assert!(at("V in g") < at("V6 in g"), "{readings:?}");
+}
+
 /// In m. 129 of t01-11-13, rests come between the notes in octaves.
 #[test]
 fn a_chord_goes_on_in_a_silence() {

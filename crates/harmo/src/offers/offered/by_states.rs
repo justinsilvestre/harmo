@@ -45,9 +45,9 @@ impl Given {
         Given { label, from: from.collect() }
     }
 
-    /// Whether only the music around the moment shows the bass over which its chord is named (`offers::order::real_bass`).
+    /// Whether only the music around the moment shows the bass over which its chord is named (`offers::order::{real_bass, goes_on}`).
     pub fn is_over_bass_around(&self) -> bool {
-        self.comes_only_from(|question| matches!(question, Question::RealBass(_)))
+        self.comes_only_from(|question| matches!(question, Question::RealBass(_) | Question::GoesOn(_)))
     }
 
     /// Whether only the music around the moment lets it in, over a real bass, as a chord that goes on or by the applied dominant after it, or
