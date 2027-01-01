@@ -60,7 +60,7 @@ cargo build --release
 **Reference.** Read the rest when you need it:
 - [AGENTS.md](AGENTS.md), *coding guidelines*: before writing or reviewing code.
 - [docs/measures.md](docs/measures.md): *Practical verdicts* when a verdict on a reading is in doubt, or before changing what counts as written differently or defensible; *Cadences and phrase endings* when a change affects the cadence detector or the phrase reader.
-  - A few expert analyses are corrected where their labels contradict the score; the corrections are listed in `tools/prepare_corpus.py` (`KEY_CORRECTIONS`, `MEASURE_SHIFTS` and `EXCLUDED_SPANS`), each with its reason.
+  - A few expert analyses are corrected where their labels contradict the score; the corrections are listed in `tools/prepare_corpus.py` (`KEY_CORRECTIONS`, `MEASURE_SHIFTS` and `EXCLUDED_SPANS`), each with its reason. The labels that When in Rome's conversion of TAVERN's variations lost or moved are put back from the original files, by the table `tools/tavern_labels.tsv`, which names the file and lines of each ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), as TAVERN and When in Rome are).
 - [docs/search.md](docs/search.md): when a change affects the search or what is offered; its *Settings*, with the reason for each value, when you change a setting.
 - [docs/engine.md](docs/engine.md): when a change adds or alters a rule, a condition, or what the listener remembers; its *Layout* says where the code is.
 - [docs/design/listener-state.md](docs/design/listener-state.md): the model of the listener that the search follows, with its sources and the decisions the sources leave open; before changing what the search holds or offers.
