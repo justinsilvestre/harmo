@@ -414,8 +414,8 @@ fn answers(
                     music.place(at)
                 ),
                 BareRoot::ThirdAfterDominant(at) => format!(
-                    "its third comes into the bass without the root, and only notes of the chord have sounded since the dominant of its key at \
-                     {}. A listener expects the tonic after the dominant, and hears it here even so",
+                    "its third is in the bass, and only its third and its fifth have sounded since the dominant of its key at \
+                     {}. A listener expects the tonic after the dominant, and hears it here without its root",
                     music.place(at)
                 ),
             }

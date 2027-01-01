@@ -28,8 +28,8 @@ pub enum BareRoot {
     OnBeat(usize),
     /// It sounds at the moment, and is the tonic of the key whose dominant was ranked first at this slice, right before it.
     AfterDominant(usize),
-    /// Its third is or was in the bass without it, and all notes since the key's dominant, ranked first at this slice, belong to the tonic
-    /// triad.
+    /// It has been silent since the key's dominant, ranked first at this slice, and only the tonic's third and fifth have sounded, with the
+    /// third in the bass.
     ThirdAfterDominant(usize),
 }
 
@@ -75,8 +75,8 @@ pub fn names(
     found
 }
 
-/// The tonic triad over its third, where that is in the bass without the root after the dominant of its key, and the slice of that dominant.
-/// It lasts while only its notes sound.
+/// The tonic triad over its third, where that comes into the bass after the dominant of its key, and the slice of that dominant. It lasts
+/// while only its third and its fifth sound. Where the root sounds too, other rules answer for the chord.
 fn third_after_dominant(
     slices: &[Slice],
     now: usize,
@@ -92,19 +92,14 @@ fn third_after_dominant(
         if let Some(dominant) = first(at).into_iter().find(is_dominant) {
             let tonic = tonic_triad(dominant.key);
             let third = tonic.members().nth(1)?;
-            let has = |set: u16, note| set & 1 << pitch_class(note) != 0;
-            let is_over_third = |slice: &Slice| {
-                slice.bass().is_some_and(|bass| pitch_class(bass.tpc) == pitch_class(third))
-                    && !has(classes(slice), tonic.root)
-            };
-            let members = tonic.members().fold(0, |set, note| set | 1 << pitch_class(note));
-            let is_stated = since & !members == 0
-                && !has(classes(&slices[now]), tonic.root)
-                && slices[at + 1..=now].iter().any(is_over_third);
+            let is_over_third =
+                |slice: &Slice| slice.bass().is_some_and(|bass| pitch_class(bass.tpc) == pitch_class(third));
+            let others = [third, tonic.root + 1].iter().fold(0, |set, &note| set | 1 << pitch_class(note));
+            let is_stated = since & !others == 0 && slices[at + 1..=now].iter().any(is_over_third);
             return is_stated.then(|| (Label::new(dominant.key, None, tonic, third), at));
         }
         since |= classes(&slices[at]);
-        if since.count_ones() > 3 {
+        if since.count_ones() > 2 {
             break;
         }
     }

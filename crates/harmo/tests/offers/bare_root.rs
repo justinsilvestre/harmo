@@ -50,11 +50,10 @@ fn the_tonic_after_its_dominant_is_heard_without_its_root() {
     assert_eq!(readings[0].0, "I6 in Bb", "{readings:?}");
 }
 
-/// In m. 3 of cad-7-77b, E sounds under B and D after the C♯–E that stated the tonic: B and D are no notes of it.
+/// In cad-7-77b, A sounds after the dominant, and m. 3 then begins with C♯ and E: I of A major is offered over that A already.
 #[test]
-fn the_tonic_without_its_root_lasts_only_while_its_notes_sound() {
+fn the_tonic_is_not_named_over_its_third_once_its_root_has_sounded() {
     let readings = offered("cad-7-77b", 3.0, f64::INFINITY);
-    assert!(is_bare(&readings, "I6 in A"), "{readings:?}");
-    let readings = offered("cad-7-77b", 3.5, f64::INFINITY);
+    assert!(readings.iter().any(|(reading, _)| reading == "I in A"), "{readings:?}");
     assert!(!is_bare(&readings, "I6 in A"), "{readings:?}");
 }
