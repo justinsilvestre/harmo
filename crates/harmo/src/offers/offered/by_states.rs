@@ -45,6 +45,12 @@ impl Given {
         Given { label, from: from.collect() }
     }
 
+    /// Whether only the music around the moment shows the bass over which its chord is named (`offers::order::real_bass`).
+    pub fn is_over_bass_around(&self) -> bool {
+        let is_shown = |question: &Question| matches!(question, Question::RealBass(_));
+        self.from.iter().all(|(_, why)| matches!(why, LetIn::Answer { question, .. } if is_shown(question)))
+    }
+
     pub fn label(&self) -> Label {
         self.label
     }

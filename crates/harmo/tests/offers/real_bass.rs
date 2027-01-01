@@ -44,3 +44,11 @@ fn a_chord_may_be_held_over_its_root_under_another() {
     assert_eq!(readings[0].0, "V7 in c", "{readings:?}");
     assert!(is_over_real_bass(&readings, "i in c"), "{readings:?}");
 }
+
+/// In m. 3 of asc-15-2, C♯ is in the bass under A and G, and the lower A comes on beat 3.
+#[test]
+fn a_chord_is_heard_over_the_bass_that_sounds_before_its_real_bass() {
+    let readings = offered("asc-15-2", 10.5, f64::INFINITY);
+    assert_eq!(readings[0].0, "V65/V in G", "{readings:?}");
+    assert!(is_over_real_bass(&readings, "V7/V in G"), "{readings:?}");
+}

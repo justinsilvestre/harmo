@@ -802,7 +802,9 @@ pub const BASS: Comparison = Comparison {
               the fifth of a chord is lowest and the bass has gone on to it from a lower note on a stronger beat of the \
               bar, the chord taking in every bass since, that note counts as the bass of the beat too. Where the lowest \
               note lies a fifth or more above such a note, it belongs to the voices that fill in a broken chord, and only that \
-              note counts as the bass of a chord offered over it, also where one line sounds alone.",
+              note counts as the bass of a chord offered over it, also where one line sounds alone. Where two or more notes \
+              sound at the moment, and the same chord is named over the lowest of them and over another note that only the music \
+              around the moment shows as its bass (offer.real_bass), the lowest of them counts for both names.",
     citations: &[
         Citation {
             source: KOSTKA_PAYNE_ALMEN_2023,
@@ -1062,6 +1064,10 @@ pub struct Standing {
     /// higher note is the lowest now (`going_on_beneath`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub beneath: Option<String>,
+    /// The note in the bass at the moment, where two or more notes sound, and one chord is named both over it and over another note that only
+    /// the music around the moment shows as its bass (`sounding_beside`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sounding: Option<String>,
     /// The reading's bass (`BASS`).
     /// The tonic that stays in the bass as a pedal point under the reading's chord (`BeatNotes::pedal_under`).
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -1126,6 +1132,8 @@ pub struct BeatNotes {
     /// Whether they are those of the half bar or bar around the beat (`broken_chord_window`).
     is_broken: bool,
     lowest: Option<Tpc>,
+    /// The note in the bass at the moment itself, where more than one pitch class sounds.
+    sounding: Option<Tpc>,
     /// The notes sounding lowest at the onsets of stronger beats of the bar before this one, and below its own lowest
     /// (`primary_basses`).
     primary: Vec<PrimaryBass>,
@@ -1186,7 +1194,9 @@ impl BeatNotes {
         let (window, extent) = chord_window(slices, now);
         let is_struck = extent == Extent::Struck;
         let (is_part, is_broken) = (is_struck || extent == Extent::Part, extent == Extent::Broken);
-        BeatNotes { is_part, is_struck, is_broken, ..BeatNotes::in_window(slices, window) }
+        let sounding = (!slices[now].is_single_line()).then(|| slices[now].bass()).flatten();
+        let sounding = sounding.map(|note| note.tpc);
+        BeatNotes { is_part, is_struck, is_broken, sounding, ..BeatNotes::in_window(slices, window) }
     }
 
     /// The pedal point above which the reading's chord is heard, if it is: the bass stays on the tonic of its key, or of the
@@ -1235,6 +1245,7 @@ impl BeatNotes {
             is_struck: false,
             is_broken: false,
             lowest,
+            sounding: None,
             primary,
             far,
             staying,
@@ -1268,6 +1279,7 @@ impl BeatNotes {
             is_struck: false,
             is_broken: false,
             lowest,
+            sounding: None,
             primary: vec![],
             far: None,
             staying: None,
@@ -2528,18 +2540,30 @@ pub fn near_tonic(label: &Label) -> Standing {
     }
 }
 
+/// The pitch classes of the chord, as a bit set.
+fn members_of(chord: Chord) -> u16 {
+    chord.members().fold(0, |set, member| set | 1 << pitch_class(member))
+}
+
 /// A note that begins a bass arpeggiation, if one chord takes in every bass that follows it.
 #[derive(Clone, Copy)]
 struct PrimaryBass {
     note: Tpc,
     /// The pitch classes lowest at the onsets of the beats from this note's to the moment's, as a bit set.
     basses: u16,
+    /// The pitch classes sounding as this note is struck, as a bit set.
+    with: u16,
 }
 
 impl PrimaryBass {
     /// Whether the chord takes in this note and every bass that follows it.
     fn is_of(&self, chord: Chord) -> bool {
-        self.basses & !chord.members().fold(0u16, |set, member| set | 1 << pitch_class(member)) == 0
+        self.basses & !members_of(chord) == 0
+    }
+
+    /// Whether another chord is stated with this note: the notes struck with it make up a triad that this chord doesn't take in.
+    fn states_another(&self, chord: Chord) -> bool {
+        triads().any(|triad| triad & !self.with == 0 && triad & !members_of(chord) != 0)
     }
 }
 
@@ -2582,7 +2606,8 @@ fn basses_before<'s>(
     heard.filter_map(move |(slice, bass)| {
         basses |= 1 << pitch_class(bass.tpc);
         let is_before = slice.metric_level > beat.level && bass.midi < midi;
-        is_before.then_some((slice, PrimaryBass { note: bass.tpc, basses }))
+        let with = slice.notes.iter().fold(0, |set, note| set | 1 << pitch_class(note.tpc));
+        is_before.then_some((slice, PrimaryBass { note: bass.tpc, basses, with }))
     })
 }
 
@@ -2608,7 +2633,9 @@ fn going_on_beneath(notes: &BeatNotes, label: &Label, labels: &[Label]) -> Optio
         |label: &Label, primary: &PrimaryBass| pitch_class(primary.note) == pitch_class(label.bass());
     let is_same = |other: &&Label| Label { inversion: label.inversion, ..**other } == *label;
     let begins = |primary: &&PrimaryBass| {
-        pitch_class(primary.note) != pitch_class(*lowest) && primary.is_of(label.chord())
+        pitch_class(primary.note) != pitch_class(*lowest)
+            && primary.is_of(label.chord())
+            && !primary.states_another(label.chord())
     };
     let own = far.iter().filter(begins).find(|primary| is_over(label, primary));
     let is_offered = |primary: &&PrimaryBass| labels.iter().filter(is_same).any(|one| is_over(one, primary));
@@ -2649,6 +2676,9 @@ pub fn position(uses: &SixFours, label: &Label) -> Standing {
 /// one sounds there.
 fn on_the_bass(standing: &Standing) -> bool {
     let pc = |name: &String| crate::pitch::tpc_from_name(name).map(pitch_class);
+    if let Some(sounding) = &standing.sounding {
+        return pc(sounding) == standing.bass.as_ref().and_then(pc);
+    }
     let lowest = standing.beneath.as_ref().or(standing.lowest.as_ref());
     standing.is_arpeggiated || lowest.is_none_or(|lowest| pc(lowest) == standing.bass.as_ref().and_then(pc))
 }
@@ -2656,16 +2686,43 @@ fn on_the_bass(standing: &Standing) -> bool {
 /// How each of the readings offered at a moment stands on each comparison, in the order they decide. A reading may stand
 /// otherwise beside others (`least_cost::by_list`), so they are given together.
 pub fn standings(moment: &Moment, labels: &[Label]) -> Vec<Vec<Standing>> {
-    let stand = |label: &Label| {
+    standings_named(moment, labels, &vec![false; labels.len()])
+}
+
+/// As `standings`, where `from_around` tells of each reading whether only the music around the moment shows its bass
+/// (`real_bass`).
+pub fn standings_named(moment: &Moment, labels: &[Label], from_around: &[bool]) -> Vec<Vec<Standing>> {
+    let beside = sounding_beside(&moment.notes, labels, from_around);
+    let stand = |(label, sounding): (&Label, Option<Tpc>)| {
         let mut found = findings(moment, label);
         let beneath = going_on_beneath(&moment.notes, label, labels).map(crate::pitch::tpc_name);
-        found.iter_mut().filter(|found| found.kind == "bass").for_each(|bass| bass.beneath = beneath.clone());
+        for bass in found.iter_mut().filter(|found| found.kind == "bass") {
+            bass.beneath = beneath.clone();
+            bass.sounding = sounding.map(crate::pitch::tpc_name);
+        }
         found.insert(0, least_cost(moment, label, &found));
         found
     };
-    let mut standings: Vec<Vec<Standing>> = labels.iter().map(stand).collect();
+    let mut standings: Vec<Vec<Standing>> = labels.iter().zip(beside).map(stand).collect();
     by_list(&mut standings);
     standings
+}
+
+/// For each reading, the note in the bass at the moment, where its chord is named both over that note and over another that only the
+/// music around the moment shows as its bass. An inversion is "determined only by what member of the chord is in the bass" (Kostka,
+/// Payne and Almén 2023, p. 43), and a listener hears a note as the bass where others sound above it. So the chord is heard over that note
+/// first, and the music around tells what else its bass may be. A note that sounds alone is no bass yet, and then the others decide.
+fn sounding_beside(notes: &BeatNotes, labels: &[Label], from_around: &[bool]) -> Vec<Option<Tpc>> {
+    let mut beside = vec![None; labels.len()];
+    let Some(sounding) = notes.sounding else { return beside };
+    let is_over = |label: &Label| pitch_class(label.bass()) == pitch_class(sounding);
+    for (at, label) in labels.iter().enumerate().filter(|&(at, label)| from_around[at] && !is_over(label)) {
+        let is_same = |other: &Label| Label { inversion: label.inversion, ..*other } == *label;
+        if let Some(other) = labels.iter().position(|other| is_same(other) && is_over(other)) {
+            (beside[at], beside[other]) = (Some(sounding), Some(sounding));
+        }
+    }
+    beside
 }
 
 /// How a reading stands on each comparison but the one that adds them up.
@@ -2723,9 +2780,14 @@ pub fn deciding<'s>(a: &'s [Standing], b: &[Standing]) -> Option<&'s Standing> {
 
 /// Puts the readings offered at the moment heard in order by the comparisons (`compare`), keeping the order in
 /// which they were found where no comparison tells two apart. Returns the rank of each, as `groups` does.
-pub fn put_in_order<T>(moment: &Moment, offered: &mut [T], label: impl Fn(&T) -> Label) -> Vec<usize> {
-    let labels: Vec<Label> = offered.iter().map(label).collect();
-    let standing = standings(moment, &labels);
+/// `label` gives each reading, and whether only the music around the moment shows its bass.
+pub fn put_in_order<T>(
+    moment: &Moment,
+    offered: &mut [T],
+    label: impl Fn(&T) -> (Label, bool),
+) -> Vec<usize> {
+    let (labels, from_around): (Vec<Label>, Vec<bool>) = offered.iter().map(label).unzip();
+    let standing = standings_named(moment, &labels, &from_around);
     let mut order: Vec<usize> = (0..offered.len()).collect();
     order.sort_by(|&a, &b| compare(&standing[a], &standing[b]));
     let mut place = vec![0; order.len()];
@@ -3076,6 +3138,7 @@ mod tests {
             is_broken: false,
             notes: vec![],
             lowest: None,
+            sounding: None,
             primary: vec![],
             far: None,
             staying: None,
@@ -4026,6 +4089,24 @@ mod tests {
         assert_eq!(beneath(35, "D", &["D"]), [None], "no reading over B to prefer");
         assert_eq!(beneath(47, "D", &["B", "D"]), [None, None]);
         assert_eq!(beneath(35, "G", &["B", "D"]), [None, None]);
+    }
+
+    /// Mozart, K. 281, iii, m. 13: E♭, G and B♭ sound on the downbeat, and F and D a ninth above that E♭ on the third beat. The E♭ belongs
+    /// to IV in B♭, not to a V⁷ broken up over it.
+    #[test]
+    fn a_low_note_struck_with_another_chord_does_not_go_on_as_the_bass() {
+        let beneath = |first: &str| {
+            let mut slices = moving(&[first, "F D F"]);
+            for (at, (slice, midi)) in slices.iter_mut().zip([39, 53]).enumerate() {
+                slice.metric_level = if at == 0 { BEAT_LEVEL + 2 } else { BEAT_LEVEL };
+                slice.notes[0].midi = midi;
+            }
+            let notes = BeatNotes::in_window(&slices, unit(&slices, 1, BEAT_LEVEL));
+            let over = ["Eb", "F"].map(|bass| label("F", Quality::DominantSeventh, bass));
+            going_on_beneath(&notes, &over[1], &over)
+        };
+        assert_eq!(beneath("Eb G Bb"), None);
+        assert_eq!(beneath("Eb A C"), Some(tpc("Eb")));
     }
 
     /// C begins the bar in the bass, and E and G follow on weaker beats: I in C keeps its bass, and comes before I⁶₄. Where F

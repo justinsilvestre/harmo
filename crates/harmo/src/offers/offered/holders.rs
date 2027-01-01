@@ -120,7 +120,7 @@ pub fn ranked_first_unkept(heard: &Heard, config: &OfferConfig) -> Option<Vec<La
     let mut labels = labels.to_vec();
     if labels.len() > 1 {
         let _ordering = crate::engine::unscored::ordering();
-        let ranks = put_in_order(&Moment::of(heard, &unkept), &mut labels, |label| *label);
+        let ranks = put_in_order(&Moment::of(heard, &unkept), &mut labels, |label| (*label, false));
         labels.truncate(ranks.partition_point(|&rank| rank == 0));
     }
     Some(labels)
@@ -306,7 +306,9 @@ fn listed(
         heard.shared_pools().unordered.get_or_build((heard.identity(), config.readings()), labels);
     }
     let ranks = match kept.len() > 1 {
-        true => put_in_order(&Moment::of(heard, config), kept.as_mut_slice(), |(given, _)| given.label()),
+        true => put_in_order(&Moment::of(heard, config), kept.as_mut_slice(), |(given, _)| {
+            (given.label(), given.is_over_bass_around())
+        }),
         false => vec![0; kept.len()],
     };
     (kept, ranks, not_listed)

@@ -25,7 +25,7 @@ use crate::offers::layer::heard::layer_offers_heard;
 use crate::offers::offer::pool::tonic_pedal;
 use crate::offers::offered::by_states::Given;
 use crate::offers::offered::holders::listing;
-use crate::offers::order::{Moment, Standing, groups, standings};
+use crate::offers::order::{Moment, Standing, groups, standings_named};
 use crate::offers::preferred::preferred;
 use crate::offers::preferred::reasons::Because;
 use crate::offers::told::{ToldHistory, alike, start_finding};
@@ -257,7 +257,8 @@ fn joint_offers(context: &OfferContext) -> Vec<JointOfferOutput> {
     let offered = listing.given();
     let moment = Moment::of(context.heard, context.config);
     let labels: Vec<Label> = offered.iter().map(Given::label).collect();
-    let standings = standings(&moment, &labels);
+    let from_around: Vec<bool> = offered.iter().map(Given::is_over_bass_around).collect();
+    let standings = standings_named(&moment, &labels, &from_around);
     let ranks = groups(&standings);
     let offer = |(given, standing): (&Given, Vec<Standing>)| {
         labelled_offer(context, standing, (&given.givers(), &given.label()))

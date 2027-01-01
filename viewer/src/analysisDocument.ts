@@ -415,6 +415,9 @@ export interface Standing {
   lowest?: string;
   /** `order.bass`: the note of an earlier, stronger beat that goes on as the chord's bass beneath the moment. */
   beneath?: string;
+  /** `order.bass`: the note in the bass at the moment, where the chord is named both over it and over another note that only the
+   * music around the moment shows as its bass. */
+  sounding?: string;
   bass?: string;
   /** `order.bass`: whether the bass has only moved on from the reading's bass through the notes of its chord, within the bar. */
   is_arpeggiated?: boolean;

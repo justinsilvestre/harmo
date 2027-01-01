@@ -58,7 +58,9 @@ const WORDS: Record<Group, (against: Against, order: Standing[]) => string> = {
     return `it leaves out a note of ${listWords(triad.map(noteWords))}, the triad left without the passing and neighbour notes, which counts once more`;
   },
   bass: (_, order) => {
-    const { bass, lowest, beneath } = found(order, "order.bass")!;
+    const { bass, lowest, beneath, sounding } = found(order, "order.bass")!;
+    if (sounding)
+      return `its bass is ${noteWords(bass!)}, which only the music around the moment shows to be the bass, while ${noteWords(sounding)} is in the bass now, and the chord can be heard over that note too`;
     if (beneath)
       return `its bass is ${noteWords(bass!)}, though the chord began on ${noteWords(beneath)}, a low note that still counts as its bass, since the higher notes after it only fill in the chord`;
     return `its bass is ${noteWords(bass!)}, though ${noteWords(lowest!)} is the lowest note at the start of the beat`;
