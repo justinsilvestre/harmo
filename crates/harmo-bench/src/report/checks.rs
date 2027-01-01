@@ -291,13 +291,12 @@ as this run was made, and compare with that run.",
     );
 }
 
-/// The set that holds the pieces of `tune` with two experts' analyses other than TAVERN's, whose labels carry
-/// errors at many cadences.
+/// The set that holds the pieces of `tune` with two experts' analyses other than TAVERN's.
 pub const WITHOUT_TAVERN: &str = "agreement-tune";
 
 /// Reports whether a figure that is better can keep a change: any figure a change should improve, except that
-/// the experts' shared reading counts only on the pieces without TAVERN, so that a gain made on TAVERN's label
-/// errors alone does not keep a change.
+/// the experts' shared reading counts only on the pieces without TAVERN. The rule dates from when the conversion of
+/// TAVERN still lacked many labels (`tools/tavern_labels.tsv`), and a gain could come from those errors alone.
 fn is_gain(judged: &Judged) -> bool {
     let is_shared = judged.check.figure == Figure::SharedKept;
     let is_order_gain = judged.check.figure == Figure::FirstAcceptable

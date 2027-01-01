@@ -22,7 +22,7 @@ fn figures() -> Figures {
         no_key: 1.0,
         no_chord: 5.3,
         agreement_pieces: 150,
-        both_offered: [72.9, 38.0, 28.9],
+        both_offered: [72.9, 38.0, 48.9],
         shared: [90.7, 92.8],
         third_expert: vec![("Bach chorales", [81.0, 90.0, 97.6, 97.5, 86.2, 78.7])],
         thin: 6.6,
@@ -33,7 +33,7 @@ fn figures() -> Figures {
             Collection { name: "WiR".into(), harmo: [61.2, 80.0], augmentednet: Some([56.4, 81.8]) },
             Collection { name: "MPS".into(), harmo: [65.6, 85.0], augmentednet: None },
         ],
-        six: Collection { name: "Six".into(), harmo: [47.6, 77.3], augmentednet: Some([46.4, 82.9]) },
+        six: Collection { name: "Six".into(), harmo: [51.6, 77.3], augmentednet: Some([46.4, 82.9]) },
         closure: [vec![closure_row()], vec![closure_row()]],
         preferred: [[5.5, 4.0, 91.6, 85.0, 36.0, 83.0], [1.6, 0.53, 84.6, 74.9, 12.0, 47.0]],
     }
@@ -105,10 +105,10 @@ fn sets_each_collection_beside_augmentednet() {
 fn states_the_six_collections_figures_and_the_published_labels_figure() {
     let text = document(&figures());
     assert!(text.contains(
-        "for 47.6% of the music, against AugmentedNet's 46.4%. On all 60 test pieces it is 48.6%."
+        "for 51.6% of the music, against AugmentedNet's 46.4%. On all 60 test pieces it is 48.6%."
     ));
     assert!(text.contains(
-        "harmo's figure is 47.1% (from a fixed run on 26 December 2026), and the two are about level."
+        "harmo's figure is 50.1% (from a fixed run on 1 January 2027), still ahead of AugmentedNet."
     ));
     assert!(text.contains("AugmentedNet is ahead, 82.9% to 77.3%"));
 }
@@ -153,8 +153,8 @@ fn refuses_to_say_it_does_as_well_at_both_points_when_it_loses_good_readings() {
 }
 
 #[test]
-fn refuses_to_say_it_often_offers_one_view_when_it_offers_both() {
-    assert!(fails(|f| f.both_offered[2] = 60.0));
+fn refuses_to_say_it_offers_both_views_for_about_half_the_music_when_it_offers_them_for_more() {
+    assert!(fails(|f| f.both_offered[2] = 65.0));
 }
 
 #[test]
@@ -168,13 +168,13 @@ fn refuses_to_say_labels_are_corrected_when_the_figure_does_not_rise() {
 }
 
 #[test]
-fn refuses_to_call_the_systems_level_when_they_differ_by_more_than_the_corrections() {
-    assert!(fails(|f| f.six.augmentednet = Some([44.0, 82.9])));
+fn refuses_to_put_harmo_ahead_when_it_leads_by_no_more_than_the_corrections() {
+    assert!(fails(|f| f.six.augmentednet = Some([48.0, 82.9])));
 }
 
 #[test]
 fn refuses_the_run_on_the_published_labels_when_the_engine_has_moved_on() {
-    assert!(fails(|f| f.six.harmo[0] = 52.0));
+    assert!(fails(|f| f.six.harmo[0] = 55.5));
 }
 
 #[test]
