@@ -10,7 +10,7 @@ use crate::offers::offer::pool::entering_bass::{entering, suspended};
 use crate::offers::offer::pool::leading_bass::root_to_come;
 use crate::offers::offer::pool::member_bass::{self, MemberBass};
 use crate::pitch::{Tpc, pitch_class};
-use crate::rules::chord::condition::stray::unresolved_notes;
+use crate::rules::chord::condition::stray::every_note_resolves;
 use crate::rules::grounds::{HeardNote, HeardNotes};
 use crate::score::slicing::{Slice, SliceNote};
 use crate::theory::chord::{Chord, Quality};
@@ -143,6 +143,9 @@ pub struct MomentNotes {
     before_silence_at: Option<usize>,
     /// The basses of a chord held since a slice (`Basses::of`), as found so far.
     basses: RefCell<FastHashMap<(Chord, usize), Rc<Basses>>>,
+    /// The pitch classes sounding from the moment back to each slice before it, and on to each after it, the nearest first, as far
+    /// as they have been asked for (`MomentNotes::classes`).
+    classes_around: RefCell<[Vec<PcSet>; 2]>,
 }
 
 impl MomentNotes {
@@ -159,8 +162,17 @@ impl MomentNotes {
         let windows = [span_notes(slices, now, now), span_notes(slices, onset, end - 1)];
         let spans = [(now, now), (onset, end - 1)];
         let before_silence_at = last_sounding;
-        let basses = RefCell::default();
-        MomentNotes { windows, spans, figure, lowest, before_silence, before_silence_at, basses }
+        let (basses, classes_around) = (RefCell::default(), RefCell::default());
+        MomentNotes {
+            windows,
+            spans,
+            figure,
+            lowest,
+            before_silence,
+            before_silence_at,
+            basses,
+            classes_around,
+        }
     }
 
     /// Reports whether the notes of the moment's slice state the reading's chord: its root, third and any seventh
@@ -278,15 +290,43 @@ impl MomentNotes {
         let slices = heard.slices();
         let before_silence = self.before_silence_at.map(|at| (at, at));
         let spans = [Some(self.spans[0]), Some(self.spans[1]), before_silence, own];
-        let spans = spans.into_iter().flatten();
-        let mut found = whole_members(slices, self.spans[0], chord);
-        for span in spans.clone().skip(1) {
-            found = found.or_else(|_| whole_members(slices, span, chord));
+        // Most chords lack a member, which the pitch classes sounding tell without a search for the notes.
+        let spans = spans.into_iter().flatten().map(|span| (span, self.classes(heard, span)));
+        let whole = spans.clone().find(|&(_, classes)| identifying_members_sound(chord, classes));
+        if let Some((span, _)) = whole {
+            return identifying_members(slices, span, chord);
         }
-        found.or_else(|silent| {
-            let mut spans = spans;
-            spans.find_map(|span| identifying_members(slices, span, chord).ok()).ok_or(silent)
-        })
+        let may_lack_third = chord.quality == Quality::DominantSeventh;
+        let without_third =
+            || spans.clone().find_map(|(span, _)| identifying_members(slices, span, chord).ok());
+        let silent = || {
+            let classes = spans.clone().last().map_or(0, |(_, classes)| classes);
+            let mut silent = [None; 4];
+            let is_silent = |member: &Tpc| classes & 1 << pitch_class(*member) == 0;
+            silent
+                .iter_mut()
+                .zip(identifying(chord))
+                .for_each(|(place, member)| *place = Some(member).filter(is_silent));
+            Silent(silent)
+        };
+        may_lack_third.then(without_third).flatten().ok_or_else(silent)
+    }
+
+    /// The pitch classes sounding from the first slice of a span to its last.
+    fn classes(&self, heard: &Heard, (first, last): (usize, usize)) -> PcSet {
+        let (slices, now) = (heard.slices(), heard.now());
+        if !(first..=last).contains(&now) {
+            return classes_of(slices, (first, last));
+        }
+        let [before, after] = &mut *self.classes_around.borrow_mut();
+        let reach = |sets: &mut Vec<PcSet>, steps: usize, at: &dyn Fn(usize) -> usize| {
+            for step in sets.len()..=steps {
+                let so_far = sets.last().copied().unwrap_or(0);
+                sets.push(so_far | classes_of(slices, (at(step), at(step))));
+            }
+            sets[steps]
+        };
+        reach(before, now - first, &|step| now - step) | reach(after, last - now, &|step| now + step)
     }
 
     /// Returns the note that bears out the bass of a reading whose chord began at slice `start` as `bear_out_past` asks, if one
@@ -387,7 +427,7 @@ impl MomentNotes {
 fn is_heard_as_dominant(heard: &Heard, label: &Label, (_, end): (usize, usize)) -> bool {
     let slices = &heard.slices()[..=heard.last()];
     is_own_dominant(label)
-        && unresolved_notes(slices, label.chord(), end, heard.now()).is_empty()
+        && every_note_resolves(slices, label.chord(), end, heard.now())
         && goes_to_tonic(slices, label, end)
 }
 
@@ -480,11 +520,6 @@ pub fn identifying_members(
     chord: Chord,
 ) -> Result<HeardNotes, Silent> {
     identifying_members_among(slices, over, chord, |_| true)
-}
-
-/// Returns what `identifying_members` does, with the third always asked for.
-fn whole_members(slices: &[Slice], over: (usize, usize), chord: Chord) -> Result<HeardNotes, Silent> {
-    members_among(slices, over, chord, &|_| true).map_err(|(_, silent)| silent)
 }
 
 /// Returns what `identifying_members` does, reading only the notes that `counts` accepts.

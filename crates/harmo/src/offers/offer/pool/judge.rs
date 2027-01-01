@@ -9,7 +9,7 @@ use crate::engine::model::KeyHypothesisId;
 use crate::heard::Heard;
 use crate::offers::evidence::notes::{BassHeard, Borne, MomentNotes, NotesFound, members_sounding};
 use crate::offers::offer::common_chord::named_in;
-use crate::rules::chord::condition::stray::{Stray, StrayBy, stray_note, unresolved_notes};
+use crate::rules::chord::condition::stray::{Stray, StrayBy, every_note_resolves, stray_note};
 use crate::rules::chord::let_go::{self, LetGo};
 use crate::rules::chord::sounding;
 use crate::rules::grounds::HeardNote;
@@ -102,16 +102,17 @@ pub fn judge(heard: &Heard, mut entries: Vec<Reading>) -> Vec<Judged> {
     write_without_inversion_over_pedals(heard, &mut entries);
     let mut cases = Cases::default();
     entries.iter().for_each(|entry| cases.add(heard, entry));
-    let mut let_go = let_go(heard, &cases.each);
+    let mut let_go = let_go(heard, &cases);
     let triads = triads_gone_on_as(heard, &entries, (&cases, &let_go));
     triads.iter().for_each(|triad| cases.add(heard, triad));
     entries.extend(triads);
     let_go.resize(cases.each.len(), None);
-    let mut found: FastHashMap<(usize, usize, Label), Borne> = FastHashMap::default();
-    let mut bear_out = |case: &Case| {
+    let mut found: Vec<Option<Borne>> = vec![None; cases.stretches.len()];
+    let mut bear_out = |case: &Case, stretch: u32| {
         let over = (case.start, case.end);
-        let borne = found.entry((over.0, over.1, case.label));
-        let (bass, notes) = match *borne.or_insert_with(|| notes.bear_out_over(heard, &case.label, over)) {
+        let borne = &mut found[stretch as usize];
+        let (bass, notes) = match *borne.get_or_insert_with(|| notes.bear_out_over(heard, &case.label, over))
+        {
             Ok(borne) => borne,
             Err(lacking) => {
                 fails(true, || LeftOut::NotBorneOut { lacking, over })?;
@@ -130,12 +131,13 @@ pub fn judge(heard: &Heard, mut entries: Vec<Reading>) -> Vec<Judged> {
         case.key_in_play.or_else(left_out)
     };
     let has_let_go = |let_go: Option<LetGo>| let_go.map_or(Ok(()), |go| fails(true, || LeftOut::LetGo(go)));
-    let mut of_case = |(case, let_go): (&Case, &Option<LetGo>)| {
+    let mut of_case = |((case, &stretch), let_go): ((&Case, &u32), &Option<LetGo>)| {
         key_heard(case)?;
-        let offered = bear_out(case)?;
+        let offered = bear_out(case, stretch)?;
         has_let_go(*let_go).map(|()| offered)
     };
-    let borne: Vec<Outcome> = cases.each.iter().zip(&let_go).map(&mut of_case).collect();
+    let borne: Vec<Outcome> =
+        cases.each.iter().zip(&cases.stretch_of).zip(&let_go).map(&mut of_case).collect();
     let strays = strays(heard, &cases.each);
     let unstrayed = kept_out(&borne, &strays);
     let strays_tell = unstrayed.iter().any(Outcome::is_ok);
@@ -190,6 +192,11 @@ impl Hash for Case {
 struct Cases {
     each: Vec<Case>,
     places: FastHashMap<Case, u32>,
+    /// The stretches of music over which the cases hear their labels, from `start` to `end`, each with its number. Cases that
+    /// differ otherwise may share one, and what depends only on it is found once.
+    stretches: FastHashMap<(usize, usize, Label), u32>,
+    /// The number of the stretch of each case in `each`.
+    stretch_of: Vec<u32>,
     /// The place in `each` of the case of each span of each reading, the spans of one reading after those of the one before.
     of_spans: Vec<u32>,
     /// What became of each, once judged.
@@ -210,6 +217,9 @@ impl Cases {
                 goes_on_from: reading.goes_on_from,
             };
             let place = *self.places.entry(case).or_insert_with(|| {
+                let next = self.stretches.len() as u32;
+                let stretch = self.stretches.entry((case.start, case.end, case.label));
+                self.stretch_of.push(*stretch.or_insert(next));
                 self.each.push(case);
                 self.each.len() as u32 - 1
             });
@@ -234,15 +244,15 @@ impl Cases {
 }
 
 /// Returns what the seventh chord of each case has let go of at the moment (`rules::chord::let_go`).
-fn let_go(heard: &Heard, cases: &[Case]) -> Vec<Option<LetGo>> {
+fn let_go(heard: &Heard, cases: &Cases) -> Vec<Option<LetGo>> {
     let slices = &heard.slices()[..=heard.last()];
-    let mut found: FastHashMap<(usize, usize, Label), Option<LetGo>> = FastHashMap::default();
-    let of_case = |case: &Case| {
+    let mut found: Vec<Option<Option<LetGo>>> = vec![None; cases.stretches.len()];
+    let of_case = |(case, &stretch): (&Case, &u32)| {
         let over = (case.start, case.end);
-        let found = found.entry((over.0, over.1, case.label));
-        *found.or_insert_with(|| let_go::let_go(slices, over, heard.now(), &case.label))
+        let find = || let_go::let_go(slices, over, heard.now(), &case.label);
+        *found[stretch as usize].get_or_insert_with(find)
     };
-    cases.iter().map(of_case).collect()
+    cases.each.iter().zip(&cases.stretch_of).map(of_case).collect()
 }
 
 /// Returns the triads that the seventh chords of the readings go on as (`let_go::goes_on_as`), each over the spans in which its
@@ -426,7 +436,7 @@ fn figure_note(label: Label, basses: &Basses, standing: &[(Label, usize)]) -> Op
 }
 
 /// Offers each chord that the notes sounding at the moment leave open (`sounding::leave_open`), where every reading that stands leaves one of those notes outside its chord that does not
-/// resolve within it (`unresolved_notes`). Such readings do not account for the moment, so they do not tell against a chord that
+/// resolve within it (`every_note_resolves`). Such readings do not account for the moment, so they do not tell against a chord that
 /// holds all of its notes, though a member that identifies it is silent: there is "always a preference for considering
 /// events as chord-tones rather than ornamental dissonances" (Temperley 2001, p. 153). Its key must be in play, its bass
 /// heard, and no note keep it from the moment.
@@ -442,7 +452,7 @@ fn offer_left_open(
     let mut leaves_none = |case: &Case| {
         let (end, chord) = (case.end, case.label.chord());
         let is_resolved = resolved.entry((end, chord));
-        *is_resolved.or_insert_with(|| unresolved_notes(slices, chord, end, heard.now()).is_empty())
+        *is_resolved.or_insert_with(|| every_note_resolves(slices, chord, end, heard.now()))
     };
     // A dominant heard without its third has a silent member itself, so it doesn't tell against another chord that has one.
     let is_whole = |case: &Case, outcome: &Outcome| {

@@ -6,7 +6,7 @@ use super::chord_bass::leaves;
 use crate::offers::beat::BEAT_LEVEL;
 use crate::offers::evidence::notes::{NotesFound, identifying_members};
 use crate::pitch::{Tpc, pitch_class};
-use crate::rules::chord::condition::stray::unresolved_notes;
+use crate::rules::chord::condition::stray::every_note_resolves;
 use crate::rules::grounds::{HeardNote, HeardNotes};
 use crate::score::lines::{Adjacent, is_same_line, next_in_line, onset_index};
 use crate::score::slicing::{Slice, SliceNote};
@@ -23,18 +23,20 @@ pub fn entering(
     bass: Tpc,
 ) -> Option<NotesFound> {
     let lowest = slices[now].bass()?;
-    if !unresolved_notes(slices, chord, end, now).is_empty() {
-        return None;
-    }
     let is_in_line =
         |at: usize, note: &SliceNote| slices[at].notes.iter().any(|other| is_same_line(other, note));
     let has_rested = |note: &SliceNote| (start..=now).all(|at| !is_in_line(at, note));
     let comes_in = |at: usize| {
         slices[at].bass().is_some_and(|note| note.attacked && note.midi < lowest.midi && has_rested(note))
     };
-    let at = (now + 1..=end).take_while(|&at| !leaves(slices, chord, at, None)).find(|&at| comes_in(at))?;
+    let at = (now + 1..=end).find(|&at| comes_in(at))?;
     let note = HeardNote::lowest(slices, at)?;
-    if pitch_class(note.tpc()) != pitch_class(bass) || !is_bass_of_upper_voices(slices, (start, now), at) {
+    // Whether the music leaves the chord takes longest to find out, so that is asked last.
+    if pitch_class(note.tpc()) != pitch_class(bass)
+        || !is_bass_of_upper_voices(slices, (start, now), at)
+        || !every_note_resolves(slices, chord, end, now)
+        || (now + 1..=at).any(|at| leaves(slices, chord, at, None))
+    {
         return None;
     }
     let members = identifying_members(slices, (start, end), chord).ok()?;
@@ -69,7 +71,7 @@ pub fn suspended(
     let lowest = slices[now].bass()?;
     let is_member = |note: &SliceNote| chord.member_index_enharmonic(note.tpc).is_some();
     let has_had_bass = || (start..=now).any(|at| slices[at].bass().is_some_and(is_member));
-    if is_member(lowest) || has_had_bass() || !unresolved_notes(slices, chord, end, now).is_empty() {
+    if is_member(lowest) || has_had_bass() {
         return None;
     }
     let until = slices.last().map_or(0.0, |slice| slice.start + slice.duration);
@@ -77,7 +79,11 @@ pub fn suspended(
     let note =
         HeardNote::lowest(slices, slice).filter(|note| pitch_class(note.tpc()) == pitch_class(bass))?;
     let is_stronger = slices[start..=now].iter().all(|other| other.metric_level < slices[slice].metric_level);
-    if is_stronger || slice > end || (now + 1..=slice).any(|at| leaves(slices, chord, at, None)) {
+    if is_stronger
+        || slice > end
+        || !every_note_resolves(slices, chord, end, now)
+        || (now + 1..=slice).any(|at| leaves(slices, chord, at, None))
+    {
         return None;
     }
     let members = identifying_members(slices, (start, end), chord).ok()?;
