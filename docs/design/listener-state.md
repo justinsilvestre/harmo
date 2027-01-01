@@ -343,6 +343,7 @@ A common chord is heard first in the key held and then "subsequently reinterpret
 - **The six-four that delays the dominant of the key visited** is named by way of the degree too: in a visit to G major within C major, D–G–B before D major is I⁶₄/V.
 - **The tonic triad of home within a visit** is named both ways: C major in a visit to G is I, and IV/V.
 - **Where the listener learns of the home key in another way,** harmo names the chords from it as well: where the music opened away from home, and where the main key closes after other keys. The home key need not stand right before or after the visit, since other visits may come between.
+- **The keys visited are read from the chords heard at each moment.** Harmo leaves aside the names that only the music around a moment lets in: a chord over its real bass, a chord that goes on, and a triad stated by its root alone (decisions 78 to 81). It leaves aside a name by the applied dominant that follows too (decision 76). They are further names beside the chord that sounds. When harmo read the keys from them too, it lost more names from home that the experts give than it gained, and added more doubtful ones than it lost.
 
 ### Applied chords, a return, relative and parallel keys
 

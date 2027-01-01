@@ -1,7 +1,7 @@
 //! Tests of `harmo::offers::offered::from_home`, on the slow movement of Tchaikovsky's Fifth Symphony, whose third and second
 //! degrees each have a dominant of their own before D major returns.
 
-use super::passage::offered;
+use super::passage::{listing_at, offered};
 use harmo::engine::ruleset::{Overrides, RuleSet};
 use harmo::engine::search::analyze;
 use harmo::engine::test_layers::slice_of;
@@ -60,6 +60,16 @@ fn the_keys_heard_are_read_from_no_name_by_the_dominant_that_follows() {
     let listing = listing(&Heard::at(&analysis, &slices, 3, f64::INFINITY), &config).unwrap();
     let is_named_so = |label: Label| label.figure() == "IV6/IV";
     assert!(listing.ranked_first().any(is_named_so), "{:?}", listing.labels().collect::<Vec<_>>());
-    assert!(!listing.first_besides_preparing().any(is_named_so));
-    assert!(listing.first_besides_preparing().next().is_some());
+    assert!(!listing.first_in_itself().any(is_named_so));
+    assert!(listing.first_in_itself().next().is_some());
+}
+
+/// In the upbeat of cad-3-80, B♭ sounds alone before E♭ major. The chord is ranked first over E♭, the bass that it has later, and the
+/// keys heard are read from the chord over B♭.
+#[test]
+fn the_keys_heard_are_read_from_no_name_that_the_music_around_lets_in() {
+    let listing = listing_at("cad-3-80", 0.0, f64::INFINITY);
+    let figures = |first: Vec<Label>| first.iter().map(Label::figure).collect::<Vec<_>>();
+    assert_eq!(figures(listing.ranked_first().collect()), ["I"]);
+    assert_eq!(figures(listing.first_in_itself().collect()), ["I64"]);
 }
