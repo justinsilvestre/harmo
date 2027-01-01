@@ -155,12 +155,12 @@ impl<C: Fn(usize) -> Option<Chord>> Music<'_, C> {
     }
 }
 
-fn classes(notes: impl Iterator<Item = Tpc>) -> u16 {
+pub(super) fn classes(notes: impl Iterator<Item = Tpc>) -> u16 {
     notes.fold(0, |set, note| set | 1 << pitch_class(note))
 }
 
 /// The pitch class of the chord's root, and its quality without a seventh.
-fn triad(chord: Chord) -> (u8, Quality) {
+pub(super) fn triad(chord: Chord) -> (u8, Quality) {
     (pitch_class(chord.root), chord.quality.triad().unwrap_or(chord.quality))
 }
 
@@ -170,7 +170,7 @@ fn is_plain(quality: Quality) -> bool {
 }
 
 /// Whether the chord is the dominant or the leading-tone chord of `goal`.
-fn leads_to(chord: Chord, goal: Chord) -> bool {
+pub(super) fn leads_to(chord: Chord, goal: Chord) -> bool {
     match ((pitch_class(chord.root) + 12 - pitch_class(goal.root)) % 12, triad(chord).1) {
         (7, Quality::Major) => chord.quality != Quality::MajorSeventh,
         (11, Quality::Diminished) => true,

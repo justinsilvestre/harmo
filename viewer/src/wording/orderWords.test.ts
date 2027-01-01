@@ -268,6 +268,23 @@ test("says that another chord is heard before and after, and that a low note goe
   );
 });
 
+test("says that the dominant or the tonic goes on over its root in the bass", () => {
+  const texts = textsOf([
+    costing(["G", "V43"], { against: [against("over_dominant", ["D", "F#", "A"], 2)] }, []),
+    costing(["G", "iii6"], { against: [against("cadence_dominant", ["D", "F#", "A"], 2)] }, []),
+    costing(["G", "vi6"], { against: [against("cadence_tonic", ["G"], 2)] }, []),
+  ]).join(" ");
+  expect(texts).toContain(
+    "the dominant, D, F♯ and A, is heard elsewhere over this bass note, its root, so another chord here means a change of chord and a change back (5)",
+  );
+  expect(texts).toContain(
+    "the bass goes on from here to the tonic, as at a cadence, where the dominant, D, F♯ and A, stands over its root, so another chord here means a change of chord and a change back (5)",
+  );
+  expect(texts).toContain(
+    "the dominant has just gone to G in the bass, as at a cadence, where the tonic chord follows, so another chord here means a change of chord and a change back (5)",
+  );
+});
+
 test("says that a chord is unstable or leaves out an essential note", () => {
   const listed = [against("six_four", []), against("essential_notes", [])];
   const essential = { comparison: "order.essential_notes", kind: "essential_notes" };
