@@ -1,4 +1,4 @@
-import type { ArrivalAhead, ChordInKey, Standing, WholeCost } from "../analysisDocument";
+import type { ArrivalAhead, ChordInKey, KeptBy, Standing, WholeCost } from "../analysisDocument";
 import { againstWords, decimal } from "./againstWords";
 import type { ExplanationInput, ExplanationSection, Sentence } from "./explanationTypes";
 import { capitalized, listWords } from "./grammar";
@@ -602,13 +602,20 @@ function leadingWords(input: ExplanationInput, key: string, ahead: ArrivalAhead)
 }
 
 /**
- * Says that the moment keeps the key in which it was first heard, and where its dominant goes to its tonic: "This moment was first heard in C major,
- * and later music doesn't change that, because the dominant of C major goes to its tonic at m. 3, beat 1, both in root position."
+ * Says that the moment keeps the key in which it was first heard, and why: "This moment was first heard in C major, and later music doesn't
+ * change that, because the dominant of C major goes to its tonic at m. 3, beat 1, both in root position."
  */
-function keptWords(input: ExplanationInput, key: string, tonic: number): string {
-  const time = input.timeOf?.(tonic);
-  const at = time === undefined ? "" : ` at ${onsetsWords(input, [time], true)}`;
-  return `This moment was first heard in ${key}, and later music doesn't change that, because the dominant of ${key} goes to its tonic${at}, both in root position. So nothing counts against ${key} here.`;
+function keptWords(input: ExplanationInput, key: string, kept: KeptBy): string {
+  const at = (slice: number) => {
+    const time = input.timeOf?.(slice);
+    return time === undefined ? "" : ` at ${onsetsWords(input, [time], true)}`;
+  };
+  const first = `This moment was first heard in ${key}, and later music doesn't change that`;
+  const nothing = `So nothing counts against ${key} here.`;
+  if (kept.why === "cadence")
+    return `${first}, because the dominant of ${key} goes to its tonic${at(kept.tonic)}, both in root position. ${nothing}`;
+  const later = keyWords(kept.later);
+  return `${first}. The music after it fits ${later} better, but no dominant of ${later} is heard around this moment, and the dominant of ${key} is heard${at(kept.dominant)}. ${nothing}`;
 }
 
 /** What makes the key clear, and where (`at`). */

@@ -15,6 +15,9 @@ use std::path::Path;
 const CHORALES: &str = "sources/Chorale-Corpus/Bach,_Johann_Sebastian/Chorales";
 
 const C_MAJOR: Key = Key { tonic: 0, mode: Mode::Major };
+const C_MINOR: Key = Key { tonic: 0, mode: Mode::Minor };
+const E_FLAT_MAJOR: Key = Key { tonic: -3, mode: Mode::Major };
+const E_MINOR: Key = Key { tonic: 4, mode: Mode::Minor };
 
 /// Bach's chorale 139, m. 2: V–I in C major follows at m. 3.
 #[test]
@@ -24,6 +27,28 @@ fn a_moment_keeps_the_key_whose_dominant_goes_to_its_tonic() {
         assert!(moment.is_kept);
         assert_eq!(moment.kept, [C_MAJOR]);
         assert!(!moment.alone.contains(&C_MAJOR));
+    }
+}
+
+/// Bach's chorale 201, m. 1, beat 2: F minor goes to G⁶ and C minor, and is first heard as iv in C minor. Later music goes on in E♭
+/// major, but none of the dominants of E♭ is heard in the stretch it would then be given.
+#[test]
+fn a_moment_keeps_the_key_whose_dominant_is_heard_where_the_later_key_has_none() {
+    let chorale = format!("{CHORALES}/201/short_score.mxl");
+    if let Some(moment) = Moment::hear(&chorale, ("1", 2.0)) {
+        assert!(moment.is_kept);
+        assert_eq!(moment.kept, [C_MINOR]);
+        assert_eq!(moment.alone, [E_FLAT_MAJOR]);
+    }
+}
+
+/// Bach's chorale 130, m. 2: B–E is first heard as V–i in E minor, between chords heard in G major, and later as part of G major.
+#[test]
+fn a_moment_does_not_keep_a_key_visited_from_the_later_one() {
+    let chorale = format!("{CHORALES}/130/short_score.mxl");
+    if let Some(moment) = Moment::hear(&chorale, ("2", 3.0)) {
+        assert!(!moment.is_kept);
+        assert!(!moment.kept.contains(&E_MINOR));
     }
 }
 
