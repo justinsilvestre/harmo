@@ -49,7 +49,7 @@ pub struct HomesHeard {
 impl HomesHeard {
     fn of(heard: &Heard, config: &OfferConfig) -> HomesHeard {
         let mut line: Vec<((usize, usize), Label)> = Vec::new();
-        // Each slice is read as it was first heard once settled, so it has no key from then to keep.
+        // Each slice is read as it was first heard once settled, so the only key that it may keep is that of the opening tonic.
         let config = &OfferConfig { keeps_keys: true, ..config.clone() };
         for at in (0..heard.slices().len()).take_while(|&at| is_settled(heard, at, config)) {
             let then = heard.when(at, config.settled_lag);

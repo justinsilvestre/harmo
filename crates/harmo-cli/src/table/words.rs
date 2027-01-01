@@ -11,6 +11,7 @@ use harmo::considered::{Passed, Stop, Stopped};
 use harmo::engine::parents::opens::{KeptOut, Opens};
 use harmo::engine::ruleset::RuleSet;
 use harmo::engine::search::listener::keys::NamedIn;
+use harmo::offers::offered::kept_key::WhyKept;
 use harmo::offers::offered::reasons::LetIn;
 use harmo::offers::order::look_back::ArrivalAhead;
 use harmo::pitch::tpc_from_name;
@@ -74,7 +75,7 @@ pub fn passed(
             let offered = Passed::Offered { leads_to: None, kept_by: None, rank, why, more, preferred };
             let told = self::passed(&offered, reading, (at, until), (music, rules));
             let led = leads_to.iter().map(|cadence| leading(cadence, reading, music));
-            let kept = kept_by.iter().map(|&tonic| keeping(tonic, reading, music));
+            let kept = kept_by.iter().map(|&why| keeping(why, reading, music));
             let says = std::iter::once(told.says.clone()).chain(led).chain(kept);
             Told { says: says.collect::<Vec<_>>().join("; "), ..told }
         }
@@ -138,10 +139,30 @@ fn leading(ahead: &ArrivalAhead, reading: &Label, music: Music) -> String {
 }
 
 /// Tells why the moment keeps the key of a reading, in which it was first heard: at `tonic` the key's dominant has gone to its tonic.
-fn keeping(tonic: usize, reading: &Label, music: Music) -> String {
-    let (key, tonic) = (words::key(reading.key), music.place(tonic));
+fn keeping(why: WhyKept, reading: &Label, music: Music) -> String {
+    let key = words::key(reading.key);
+    let since = match why {
+        WhyKept::Cadence { tonic } => {
+            format!(
+                "the dominant of {key} goes to its tonic at {}, both in root position",
+                music.place(tonic)
+            )
+        }
+        WhyKept::Dominant { dominant, later } => format!(
+            "the dominant of {key} is heard there, at {}, but none of {} where later music would put that key first",
+            music.place(dominant),
+            words::key(later)
+        ),
+        WhyKept::Opening { tonic } => {
+            return format!(
+                "the music opens on the tonic of {key}, in root position, and the dominant of {key} goes to its tonic at {}, \
+                 so nothing counts against that key",
+                music.place(tonic)
+            );
+        }
+    };
     format!(
-        "the moment was first heard in {key} and keeps it, since the dominant of {key} goes to its tonic at {tonic}, both in root position, so nothing counts against that key"
+        "the moment was first heard in {key} and keeps it, since {since}, so nothing counts against that key"
     )
 }
 
