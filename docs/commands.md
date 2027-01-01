@@ -4,7 +4,7 @@
 uv run tools/prepare_corpus.py            # once: fetch corpora into data/ (about 5 minutes on a fresh checkout)
 cargo build --release
 
-./target/release/harmo analyze score.mxl          # readings, with "?" marking the spans open to interpretation
+./target/release/harmo analyze score.mxl          # readings, with "?" marking the spans for which other readings are offered
 ./target/release/harmo analyze score.mxl --json   # full document: readings offered, findings, what the listener held after each slice
 ./target/release/harmo view score.mxl --out page.html   # a page that shows the score with its analysis
 ./target/release/harmo view data/sources/.../score.mxl --out page.html --expert   # the same, with the piece's expert analyses and where harmo differs
@@ -74,11 +74,11 @@ harmo analyze SCORE [--json]
 
 `SCORE` is a MusicXML or compressed MusicXML file. It takes the options and settings above.
 
-**Span lines.** Each line gives the measure, the start in quarter notes, the key and Roman numeral of the main line, a `?` where the span is open to interpretation (more than one reading is offered for its first slice), and up to three other readings offered for the span at the time, from the states `offer_lag` quarter notes after it begins, as `KEY: FIGURE`. After `once settled:` come the readings offered at `settled_lag`, or `none` where only the span's own reading is left. `(at the beat)` marks a reading that is the chord as sounding at the beat; `(named by the notes)` marks a chord or key that fits the notes but has another name in the interpretation that holds it. From Mozart's K. 279/i:
+**Span lines.** Each line gives the measure, the start in quarter notes, the key and Roman numeral of the main line, a `?` where more than one reading is offered for the span's first slice, and up to three other readings offered for the span at the time, from the states `offer_lag` quarter notes after it begins, as `KEY: FIGURE`. After `once settled:` come the readings offered at `settled_lag`, or `none` where only the span's own reading is left. `(at the beat)` marks a reading that is the chord as sounding at the beat; `(named by the notes)` marks a chord or key that fits the notes but has another name in the interpretation that holds it. From Mozart's K. 279/i:
 
 ```
 m1        0.00  C    I         ? G: IV, e: VI, a: III; once settled: C: I7
-            key open, common chord: I in C, or IV in G (since m1)
+            two keys offered, common chord: I in C, or IV in G (since m1)
 m1        3.75  C    I6        ? C: V2, C: iii, C: ii6
 m2        4.00  C    ii6       ? C: ii65, C: IV, C: viio64
 ```
@@ -141,12 +141,12 @@ The page contains everything it needs except the program that draws the score: t
 
 ### The page
 
-- **Map:** key areas (hatched where the key is open), tonicizations, cadences and phrase endings for the whole piece.
+- **Map:** key areas (hatched where another key is also offered), tonicizations, cadences and phrase endings for the whole piece.
 - **Strip:** the score as one system that scrolls sideways. Repeats are drawn as written, not played out. Chord symbols and analysis labels in the score file are left out.
 - **Lanes,** aligned to the notes:
   - **Phrases:** a bracket for each phrase.
   - **Cadences:** a box from the first chord the detector used to the arrival.
-  - **Key:** a band for each stretch in one key, with the rival key hatched beneath it where the key is open; a box under a pivot chord with its Roman numeral in both keys (`pivot C: IV = G: I`); a dashed `also e` box for any other key in which a shown Roman numeral is written; a white `→ V` box inside the band for a tonicization.
+  - **Key:** a band for each stretch in one key, with another key hatched beneath it where one is also offered; a box under a pivot chord with its Roman numeral in both keys (`pivot C: IV = G: I`); a dashed `also e` box for any other key in which a shown Roman numeral is written; a white `→ V` box inside the band for a tonicization.
   - **Chords:** the chord of each span as a symbol (`G7`, `C/E`), readings that differ only in key shown once, others stacked in offer order.
   - **Roman numerals:** a stack of readings for each span, in offer order, from the readings offered two bars on. A heavier outline marks a span where other readings are offered.
 
