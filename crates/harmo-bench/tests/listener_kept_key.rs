@@ -17,6 +17,7 @@ const CHORALES: &str = "sources/Chorale-Corpus/Bach,_Johann_Sebastian/Chorales";
 const C_MAJOR: Key = Key { tonic: 0, mode: Mode::Major };
 const C_MINOR: Key = Key { tonic: 0, mode: Mode::Minor };
 const E_FLAT_MAJOR: Key = Key { tonic: -3, mode: Mode::Major };
+const G_MAJOR: Key = Key { tonic: 1, mode: Mode::Major };
 const E_MINOR: Key = Key { tonic: 4, mode: Mode::Minor };
 
 /// Bach's chorale 139, m. 2: V–I in C major follows at m. 3.
@@ -47,6 +48,27 @@ fn a_moment_keeps_the_key_whose_dominant_is_heard_where_the_later_key_has_none()
 fn a_moment_does_not_keep_a_key_visited_from_the_later_one() {
     let chorale = format!("{CHORALES}/130/short_score.mxl");
     if let Some(moment) = Moment::hear(&chorale, ("2", 3.0)) {
+        assert!(!moment.is_kept);
+        assert!(!moment.kept.contains(&E_MINOR));
+    }
+}
+
+/// Beethoven's "Waldstein" sonata, op. 53, i, m. 1: the music opens on C major in root position and goes on to D⁷ and G.
+#[test]
+fn the_music_opens_on_its_tonic() {
+    let sonata = "sources/AugmentedNet/rawdata/functional-harmony-micchi/data/BPS/scores/bps_21_01.mxl";
+    if let Some(moment) = Moment::hear(sonata, ("1", 1.0)) {
+        assert!(moment.is_kept);
+        assert_eq!(moment.kept, [C_MAJOR]);
+        assert_eq!(moment.alone, [G_MAJOR]);
+    }
+}
+
+/// Bach's chorale 132 opens on E–G–B, but the dominant of E minor never goes to its tonic in it, so nothing shows that it opened there.
+#[test]
+fn an_opening_whose_key_never_shows_itself_is_not_kept() {
+    let chorale = format!("{CHORALES}/132/short_score.mxl");
+    if let Some(moment) = Moment::hear(&chorale, ("1", 1.0)) {
         assert!(!moment.is_kept);
         assert!(!moment.kept.contains(&E_MINOR));
     }

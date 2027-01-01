@@ -2088,6 +2088,11 @@ pub struct SegmentsHeard {
 }
 
 impl SegmentsHeard {
+    /// The chords heard, in order (`chords::heard`).
+    pub fn chords(&self) -> &[HeardChord] {
+        &self.chords
+    }
+
     /// The segments of the music heard, found once for the moments that ask for them together.
     pub fn shared(heard: &Heard) -> Arc<SegmentsHeard> {
         let find = || Arc::new(SegmentsHeard::of(heard.slices()));

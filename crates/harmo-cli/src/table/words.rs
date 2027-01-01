@@ -153,6 +153,13 @@ fn keeping(why: WhyKept, reading: &Label, music: Music) -> String {
             music.place(dominant),
             words::key(later)
         ),
+        WhyKept::Opening { tonic } => {
+            return format!(
+                "the music opens on the tonic of {key}, in root position, and the dominant of {key} goes to its tonic at {}, \
+                 so nothing counts against that key",
+                music.place(tonic)
+            );
+        }
     };
     format!(
         "the moment was first heard in {key} and keeps it, since {since}, so nothing counts against that key"

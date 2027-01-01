@@ -281,9 +281,12 @@ export interface WholeCost {
 }
 
 /** Why a moment keeps the key in which it was first heard: the key's dominant goes to its tonic, at the slice `tonic`, or its dominant
- * is heard, at the slice `dominant`, but none of the key `later`, which later music would put first. */
+ * is heard, at the slice `dominant`, but none of the key `later`, which later music would put first; or the music opens
+ * on its tonic, and its dominant goes to its tonic, at the slice `tonic`. */
 export type KeptBy =
-  { why: "cadence"; tonic: number } | { why: "dominant"; dominant: number; later: string };
+  | { why: "cadence"; tonic: number }
+  | { why: "dominant"; dominant: number; later: string }
+  | { why: "opening"; tonic: number };
 
 /** The cadence that makes a key clear, and where the key begins because of it (`offers::order::look_back`). */
 export interface ArrivalAhead {

@@ -612,6 +612,8 @@ function keptWords(input: ExplanationInput, key: string, kept: KeptBy): string {
   };
   const first = `This moment was first heard in ${key}, and later music doesn't change that`;
   const nothing = `So nothing counts against ${key} here.`;
+  if (kept.why === "opening")
+    return `The music opens on this chord in root position, and it doesn't go down a fifth from there as a dominant would. The dominant of ${key} goes to its tonic${at(kept.tonic)}. So the chord is heard as the tonic of ${key}, and nothing counts against ${key} here.`;
   if (kept.why === "cadence")
     return `${first}, because the dominant of ${key} goes to its tonic${at(kept.tonic)}, both in root position. ${nothing}`;
   const later = keyWords(kept.later);

@@ -1,12 +1,13 @@
 //! The key that a moment keeps whatever comes later, since it had shown itself as the moment was first heard.
 
 use crate::heard::Heard;
+use crate::offers::beat::BEAT_LEVEL;
 use crate::offers::config::OfferConfig;
-use crate::offers::offered::holders::{Listing, listing, ranked_first_unkept};
-use crate::offers::order::key_index;
+use crate::offers::offered::holders::{Listing, listing, listing_before_home, ranked_first_unkept};
+use crate::offers::order::{SegmentsHeard, key_index};
 use crate::pitch::pitch_class;
 use crate::theory::chord::Quality;
-use crate::theory::key::Key;
+use crate::theory::key::{Key, Mode};
 use crate::theory::label::Label;
 use serde::{Serialize, Serializer};
 use std::sync::Arc;
@@ -32,6 +33,9 @@ pub enum WhyKept {
         #[serde(serialize_with = "by_name")]
         later: Key,
     },
+    /// The music opens on its tonic, and the moment lies in that chord (`opening_tonic`). Somewhere in the music heard its dominant goes to
+    /// its tonic, first at the slice `tonic`.
+    Opening { tonic: usize },
 }
 
 fn by_name<S: Serializer>(key: &Key, serializer: S) -> Result<S::Ok, S::Error> {
@@ -40,6 +44,19 @@ fn by_name<S: Serializer>(key: &Key, serializer: S) -> Result<S::Ok, S::Error> {
 
 /// The key that the moment keeps, where what comes after it was first heard would put another first.
 pub fn kept_key(heard: &Heard, config: &OfferConfig) -> Option<KeptKey> {
+    if let Some(key) = opening_tonic(heard) {
+        let opening = Opening { heard, config: config.unkept() };
+        let here = opening.readings(heard.now())?;
+        if is_first(&here, key) {
+            return None;
+        }
+        // A chord that lacks a member doesn't come in as one of its own (`chords::heard`), but may have another root.
+        let is_opening_chord =
+            here.ranked_first().any(|label| usize::from(pitch_class(label.root)) == key / 2);
+        if let Some(tonic) = opening.confirmed(key).filter(|_| is_opening_chord) {
+            return Some(KeptKey { key, why: WhyKept::Opening { tonic } });
+        }
+    }
     let first = First { heard, config };
     let now = heard.now();
     if first.of(now).last() == heard.last() {
@@ -58,6 +75,60 @@ pub fn kept_key(heard: &Heard, config: &OfferConfig) -> Option<KeptKey> {
         (!first.is_visit_from(index(later), key)).then_some(WhyKept::Dominant { dominant, later })
     });
     why.map(|why| KeptKey { key, why })
+}
+
+/// The key whose tonic the first chord heard is, where the moment lies in it: a major or minor triad in root position, with which the
+/// music begins at the start of a bar or half bar, unless the next chord lies a fifth below, and the first was its dominant. Its notes may
+/// come in one by one.
+fn opening_tonic(heard: &Heard) -> Option<usize> {
+    let segments = SegmentsHeard::shared(heard);
+    let first = segments.chords().first()?;
+    let next =
+        segments.chords().iter().find(|other| pitch_class(other.chord.root) != pitch_class(first.chord.root));
+    if next.is_some_and(|next| heard.now() >= next.slice) {
+        return None;
+    }
+    let mode = match first.chord.quality {
+        Quality::Major => Mode::Major,
+        Quality::Minor => Mode::Minor,
+        _ => return None,
+    };
+    let root = pitch_class(first.chord.root);
+    let opening = &heard.slices()[..=first.slice];
+    let mut notes = opening.iter().flat_map(|slice| &slice.notes);
+    let is_over_root =
+        notes.clone().min_by_key(|note| note.midi).is_some_and(|bass| pitch_class(bass.tpc) == root);
+    let holds_them = notes.all(|note| first.chord.member_index_enharmonic(note.tpc).is_some());
+    let is_dominant = next.is_some_and(|next| (pitch_class(next.chord.root) + 12 - root) % 12 == 5);
+    (opening[0].metric_level > BEAT_LEVEL && is_over_root && holds_them && !is_dominant)
+        .then(|| key_index(root, mode))
+}
+
+/// The slices as all the music heard orders their readings, no key being kept and no chord named from home. Which chords those are is
+/// found from the readings of the opening (`from_home`), among others.
+struct Opening<'a> {
+    heard: &'a Heard<'a>,
+    config: OfferConfig,
+}
+
+impl Opening<'_> {
+    fn readings(&self, at: usize) -> Option<Arc<Listing>> {
+        listing_before_home(&self.heard.when(at, f64::INFINITY), &self.config)
+            .filter(|listing| listing.ranked_first().next().is_some())
+    }
+
+    /// The first tonic triad of `key` in the music heard to which a dominant of the key goes, in any position.
+    fn confirmed(&self, key: usize) -> Option<usize> {
+        let mut is_after_dominant = false;
+        let mut heard = (0..=self.heard.last()).filter_map(|at| Some((at, self.readings(at)?)));
+        let tonic = heard.find(|(_, listing)| {
+            let is_tonic = || listing.ranked_first().any(|label| is_tonic_triad(&label, key));
+            let is_confirmed = is_after_dominant && is_tonic();
+            is_after_dominant = is_dominant(listing, key);
+            is_confirmed
+        });
+        tonic.map(|(at, _)| at)
+    }
 }
 
 /// The slices as all the music heard orders their readings, no key being kept.
@@ -198,6 +269,14 @@ fn is_dominant_reading(label: &Label, key: usize) -> bool {
         _ => false,
     };
     key_of(label) == key && label.tonicized.is_none() && has_leading_tone
+}
+
+/// Whether the reading is the tonic triad of `key`, in any position.
+fn is_tonic_triad(label: &Label, key: usize) -> bool {
+    key_of(label) == key
+        && label.tonicized.is_none()
+        && pitch_class(label.root) == pitch_class(label.key.tonic)
+        && matches!(label.quality, Quality::Major | Quality::Minor)
 }
 
 fn is_first(listing: &Listing, key: usize) -> bool {

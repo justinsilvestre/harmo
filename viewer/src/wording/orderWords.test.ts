@@ -557,6 +557,17 @@ test("says which dominant keeps a moment in the key first heard, where the later
   );
 });
 
+test("says that the music opens on the tonic of the key, and where its dominant shows it", () => {
+  const places = {
+    timeOf: (slice: number) => slice,
+    beatOf: (time: number) => ({ measure: "1", beat: time + 1 }),
+  };
+  const kept_by = { why: "opening", tonic: 2 } as const;
+  expect(textsOf([keyed("C", -14, { kept_by }), keyed("G", -10)], places)).toContain(
+    "The music opens on this chord in root position, and it doesn't go down a fifth from there as a dominant would. The dominant of C major goes to its tonic at m. 1, beat 3. So the chord is heard as the tonic of C major, and nothing counts against C major here.",
+  );
+});
+
 test("says nothing of other keys where the key of a cadence is the only one offered", () => {
   const leads_to = { by: "cadence" as const, arrival: 2, from: 0, begins: "phrase" } as const;
   const texts = textsOf([keyed("C", -14, { leads_to }), keyed("C", -14, { leads_to })]);
