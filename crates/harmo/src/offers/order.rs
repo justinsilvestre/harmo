@@ -20,6 +20,7 @@ pub mod by_resolution;
 mod chords;
 mod closes;
 pub mod cost;
+pub mod delayed;
 pub mod goes_on;
 pub mod least_cost;
 pub mod led_to;

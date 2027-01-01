@@ -27,3 +27,17 @@ fn a_chord_with_its_third_is_not_bare() {
     let readings = offered("cad-7-77b", 4.0, f64::INFINITY);
     assert!(readings.iter().all(|(_, step)| *step != "offer.bare_root"), "{readings:?}");
 }
+
+/// On beat 2 of m. 7 of cad-3-80, B♭ sounds alone, and D joins it before the chord is heard whole.
+#[test]
+fn a_bare_root_goes_on_from_the_beat() {
+    let readings = offered("cad-3-80", 21.0, f64::INFINITY);
+    assert!(is_bare(&readings, "V in Eb"), "{readings:?}");
+}
+
+/// In m. 15 of tps-5-13, E♯ goes to F♯ in octaves.
+#[test]
+fn a_tonic_alone_states_its_triad_after_its_dominant() {
+    let readings = offered("tps-5-13", 43.0, f64::INFINITY);
+    assert!(is_bare(&readings, "i in f#"), "{readings:?}");
+}

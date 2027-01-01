@@ -56,8 +56,20 @@ impl Given {
         self.comes_only_from(|question| {
             matches!(
                 question,
-                Question::RealBass(_) | Question::GoesOn(_) | Question::BareRoot | Question::Prepares(_)
+                Question::RealBass(_)
+                    | Question::GoesOn(_)
+                    | Question::Delayed(_)
+                    | Question::BareRoot(_)
+                    | Question::Prepares(_)
             )
+        })
+    }
+
+    /// Whether the rule that lets it in has found that each note outside its chord goes on by step to it, or that no chord is stated against
+    /// it (`offers::order::{goes_on, delayed, bare_root}`), so that no note is left unexplained.
+    pub fn explains_every_note(&self) -> bool {
+        self.comes_only_from(|question| {
+            matches!(question, Question::GoesOn(_) | Question::Delayed(_) | Question::BareRoot(_))
         })
     }
 

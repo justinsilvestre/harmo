@@ -10,7 +10,7 @@ use crate::offers::order::cost::Limit;
 use crate::offers::order::look_back::{LookBack, LookBacks, Ranked};
 use crate::offers::order::returning::{Returning, returning};
 use crate::offers::order::{KeyFits, Moment, SegmentsHeard};
-use crate::offers::order::{bare_root, goes_on, real_bass};
+use crate::offers::order::{bare_root, delayed, goes_on, real_bass};
 use crate::rules::key::group_boundary::{LOOK_AHEAD, begins_group};
 use crate::theory::label::Label;
 use std::cell::OnceCell;
@@ -60,15 +60,14 @@ pub fn led_to(
     let beside = |at: usize| if at == place.1 { readings.clone() } else { around(at) };
     let real = real_bass::names(place.0, place.1, &beside).into_iter().filter(|(name, _, _)| is_wanted(name));
     let real = real.map(|(name, renamed, real)| (name, renamed, Question::RealBass(real)));
-    let goes_on =
-        goes_on::names(place.0, place.1, &beside).into_iter().filter(|(name, _, _)| is_wanted(name));
+    let is_new = |name: &Label| every || !kept.contains(name);
+    let goes_on = goes_on::names(place.0, place.1, &beside).into_iter().filter(|(name, _, _)| is_new(name));
     let goes_on = goes_on.map(|(name, beside, goes_on)| (name, beside, Question::GoesOn(goes_on)));
-    let moment_now = &place.0[place.1];
-    let bare = own.iter().flat_map(|own| own.first_labels()).filter_map(|first| {
-        Some((bare_root::bare_triad(first.key, moment_now)?, *first, Question::BareRoot))
-    });
-    let bare = bare.filter(|(name, _, _)| is_wanted(name));
-    let others = real.chain(goes_on).chain(bare);
+    let bare = bare_root::names(place.0, place.1, &beside).into_iter().filter(|(name, _, _)| is_new(name));
+    let bare = bare.map(|(name, beside, bare)| (name, beside, Question::BareRoot(bare)));
+    let delayed = delayed::names(place.0, place.1, &beside).into_iter().filter(|(name, _, _)| is_new(name));
+    let delayed = delayed.map(|(name, six_four, comes)| (name, six_four, Question::Delayed(comes)));
+    let others = real.chain(goes_on).chain(delayed).chain(bare);
     for (name, renamed, question) in applied.chain(resolved).chain(preparing).chain(others) {
         if !named.iter().any(|(other, _, _)| *other == name) {
             named.push((name, renamed, question));

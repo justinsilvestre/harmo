@@ -12,6 +12,7 @@ use harmo::offers::offer::pool::reasons::{LeftOut, Offered};
 use harmo::offers::offered::left_behind::{ChordSounding, HowLeft, LeftBehind};
 use harmo::offers::offered::reasons::{LetIn, NotOffered, Question};
 use harmo::offers::order::against::Reason;
+use harmo::offers::order::bare_root::BareRoot;
 use harmo::offers::order::cost::{
     CostsMore, Distance, Item, LeftOver, NOTE, StaysOpen, Stretch, What, margin,
 };
@@ -361,19 +362,63 @@ fn answers(
             }
         }
         Question::GoesOn(goes_on) => {
-            let heard = match goes_on {
-                GoesOn::Through { before, after } => {
-                    format!("it is heard at {} and again at {}", music.place(before), music.place(after))
-                }
-                GoesOn::FromBeat(beat) => format!("it is heard on the beat, at {}", music.place(beat)),
+            let place = |at| music.place(at);
+            let embellishes = |heard: String| {
+                format!(
+                    "{heard}, and the notes at this moment belong to it or go on by step to its notes. So {other} may only embellish it"
+                )
             };
-            format!(
-                "{heard}, and the notes at this moment belong to it or go on by step to its notes. So {other} may only embellish it"
-            )
+            match goes_on {
+                GoesOn::Through { before, after } => {
+                    embellishes(format!("it is heard at {} and again at {}", place(before), place(after)))
+                }
+                GoesOn::FromBeat(beat) => embellishes(format!("it is heard on the beat, at {}", place(beat))),
+                GoesOn::InHeldNotes(from) => format!(
+                    "it is heard at {}, and its root and another of its notes have been held since then. So {other} may only embellish it",
+                    place(from)
+                ),
+                GoesOn::UnderLine(from) => format!(
+                    "it is heard at {}, and since then one line goes on alone. Such a line doesn't state a chord in full, so this chord may \
+                     still be heard under it",
+                    place(from)
+                ),
+                GoesOn::WithSeventh(from) => format!(
+                    "its triad is heard at {}, and its seventh now sounds alone. So the line may add the seventh to that dominant",
+                    place(from)
+                ),
+                GoesOn::ToCome(at) => format!(
+                    "it is heard later in the beat, at {}, and every note of this moment belongs to it. Its notes may come in one after \
+                     another, so it may have begun here already",
+                    place(at)
+                ),
+                GoesOn::InSilence(from) => {
+                    format!(
+                        "it is heard at {}, and nothing sounds now, so it may still be heard",
+                        place(from)
+                    )
+                }
+            }
         }
-        Question::BareRoot => "only its root sounds, or its root and its fifth. That is often how the tonic or dominant of a key is \
-                               stated, in a line alone or in octaves, or where a chord is incomplete"
-            .into(),
+        Question::Delayed(comes) => format!(
+            "{other} delays this dominant, which comes over the same bass at {}. Such a six-four stands for the dominant",
+            music.place(comes)
+        ),
+        Question::BareRoot(bare) => {
+            let often = "That is often how the tonic or dominant of a key is stated, in a line alone or in octaves, or where a chord is \
+                         incomplete";
+            match bare {
+                BareRoot::Sounds => format!("only its root sounds, or its root and its fifth. {often}"),
+                BareRoot::OnBeat(beat) => format!(
+                    "only its root sounds at {}, or its root and its fifth. {often}. Every note since then belongs to the chord or goes \
+                     on by step to one of its notes",
+                    music.place(beat)
+                ),
+                BareRoot::AfterDominant(at) => format!(
+                    "only its root sounds, or its root and its fifth, right after the dominant of its key at {}. {often}",
+                    music.place(at)
+                ),
+            }
+        }
         Question::ParallelMode => format!("it is the chord of {other}, named in the parallel key"),
         Question::CommonChord => {
             let key = words::key(reading.key);

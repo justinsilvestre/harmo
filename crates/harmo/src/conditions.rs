@@ -136,6 +136,7 @@ pub const fn rule_name(basis: Basis) -> &'static str {
         Basis::Decision(79) => "the rule that a six-four over a pedal is named without its inversion",
         Basis::Decision(80) => "the rule that a chord goes on while notes may only embellish it",
         Basis::Decision(81) => "the rule that the root of the tonic or dominant alone states its triad",
+        Basis::Decision(82) => "the rule that the dominant is named from the six-four that delays it",
         Basis::Decision(53) => "the rule that a note of a broken chord makes no inversion",
         Basis::Decision(54) => "the rule that a leading chord is heard above a tonic pedal",
         Basis::Decision(58) => "the rule that notes no chord accounts for end no interpretation",
@@ -891,12 +892,19 @@ fn of_question(question: Question) -> Condition {
             "offers::order::real_bass",
         ),
         Question::GoesOn(_) => condition(
-            "a chord heard on the beat, or before a moment and after it, goes on where the notes may only embellish it",
+            "a chord heard at another moment goes on where the notes may only embellish it, or where a line alone, a silence or some of its \
+             own notes leave room for it",
             Basis::Decision(80),
-            Some("B&S pp. 331, 338; Temperley 2001, pp. 151, 153"),
+            Some("B&S pp. 83, 331, 338; KPA p. 213; Temperley 2001, pp. 151, 153, 159"),
             "offers::order::goes_on",
         ),
-        Question::BareRoot => condition(
+        Question::Delayed(_) => condition(
+            "the dominant is named from the six-four that delays it",
+            Basis::Decision(82),
+            Some("KPA pp. 135, 286"),
+            "offers::order::delayed",
+        ),
+        Question::BareRoot(_) => condition(
             "the root of the tonic or dominant, alone or with its fifth, states its triad",
             Basis::Decision(81),
             Some("Caplin pp. 114–115; KPA p. 222; Temperley 2001, p. 159"),

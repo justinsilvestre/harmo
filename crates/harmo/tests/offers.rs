@@ -3,6 +3,7 @@
 mod added;
 mod bare_root;
 mod beat_figure;
+mod delayed;
 mod from_home;
 mod given;
 mod goes_on;

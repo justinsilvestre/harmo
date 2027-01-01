@@ -376,7 +376,16 @@ fn led_to_dominants(
     let named: Vec<Given> = named
         .filter_map(|(name, renamed, question)| Some(given(&renamed)?.renamed(name, question)))
         .collect();
-    affordable_names(heard, named, kept, (tells, |moment, labels, _| costs(moment, labels)))
+    let (explaining, named): (Vec<Given>, Vec<Given>) =
+        named.into_iter().partition(Given::explains_every_note);
+    let (mut named, too_costly) =
+        affordable_names(heard, named, kept, (tells, |moment, labels, _| costs(moment, labels)));
+    for (given, why) in
+        Decided::each(explaining, |_| Ok::<_, TooCostly>(Affordable { more: 0.0 })).kept.into_items()
+    {
+        named.add(given, why);
+    }
+    (named, too_costly)
 }
 
 /// What each reading costs, given how many of them are new names for chords (`costs`).

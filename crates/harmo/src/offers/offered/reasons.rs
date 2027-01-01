@@ -4,12 +4,13 @@ use crate::engine::decision::Reason;
 use crate::offers::offer::filter::Unheard;
 use crate::offers::offer::pool::reasons::{LeftOut, Offered};
 use crate::offers::offer::{
-    BARE_ROOT, BY_RESOLUTION, COMMON_CHORD_BEFORE_SIGN, FROM_HOME, GOES_ON, LEADS_TO_CHORD,
+    BARE_ROOT, BY_RESOLUTION, COMMON_CHORD_BEFORE_SIGN, DELAYED_DOMINANT, FROM_HOME, GOES_ON, LEADS_TO_CHORD,
     LEADS_TO_DOMINANT, PREPARES_APPLIED, REAL_BASS,
 };
 use crate::offers::offered::from_home::HomeBeneath;
 use crate::offers::offered::left_behind::{HowLeft, LeftBehind};
 use crate::offers::order::applied_to::AppliedTo;
+use crate::offers::order::bare_root::BareRoot;
 use crate::offers::order::cost::{CostsMore, TOO_COSTLY};
 use crate::offers::order::goes_on::GoesOn;
 use crate::offers::order::led_to::LedTo;
@@ -71,8 +72,10 @@ pub enum Question {
     RealBass(RealBass),
     /// Whether a chord heard on the beat, or before the moment and after it, goes on at the moment.
     GoesOn(GoesOn),
+    /// Whether a six-four belongs to the dominant that it delays, which comes at this slice.
+    Delayed(usize),
     /// Whether the root of the tonic or dominant alone states its triad.
-    BareRoot,
+    BareRoot(BareRoot),
 }
 
 /// Why a reading that a hypothesis gives, or an answer to a question it leaves open, is not offered.
@@ -134,7 +137,8 @@ impl Reason for Question {
             Question::FromHome(_) => FROM_HOME,
             Question::RealBass(_) => REAL_BASS,
             Question::GoesOn(_) => GOES_ON,
-            Question::BareRoot => BARE_ROOT,
+            Question::Delayed(_) => DELAYED_DOMINANT,
+            Question::BareRoot(_) => BARE_ROOT,
         }
     }
 }
