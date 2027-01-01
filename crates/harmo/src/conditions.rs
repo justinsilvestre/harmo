@@ -124,6 +124,10 @@ pub const fn rule_name(basis: Basis) -> &'static str {
         Basis::Decision(71) => {
             "the rule that a chord whose sound has several names is named by where it goes"
         }
+        Basis::Decision(72) => {
+            "the rule that the low note from which a figure rises after a rest is its bass"
+        }
+        Basis::Decision(73) => "the rule that a chord's bass may come in after its other notes",
         Basis::Decision(53) => "the rule that a note of a broken chord makes no inversion",
         Basis::Decision(54) => "the rule that a leading chord is heard above a tonic pedal",
         Basis::Decision(58) => "the rule that notes no chord accounts for end no interpretation",
@@ -585,6 +589,15 @@ pub const BORNE_OUT: Condition = condition(
     "offer::pool::judge",
 );
 
+/// A dominant seventh is offered though its third is silent.
+pub const WITHOUT_THIRD: Condition = condition(
+    "the dominant seventh of a key is heard though its third is silent, where its root, fifth and seventh sound, every note of the \
+     moment belongs to it or resolves within it, and the music goes on to the tonic",
+    Basis::Decision(49),
+    Some("KPA pp. 224–225; ASC p. 446"),
+    "offers::evidence::notes",
+);
+
 /// A reading is left out at a moment where a note struck on a beat stays while its chord is hardly heard.
 pub const CHORD_NOT_SUGGESTED: Condition = condition(
     "a note struck on a beat that stays for a beat, while fewer than two notes of a chord that lacks it sound, is a note of \
@@ -624,12 +637,22 @@ pub const LED_BY_BASS: Condition = condition(
 /// A reading is offered over the bass that leads its chord, though another member of the chord has been the bass since.
 pub const OVER_LEADING_BASS: Condition = condition(
     "while a chord lasts it is heard over the bass that leads it, which was struck on a beat, until another of its notes is \
-     struck in the bass on as strong a beat, or lower, or on a beat under a note outside the chord, or its root on any beat \
+     struck in the bass on as strong a beat, or lower, or on a beat under a note outside the chord and not as a \
+     note of a quick broken chord above it, or its root on any beat \
      after its fifth or seventh; a note of a quick broken \
      chord takes the lead only by lying lower, and the fifth under the root only by its beat; a cadential six-four is not \
      heard over an earlier bass",
     Basis::Decision(67),
     Some("KPA pp. 115, 134, 135; ASC p. 356"),
+    "offer::pool::leading_bass",
+);
+
+/// A reading is offered over the low note from which a figure rises, though the figure's other notes sound lowest since.
+pub const UNDER_A_FIGURE: Condition = condition(
+    "while a chord lasts it is heard over the low note that begins a quick broken chord after a rest, under or beside \
+     another line, though that note falls between the beats, until a bass takes the lead from it as from one struck on a beat",
+    Basis::Decision(72),
+    Some("KPA pp. 115, 134"),
     "offer::pool::leading_bass",
 );
 
@@ -640,6 +663,24 @@ pub const ROOT_TO_COME: Condition = condition(
     Basis::Decision(68),
     Some("ASC p. 355"),
     "offer::pool::leading_bass",
+);
+
+/// A reading is offered over the note with which the bass line comes in under its chord.
+pub const ENTERING_BASS: Condition = condition(
+    "where the bass line rests as the upper voices begin a chord, the chord is offered over the note with which that line comes in \
+     under them on a beat, before the music leaves the chord",
+    Basis::Decision(73),
+    Some("ASC p. 355; Temperley 2001, p. 150"),
+    "offer::pool::entering_bass",
+);
+
+/// A reading is offered over the note to which one held over in the bass resolves.
+pub const SUSPENDED_BASS: Condition = condition(
+    "where the bass holds a note outside a chord as the chord begins and goes from it by step to a note of the chord, the chord is \
+     offered over that note",
+    Basis::Decision(73),
+    Some("KPA p. 196; ASC p. 392"),
+    "offer::pool::entering_bass",
 );
 
 /// A reading is offered above a tonic pedal, none of its chord's notes being the bass.
@@ -741,7 +782,10 @@ fn of_offered(offered: &Offered) -> Condition {
         Offered::BorneOut { bass: BassHeard::TonicPedal, .. } => TONIC_PEDAL,
         Offered::BorneOut { bass: BassHeard::LedChord, .. } => LED_BY_BASS,
         Offered::BorneOut { bass: BassHeard::Leading, .. } => OVER_LEADING_BASS,
+        Offered::BorneOut { bass: BassHeard::UnderFigure, .. } => UNDER_A_FIGURE,
         Offered::BorneOut { bass: BassHeard::ToCome, .. } => ROOT_TO_COME,
+        Offered::BorneOut { bass: BassHeard::Entering, .. } => ENTERING_BASS,
+        Offered::BorneOut { bass: BassHeard::Suspended, .. } => SUSPENDED_BASS,
         Offered::BorneOut { .. } => BORNE_OUT,
         Offered::LeftOpen(_) => LEFT_OPEN,
         Offered::NoneBorneOut => NONE_BORNE_OUT,

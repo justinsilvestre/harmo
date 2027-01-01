@@ -31,10 +31,15 @@ impl LetIn {
         }
     }
 
+    /// Why the pool offers the reading that the hypothesis gives.
+    pub fn held(&self) -> Offered {
+        let (LetIn::Held(held) | LetIn::Answer { held, .. }) = self;
+        *held
+    }
+
     /// Why the answer to a question that `reading`, offered for this reason, leaves open is offered.
     pub fn answered(self, question: Question, reading: Label) -> LetIn {
-        let (LetIn::Held(held) | LetIn::Answer { held, .. }) = self;
-        LetIn::Answer { question, reading, held }
+        LetIn::Answer { question, reading, held: self.held() }
     }
 }
 

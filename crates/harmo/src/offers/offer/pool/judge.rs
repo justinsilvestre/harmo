@@ -12,6 +12,7 @@ use crate::offers::offer::common_chord::named_in;
 use crate::rules::chord::condition::stray::{Stray, StrayBy, stray_note, unresolved_notes};
 use crate::rules::chord::let_go::{self, LetGo};
 use crate::rules::chord::sounding;
+use crate::rules::grounds::HeardNote;
 use crate::theory::chord::Chord;
 use crate::theory::diatonic::is_diatonic;
 use crate::theory::label::Label;
@@ -387,6 +388,7 @@ fn leave_out_over_figure_notes(heard: &Heard, cases: &[Case], outcomes: &mut [Ou
     let standing: Vec<(Label, usize)> = standing.collect();
     let mut basses: FastHashMap<Chord, Option<Basses>> = FastHashMap::default();
     let mut notes: FastHashMap<Label, Option<Stray>> = FastHashMap::default();
+    let slices = heard.slices();
     for (case, outcome) in cases.iter().zip(outcomes).filter(|(_, outcome)| outcome.is_ok()) {
         let label = case.label;
         let note = *notes.entry(label).or_insert_with(|| {
@@ -395,6 +397,12 @@ fn leave_out_over_figure_notes(heard: &Heard, cases: &[Case], outcomes: &mut [Ou
             figure_note(label, basses.as_ref()?, &standing)
         });
         let Some(note) = note else { continue };
+        let StrayBy::FigureNote { lowest } = note.by else { continue };
+        // The bass that bears the reading out may be another note of the same name, below all those of the figure.
+        let is_below = |bass: HeardNote| bass.note(slices).midi < lowest.note(slices).midi;
+        if matches!(outcome, Ok(Offered::BorneOut { notes, .. }) if is_below(notes.bass)) {
+            continue;
+        }
         if let Err(why) = fails(true, || LeftOut::KeptOut(note)) {
             *outcome = Err(why);
         }
@@ -436,7 +444,11 @@ fn offer_left_open(
         let is_resolved = resolved.entry((end, chord));
         *is_resolved.or_insert_with(|| unresolved_notes(slices, chord, end, heard.now()).is_empty())
     };
-    if cases.iter().zip(&*outcomes).any(|(case, outcome)| outcome.is_ok() && leaves_none(case)) {
+    // A dominant heard without its third has a silent member itself, so it doesn't tell against another chord that has one.
+    let is_whole = |case: &Case, outcome: &Outcome| {
+        outcome.is_ok_and(|offered| !offered.lacks_third(case.label.chord()))
+    };
+    if cases.iter().zip(&*outcomes).any(|(case, outcome)| is_whole(case, outcome) && leaves_none(case)) {
         return;
     }
     let is_open = |case: &Case| sounding::leave_open(sounding, case.label.chord(), case.label.bass());

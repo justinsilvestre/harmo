@@ -7,7 +7,7 @@ use super::key_changes::{KeyChangeCounts, count_key_changes};
 use super::layer::coverage::{LayerCoverage, LayerSummary};
 use super::layer::judged::{LayerAlternatives, layer_alternatives};
 use super::offered::counts::{OfferedCounts, offered_counts};
-use super::offered::lists::{OfferedLists, Standings, dump_shared_miss};
+use super::offered::lists::{OfferedLists, Standings, dump_missed_views, dump_shared_miss};
 use super::offered::order::ExpertRanks;
 use super::offered::preferred::PreferredCounts;
 use super::offered::readings::by_reading;
@@ -164,6 +164,9 @@ fn experts_offered(
     };
     for (frame, labels) in piece.frames_of_two_experts() {
         offered.layers.add_frame(&layers[frame], labels);
+        if prints_misses {
+            dump_missed_views(&piece.id, &piece.measures, frame, (&layers[frame], point), labels);
+        }
         if !is_main_labelled(frame) {
             continue;
         }

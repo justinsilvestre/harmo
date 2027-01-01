@@ -102,7 +102,7 @@ pub struct JointOfferOutput {
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub above_pedal: bool,
     /// The bass over which the reading's chord is heard, where that isn't the lowest note at the moment but one that the chord
-    /// had before or comes to have (decisions 52, 55, 67 and 68).
+    /// had before or comes to have (decisions 52, 55, 67, 68, 72 and 73).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub bass_elsewhere: Option<BassElsewhere>,
     /// Where the reading's chord is told to begin (`told::chord_start`), and where the segment of that hypothesis that covers
@@ -268,7 +268,7 @@ fn joint_offers(context: &OfferContext) -> Vec<JointOfferOutput> {
     }
     for (offer, bass) in offers.iter_mut().zip(listing.basses_elsewhere()) {
         offer.bass_elsewhere = bass.map(|(how, note)| BassElsewhere {
-            is_to_come: how == BassHeard::ToCome,
+            is_to_come: matches!(how, BassHeard::ToCome | BassHeard::Entering | BassHeard::Suspended),
             name: tpc_name(note.tpc()),
             onset: context.heard.slices()[note.slice()].start,
         });

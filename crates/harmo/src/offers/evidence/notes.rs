@@ -6,9 +6,11 @@ use crate::engine::model::{KeyHypothesisId, KeySegment};
 use crate::heard::Heard;
 use crate::offers::beat::{BEAT_LEVEL, end_after, unit};
 use crate::offers::offer::pool::chord_bass::Basses;
+use crate::offers::offer::pool::entering_bass::{entering, suspended};
 use crate::offers::offer::pool::leading_bass::root_to_come;
 use crate::offers::offer::pool::member_bass::{self, MemberBass};
 use crate::pitch::{Tpc, pitch_class};
+use crate::rules::chord::condition::stray::unresolved_notes;
 use crate::rules::grounds::{HeardNote, HeardNotes};
 use crate::score::slicing::{Slice, SliceNote};
 use crate::theory::chord::{Chord, Quality};
@@ -50,8 +52,14 @@ pub enum BassHeard {
     LedChord,
     /// The bass struck on the strongest beat, though another note of its chord has been the bass since (decision 67).
     Leading,
+    /// The low note from which a quick broken chord rises after a rest, struck between the beats (decision 72).
+    UnderFigure,
     /// The root of a six-four, which comes into the bass after it (decision 68).
     ToCome,
+    /// The note with which the bass line comes in after the chord's other notes (decision 73).
+    Entering,
+    /// The note to which one held over in the bass resolves (decision 73).
+    Suspended,
     /// The lowest of the notes that stated the chord before a line went on alone (decision 55).
     UnderLine,
     /// None of its notes: a tonic pedal sounds below it (decision 54).
@@ -71,7 +79,7 @@ pub struct NotesFound {
     ///   are not given;
     /// - for `LedChord`, the bass where it was struck on the strongest beat, and where it lay lowest. It is compared with every lowest note since the
     ///   chord began or was last left, and each note outside the chord goes on to one of it, which are not given;
-    /// - for `Leading`, the lowest note at the moment. The bass is compared with every lowest note since the chord began or was
+    /// - for `Leading` and `UnderFigure`, the lowest note at the moment. The bass is compared with every lowest note since the chord began or was
     ///   last left, which are not given;
     /// - for `ToCome`, the fifth where it was struck, and at the moment where it is held. The notes between it and the root
     ///   are not given;
@@ -82,6 +90,13 @@ pub struct NotesFound {
 }
 
 impl NotesFound {
+    /// Reports whether these notes bear out a dominant seventh chord without its third (`is_heard_without_third`).
+    pub fn lack_third(&self, chord: Chord) -> bool {
+        let third = chord.members().nth(1).map(pitch_class);
+        chord.quality == Quality::DominantSeventh
+            && !self.members.iter().any(|note| Some(class_of(&note)) == third)
+    }
+
     pub fn notes(&self) -> impl Iterator<Item = HeardNote> + '_ {
         [self.bass].into_iter().chain(self.members.iter()).chain(self.also.iter())
     }
@@ -225,6 +240,22 @@ impl MomentNotes {
         member: &dyn Fn() -> Option<MemberBass>,
         own: Option<(usize, usize)>,
     ) -> Borne {
+        let borne = self.bear_out_by_members(heard, label, member, own)?;
+        if borne.1.lack_third(label.chord())
+            && !own.is_some_and(|own| is_heard_as_dominant(heard, label, own))
+        {
+            return Err(Lacking::Members(Silent([label.chord().members().nth(1), None, None, None])));
+        }
+        Ok(borne)
+    }
+
+    fn bear_out_by_members(
+        &self,
+        heard: &Heard,
+        label: &Label,
+        member: &dyn Fn() -> Option<MemberBass>,
+        own: Option<(usize, usize)>,
+    ) -> Borne {
         let lacking = match self.bass_or_member_heard(heard, label, member) {
             None => Lacking::Bass { needed: label.bass(), heard: self.lowest_heard() },
             Some((bass, also)) => match self.members_near(heard, label.chord(), own) {
@@ -236,20 +267,26 @@ impl MomentNotes {
     }
 
     /// Returns the members that identify a chord where they sound in the moment's slice, its beat, the last slice before a rest,
-    /// or the span of the chord, the first of these that has them all; or those silent in the last of them.
+    /// or the span of the chord, the first of these that has them all, or else the first that lacks only the third of a dominant
+    /// seventh; or those silent in the last of them.
     fn members_near(
         &self,
         heard: &Heard,
         chord: Chord,
         own: Option<(usize, usize)>,
     ) -> Result<HeardNotes, Silent> {
-        let mut found = identifying_members(heard.slices(), self.spans[0], chord);
-        for span in
-            [Some(self.spans[1]), self.before_silence_at.map(|at| (at, at)), own].into_iter().flatten()
-        {
-            found = found.or_else(|_| identifying_members(heard.slices(), span, chord));
+        let slices = heard.slices();
+        let before_silence = self.before_silence_at.map(|at| (at, at));
+        let spans = [Some(self.spans[0]), Some(self.spans[1]), before_silence, own];
+        let spans = spans.into_iter().flatten();
+        let mut found = whole_members(slices, self.spans[0], chord);
+        for span in spans.clone().skip(1) {
+            found = found.or_else(|_| whole_members(slices, span, chord));
         }
-        found
+        found.or_else(|silent| {
+            let mut spans = spans;
+            spans.find_map(|span| identifying_members(slices, span, chord).ok()).ok_or(silent)
+        })
     }
 
     /// Returns the note that bears out the bass of a reading whose chord began at slice `start` as `bear_out_past` asks, if one
@@ -327,15 +364,51 @@ impl MomentNotes {
         let under_line = basses.heard_under_a_line(slices, now, chord, bass);
         let under_line = under_line.map(|notes| (BassHeard::UnderLine, notes));
         let led = || basses.still_heard(slices, now, chord, bass).map(|notes| (BassHeard::LedChord, notes));
-        let leads = || basses.led(slices, now, chord, bass).map(|notes| (BassHeard::Leading, notes));
+        let leads = || basses.led(slices, now, chord, bass);
         let to_come =
             || root_to_come(slices, (now, end), chord, bass).map(|notes| (BassHeard::ToCome, notes));
-        under_line.or_else(led).or_else(leads).or_else(to_come)
+        let span = (start, now, end.min(slices.len() - 1));
+        let entering = || entering(slices, span, chord, bass).map(|notes| (BassHeard::Entering, notes));
+        let suspended = || suspended(slices, span, chord, bass).map(|notes| (BassHeard::Suspended, notes));
+        under_line.or_else(led).or_else(leads).or_else(to_come).or_else(entering).or_else(suspended)
     }
 
     fn is_bass_lowest(&self, label: &Label) -> bool {
         self.lowest.iter().any(|note| class_of(note) == pitch_class(label.bass()))
     }
+}
+
+/// Reports whether a dominant seventh whose third is silent from slice `start` to slice `end`, where its chord lasts, is still heard as one
+/// (decision 49 of docs/design/listener-state.md):
+/// - It is the dominant of its own key. An applied dominant is known by its third: "the temporary leading tone, taken by itself,"
+///   is what tonicizes (Aldwell, Schachter and Cadwallader 2019, p. 549).
+/// - It leaves no note of the moment unresolved.
+/// - It goes on to its tonic.
+fn is_heard_as_dominant(heard: &Heard, label: &Label, (_, end): (usize, usize)) -> bool {
+    let slices = &heard.slices()[..=heard.last()];
+    is_own_dominant(label)
+        && unresolved_notes(slices, label.chord(), end, heard.now()).is_empty()
+        && goes_to_tonic(slices, label, end)
+}
+
+/// Reports whether a reading's chord stands on the fifth degree of its key, and isn't applied to another.
+fn is_own_dominant(label: &Label) -> bool {
+    let degree = (pitch_class(label.chord().root) + 12 - pitch_class(label.key.tonic)) % 12;
+    label.tonicized.is_none() && degree == 7
+}
+
+/// Reports whether the music goes on from a dominant that lasts to slice `end` to the tonic of its key: the tonic and its third
+/// sound in the beat, or what is left of it, in which the next chord begins. They do in I, in I⁶ and in the VI of a deceptive cadence.
+fn goes_to_tonic(slices: &[Slice], label: &Label, end: usize) -> bool {
+    let next = end + 1;
+    if next >= slices.len() {
+        return false;
+    }
+    let until = unit(slices, next, BEAT_LEVEL).window().1.max(next + 1);
+    let classes = classes_of(slices, (next, until - 1));
+    let tonic = pitch_class(label.key.tonic);
+    let sounds = |above: u8| classes & 1 << ((tonic + above) % 12) != 0;
+    sounds(0) && (sounds(3) || sounds(4))
 }
 
 /// Returns the note by which the bass that a reading names was last lowest from slice `start` to before slice `now`, if it was.
@@ -409,13 +482,37 @@ pub fn identifying_members(
     identifying_members_among(slices, over, chord, |_| true)
 }
 
+/// Returns what `identifying_members` does, with the third always asked for.
+fn whole_members(slices: &[Slice], over: (usize, usize), chord: Chord) -> Result<HeardNotes, Silent> {
+    members_among(slices, over, chord, &|_| true).map_err(|(_, silent)| silent)
+}
+
 /// Returns what `identifying_members` does, reading only the notes that `counts` accepts.
 pub fn identifying_members_among(
     slices: &[Slice],
-    (first, last): (usize, usize),
+    over: (usize, usize),
     chord: Chord,
     counts: impl Fn(&SliceNote) -> bool,
 ) -> Result<HeardNotes, Silent> {
+    let (first, last) = over;
+    members_among(slices, over, chord, &counts).or_else(|(found, silent)| {
+        let is_heard = |member| silent.iter().all(|other| other != member);
+        let fifth = chord.members().nth(2).filter(|_| is_heard_without_third(chord, is_heard));
+        let is_fifth = |note: &SliceNote| {
+            counts(note) && fifth.is_some_and(|fifth| pitch_class(note.tpc) == pitch_class(fifth))
+        };
+        let note = (first..=last).find_map(|at| HeardNote::find(slices, at, is_fifth)).ok_or(silent)?;
+        Ok(HeardNotes::found(found.iter().chain([note])))
+    })
+}
+
+/// Returns a note for each of the members that identify a chord; or those found and the members silent, if any are.
+fn members_among(
+    slices: &[Slice],
+    (first, last): (usize, usize),
+    chord: Chord,
+    counts: &dyn Fn(&SliceNote) -> bool,
+) -> Result<HeardNotes, (HeardNotes, Silent)> {
     let (mut found, mut silent) = ([None; 4], [None; 4]);
     identifying(chord).zip(&mut silent).for_each(|(member, place)| *place = Some(member));
     for at in first..=last {
@@ -430,7 +527,16 @@ pub fn identifying_members_among(
             return Ok(HeardNotes::found(found.into_iter().flatten()));
         }
     }
-    Err(Silent(silent))
+    Err((HeardNotes::found(found.into_iter().flatten()), Silent(silent)))
+}
+
+/// Reports whether a chord may be heard though its third is silent, where `is_heard` says which of the members that identify it sound: a
+/// dominant seventh whose root and seventh do, if its fifth sounds with them. "Neither root nor 7th can be omitted", but "examples with the 3rd omitted are not
+/// rare" (Kostka, Payne and Almén 2023, p. 224).
+pub fn is_heard_without_third(chord: Chord, is_heard: impl Fn(Tpc) -> bool) -> bool {
+    let is_third = |member: Tpc| chord.members().nth(1) == Some(member);
+    chord.quality == Quality::DominantSeventh
+        && identifying(chord).all(|member| is_third(member) || is_heard(member))
 }
 
 /// Returns a note for each member of a chord that sounds from the first to the last slice given.
@@ -513,6 +619,7 @@ mod tests {
     use super::*;
     use crate::engine::test_layers::slice_of;
     use crate::pitch::tpc_from_name;
+    use crate::theory::key::Key;
 
     fn window(names: &[&str]) -> Window {
         let spelled: Vec<Tpc> = names.iter().map(|name| tpc_from_name(name).unwrap()).collect();
@@ -585,5 +692,44 @@ mod tests {
         assert_eq!(places, [(0, 43), (1, 59)]);
         let silent = identifying_members(&slices, (0, 1), seventh).unwrap_err();
         assert_eq!(silent.iter().collect::<Vec<_>>(), [tpc_from_name("F").unwrap()]);
+    }
+
+    #[test]
+    fn a_dominant_seventh_is_found_by_its_fifth_where_its_third_is_silent() {
+        let slices = [slice_of(0.0, &[("G", 43), ("F", 65)]), slice_of(1.0, &[("D", 62)])];
+        let lacks_third = |quality| {
+            let chord = chord("G", quality);
+            let members = identifying_members(&slices, (0, 1), chord).ok()?;
+            let bass = HeardNote::lowest(&slices, 0)?;
+            Some(NotesFound { bass, members, also: HeardNotes::default() }.lack_third(chord))
+        };
+        assert_eq!(lacks_third(Quality::DominantSeventh), Some(true));
+        assert_eq!(lacks_third(Quality::MinorSeventh), None);
+        assert!(identifying_members(&slices[..1], (0, 0), chord("G", Quality::DominantSeventh)).is_err());
+    }
+
+    /// The seventh chord on the fourth degree of E minor has the notes of a dominant seventh, but is no dominant there.
+    #[test]
+    fn a_dominant_seventh_on_another_degree_is_not_the_dominant_of_its_key() {
+        let on = |root: &str, tonic: &str| {
+            let chord = chord(root, Quality::DominantSeventh);
+            is_own_dominant(&Label::new(Key::parse(tonic, "minor").unwrap(), None, chord, chord.root))
+        };
+        assert!(on("A", "D"));
+        assert!(!on("A", "E"));
+    }
+
+    #[test]
+    fn a_dominant_goes_to_the_tonic_where_that_and_its_third_sound_next() {
+        let dominant = slice_of(0.0, &[("G", 43), ("D", 62), ("F", 65)]);
+        let goes = |next: &[(&str, i32)]| {
+            let c = Key::parse("C", "major").unwrap();
+            let label =
+                Label::new(c, None, chord("G", Quality::DominantSeventh), tpc_from_name("G").unwrap());
+            goes_to_tonic(&[dominant.clone(), slice_of(1.0, next)], &label, 0)
+        };
+        assert!(goes(&[("C", 48), ("E", 64)]));
+        assert!(goes(&[("A", 45), ("C", 60), ("E", 64)]), "in a deceptive cadence");
+        assert!(!goes(&[("C", 48), ("F", 65), ("A", 69)]));
     }
 }

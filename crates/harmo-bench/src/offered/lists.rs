@@ -4,6 +4,7 @@
 use crate::judging_point::JudgingPoint;
 use crate::practical::Category;
 use crate::practical::tally::OfferedVerdict;
+use harmo::offers::layer::LayerOffers;
 use harmo::offers::preferred::reasons::Because;
 use harmo::pitch::{tpc_from_name, tpc_name};
 use harmo::theory::chord::{QUALITIES, Quality};
@@ -396,4 +397,25 @@ pub fn dump_shared_miss(
         chord as u8,
         thin as u8
     );
+}
+
+/// Prints, for diagnosis, each of two experts' readings of a frame that is not offered where they differ, with the other's reading and
+/// whether that one is offered.
+pub fn dump_missed_views(
+    piece: &str,
+    measures: &[harmo::score::model::Measure],
+    frame: usize,
+    (offers, point): (&LayerOffers, JudgingPoint),
+    (first, second): (&Label, &Label),
+) {
+    use harmo::theory::label::matching::is_exact_match;
+    if point != JudgingPoint::End || is_exact_match(first, second) {
+        return;
+    }
+    let is_offered = |label: &Label| offers.numerals.iter().any(|numeral| is_exact_match(numeral, label));
+    let place = crate::compare_runs::position::place_of(measures, frame).unwrap_or_default();
+    for (missed, other) in [(first, second), (second, first)].into_iter().filter(|(l, _)| !is_offered(l)) {
+        let (missed, is_other) = (reading_text(missed), is_offered(other) as u8);
+        eprintln!("VIEWMISS\t{piece}\t{frame}\t{place}\t{missed}\t{}\t{is_other}", reading_text(other));
+    }
 }

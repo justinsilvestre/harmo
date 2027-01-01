@@ -96,3 +96,23 @@ fn a_bass_moving_before_the_embellishments_resolve_rules_the_chord_out() {
     let passing = [("A", 45, 1, true), ("C", 60, 2, false), ("E", 64, 3, false), ("G", 67, 4, false)];
     assert_eq!(heard_from_six_four(&passing), Err(Ruled::ChangeNotReturned));
 }
+
+/// Hears F major seventh as a figure's F leaps up to its C within a beat, or on the next beat, A held above or struck again.
+fn heard_in_a_figure(level: u8, is_held: bool) -> Result<ChordListening, Ruled> {
+    let root = [("F", 41, 1, true), ("A", 69, 2, true), ("E", 76, 3, true)];
+    let fifth = [("C", 48, 1, true), ("A", 69, 2, !is_held), ("E", 76, 3, true)];
+    let mut slices = slices(&[(0.0, &root), (0.25, &fifth)]);
+    (slices[0].metric_level, slices[1].metric_level) = (4, level);
+    hear_through(&slices, chord("F", Quality::MajorSeventh), 0, 1)
+}
+
+#[test]
+fn a_figure_leaping_from_the_root_under_a_held_note_states_no_triad_without_it() {
+    assert_eq!(heard_in_a_figure(0, true).unwrap().change, None);
+}
+
+#[test]
+fn a_triad_without_the_root_is_another_chord_on_a_beat_or_where_no_note_is_held() {
+    assert_eq!(heard_in_a_figure(2, true), Err(Ruled::ChangeByLeap));
+    assert_eq!(heard_in_a_figure(0, false), Err(Ruled::ChangeByLeap));
+}
