@@ -11,7 +11,7 @@
 use super::look_back::Ranked;
 use super::six_fours::is_cadential_on;
 use crate::pitch::{Tpc, pitch_class};
-use crate::rules::chord::condition::stray::unresolved_notes;
+use crate::rules::chord::condition::stray::every_note_resolves;
 use crate::score::slicing::Slice;
 use crate::theory::chord::Chord;
 use crate::theory::label::Label;
@@ -143,7 +143,7 @@ impl<R: Fn(usize) -> Option<Arc<Ranked>>> Music<'_, R> {
         if !is_same_key || is_heard_now || slices[now].notes.is_empty() {
             return None;
         }
-        if !unresolved_notes(slices, other.chord(), slices.len() - 1, now).is_empty() {
+        if !every_note_resolves(slices, other.chord(), slices.len() - 1, now) {
             return None;
         }
         let is_offered = |at: usize| {
