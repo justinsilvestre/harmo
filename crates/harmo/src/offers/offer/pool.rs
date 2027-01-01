@@ -159,8 +159,13 @@ impl Told {
             }
         }
         let named = |judged: Judged| (judged.reading.hypothesis, judged.reading.label);
-        let left_out = left_out.into_iter().map(|(judged, why)| (named(judged), why)).collect();
-        Told { readings: kept.map(named), left_out, members, along, extended }
+        let mut left_out: Vec<PoolLeftOut> =
+            left_out.into_iter().map(|(judged, why)| (named(judged), why)).collect();
+        let mut readings = kept.map(named);
+        // Both lists still take the room of every reading judged, and many moments are kept at once.
+        readings.shrink_to_fit();
+        left_out.shrink_to_fit();
+        Told { readings, left_out, members, along, extended }
     }
 
     /// Judges the readings of the moment by the notes heard, in the order `order` puts them in.
@@ -192,12 +197,49 @@ impl Told {
     }
 }
 
+/// The spans of the chords of a moment's readings, those of one reading after those of the one before. A moment may have a hundred
+/// thousand, but few that differ, so each of those is kept once.
+struct SpansOnce {
+    each: Vec<Span>,
+    /// The place of each span in `each`.
+    places: Vec<u32>,
+}
+
+impl SpansOnce {
+    fn of(readings: &[Reading]) -> SpansOnce {
+        let mut places: Vec<u32> = Vec::with_capacity(readings.iter().map(|one| one.spans.len()).sum());
+        let mut each: Vec<Span> = Vec::new();
+        let mut place_of: FastHashMap<Span, u32> = FastHashMap::default();
+        let mut before = 0;
+        for reading in readings {
+            let first = places.len();
+            for (at, span) in reading.spans.iter().enumerate() {
+                // Many readings share their spans with the one before, in the same order.
+                let same = places[..first].get(before + at).copied();
+                let place = same.filter(|&same| each[same as usize] == *span).unwrap_or_else(|| {
+                    *place_of.entry(*span).or_insert_with(|| {
+                        each.push(*span);
+                        each.len() as u32 - 1
+                    })
+                });
+                places.push(place);
+            }
+            before = first;
+        }
+        each.shrink_to_fit();
+        SpansOnce { each, places }
+    }
+
+    fn iter(&self) -> impl Iterator<Item = &Span> {
+        self.places.iter().map(|&place| &self.each[place as usize])
+    }
+}
+
 /// The readings that the hypotheses give a moment along their futures, with what the notes tell of them once the music has gone on
 /// far enough that what comes later changes nothing (`Reach`).
 pub struct ToldForGood {
     readings: Vec<(KeyHypothesisId, Label, usize)>,
-    /// The spans of their chords, those of one reading after those of the one before.
-    spans: Vec<Span>,
+    spans: SpansOnce,
     /// The cadential six-fours at the moment. How far they are followed depends on the bass.
     cadential: CadentialOn,
     told: Arc<Told>,
@@ -295,7 +337,7 @@ impl OfferPool {
             return Arc::clone(&kept.told);
         }
         let named = readings.iter().map(|one| (one.hypothesis, one.label, one.spans.len())).collect();
-        let spans = readings.iter().flat_map(|one| &one.spans).copied().collect();
+        let spans = SpansOnce::of(&readings);
         let told = judged(readings);
         let kept = ToldForGood { readings: named, spans, cadential, told: Arc::clone(&told) };
         shared.told_for_good.keep(key, Arc::new(kept));
