@@ -163,7 +163,9 @@ pub const LEAST_COST: Comparison = Comparison {
                  first 0.15 points more often, the readings offered the same at every moment; worse in one collection of ten, \
                  the preludes of the Well-Tempered Clavier, among the first two by 0.17 points. The dominant and the tonic of a cadence over their roots, against main \
                  d077440e: an acceptable whole reading first 0.06 points more often, the chord alone first 0.07 points; in a \
-                 blind sample of 40 places the reading put first was better at 32 and the one displaced at 5",
+                 blind sample of 40 places the reading put first was better at 32 and the one displaced at 5; without the \
+                 change for an inversion of the dominant or the ii or IV of the next key, and against main 932a9249, 0.05 and \
+                 0.06 points",
 };
 
 /// Amounts closer than this are the same.

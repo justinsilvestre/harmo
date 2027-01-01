@@ -10,7 +10,10 @@
 //! somewhere over the same bass note, or the tonic comes next, over its own root.
 //!
 //! A chord that sounds whole and has little in common with the one that goes on is stated by the notes themselves, and a chord that leads
-//! to the dominant has work of its own.
+//! to the dominant has work of its own. So has the ii or IV of the next key that comes in with the tonic and goes on to the dominant of that
+//! key: the tonic's root is then the bass of the "pre-dominant" of a new cadence (Caplin 2024, pp. 56–60). An inversion of the dominant
+//! isn't another chord. In a bass arpeggiation the chord stays, and which note is its real bass is asked elsewhere (`order.bass`; Kostka,
+//! Payne and Almén 2023, pp. 115, 134).
 
 use super::returning::{classes, leads_to, triad};
 use crate::offers::beat::BEAT_LEVEL;
@@ -22,6 +25,9 @@ use crate::theory::label::Label;
 /// A perfect fifth and a major third up, in fifths.
 const FIFTH: Tpc = 1;
 const THIRD: Tpc = 4;
+/// The roots of ii and IV, in semitones above the tonic.
+const SECOND: u8 = 2;
+const FOURTH: u8 = 5;
 
 /// The chord that goes on over its root in the bass at a moment.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -31,6 +37,8 @@ pub struct OverItsRoot {
     pub tonic: Tpc,
     /// The pitch classes that sound at the moment.
     sounding: u16,
+    /// The root of the chord heard at the moment, where it goes on as the ii or IV of another key to that key's dominant.
+    before_dominant: Option<Tpc>,
 }
 
 /// Which chord it is, and what tells the listener so.
@@ -45,17 +53,27 @@ pub enum Stage {
 }
 
 impl OverItsRoot {
-    /// Whether the reading hears another chord, one that the notes don't state by themselves.
+    /// Whether the reading hears another chord, one that the notes don't state by themselves. Over its root, the dominant stays one chord in
+    /// each of its positions.
     pub fn speaks_against(&self, label: &Label) -> bool {
         let chord = label.chord();
         let above_tonic = (pitch_class(chord.root) + 12 - pitch_class(self.tonic)) % 12;
         let is_over_root = label.inversion == 0;
         let fits = match self.stage {
-            Stage::TonicOfCadence => above_tonic == 0 && is_over_root || above_tonic == 7,
+            Stage::TonicOfCadence => {
+                above_tonic == 0 && is_over_root
+                    || above_tonic == 7
+                    || self.before_dominant == Some(chord.root)
+            }
             _ => {
                 let is_six_four =
                     above_tonic == 0 && matches!(chord.quality, Quality::Major | Quality::Minor);
-                above_tonic == 7 && is_over_root || is_six_four || leads_to(chord, self.dominant())
+                let is_dominant =
+                    above_tonic == 7 && matches!(chord.quality, Quality::Major | Quality::DominantSeventh);
+                is_dominant
+                    || above_tonic == 7 && is_over_root
+                    || is_six_four
+                    || leads_to(chord, self.dominant())
             }
         };
         !fits && !self.is_stated(chord)
@@ -97,7 +115,11 @@ pub fn over_its_root(
     let music = Music { slices, first_at };
     let bass = slices[now].bass()?.tpc;
     let (from, to) = music.stretch(now);
-    let found = |stage, tonic| Some(OverItsRoot { stage, tonic, sounding: music.sounding(now) });
+    let found = |stage, tonic| {
+        let before_dominant = (stage == Stage::TonicOfCadence).then(|| music.before_dominant(now)).flatten();
+        let sounding = music.sounding(now);
+        Some(OverItsRoot { stage, tonic, sounding, before_dominant })
+    };
     if let Some((stage, tonic)) = music.dominant(now, (from, to), bass) {
         return found(stage, tonic);
     }
@@ -149,6 +171,20 @@ impl<F: Fn(usize) -> Option<Label>> Music<'_, F> {
             let tonic = self.tonic_at(next)?;
             (pitch_class(tonic + FIFTH) == pitch_class(bass)).then_some((Stage::DominantOfCadence, tonic))
         })
+    }
+
+    /// The root of the chord first heard at `now`, if it goes on as the ii or IV of a tonic to its dominant: the next other chord is that
+    /// dominant in root position, in the key itself or applied to another degree.
+    fn before_dominant(&self, now: usize) -> Option<Tpc> {
+        let root = (self.first_at)(now)?.root;
+        let goes_on = |at: &usize| (self.first_at)(*at).is_some_and(|other| other.root == root);
+        let next = (now + 1..self.slices.len()).find(|at| !goes_on(at))?;
+        let dominant = self.in_root_position(next)?;
+        let tonic = dominant.tonicized.unwrap_or(dominant.key).tonic;
+        let is_dominant = matches!(dominant.quality, Quality::Major | Quality::DominantSeventh)
+            && dominant.root == tonic + FIFTH;
+        let above_tonic = (pitch_class(root) + 12 - pitch_class(tonic)) % 12;
+        (is_dominant && [SECOND, FOURTH].contains(&above_tonic)).then_some(root)
     }
 
     /// The reading first heard at the slice, if its chord stands over its root in the bass, which is the lowest note.
@@ -211,9 +247,9 @@ mod tests {
         assert_eq!(found.stage, Stage::DominantHeard);
         assert_eq!(found.notes(), ["G", "B", "D"]);
         assert!(found.speaks_against(&reading(("E", Quality::Minor), "G")), "iii6");
-        assert!(found.speaks_against(&reading(("G", Quality::DominantSeventh), "B")), "V65");
         for (chord, bass) in [
             (("G", Quality::DominantSeventh), "G"),
+            (("G", Quality::DominantSeventh), "B"),
             (("C", Quality::Major), "G"),
             (("D", Quality::DominantSeventh), "G"),
             (("F#", Quality::Diminished), "G"),
@@ -234,6 +270,25 @@ mod tests {
         assert!(!found.speaks_against(&reading(("C", Quality::Minor), "C")));
         assert!(!found.speaks_against(&reading(("G", Quality::DominantSeventh), "C")), "a suspension of V7");
         assert!(found.speaks_against(&reading(("A", Quality::Minor), "C")));
+    }
+
+    /// After V–I in C, the chord over C is the ii⁶₅ of G major and goes on to D major, as at m. 4 of Bach's chorale 86.
+    #[test]
+    fn the_chord_before_the_dominant_of_the_next_key_has_work_of_its_own() {
+        let a_minor: Heard = (("A", Quality::MinorSeventh), &["C", "E", "G", "A"]);
+        let applied = Label::new(
+            Key::new(0, Mode::Major),
+            Some(Key::new(1, Mode::Major)),
+            Chord::new(2, Quality::Major),
+            2,
+        );
+        let speaks = |after: Label, notes: &[&'static str]| {
+            let heard = [reading(G.0, "G"), reading(a_minor.0, "C"), after];
+            let found = over_its_root(&beats(&[G.1, a_minor.1, notes]), 1, |at| Some(heard[at]));
+            found.expect("the tonic").speaks_against(&reading(a_minor.0, "C"))
+        };
+        assert!(!speaks(applied, &["D", "F#", "A"]));
+        assert!(speaks(reading(G.0, "G"), G.1));
     }
 
     #[test]

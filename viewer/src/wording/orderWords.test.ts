@@ -284,8 +284,8 @@ test("says that a chord is heard over the bass that sounds before another that t
 
 test("says that the dominant or the tonic goes on over its root in the bass", () => {
   const texts = textsOf([
-    costing(["G", "V43"], { against: [against("over_dominant", ["D", "F#", "A"], 2)] }, []),
-    costing(["G", "iii6"], { against: [against("cadence_dominant", ["D", "F#", "A"], 2)] }, []),
+    costing(["G", "iii6"], { against: [against("over_dominant", ["D", "F#", "A"], 2)] }, []),
+    costing(["G", "vi42"], { against: [against("cadence_dominant", ["D", "F#", "A"], 2)] }, []),
     costing(["G", "vi6"], { against: [against("cadence_tonic", ["G"], 2)] }, []),
   ]).join(" ");
   expect(texts).toContain(
