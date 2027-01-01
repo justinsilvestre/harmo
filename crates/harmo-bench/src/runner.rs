@@ -13,6 +13,7 @@ use super::key_status::counts::{KeyStatusCounts, piece_key_status};
 use super::manifest::{Manifest, ManifestPiece};
 use super::metrics::Agreement;
 use super::offer::delay::{OfferDelays, offer_delays};
+use super::offered::common_reading::{PairedFrame, paired_frames};
 use super::phrase::labels::{load_phrase_ends, load_second_phrase_ends};
 use super::phrase::matching::{ENDING_ROWS, HeardCadences, PiecePhrases, piece_phrases, second_analyst};
 use super::practical::counts::PracticalCounts;
@@ -229,6 +230,9 @@ pub struct PieceResult {
     /// saved run of the same piece can leave out the same frames.
     #[serde(skip)]
     pub thin: Vec<bool>,
+    /// The frames that two experts both label, so that the lists of a saved run can be read at the same frames.
+    #[serde(skip)]
+    pub paired_frames: Vec<PairedFrame>,
     pub timing: Timing,
 }
 
@@ -374,6 +378,7 @@ pub fn evaluate_piece(piece: &BenchPiece, rules: &RuleSet, config: &EvalConfig) 
         practical: practical_counts(piece, (&top, &now_after), (&offered, &slice_offers.kinds), config),
         judged,
         thin: piece.thin.clone(),
+        paired_frames: paired_frames(piece.frames_of_two_experts()),
         timing,
     }
 }

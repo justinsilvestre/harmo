@@ -571,8 +571,31 @@ test("says which dominant and tonic showed the key that a moment keeps", () => {
     timeOf: (slice: number) => slice,
     beatOf: (time: number) => ({ measure: "1", beat: time + 1 }),
   };
-  expect(textsOf([keyed("C", -14, { kept_by: 2 }), keyed("G", -10)], places)).toContain(
+  const kept_by = { why: "cadence", tonic: 2 } as const;
+  expect(textsOf([keyed("C", -14, { kept_by }), keyed("G", -10)], places)).toContain(
     "This moment was first heard in C major, and later music doesn't change that, because the dominant of C major goes to its tonic at m. 1, beat 3, both in root position. So nothing counts against C major here.",
+  );
+});
+
+test("says which dominant keeps a moment in the key first heard, where the later key has none", () => {
+  const places = {
+    timeOf: (slice: number) => slice,
+    beatOf: (time: number) => ({ measure: "1", beat: time + 1 }),
+  };
+  const kept_by = { why: "dominant", dominant: 1, later: "G" } as const;
+  expect(textsOf([keyed("C", -14, { kept_by }), keyed("G", -10)], places)).toContain(
+    "This moment was first heard in C major, and later music doesn't change that. The music after it fits G major better, but no dominant of G major is heard around this moment, and the dominant of C major is heard at m. 1, beat 2. So nothing counts against C major here.",
+  );
+});
+
+test("says that the music opens on the tonic of the key, and where its dominant shows it", () => {
+  const places = {
+    timeOf: (slice: number) => slice,
+    beatOf: (time: number) => ({ measure: "1", beat: time + 1 }),
+  };
+  const kept_by = { why: "opening", tonic: 2 } as const;
+  expect(textsOf([keyed("C", -14, { kept_by }), keyed("G", -10)], places)).toContain(
+    "The music opens on this chord in root position, and it doesn't go down a fifth from there as a dominant would. The dominant of C major goes to its tonic at m. 1, beat 3. So the chord is heard as the tonic of C major, and nothing counts against C major here.",
   );
 });
 

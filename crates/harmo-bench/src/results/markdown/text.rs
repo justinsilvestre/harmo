@@ -40,6 +40,15 @@ pub fn document(f: &Figures) -> String {
     let (test_found, test_key_found) = (share(test.cadences_and_phrases()), share(test.key_changes));
     let [six_whole, six_key] = f.six.harmo;
     let [anet_six_whole, anet_six_key] = f.six.augmentednet.unwrap_or([f64::NAN; 2]);
+    let third_expert = f
+        .third_expert
+        .iter()
+        .map(|(name, figures)| {
+            let cells: String = figures.iter().map(|share| format!(" {}% |", one_decimal(*share))).collect();
+            format!("| {name} |{cells}")
+        })
+        .collect::<Vec<_>>()
+        .join("\n");
     format!(
         "# Results
 
@@ -87,6 +96,14 @@ A preferred reading is more often right: {}% of the preferred readings are doubt
 - **Where two experts disagree, it often offers only one of their readings.** On the {} pieces with two analyses, where the experts differ, it offers both their keys for {}% of the music, both their chords for {}%, and both whole labels for {}%.
 - **Where two experts agree, it sometimes misses their reading.** On the pieces we develop on, where two experts give the same label, one of the readings it offers at the end is right or written differently for {}% of the music; leaving out the Mozart and Beethoven variations, whose analyses carry errors at many cadences, for {}%. The misses there are among its clearest faults: the experts agree, and the label is usually plain from the notes.
 - **Where the notes state no chord, the harmony is harder to read, and we count it apart.** For {}% of the music only a single line, octaves or two voices sound, and they hold no complete chord within a beat; the harmony there is implied rather than stated, and several readings may fit. A good reading is offered for {}% of these moments, against {}% elsewhere.
+
+## Beside a third expert
+
+Where two experts give exactly the same label, how often would a third expert give it too? We take the square root of how often two experts agree, which assumes that each works independently ([how we measure](docs/measures.md#third-expert)). harmo offers a list and an expert gives one reading, so harmo should offer the shared label at least that often. For the order the comparison is strict, since harmo can rank only one reading first. These are the pieces we develop on that have two analyses; where the two agree, the last four columns give how often harmo does each thing.
+
+| | Experts agree | A third expert | Offered, also written differently | Offered exactly | Before any doubtful reading | Ranked first |
+|---|---:|---:|---:|---:|---:|---:|
+{}
 
 ## Cadences, phrase endings and key changes
 
@@ -164,6 +181,7 @@ All figures on this page are produced by `harmo results`; the numbers change eac
         one_decimal(f.thin),
         whole(f.thin_acceptable),
         whole(f.elsewhere_acceptable),
+        third_expert,
         f.tune_pieces,
         closure_table(&f.closure[0], Tally::found_share, |t| t.labels),
         closure_table(&f.closure[0], Tally::unmatched_share, |t| t.offered),

@@ -10,6 +10,7 @@ use crate::report::checks::{
     print_no_verdict, unchecked_note,
 };
 use crate::report::headline::{Headline, print_preferred, unpaired_order};
+use crate::report::third_expert::print_third_expert;
 use crate::results::set_names::row_name;
 
 /// A figure as the summary shows it: a check, or a figure shown without a verdict, with its decimals.
@@ -114,6 +115,7 @@ pub fn print_summary(headline: &Headline) {
         "\nThe readings preferred beside all those offered, for information (docs/measures.md, \"The readings preferred\")"
     );
     print_preferred(headline);
+    print_third_expert(headline);
     let unpaired = unpaired_order(headline);
     if headline.has_previous() && !unpaired.is_empty() {
         println!(

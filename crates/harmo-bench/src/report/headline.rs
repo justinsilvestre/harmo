@@ -10,6 +10,7 @@ use crate::headline::figures::{
 use crate::headline::table::{Table, interval_cell, value_cells};
 use crate::judged_offers::JudgedOffers;
 use crate::judging_point::JudgingPoint;
+use crate::offered::common_reading::CommonReading;
 use crate::offered::counts::misordered_where_other_acceptable;
 use crate::offered::lists::OfferedLists;
 use crate::offered::order::{OrderCounts, Untied, same_offers};
@@ -19,6 +20,7 @@ use crate::practical::CATEGORIES;
 use crate::report::RunRecord;
 use crate::report::checks::{check_decimals, judge_check, print_collection_checks, print_decision};
 use crate::report::summary::{FIRST_DOUBTFUL_COLUMNS, STANDING_COLUMNS};
+use crate::report::third_expert::print_third_expert;
 use crate::runner::PieceResult;
 use rayon::prelude::*;
 use std::collections::HashMap;
@@ -133,12 +135,17 @@ pub struct Headline<'a> {
     /// saved its lists, read with the frames left out of this run's piece of the same id.
     order_now: HashMap<&'a str, OrderCounts>,
     order_before: HashMap<&'a str, OrderCounts>,
+    /// Where each piece with two analyses lists the label that the experts share, in this run and in the previous one.
+    common: HashMap<&'a str, CommonPair>,
     /// Whether the previous run offers the same readings, with the same verdicts, at every labelled frame of every
     /// piece of this run, whatever their order. Only then do the order figures decide.
     pub offers_unchanged: bool,
     /// A reference run whose order figures are printed beside this run's, without judging against it.
     pub beside: Option<Beside<'a>>,
 }
+
+/// Where a piece lists the label that two experts share, in this run and, where it holds the piece, in the previous one.
+pub type CommonPair = (CommonReading, Option<CommonReading>);
 
 /// A reference run shown beside this one: its name and the counts behind its order figures by piece.
 pub struct Beside<'a> {
@@ -225,6 +232,18 @@ impl<'a> Headline<'a> {
             })
             .collect();
         let order_before = run.map_or_else(HashMap::new, |run| order_of_records((run, point), results));
+        let common = results
+            .par_iter()
+            .filter(|r| !r.paired_frames.is_empty())
+            .filter_map(|r| {
+                let before = lists
+                    .get(r.id.as_str())
+                    .zip(run)
+                    .and_then(|(lists, run)| CommonReading::of_lists(lists, run.untied(), &r.paired_frames));
+                let now = CommonReading::of_lists(lists_now(r), Untied::Unordered, &r.paired_frames)?;
+                Some((r.id.as_str(), (now, before)))
+            })
+            .collect();
         let offers_unchanged = !records.is_empty()
             && results.par_iter().all(|r| {
                 lists.get(r.id.as_str()).and_then(|before| same_offers(lists_now(r), before)) == Some(true)
@@ -239,6 +258,7 @@ impl<'a> Headline<'a> {
             not_comparable: vec![],
             order_now,
             order_before,
+            common,
             offers_unchanged,
             beside: None,
         }
@@ -354,6 +374,14 @@ impl<'a> Headline<'a> {
         self.members(set).filter_map(ratios).collect()
     }
 
+    /// Returns where each of the set's pieces with two analyses lists the label that the experts share.
+    pub fn common_readings(&self, set: &str) -> Vec<(&'a str, CommonPair)> {
+        self.members(set)
+            .filter_map(|r| self.common.get_key_value(r.id.as_str()))
+            .map(|(&id, &c)| (id, c))
+            .collect()
+    }
+
     /// Returns how many pieces of the set this run holds.
     pub fn piece_count(&self, set: &str) -> usize {
         self.members(set).count()
@@ -412,6 +440,7 @@ pub fn print_headline(headline: &Headline) {
     section(headline, NOTHING, &[(Figure::NothingOffered, &["share"])]);
     check_section(headline, BOTH, &CHECKS[2]);
     check_section(headline, SHARED, &CHECKS[3]);
+    print_third_expert(headline);
     heading("What it should not make worse");
     check_section(headline, THIN, &CHECKS[5]);
     heading("The readings preferred");

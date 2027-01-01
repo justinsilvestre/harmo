@@ -4,7 +4,9 @@
 use super::closure::CollectionClosure;
 use super::record::ResultsRecord;
 use super::set_names::row_name;
+use crate::bootstrap::ratio::values;
 use crate::judging_point::JudgingPoint;
+use crate::offered::common_reading::third_expert_rate;
 use crate::offered::counts::OfferedCounts;
 use crate::practical::counts::{CategoryCounts, not_acceptable};
 use crate::practical::{CATEGORIES, Category};
@@ -75,6 +77,10 @@ pub struct Figures {
     /// Where two experts give the same label, how often a reading offered at the end of the piece is right or
     /// written differently: on `tune`, and on `agreement-tune`, the same pieces without TAVERN.
     pub shared: [f64; 2],
+    /// The pieces of `tune` with two analyses, by collection and together: how often the experts agree, how often a
+    /// third expert would be expected to give their shared label, and, where they agree, how often it is offered, offered
+    /// exactly as they write it, ranked before any doubtful reading and ranked first.
+    pub third_expert: Vec<(&'static str, [f64; 6])>,
     /// The share of `tune` whose notes state no chord, and how often a reading offered there and elsewhere is
     /// acceptable.
     pub thin: f64,
@@ -196,6 +202,18 @@ impl Figures {
             agreement_pieces: agreement.pieces,
             both_offered: [coverage(0), coverage(1), coverage(2)],
             shared: [shared(tune), shared(find("agreement-tune")?)],
+            third_expert: record
+                .common_reading
+                .iter()
+                .map(|(name, counts)| {
+                    let figures = values(&[counts.ratios()]);
+                    let [agreement, offered, exactly, before_doubtful, first] = figures[..] else {
+                        return Err("RESULTS.md needs five figures on the experts' shared label".to_string());
+                    };
+                    let rate = third_expert_rate(agreement);
+                    Ok((*name, [agreement, rate, offered, exactly, before_doubtful, first]))
+                })
+                .collect::<Result<_, _>>()?,
             thin: per_frame(thin.frames, on_tune.frames),
             thin_acceptable: per_frame(acceptable(&thin.best.whole), thin.frames),
             elsewhere_acceptable: per_frame(elsewhere, on_tune.frames - thin.frames),
@@ -256,6 +274,11 @@ impl Figures {
             (
                 self.shared.iter().all(|s| s.is_finite()),
                 "\"Where two experts agree\": the figures are missing",
+            ),
+            (
+                !self.third_expert.is_empty()
+                    && self.third_expert.iter().all(|(_, figures)| figures.iter().all(|f| f.is_finite())),
+                "the table of the third expert: figures are missing",
             ),
             (
                 self.thin_acceptable < self.elsewhere_acceptable,

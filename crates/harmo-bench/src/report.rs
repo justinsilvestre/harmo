@@ -10,6 +10,7 @@ pub mod practical;
 pub mod published;
 pub mod second_check;
 pub mod summary;
+pub mod third_expert;
 
 use super::bootstrap::delay::PieceDelays;
 use super::bootstrap::practical::share_intervals;

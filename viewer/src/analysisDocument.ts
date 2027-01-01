@@ -283,6 +283,14 @@ export interface WholeCost {
   decided_by?: "chord" | "key" | "both" | "stated_chord";
 }
 
+/** Why a moment keeps the key in which it was first heard: the key's dominant goes to its tonic, at the slice `tonic`, or its dominant
+ * is heard, at the slice `dominant`, but none of the key `later`, which later music would put first; or the music opens
+ * on its tonic, and its dominant goes to its tonic, at the slice `tonic`. */
+export type KeptBy =
+  | { why: "cadence"; tonic: number }
+  | { why: "dominant"; dominant: number; later: string }
+  | { why: "opening"; tonic: number };
+
 /** The cadence that makes a key clear, and where the key begins because of it (`offers::order::look_back`). */
 export interface ArrivalAhead {
   /** Whether the music comes to a cadence there, to rest on the dominant, or from a dominant to its tonic: in any
@@ -403,9 +411,8 @@ export interface Standing {
   resolves_before?: string;
   /** `order.key_fit`: the cadence in the reading's key to which the moment leads, where the key owes its place to it. */
   leads_to?: ArrivalAhead;
-  /** `order.key_fit`: the slice of the tonic to which the dominant of the reading's key goes, where the moment keeps that key from
-   * when it was first heard. */
-  kept_by?: number;
+  /** `order.key_fit`: why the moment keeps the reading's key from when it was first heard, where it does. */
+  kept_by?: KeptBy;
   segments?: [number, number];
   /** `order.key_fit`: what the chords that come in around the moment are in the reading's key, in the order heard. */
   chords?: ChordInKey[];
