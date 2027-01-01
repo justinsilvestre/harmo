@@ -10,6 +10,7 @@ use crate::offers::order::cost::Limit;
 use crate::offers::order::look_back::{LookBack, LookBacks, Ranked};
 use crate::offers::order::returning::{Returning, returning};
 use crate::offers::order::{KeyFits, Moment, SegmentsHeard};
+use crate::offers::order::{bare_root, goes_on, real_bass};
 use crate::rules::key::group_boundary::{LOOK_AHEAD, begins_group};
 use crate::theory::label::Label;
 use std::cell::OnceCell;
@@ -23,9 +24,11 @@ pub fn leading(heard: &Heard, keys: &KeyFits, config: &OfferConfig) -> Vec<LookB
 }
 
 /// The names of the chords of the moment heard in the keys to whose dominants they lead (`offers::order::led_to`), as applied to the
-/// chords that they go to (`offers::order::applied_to`), or as others that sound like them (`offers::order::by_resolution`). Each comes
-/// with the reading it renames, where `own` are the readings of the moment as `ranked_of` ranks them. Unless `every` is set, names are
-/// left out that would be dropped in the end: those among `own` already, and those that cost too much beside them (`Limit`).
+/// chords that they go to (`offers::order::applied_to`), as others that sound like them (`offers::order::by_resolution`), or over their
+/// real bass (`offers::order::real_bass`). The chords that go on at the moment (`offers::order::goes_on`) and those stated by their root
+/// alone (`offers::order::bare_root`) come with them. Each comes with the reading it renames, where `own` are the readings of the moment as
+/// `ranked_of` ranks them. Unless `every` is set, names are left out that would be dropped in the end: those among `own` already, and
+/// those that cost too much beside them (`Limit`).
 pub fn led_to(
     heard: &Heard,
     own: &Option<Arc<Ranked>>,
@@ -34,7 +37,7 @@ pub fn led_to(
 ) -> Vec<(Label, Label, Question)> {
     let rank = |at: usize| ranked(&heard.when(at, f64::INFINITY), config);
     let (look_backs, place) = (look_backs(heard, config), (heard.slices(), heard.now()));
-    let own = own.as_deref();
+    let (readings, own) = (own, own.as_deref());
     let resolved = look_backs.by_resolution(place, own, &rank);
     let kept: Vec<Label> = own.iter().flat_map(|own| own.labels()).copied().collect();
     let (moment, limit) = (OnceCell::new(), OnceCell::new());
@@ -51,7 +54,19 @@ pub fn led_to(
     let applied = applied.map(|(name, renamed, goes)| (name, renamed, Question::AppliedTo(goes)));
     let resolved = resolved.into_iter();
     let resolved = resolved.map(|(name, renamed, goes)| (name, renamed, Question::ByResolution(goes)));
-    for (name, renamed, question) in applied.chain(resolved) {
+    let around = ranked_around(heard, config);
+    let beside = |at: usize| if at == place.1 { readings.clone() } else { around(at) };
+    let real = real_bass::names(place.0, place.1, &beside).into_iter().filter(|(name, _, _)| is_wanted(name));
+    let real = real.map(|(name, renamed, real)| (name, renamed, Question::RealBass(real)));
+    let goes_on =
+        goes_on::names(place.0, place.1, &beside).into_iter().filter(|(name, _, _)| is_wanted(name));
+    let goes_on = goes_on.map(|(name, beside, goes_on)| (name, beside, Question::GoesOn(goes_on)));
+    let moment_now = &place.0[place.1];
+    let bare = own.iter().flat_map(|own| own.first_labels()).filter_map(|first| {
+        Some((bare_root::bare_triad(first.key, moment_now)?, *first, Question::BareRoot))
+    });
+    let bare = bare.filter(|(name, _, _)| is_wanted(name));
+    for (name, renamed, question) in applied.chain(resolved).chain(real).chain(goes_on).chain(bare) {
         if !named.iter().any(|(other, _, _)| *other == name) {
             named.push((name, renamed, question));
         }
@@ -60,20 +75,25 @@ pub fn led_to(
 }
 
 /// The chord heard on both sides of the moment heard that it may only decorate, if any (`offers::order::returning`), by the chord ranked
-/// first at each slice before the listener goes back. A slice before the moment counts as it was heard with no more music after it
-/// than has been heard after the moment now, up to the delay after which readings count as settled. Which reader asks, and with what
-/// delay, makes no difference: only the music heard does.
+/// first at each slice (`ranked_around`).
 pub fn returning_around(heard: &Heard, config: &OfferConfig) -> Option<Returning> {
     let (slices, now) = (heard.slices(), heard.now());
     if now == heard.last() {
         return None;
     }
+    let around = ranked_around(heard, config);
+    let chord_at = |at: usize| around(at)?.first_labels().next().map(Label::chord);
+    returning(slices, now, chord_at)
+}
+
+/// The readings at each slice around the moment heard, as they are ranked before the listener goes back. A slice before the moment
+/// counts as it was heard with no more music after it than has been heard after the moment now, up to the delay after which readings
+/// count as settled. Which reader asks, and with what delay, makes no difference: only the music heard does.
+fn ranked_around(heard: &Heard, config: &OfferConfig) -> impl Fn(usize) -> Option<Arc<Ranked>> {
+    let (slices, now) = (heard.slices(), heard.now());
     let has_passed = |lag: &f64| heard.is_over() || slices[now].start + lag < heard.end() - 1e-6;
     let before = [OFFER_LAG, config.settled_lag].into_iter().filter(has_passed).fold(0.0, f64::max);
-    let lag = |at: usize| if at < now { before } else { f64::INFINITY };
-    let chord_at =
-        |at: usize| ranked(&heard.when(at, lag(at)), config)?.first_labels().next().map(Label::chord);
-    returning(slices, now, chord_at)
+    move |at| ranked(&heard.when(at, if at < now { before } else { f64::INFINITY }), config)
 }
 
 fn look_backs(heard: &Heard, config: &OfferConfig) -> Arc<LookBacks> {

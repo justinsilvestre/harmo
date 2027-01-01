@@ -15,7 +15,9 @@ use harmo::offers::order::against::Reason;
 use harmo::offers::order::cost::{
     CostsMore, Distance, Item, LeftOver, NOTE, StaysOpen, Stretch, What, margin,
 };
+use harmo::offers::order::goes_on::GoesOn;
 use harmo::offers::order::led_to::{Place, Shown};
+use harmo::offers::order::real_bass::{RealBass, ShownBy};
 use harmo::pitch::pitch_class;
 use harmo::rules::chord::condition::stray::{Stray, StrayBy, Unsuggested};
 use harmo::rules::chord::let_go::LetGo;
@@ -307,6 +309,40 @@ fn answers(
                 beneath.degree()
             )
         }
+        Question::RealBass(RealBass { bass, from, last, shown }) => {
+            let (bass, from, last) = (words::pitch(bass), music.place(from), music.place(last));
+            match shown {
+                ShownBy::Pedal => format!(
+                    "the bass is a pedal point under {other}: it sounds under other chords too, at {from} and at {last}. So the \
+                     inversion that it makes need not count"
+                ),
+                ShownBy::Register => format!(
+                    "the chord of {other} goes on from {from} to {last} while its bass moves through its notes, and {bass} is the lowest of them"
+                ),
+                ShownBy::Held => format!(
+                    "{other} is heard over its root, {bass}, at {from}. No lower note of the chord has come in the bass since then, \
+                     so it may still be heard over that note"
+                ),
+                ShownBy::MetreAndDuration => format!(
+                    "the chord of {other} goes on from {from} to {last} while its bass moves through its notes. Its root, {bass}, is struck on the \
+                     strongest beat and sounds longest in the bass"
+                ),
+            }
+        }
+        Question::GoesOn(goes_on) => {
+            let heard = match goes_on {
+                GoesOn::Through { before, after } => {
+                    format!("it is heard at {} and again at {}", music.place(before), music.place(after))
+                }
+                GoesOn::FromBeat(beat) => format!("it is heard on the beat, at {}", music.place(beat)),
+            };
+            format!(
+                "{heard}, and the notes at this moment belong to it or go on by step to its notes. So {other} may only embellish it"
+            )
+        }
+        Question::BareRoot => "only its root sounds, or its root and its fifth. That is often how the tonic or dominant of a key is \
+                               stated, in a line alone or in octaves, or where a chord is incomplete"
+            .into(),
         Question::ParallelMode => format!("it is the chord of {other}, named in the parallel key"),
         Question::CommonChord => {
             let key = words::key(reading.key);

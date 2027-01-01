@@ -1,0 +1,29 @@
+//! The readings offered in one of the open passages analyzed by experts, for the tests of the rules that offer them.
+
+use harmo::engine::ruleset::{Overrides, RuleSet};
+use harmo::engine::search::analyze;
+use harmo::heard::Heard;
+use harmo::offers::config::OfferConfig;
+use harmo::offers::offered::holders::listing;
+use harmo::rules::default_rules;
+use harmo::score::musicxml::read_score;
+use harmo::score::slicing::slice_score;
+use std::path::Path;
+
+/// The readings offered of the passage at the time `at`, once `lag` quarter notes more have been heard, each with the rule that let it
+/// in.
+pub fn offered(passage: &str, at: f64, lag: f64) -> Vec<(String, &'static str)> {
+    let folder = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tools/expert_passages/scores");
+    let score = read_score(&folder.join(format!("{passage}.musicxml"))).unwrap();
+    let slices = slice_score(&score);
+    let rules = RuleSet::new(default_rules(), &Overrides::new()).unwrap();
+    let config = OfferConfig::default();
+    let analysis = analyze(&slices, &rules, &config.engine);
+    let now = slices.partition_point(|slice| slice.start < at - 1e-6);
+    let listing = listing(&Heard::at(&analysis, &slices, now, lag), &config).unwrap();
+    let named = |given: &harmo::offers::offered::by_states::Given| {
+        let label = given.label();
+        (format!("{} in {}", label.figure(), label.key.name()), given.from()[0].1.step())
+    };
+    listing.given().iter().map(named).collect()
+}

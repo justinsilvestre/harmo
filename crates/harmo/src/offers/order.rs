@@ -15,13 +15,16 @@
 
 pub mod against;
 pub mod applied_to;
+pub mod bare_root;
 pub mod by_resolution;
 mod chords;
 mod closes;
 pub mod cost;
+pub mod goes_on;
 pub mod least_cost;
 pub mod led_to;
 pub mod look_back;
+pub mod real_bass;
 mod resolution;
 pub mod returning;
 pub mod roots_held;
