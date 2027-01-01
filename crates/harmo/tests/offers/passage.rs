@@ -41,7 +41,7 @@ pub fn offered_of(slices: &[Slice], now: usize, lag: f64) -> Vec<(String, &'stat
 fn named(listing: &Listing) -> Vec<(String, &'static str)> {
     let named = |given: &harmo::offers::offered::by_states::Given| {
         let label = given.label();
-        (format!("{} in {}", label.figure(), label.key.name()), given.from()[0].1.step())
+        (format!("{} in {}", label.figure(), label.key.name()), given.from().next().unwrap().1.step())
     };
     listing.given().iter().map(named).collect()
 }

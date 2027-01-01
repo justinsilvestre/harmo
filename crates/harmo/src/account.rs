@@ -351,11 +351,11 @@ impl<'a> ChordAccounts<'a> {
     /// `Given::why` tells of.
     fn turns_by(&self, given: &Given) -> Option<TurnsBy> {
         let is_common = |why: &LetIn| matches!(why, LetIn::Answer { question: Question::CommonChord, .. });
-        let mut from = given.from().iter().filter(|(_, why)| is_common(why));
+        let mut from = given.from().filter(|(_, why)| is_common(why));
         is_common(&given.why()).then_some(())?;
         from.find_map(|(holder, why)| {
             let LetIn::Answer { reading, .. } = why else { return None };
-            turns_by(self.heard, self.pool.as_deref()?, (*holder, reading), given.label().key)
+            turns_by(self.heard, self.pool.as_deref()?, (holder, reading), given.label().key)
         })
     }
 

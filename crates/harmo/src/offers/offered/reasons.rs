@@ -18,7 +18,7 @@ use crate::offers::order::real_bass::RealBass;
 use crate::theory::label::Label;
 
 /// Why a reading is offered from a hypothesis.
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum LetIn {
     /// The hypothesis gives it, and the pool offers it for the reason given.
     Held(Offered),
