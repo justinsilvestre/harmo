@@ -49,8 +49,8 @@ const BOTH: &str = "3. When experts disagree, are both views offered? Where two 
 the share of the music where the engine offers both, each layer offered on its own.";
 const SHARED: &str = "4. Where experts agree, is their reading offered? Where two experts give the same reading, the \
 share of the music where a reading offered is right or written differently, for the whole reading, the key alone and \
-the chord alone. On tune it includes TAVERN, whose labels carry errors at many cadences; agreement-tune holds the same \
-pieces without TAVERN, and only a gain there counts toward keeping a change.";
+the chord alone. On tune it includes TAVERN's variations; agreement-tune holds the same pieces without them, and only \
+a gain there counts toward keeping a change.";
 const THIN: &str = "Where the notes state no chord, is a good reading offered? The share of the moments left out \
 of 1 where at least one reading offered is right, written differently or defensible.";
 const ORDER: &str = "Order, for information: the share of the music where the engine lists a reading that is not \
