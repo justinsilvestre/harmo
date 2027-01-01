@@ -42,7 +42,7 @@ use crate::offers::beat::{BEAT_LEVEL, Unit, unit};
 use crate::offers::config::OfferConfig;
 use crate::offers::offer::pool::tonic_pedal;
 use crate::offers::offered::before_look_back::{leading, returning_around};
-use crate::offers::offered::kept_key::{KeptKey, kept_key};
+use crate::offers::offered::kept_key::{KeptKey, WhyKept, kept_key};
 use crate::pitch::{Tpc, pitch_class};
 use crate::rules::key::group_boundary::{LOOK_AHEAD, begins_group};
 use crate::rules::sources::{
@@ -1033,7 +1033,7 @@ pub struct Standing {
     /// The slice of the tonic to which the dominant of the reading's key goes, where the key comes before every other because the
     /// moment was first heard in it and keeps it (`kept_key`; `KEY_FIT`). Nothing then speaks against the key.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub kept_by: Option<usize>,
+    pub kept_by: Option<WhyKept>,
     /// The segments heard that the analysis takes in, the moment's segment first counted from 1 (`KEY_FIT`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub segments: Option<(usize, usize)>,
@@ -2039,9 +2039,9 @@ impl KeyFits {
     }
 
     /// The slice of the tonic that showed the key of a reading as the moment was first heard, where the moment keeps it.
-    pub fn kept_by(&self, label: &Label) -> Option<usize> {
+    pub fn kept_by(&self, label: &Label) -> Option<WhyKept> {
         let key = key_index(pitch_class(label.key.tonic), label.key.mode);
-        self.kept.filter(|kept| kept.key == key).map(|kept| kept.tonic)
+        self.kept.filter(|kept| kept.key == key).map(|kept| kept.why)
     }
 
     /// The key that fits the music best (`compare_by_fit`). A cadence to which the moment leads doesn't change it, so that it
@@ -2088,6 +2088,11 @@ pub struct SegmentsHeard {
 }
 
 impl SegmentsHeard {
+    /// The chords heard, in order (`chords::heard`).
+    pub fn chords(&self) -> &[HeardChord] {
+        &self.chords
+    }
+
     /// The segments of the music heard, found once for the moments that ask for them together.
     pub fn shared(heard: &Heard) -> Arc<SegmentsHeard> {
         let find = || Arc::new(SegmentsHeard::of(heard.slices()));
