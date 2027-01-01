@@ -261,6 +261,7 @@ export type AgainstReason =
   | "bass"
   | "around_outside"
   | "around_missing"
+  | "returning"
   | "steps";
 
 /** What speaks against a reading (`order.least_cost`), its chord and its key apart, as natural logarithms: a note that nothing
@@ -412,6 +413,8 @@ export interface Standing {
   is_chromatic?: boolean;
   fifths?: number;
   lowest?: string;
+  /** `order.bass`: the note of an earlier, stronger beat that goes on as the chord's bass beneath the moment. */
+  beneath?: string;
   bass?: string;
   /** `order.bass`: whether the bass has only moved on from the reading's bass through the notes of its chord, within the bar. */
   is_arpeggiated?: boolean;

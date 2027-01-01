@@ -5,12 +5,16 @@ use super::chords::{self, STEP};
 use super::cost::NOTE;
 use super::spans::Unexplained;
 use super::{Moment, Standing, key_name, on_the_bass};
+use crate::pitch::tpc_name;
 use crate::theory::label::Label;
 use serde::Serialize;
 
 /// What a note outside the chord costs that moves on by step to a member of it: it is named by its step, one of four, up or down
 /// by a semitone or a tone.
 const STEP_ON: f64 = 4.0;
+
+/// How many changes of chord a reading takes that hears another chord between two statements of one: away from it and back.
+const CHANGES_AWAY_AND_BACK: f64 = 2.0;
 
 /// One thing that speaks against a reading's chord.
 #[derive(Clone, Debug, PartialEq, Serialize)]
@@ -63,6 +67,8 @@ pub enum Reason {
     AroundOutside,
     /// Members that do not sound around the moment.
     AroundMissing,
+    /// The two changes of chord, away and back, that another chord takes where one is heard on both sides of the moment.
+    Returning,
     /// The steps of the chord from the tonic of the likeliest key.
     Steps,
 }
@@ -154,6 +160,11 @@ pub(super) fn against_chord(
     let steps = f64::from(moment.keys.steps_in(label, key));
     let in_key = Some((key_name(key, label.key.tonic), chords::place_name(label.chord(), key)));
     let mut listed: Vec<Against> = found.iter().flat_map(Standing::against).collect();
+    let returning = moment.returning.filter(|returning| !returning.is_of(label.chord()));
+    listed.extend(returning.map(|returning| Against {
+        notes: returning.members().map(tpc_name).collect(),
+        ..Against::counted(Reason::Returning, CHANGES_AWAY_AND_BACK, NOTE)
+    }));
     listed.extend([
         Against::counted(Reason::AroundOutside, around.outside, NOTE),
         Against::counted(Reason::AroundMissing, around.missing, NOTE),

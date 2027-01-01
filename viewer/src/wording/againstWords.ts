@@ -58,13 +58,17 @@ const WORDS: Record<Group, (against: Against, order: Standing[]) => string> = {
     return `it leaves out a note of ${listWords(triad.map(noteWords))}, the triad left without the passing and neighbour notes, which counts once more`;
   },
   bass: (_, order) => {
-    const { bass, lowest } = found(order, "order.bass")!;
+    const { bass, lowest, beneath } = found(order, "order.bass")!;
+    if (beneath)
+      return `its bass is ${noteWords(bass!)}, though the chord began on ${noteWords(beneath)}, a low note that still counts as its bass, since the higher notes after it only fill in the chord`;
     return `its bass is ${noteWords(bass!)}, though ${noteWords(lowest!)} is the lowest note at the start of the beat`;
   },
   around_outside: (one) =>
     `around the moment, notes outside it are heard ${timesWords(one.times)} on average`,
   around_missing: (one) =>
     `around the moment, ${decimal(one.times)} of its own notes ${one.times === 1 ? "is" : "are"} missing on average`,
+  returning: (one) =>
+    `${named(one)} are heard as one chord just before and again just after, so another chord here means a change of chord and a change back`,
   steps: ({ times, in_key }) => {
     const [key, place] = in_key!;
     const likeliest = `${keyWords(key)}, the likeliest key`;
