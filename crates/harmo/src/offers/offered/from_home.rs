@@ -140,7 +140,7 @@ pub fn named_from_home(heard: &Heard, offered: &[Given], config: &OfferConfig) -
 }
 
 /// Those names, each with the chord that it names and the home key.
-pub fn names_from_home(
+fn names_from_home(
     heard: &Heard,
     offered: &[Label],
     config: &OfferConfig,
