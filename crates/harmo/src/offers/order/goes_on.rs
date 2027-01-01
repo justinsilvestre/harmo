@@ -13,7 +13,7 @@
 use super::look_back::Ranked;
 use crate::offers::beat::{BEAT_LEVEL, unit};
 use crate::pitch::pitch_class;
-use crate::rules::chord::condition::stray::unresolved_notes;
+use crate::rules::chord::condition::stray::every_note_resolves;
 use crate::score::slicing::Slice;
 use crate::theory::chord::Chord;
 use crate::theory::label::Label;
@@ -84,7 +84,7 @@ impl<R: Fn(usize) -> Option<Arc<Ranked>>> Music<'_, R> {
 
     /// Whether every note of the moment belongs to the chord or goes on by step to one of its notes.
     fn may_be_embellished(&self, label: &Label) -> bool {
-        unresolved_notes(self.slices, label.chord(), self.slices.len() - 1, self.now).is_empty()
+        every_note_resolves(self.slices, label.chord(), self.slices.len() - 1, self.now)
     }
 
     /// The slice at which the chord, heard first at the slice `before`, is heard first again, if the chords between come on weaker beats.
