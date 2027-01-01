@@ -399,10 +399,6 @@ fn answers(
                 }
             }
         }
-        Question::Delayed(comes) => format!(
-            "{other} delays this dominant, which comes over the same bass at {}. Such a six-four stands for the dominant",
-            music.place(comes)
-        ),
         Question::BareRoot(bare) => {
             let often = "That is often how the tonic or dominant of a key is stated, in a line alone or in octaves, or where a chord is \
                          incomplete";

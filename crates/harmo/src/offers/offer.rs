@@ -44,9 +44,6 @@ pub const REAL_BASS: &str = "offer.real_bass";
 /// The offer rule that names a chord that goes on through the one heard first (`offers::order::goes_on`).
 pub const GOES_ON: &str = "offer.goes_on";
 
-/// The offer rule that names the dominant from the six-four that delays it (`offers::order::delayed`).
-pub const DELAYED_DOMINANT: &str = "offer.delayed_dominant";
-
 /// The offer rule that names a tonic or dominant triad by its root alone (`offers::order::bare_root`).
 pub const BARE_ROOT: &str = "offer.bare_root";
 
@@ -128,13 +125,6 @@ pub const OFFER_RULES: &[OfferRule] = &[
             Citation { source: KOSTKA_PAYNE_ALMEN_2023, locator: "p. 213" },
         ],
         provenance: "docs/design/listener-state.md, decision 80",
-    },
-    OfferRule {
-        id: DELAYED_DOMINANT,
-        summary: "Offers the dominant from the tonic six-four that delays it, where the six-four is ranked first and the next other \
-                  chord is that dominant in root position, on a beat no stronger than the six-four's.",
-        citations: &[Citation { source: KOSTKA_PAYNE_ALMEN_2023, locator: "pp. 135, 286" }],
-        provenance: "docs/design/listener-state.md, decision 82",
     },
     OfferRule {
         id: BARE_ROOT,
