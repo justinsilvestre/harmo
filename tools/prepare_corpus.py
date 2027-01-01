@@ -42,6 +42,7 @@ from prepare_corpus_cadences import (
     phrase_marks,
 )
 from prepare_corpus_scores import corrected_score
+from prepare_corpus_tavern import tavern_corrections
 
 SOURCES = {
     "When-in-Rome": (
@@ -423,7 +424,6 @@ KEY_CORRECTIONS = {
         ("m321 ii6", "m321 iio6"),
         # Round 18 variations check; the same corrections for the main analysis, with the reasons, are in the
         # block for variations, keyboard, orchestral and textbook pieces at the end of this table.
-        ("m134 ii65 b1.5 V65/V b2 V", "m134 I64 b2 ii65 b2.5 V65/V b3 V"),
         ("m344 V b3 viiø7", "m344 V b3 viiø7/V"),
         ("m370 IV b1.5 viio43 b2.5 viio7/V", "m370 IV b1.5 V7 b2.5 vi"),
     ],
@@ -462,7 +462,7 @@ KEY_CORRECTIONS = {
     # mm. 48-49 tonicize C, as in the main analysis (vi/V, ii6/V, V7/V); written in F, the figures sound
     # D-F-A, B-flat-D-G and C-E-G-B-flat over C-E-G, A-C-F and D-G-B-F (0.34 -> 0.90).
     ("variations-and-grounds-beethoven-ludwig-van-woo-64", "B"): [
-        ("m48 vi\nm49 ii6 b3 V7 ||", "m48 vi/V\nm49 ii6/V b3 V7/V ||")
+        ("m48 Cad64 b3 vi\nm49 ii6 b3 V7 ||", "m48 Cad64 b3 vi/V\nm49 ii6/V b3 V7/V ||")
     ],
     # The analysis leaves out score mm. 81-92, which repeat mm. 69-80 note for note, so from m81 on its labels sit
     # twelve bars early: its m89 "I" with the note "final six measures ... echo the preceding music a fifth lower"
@@ -504,14 +504,7 @@ KEY_CORRECTIONS = {
     ("openscore-liedercorpus-wolf-hugo-eichendorff-lieder-08-nachtzauber", "main"): [
         ("m35-59=m6-30", "m35-51=m6-22\nm52 B: V6 b1.5 V b2 iv\nm53-59=m24-30")
     ],
-    # TAVERN analyses converted to RomanText lose some labels, leaving a blank line or no line for the measure,
-    # so the previous chord runs on over a chord that contradicts it; the lost labels are often cadential
-    # six-fours, augmented sixths and Neapolitans. Those added here are read from the notes. In WoO 68, m260
-    # sounds G-C-E over G, the I64 that the other analysis writes. In K. 455, mm. 298-299 sound A-flat-C-E-flat
-    # over C and then A-flat, the Neapolitan of G, and mm. 315 (both) and 270 (B, as in the main analysis) sound
-    # D-G-B over D, the I64 before V7.
     ("variations-and-grounds-beethoven-ludwig-van-woo-68", "main"): [
-        ("m258 ii65\n", "m258 ii65\nm260 I64\n"),
         # Round 18 variations check: in m121 the bass climbs D3-E-flat3-F3 under B3, F4 and A-flat4, with G
         # only as a melody note, so the chord is vii°65 (B-D-F-A-flat over D), not V9 (G-B-D-F-A-flat over G).
         ("m121 V9", "m121 viio65"),
@@ -519,30 +512,16 @@ KEY_CORRECTIONS = {
     ("variations-and-grounds-mozart-wolfgang-amadeus-k455", "main"): [
         # Round 18 variations check: m284 sounds D4-G4 over B3 in the left hand, B natural, so I6 of G major.
         ("m284 i6", "m284 I6"),
-        ("m297 iv6\n", "m297 iv6\nm298 bII6\nm299 bII\n"),
-        ("m314 IV b1.67 V65/V\n", "m314 IV b1.67 V65/V\nm315 I64\n"),
     ],
     ("variations-and-grounds-mozart-wolfgang-amadeus-k455", "B"): [
         # Round 18 variations check: m284 sounds D4-G4 over B3 in the left hand, B natural, so I6 of G major.
         ("m284 i6", "m284 I6"),
-        ("m269 V7\n", "m269 V7\nm270 I64\n"),
-        ("m297 iv6\n", "m297 iv6\nm298 bII6\nm299 bII\n"),
-        ("m314 IV b1.67 V65/V\n", "m314 IV b1.67 V65/V\nm315 I64\n"),
     ],
     # Test pieces (round 18). AugmentedNet was scored on these labels as published.
     # WoO 75's coda returns to F major at m487 (I is F-A-C, ii6 B-flat-D-G, vi D-F-A; no A-flat sounds through
     # m519), but both analyses keep the F minor of m461.
     ("variations-and-grounds-beethoven-ludwig-van-woo-75", "main"): [("m487 I\n", "m487 F: I\n")],
     ("variations-and-grounds-beethoven-ludwig-van-woo-75", "B"): [("m487 I\n", "m487 F: I\n")],
-    # Both analyses of WoO 78 m102 place V42, I6 and V7/ii a beat and a half early. The bar sounds C-E-G over G3
-    # for a beat and a half, then B-D over F3, C-G over E3 and C#-G over A3, so the labels fit when moved; the
-    # first label, I64, is read from the notes.
-    ("variations-and-grounds-beethoven-ludwig-van-woo-78", "main"): [
-        ("m102 V42 b1.5 I6 b3 V7/ii", "m102 I64 b2.5 V42 b3 I6 b4.5 V7/ii")
-    ],
-    ("variations-and-grounds-beethoven-ludwig-van-woo-78", "B"): [
-        ("m102 V42 b1.5 I6 b3 V7/ii", "m102 I64 b2.5 V42 b3 I6 b4.5 V7/ii")
-    ],
     # Op. 28/i mm. 177-178 sound F and E, then B-D-F, over the G pedal: G-B-D-F, which leads to the C minor of
     # m179, not V7 of G (D-F#-A-C).
     ("piano-sonatas-beethoven-ludwig-van-op028-pastorale-1", "main"): [("m177 V7", "m177 V7/IV")],
@@ -633,16 +612,12 @@ KEY_CORRECTIONS = {
     # WoO 66 m164 (main): the left hand moves from G#3 to E3 on beat 2, not on beat 2.5, so the root-position
     # V starts there.
     ("variations-and-grounds-beethoven-ludwig-van-woo-66", "main"): [("m164 V6 b2.5 V", "m164 V6 b2 V")],
-    # K. 613 (main; the B analysis has the same corrections): in m134 the labels sit a beat early, as the bass
-    # plays B-flat2 (I64) on beat 2, B2 (V65/V) on beat 2.5 and C3 (V) on beat 3. In m344 the left hand plays
-    # B2-D3-F3 under A4, vii°7/V with B natural (vii°7 of F would be E-G-B-flat-D). In m370 the labels are
-    # those of the minore's m423, but the left hand plays B-flat2-C3-D3 under G-B-flat-E and F-A-F: V7 and vi.
-    # m424 lost its label in the conversion: C4-C5 under F5-A-flat5, the i64 that the B analysis writes.
+    # K. 613 (main; the B analysis has the same corrections): in m344 the left hand plays B2-D3-F3 under A4,
+    # vii°7/V with B natural (vii°7 of F would be E-G-B-flat-D). In m370 the labels are those of the minore's
+    # m423, but the left hand plays B-flat2-C3-D3 under G-B-flat-E and F-A-F: V7 and vi.
     ("variations-and-grounds-mozart-wolfgang-amadeus-k613", "main"): [
-        ("m134 ii65 b1.5 V65/V b2 V", "m134 I64 b2 ii65 b2.5 V65/V b3 V"),
         ("m344 V b3 viiø7", "m344 V b3 viiø7/V"),
         ("m370 IV b1.5 viio43 b2.5 viio7/V", "m370 IV b1.5 V7 b2.5 vi"),
-        ("m423 IV b1.5 viio43 b2.5 viio7/V\n", "m423 IV b1.5 viio43 b2.5 viio7/V\nm424 i64 ||\n"),
     ],
     # K. 353 m115: the left hand plays C-flat2-C-flat3 under E-flat, G-flat and A, the German sixth of E-flat
     # minor; vii°65/V names C natural, which never sounds.
@@ -696,52 +671,6 @@ KEY_CORRECTIONS = {
         ("m15 I b3 iio64", "m15 I b3 bII6")
     ],
 }
-# Labels lost in the conversion of both TAVERN analyses of a piece (see above), read from the notes:
-# - six-fours over the dominant (I64) after vii°7/V, V7 and V65/V, and a tonic D-F#-A (WoO 65 m374);
-# - augmented sixths: A-flat-C-E-flat-F# over A-flat (Ger65) and A-flat-C-F# (It6) in the bar before each
-#   variation's six-four of C minor (WoO 80), G-flat-B-flat-D-flat-E (Ger65) before I64 of B-flat (WoO 73 m326);
-# - six-fours over F in WoO 73 (mm. 205 and 209: B-flat-D-F over F3 or F4 in the left hand, between I and V7);
-# - Neapolitans: E-flat-G-B-flat over G in D minor (bII6, K. 573), A-flat-C-E-flat in G (K. 455 mm. 298-299);
-# - vii°7/iii in C (D#-F#-A-C over D#, WoO 80 m101).
-TAVERN_LOST_LABELS = {
-    "variations-and-grounds-beethoven-ludwig-van-woo-65": [
-        ("\nm13 V7\n", "\nm13 V7\nm14 I64\n"),
-        ("\nm29 V7\n", "\nm29 V7\nm30 I64\n"),
-        ("\nm197 V7\n", "\nm197 V7\nm198 I64\n"),
-        ("\nm373 V7\n", "\nm373 V7\nm374 I\n"),
-    ],
-    "variations-and-grounds-beethoven-ludwig-van-woo-71": [
-        ("m304 Ab: viio7/V\n", "m304 Ab: viio7/V\nm305 I64\n"),
-        ("m320 viio65/V\n", "m320 viio65/V\nm321 I64\n"),
-    ],
-    "variations-and-grounds-beethoven-ludwig-van-woo-72": [
-        ("Form: Variation 5 d\n", "Form: Variation 5 d\nm183 I64\n"),
-    ],
-    "variations-and-grounds-beethoven-ludwig-van-woo-73": [
-        ("\nm325 i\n", "\nm325 i\nm326 Ger65\nm327 I64\n"),
-        ("m365 V65/V\n", "m365 V65/V\nm366 I64\n"),
-        ("m204 I\n\nm206 V7", "m204 I\nm205 I64\nm206 V7"),
-        ("m208 I\n\nm210 V7", "m208 I\nm209 I64\nm210 V7"),
-    ],
-    "variations-and-grounds-beethoven-ludwig-van-woo-76": [("m312 ii6\n", "m312 ii6\nm313 I64\n")],
-    "variations-and-grounds-beethoven-ludwig-van-woo-80": [
-        ("m4 IV6\nm6 iv", "m4 IV6\nm5 Ger65\nm6 iv"),
-        ("m12 IV6\nm14 iv", "m12 IV6\nm13 Ger65\nm14 iv"),
-        ("m20 IV6\nm22 V", "m20 IV6\nm21 Ger65\nm22 V"),
-        ("m36 IV6\nm38 iiø65", "m36 IV6\nm37 Ger65\nm38 iiø65"),
-        ("m52 IV6\nm54 V", "m52 IV6\nm53 Ger65\nm54 V"),
-        ("m102 I6 b2 ii65", "m101 viio7/iii\nm102 I6 b2 ii65"),
-        ("m190 V b2 V42", "m189 It6\nm190 V b2 V42"),
-        ("m238 iiø65", "m237 Ger65\nm238 iiø65"),
-        ("m246 V b2 viio43", "m245 Ger65\nm246 V b2 viio43"),
-        ("m280 iiø65", "m279 Ger65\nm280 iiø65"),
-    ],
-    "variations-and-grounds-mozart-wolfgang-amadeus-k354": [("m306 viio7/V\n", "m306 viio7/V\nm307 I64\n")],
-    "variations-and-grounds-mozart-wolfgang-amadeus-k573": [("\nm165 i\n", "\nm165 i\nm166 bII6\n")],
-}
-for _piece, _corrections in TAVERN_LOST_LABELS.items():
-    for _analyst in ("main", "B"):
-        KEY_CORRECTIONS.setdefault((_piece, _analyst), []).extend(_corrections)
 # WoO 71 writes ii6 in A minor (B-D-F# by music21's reading) where the notes sound B-D-F: m146 in both
 # analyses. In m69 of the main analysis the left hand alternates B3 and C4 under D-F-G# and E-A, so the
 # chord is vii°65 (G#-B-D-F over B), as the B analysis writes.
@@ -749,60 +678,20 @@ KEY_CORRECTIONS[("variations-and-grounds-beethoven-ludwig-van-woo-71", "main")].
     ("m69 ii6", "m69 viio65")
 )
 for _analyst in ("main", "B"):
-    KEY_CORRECTIONS[("variations-and-grounds-beethoven-ludwig-van-woo-71", _analyst)].append(
+    KEY_CORRECTIONS.setdefault(("variations-and-grounds-beethoven-ludwig-van-woo-71", _analyst), []).append(
         ("m146 V65 b1.5 i b2 ii6", "m146 V65 b1.5 i b2 iio6")
     )
-# Round 58 labelfit check of K. 455. At the cadences of the theme and its variations the bar sounds the
-# cadential six-four over D on beat 1, the dominant (D-F#-A-C over D) on beat 2 and G on beat 3: m16 sounds
-# D-G-B, D-F#-A and then G octaves. Both analyses write "V7 b1.5 I" in 2/2, which puts I on beat 2, where
-# the dominant sounds. I moves to b2 (beat 3), and V keeps the six-four as the analyses write it. In
-# mm. 170, 178 and 194 the left hand plays G3 and then D3 under C-D-F#-A, and in m210 C-D-F#-A is held over
-# G1, before G-B-D on beat 3; the analyses write I from the downbeat. m328 (4/4) writes "V7 b2 I" over
-# D-B-D and then D-A-C-F#. In m191 the left hand plays G3-B-flat3 under C#4 on beat 2, the vii°7/V that
-# the bar prolongs, where the analyses write V6 (F#-A-D). Bar fit 0.50-0.75 -> 0.75-0.92 (piece 0.850 ->
-# 0.869).
+# Round 58 labelfit check of K. 455. In mm. 170, 178 and 194 the left hand plays G3 and then D3 under C-D-F#-A,
+# and in m210 C-D-F#-A is held over G1, before G-B-D on beat 3; the analyses write I from the downbeat.
 K455_CADENCE_CORRECTIONS = [
-    ("m4 V7 b1.5 I\n", "m4 V7 b2 I\n"),
-    ("m12 V7 b1.5 I\n", "m12 V7 b2 I\n"),
-    ("m16 V b1.5 I\n", "m16 V b2 I\n"),
-    ("m24 V7 b1.5 I\n", "m24 V7 b2 I\n"),
-    ("m28 V7 b1.5 I\n", "m28 V7 b2 I\n"),
-    ("m36 V7 b1.5 I\n", "m36 V7 b2 I\n"),
-    ("m52 V7 b1.5 I\n", "m52 V7 b2 I\n"),
-    ("m56 V7 b1.5 I\n", "m56 V7 b2 I\n"),
-    ("m64 V7 b1.5 I\n", "m64 V7 b2 I\n"),
-    ("m72 V7 b1.5 I\n", "m72 V7 b2 I\n"),
-    ("m76 V7 b1.5 i\n", "m76 V7 b2 i\n"),
-    ("m84 V7 b1.5 i\n", "m84 V7 b2 i\n"),
-    ("m88 V7 b1.5 I\n", "m88 V7 b2 I\n"),
-    ("m92 V7 b1.5 I\n", "m92 V7 b2 I\n"),
-    ("m100 V7 b1.5 I\n", "m100 V7 b2 I\n"),
-    ("m108 V7 b1.5 I\n", "m108 V7 b2 I\n"),
     ("m170 I\n", "m170 V7 b2 I\n"),
     ("m178 I\n", "m178 V7 b2 I\n"),
-    ("m191 viio6/V b1.5 V6 b2 viio7/vi", "m191 viio6/V b1.5 viio43/V b2 viio7/vi"),
     ("m194 I\n", "m194 V7 b2 I\n"),
     ("m210 I ||", "m210 V7 b2 I ||"),
-    ("m328 V7 b2 I", "m328 V7 b3 I"),
 ]
 for _analyst in ("main", "B"):
     KEY_CORRECTIONS[("variations-and-grounds-mozart-wolfgang-amadeus-k455", _analyst)].extend(
         K455_CADENCE_CORRECTIONS
-    )
-# Round 58 labelfit check of WoO 71. From m325 the left hand alternates tonic and dominant within each bar,
-# where the analyses hold V7: m326 sounds G2-D3-G3-B3-D4 for two beats before D-F#-A-C over C4, m328 the
-# same G-major chord before E3-G#3 under D-E-B (V7 of A minor), and mm. 330 and 332 A2-E3-A3-C4-E4 before
-# E-G#-B-D over D4 and B-D#-A. m332 lost its label in the conversion. The bars between (mm. 325, 327, 329
-# and 331) begin with a six-four over the dominant bass, which the analyses read as V, and are left
-# (piece 0.848 -> 0.852 main, 0.863 -> 0.867 B).
-for _analyst in ("main", "B"):
-    KEY_CORRECTIONS[("variations-and-grounds-beethoven-ludwig-van-woo-71", _analyst)].extend(
-        [
-            ("m326 V7", "m326 I b2.33 V42"),
-            ("m328 a: V7", "m328 I b2 a: V7"),
-            ("m330 V7", "m330 i b2.33 V42"),
-            ("m331 V7\n\nm333 V", "m331 V7\nm332 i b2.33 V7/V\nm333 V"),
-        ]
     )
 # Round 58 labelfit check of Les Adieux/i. In mm. 77-78, 81-82 and 85-86 a single line steps down between the
 # held chords, D-flat5-C5, C5-C-flat4 and C-flat4-B-flat4, and the second note of each pair is the lowest note
@@ -1473,8 +1362,8 @@ INVERSION_CORRECTIONS = {
         ("m191 V b2.5 V7", "m191 V6 b2.5 V7"),
         ("m242 Ger/v b2 V7/v", "m242 Ger7/v b2 V7/v"),
         ("m324 I b2 V43 b2.5 I ||", "m324 I b2 V65 b2.5 I ||"),
-        ("m369 I b2.5 V", "m369 I64 b2.5 V"),
-        ("m371 I b2.5 V ||", "m371 I64 b2.5 V ||"),
+        ("m369 I b2.5", "m369 I64 b2.5"),
+        ("m371 I b2.5", "m371 I64 b2.5"),
         ("m438 V65", "m438 V43"),
         ("m440 V65", "m440 V43"),
         ("m523 V b4 I", "m523 V b4 I6"),
@@ -1578,7 +1467,7 @@ INVERSION_CORRECTIONS = {
     ("variations-and-grounds-mozart-wolfgang-amadeus-k179", "main"): [("m97 I b3 I6", "m97 I6")],
     ("variations-and-grounds-mozart-wolfgang-amadeus-k179", "B"): [
         ("m97 I b3 I6", "m97 I6"),
-        ("m274 I6 b2 V ||", "m274 I b2 V ||"),
+        ("m274 I6 b2", "m274 I b2"),
     ],
     # Op. 76 m111 (main): octave E3-E4 rising chromatically to A under the right hand's E-D-C#-B; C# is never in
     # the bass, which starts on the fifth (V64; B reads V43).
@@ -1588,9 +1477,7 @@ INVERSION_CORRECTIONS = {
         ("m41 iv6 b2 V43/iv b3 iv b4 V", "m41 iv6 b2 V43/iv b3 iv b4 V64")
     ],
     # WoO 63 m47 (main): F3-A-flat3 on beat 2 (root-position iv, as B).
-    ("variations-and-grounds-beethoven-ludwig-van-woo-63", "main"): [
-        ("m47 i6 b2 iv6 b3 V ||", "m47 i6 b2 iv b3 V ||")
-    ],
+    ("variations-and-grounds-beethoven-ludwig-van-woo-63", "main"): [("m47 i6 b2 iv6 b3", "m47 i6 b2 iv b3")],
     # Modulation examples: the chord after V2 has its third in the bass (C3 in Tchaikovsky 173h, F3 in
     # Rimsky-Korsakov 14c), as do V/V over F3 (Reger 19), V over F (Reger 20, 21) and V over B-flat3 (Reger
     # 46a, 46b). Reger 33 has A2 under D-F#-C (V43); Reger 43a and 43b C3 under C-G-E-flat (iii of A-flat in
@@ -1908,6 +1795,9 @@ GER65_CORRECTIONS = {
 for _table in (INVERSION_CORRECTIONS, GER65_CORRECTIONS):
     for _key, _corrections in _table.items():
         KEY_CORRECTIONS.setdefault(_key, []).extend(_corrections)
+# The labels that the conversion of TAVERN lost come first, so that the corrections above apply to the analysts' labels.
+for _key, _corrections in tavern_corrections().items():
+    KEY_CORRECTIONS[_key] = _corrections + KEY_CORRECTIONS.get(_key, [])
 ANET_SPLIT_MODULES = ["wir", "abc_dcml", "mps", "wirwtc"]
 ANET_SPLITS = ["training", "validation", "test"]
 # A minor triad or seventh chord on the seventh degree: "vii" without a diminished sign or an accidental.
