@@ -28,6 +28,9 @@ pub struct OfferConfig {
     pub keeps_keys: bool,
 }
 
+/// The default delay, in quarter notes, after which readings are offered at the time.
+pub const OFFER_LAG: f64 = 2.0;
+
 /// The default delay, in quarter notes, at which the readings offered count as settled: two bars of 4/4.
 pub const SETTLED_LAG: f64 = 8.0;
 
@@ -50,7 +53,7 @@ impl Default for OfferConfig {
     fn default() -> OfferConfig {
         OfferConfig {
             engine: Config::default(),
-            offer_lag: 2.0,
+            offer_lag: OFFER_LAG,
             settled_lag: SETTLED_LAG,
             offer_filter: OfferFilter::UnheardRootOrSeventhInPlace,
             common_chord_before_sign: true,
