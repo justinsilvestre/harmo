@@ -24,6 +24,7 @@ fn figures() -> Figures {
         agreement_pieces: 150,
         both_offered: [72.9, 38.0, 28.9],
         shared: [90.7, 92.8],
+        third_expert: vec![("Bach chorales", [81.0, 90.0, 97.6, 97.5, 86.2, 78.7])],
         thin: 6.6,
         thin_acceptable: 81.6,
         elsewhere_acceptable: 93.7,
@@ -123,6 +124,7 @@ fn has_only_the_sections_of_the_page() {
             "## How good the readings are",
             "## The readings it prefers",
             "## Where it is weak",
+            "## Beside a third expert",
             "## Cadences, phrase endings and key changes",
             "## Compared with other systems",
             "## How these figures are made"
@@ -185,6 +187,12 @@ fn says_where_doubtful_readings_stand_among_the_acceptable_ones() {
     assert!(text.contains("holds only doubtful readings: 13.7% where an acceptable reading"));
     assert!(text.contains("9.1% of the doubtful readings are ranked above at least one acceptable reading"));
     assert!(text.contains("4.2% of the acceptable readings are ranked below at least one doubtful reading"));
+}
+
+#[test]
+fn sets_the_shared_label_beside_a_third_expert() {
+    let text = document(&figures());
+    assert!(text.contains("| Bach chorales | 81.0% | 90.0% | 97.6% | 97.5% | 86.2% | 78.7% |"));
 }
 
 #[test]

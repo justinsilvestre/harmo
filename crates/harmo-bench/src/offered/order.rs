@@ -217,11 +217,11 @@ pub fn list_readings(lists: &OfferedLists, untied: Untied) -> Option<Vec<(usize,
 
 /// A run of frames of a piece's lists: its first frame, its length and its readings, each as the offer that stands
 /// for it and its group of tied readings.
-type ChosenRun = (usize, usize, Vec<(Offer, usize)>);
+pub(super) type ChosenRun = (usize, usize, Vec<(Offer, usize)>);
 
 /// The readings of each run of frames of a piece's lists as `list_readings` takes them, each as the offer that stands
 /// for it (its best option) and its group of tied readings.
-fn chosen_readings(lists: &OfferedLists, untied: Untied) -> Option<Vec<ChosenRun>> {
+pub(super) fn chosen_readings(lists: &OfferedLists, untied: Untied) -> Option<Vec<ChosenRun>> {
     let runs = lists.decode().ok()?;
     let numbers = lists.reading_numbers().ok()?;
     let ties = lists.tie_groups().ok()?;

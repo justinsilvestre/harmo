@@ -141,7 +141,8 @@ Before trying a change, write down what it is meant to improve and roughly how m
 The checks are about which readings are offered at each moment, not about their order. We judge a change by the order only if the readings offered stay the same ([below](#reordering)). Where a verdict rule depends on a reading's neighbours, it uses the reading of the piece the reading is offered from ([above](#offered-in-context)). `crates/harmo-bench/tests/offer_order.rs` benches pieces with the readings offered, and the states they are offered from, in other orders, and finds every figure and verdict unchanged, apart from the order figures, which judge the order itself.
 
 **Targets.**
-- The experts' shared reading offered almost everywhere they agree (figure 4).
+- The experts' shared reading offered almost everywhere they agree (figure 4), and at least as often as [a third expert](#third-expert) would be expected to give it.
+- Their shared reading ranked before any doubtful reading as often as a third expert would be expected to give it.
 - Fewer places with nothing acceptable offered (figure 1).
 - Both experts' views offered more often where they disagree (figure 3).
 
@@ -179,6 +180,14 @@ Where one of these, or a check below, gets worse, follow [the workflow's rule](w
 **Figures that we only report.** We don't keep or reject a change because of the main line, the reading ranked first at the time, or the first key and chord offered by layer. The same goes for how often a doubtful reading is listed ahead of an acceptable one, unless a judged sample shows that the change is at fault. We use the expected order figures only for a change that alters nothing but the order, and we never use the rank figures. Exact agreement with one expert appears only in the comparison with published systems.
 
 <a id="experts-agree"></a>**Where the experts agree.** Beside figure 3, `bench` checks the moments where two experts give the same reading: how often a reading offered there is right or written differently. A defensible reading does not count, because this figure is about the reading that the experts gave. It is given for the whole reading, the key alone and the chord alone, over the frames two experts both label. On `tune` these include TAVERN's variations, about half of the frames, whose analyses agree closely and contain errors at many cadences; `agreement-tune` leaves TAVERN out. A gain in this figure counts in favour of a change only on `agreement-tune`. On `tune`, we only check that the figure doesn't get worse.
+
+<a id="third-expert"></a>**A third expert.** Suppose that each expert gives the reading most experts give at a rate *p*, independently of the others. Two experts then agree at about *p*², so we expect a third expert to give their shared reading at the square root of the rate at which two agree. For the pieces of each set with two analyses, by collection and together, `bench` gives how often the experts agree, this expected rate, and, where they agree, how often harmo does each of the following. `harmo results` gives the same figures for `tune`.
+- **It offers their shared reading.** The expected rate is a minimum here, because harmo offers a list and an expert gives one reading.
+- **It ranks that reading before any doubtful one, and it ranks it first.** Here the comparison is strict, because harmo has to choose an order as an expert has to choose a reading.
+
+We count two experts as agreeing only where their labels are exactly the same. So compare the expected rate with the figures that ask for exactly that label: offered exactly, before any doubtful reading, and ranked first. Figure 4 also accepts the label written differently, and is given beside them. Where readings share a rank, we take the expected value over every order within the rank, as in the [order figures](#order-figures). There are two differences from those figures. The moments whose notes state no chord are included, as in figure 4. And where several labels are options of one reading not yet settled, each counts on its own, because an expert gives one label.
+
+The expected rate is an estimate. We can't check that the two analysts of a piece worked independently, and if they didn't, the rate is too high. If some music is harder than the rest, the rate is too low, by under half a point when we measured this on `agreement`. Read the collections separately, because they differ a lot and the variations' analyses contain errors. We don't keep or reject a change because of these figures alone.
 
 **Changing the rules for the verdicts.** Don't change what counts as written differently or defensible during a round. Make such a change separately, cite a source for it, explain it in the commit message, and have a new sample of the places it affects judged.
 
