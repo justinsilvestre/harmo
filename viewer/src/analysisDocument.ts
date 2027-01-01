@@ -52,9 +52,9 @@ export interface CommittedKey {
   slice: number;
   time: number;
   measure: string;
-  /** The key the listener is committed to: it changes only when another key leads it clearly. */
+  /** The key the listener is committed to: it changes only when no reading held is in it any longer. */
   key: string;
-  /** The key of the strongest reading at the time. */
+  /** The key of the first reading held at the time. */
   leading_key: string;
   /** The slice whose states the stretch is read from. */
   beam_slice: number;
@@ -538,8 +538,8 @@ export interface KeyRival {
   key: string;
   reading: Reading;
   rivalry: "scope" | "common_chord" | "same_chord" | "different_chord";
-  parted: number;
-  parted_measure: string;
+  parted: number | null;
+  parted_measure: string | null;
 }
 
 export interface KeyStatus {

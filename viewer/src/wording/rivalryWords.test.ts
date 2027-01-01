@@ -7,7 +7,7 @@ import { keyOpenSentences, keyOpenTitle } from "./rivalryWords";
 type Rivalry = KeyRival["rivalry"];
 
 const OPENING =
-  "The music here can be heard as V/V in C or as V in G. The two readings have gone separate ways since m. 5.";
+  "Here harmo offers both V/V in C and V in G. The two readings have gone separate ways since m. 5.";
 
 const SENTENCES: [Rivalry, string][] = [
   [
@@ -29,10 +29,10 @@ const SENTENCES: [Rivalry, string][] = [
 ];
 
 const TITLES: [Rivalry, string][] = [
-  ["scope", "Key open: tonicization or modulation"],
-  ["common_chord", "Key open: a chord common to both keys"],
-  ["same_chord", "Key open: the same chord in both keys"],
-  ["different_chord", "Key open: a different chord in each key"],
+  ["scope", "Two keys offered: tonicization or modulation"],
+  ["common_chord", "Two keys offered: a chord common to both keys"],
+  ["same_chord", "Two keys offered: the same chord in both keys"],
+  ["different_chord", "Two keys offered: a different chord in each key"],
 ];
 
 function rivalOf(rivalry: Rivalry): [KeyStatus, KeyRival] {
@@ -60,4 +60,12 @@ test.each(SENTENCES)("the sentences on an open key of the %s kind are well forme
 
 test.each(TITLES)("an open key of the %s kind has a title that names it", (rivalry, title) => {
   expect(keyOpenTitle(rivalry)).toBe(title);
+});
+
+test("an open key without a measure where the readings parted leaves that sentence out", () => {
+  const [status, rival] = rivalOf("different_chord");
+  const unparted = { ...rival, parted: null, parted_measure: null };
+  expect(keyOpenSentences(status, unparted)).toBe(
+    "Here harmo offers both V/V in C and V in G. The two readings hear different chords here, so they differ over the chord as well as the key.",
+  );
 });

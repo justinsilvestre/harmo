@@ -148,12 +148,12 @@ The page contains everything it needs except the program that draws the score: t
   - **Cadences:** a box from the first chord the detector used to the arrival.
   - **Key:** a band for each stretch in one key, with the rival key hatched beneath it where the key is open; a box under a pivot chord with its Roman numeral in both keys (`pivot C: IV = G: I`); a dashed `also e` box for any other key in which a shown Roman numeral is written; a white `→ V` box inside the band for a tonicization.
   - **Chords:** the chord of each span as a symbol (`G7`, `C/E`), readings that differ only in key shown once, others stacked in offer order.
-  - **Roman numerals:** a stack of readings for each span, in offer order, from the readings offered two bars on. A heavier outline marks a span open to interpretation.
+  - **Roman numerals:** a stack of readings for each span, in offer order, from the readings offered two bars on. A heavier outline marks a span where other readings are offered.
 
-  A `?` on a box marks a cadence or phrase ending open to interpretation. Double-outlined boxes show what the readings offered contain that the reading shown does not (`HC in G`, `end`, `G`, `→ V`).
+  A `?` on a box marks a cadence or phrase ending of which other readings are offered. Double-outlined boxes show what the readings offered contain that the reading shown does not (`HC in G`, `end`, `G`, `→ V`).
 - **Playhead:** shows what the listener can report as the piece goes on, from `slices`, `moments`, `held_starts`, `committed_keys` and the `held` lists. Click or drag on the score to move it, or use the keys below. The lanes stop a little before the playhead, since a reading is shown only [once the music that it depends on has been heard](engine.md#when-the-readings-can-be-given). At the end they show the final reading.
 - **Table** (the button in the top bar, or `r`): the readings considered at the playhead, as [`harmo table`](#table) prints them. Pressing a cell shows its reason in full and marks in the score the notes that the reason mentions. Where a note that a chord needs is silent, the marked notes are those that sound. The table gives the readings once settled, and its heading says by which place the music that they depend on has been heard. With `--expert`, a tag marks the expert's reading and any that past rounds' judges were asked about; pressing it shows their reasons.
-- **Inspector:** opens on a selected label (a click, or Enter for the reading at the playhead) and follows the playhead. It names the chord, says whether the span is settled, and gives the readings offered, those [preferred](design/preferred-readings.md) before those only possible, key changes and tonicizations the chord belongs to, what each rule found with its sources, and when the listener first heard the event in this way. Where the readings have `findings`, it opens with an explanation (`viewer/src/wording/explanation*.ts`), the same text that `harmo explain` prints.
+- **Inspector:** opens on a selected label (a click, or Enter for the reading at the playhead) and follows the playhead. It names the chord, says which other readings harmo offers, and gives the readings offered, those [preferred](design/preferred-readings.md) before those only possible, key changes and tonicizations the chord belongs to, what each rule found with its sources, and when the listener first heard the event in this way. Where the readings have `findings`, it opens with an explanation (`viewer/src/wording/explanation*.ts`), the same text that `harmo explain` prints.
 
 With the playhead on a slice, the page shows only what was known then: music after the playhead is dimmed, the Key lane shows the committed key, and no label says that it will be revised. The **Whole piece** switch shows the main line in every lane; a chord where another reading was ranked first at the time has a folded corner and a dashed underline.
 
@@ -178,7 +178,7 @@ Each lane is compared with its own expert, while the checks and `inspect` use th
 - `P` `p`: To the phrase ending before or after
 - `K` `k`: To the key change before or after
 - `T` `t`: To the tonicization before or after
-- `O` `o`: To the place open to interpretation before or after
+- `O` `o`: To the place before or after where other readings are offered
 - `Home` `End`: To the start or end of the piece
 - `Space`: Play or pause
 - `m`: Sound on or off

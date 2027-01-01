@@ -22,19 +22,21 @@ const RIVALRY_TITLES: Record<Rivalry, string> = {
   different_chord: "a different chord in each key",
 };
 
-/** Names how two keys compete for a span, as the title of the inspector's section on it. */
+/** Names how the readings in two keys relate, as the title of the inspector's section on them. */
 export function keyOpenTitle(rivalry: Rivalry): string {
-  return `Key open: ${RIVALRY_TITLES[rivalry] ?? "two readings"}`;
+  return `Two keys offered: ${RIVALRY_TITLES[rivalry] ?? "two readings"}`;
 }
 
 /**
- * Says which two readings an open key lies between, since when they have differed,
+ * Says which readings in two keys are offered, since when they have differed,
  * and how they relate: "The music here can be heard as I in G or as IV in D. …".
  */
 export function keyOpenSentences(status: KeyStatus, rival: KeyRival): string {
   return [
-    `The music here can be heard as ${readingInKey(status.leading_reading)} or as ${readingInKey(rival.reading)}.`,
-    `The two readings have gone separate ways since m. ${rival.parted_measure}.`,
+    `Here harmo offers both ${readingInKey(status.leading_reading)} and ${readingInKey(rival.reading)}.`,
+    rival.parted_measure
+      ? `The two readings have gone separate ways since m. ${rival.parted_measure}.`
+      : "",
     RIVALRY_SENTENCES[rival.rivalry] ?? "",
   ]
     .filter((sentence) => sentence !== "")

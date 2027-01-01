@@ -2,18 +2,18 @@
 export type Joined = "readings" | "chords";
 
 /**
- * Adds to a hover text that its label is open to interpretation between it and the labels joined with it:
+ * Adds to a hover text that other labels are offered at its place, joined with it in one block:
  * as a sentence after a text that ends in a full stop, otherwise in brackets.
  */
 export function withOpenNote(hint: string, joined: Joined): string {
   return hint.endsWith(".")
-    ? `${hint} Open to interpretation: these ${joined} are close.`
-    : `${hint} (open to interpretation: these ${joined} are close)`;
+    ? `${hint} Other ${joined} are offered here.`
+    : `${hint} (other ${joined} are offered here)`;
 }
 
-/** Takes the note that a label is open to interpretation off a hover text. */
+/** Takes the note on the labels joined with a label off its hover text. */
 export function withoutOpenNote(hint: string, joined: Joined): string {
   return hint
-    .replace(` Open to interpretation: these ${joined} are close.`, "")
-    .replace(` (open to interpretation: these ${joined} are close)`, "");
+    .replace(` Other ${joined} are offered here.`, "")
+    .replace(` (other ${joined} are offered here)`, "");
 }
