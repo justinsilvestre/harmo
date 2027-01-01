@@ -40,6 +40,7 @@ use super::closes::scale;
 use super::least_cost::WholeCost;
 use super::led_to::{LedTo, Music, Shown, common_chord, keys_having, keys_leading};
 use super::resolution::essential;
+use super::roots_held::RootsHeld;
 use super::{KEYS, KeyFits, Moment, SegmentsHeard, compare, groups, key_index, key_name, standings};
 use crate::offers::beat::{BEAT_LEVEL, unit};
 use crate::pitch::{Tpc, pitch_class, tpc_name};
@@ -357,6 +358,8 @@ pub struct LookBacks {
     segments: Arc<SegmentsHeard>,
     /// The note held as the bass at each slice, if any, whether it sounds there or is remembered (`memory::bass`).
     basses: Vec<Option<Tpc>>,
+    /// The roots that the chords offered at each slice may have.
+    roots: Arc<[RootsHeld]>,
     /// Whether a new group is heard to begin at each slice (`group_boundary::begins_group`).
     begins_group: Vec<bool>,
     /// Whether the music has ended.
@@ -396,7 +399,7 @@ struct Listening<'a, R> {
 impl LookBacks {
     pub fn new(
         segments: Arc<SegmentsHeard>,
-        basses: Vec<Option<Tpc>>,
+        (basses, roots): (Vec<Option<Tpc>>, Arc<[RootsHeld]>),
         (begins_group, is_over): (Vec<bool>, bool),
     ) -> LookBacks {
         LookBacks {
@@ -405,6 +408,7 @@ impl LookBacks {
             ranked: basses.iter().map(|_| OnceLock::new()).collect(),
             by_arrival: basses.iter().map(|_| OnceLock::new()).collect(),
             basses,
+            roots,
             begins_group,
             is_over,
         }
@@ -515,7 +519,8 @@ impl LookBacks {
         rank: &impl Fn(usize) -> Option<Arc<Ranked>>,
         is_wanted: &impl Fn(&Label) -> bool,
     ) -> Vec<(Label, Label, AppliedTo)> {
-        applied_to::Music { slices, rank: self.ranked_beside((now, own), rank) }.names(now, is_wanted)
+        let rank = self.ranked_beside((now, own), rank);
+        applied_to::Music { slices, roots: &self.roots, rank, known: self.known() }.names(now, is_wanted)
     }
 
     /// The names of the chords heard at the slice `now` that sound like others, by the chords that they go to (`by_resolution`), where
@@ -526,7 +531,7 @@ impl LookBacks {
         own: Option<&Ranked>,
         rank: &impl Fn(usize) -> Option<Arc<Ranked>>,
     ) -> Vec<(Label, Label, AppliedTo)> {
-        by_resolution::names(slices, now, &self.ranked_beside((now, own), rank))
+        by_resolution::names((slices, &self.roots), now, &self.ranked_beside((now, own), rank))
     }
 
     /// The readings at each slice, if any are offered there: `own` at the slice `now`, and at another those that `rank` ranks. Those of
@@ -548,9 +553,13 @@ impl LookBacks {
         slices: &'a [Slice],
         rank: R,
     ) -> Music<'a, R, impl Fn(usize) -> Option<Option<&'a Ranked>>> {
-        let known = |at: usize| self.ranked[at].get().map(Option::as_deref);
         let Self { basses, begins_group, is_over, .. } = self;
-        Music { slices, basses, begins_group, is_over: *is_over, rank, known }
+        Music { slices, basses, begins_group, is_over: *is_over, rank, known: self.known() }
+    }
+
+    /// The readings at a slice, if any are offered there, where they have been ranked already.
+    fn known<'a>(&'a self) -> impl Fn(usize) -> Option<Option<&'a Ranked>> {
+        |at| self.ranked[at].get().map(Option::as_deref)
     }
 
     /// The arrivals that could be heard at the slice `at`.
@@ -1001,7 +1010,9 @@ mod tests {
         let keys =
             KeyFits { fits: std::array::from_fn(|key| -(key as f64)), ..KeyFits::of_slices(slices, 0, 0) };
         let groups = (0..slices.len()).map(|at| Some(at) == group).collect();
-        let found = LookBacks::new(Arc::new(SegmentsHeard::of(slices)), basses, (groups, true));
+        let roots = (0..slices.len()).map(|at| RootsHeld::of(rank(at).labels().map(Label::chord))).collect();
+        let segments = Arc::new(SegmentsHeard::of(slices));
+        let found = LookBacks::new(segments, (basses, roots), (groups, true));
         found.leading((slices, now), &keys, &|at| Some(Arc::new(rank(at))))
     }
 

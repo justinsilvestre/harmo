@@ -15,6 +15,7 @@ use crate::offers::keys_since_opening::KeysSinceOpening;
 use crate::offers::offered::from_home::HomesHeard;
 use crate::offers::offered::holders::Listing;
 use crate::offers::order::look_back::{LookBacks, Ranked};
+use crate::offers::order::roots_held::RootsHeld;
 use crate::offers::order::{Moment, SegmentsHeard};
 use crate::offers::told::{ChordOpenings, LikeliestHistories, Opened};
 use crate::theory::label::Label;
@@ -191,6 +192,8 @@ pub struct SharedPools {
     chord_openings: ChordOpenings,
     /// The keys held since the opening at each slice of the analysis.
     since_opening: OnceLock<KeysSinceOpening>,
+    /// The roots that the chords offered at each slice of the analysis may have.
+    roots_held: OnceLock<Arc<[RootsHeld]>>,
 }
 
 impl SharedPools {
@@ -207,6 +210,11 @@ impl SharedPools {
     /// The keys held since the opening at each slice of the analysis that `heard` hears.
     pub fn keys_since_opening(&self, heard: &Heard) -> &KeysSinceOpening {
         self.since_opening.get_or_init(|| KeysSinceOpening::of(&heard.to_the_end()))
+    }
+
+    /// The roots that the chords offered at each slice of the analysis that `heard` hears may have.
+    pub fn roots_held(&self, heard: &Heard) -> Arc<[RootsHeld]> {
+        Arc::clone(self.roots_held.get_or_init(|| RootsHeld::at_each_slice(heard).into()))
     }
 
     /// The links between the hypotheses of the analysis that `heard` hears.

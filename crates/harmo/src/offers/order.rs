@@ -23,6 +23,7 @@ pub mod least_cost;
 pub mod led_to;
 pub mod look_back;
 mod resolution;
+pub mod roots_held;
 pub mod six_fours;
 mod spans;
 

@@ -65,7 +65,11 @@ fn look_backs(heard: &Heard, config: &OfferConfig) -> Arc<LookBacks> {
         let slices = heard.slices();
         let is_judged = |at: usize| heard.is_over() || slices[at].start + LOOK_AHEAD <= heard.end() + 1e-6;
         let groups = (0..slices.len()).map(|at| is_judged(at) && begins_group(slices, at)).collect();
-        Arc::new(LookBacks::new(SegmentsHeard::shared(heard), basses, (groups, heard.is_over())))
+        Arc::new(LookBacks::new(
+            SegmentsHeard::shared(heard),
+            (basses, heard.shared_pools().roots_held(heard)),
+            (groups, heard.is_over()),
+        ))
     };
     heard.shared_pools().look_backs.get_or_build((heard.music(), config.readings()), find)
 }
@@ -79,6 +83,13 @@ pub fn ranked_of(
     labels: &[Label],
     config: &OfferConfig,
 ) -> Option<Arc<Ranked>> {
+    // The roots are judged of the pool that readings are offered from, which has futures.
+    debug_assert!(
+        !pool.has_futures() || {
+            let roots = heard.shared_pools().roots_held(heard)[heard.now()];
+            labels.iter().all(|label| roots.may_offer(label.chord()))
+        }
+    );
     let rank = || (!labels.is_empty()).then(|| Arc::new(Ranked::of(&Moment::alone(heard), labels)));
     match pool.has_futures() {
         true => heard.shared_pools().ranked.get_or_find(heard, config.readings(), rank),

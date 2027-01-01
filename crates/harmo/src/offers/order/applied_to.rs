@@ -9,6 +9,7 @@
 
 use super::led_to::REACH;
 use super::look_back::Ranked;
+use super::roots_held::RootsHeld;
 use crate::engine::model::Function;
 use crate::pitch::{Tpc, pitch_class};
 use crate::rules::function::vocabulary::interpret;
@@ -28,15 +29,20 @@ pub struct AppliedTo {
 }
 
 /// The music heard, with the readings at each slice.
-pub struct Music<'m, R> {
+pub struct Music<'m, R, K> {
     pub slices: &'m [Slice],
+    /// The roots that the chords offered at each slice may have.
+    pub roots: &'m [RootsHeld],
     /// Ranks the readings at a slice, if any are offered there.
     pub rank: R,
+    /// Those readings, where they have been ranked already: `None` where they haven't.
+    pub known: K,
 }
 
-impl<'a, R> Music<'_, R>
+impl<'a, R, K> Music<'_, R, K>
 where
     R: Fn(usize) -> Option<&'a Ranked>,
+    K: Fn(usize) -> Option<Option<&'a Ranked>>,
 {
     /// The names of the chords heard at the slice `now` in the keys of the chord that they go to as dominants, where that chord is ranked
     /// first or is itself named so, each with the reading it renames. Dominants that follow one another so are all heard on the way to the
@@ -97,10 +103,17 @@ where
     /// root of that one sounds, with the readings there.
     fn goal_ahead(&self, now: usize, chord: Chord) -> Option<(usize, &'a Ranked)> {
         let slices = self.slices;
-        let root = pitch_class(goal_of(chord)?);
+        let goal = goal_of(chord)?;
+        let root = pitch_class(goal);
         let later = (now + 1..slices.len()).take_while(|&at| slices[at].phrase == slices[now].phrase);
         let with_root = later.filter(|&at| slices[at].notes.iter().any(|note| pitch_class(note.tpc) == root));
-        let mut ranked = with_root.map_while(|at| Some((at, (self.rank)(at)?)));
+        // Where no such chord may be offered, the readings needn't be ranked.
+        let may_go = |at: &usize| self.roots[*at].may_have(goal);
+        let may_stay = |at: &usize| self.roots[*at].may_offer(chord);
+        let gives_way = with_root.clone().find(|at| !may_stay(at));
+        let before_end = with_root.clone().take_while(|&at| gives_way.is_none_or(|end| at <= end));
+        let last = before_end.filter(may_go).last()?;
+        let mut ranked = with_root.take_while(|&at| at <= last).map_while(|at| Some((at, (self.rank)(at)?)));
         let (at, next) = ranked.find(|(_, ranked)| !is_heard(chord, ranked))?;
         next.as_heard().any(|goal| goal_of(chord) == Some(goal.root)).then_some((at, next))
     }
@@ -108,7 +121,10 @@ where
     /// Whether the chord is heard at every slice from `now` up to `end` at which notes sound.
     fn goes_on_to(&self, now: usize, chord: Chord, end: usize) -> bool {
         let mut sounding = (now + 1..end).filter(|&at| !self.slices[at].notes.is_empty());
-        sounding.all(|at| (self.rank)(at).is_some_and(|ranked| is_heard(chord, ranked)))
+        let has = |ranked: Option<&Ranked>| ranked.is_some_and(|ranked| is_heard(chord, ranked));
+        // Whether the chord is heard at each slice is judged first where that takes no ranking.
+        let may_have = |at: usize| self.roots[at].may_offer(chord) && (self.known)(at).is_none_or(has);
+        sounding.clone().all(may_have) && sounding.all(|at| has((self.rank)(at)))
     }
 }
 
@@ -163,7 +179,10 @@ mod tests {
     fn names_of_first(chords: &[Vec<Label>]) -> Vec<String> {
         let slices = beats(&vec![["C", "F", "G", "B", "D", "Bb"].as_slice(); chords.len()]);
         let ranked: Vec<Ranked> = chords.iter().map(|labels| first_of(labels)).collect();
-        let music = Music { slices: &slices, rank: |at| ranked.get(at) };
+        let roots: Vec<RootsHeld> =
+            chords.iter().map(|labels| RootsHeld::of(labels.iter().map(Label::chord))).collect();
+        let rank = |at: usize| ranked.get(at);
+        let music = Music { slices: &slices, roots: &roots, rank, known: |at| Some(rank(at)) };
         let named = music.names(0, &|_| true).into_iter();
         named.map(|(name, _, _)| format!("{} in {}", name.figure(), name.key.name())).collect()
     }
