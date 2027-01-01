@@ -3,6 +3,7 @@
 
 use super::chords::{self, STEP};
 use super::cost::NOTE;
+use super::over_its_root::Stage;
 use super::spans::Unexplained;
 use super::{Moment, Standing, key_name, on_the_bass};
 use crate::pitch::tpc_name;
@@ -69,6 +70,12 @@ pub enum Reason {
     AroundMissing,
     /// The two changes of chord, away and back, that another chord takes where one is heard on both sides of the moment.
     Returning,
+    /// The same two changes, where the dominant is heard elsewhere over the same bass note, its root.
+    OverDominant,
+    /// The same, where the bass goes from the dominant's root to the tonic, as at a cadence.
+    CadenceDominant,
+    /// The same, where the dominant has just gone to the tonic in the bass, as at a cadence.
+    CadenceTonic,
     /// The steps of the chord from the tonic of the likeliest key.
     Steps,
 }
@@ -164,6 +171,16 @@ pub(super) fn against_chord(
     listed.extend(returning.map(|returning| Against {
         notes: returning.members().map(tpc_name).collect(),
         ..Against::counted(Reason::Returning, CHANGES_AWAY_AND_BACK, NOTE)
+    }));
+    // The same two changes aren't counted twice.
+    let goes_on = moment.over_its_root.filter(|goes_on| returning.is_none() && goes_on.speaks_against(label));
+    listed.extend(goes_on.map(|goes_on| {
+        let about = match goes_on.stage {
+            Stage::DominantHeard => Reason::OverDominant,
+            Stage::DominantOfCadence => Reason::CadenceDominant,
+            Stage::TonicOfCadence => Reason::CadenceTonic,
+        };
+        Against { notes: goes_on.notes(), ..Against::counted(about, CHANGES_AWAY_AND_BACK, NOTE) }
     }));
     listed.extend([
         Against::counted(Reason::AroundOutside, around.outside, NOTE),
