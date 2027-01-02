@@ -10,6 +10,7 @@ use crate::offers::offer::{
 use crate::offers::offered::from_home::HomeBeneath;
 use crate::offers::offered::left_behind::{HowLeft, LeftBehind};
 use crate::offers::order::applied_to::AppliedTo;
+use crate::offers::order::bare_root::BareRoot;
 use crate::offers::order::cost::{CostsMore, TOO_COSTLY};
 use crate::offers::order::goes_on::GoesOn;
 use crate::offers::order::led_to::LedTo;
@@ -17,7 +18,7 @@ use crate::offers::order::real_bass::RealBass;
 use crate::theory::label::Label;
 
 /// Why a reading is offered from a hypothesis.
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum LetIn {
     /// The hypothesis gives it, and the pool offers it for the reason given.
     Held(Offered),
@@ -72,7 +73,7 @@ pub enum Question {
     /// Whether a chord heard on the beat, or before the moment and after it, goes on at the moment.
     GoesOn(GoesOn),
     /// Whether the root of the tonic or dominant alone states its triad.
-    BareRoot,
+    BareRoot(BareRoot),
 }
 
 /// Why a reading that a hypothesis gives, or an answer to a question it leaves open, is not offered.
@@ -134,7 +135,8 @@ impl Reason for Question {
             Question::FromHome(_) => FROM_HOME,
             Question::RealBass(_) => REAL_BASS,
             Question::GoesOn(_) => GOES_ON,
-            Question::BareRoot => BARE_ROOT,
+
+            Question::BareRoot(_) => BARE_ROOT,
         }
     }
 }

@@ -115,22 +115,26 @@ pub const OFFER_RULES: &[OfferRule] = &[
     },
     OfferRule {
         id: GOES_ON,
-        summary: "Offers a chord that is ranked first on the beat in which the moment lies, or before the moment and after it with \
-                  chords on weaker beats between, where the notes of the moment belong to it or go on by step to its notes: they \
-                  may only embellish it.",
+        summary: "Offers a chord that is ranked first at another moment and may be heard at this one too: on the beat in which the \
+                  moment lies or a stronger beat before it, or before the moment and after it with chords on weaker beats between, \
+                  where the notes of the moment may only embellish it; before a line goes on alone, or a silence comes; or later in \
+                  the beat, where the moment holds only notes of the chord.",
         citations: &[
-            Citation { source: BURSTEIN_STRAUS_2016, locator: "pp. 331, 338" },
-            Citation { source: TEMPERLEY_2001, locator: "pp. 151, 153" },
+            Citation { source: BURSTEIN_STRAUS_2016, locator: "pp. 83, 331, 338" },
+            Citation { source: TEMPERLEY_2001, locator: "pp. 151, 153, 159" },
+            Citation { source: KOSTKA_PAYNE_ALMEN_2023, locator: "p. 213" },
         ],
         provenance: "docs/design/listener-state.md, decision 80",
     },
     OfferRule {
         id: BARE_ROOT,
         summary: "Offers the tonic or dominant triad of the key ranked first where only its root sounds, or its root and its fifth: a \
-                  line alone or in octaves, or an incomplete chord, states it so.",
+                  line alone or in octaves, or an incomplete chord, states it so. It may last from a stronger beat, as long as the \
+                  notes go on by step to its notes. Right after the dominant of another key, that key's tonic is offered so too. After a dominant, the \
+                  tonic is also offered over its third where its root is silent.",
         citations: &[
             Citation { source: CAPLIN_2024, locator: "pp. 114–115" },
-            Citation { source: KOSTKA_PAYNE_ALMEN_2023, locator: "p. 222" },
+            Citation { source: KOSTKA_PAYNE_ALMEN_2023, locator: "pp. 122, 222" },
             Citation { source: TEMPERLEY_2001, locator: "p. 159" },
         ],
         provenance: "docs/design/listener-state.md, decision 81",

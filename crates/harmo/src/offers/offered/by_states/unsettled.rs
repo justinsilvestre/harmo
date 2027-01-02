@@ -46,7 +46,7 @@ pub fn unsettled_places(heard: &Heard, offered: &[Given]) -> Vec<usize> {
     for (index, given) in offered.iter().enumerate() {
         let label = &given.label;
         let mut each: Vec<Options> =
-            given.from.iter().filter_map(|&from| options_of(heard, from, label)).collect();
+            given.from.iter().filter_map(|from| options_of(heard, from, label)).collect();
         each.sort_unstable();
         each.dedup();
         for options in each {
@@ -87,7 +87,7 @@ pub fn unsettled_places(heard: &Heard, offered: &[Given]) -> Vec<usize> {
 /// Returns the key of a reading held by `holder`, with the members heard and bass named of its chord, or none for
 /// the members where the notes state no chord. A triad that the holder's seventh chord goes on as has not the member that chord
 /// has let go of.
-fn options_of(heard: &Heard, (holder, why): (KeyHypothesisId, LetIn), label: &Label) -> Option<Options> {
+fn options_of(heard: &Heard, (holder, why): (KeyHypothesisId, &LetIn), label: &Label) -> Option<Options> {
     let (kind, (mut members, _)) = kind_heard(heard, holder)?;
     if let LetIn::Held(Offered::GoesOnAs(let_go, _)) = why {
         members = let_go.steps().fold(members, |set, step| set & !(1 << pitch_class(step.from.tpc())));

@@ -61,14 +61,11 @@ pub fn led_to(
     let beside = |at: usize| if at == place.1 { readings.clone() } else { around(at) };
     let real = real_bass::names(place.0, place.1, &beside).into_iter().filter(|(name, _, _)| is_wanted(name));
     let real = real.map(|(name, renamed, real)| (name, renamed, Question::RealBass(real)));
-    let goes_on =
-        goes_on::names(place.0, place.1, &beside).into_iter().filter(|(name, _, _)| is_wanted(name));
+    let is_new = |name: &Label| every || !kept.contains(name);
+    let goes_on = goes_on::names(place.0, place.1, &beside).into_iter().filter(|(name, _, _)| is_new(name));
     let goes_on = goes_on.map(|(name, beside, goes_on)| (name, beside, Question::GoesOn(goes_on)));
-    let moment_now = &place.0[place.1];
-    let bare = own.iter().flat_map(|own| own.first_labels()).filter_map(|first| {
-        Some((bare_root::bare_triad(first.key, moment_now)?, *first, Question::BareRoot))
-    });
-    let bare = bare.filter(|(name, _, _)| is_wanted(name));
+    let bare = bare_root::names(place.0, place.1, &beside).into_iter().filter(|(name, _, _)| is_new(name));
+    let bare = bare.map(|(name, beside, bare)| (name, beside, Question::BareRoot(bare)));
     let others = real.chain(goes_on).chain(bare);
     for (name, renamed, question) in applied.chain(resolved).chain(preparing).chain(others) {
         if !named.iter().any(|(other, _, _)| *other == name) {

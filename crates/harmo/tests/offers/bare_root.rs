@@ -27,3 +27,33 @@ fn a_chord_with_its_third_is_not_bare() {
     let readings = offered("cad-7-77b", 4.0, f64::INFINITY);
     assert!(readings.iter().all(|(_, step)| *step != "offer.bare_root"), "{readings:?}");
 }
+
+/// On beat 2 of m. 7 of cad-3-80, B♭ sounds alone, and D joins it before the chord is heard whole.
+#[test]
+fn a_bare_root_goes_on_from_the_beat() {
+    let readings = offered("cad-3-80", 21.0, f64::INFINITY);
+    assert!(is_bare(&readings, "V in Eb"), "{readings:?}");
+}
+
+/// In m. 15 of tps-5-13, E♯ goes to F♯ in octaves.
+#[test]
+fn a_tonic_alone_states_its_triad_after_its_dominant() {
+    let readings = offered("tps-5-13", 43.0, f64::INFINITY);
+    assert!(is_bare(&readings, "i in f#"), "{readings:?}");
+}
+
+/// On beat 4 of m. 2 of kpa-8-14, only D and F sound, over D, after the dominant of B♭ major. The authors hear I⁶ there, without its root.
+#[test]
+fn the_tonic_after_its_dominant_is_heard_without_its_root() {
+    let readings = offered("kpa-8-14", 7.0, f64::INFINITY);
+    assert!(is_bare(&readings, "I6 in Bb"), "{readings:?}");
+    assert_eq!(readings[0].0, "I6 in Bb", "{readings:?}");
+}
+
+/// In cad-7-77b, A sounds after the dominant, and m. 3 then begins with C♯ and E: I of A major is offered over that A already.
+#[test]
+fn the_tonic_is_not_named_over_its_third_once_its_root_has_sounded() {
+    let readings = offered("cad-7-77b", 3.0, f64::INFINITY);
+    assert!(readings.iter().any(|(reading, _)| reading == "I in A"), "{readings:?}");
+    assert!(!is_bare(&readings, "I6 in A"), "{readings:?}");
+}

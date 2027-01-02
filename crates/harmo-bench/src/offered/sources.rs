@@ -60,8 +60,8 @@ pub fn write_sources(
             let extended: Vec<(bool, bool)> = given
                 .iter()
                 .map(|given| {
-                    let extended = |&(giver, _): &(_, _)| pool.extended(giver, given.label());
-                    let flags: Vec<(bool, bool)> = given.from().iter().map(extended).collect();
+                    let extended = |(giver, _): (_, _)| pool.extended(giver, given.label());
+                    let flags: Vec<(bool, bool)> = given.from().map(extended).collect();
                     (flags.iter().any(|f| f.0), !flags.is_empty() && flags.iter().all(|f| f.1))
                 })
                 .collect();

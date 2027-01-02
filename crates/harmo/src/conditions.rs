@@ -891,15 +891,16 @@ fn of_question(question: Question) -> Condition {
             "offers::order::real_bass",
         ),
         Question::GoesOn(_) => condition(
-            "a chord heard on the beat, or before a moment and after it, goes on where the notes may only embellish it",
+            "a chord heard at another moment goes on where the notes may only embellish it, or where a line alone, a silence or some of its \
+             own notes leave room for it",
             Basis::Decision(80),
-            Some("B&S pp. 331, 338; Temperley 2001, pp. 151, 153"),
+            Some("B&S pp. 83, 331, 338; KPA p. 213; Temperley 2001, pp. 151, 153, 159"),
             "offers::order::goes_on",
         ),
-        Question::BareRoot => condition(
-            "the root of the tonic or dominant, alone or with its fifth, states its triad",
+        Question::BareRoot(_) => condition(
+            "the root of the tonic or dominant, alone or with its fifth, states its triad, and so does the tonic's third in the bass after the dominant",
             Basis::Decision(81),
-            Some("Caplin pp. 114–115; KPA p. 222; Temperley 2001, p. 159"),
+            Some("Caplin pp. 114–115; KPA pp. 122, 222; Temperley 2001, p. 159"),
             "offers::order::bare_root",
         ),
         Question::CommonChord => condition(

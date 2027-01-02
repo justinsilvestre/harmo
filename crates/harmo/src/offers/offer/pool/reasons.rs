@@ -12,7 +12,7 @@ use crate::theory::chord::Chord;
 pub type ChordSpan = (usize, usize);
 
 /// Why a reading is offered from a hypothesis.
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Offered {
     /// The notes given bear it out over the span of its chord, over the bass given.
     BorneOut { bass: BassHeard, over: ChordSpan, notes: NotesFound },

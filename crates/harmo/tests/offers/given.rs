@@ -35,7 +35,7 @@ fn a_reading_offered_gives_why_from_each_hypothesis_it_is_offered_from() {
                     (_, _),
                     harmo::offers::offer::pool::reasons::Offered,
                 )| {
-                    (hypothesis, *label) == (giver, held) && in_pool.rule() == offered.rule()
+                    (*hypothesis, *label) == (giver, held) && in_pool.rule() == offered.rule()
                 };
                 assert!(pool.readings().any(is_it), "slice {at}: {given:?}");
                 rules_seen.insert(why.rule());
@@ -57,7 +57,7 @@ fn a_reading_offered_gives_why_its_chord_was_let_in() {
     let layers = &analysis.layers;
     for at in 0..slices.len() {
         for (given, _) in offered_given_at(&analysis, &slices, at, &config) {
-            for &(giver, _) in given.from() {
+            for (giver, _) in given.from() {
                 let let_in = layers.let_in(giver);
                 let start = layers.segment(giver).heard.start as usize;
                 let begins = layers.key.ranking(start).unwrap().iter().any(|h| h == let_in.at);

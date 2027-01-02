@@ -35,19 +35,41 @@ pub const BY_STATES_CODE: &str = concat!(file!(), ":", line!());
 #[derive(Clone, Debug)]
 pub struct Given {
     label: Label,
-    from: Vec<(KeyHypothesisId, LetIn)>,
+    from: Givers,
+}
+
+/// The hypotheses that a reading is offered from, each with why. Many have the same reason as the one before, which is kept once:
+/// the listings of a whole piece are kept at once, and a reason takes much more room than a hypothesis.
+#[derive(Clone, Debug, Default)]
+struct Givers {
+    /// Each hypothesis with the place of its reason in `reasons`.
+    each: Vec<(KeyHypothesisId, u32)>,
+    reasons: Vec<LetIn>,
+}
+
+impl Givers {
+    fn push(&mut self, giver: KeyHypothesisId, why: LetIn) {
+        if self.reasons.last() != Some(&why) {
+            self.reasons.push(why);
+        }
+        self.each.push((giver, self.reasons.len() as u32 - 1));
+    }
+
+    fn iter(&self) -> impl ExactSizeIterator<Item = (KeyHypothesisId, &LetIn)> {
+        self.each.iter().map(|&(giver, why)| (giver, &self.reasons[why as usize]))
+    }
 }
 
 impl Given {
     /// The reading `label`, which renames this one, as the answer to a question that this one leaves open.
     pub fn renamed(&self, label: Label, question: Question) -> Given {
-        let from = self.from.iter().map(|(giver, why)| (*giver, why.answered(question, self.label)));
-        Given { label, from: from.collect() }
+        let reasons = self.from.reasons.iter().map(|why| why.answered(question, self.label)).collect();
+        Given { label, from: Givers { each: self.from.each.clone(), reasons } }
     }
 
-    /// Whether only the music around the moment shows the bass over which its chord is named (`offers::order::real_bass`).
+    /// Whether only the music around the moment shows the bass over which its chord is named (`offers::order::{real_bass, goes_on}`).
     pub fn is_over_bass_around(&self) -> bool {
-        self.comes_only_from(|question| matches!(question, Question::RealBass(_)))
+        self.comes_only_from(|question| matches!(question, Question::RealBass(_) | Question::GoesOn(_)))
     }
 
     /// Whether only the music around the moment lets it in, over a real bass, as a chord that goes on or by the applied dominant after it, or
@@ -56,13 +78,20 @@ impl Given {
         self.comes_only_from(|question| {
             matches!(
                 question,
-                Question::RealBass(_) | Question::GoesOn(_) | Question::BareRoot | Question::Prepares(_)
+                Question::RealBass(_) | Question::GoesOn(_) | Question::BareRoot(_) | Question::Prepares(_)
             )
         })
     }
 
+    /// Whether the rule that lets it in has found that each note outside its chord goes on by step to it, or that no chord is stated against
+    /// it (`offers::order::{goes_on, bare_root}`), so that no note is left unexplained.
+    pub fn explains_every_note(&self) -> bool {
+        self.comes_only_from(|question| matches!(question, Question::GoesOn(_) | Question::BareRoot(_)))
+    }
+
     fn comes_only_from(&self, is_it: impl Fn(&Question) -> bool) -> bool {
-        self.from.iter().all(|(_, why)| matches!(why, LetIn::Answer { question, .. } if is_it(question)))
+        let is_it = |why: &LetIn| matches!(why, LetIn::Answer { question, .. } if is_it(question));
+        self.from.reasons.iter().all(is_it)
     }
 
     pub fn label(&self) -> Label {
@@ -70,35 +99,35 @@ impl Given {
     }
 
     /// The hypotheses it is offered from, each with why. There is at least one.
-    pub fn from(&self) -> &[(KeyHypothesisId, LetIn)] {
-        &self.from
+    pub fn from(&self) -> impl ExactSizeIterator<Item = (KeyHypothesisId, &LetIn)> {
+        self.from.iter()
     }
 
     /// The first hypothesis it is offered from.
     pub fn first(&self) -> KeyHypothesisId {
-        self.from[0].0
+        self.from.each[0].0
     }
 
     pub fn givers(&self) -> Vec<KeyHypothesisId> {
-        self.from.iter().map(|(giver, _)| *giver).collect()
+        self.from.each.iter().map(|(giver, _)| *giver).collect()
     }
 
     /// Why it is offered, from the hypothesis that tells it best: the first from which the notes bear it out, or else the
     /// first.
     pub fn why(&self) -> LetIn {
         let borne_out = |why: &LetIn| matches!(why, LetIn::Held(offered) if offered.is_borne_out());
-        let mut reasons = self.from.iter().map(|(_, why)| *why);
-        reasons.find(borne_out).unwrap_or(self.from[0].1)
+        let reasons = &self.from.reasons;
+        *reasons.iter().find(|why| borne_out(why)).unwrap_or(&reasons[0])
     }
 
     /// The first and last slice at which the histories that it is offered from hear its chord.
     pub fn span(&self, heard: &Heard) -> ChordSpan {
         let now = heard.now();
-        let of_giver = |(giver, why): &(KeyHypothesisId, LetIn)| {
+        let of_giver = |(giver, why): (KeyHypothesisId, &LetIn)| {
             let (LetIn::Held(held) | LetIn::Answer { held, .. }) = why;
             match held {
                 Offered::BorneOut { over, .. } => *over,
-                _ => ((heard.segment(*giver).heard.start as usize).min(now), now),
+                _ => ((heard.segment(giver).heard.start as usize).min(now), now),
             }
         };
         let wider = |a: ChordSpan, b: ChordSpan| (a.0.min(b.0), a.1.max(b.1));
@@ -107,14 +136,14 @@ impl Given {
 
     /// Reports whether every hypothesis that it is offered from hears a dominant seventh chord whose third is silent.
     pub fn lacks_third(&self) -> bool {
-        self.from.iter().all(|(_, why)| match why {
+        self.from.reasons.iter().all(|why| match why {
             LetIn::Held(held) => held.lacks_third(self.label.chord()),
             LetIn::Answer { reading, held, .. } => held.lacks_third(reading.chord()),
         })
     }
 
     fn is_given_by(&self, hypothesis: KeyHypothesisId) -> bool {
-        self.from.iter().any(|(giver, _)| *giver == hypothesis)
+        self.from.each.iter().any(|(giver, _)| *giver == hypothesis)
     }
 }
 
@@ -126,16 +155,16 @@ pub fn given_by_states(heard: &Heard, pool: &OfferPool, config: &OfferConfig) ->
     let mut offered: Vec<Given> = Vec::new();
     let Decided { kept: held, left_out } = held_readings(heard, pool, config);
     let lacking = left_out.into_iter().map(|((reading, _), member)| (*reading, member)).collect();
-    let mut holders: FastHashMap<Label, Vec<(KeyHypothesisId, LetIn)>> = FastHashMap::default();
+    let mut holders: FastHashMap<Label, Givers> = FastHashMap::default();
     for (((holder, label), _), why) in held.iter() {
-        holders.entry(*label).or_default().push((*holder, *why));
+        holders.entry(*label).or_default().push(*holder, *why);
     }
     for (((_, label), _), _) in held.iter() {
         if offered.iter().any(|given| given.label == *label) {
             continue;
         }
         offered.push(Given { label: *label, from: holders[label].clone() });
-        for &(holder, why) in &holders[label] {
+        for (holder, &why) in holders[label].iter() {
             for (answer, question) in open_answers(heard, (config, pool), (holder, *label)) {
                 // The leading-tone chord is built on that third, and it is the third that makes a chord an applied dominant.
                 let needs_third = question == Question::Dominant || answer.tonicized.is_some();
@@ -145,9 +174,13 @@ pub fn given_by_states(heard: &Heard, pool: &OfferPool, config: &OfferConfig) ->
                 }
                 let why = why.answered(question, *label);
                 match offered.iter_mut().find(|given| given.label == answer) {
-                    Some(given) if !given.is_given_by(holder) => given.from.push((holder, why)),
+                    Some(given) if !given.is_given_by(holder) => given.from.push(holder, why),
                     Some(_) => {}
-                    None => offered.push(Given { label: answer, from: vec![(holder, why)] }),
+                    None => {
+                        let mut from = Givers::default();
+                        from.push(holder, why);
+                        offered.push(Given { label: answer, from });
+                    }
                 }
             }
         }

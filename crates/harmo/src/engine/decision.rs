@@ -81,6 +81,11 @@ impl<T, K> Kept<T, K> {
         Kept { items: self.items.into_iter().map(|(item, why)| (f(item), why)).collect() }
     }
 
+    /// Gives back the room that the items don't take.
+    pub fn shrink_to_fit(&mut self) {
+        self.items.shrink_to_fit();
+    }
+
     /// The items for which `f` gives something, each kept for its own reason. For items that take part in a decision only to
     /// compare the others with, not for leaving any out: that needs a reason (`then`).
     pub fn filter_map<U>(self, mut f: impl FnMut(T) -> Option<U>) -> Kept<U, K> {

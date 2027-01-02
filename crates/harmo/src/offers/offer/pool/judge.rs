@@ -51,6 +51,14 @@ pub struct Span {
     pub key_in_play: Option<InPlay>,
 }
 
+impl Hash for Span {
+    fn hash<H: Hasher>(&self, state: &mut H) {
+        self.key_in_play.hash(state);
+        let slices = (self.start as u64) << 32 ^ (self.latest_start as u64) << 16 ^ self.end as u64;
+        state.write_u64(folded(slices ^ u64::from(self.members) << 56));
+    }
+}
+
 impl Judged {
     /// What became of the reading over each of its spans, in their order.
     pub fn outcomes(&self) -> impl Iterator<Item = &Outcome> {
